@@ -17,37 +17,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 337
-  human_in_the_loop: 7
-  name: Servicechannel Agentic Access
+- acting_count: 336
+  human_in_the_loop: 5
+  name: ServiceChannel Agentic Access
   operation_count: 749
   slug: servicechannel-agentic-access
-  summary_line: 749 operations · 337 acting · 7 human-in-the-loop
+  summary_line: 749 operations · 336 acting · 5 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.servicechannel.com/v3
@@ -591,7 +603,7 @@ common:
   url: https://servicechannel.com/resources/blog/
 - group: other
   href: https://artifacts.apis.io/servicechannel/capabilities/servicechannel-capability-edges.yml
-  title: ''
+  title: ServiceChannel Business Capability Map
   type: CapabilityMap
   url: capabilities/servicechannel-capability-edges.yml
 - group: other
@@ -708,6 +720,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/servicechannel/terms/servicechannel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/servicechannel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/servicechannel/privacy/servicechannel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/servicechannel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/servicechannel/eligibility/servicechannel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/servicechannel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/servicechannel/ai-preferences/servicechannel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/servicechannel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/servicechannel/data-license/servicechannel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/servicechannel-data-license.yml
 created: '2026-07-17'
 description: ServiceChannel is a facilities-management platform that lets multi-location brands automate work orders, dispatch and manage service providers, track physical assets, and process contractor invoices across restaurants, retail, grocery, healthcare, and hospitality. Its developer platform exposes a large REST API surface — the Service Automation API (v3) with 742 operations plus the Fixxbook provider-directory API — secured with OAuth2, with webhook notifications, a documented error-code registry, and a public developer portal. Added to the API Evangelist network from an accel portfolio lead and enriched from the live developer surface.
 image: https://www.servicechannel.com/wp-content/uploads/2022/09/ServiceChannel-logo-simple.png
@@ -716,14 +753,14 @@ modified: '2026-10-06'
 name: ServiceChannel
 nav: Providers
 network: true
-overview: 'ServiceChannel publishes 66 API contracts indexed on the [APIs.io](https://apis.io/) network, including AfterHours API, Announcements API, ApplicationAccess API, and 63 more. Tagged areas include Company, Services, Facilities Management, Work Orders, and Field Service Management.
+overview: 'ServiceChannel publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 66 APIs, including AfterHours API, Announcements API, ApplicationAccess API, and 63 more. Tagged areas include Company, Services, Facilities Management, Work Orders, and Field Service Management.
 
 
   The ServiceChannel catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ServiceChannel''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, signup flow, authentication, and 20 more developer resources.'
-random_paper: 18
+  ServiceChannel''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, signup flow, authentication, and 25 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -738,15 +775,32 @@ rules:
     warn: 8
   slug: servicechannel-rules
 scopes:
-- name: Servicechannel Scopes
+- name: ServiceChannel Scopes
   scope_count: 0
   slug: servicechannel-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.4
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 46.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.88
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -754,18 +808,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 49.5
-    developer_ergonomics: 54.2
+    contract_quality: 49.6
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 49.4
+    operational_transparency: 40.5
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 95.5
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 66
@@ -776,9 +830,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -786,21 +840,24 @@ score:
 screenshot: https://apis.io/screenshots/servicechannel/servicechannel-2026-08-17T081815.png
 security:
 - kind: authentication
-  name: Servicechannel Authentication
+  name: ServiceChannel Authentication
   slug: servicechannel-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Servicechannel Domain Security
+  name: ServiceChannel Domain Security
   slug: servicechannel-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Review and approve a ServiceChannel invoice
   slug: servicechannel-approve-invoice
+  url: https://artifacts.apis.io/servicechannel/skills/servicechannel-approve-invoice.md
 - name: Create a ServiceChannel work order
   slug: servicechannel-create-work-order
+  url: https://artifacts.apis.io/servicechannel/skills/servicechannel-create-work-order.md
 - name: Subscribe to ServiceChannel webhooks
   slug: servicechannel-subscribe-webhooks
+  url: https://artifacts.apis.io/servicechannel/skills/servicechannel-subscribe-webhooks.md
 slug: servicechannel
 tags:
 - Company

@@ -17,30 +17,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -203,6 +215,11 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/kite-hill_stock/
+- group: other
+  href: https://artifacts.apis.io/kite-hill/privacy/kite-hill-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kite-hill-privacy-policy.yml
 created: '2026-08-23'
 description: 'Kite Hill is an American plant-based food company founded in 2010 by chef Tal Ronnen, cheesemaker Monte Casino and Stanford biochemist Pat Brown, headquartered in Hayward, California, making almond-milk yogurts, Greek-style yogurts, cream cheese and sour cream alternatives, ricotta, dips and filled pastas sold at Whole Foods, Target, Sprouts, Publix and other grocers, and direct to consumers at kite-hill.com. Kite Hill runs no developer program and publishes no OpenAPI, but its Shopify-hosted storefront exposes a substantial machine-readable surface from its own domain: an anonymously introspectable Storefront GraphQL API, TWO live Model Context Protocol servers whose tools/list both answer anonymously, a Universal Commerce Protocol merchant profile at /.well-known/ucp, OpenID Connect and RFC 8414 discovery for customer accounts, and a provider-authored /agents.md and /llms.txt that tell AI agents which surface to use and that no agent may finalize payment without contemporaneous
   human approval.'
@@ -219,12 +236,12 @@ network: true
 overview: 'Kite Hill is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Packaged Goods, Plant Based Foods, Dairy Alternatives, and Food and Beverage.
 
 
-  Kite Hill''s developer surface includes documentation, authentication, FAQ, engineering blog, support, signup flow, and 25 more developer resources.'
+  Kite Hill''s developer surface includes documentation, authentication, FAQ, engineering blog, support, signup flow, and 26 more developer resources.'
 plans:
 - name: Kite Hill Plans Pricing
   plan_count: 0
   slug: kite-hill-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Kite Hill Rate Limits
@@ -236,9 +253,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.4
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    base: 26.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.66
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -246,12 +274,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 9.3
-    developer_ergonomics: 30.4
-    discoverability: 80.8
-    operational_transparency: 21.1
+    contract_quality: 10.7
+    developer_ergonomics: 29.7
+    discoverability: 81.7
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -259,7 +287,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.4
+  previous_composite: 27.7
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -270,9 +298,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -292,12 +320,16 @@ skill_count: 4
 skills:
 - name: Answer a Kite Hill policy, product or "where to buy" question
   slug: kite-hill-answer-store-and-policy
+  url: https://artifacts.apis.io/kite-hill/skills/kite-hill-answer-store-and-policy.md
 - name: Build a Kite Hill cart
   slug: kite-hill-build-cart
+  url: https://artifacts.apis.io/kite-hill/skills/kite-hill-build-cart.md
 - name: Hand off a Kite Hill checkout to a human
   slug: kite-hill-complete-checkout
+  url: https://artifacts.apis.io/kite-hill/skills/kite-hill-complete-checkout.md
 - name: Find and compare Kite Hill products
   slug: kite-hill-find-product
+  url: https://artifacts.apis.io/kite-hill/skills/kite-hill-find-product.md
 slug: kite-hill
 tags:
 - Company

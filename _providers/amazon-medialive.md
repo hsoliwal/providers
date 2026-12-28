@@ -15,38 +15,50 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 39
-  human_in_the_loop: 4
-  name: Amazon Medialive Agentic Access
-  operation_count: 59
+- acting_count: 77
+  human_in_the_loop: 5
+  name: Amazon MediaLive Agentic Access
+  operation_count: 123
   slug: amazon-medialive-agentic-access
-  summary_line: 59 operations · 39 acting · 4 human-in-the-loop
-api_count: 1
+  summary_line: 123 operations · 77 acting · 5 human-in-the-loop
+api_count: 7
 apis:
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
@@ -57,43 +69,114 @@ apis:
   baseurl_source: declared
   description: The Medialive Alerts API from Amazon MediaLive — 3 operation(s) for medialive alerts.
   name: Amazon MediaLive Medialive Alerts API
+  phrasing_intents:
+  - id: ListAlerts
+    intent: List channel alerts
+    question: What alerts are set on my MediaLive channel?
+  - id: ListClusterAlerts
+    intent: List cluster alerts
+    question: What alerts are set on my MediaLive cluster?
+  - id: ListMultiplexAlerts
+    intent: List multiplex alerts
+    question: What alerts are set on my MediaLive multiplex?
+  phrasing_ops: 3
   slug: amazon-medialive-alerts-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Channelplacementgroups API from Amazon MediaLive — 2 operation(s) for medialive channelplacementgroups.
   name: Amazon MediaLive Medialive Channelplacementgroups API
+  phrasing_intents:
+  - id: CreateChannelPlacementGroup
+    intent: Create a channel placement group
+    question: How do I group channels together so they can run on specific nodes?
+  - id: ListChannelPlacementGroups
+    intent: List channel placement groups in a cluster
+    question: Which channel placement groups exist in my MediaLive cluster?
+  - id: DeleteChannelPlacementGroup
+    intent: Delete a channel placement group
+    question: How do I remove a placement group I no longer need?
+  - id: DescribeChannelPlacementGroup
+    intent: Get a channel placement group
+    question: What nodes is a particular channel placement group attached to?
+  - id: UpdateChannelPlacementGroup
+    intent: Change a channel placement group
+    question: Can I move a placement group to different nodes?
+  phrasing_ops: 5
   slug: amazon-medialive-channelplacementgroups-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Nodes API from Amazon MediaLive — 2 operation(s) for medialive nodes.
   name: Amazon MediaLive Medialive Nodes API
+  phrasing_intents:
+  - id: CreateNode
+    intent: Create a node in a cluster
+    question: How do I add a new encoding node to a MediaLive cluster?
+  - id: ListNodes
+    intent: List nodes in a cluster
+    question: Which nodes are running in my MediaLive cluster?
+  - id: DeleteNode
+    intent: Delete an idle node
+    question: How do I remove a node from a cluster?
+  - id: DescribeNode
+    intent: Get a node in a cluster
+    question: What role and status does a specific node have?
+  - id: UpdateNode
+    intent: Change a node's settings
+    question: Can I change a node's role after it's created?
+  phrasing_ops: 5
   slug: amazon-medialive-nodes-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Operations API from Amazon MediaLive — 15 operation(s) for medialive operations.
   name: Amazon MediaLive Medialive Operations API
+  phrasing_intents:
+  - id: AcceptInputDeviceTransfer
+    intent: Accept an incoming input device transfer
+    question: How do I accept a device transfer that was sent to my account?
+  - id: CancelInputDeviceTransfer
+    intent: Cancel an input device transfer
+    question: Can I cancel a device transfer I requested before it completes?
+  - id: CreatePartnerInput
+    intent: Create a partner input
+    question: How do I create an input that a partner can send video to?
+  - id: DescribeInputDeviceThumbnail
+    intent: Get an input device's thumbnail
+    question: Can I fetch the latest thumbnail image of an input device?
+  - id: PurchaseOffering
+    intent: Purchase an offering and create a reservation
+    question: How do I buy a MediaLive offering and reserve capacity?
+  - id: RebootInputDevice
+    intent: Reboot an input device
+    question: How do I reboot an input device remotely?
+  - id: RejectInputDeviceTransfer
+    intent: Reject an incoming input device transfer
+    question: How do I turn down a device transfer sent to my account?
+  - id: StartInputDeviceMaintenanceWindow
+    intent: Start a maintenance window on an input device
+    question: How do I schedule a software update on an input device without stopping its channels?
+  phrasing_ops: 16
   slug: amazon-medialive-operations-api
-- baseURL: http://medialive.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Medialive Programs API from Amazon MediaLive — 2 operation(s) for medialive programs.
-  name: Amazon MediaLive Medialive Programs API
-  slug: amazon-medialive-programs-api
-- baseURL: http://medialive.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Medialive Schedule API from Amazon MediaLive — 1 operation(s) for medialive schedule.
-  name: Amazon MediaLive Medialive Schedule API
-  slug: amazon-medialive-schedule-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Start API from Amazon MediaLive — 3 operation(s) for medialive start.
   name: Amazon MediaLive Medialive Start API
+  phrasing_intents:
+  - id: StartInputDevice
+    intent: Start an input device attached to a flow
+    question: How do I start an input device that is attached to a MediaConnect flow?
+  phrasing_ops: 1
   slug: amazon-medialive-start-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Stop API from Amazon MediaLive — 3 operation(s) for medialive stop.
   name: Amazon MediaLive Medialive Stop API
+  phrasing_intents:
+  - id: StopInputDevice
+    intent: Stop an input device on a flow
+    question: How do I stop an input device that is attached to a MediaConnect flow?
+  phrasing_ops: 1
   slug: amazon-medialive-stop-api
-artifact_total: 1892
+artifact_total: 1955
 collections:
 - collection_type: postman
   name: AWS Elemental MediaLive Prod API
@@ -102,21 +185,141 @@ collections:
   name: AWS Elemental MediaLive Prod API
   slug: open-amazon-medialive-prod-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/amazon-medialive/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-medialive/overlays/amazon-medialive-alerts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amazon-medialive-alerts-api-phrasing-overlay.yaml
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/conventions/amazon-medialive-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-medialive-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/conventions/amazon-medialive-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-medialive-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/lifecycle/amazon-medialive-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-medialive-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/rules/amazon-medialive-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-medialive-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/rules/amazon-medialive-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-medialive-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/rules/amazon-medialive-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-medialive-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/json-ld/amazon-medialive-medialive-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-medialive-medialive-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/json-ld/amazon-medialive-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-medialive-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/vocabulary/amazon-medialive-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-medialive-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/data-model/amazon-medialive-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-medialive-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-medialive/cli/amazon-medialive-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-medialive-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-medialive/changelog/amazon-medialive-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-medialive-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/errors/amazon-medialive-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-medialive-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-medialive/conformance/amazon-medialive-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-medialive-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-medialive/llms/amazon-medialive-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-medialive-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-medialive/well-known/amazon-medialive-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-medialive-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-medialive/well-known/amazon-medialive-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-medialive-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-medialive/hosts/amazon-medialive-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/amazon-medialive-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-medialive/vendors/amazon-medialive-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/amazon-medialive-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: other
   href: https://artifacts.apis.io/amazon-medialive/capabilities/amazon-medialive-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Amazon MediaLive Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/amazon-medialive-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-medialive/plans/amazon-medialive-plans-pricing.yml
   title: ''
   type: Plans
   url: plans/amazon-medialive-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/amazon-medialive/rate-limits/amazon-medialive-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/amazon-medialive-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-medialive/finops/amazon-medialive-finops.yml
   title: ''
@@ -209,8 +412,32 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-medialive-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-medialive/terms/amazon-medialive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-medialive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-medialive/compliance/amazon-medialive-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-medialive-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-medialive/eligibility/amazon-medialive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-medialive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-medialive/ai-preferences/amazon-medialive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-medialive-ai-preferences.yml
 created: '2026-03-16'
-description: AWS Elemental MediaLive is a broadcast-grade live video processing service that creates high-quality video streams for delivery to broadcast televisions and internet-connected multiscreen devices.
+description: AWS Elemental MediaLive is a cloud‑based video processing service that encodes live video for broadcast and streaming to any device. It provides automated provisioning of encoding infrastructure, high‑availability streaming across multiple Availability Zones, and pay‑as‑you‑go pricing without upfront investment. MediaLive integrates with other AWS media services to support live channels, HD/UHD inputs, and dynamic input switching for broadcasters and streaming providers.
 examples:
 - key_count: 0
   name: Medialive Api Aac Coding Mode Example
@@ -2088,13 +2315,186 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Medialive Finops
+  name: Amazon MediaLive Finops
   primary_unit: hour
   service_category: ''
   slug: amazon-medialive-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-medialive.png
+integrations:
+- description: Receive high-quality video transport feeds from MediaConnect.
+  name: AWS Elemental MediaConnect
+- description: Send encoded outputs to MediaPackage for adaptive bitrate packaging.
+  name: AWS Elemental MediaPackage
+- description: Archive live stream recordings to S3 for storage and later processing.
+  name: Amazon S3
+- description: Monitor channel health metrics and set alerts for live events.
+  name: Amazon CloudWatch
+- description: Trigger workflows based on channel state change events.
+  name: Amazon EventBridge
 json_schemas:
+- name: BatchUpdateScheduleRequest
+  property_count: 3
+  slug: amazon-medialive-batch-update-schedule-request
+- name: BatchUpdateScheduleResponse
+  property_count: 2
+  slug: amazon-medialive-batch-update-schedule-response
+- name: CreateChannelPlacementGroupRequest
+  property_count: 5
+  slug: amazon-medialive-create-channel-placement-group-request
+- name: CreateChannelPlacementGroupResponse
+  property_count: 7
+  slug: amazon-medialive-create-channel-placement-group-response
+- name: CreateInputRequest
+  property_count: 17
+  slug: amazon-medialive-create-input-request
+- name: CreateMultiplexProgramRequest
+  property_count: 4
+  slug: amazon-medialive-create-multiplex-program-request
+- name: CreateNodeRegistrationScriptRequest
+  property_count: 6
+  slug: amazon-medialive-create-node-registration-script-request
+- name: CreateNodeRequest
+  property_count: 6
+  slug: amazon-medialive-create-node-request
+- name: CreateNodeResponse
+  property_count: 11
+  slug: amazon-medialive-create-node-response
+- name: DeleteChannelPlacementGroupResponse
+  property_count: 7
+  slug: amazon-medialive-delete-channel-placement-group-response
+- name: DeleteChannelResponse
+  property_count: 23
+  slug: amazon-medialive-delete-channel-response
+- name: DeleteMultiplexProgramResponse
+  property_count: 5
+  slug: amazon-medialive-delete-multiplex-program-response
+- name: DeleteNodeResponse
+  property_count: 11
+  slug: amazon-medialive-delete-node-response
+- name: DeleteScheduleRequest
+  property_count: 1
+  slug: amazon-medialive-delete-schedule-request
+- name: DeleteScheduleResponse
+  property_count: 0
+  slug: amazon-medialive-delete-schedule-response
+- name: DescribeChannelPlacementGroupResponse
+  property_count: 7
+  slug: amazon-medialive-describe-channel-placement-group-response
+- name: DescribeChannelResponse
+  property_count: 23
+  slug: amazon-medialive-describe-channel-response
+- name: DescribeInputDeviceResponse
+  property_count: 16
+  slug: amazon-medialive-describe-input-device-response
+- name: DescribeInputResponse
+  property_count: 22
+  slug: amazon-medialive-describe-input-response
+- name: DescribeMultiplexProgramResponse
+  property_count: 5
+  slug: amazon-medialive-describe-multiplex-program-response
+- name: DescribeNodeResponse
+  property_count: 11
+  slug: amazon-medialive-describe-node-response
+- name: DescribeScheduleRequest
+  property_count: 3
+  slug: amazon-medialive-describe-schedule-request
+- name: DescribeScheduleResponse
+  property_count: 2
+  slug: amazon-medialive-describe-schedule-response
+- name: ListAlertsRequest
+  property_count: 4
+  slug: amazon-medialive-list-alerts-request
+- name: ListAlertsResponse
+  property_count: 2
+  slug: amazon-medialive-list-alerts-response
+- name: ListClusterAlertsRequest
+  property_count: 4
+  slug: amazon-medialive-list-cluster-alerts-request
+- name: ListClusterAlertsResponse
+  property_count: 2
+  slug: amazon-medialive-list-cluster-alerts-response
+- name: ListMultiplexAlertsRequest
+  property_count: 4
+  slug: amazon-medialive-list-multiplex-alerts-request
+- name: ListMultiplexAlertsResponse
+  property_count: 2
+  slug: amazon-medialive-list-multiplex-alerts-response
+- name: ListMultiplexProgramsRequest
+  property_count: 3
+  slug: amazon-medialive-list-multiplex-programs-request
+- name: ListMultiplexProgramsResponse
+  property_count: 2
+  slug: amazon-medialive-list-multiplex-programs-response
+- name: PurchaseOfferingRequest
+  property_count: 7
+  slug: amazon-medialive-purchase-offering-request
+- name: RestartChannelPipelinesResponse
+  property_count: 24
+  slug: amazon-medialive-restart-channel-pipelines-response
+- name: StartChannelRequest
+  property_count: 1
+  slug: amazon-medialive-start-channel-request
+- name: StartChannelResponse
+  property_count: 23
+  slug: amazon-medialive-start-channel-response
+- name: StartDeleteMonitorDeploymentResponse
+  property_count: 18
+  slug: amazon-medialive-start-delete-monitor-deployment-response
+- name: StartInputDeviceRequest
+  property_count: 1
+  slug: amazon-medialive-start-input-device-request
+- name: StartInputDeviceResponse
+  property_count: 0
+  slug: amazon-medialive-start-input-device-response
+- name: StartMonitorDeploymentResponse
+  property_count: 18
+  slug: amazon-medialive-start-monitor-deployment-response
+- name: StartMultiplexRequest
+  property_count: 1
+  slug: amazon-medialive-start-multiplex-request
+- name: StartMultiplexResponse
+  property_count: 10
+  slug: amazon-medialive-start-multiplex-response
+- name: StopChannelRequest
+  property_count: 1
+  slug: amazon-medialive-stop-channel-request
+- name: StopChannelResponse
+  property_count: 23
+  slug: amazon-medialive-stop-channel-response
+- name: StopInputDeviceRequest
+  property_count: 1
+  slug: amazon-medialive-stop-input-device-request
+- name: StopInputDeviceResponse
+  property_count: 0
+  slug: amazon-medialive-stop-input-device-response
+- name: StopMultiplexRequest
+  property_count: 1
+  slug: amazon-medialive-stop-multiplex-request
+- name: StopMultiplexResponse
+  property_count: 10
+  slug: amazon-medialive-stop-multiplex-response
+- name: UpdateChannelPlacementGroupRequest
+  property_count: 4
+  slug: amazon-medialive-update-channel-placement-group-request
+- name: UpdateChannelPlacementGroupResponse
+  property_count: 7
+  slug: amazon-medialive-update-channel-placement-group-response
+- name: UpdateInputDeviceResponse
+  property_count: 16
+  slug: amazon-medialive-update-input-device-response
+- name: UpdateMultiplexProgramRequest
+  property_count: 3
+  slug: amazon-medialive-update-multiplex-program-request
+- name: UpdateNodeRequest
+  property_count: 5
+  slug: amazon-medialive-update-node-request
+- name: UpdateNodeResponse
+  property_count: 11
+  slug: amazon-medialive-update-node-response
+- name: UpdateNodeStateResponse
+  property_count: 11
+  slug: amazon-medialive-update-node-state-response
 - name: AacCodingMode
   property_count: 0
   slug: medialive-api-aac-coding-mode
@@ -5817,6 +6217,10 @@ json_structures:
   property_count: 0
   slug: medialive-api-webvtt-destination-style-control-structure
 jsonld:
+- class_count: 120
+  name: Amazon Medialive Context
+  property_count: 279
+  slug: amazon-medialive-context
 - class_count: 622
   name: Amazon Medialive Medialive Api Context
   property_count: 675
@@ -5826,21 +6230,21 @@ modified: '2026-09-16'
 name: Amazon MediaLive
 nav: Providers
 network: true
-overview: 'Amazon MediaLive publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Prod API, Medialive Alerts API, Medialive Channelplacementgroups API, and 6 more. Tagged areas include Amazon Web Services, Broadcasting, Media Processing, and Media.
+overview: 'Amazon MediaLive is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Prod API, Medialive Alerts API, Medialive Channelplacementgroups API, and 4 more. Tagged areas include Amazon Web Services, Broadcasting, Media Processing, Media, and Media Services.
 
 
-  The Amazon MediaLive catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon MediaLive catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MediaLive''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon MediaLive''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 47 more developer resources.'
 plans:
-- name: Amazon Medialive Plans Pricing
+- name: Amazon MediaLive Plans Pricing
   plan_count: 6
   slug: amazon-medialive-plans-pricing
-random_paper: 3
+random_paper: 35
 rate_limits:
-- limit_count: 5
-  name: Amazon Medialive Rate Limits
+- limit_count: 0
+  name: Amazon MediaLive Rate Limits
   slug: amazon-medialive-rate-limits
 rules:
 - authorship: generated
@@ -5855,6 +6259,18 @@ rules:
     warn: 4
   slug: amazon-medialive-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Amazon MediaLive API Rules
+  rule_count: 65
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 2
+    warn: 6
+  slug: amazon-medialive-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -5867,39 +6283,59 @@ rules:
     warn: 12
   slug: amazon-medialive-spectral-rules
 score:
-  band: strong
-  composite: 62.3
+  band: exemplar
+  composite: 75.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.26
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 65.0
+    artifact_dirs: 48
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.4
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 67.9
-    developer_ergonomics: 58.3
-    discoverability: 48.2
-    operational_transparency: 36.8
-  previous_composite: 61.0
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 87.6
+    developer_ergonomics: 68.0
+    discoverability: 91.1
+    operational_transparency: 42.9
+  previous_composite: 73.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 88.9
-      total: 9
+      marker_coverage: 85.7
+      total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -5907,27 +6343,47 @@ score:
 screenshot: https://apis.io/screenshots/amazon-medialive/amazon-medialive-2026-06-20T171741.png
 security:
 - kind: authentication
-  name: Amazon Medialive Authentication
+  name: Amazon MediaLive Authentication
   slug: amazon-medialive-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Medialive Domain Security
+  name: Amazon MediaLive Domain Security
   slug: amazon-medialive-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Medialive Vulnerability Disclosure
+  name: Amazon MediaLive Vulnerability Disclosure
   slug: amazon-medialive-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Medialive Trust Center
+  name: Amazon MediaLive Trust Center
   slug: amazon-medialive-trust-center
-  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+  summary_line: trust center published
+skill_count: 4
+skills:
+- name: amazon-medialive-create-channel-placement-group
+  slug: amazon-medialive-create-channel-placement-group
+  url: https://artifacts.apis.io/amazon-medialive/skills/amazon-medialive-create-channel-placement-group.md
+- name: amazon-medialive-create-channel
+  slug: amazon-medialive-create-channel
+  url: https://artifacts.apis.io/amazon-medialive/skills/amazon-medialive-create-channel.md
+- name: amazon-medialive-node-management
+  slug: amazon-medialive-node-management
+  url: https://artifacts.apis.io/amazon-medialive/skills/amazon-medialive-node-management.md
+- name: amazon-medialive-program-create-and-describe
+  slug: amazon-medialive-program-create-and-describe
+  url: https://artifacts.apis.io/amazon-medialive/skills/amazon-medialive-program-create-and-describe.md
 slug: amazon-medialive
 tags:
 - Amazon Web Services
 - Broadcasting
 - Media Processing
 - Media
+- Media Services
+- Live Video Encoding
+- Broadcast
+- Streaming
+- Cloud Computing
+- Pay-as-you-go
 use_cases:
 - description: Encode and deliver live TV channels with broadcast-grade quality.
   name: Live Television Broadcast

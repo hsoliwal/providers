@@ -11,40 +11,52 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 184
-  human_in_the_loop: 179
-  name: Viridi Parente Agentic Access
+  human_in_the_loop: 5
+  name: Viridi Agentic Access
   operation_count: 455
   slug: viridi-parente-agentic-access
-  summary_line: 455 operations · 184 acting · 179 human-in-the-loop
+  summary_line: 455 operations · 184 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://vista.viridiparente.com
@@ -79,6 +91,7 @@ apis:
   slug: viridi-parente-audit-log-controller-api
 - baseURL: https://vista.viridiparente.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The auth-controller API from Viridi — 7 operation(s) for auth-controller.
   name: Viridi Auth Controller API
   slug: viridi-parente-auth-controller-api
@@ -361,7 +374,7 @@ common:
   url: integrations/viridi-parente-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/viridi-parente/capabilities/viridi-parente-capability-edges.yml
-  title: ''
+  title: Viridi Business Capability Map
   type: CapabilityMap
   url: capabilities/viridi-parente-capability-edges.yml
 - group: auth
@@ -463,12 +476,27 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/viridi-parente-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/viridi-parente/terms/viridi-parente-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/viridi-parente-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/viridi-parente/privacy/viridi-parente-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/viridi-parente-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/viridi-parente/eligibility/viridi-parente-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/viridi-parente-eligibility.yml
 created: '2026-09-04'
 description: Viridi (Viridi Parente, Inc.) is a Buffalo, New York manufacturer of fail-safe, modular lithium-ion battery energy storage systems (RPS150, RPS50, RPSLink IN/EX, SBR30, FAVEO and the 1.2 MWh series) built around its Anti-Propagation technology for installation in occupied spaces. Its software side is ViSTA / Viridi Insights, an energy management and IIoT platform pairing a data-visualization engine with a Conductor edge computing platform, connecting behind-the-meter equipment over BACnet, Modbus, CANbus, DNP3 and serial links for remote monitoring, peak shaving and demand response. ViSTA runs a Viridi-branded ThingsBoard deployment at vista.viridiparente.com that serves an anonymously readable OpenAPI 3.1 contract and carries Viridi-authored controllers for SBR30 telemetry, generator and chiller data, CBRS device management and Moxion AEMP equipment telematics.
 finops:
 - has_sources: true
   method: derived
-  name: Viridi Parente Finops
+  name: Viridi Finops
   primary_unit: ''
   service_category: ''
   slug: viridi-parente-finops
@@ -926,21 +954,21 @@ modified: '2026-09-04'
 name: Viridi
 nav: Providers
 network: true
-overview: 'Viridi publishes 56 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Controller API, Alarm Comment Controller API, Alarm Controller API, and 53 more. Tagged areas include Company, Energy, Energy Storage, Battery, and IoT.
+overview: 'Viridi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Admin Controller API, Alarm Comment Controller API, Alarm Controller API, and 53 more. Tagged areas include Company, Energy, Energy Storage, Battery, and IoT.
 
 
   The Viridi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Viridi''s developer surface includes authentication, documentation, API reference, signup flow, engineering blog, support, FAQ, and 22 more developer resources.'
+  Viridi''s developer surface includes authentication, documentation, API reference, signup flow, engineering blog, support, FAQ, and 25 more developer resources.'
 plans:
-- name: Viridi Parente Plans Pricing
+- name: Viridi Plans Pricing
   plan_count: 0
   slug: viridi-parente-plans-pricing
 random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Viridi Parente Rate Limits
+  name: Viridi Rate Limits
   slug: viridi-parente-rate-limits
 rules:
 - authorship: generated
@@ -957,28 +985,45 @@ rules:
   slug: viridi-parente-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.39
+      facet: regulatory
+      mean: 13.2
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 44.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.09
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 63.7
-    developer_ergonomics: 37.5
+    contract_quality: 76.9
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 45.1
+    operational_transparency: 4.8
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 56
@@ -989,31 +1034,34 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/viridi-parente/viridi-parente-2026-10-11T133016.png
 security:
 - kind: authentication
-  name: Viridi Parente Authentication
+  name: Viridi Authentication
   slug: viridi-parente-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Viridi Parente Domain Security
+  name: Viridi Domain Security
   slug: viridi-parente-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: viridi-device-fleet
   slug: viridi-parente-device-fleet
+  url: https://artifacts.apis.io/viridi-parente/skills/viridi-parente-device-fleet.md
 - name: viridi-moxion-aemp-telematics
   slug: viridi-parente-moxion-aemp-telematics
+  url: https://artifacts.apis.io/viridi-parente/skills/viridi-parente-moxion-aemp-telematics.md
 - name: viridi-sbr30-telemetry
   slug: viridi-parente-sbr30-telemetry
+  url: https://artifacts.apis.io/viridi-parente/skills/viridi-parente-sbr30-telemetry.md
 slug: viridi-parente
 tags:
 - Company

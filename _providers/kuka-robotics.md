@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -106,6 +118,10 @@ common:
   title: ''
   type: Industries
   url: https://www.kuka.com/en-de/industries
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.kuka.com/en-de/industries/solutions-database
 - group: other
   title: ''
   type: Services
@@ -199,11 +215,22 @@ overview: 'KUKA is profiled on the [APIs.io](https://apis.io/) network. Tagged a
   The KUKA catalog on APIs.io includes 1 JSON-LD context.
 
 
-  KUKA''s developer surface includes engineering blog, GitHub presence, YouTube channel, and 31 more developer resources.'
+  KUKA''s developer surface includes engineering blog, GitHub presence, YouTube channel, and 32 more developer resources.'
 random_paper: 22
 score:
   band: emerging
-  composite: 11.4
+  composite: 12.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 11.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.29
   coverage:
     artifact_dirs: 8
     catalog_earned: 38.0
@@ -215,10 +242,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 14.7
-    developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 15.8
+    contract_quality: 17.5
+    developer_ergonomics: 2.3
+    discoverability: 50.0
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -227,15 +254,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 11.4
+  previous_composite: 12.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -244,11 +272,11 @@ score:
 screenshot: https://apis.io/screenshots/kuka-robotics/kuka-robotics-2026-06-20T184213.png
 security:
 - kind: domain-security
-  name: Kuka Robotics Domain Security
+  name: KUKA Domain Security
   slug: kuka-robotics-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Kuka Robotics Vulnerability Disclosure
+  name: KUKA Vulnerability Disclosure
   slug: kuka-robotics-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: kuka-robotics

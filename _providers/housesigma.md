@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-06'
+  score: 9.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Housesigma Agentic Access
+  name: HouseSigma Agentic Access
   operation_count: 22
   slug: housesigma-agentic-access
   summary_line: 22 operations
@@ -50,8 +62,37 @@ apis:
 - description: 'The public WordPress REST API (wp-json) of the HouseSigma website at housesigma.com/blog-en: the route index of the site''s content management system, catalogued as one site surface rather than as sepa'
   name: HouseSigma Website (WordPress REST)
   slug: housesigma-com-blog-en-website-wordpress-rest
-artifact_total: 12
+artifact_total: 15
 common:
+- group: design
+  href: https://artifacts.apis.io/housesigma/rules/housesigma-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/housesigma-rules.yml
+- group: design
+  href: https://artifacts.apis.io/housesigma/json-ld/housesigma-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/housesigma-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/housesigma/vocabulary/housesigma-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/housesigma-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/housesigma/lifecycle/housesigma-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/housesigma-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/housesigma/hosts/housesigma-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/housesigma-hosts.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.housesigma.com/
 - group: agent
   href: https://artifacts.apis.io/housesigma/mcp/housesigma-mcp.yml
   title: ''
@@ -182,27 +223,69 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/housesigma/
+- group: commercial
+  href: https://artifacts.apis.io/housesigma/terms/housesigma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/housesigma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/housesigma/privacy/housesigma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/housesigma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/housesigma/eligibility/housesigma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/housesigma-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/housesigma/ai-preferences/housesigma-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/housesigma-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/housesigma/data-license/housesigma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/housesigma-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: The provider's documentation site renders only a JavaScript shell with no machine‑readable API spec.
+  evidence:
+  - status: 200
+    url: https://housesigma.com/
+  - status: 200
+    url: https://help.housesigma.com/
+  - status: 404
+    url: https://api.housesigma.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-26'
 description: 'HouseSigma, Inc. Brokerage is a Toronto-based Canadian residential real estate portal and licensed brokerage that pairs map-based MLS listing search with sold-price history and machine-learning home valuations (SigmaEstimate) across Ontario, British Columbia, and Alberta. It sits in the challenger layer of the Canadian value chain, below CREA, which operates REALTOR.ca and the national Data Distribution Facility (DDF) that syndicates member boards'' listings, and alongside Wahi, Zolo, and Properly, competing on visibility into data the boards control, a position it won in part through the Competition Bureau litigation that forced TRREB to release sold data in 2018. Its API posture is closed. There is no developer portal, no published API program, and no partner or data-licensing page; developer., developers., and docs.housesigma.com do not resolve in DNS, and /developers, /api, /api-docs, /openapi.json and /swagger.json all return the single-page-application shell rather than
   any contract. The listing, sold-history and valuation backend at housesigma.com/bkv2/api/ is private, keyless, undocumented, and explicitly disallowed to all crawlers in robots.txt. The one genuinely public, anonymously callable, machine-readable HTTP surface the company operates is the WordPress REST API behind housesigma.com/blog-en, which serves its Canadian housing-market analysis blog as JSON across 157 advertised routes; API Evangelist derived an OpenAPI for the 22 operations verified to answer anonymously. HouseSigma also publishes a real llms.txt and mobile deep-link association documents. RESO is absent: HouseSigma is not among the Canadian organizations RESO lists as members, and no Web API or Data Dictionary certification, OData $metadata document, or Universal Property Identifier usage was found. No open, unlicensed dataset is published. The underlying listing and sold data is board-licensed and reaches HouseSigma through its own brokerage membership, not through anything a
   third-party developer can sign up for.'
 examples:
 - key_count: 3
-  name: Housesigma Blog Content Error 400 Rest_Invalid_Param
+  name: HouseSigma Blog Content Error 400 Rest_Invalid_Param
   slug: housesigma-blog-content-error-400-rest_invalid_param
 - key_count: 3
-  name: Housesigma Blog Content Error 401 Rest_Forbidden
+  name: HouseSigma Blog Content Error 401 Rest_Forbidden
   slug: housesigma-blog-content-error-401-rest_forbidden
 - key_count: 3
-  name: Housesigma Blog Content Error 404 Rest_Post_Invalid_Id
+  name: HouseSigma Blog Content Error 404 Rest_Post_Invalid_Id
   slug: housesigma-blog-content-error-404-rest_post_invalid_id
 - key_count: 12
-  name: Housesigma Blog Content Getoembed 200
+  name: HouseSigma Blog Content Getoembed 200
   slug: housesigma-blog-content-getOembed-200
 - key_count: 4
-  name: Housesigma Blog Content Listtaxonomies 200
+  name: HouseSigma Blog Content Listtaxonomies 200
   slug: housesigma-blog-content-listTaxonomies-200
 image: https://housesigma.com/apple-touch-icon.png?v=2
+jsonld:
+- class_count: 1
+  name: Housesigma Context
+  property_count: 3
+  slug: housesigma-context
 layout: provider
 modified: '2026-07-26'
 name: HouseSigma
@@ -211,26 +294,53 @@ network: true
 overview: 'HouseSigma publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Canada, Property Listings, MLS, and Valuation.
 
 
-  HouseSigma''s developer surface includes authentication, engineering blog, code examples, support, FAQ, and 24 more developer resources.'
-random_paper: 21
+  The HouseSigma catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  HouseSigma''s developer surface includes documentation, authentication, engineering blog, code examples, support, FAQ, and 34 more developer resources.'
+random_paper: 37
+rules:
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: HouseSigma API Rules
+  rule_count: 65
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 2
+  slug: housesigma-rules
 score:
-  band: emerging
-  composite: 19.7
+  band: thin
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 27.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.47
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 32.0
+    artifact_dirs: 35
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
-    contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 25.6
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 15.7
+    developer_ergonomics: 34.2
     discoverability: 64.3
-    operational_transparency: 2.6
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -238,20 +348,20 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.6
+  previous_composite: 28.5
   provenance:
     agentic_access: derived
     conformance: derived
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -260,21 +370,27 @@ score:
 screenshot: https://apis.io/screenshots/housesigma/housesigma-2026-08-07T170335.png
 security:
 - kind: authentication
-  name: Housesigma Authentication
+  name: HouseSigma Authentication
   slug: housesigma-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Housesigma Domain Security
+  name: HouseSigma Domain Security
   slug: housesigma-domain-security
   summary_line: TLSv1.3 · DMARC
-skill_count: 3
+skill_count: 4
 skills:
-- name: Embed a HouseSigma market-analysis post
+- name: blog-content
+  slug: housesigma-blog-content
+  url: https://artifacts.apis.io/housesigma/skills/housesigma-blog-content.md
+- name: embed-a-housesigma-market-analysis-post
   slug: housesigma-embed-market-analysis
-- name: Mirror the HouseSigma content catalog
+  url: https://artifacts.apis.io/housesigma/skills/housesigma-embed-market-analysis.md
+- name: mirror-the-housesigma-content-catalog
   slug: housesigma-mirror-content-catalog
-- name: Track HouseSigma Canadian housing-market commentary
+  url: https://artifacts.apis.io/housesigma/skills/housesigma-mirror-content-catalog.md
+- name: track-housesigma-canadian-housing-market-commentary
   slug: housesigma-track-market-commentary
+  url: https://artifacts.apis.io/housesigma/skills/housesigma-track-market-commentary.md
 slug: housesigma
 tags:
 - Real Estate

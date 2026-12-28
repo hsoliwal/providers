@@ -14,37 +14,49 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 272
-  human_in_the_loop: 28
+  human_in_the_loop: 23
   name: Unisson Agentic Access
   operation_count: 478
   slug: unisson-agentic-access
-  summary_line: 478 operations · 272 acting · 28 human-in-the-loop
+  summary_line: 478 operations · 272 acting · 23 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.unisson.ai
@@ -416,7 +428,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/unisson/capabilities/unisson-capability-edges.yml
-  title: ''
+  title: Unisson Business Capability Map
   type: CapabilityMap
   url: capabilities/unisson-capability-edges.yml
 - group: other
@@ -517,6 +529,26 @@ common:
   title: ''
   type: DataModel
   url: data-model/unisson-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/unisson/terms/unisson-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unisson-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unisson/privacy/unisson-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unisson-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unisson/compliance/unisson-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unisson-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/unisson/eligibility/unisson-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unisson-eligibility.yml
 created: '2026-07-17'
 description: Unisson (YC W26) builds AI agents that act as subject-matter experts for B2B software implementation and customer-facing teams. Its Runner agent executes complex deployment, onboarding, and administration tasks directly inside a product, while Explorer maintains an always up-to-date knowledge base of how the product works. Agents are reachable over Slack, Microsoft Teams, WhatsApp, email, and an embeddable widget, and the platform exposes a bearer-token REST API (api.unisson.ai) covering agents, runs, scheduled runs, skills, knowledge base, integrations, customers, meetings, and an external Runner API for triggering runs and receiving webhook callbacks from your own tools.
 layout: provider
@@ -524,14 +556,14 @@ modified: '2026-09-16'
 name: Unisson
 nav: Providers
 network: true
-overview: 'Unisson publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Evals API, Agent Integrations API, Agent Triggers API, and 42 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Customer Success, and B2B Software.
+overview: 'Unisson publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Agent Evals API, Agent Integrations API, Agent Triggers API, and 42 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Customer Success, and B2B Software.
 
 
   The Unisson catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Unisson''s developer surface includes authentication, support, and 20 more developer resources.'
-random_paper: 15
+  Unisson''s developer surface includes authentication, support, and 24 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -547,9 +579,26 @@ rules:
   slug: unisson-rules
 score:
   band: thin
-  composite: 38.8
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 35.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.57
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -557,13 +606,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 54.1
-    developer_ergonomics: 18.5
+    contract_quality: 55.9
+    developer_ergonomics: 18.0
     discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 38.8
+    operational_transparency: 7.1
+  previous_composite: 38.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -579,13 +628,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/unisson/unisson-2026-09-02T164911.png
 security:
 - kind: authentication
@@ -604,10 +653,13 @@ skill_count: 3
 skills:
 - name: Build a Unisson agent and run it
   slug: unisson-build-and-run-agent
+  url: https://artifacts.apis.io/unisson/skills/unisson-build-and-run-agent.md
 - name: Query the Unisson product knowledge base
   slug: unisson-query-knowledge-base
+  url: https://artifacts.apis.io/unisson/skills/unisson-query-knowledge-base.md
 - name: Trigger and monitor a Unisson agent run from your own tool
   slug: unisson-trigger-external-run
+  url: https://artifacts.apis.io/unisson/skills/unisson-trigger-external-run.md
 slug: unisson
 tags:
 - Company

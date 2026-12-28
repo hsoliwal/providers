@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -62,7 +74,7 @@ common:
   url: https://github.com/novalabsxyz
 - group: other
   href: https://artifacts.apis.io/nova-labs/grpc/nova-labs-iot-config.proto
-  title: ''
+  title: Helium gRPC/Protobuf service definitions
   type: Protobuf
   url: grpc/nova-labs-iot-config.proto
 - group: build
@@ -107,10 +119,21 @@ overview: 'Nova Labs is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   Nova Labs'' developer surface includes documentation, engineering blog, CLI, and 9 more developer resources.'
-random_paper: 11
+random_paper: 19
 score:
   band: emerging
-  composite: 16.7
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.63
+      facet: regulatory
+      mean: 20.4
+      score: 2.9
+      weight: 0.15
+    base: 20.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.13
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -122,19 +145,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 24.0
-    developer_ergonomics: 35.7
+    contract_quality: 28.6
+    developer_ergonomics: 37.2
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 16.7
+    operational_transparency: 4.8
+  previous_composite: 18.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 5.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

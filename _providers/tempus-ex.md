@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://feed.fusion.tempus-ex.com/v2/
@@ -164,14 +176,25 @@ overview: 'Tempus Ex is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Tempus Ex''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 16 more developer resources.'
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Tempus Ex Rate Limits
   slug: tempus-ex-rate-limits
 score:
   band: thin
-  composite: 34.4
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 35.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.81
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -183,11 +206,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 42.7
-    developer_ergonomics: 56.5
+    contract_quality: 47.9
+    developer_ergonomics: 55.2
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 34.4
+    operational_transparency: 26.2
+  previous_composite: 34.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -197,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -219,8 +242,10 @@ skill_count: 2
 skills:
 - name: Query football schedules, games and plays
   slug: tempus-ex-query-football-schedule-and-plays
+  url: https://artifacts.apis.io/tempus-ex/skills/tempus-ex-query-football-schedule-and-plays.md
 - name: Find, clip and thumbnail game video
   slug: tempus-ex-stream-and-clip-game-video
+  url: https://artifacts.apis.io/tempus-ex/skills/tempus-ex-stream-and-clip-game-video.md
 slug: tempus-ex
 tags:
 - Company

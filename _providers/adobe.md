@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
   - rate-limits
   - security
   - sandbox
@@ -21,38 +22,50 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: true
+    openapi_examples: verified
     operation_distinctiveness: mostly
-    pagination_ratio: paginated
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.9
-  scored_at: '2026-11-06'
+  score: 72.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 59
-  human_in_the_loop: 0
+- acting_count: 1930
+  human_in_the_loop: 21
   name: Adobe Agentic Access
-  operation_count: 96
+  operation_count: 3477
   slug: adobe-agentic-access
-  summary_line: 96 operations · 59 acting
-api_count: 4
+  summary_line: 3477 operations · 1930 acting · 21 human-in-the-loop
+api_count: 68
 apis:
 - description: Extract text, images, tables, and more from native and scanned PDFs into structured JSON using AI technology.
   name: Adobe PDF Extract API
@@ -87,544 +100,613 @@ apis:
 - description: Subscribe to and receive near real-time events from Adobe services for event-driven integrations.
   name: Adobe I/O Events API
   slug: adobe-io-events-api
-- description: Create, read, update, and delete content, assets, and forms in Adobe Experience Manager as a Cloud Service.
+- baseURL: https://{bucket}.adobeaemcloud.com
+  baseurl_source: declared
+  description: Create, read, update, and delete content, assets, and forms in Adobe Experience Manager as a Cloud Service.
   name: Adobe Experience Manager API
+  phrasing_intents:
+  - id: models/getModels
+    intent: List Content Fragment Models
+    question: Which Content Fragment Models are available to me?
+  - id: models/createModel
+    intent: Create Content Fragment Models
+    question: How do I create a Content Fragment Model?
+  - id: models/getModel
+    intent: Get a Content Fragment Model
+    question: What fields does a Content Fragment Model have?
+  - id: models/getModelHeaders
+    intent: Check a Content Fragment Model's headers
+    question: Does a Content Fragment Model still exist?
+  - id: models/updateModel
+    intent: Edit a Content Fragment Model
+    question: How do I edit a Content Fragment Model with a JSON Patch?
+  - id: models/deleteModel
+    intent: Delete a Content Fragment Model
+    question: How do I delete a Content Fragment Model?
+  - id: models/publish
+    intent: Publish Content Fragment Models
+    question: How do I publish Content Fragment Models?
+  - id: models/scheduledPublicationStatusMultipleModels
+    intent: Check scheduled publication status for several models
+    question: Which Content Fragment Models are scheduled to publish next across my sites?
+  phrasing_ops: 79
   slug: adobe-experience-manager-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Automatically add accessibility tags to PDF documents using AI.
+- description: Automatically add accessibility tags to PDF documents using AI.
   name: Adobe PDF Services Accessibility Auto-Tag API
-  phrasing_intents:
-  - id: autoTagPDF
-    intent: Auto-tag an uploaded PDF for accessibility
-    question: How do I make an uploaded PDF meet WCAG 2.0 and PDF/UA with automatic tags?
-  phrasing_ops: 1
   slug: adobe-accessibility-auto-tag-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Upload and manage assets (source files) for PDF operations.
+- description: Upload and manage assets (source files) for PDF operations.
   name: Adobe PDF Services Assets API
-  phrasing_intents:
-  - id: asset.uploadpresignedurl
-    intent: Get an upload URL for a new asset
-    question: How do I upload a PDF so PDF Services operations can use it?
-  - id: asset.get
-    intent: Get a download URL for an asset
-    question: Where can I download the content of an asset I stored?
-  - id: asset.delete
-    intent: Delete an asset from storage
-    question: Can I remove a stored asset from the cloud provider before it expires?
-  - id: asset.metadata
-    intent: Get the metadata of a stored asset
-    question: What metadata is kept for a temporary asset I uploaded?
-  - id: getAsset
-    intent: Get a download URI for an asset or job output
-    question: How do I download the result file from a finished PDF job?
-  - id: deleteAsset
-    intent: Delete a previously uploaded asset
-    question: Can I delete an asset I uploaded to the platform by its asset ID?
-  phrasing_ops: 6
   slug: adobe-assets-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Combine multiple PDF documents into a single PDF.
+- description: Combine multiple PDF documents into a single PDF.
   name: Adobe PDF Services Combine PDF API
-  phrasing_intents:
-  - id: pdfoperations.combinepdf
-    intent: Merge several PDFs into one
-    question: How do I merge several PDF files into a single document?
-  - id: pdfoperations.combinepdf.jobstatus
-    intent: Check the status of a PDF merge job
-    question: Is my PDF merge job finished yet?
-  phrasing_ops: 2
   slug: adobe-combine-pdf-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Reduce the file size of PDF documents while maintaining quality.
+- description: Reduce the file size of PDF documents while maintaining quality.
   name: Adobe PDF Services Compress PDF API
-  phrasing_intents:
-  - id: pdfoperations.compresspdf
-    intent: Shrink the file size of a PDF
-    question: Can I reduce the file size of a large PDF before emailing it?
-  - id: pdfoperations.compresspdf.jobstatus
-    intent: Check the status of a PDF compression job
-    question: Has my PDF compression job completed?
-  phrasing_ops: 2
   slug: adobe-compress-pdf-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Create PDF documents from supported file formats including Microsoft Office, images, and HTML.
+- description: Create PDF documents from supported file formats including Microsoft Office, images, and HTML.
   name: Adobe PDF Services Create PDF API
-  phrasing_intents:
-  - id: pdfoperations.createpdf
-    intent: Convert Office, Markdown or image files to PDF
-    question: How do I turn a Word, Excel or PowerPoint file into a PDF?
-  - id: pdfoperations.jobstatus
-    intent: Check the status of a create-PDF job
-    question: Is my Office-to-PDF conversion done?
-  phrasing_ops: 2
   slug: adobe-create-pdf-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Delete specific pages from a PDF document.
+- description: Delete specific pages from a PDF document.
   name: Adobe PDF Services Delete Pages API
-  phrasing_intents:
-  - id: deletePages
-    intent: Remove pages from a PDF
-    question: How do I remove specific pages from a PDF?
-  phrasing_ops: 1
   slug: adobe-delete-pages-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Generate PDF and Word documents from templates with dynamic JSON data.
+- description: Generate PDF and Word documents from templates with dynamic JSON data.
   name: Adobe PDF Services Document Generation API
-  phrasing_intents:
-  - id: pdfoperations.documentgeneration
-    intent: Generate documents from a Word template and JSON
-    question: How do I fill a Word template with JSON data to produce contracts or invoices?
-  - id: pdfoperations.documentgeneration.jobstatus
-    intent: Check the status of a document generation job
-    question: Is my templated document ready yet?
-  phrasing_ops: 2
   slug: adobe-document-generation-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Export (convert) PDF documents to other formats such as DOCX, PPTX, XLSX, images, and RTF.
+- description: Export (convert) PDF documents to other formats such as DOCX, PPTX, XLSX, images, and RTF.
   name: Adobe PDF Services Export PDF API
-  phrasing_intents:
-  - id: pdfoperations.exportpdf
-    intent: Export a PDF to Word, Excel, PowerPoint or RTF
-    question: Can I convert a PDF back into an editable Word document?
-  - id: pdfoperations.exportpdf.jobstatus
-    intent: Check the status of a PDF export job
-    question: Has my PDF to Word export finished?
-  phrasing_ops: 2
   slug: adobe-export-pdf-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Extract text, tables, and figures from PDF documents into structured JSON output.
+- description: Extract text, tables, and figures from PDF documents into structured JSON output.
   name: Adobe PDF Services Extract PDF API
-  phrasing_intents:
-  - id: pdfoperations.extractpdf
-    intent: Extract text, tables and figures from a PDF as JSON
-    question: How do I extract structured text with headings and paragraphs from a PDF?
-  - id: pdfoperations.extractpdf.jobstatus
-    intent: Check the status of a PDF extraction job
-    question: Has my PDF content extraction finished?
-  phrasing_ops: 2
   slug: adobe-extract-pdf-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Insert pages from one PDF into another.
+- description: Insert pages from one PDF into another.
   name: Adobe PDF Services Insert Pages API
-  phrasing_intents:
-  - id: insertPages
-    intent: Insert pages from other PDFs into a PDF
-    question: How do I insert pages from one PDF into another at a specific position?
-  phrasing_ops: 1
   slug: adobe-insert-pages-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Poll for the status and results of asynchronous PDF operations.
+- description: Poll for the status and results of asynchronous PDF operations.
   name: Adobe PDF Services Jobs API
-  phrasing_intents:
-  - id: getJobStatus
-    intent: Check the status of any PDF operation job
-    question: How do I poll whether an asynchronous PDF job is in progress, done or failed?
-  phrasing_ops: 1
   slug: adobe-jobs-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Optimize PDFs for fast web viewing (linearization).
+- description: Optimize PDFs for fast web viewing (linearization).
   name: Adobe PDF Services Linearize PDF API
-  phrasing_intents:
-  - id: pdfoperations.linearizepdf
-    intent: Make a PDF web-optimized (linearized)
-    question: How do I make a PDF load page by page in a browser?
-  - id: pdfoperations.linearizepdf.jobstatus
-    intent: Check the status of a linearize job
-    question: Is my web-optimized PDF done?
-  phrasing_ops: 2
   slug: adobe-linearize-pdf-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Apply optical character recognition to scanned PDFs to make text searchable and selectable.
+- description: Apply optical character recognition to scanned PDFs to make text searchable and selectable.
   name: Adobe PDF Services OCR API
-  phrasing_intents:
-  - id: pdfoperations.ocr
-    intent: Make a scanned PDF searchable with OCR
-    question: How do I make text in a scanned PDF searchable?
-  - id: pdfoperations.ocr.jobstatus
-    intent: Check the status of an OCR job
-    question: Has my OCR job finished?
-  phrasing_ops: 2
   slug: adobe-ocr-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Retrieve metadata and properties from PDF documents.
+- description: Retrieve metadata and properties from PDF documents.
   name: Adobe PDF Services PDF Properties API
-  phrasing_intents:
-  - id: pdfoperations.pdfproperties
-    intent: Get a PDF's page count, version and properties
-    question: How many pages does this PDF have and what PDF version is it?
-  - id: pdfoperations.pdfproperties.jobstatus
-    intent: Check the status of a PDF properties job
-    question: Is the PDF properties lookup finished?
-  phrasing_ops: 2
   slug: adobe-pdf-properties-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Add password protection and encryption to PDF documents.
+- description: Add password protection and encryption to PDF documents.
   name: Adobe PDF Services Protect PDF API
-  phrasing_intents:
-  - id: pdfoperations.protectpdf
-    intent: Password-protect a PDF and restrict permissions
-    question: How do I password-protect a PDF?
-  - id: pdfoperations.protectpdf.jobstatus
-    intent: Check the status of a PDF protection job
-    question: Is my password-protected PDF ready?
-  phrasing_ops: 2
   slug: adobe-protect-pdf-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Remove password protection from PDF documents.
+- description: Remove password protection from PDF documents.
   name: Adobe PDF Services Remove Protection API
-  phrasing_intents:
-  - id: pdfoperations.removeprotection
-    intent: Remove password protection from a PDF
-    question: How do I remove the password from a PDF I own?
-  - id: pdfoperations.removeprotection.jobstatus
-    intent: Check the status of a remove-protection job
-    question: Is my unlocked PDF ready?
-  phrasing_ops: 2
   slug: adobe-remove-protection-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Reorder pages within a PDF document.
+- description: Reorder pages within a PDF document.
   name: Adobe PDF Services Reorder Pages API
-  phrasing_intents:
-  - id: reorderPages
-    intent: Reorder the pages of a PDF
-    question: How do I rearrange the order of pages in a PDF?
-  phrasing_ops: 1
   slug: adobe-reorder-pages-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Replace pages in a PDF with pages from another PDF.
+- description: Replace pages in a PDF with pages from another PDF.
   name: Adobe PDF Services Replace Pages API
-  phrasing_intents:
-  - id: replacePages
-    intent: Replace pages in a PDF with pages from another
-    question: How do I swap out certain pages of a PDF with pages from another PDF?
-  phrasing_ops: 1
   slug: adobe-replace-pages-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Rotate pages within a PDF document.
+- description: Rotate pages within a PDF document.
   name: Adobe PDF Services Rotate Pages API
-  phrasing_intents:
-  - id: rotatePages
-    intent: Rotate pages in a PDF
-    question: How do I rotate specific pages of a PDF?
-  phrasing_ops: 1
   slug: adobe-rotate-pages-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Split a PDF document into multiple smaller PDFs.
+- description: Split a PDF document into multiple smaller PDFs.
   name: Adobe PDF Services Split PDF API
-  phrasing_intents:
-  - id: pdfoperations.splitpdf
-    intent: Split a PDF into several smaller PDFs
-    question: How do I split a large PDF into smaller files?
-  - id: pdfoperations.splitpdf.jobstatus
-    intent: Check the status of a PDF split job
-    question: Is my PDF split finished?
-  phrasing_ops: 2
   slug: adobe-split-pdf-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: The Composites API from Adobe — 1 operation(s) for composites.
+- description: The Composites API from Adobe — 1 operation(s) for composites.
   name: Adobe Composites API
-  phrasing_intents:
-  - id: v1/composites/compose
-    intent: Generate a composite image around a 3D object
-    question: How do I place a 3D product into an AI-generated scene from a text prompt?
-  phrasing_ops: 1
   slug: adobe-composites-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: The Export PDF Form Data API will retrieve the data from a PDF form and return it as a JSON file.
+- description: The Export PDF Form Data API will retrieve the data from a PDF form and return it as a JSON file.
   name: Adobe Export PDF Form Data API
-  phrasing_intents:
-  - id: pdfoperations.getformdata
-    intent: Read the filled-in data from a PDF form
-    question: How do I pull the values someone typed into a PDF form as JSON?
-  - id: pdfoperations.getformdata.jobstatus
-    intent: Check the status of a form data export job
-    question: Is the JSON from my PDF form export ready?
-  phrasing_ops: 2
   slug: adobe-export-pdf-form-data-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: 'Creates an access token using client id and client secret. Click <a href="https://developer.adobe.com/developer-console/docs/guides/authentication/ServerToServerAuthentication/IMS/">here</a> to refer '
+- description: 'Creates an access token using client id and client secret. Click <a href="https://developer.adobe.com/developer-console/docs/guides/authentication/ServerToServerAuthentication/IMS/">here</a> to refer '
   name: Adobe Generate Token API
-  phrasing_intents:
-  - id: authentication.generatetoken
-    intent: Get an access token for PDF Services
-    question: How do I get an access token to call PDF Services?
-  phrasing_ops: 1
   slug: adobe-generate-token-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Convert HTML Resources to a PDF File
+- description: Convert HTML Resources to a PDF File
   name: Adobe Html to PDF API
-  phrasing_intents:
-  - id: pdfoperations.htmltopdf
-    intent: Convert HTML or a web page URL to PDF
-    question: How do I turn a web page URL into a PDF?
-  - id: pdfoperations.htmltopdf.jobstatus
-    intent: Check the status of an HTML-to-PDF job
-    question: Is my HTML to PDF conversion done?
-  phrasing_ops: 2
   slug: adobe-html-to-pdf-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: The Import PDF Form Data API will take the form data provided as a JSON, insert it into the PDF form, and generate the resulting PDF.
+- description: The Import PDF Form Data API will take the form data provided as a JSON, insert it into the PDF form, and generate the resulting PDF.
   name: Adobe Import PDF Form Data API
-  phrasing_intents:
-  - id: pdfoperations.setformdata
-    intent: Fill a PDF form from JSON data
-    question: Can I fill in a PDF form automatically from JSON?
-  - id: pdfoperations.setformdata.jobstatus
-    intent: Check the status of a form fill job
-    question: Is my filled-in PDF form ready?
-  phrasing_ops: 2
   slug: adobe-import-pdf-form-data-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: App-facing APIs for Adobe CC Libraries.
+- description: App-facing APIs for Adobe CC Libraries.
   name: Adobe Library Service API
-  phrasing_intents:
-  - id: getLibraries
-    intent: List my Creative Cloud libraries
-    question: Which Creative Cloud Libraries do I have access to?
-  - id: createLibraries
-    intent: Create a new Creative Cloud library
-    question: How do I create a new Creative Cloud library through the API?
-  - id: getLibrary
-    intent: Get the details of one library
-    question: What details can I pull for a single library by its ID?
-  - id: headLibrary
-    intent: Check that a library exists
-    question: How can I check whether a library still exists without downloading its contents?
-  - id: deleteLibrary
-    intent: Delete a library
-    question: Can I permanently remove a whole Creative Cloud library?
-  - id: patchLibrary
-    intent: Run a batch of changes on one library
-    question: Can I apply several changes to a library in a single serial batch request?
-  - id: unArchiveLibraryElements
-    intent: Restore archived library elements
-    question: Can I bring back library elements I moved to the archive?
-  - id: deleteLibraryElements
-    intent: Permanently delete archived elements
-    question: How do I permanently purge several archived elements from a library at once?
-  phrasing_ops: 19
   slug: adobe-library-service-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: App-facing APIs specifically for Adobe CC Library Bookmarks.
+- description: App-facing APIs specifically for Adobe CC Library Bookmarks.
   name: Adobe Library Service - Bookmarks API
-  phrasing_intents:
-  - id: getBookmarks
-    intent: List my library bookmarks
-    question: Which libraries have I bookmarked?
-  - id: addLibraryBookmarks
-    intent: Bookmark one or more libraries
-    question: How do I bookmark a library so I can find it again?
-  - id: putLibraryBookmark
-    intent: Update an existing bookmark
-    question: Can I change a bookmark I already saved?
-  - id: removeLibraryBookmark
-    intent: Remove a library bookmark
-    question: How do I remove a library from my bookmarks?
-  phrasing_ops: 4
   slug: adobe-library-service-bookmarks-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: App-facing APIs specifically for Adobe CC Public Libraries.
+- description: App-facing APIs specifically for Adobe CC Public Libraries.
   name: Adobe Library Service - Public API
-  phrasing_intents:
-  - id: getPublicLibrary
-    intent: Get a publicly shared library
-    question: Can I read a library someone shared publicly with a link?
-  - id: headPublicLibrary
-    intent: Check that a public library exists
-    question: How can I check that a shared public library link still works?
-  - id: getPublicLibraryElements
-    intent: List elements of a public library
-    question: What elements are in a library that was shared publicly?
-  - id: getPublicLibraryElement
-    intent: Get one element from a public library
-    question: Can I fetch a single element from a publicly shared library?
-  phrasing_ops: 4
   slug: adobe-library-service-public-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Rotate and delete pages of a PDF File
+- description: Rotate and delete pages of a PDF File
   name: Adobe Page Manipulation API
-  phrasing_intents:
-  - id: pdfoperations.pagemanipulation
-    intent: Rotate and delete pages in one PDF job
-    question: Can I rotate some pages and delete others in a PDF in one request?
-  - id: pdfoperations.pagemanipulation.jobstatus
-    intent: Check the status of a page manipulation job
-    question: Is my combined rotate-and-delete page job done?
-  phrasing_ops: 2
   slug: adobe-page-manipulation-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Operation to create the tagged pdf and excel report for accessibility auto-tag use case.
+- description: Operation to create the tagged pdf and excel report for accessibility auto-tag use case.
   name: Adobe PDF Accessibility Auto-Tag API
-  phrasing_intents:
-  - id: pdfoperations.autotag
-    intent: Auto-tag a PDF for accessibility
-    question: How do I add accessibility tags to an untagged PDF automatically?
-  - id: pdfoperations.autotag.jobstatus
-    intent: Check the status of an auto-tag job
-    question: Is my accessibility auto-tagging finished?
-  phrasing_ops: 2
   slug: adobe-pdf-accessibility-auto-tag-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Accessibility Checker API will check PDF files to see if they meet the machine-verifiable requirements of PDF/UA and WCAG.
+- description: Accessibility Checker API will check PDF files to see if they meet the machine-verifiable requirements of PDF/UA and WCAG.
   name: Adobe PDF Accessibility Checker API
-  phrasing_intents:
-  - id: pdfoperations.accessibilitychecker
-    intent: Check a PDF against PDF/UA and WCAG
-    question: Does my PDF meet PDF/UA and WCAG accessibility requirements?
-  - id: pdfoperations.accessibilitychecker.jobstatus
-    intent: Check the status of an accessibility check job
-    question: Is my accessibility check report ready?
-  phrasing_ops: 2
   slug: adobe-pdf-accessibility-checker-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Create electronic seal on PDF documents like invoices, agreements etc using the digital certificate issued to the user by Trust Service Provider.
+- description: Create electronic seal on PDF documents like invoices, agreements etc using the digital certificate issued to the user by Trust Service Provider.
   name: Adobe PDF Electronic Seal API
-  phrasing_intents:
-  - id: pdfoperations.electronicseal
-    intent: Apply an electronic seal to a PDF
-    question: How do I apply an organization's electronic seal to a PDF?
-  - id: pdfoperations.electronicseal.jobstatus
-    intent: Check the status of an electronic seal job
-    question: Has my PDF sealing job finished?
-  phrasing_ops: 2
   slug: adobe-pdf-electronic-seal-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Convert a PDF File to image files
+- description: Convert a PDF File to image files
   name: Adobe PDF To Images API
-  phrasing_intents:
-  - id: pdfoperations.pdftoimages
-    intent: Convert PDF pages to images
-    question: How do I turn every page of a PDF into an image?
-  - id: pdfoperations.pdftoimages.jobstatus
-    intent: Check the status of a PDF-to-images job
-    question: Are my page images ready?
-  phrasing_ops: 2
   slug: adobe-pdf-to-images-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: Extract content from PDF documents and output it in a well-formatted LLM-friendly Markdown text, along with tables and figures
+- description: Extract content from PDF documents and output it in a well-formatted LLM-friendly Markdown text, along with tables and figures
   name: Adobe PDF To Markdown API
-  phrasing_intents:
-  - id: pdfoperations.pdftomarkdown
-    intent: Convert a PDF into Markdown
-    question: Can I convert a PDF into Markdown for an LLM pipeline?
-  - id: pdfoperations.pdftomarkdown.jobstatus
-    intent: Check the status of a PDF-to-Markdown job
-    question: Is my Markdown conversion finished?
-  phrasing_ops: 2
   slug: adobe-pdf-to-markdown-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: PDF Watermark API will add a watermark in PDF document.
+- description: PDF Watermark API will add a watermark in PDF document.
   name: Adobe PDF Watermark API
-  phrasing_intents:
-  - id: pdfoperations.addwatermark
-    intent: Add a watermark to a PDF
-    question: How do I stamp a watermark onto pages of a PDF?
-  - id: pdfoperations.addwatermark.jobstatus
-    intent: Check the status of a watermark job
-    question: Is my watermarked PDF ready?
-  phrasing_ops: 2
   slug: adobe-pdf-watermark-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: The Scenes API from Adobe — 5 operation(s) for scenes.
+- description: The Scenes API from Adobe — 5 operation(s) for scenes.
   name: Adobe Scenes API
-  phrasing_intents:
-  - id: v1/scenes/assemble
-    intent: Assemble a 3D scene from source files
-    question: How do I assemble several 3D models into one scene with Substance 3D?
-  - id: v1/scenes/convert
-    intent: Convert a 3D file to another format
-    question: Can I convert an FBX model into a different 3D format?
-  - id: v1/scenes/describe
-    intent: Describe the contents of a 3D scene
-    question: What is inside a 3D scene file, such as its meshes, materials and cameras?
-  - id: v1/scenes/render
-    intent: Render a 3D object to an image
-    question: How do I render a product image from a 3D model with a ground plane and auto framing?
-  - id: v1/scenes/render-basic
-    intent: Render a 3D object with the basic renderer
-    question: Is there a basic, lighter version of the 3D render call?
-  phrasing_ops: 5
   slug: adobe-scenes-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: The Spaces API from Adobe — 2 operation(s) for spaces.
+- description: The Spaces API from Adobe — 2 operation(s) for spaces.
   name: Adobe Spaces API
-  phrasing_intents:
-  - id: createSpace_v1
-    intent: Create a Space from 3D files (v1)
-    question: How do I upload 3D files into a Space with the original v1 endpoint?
-  - id: createSpace_v2
-    intent: Upload files to a new Space (v2)
-    question: Can I upload a whole folder tree of textures and models into a v2 space?
-  phrasing_ops: 2
   slug: adobe-spaces-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: The SpacesFrameIO API from Adobe — 1 operation(s) for spacesframeio.
+- description: The SpacesFrameIO API from Adobe — 1 operation(s) for spacesframeio.
   name: Adobe Spaces Frame IO API
-  phrasing_intents:
-  - id: createSpaceFromFrameIO_v2
-    intent: Create a Space from a frame.io folder
-    question: Can I pull a folder from frame.io into a Substance 3D space?
-  phrasing_ops: 1
   slug: adobe-spacesframeio-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: The SpacesNextFrameIO API from Adobe — 1 operation(s) for spacesnextframeio.
+- description: The SpacesNextFrameIO API from Adobe — 1 operation(s) for spacesnextframeio.
   name: Adobe Spaces Next Frame IO API
-  phrasing_intents:
-  - id: createSpaceFromNextFrameIO_v2
-    intent: Create a Space from a next.frame.io folder
-    question: Can I create a space from a folder on next.frame.io?
-  phrasing_ops: 1
   slug: adobe-spacesnextframeio-api
-- baseURL: https://pdf-services.adobe.io
-  baseurl_source: declared
-  description: The SpacesURL API from Adobe — 1 operation(s) for spacesurl.
+- description: The SpacesURL API from Adobe — 1 operation(s) for spacesurl.
   name: Adobe Spaces URL API
-  phrasing_intents:
-  - id: createSpaceURL_v2
-    intent: Create a Space from files at URLs
-    question: Can I build a Substance 3D space from files hosted at public URLs?
-  phrasing_ops: 1
   slug: adobe-spacesurl-api
+- description: 'API Spec for the Adobe Analytics - Reports & Analytics API Note: Adobe may add optional request and response members (name/value pairs) to existing API objects at any time and without notice or change'
+  name: Adobe Analytics 1.4 API
+  slug: adobe-analytics-1-4-api
+- description: This API allows access to Cloud Manager programs, pipelines, and environments by an authorized technical account created through the Adobe I/O Console. The base url for this API is https://cloudmanage
+  name: Adobe Cloud Manager API
+  slug: adobe-cloud-manager-api
+- description: 'Open API specification for Customer Journey Analytics APIs. Download the [CJA API Postman collection](https://github.com/AdobeDocs/analytics-cja-postman-collections) **Interactive API**: You can inter'
+  name: Adobe Customer Journey Analytics API
+  slug: adobe-customer-journey-analytics-api
+- description: Lightroom API Documentation, made available through [adobe.io](https://developer.adobe.com). API Change Logs are available [here](https://developer.adobe.com/lightroom/lightroom-api-docs/release-notes
+  name: Adobe Lightroom API
+  slug: adobe-lightroom-api
+- description: '{''$ref'': ''intro/redocly-intro.md''}'
+  name: Adobe Commerce Customer REST API
+  slug: adobe-commerce-customer-api
+- description: '{''$ref'': ''intro/redocly-intro.md''}'
+  name: Adobe Commerce Guest REST API
+  slug: adobe-commerce-guest-api
+- description: '{''$ref'': ''intro/accs-intro.md''}'
+  name: Adobe Commerce as a Cloud Service REST API
+  slug: adobe-commerce-cloud-service-api
+- description: Adobe Target Admin and Reporting APIs
+  name: Adobe Target Admin and Reporting API
+  slug: adobe-target-admin-api
+- description: Adobe Target Delivery API
+  name: Adobe Target Delivery API
+  slug: adobe-target-delivery-api
+- description: Models API
+  name: Adobe Target Models API
+  slug: adobe-target-models-api
+- description: Recommendations API are based on [REST](https://en.wikipedia.org/wiki/Representational_state_transfer). This describes the resources that make up the official Adobe Target Recommendations API. The res
+  name: Adobe Target Recommendations API
+  slug: adobe-target-recommendations-api
+- description: 'This is the comprehensive API reference for Adobe Firefly''s Photoshop API suite of services, including all available Photoshop endpoints, request formats, parameters, authentication requirements, and '
+  name: Adobe Photoshop API
+  slug: adobe-photoshop-api
+- description: Photoshop v2 API Server for Adobe Firefly Services.
+  name: Adobe Photoshop v2 API
+  slug: adobe-photoshop-v2-api
+- description: This is the API reference documentation for Firefly's Lightroom API.
+  name: Adobe Firefly Services Lightroom API
+  slug: adobe-firefly-lightroom-api
+- description: Express API to automate bulk creation, export renditions and various other use cases.
+  name: Adobe Express API
+  slug: adobe-express-api
+- description: Firefly Service's RESTful InDesign API offers resources to automate tedious, time-consuming design tasks through scalable cloud services, encouraging more personalization at scale, creative automation
+  name: Adobe InDesign API
+  slug: adobe-indesign-api
+- description: Marketo Engage Rest API
+  name: Adobe Marketo Engage Asset API
+  slug: adobe-marketo-asset-api
+- description: Marketo Engage Rest API
+  name: Adobe Marketo Engage User Management API
+  slug: adobe-marketo-user-management-api
+- description: Marketo Engage Rest API
+  name: Adobe Marketo Engage Identity API
+  slug: adobe-marketo-identity-api
+- description: High volume, low latency, highly available service designed to handle ingestion of large amounts of person and person-related data efficiently and with minimal delays. Data is ingested by submitting r
+  name: Adobe Marketo Engage Data Ingestion API
+  slug: adobe-marketo-data-ingestion-api
+- baseURL: https://{bucket}.adobeaemcloud.com
+  baseurl_source: declared
+  description: API definitions for asset management capabilities in AEM Assets. To configure a client to access to these APIs, visit the Adobe Developer Console and add the "AEM Assets Author API" card to your proje
+  name: Adobe Experience Manager Assets Author API
+  phrasing_intents:
+  - id: getAsset
+    intent: Get an asset's web-optimized binary
+    question: How do I download the web-optimized version of an asset?
+  - id: deleteAsset
+    intent: Delete an asset
+    question: How do I remove an asset from AEM Assets?
+  - id: searchAssets
+    intent: Search assets in the author environment
+    question: How do I find assets in the author environment by metadata?
+  - id: getJobStatus
+    intent: Check an asynchronous job's status
+    question: Has my long-running author job finished?
+  - id: headAssetMetadata
+    intent: Check an asset's metadata ETag
+    question: Is an asset's metadata cached, and how do I check?
+  - id: getAssetMetadata
+    intent: Get metadata extracted from an asset
+    question: What metadata has been derived and configured for an asset?
+  - id: patchAssetMetadata
+    intent: Update an asset's metadata
+    question: How do I fix the metadata on an asset?
+  - id: getAssetRelations
+    intent: List an asset's relations
+    question: Which assets are related to a given asset?
+  phrasing_ops: 21
+  slug: adobe-aem-assets-author-api
+- baseURL: https://{bucket}.adobeaemcloud.com
+  baseurl_source: declared
+  description: Dynamic Media with OpenAPI
+  name: Adobe Experience Manager Dynamic Media with OpenAPI
+  phrasing_intents:
+  - id: getAssetSeoFormat
+    intent: Deliver an image with SEO name and format
+    question: How do I serve an image with a SEO-friendly name and a specific format?
+  - id: getAsset
+    intent: Deliver a web-optimized image
+    question: What's the default web-optimized image of an asset?
+  - id: videoPlayerDelivery
+    intent: Deliver a video player container
+    question: How do I get the player HTML for a video asset?
+  - id: getAssetOriginal
+    intent: Deliver an asset's original upload
+    question: How do I download the asset exactly as it was uploaded?
+  - id: getAssetRendition
+    intent: Deliver a pre-generated asset rendition
+    question: How do I serve a pre-generated rendition of an asset?
+  - id: getAssetRenditions
+    intent: List an asset's renditions
+    question: What image renditions exist for a Dynamic Media asset?
+  - id: headAssetRenditions
+    intent: Check an asset's rendition list for changes
+    question: How do I check whether an asset's renditions have changed without downloading them?
+  - id: getAssetSmartCrops
+    intent: List an asset's smart crops
+    question: Which smart crops were generated for an asset?
+  phrasing_ops: 29
+  slug: adobe-aem-assets-delivery-api
+- baseURL: https://{bucket}.adobeaemcloud.com
+  baseurl_source: declared
+  description: API definitions for Content AI services. To configure a client to access these APIs, visit the Adobe Developer Console and add the "AEM Content AI" card to your project.
+  name: Adobe Experience Manager Content AI APIs
+  phrasing_intents:
+  - id: listContentSources
+    intent: List all content sources
+    question: Which AEM author, publish and custom content sources exist for my tenant?
+  - id: createAcquisitionContentSource
+    intent: Create an acquisition content source
+    question: How do I add a new acquisition-managed content source?
+  - id: listAcquisitionContentSources
+    intent: List acquisition content sources
+    question: What acquisition-managed content sources are set up for my tenant?
+  - id: getAcquisitionContentSource
+    intent: Get an acquisition content source
+    question: What configuration does one of my acquisition content sources have?
+  - id: updateAcquisitionContentSource
+    intent: Replace an acquisition content source
+    question: How do I fully replace an acquisition content source's configuration?
+  - id: patchAcquisitionContentSource
+    intent: Partially update an acquisition content source
+    question: Can I change the crawl schedule of a content source without replacing the whole configuration?
+  - id: triggerAcquisitionRun
+    intent: Trigger a manual acquisition run
+    question: How do I kick off a crawl run for an acquisition source right away?
+  - id: getLatestAcquisitionRun
+    intent: Check the latest acquisition run
+    question: Has my acquisition source run yet, and what did it return?
+  phrasing_ops: 11
+  slug: adobe-aem-content-ai-api
+- baseURL: https://{bucket}.adobeaemcloud.com
+  baseurl_source: declared
+  description: The AEM Content Fragments Delivery API provides callers with efficient endpoints to retrieve Content Fragments and their associated Models for building rich applications. Enabling the Content Fragment
+  name: Adobe Experience Manager AEM Content Fragment Delivery with OpenAPI
+  phrasing_intents:
+  - id: fragments/getFragments
+    intent: List all content fragments
+    question: Which content fragments exist in the content fragments collection?
+  - id: fragments/getFragment
+    intent: Get a content fragment
+    question: How do I fetch one content fragment by its ID?
+  - id: fragments/getFragmentByPath
+    intent: Get a content fragment by path
+    question: Can I fetch a content fragment using its path instead of its ID?
+  - id: fragments/getFragmentReferences
+    intent: List what references a content fragment
+    question: Which pages and fragments reference a given content fragment?
+  - id: fragments/getModel
+    intent: Get a content fragment's model
+    question: What model does a content fragment follow?
+  - id: fragments/getVariationsNamesForFragment
+    intent: List a content fragment's variation names
+    question: Which variation names exist for a content fragment?
+  - id: fragments/getFragmentVariations
+    intent: Get a variation of a content fragment
+    question: How do I fetch a specific variation of a content fragment?
+  - id: fragments/getFragmentVariationReferences
+    intent: List references to a fragment variation
+    question: Which pages are referencing a particular variation of a content fragment?
+  phrasing_ops: 14
+  slug: adobe-aem-content-fragments-delivery-api
+- baseURL: https://{bucket}.adobeaemcloud.com
+  baseurl_source: declared
+  description: API definitions for folder management capabilities in Adobe Experience Manager. To configure a client to access to these APIs, visit the Adobe Developer Console and add the "AEM Assets Author API" car
+  name: Adobe Experience Manager Folders API
+  phrasing_intents:
+  - id: getFoldersByPath
+    intent: List the contents of a folder
+    question: What files and folders are inside a given path?
+  - id: headFoldersByPath
+    intent: Check a folder's contents without fetching them
+    question: Can I check whether a folder exists and get its ETag without downloading its contents?
+  - id: createFolders
+    intent: Create new folders in a batch
+    question: How do I create several folders at once in AEM, including any missing parent folders?
+  - id: deleteFoldersByPath
+    intent: Delete folders by their paths
+    question: How do I delete a batch of folders by their paths?
+  - id: headFolderById
+    intent: Check a folder's contents without retrieving them
+    question: Can I verify a folder exists before fetching its contents?
+  - id: getFolderById
+    intent: List the contents of a folder by its ID
+    question: Which assets and subfolders sit inside a folder when I already know its ID?
+  - id: deleteFolder
+    intent: Delete a folder by its ID
+    question: How do I delete a single folder using its ID?
+  - id: getFolderJobStatus
+    intent: Check the status of a folder job
+    question: Is my folder creation or deletion job still running?
+  phrasing_ops: 9
+  slug: adobe-aem-folders-api
+- baseURL: https://{bucket}.adobeaemcloud.com
+  baseurl_source: declared
+  description: Forms API
+  name: Adobe Experience Manager Forms API
+  phrasing_intents:
+  - id: getFormList
+    intent: List forms available to me
+    question: Which adaptive forms can I access through the Forms API?
+  - id: getFormDefinition
+    intent: Get a form's definition
+    question: How do I fetch the JSON definition of an adaptive form?
+  - id: getFormDefinitionWithLocale
+    intent: Get a localized form definition
+    question: Can I retrieve the localized definition of a form for a specific locale?
+  - id: listForms
+    intent: List forms (legacy endpoint)
+    question: Is the older /af/listforms endpoint still supported?
+  - id: getForm
+    intent: Get a form definition (deprecated API)
+    question: Is the older form definition lookup still available, and what form ID does it take?
+  - id: getFormWithLocale
+    intent: Get a localized form definition (legacy)
+    question: Can I fetch a form's localized definition with the older /af endpoint?
+  - id: getFormData
+    intent: Get saved form data
+    question: Can I retrieve the data a user saved in a form draft?
+  - id: submitForm
+    intent: Submit an adaptive form
+    question: How do I submit a completed adaptive form?
+  phrasing_ops: 13
+  slug: adobe-aem-forms-api
+- baseURL: https://{bucket}.adobeaemcloud.com
+  baseurl_source: declared
+  description: Content Fragment Visualization Templates APIs
+  name: Adobe Experience Manager Content Fragment Visualization Templates APIs
+  phrasing_intents:
+  - id: createTemplate
+    intent: Create a template for a content fragment model
+    question: How do I create a new HTML template for a content fragment model?
+  - id: listTemplates
+    intent: List a content fragment model's templates
+    question: Which HTML templates are available for a content fragment model?
+  - id: getTemplate
+    intent: Get a content fragment model template
+    question: What HTML content does a model template contain?
+  - id: headTemplate
+    intent: Check a content fragment model template exists
+    question: Is a given template on a content fragment model still available?
+  - id: updateTemplate
+    intent: Replace a content fragment model template
+    question: How do I replace an existing template on a content fragment model?
+  - id: deleteTemplate
+    intent: Delete a content fragment model template
+    question: How do I permanently remove a template from a content fragment model?
+  - id: renderFragmentPreview
+    intent: Render a content fragment as HTML
+    question: How do I preview a content fragment rendered with a template?
+  - id: publishHtmlFragment
+    intent: Publish a rendered content fragment
+    question: How do I publish a rendered content fragment to the delivery tier?
+  phrasing_ops: 8
+  slug: adobe-aem-content-fragments-visualization-templates-api
+- baseURL: https://{bucket}.adobeaemcloud.com
+  baseurl_source: declared
+  description: This API supports AEM as a Cloud Service version 2026.01 or newer and AEM 6.5 LTS SP2 or newer
+  name: Adobe Experience Manager Launches for Content Fragments API
+  phrasing_intents:
+  - id: getLaunches
+    intent: List content fragment launches
+    question: Which content fragment launches have I created?
+  - id: createLaunch
+    intent: Create a content fragment launch
+    question: How do I bundle content fragments into a launch?
+  - id: deleteLaunch
+    intent: Delete a content fragment launch
+    question: How do I delete a launch I no longer need?
+  - id: getLaunch
+    intent: Get a content fragment launch
+    question: What sources and settings does a launch have?
+  - id: updateLaunchDetails
+    intent: Update a launch's title, description and settings
+    question: How do I rename a launch or change its description?
+  - id: get-launch-sources
+    intent: List the sources of a launch
+    question: Which content fragments are in a launch?
+  - id: editLaunch
+    intent: Add or remove sources from a launch
+    question: How do I add content fragments to an existing launch?
+  - id: performLaunchRebase
+    intent: Rebase a launch over production or another launch
+    question: How do I refresh a launch's sources from production?
+  phrasing_ops: 14
+  slug: adobe-aem-launches-api
+- baseURL: https://{bucket}.adobeaemcloud.com
+  baseurl_source: declared
+  description: Translation Management API
+  name: Adobe Experience Manager Translation Management API
+  phrasing_intents:
+  - id: createTranslationProject
+    intent: Create a translation project
+    question: How do I start a new translation project for a set of pages?
+  - id: getTranslationProject
+    intent: Get a translation project
+    question: What languages and TIF config does a translation project use?
+  - id: updateTranslationProject
+    intent: Update a translation project
+    question: How do I add a destination language to an existing translation project?
+  - id: deleteTranslationProject
+    intent: Delete a translation project
+    question: How do I delete a translation project?
+  - id: updateTranslationProjectContent
+    intent: Add or remove content from all jobs in a project
+    question: How do I add new pages to every target language job in a project?
+  - id: bulkTranslationJobExecution
+    intent: Start, complete, cancel or archive all translation jobs
+    question: How do I start translation on all target languages of a project at once?
+  - id: getTranslationJob
+    intent: Get a translation job
+    question: What is the status of a specific translation job?
+  - id: deleteTranslationJob
+    intent: Delete a translation job
+    question: How do I delete a translation job?
+  phrasing_ops: 16
+  slug: adobe-aem-translation-api
+- description: Access Control in Adobe Experience Platform allows organization administrators to assign roles and permissions for various Platform capabilities. The Access Control API provides a public endpoint to r
+  name: Adobe Experience Platform Access Control API
+  slug: adobe-aep-access-control-api
+- description: 'Use the Ad Hoc Activation API to activate audiences on-demand to batch file-based destinations in Adobe Experience Platform, without waiting for the next scheduled export. - **Related documentation**:'
+  name: Adobe Experience Platform Ad Hoc Activation API
+  slug: adobe-aep-ad-hoc-activation-api
+- description: Adobe Experience Platform allows you to audit user activity for various services and capabilities in the form of audit logs. Each action recorded in a log contains metadata that indicates the action t
+  name: Adobe Experience Platform Audit Query API
+  slug: adobe-aep-audit-query-api
+- description: Batch ingestion allows you to ingest data into Adobe Experience Platform as batch files. Batches are units of data that consist of one or more files to be ingested as a single unit. Once ingested, bat
+  name: Adobe Experience Platform Batch Ingestion API
+  slug: adobe-aep-batch-ingestion-api
+- description: 'Data Access supports limited data egress from Adobe Experience Platform for very particular synchronous use cases. This API has a 60-second response time limit. For large data exports or regular data '
+  name: Adobe Experience Platform Data Access API
+  slug: adobe-aep-data-access-api
+- description: Use the Adobe Experience Platform Data Distiller Authorization API to manage IP-based access restrictions for Query Service by controlling which IP addresses are allowed. With this tool, you can confi
+  name: Adobe Experience Platform Data Distiller Authorization API
+  slug: adobe-aep-data-distiller-auth-api
+- description: 'Use the Data Hygiene REST API to schedule expiration dates for datasets or delete stored customer personal data in Experience Platform. - **Related documentation**: - [Advanced Data Lifecycle Manageme'
+  name: Adobe Experience Platform Data Hygiene API
+  slug: adobe-aep-data-hygiene-api
+- description: Data Prep allows data engineers to map, transform, and validate data to and from Experience Data Model (XDM). Use the Data Prep API to programmatically create mapping sets and functions, and transform
+  name: Adobe Experience Platform Data Prep API
+  slug: adobe-aep-data-prep-api
+- description: Use the several endpoints provided by The Dataset Service API to manage data usage labels for existing datasets within the Data Lake. Data usage labels are part of Adobe Experience Platform Data Gover
+  name: Adobe Experience Platform Dataset Service API
+  slug: adobe-aep-dataset-service-api
+- description: Adobe Experience Platform Destination SDK (also referred to as the *Destination Authoring API*) is a suite of configuration APIs that allow you to configure destination integration patterns for Experi
+  name: Adobe Experience Platform Destination Authoring API
+  slug: adobe-aep-destination-authoring-api
+- description: Use the Adobe Experience Platform Flow Service API to connect and activate data to various destinations within and outside of Adobe Experience Platform. This API reference is centered on exporting dat
+  name: Adobe Experience Platform Flow Service API - Destinations
+  slug: adobe-aep-destinations-api
+- description: Adobe Experience Platform allows data to be ingested from external sources while providing you with the ability to structure, label, and enhance incoming data using Platform services. You can ingest d
+  name: Adobe Experience Platform Flow Service API - Sources
+  slug: adobe-aep-flow-service-api
+- description: Delivering relevant digital experiences requires having a complete understanding of your customer. This is made more difficult when your customer data is fragmented across disparate systems, causing e
+  name: Adobe Experience Platform Identity Service API
+  slug: adobe-aep-identity-service-api
+- description: 'Use the MTLS Service API to securely retrieve public certificates for your Adobe applications. - **Related documentation**: - [MTLS Service API overview](https://experienceleague.adobe.com/en/docs/exp'
+  name: Adobe Experience Platform MTLS Service API
+  slug: adobe-aep-mtls-service-api
+- description: 'Use the Observability Insights API to programmatically retrieve and monitor metric data for various Adobe Experience Platform features. * **Related documentation**: * [Observability Insights documenta'
+  name: Adobe Experience Platform Observability Insights API
+  slug: adobe-aep-observability-insights-api
+- description: Adobe Experience Platform Data Governance simplifies and streamlines the process of categorizing data and creating data usage policies. Once data labels have been applied and data usage policies are i
+  name: Adobe Experience Platform Policy Service API
+  slug: adobe-aep-policy-service-api
+- description: Adobe Experience Platform Privacy Service provides a common, centralized facilitation of access/delete requests and opt-out-of-sale requests for private data on Adobe Experience Cloud applications. Th
+  name: Adobe Experience Platform Privacy Service API
+  slug: adobe-aep-privacy-service-api
+- description: Use Real-time Customer Profile to drive coordinated, consistent and relevant experiences for your customers no matter where or when they interact with your brand. Profile provides a holistic view of e
+  name: Adobe Experience Platform Real-time Customer Profile API
+  slug: adobe-aep-profile-api
+- description: Use the Adobe Experience Platform Query Service API to query Platform data with standard SQL. With this serverless tool, you can join any datasets in the [Experience Platform Data Lake](https://experi
+  name: Adobe Experience Platform Query Service API
+  slug: adobe-aep-query-service-api
+- description: 'Use the Reactor API to programmatically manage resources and develop tag extensions in Adobe Experience Platform. **Related documentation**: * [Tags overview and UI documentation](https://adobe.com/go'
+  name: Adobe Experience Platform Reactor API
+  slug: adobe-aep-reactor-api
+- description: 'Use the Real-Time CDP Collaboration API to integrate external applications with Real-Time CDP Collaboration. - **Related documentation**: - [Real-Time CDP Collaboration documentation](https://experien'
+  name: Adobe Experience Platform Real-Time CDP Collaboration API
+  slug: adobe-aep-rtcdp-collaboration-api
+- description: Adobe Experience Platform provides virtual sandbox environments which provide isolation and access control for Platform integrations. Use sandboxes for application lifecycle management, project manage
+  name: Adobe Experience Platform Sandbox API
+  slug: adobe-aep-sandbox-api
+- description: Use the Schema Registry API to access the Schema Library within Adobe Experience Platform. The registry provides a user interface and RESTful API from which all available library resources are accessi
+  name: Adobe Experience Platform Schema Registry API
+  slug: adobe-aep-schema-registry-api
+- description: Adobe Experience Platform Segmentation Service provides a user interface and RESTful API that allows you to create audiences through segment definitions or other sources from your Real-Time Customer P
+  name: Adobe Experience Platform Segmentation Service API
+  slug: adobe-aep-segmentation-api
+- description: Sensei Machine Learning API provides a mechanism for data scientists to organize and manage ML services from algorithm onboarding through experimentation and to service deployment. Related documentati
+  name: Adobe Experience Platform Sensei Machine Learning API
+  slug: adobe-aep-sensei-machine-learning-api
+- description: 'Streaming ingestion allows you to send data from client and server-side devices to Experience Platform in real time. Platform supports the use of data inlets to stream incoming experience data, which '
+  name: Adobe Experience Platform Streaming Ingestion API
+  slug: adobe-aep-streaming-ingestion-api
+- description: 'Use the Unified Tags API to create folders, tags, and tag categories, which let you better organize your business objects. - **Related documentation**: - [Unified Tags documentation](https://experienc'
+  name: Adobe Experience Platform Unified Tags API
+  slug: adobe-aep-unified-tags-api
+- description: The Adobe Fonts API (formerly Typekit API) provides programmatic access to Adobe's font library for web and application integration. The API supports querying font family information and variations, c
+  name: Adobe Fonts API
+  slug: fonts-api
+- description: Upload and manage document assets.
+  name: Adobe Creative Cloud Assets API
+  slug: adobe-creative-cloud-assets-api
+- description: Operations on library elements (assets).
+  name: Adobe Creative Cloud Elements API
+  slug: adobe-creative-cloud-elements-api
+- description: Extract content from PDF documents.
+  name: Adobe Creative Cloud Extraction API
+  slug: adobe-creative-cloud-extraction-api
+- description: Generative fill, expand, and editing operations.
+  name: Adobe Creative Cloud Image Editing API
+  slug: adobe-creative-cloud-image-editing-api
+- description: Text-to-image and image generation operations.
+  name: Adobe Creative Cloud Image Generation API
+  slug: adobe-creative-cloud-image-generation-api
+- description: Operations on Creative Cloud Libraries.
+  name: Adobe Creative Cloud Libraries API
+  slug: adobe-creative-cloud-libraries-api
+- description: Asset licensing and download operations.
+  name: Adobe Creative Cloud Licensing API
+  slug: adobe-creative-cloud-licensing-api
+- description: Member profile and license history operations.
+  name: Adobe Creative Cloud Member API
+  slug: adobe-creative-cloud-member-api
+- description: Create, convert, and manipulate PDF documents.
+  name: Adobe Creative Cloud PDF Operations API
+  slug: adobe-creative-cloud-pdf-operations-api
+- description: Asset search and discovery operations.
+  name: Adobe Creative Cloud Search API
+  slug: adobe-creative-cloud-search-api
+- description: Upload and utility operations.
+  name: Adobe Creative Cloud Utilities API
+  slug: adobe-creative-cloud-utilities-api
 arazzos:
 - description: Upload a PDF, auto-tag it for accessibility, poll the job, and fetch the tagged result.
   name: Adobe Auto-tag a PDF For Accessibility
@@ -671,7 +753,7 @@ arazzos:
 - description: Upload a PDF, split it by page count into multiple files, poll the job, and fetch the result.
   name: Adobe Split a PDF
   slug: adobe-split-pdf-workflow
-artifact_total: 311
+artifact_total: 503
 asyncapis:
 - description: ''
   name: Adobe Pdf Services Webhooks
@@ -744,6 +826,40 @@ collections:
   name: Adobe PDF Services Split PDF API
   slug: open-adobe-split-pdf-api
 common:
+- group: start
+  href: https://artifacts.apis.io/adobe/well-known/adobe-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-23)
+  type: APIOnboarding
+  url: well-known/adobe-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 4 operations, 2026-12-23)
+  type: Certification
+  url: https://artifacts.apis.io/adobe/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/adobe/json-ld/adobe-agent-onboarding-howto.jsonld
+  title: 'HowTo: extract text and tables from a PDF with Adobe PDF Services as an AI agent'
+  type: JSONLD
+  url: json-ld/adobe-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/adobe/json-ld/adobe-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Adobe PDF Services'
+  type: JSONLD
+  url: json-ld/adobe-agent-onboarding-faq.jsonld
+- group: agent
+  href: https://artifacts.apis.io/adobe/skills/adobe-pdf-extract-text-and-tables.md
+  title: 'Skill: extract text and tables from a PDF with Adobe PDF Services'
+  type: AgentSkill
+  url: skills/adobe-pdf-extract-text-and-tables.md
+- group: other
+  href: https://artifacts.apis.io/adobe/capabilities/adobe-capability-edges.yml
+  title: Adobe Business Capability Map
+  type: CapabilityMap
+  url: capabilities/adobe-capability-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/adobe/scopes/adobe-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/adobe-scopes.yml
 - group: build
   href: https://artifacts.apis.io/adobe/integrations/adobe-integration-edges.yml
   title: ''
@@ -790,7 +906,7 @@ common:
   url: packages/adobe-packages.yml
 - group: build
   href: https://artifacts.apis.io/adobe/packages/adobe-packages.yml
-  title: ''
+  title: Adobe first-party client libraries (Node, Python, Java, .NET, App Builder, Express)
   type: SDKs
   url: packages/adobe-packages.yml
 - group: agent
@@ -800,12 +916,12 @@ common:
   url: well-known/adobe-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/adobe/well-known/adobe-security.txt
-  title: ''
+  title: Adobe Experience League llms.txt (v1.8)
   type: SecurityTxt
   url: well-known/adobe-security.txt
 - group: agent
   href: https://artifacts.apis.io/adobe/mcp/adobe-mcp.yml
-  title: ''
+  title: Adobe MCP servers (AEM, Analytics, CJA, Creative Cloud, Express)
   type: MCPServer
   url: mcp/adobe-mcp.yml
 - group: build
@@ -815,7 +931,7 @@ common:
   url: mcp/adobe-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/adobe/skills/_index.yml
-  title: ''
+  title: Adobe Skills for AI Coding Agents (160 published skills)
   type: AgentSkill
   url: skills/_index.yml
 - group: design
@@ -824,7 +940,7 @@ common:
   type: Conformance
   url: conformance/adobe-conformance.yml
 - group: auth
-  title: ''
+  title: Adobe compliance certifications (SOC 2, ISO 27001/27017/27018, PCI DSS, HIPAA, FedRAMP)
   type: Compliance
   url: https://www.adobe.com/trust/compliance/compliance-list.html
 - group: auth
@@ -833,7 +949,7 @@ common:
   type: TrustCenter
   url: security/adobe-trust-center.yml
 - group: auth
-  title: ''
+  title: Adobe vulnerability disclosure policy
   type: Security
   url: https://helpx.adobe.com/security.html/security/policy.ug.html
 - group: design
@@ -847,7 +963,7 @@ common:
   type: Lifecycle
   url: lifecycle/adobe-lifecycle.yml
 - group: operate
-  title: ''
+  title: Adobe PDF Services version and support policy (12-month deprecation notice)
   type: Deprecation
   url: https://developer.adobe.com/document-services/docs/overview/pdf-services-api/policies/
 - group: design
@@ -867,7 +983,7 @@ common:
   url: overlays/adobe-pdf-services-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/adobe/asyncapi/adobe-pdf-services-webhooks.yml
-  title: ''
+  title: Adobe PDF Services callback notifiers + Adobe I/O Events
   type: Webhooks
   url: asyncapi/adobe-pdf-services-webhooks.yml
 - group: start
@@ -877,17 +993,17 @@ common:
   url: sandbox/adobe-sandbox.yml
 - group: operate
   href: https://artifacts.apis.io/adobe/changelog/adobe-changelog.yml
-  title: ''
+  title: Adobe PDF Services release notes
   type: ChangeLog
   url: changelog/adobe-changelog.yml
 - group: build
   href: https://artifacts.apis.io/adobe/cli/adobe-cli.yml
-  title: ''
+  title: Adobe I/O Extensible CLI (aio) and AEM CLI
   type: CLI
   url: cli/adobe-cli.yml
 - group: design
   href: https://artifacts.apis.io/adobe/components/adobe-components.yml
-  title: ''
+  title: PDF Embed, React Spectrum, Spectrum Web Components, Express Add-on SDK
   type: Components
   url: components/adobe-components.yml
 - group: commercial
@@ -897,7 +1013,7 @@ common:
   url: plans/adobe-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/adobe/rate-limits/adobe-rate-limits.yml
-  title: ''
+  title: Adobe PDF Services published rate limits and usage limits
   type: RateLimits
   url: rate-limits/adobe-rate-limits.yml
 - group: commercial
@@ -907,17 +1023,17 @@ common:
   url: finops/adobe-finops.yml
 - group: docs
   href: https://artifacts.apis.io/adobe/openapi/_original/adobe-pdf-services-api-openapi-official.json
-  title: ''
+  title: Adobe PDF Services API (official, 49 operations)
   type: OpenAPI
   url: openapi/_original/adobe-pdf-services-api-openapi-official.json
 - group: docs
   href: https://artifacts.apis.io/adobe/openapi/_original/adobe-substance-3d-api-openapi.yml
-  title: ''
+  title: Adobe Substance 3D API - Firefly Services (official)
   type: OpenAPI
   url: openapi/_original/adobe-substance-3d-api-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/adobe/openapi/_original/adobe-cc-libraries-api-openapi.json
-  title: ''
+  title: Adobe Creative Cloud Libraries API (official, Swagger 2.0)
   type: OpenAPI
   url: openapi/_original/adobe-cc-libraries-api-openapi.json
 - group: agent
@@ -943,80 +1059,80 @@ common:
 - group: build
   title: ''
   type: PostmanWorkspace
-  url: https://www.postman.com/kinlaneapi/adobe/overview
+  url: https://www.postman.com/adobe
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-auto-tag-pdf-workflow.yml
-  title: ''
+  title: Adobe Auto-tag a PDF For Accessibility
   type: Arazzo
   url: arazzo/adobe-auto-tag-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-combine-pdfs-workflow.yml
-  title: ''
+  title: Adobe Combine Two PDFs Into One
   type: Arazzo
   url: arazzo/adobe-combine-pdfs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-compress-pdf-workflow.yml
-  title: ''
+  title: Adobe Compress a PDF
   type: Arazzo
   url: arazzo/adobe-compress-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-create-pdf-workflow.yml
-  title: ''
+  title: Adobe Create PDF From Source File
   type: Arazzo
   url: arazzo/adobe-create-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-delete-pages-workflow.yml
-  title: ''
+  title: Adobe Delete Pages From a PDF
   type: Arazzo
   url: arazzo/adobe-delete-pages-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-download-and-cleanup-asset-workflow.yml
-  title: ''
+  title: Adobe Download Then Clean Up an Asset
   type: Arazzo
   url: arazzo/adobe-download-and-cleanup-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-export-pdf-workflow.yml
-  title: ''
+  title: Adobe Export PDF To Another Format
   type: Arazzo
   url: arazzo/adobe-export-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-extract-pdf-workflow.yml
-  title: ''
+  title: Adobe Extract Content From a PDF
   type: Arazzo
   url: arazzo/adobe-extract-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-generate-document-workflow.yml
-  title: ''
+  title: Adobe Generate a Document From a Template
   type: Arazzo
   url: arazzo/adobe-generate-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-inspect-pdf-properties-workflow.yml
-  title: ''
+  title: Adobe Inspect PDF Properties
   type: Arazzo
   url: arazzo/adobe-inspect-pdf-properties-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-ocr-pdf-workflow.yml
-  title: ''
+  title: Adobe OCR a Scanned PDF
   type: Arazzo
   url: arazzo/adobe-ocr-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-protect-pdf-workflow.yml
-  title: ''
+  title: Adobe Protect a PDF With a Password
   type: Arazzo
   url: arazzo/adobe-protect-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-remove-protection-workflow.yml
-  title: ''
+  title: Adobe Remove Protection From a PDF
   type: Arazzo
   url: arazzo/adobe-remove-protection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-rotate-pages-workflow.yml
-  title: ''
+  title: Adobe Rotate Pages In a PDF
   type: Arazzo
   url: arazzo/adobe-rotate-pages-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-split-pdf-workflow.yml
-  title: ''
+  title: Adobe Split a PDF
   type: Arazzo
   url: arazzo/adobe-split-pdf-workflow.yml
 - group: company
@@ -1032,21 +1148,21 @@ common:
   type: DeveloperPortal
   url: https://developer.adobe.com/
 - group: docs
-  title: ''
+  title: Adobe Developer API catalog
   type: Documentation
   url: https://developer.adobe.com/apis/
 - group: docs
-  title: ''
+  title: Adobe PDF Services API reference
   type: APIReference
   url: https://developer.adobe.com/document-services/docs/apis/
 - group: commercial
-  title: ''
+  title: Adobe Document Services API pricing
   type: Pricing
   url: https://developer.adobe.com/document-services/pricing/main/
 - group: build
   title: ''
   type: Postman
-  url: https://www.postman.com/kinlaneapi/adobe/overview
+  url: https://www.postman.com/adobe
 - group: start
   title: ''
   type: Console
@@ -1121,17 +1237,98 @@ common:
   type: Vocabulary
   url: vocabulary/adobe-vocabulary.yaml
 - group: agent
-  title: ''
+  title: Adobe Express Developer MCP Server (local stdio)
   type: MCPServer
   url: https://developer.adobe.com/express/add-ons/docs/guides/getting-started/local-development/mcp-server
 - group: operate
-  title: ''
+  title: Adobe PDF Services licensing and usage limits
   type: RateLimits
   url: https://developer.adobe.com/document-services/docs/overview/limits/
 - group: operate
-  title: ''
+  title: Adobe Firefly API changelog
   type: ChangeLog
-  url: https://developer.adobe.com/firefly-services/docs/firefly-api/
+  url: https://developer.adobe.com/firefly-services/docs/firefly-api/getting-started/changelog/
+- group: operate
+  href: https://artifacts.apis.io/adobe/deprecation/adobe-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/adobe-deprecation-policy.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/adobe
+- group: start
+  title: ''
+  type: Portal
+  url: https://developer.adobe.com/photoshop/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.adobe.com/firefly-services/docs/photoshop/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.adobe.com/photoshop/uxp/2022/
+- group: start
+  title: ''
+  type: Portal
+  url: https://developer.adobe.com/developer-console/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.adobe.com/firefly-services/docs/photoshop/api/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.adobe.com/firefly-services/docs/guides/sdks/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.adobe.com/products/photoshop.html
+- group: start
+  title: ''
+  type: Portal
+  url: https://developer.adobe.com/creative-cloud/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.adobe.com/creativecloud.html
+- group: company
+  title: ''
+  type: Blog
+  url: https://medium.com/adobetech
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Adobe-CEP
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.adobe.com/adobe-status/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/adobe/commerce-upgrade-toolkit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/adobe/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/adobe/ai-repo-harness-guide
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/adobe/adobe-commerce-partnerships-ai-kit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/adobe/adobe-retail-partnerships-ai-kit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/adobe/aio-cli-plugin-ffcpe
 created: '2024-01-01'
 description: Adobe provides APIs and developer resources for its creative, document, and experience cloud platforms. Developers can integrate with PDF services, Creative Cloud, generative AI (Firefly), analytics, e-commerce, e-signatures, and many other Adobe products and services.
 examples:
@@ -1305,6 +1502,12 @@ integrations:
 - Google Analytics and Tag Manager
 - Slack and Microsoft Teams notifications
 json_schemas:
+- name: ABActivity
+  property_count: 24
+  slug: adobe-abactivity
+- name: ABTActivity
+  property_count: 23
+  slug: adobe-abtactivity
 - name: External
   property_count: 4
   slug: adobe-accessibility-checker-external
@@ -1314,6 +1517,12 @@ json_schemas:
 - name: AccessibilityCheckerJobStatus
   property_count: 0
   slug: adobe-accessibility-checker-job-status
+- name: AcquisitionRun
+  property_count: 11
+  slug: adobe-acquisition-run
+- name: ActionsRequest
+  property_count: 3
+  slug: adobe-actions-request
 - name: External
   property_count: 4
   slug: adobe-add-watermark-external
@@ -1323,6 +1532,36 @@ json_schemas:
 - name: AddWatermarkJobStatus
   property_count: 0
   slug: adobe-add-watermark-job-status
+- name: AgreementCreationInfo
+  property_count: 44
+  slug: adobe-agreement-creation-info
+- name: AgreementInfo
+  property_count: 44
+  slug: adobe-agreement-info
+- name: albumPayload
+  property_count: 6
+  slug: adobe-album-payload
+- name: AnalyticsDateRange
+  property_count: 11
+  slug: adobe-analytics-date-range
+- name: AnalyticsProject
+  property_count: 15
+  slug: adobe-analytics-project
+- name: ApplyAutoToneRequest
+  property_count: 2
+  slug: adobe-apply-auto-tone-request
+- name: ApplyEditsRequest
+  property_count: 3
+  slug: adobe-apply-edits-request
+- name: ApplyPresetFromXmpContentRequest
+  property_count: 3
+  slug: adobe-apply-preset-from-xmp-content-request
+- name: ApplyPresetRequest
+  property_count: 2
+  slug: adobe-apply-preset-request
+- name: ArchiveStatus
+  property_count: 6
+  slug: adobe-archive-status
 - name: AssetDownloadResponse
   property_count: 2
   slug: adobe-assetdownloadresponse
@@ -1335,6 +1574,18 @@ json_schemas:
 - name: AssetUploadResponse
   property_count: 2
   slug: adobe-assetuploadresponse
+- name: Audience
+  property_count: 12
+  slug: adobe-audience
+- name: AutoAllocateActivity
+  property_count: 25
+  slug: adobe-auto-allocate-activity
+- name: AutoCropRequest
+  property_count: 6
+  slug: adobe-auto-crop-request
+- name: AutoStraightenImageRequest
+  property_count: 3
+  slug: adobe-auto-straighten-image-request
 - name: External
   property_count: 4
   slug: adobe-auto-tag-pdfexternal
@@ -1344,21 +1595,144 @@ json_schemas:
 - name: AutoTagPDFJobStatus
   property_count: 0
   slug: adobe-auto-tag-pdfjob-status
+- name: AutoTargetActivity
+  property_count: 23
+  slug: adobe-auto-target-activity
 - name: AutoTagRequest
   property_count: 3
   slug: adobe-autotagrequest
+- name: batchPatchRequest
+  property_count: 14
+  slug: adobe-batch-patch-request
+- name: batchRequest
+  property_count: 14
+  slug: adobe-batch-request
+- name: batchResponse
+  property_count: 22
+  slug: adobe-batch-response
+- name: BlockedFeaturesDTO
+  property_count: 2
+  slug: adobe-blocked-features-dto
+- name: BlockedFeatures
+  property_count: 2
+  slug: adobe-blocked-features
 - name: BookmarksPayload
   property_count: 1
   slug: adobe-bookmarks-payload
+- name: calculatedMetricsSaveRequestData
+  property_count: 12
+  slug: adobe-calculated-metrics-save-request-data
+- name: Callback
+  property_count: 9
+  slug: adobe-callback
+- name: classificationsCreateExportRequestData
+  property_count: 13
+  slug: adobe-classifications-create-export-request-data
+- name: ClientFeaturesDTO
+  property_count: 1
+  slug: adobe-client-features-dto
+- name: ClientSelfServiceSettings
+  property_count: 15
+  slug: adobe-client-self-service-settings
+- name: CollectionJobStatus
+  property_count: 6
+  slug: adobe-collection-job-status
 - name: CombinePDFRequest
   property_count: 1
   slug: adobe-combinepdfrequest
 - name: CompressPDFRequest
   property_count: 2
   slug: adobe-compresspdfrequest
+- name: Connection
+  property_count: 22
+  slug: adobe-connection
+- name: ContentFragmentListResult
+  property_count: 2
+  slug: adobe-content-fragment-list-result
+- name: ContentFragmentModelListResult
+  property_count: 2
+  slug: adobe-content-fragment-model-list-result
+- name: ContentFragmentModel
+  property_count: 17
+  slug: adobe-content-fragment-model
+- name: ContentFragmentPublishRequest
+  property_count: 8
+  slug: adobe-content-fragment-publish-request
+- name: ContentFragmentReferences
+  property_count: 3
+  slug: adobe-content-fragment-references
+- name: ContentFragment
+  property_count: 20
+  slug: adobe-content-fragment
+- name: ContentFragmentTreeResult
+  property_count: 2
+  slug: adobe-content-fragment-tree-result
+- name: ContentFragmentVariation
+  property_count: 11
+  slug: adobe-content-fragment-variation
+- name: ContentSourceSearchRequest
+  property_count: 5
+  slug: adobe-content-source-search-request
+- name: ContentSourceSearchResponse
+  property_count: 4
+  slug: adobe-content-source-search-response
+- name: CreateAcquisitionContentSourceRequest
+  property_count: 3
+  slug: adobe-create-acquisition-content-source-request
+- name: CreateArchiveRequest
+  property_count: 4
+  slug: adobe-create-archive-request
+- name: CreateArtboardRequest
+  property_count: 3
+  slug: adobe-create-artboard-request
+- name: CreateCompositeRequest
+  property_count: 4
+  slug: adobe-create-composite-request
+- name: CreateFoldersCommandResult
+  property_count: 6
+  slug: adobe-create-folders-command-result
+- name: CreateRenditionRequest
+  property_count: 3
+  slug: adobe-create-rendition-request
+- name: CreateVariationRequest
+  property_count: 3
+  slug: adobe-create-variation-request
+- name: CreateVariationStatusResponse
+  property_count: 5
+  slug: adobe-create-variation-status-response
 - name: CreatePDFRequest
   property_count: 6
   slug: adobe-createpdfrequest
+- name: CriteriaCart
+  property_count: 16
+  slug: adobe-criteria-cart
+- name: CriteriaCategory
+  property_count: 20
+  slug: adobe-criteria-category
+- name: CriteriaCustom
+  property_count: 16
+  slug: adobe-criteria-custom
+- name: CriteriaItem
+  property_count: 19
+  slug: adobe-criteria-item
+- name: CriteriaPopularity
+  property_count: 20
+  slug: adobe-criteria-popularity
+- name: CriteriaProfileAttribute
+  property_count: 19
+  slug: adobe-criteria-profile-attribute
+- name: CustomScriptDetails
+  property_count: 8
+  slug: adobe-custom-script-details
+- name: dataSetRequest
+  property_count: 10
+  slug: adobe-data-set-request
+- name: dataSetResponse
+  property_count: 23
+  slug: adobe-data-set-response
+- name: datasetPatchRequestV2
+  property_count: 4
+  slug: adobe-dataset-patch-request-v2
 - name: DbLibraryBookmarks
   property_count: 2
   slug: adobe-db-library-bookmarks
@@ -1368,9 +1742,21 @@ json_schemas:
 - name: DbLibraryInfo
   property_count: 31
   slug: adobe-db-library-info
+- name: DeleteFoldersByPathRequest
+  property_count: 3
+  slug: adobe-delete-folders-by-path-request
+- name: DeleteFoldersCommandResult
+  property_count: 6
+  slug: adobe-delete-folders-command-result
+- name: DeleteProgramMembersRequest
+  property_count: 1
+  slug: adobe-delete-program-members-request
 - name: DeletePagesRequest
   property_count: 2
   slug: adobe-deletepagesrequest
+- name: DocumentInfoRequest
+  property_count: 2
+  slug: adobe-document-info-request
 - name: DocumentGenerationRequest
   property_count: 4
   slug: adobe-documentgenerationrequest
@@ -1389,12 +1775,54 @@ json_schemas:
 - name: ErrorResponse
   property_count: 1
   slug: adobe-errorresponse
+- name: Images expand payload
+  property_count: 7
+  slug: adobe-expand-image-request-v3
+- name: ExportRenditionRequest
+  property_count: 3
+  slug: adobe-export-rendition-request
 - name: ExportPDFRequest
   property_count: 3
   slug: adobe-exportpdfrequest
 - name: ExtractPDFRequest
   property_count: 6
   slug: adobe-extractpdfrequest
+- name: FetchedAgreementInfo
+  property_count: 44
+  slug: adobe-fetched-agreement-info
+- name: FetchedMegaSignInfo
+  property_count: 26
+  slug: adobe-fetched-mega-sign-info
+- name: Fill images payload
+  property_count: 8
+  slug: adobe-fill-image-request-v3
+- name: FindAndReplace
+  property_count: 8
+  slug: adobe-find-and-replace
+- name: FolderJobStatus
+  property_count: 3
+  slug: adobe-folder-job-status
+- name: FolderListing
+  property_count: 3
+  slug: adobe-folder-listing
+- name: Generating images from prompt
+  property_count: 12
+  slug: adobe-generate-images-request-v3
+- name: GenerateManifestRequest
+  property_count: 8
+  slug: adobe-generate-manifest-request
+- name: Generate object composite from prompt request
+  property_count: 9
+  slug: adobe-generate-object-composite-request-v3
+- name: Generating similar images from a reference image
+  property_count: 4
+  slug: adobe-generate-similar-images-request-v3
+- name: GenerateVariationRequest
+  property_count: 2
+  slug: adobe-generate-variation-request
+- name: GenerateVariationResponse
+  property_count: 3
+  slug: adobe-generate-variation-response
 - name: External
   property_count: 3
   slug: adobe-get-form-data-external
@@ -1413,12 +1841,36 @@ json_schemas:
 - name: HtmlToPdfJobStatus
   property_count: 0
   slug: adobe-html-to-pdf-job-status
+- name: ImageGenerateRequestV3
+  property_count: 8
+  slug: adobe-image-generate-request-v3
+- name: ImportFromUrlRequest
+  property_count: 4
+  slug: adobe-import-from-url-request
+- name: ImportJobAcceptedStatus
+  property_count: 6
+  slug: adobe-import-job-accepted-status
+- name: ImportJobResult
+  property_count: 2
+  slug: adobe-import-job-result
 - name: InsertPagesRequest
   property_count: 2
   slug: adobe-insertpagesrequest
+- name: iso8601DateTime
+  property_count: 0
+  slug: adobe-iso8601-date-time
+- name: JobResult
+  property_count: 0
+  slug: adobe-job-result
+- name: JobStatusFailed
+  property_count: 4
+  slug: adobe-job-status-failed
 - name: JobStatusResponse
   property_count: 3
   slug: adobe-jobstatusresponse
+- name: JsonSchema
+  property_count: 0
+  slug: adobe-json-schema
 - name: LibrariesInfo
   property_count: 4
   slug: adobe-libraries-info
@@ -1428,9 +1880,39 @@ json_schemas:
 - name: LinearizePDFRequest
   property_count: 1
   slug: adobe-linearizepdfrequest
+- name: ListOperationRequest
+  property_count: 2
+  slug: adobe-list-operation-request
+- name: Lightroom Job Status Response
+  property_count: 5
+  slug: adobe-lr-job-api-response
+- name: MaskBodyPartsRequest
+  property_count: 3
+  slug: adobe-mask-body-parts-request
+- name: MegaSignInfo
+  property_count: 26
+  slug: adobe-mega-sign-info
+- name: MergeDataRequest
+  property_count: 3
+  slug: adobe-merge-data-request
+- name: MergeDataRequestV4
+  property_count: 3
+  slug: adobe-merge-data-request-v4
+- name: MetadataJSONPatch
+  property_count: 0
+  slug: adobe-metadata-jsonpatch
+- name: Metadata
+  property_count: 3
+  slug: adobe-metadata
 - name: OCRRequest
   property_count: 3
   slug: adobe-ocrrequest
+- name: PageConnection
+  property_count: 11
+  slug: adobe-page-connection
+- name: PageImsUser
+  property_count: 11
+  slug: adobe-page-ims-user
 - name: External
   property_count: 4
   slug: adobe-page-manipulation-external
@@ -1443,6 +1925,15 @@ json_schemas:
 - name: PageRange
   property_count: 2
   slug: adobe-pagerange
+- name: ParentReferencesList
+  property_count: 2
+  slug: adobe-parent-references-list
+- name: partialSuccessEvent
+  property_count: 6
+  slug: adobe-partial-success-event
+- name: PatchAcquisitionContentSourceRequest
+  property_count: 2
+  slug: adobe-patch-acquisition-content-source-request
 - name: Adobe PDF Services Job
   property_count: 3
   slug: adobe-pdf-job
@@ -1548,6 +2039,12 @@ json_schemas:
 - name: ProtectPDFRequest
   property_count: 4
   slug: adobe-protectpdfrequest
+- name: RefineMaskRequest
+  property_count: 3
+  slug: adobe-refine-mask-request
+- name: RemoveBackgroundV2Request
+  property_count: 6
+  slug: adobe-remove-background-v2-request
 - name: RemoveProtectionRequest
   property_count: 2
   slug: adobe-removeprotectionrequest
@@ -1557,6 +2054,15 @@ json_schemas:
 - name: ReplacePagesRequest
   property_count: 2
   slug: adobe-replacepagesrequest
+- name: reportSuiteCreateRequestData
+  property_count: 10
+  slug: adobe-report-suite-create-request-data
+- name: reportSuiteSaveMarketingChannelCostRequestData
+  property_count: 11
+  slug: adobe-report-suite-save-marketing-channel-cost-request-data
+- name: reportSuiteSaveVideoSettingsRequestData
+  property_count: 11
+  slug: adobe-report-suite-save-video-settings-request-data
 - name: rest_base.FileFrameIO
   property_count: 3
   slug: adobe-rest-base-file-frame-io
@@ -1596,6 +2102,12 @@ json_schemas:
 - name: RotatePagesRequest
   property_count: 2
   slug: adobe-rotatepagesrequest
+- name: SearchOperationResponse
+  property_count: 4
+  slug: adobe-search-operation-response
+- name: segmentsSaveRequestData
+  property_count: 9
+  slug: adobe-segments-save-request-data
 - name: External
   property_count: 4
   slug: adobe-set-form-data-external
@@ -1608,15 +2120,57 @@ json_schemas:
 - name: SplitPDFRequest
   property_count: 2
   slug: adobe-splitpdfrequest
+- name: SubmitResult
+  property_count: 4
+  slug: adobe-submit-result
+- name: SuccessAssetIdsQueryParam
+  property_count: 4
+  slug: adobe-success-asset-ids-query-param
+- name: Success
+  property_count: 2
+  slug: adobe-success
+- name: SuccessVideoAsset
+  property_count: 10
+  slug: adobe-success-video-asset
+- name: SyncCompaniesRequest
+  property_count: 3
+  slug: adobe-sync-companies-request
+- name: SyncCustomObjectsRequest
+  property_count: 3
+  slug: adobe-sync-custom-objects-request
+- name: SyncPersonsRequest
+  property_count: 4
+  slug: adobe-sync-persons-request
+- name: SyncProgramMembersRequest
+  property_count: 1
+  slug: adobe-sync-program-members-request
+- name: TaggedDocumentDetailsResponse
+  property_count: 4
+  slug: adobe-tagged-document-details-response
+- name: TokenRequest
+  property_count: 3
+  slug: adobe-token-request
 - name: TokenResponse
   property_count: 3
   slug: adobe-token-response
 - name: Token
   property_count: 2
   slug: adobe-token
+- name: TransferResults
+  property_count: 2
+  slug: adobe-transfer-results
+- name: UpdateAcquisitionContentSourceRequest
+  property_count: 2
+  slug: adobe-update-acquisition-content-source-request
 - name: USSSearchPayload
   property_count: 20
   slug: adobe-usssearch-payload
+- name: utcDateTime
+  property_count: 0
+  slug: adobe-utc-date-time
+- name: WebhookInfo
+  property_count: 15
+  slug: adobe-webhook-info
 json_structures:
 - name: Adobe Pdf Services Asset Download Response Structure
   property_count: 2
@@ -1697,6 +2251,14 @@ json_structures:
   property_count: 0
   slug: adobe-structure
 jsonld:
+- class_count: 0
+  name: Adobe Agent Onboarding Faq Context
+  property_count: 0
+  slug: adobe-agent-onboarding-faq
+- class_count: 0
+  name: Adobe Agent Onboarding Howto Context
+  property_count: 0
+  slug: adobe-agent-onboarding-howto
 - class_count: 45
   name: Adobe Context
   property_count: 51
@@ -1713,17 +2275,17 @@ mcp_servers:
 - description: ''
   name: Adobe Express Developer MCP Server (local stdio)
   slug: adobe-express-developer-mcp-server-local-stdio
-modified: '2026-08-13'
+modified: '2026-11-11'
 name: Adobe
 nav: Providers
 network: true
-overview: 'Adobe publishes 52 API contracts indexed on the [APIs.io](https://apis.io/) network, including PDF Services Accessibility Auto-Tag API, PDF Services Assets API, PDF Services Combine PDF API, and 49 more. Tagged areas include E-Signature, Adobe, Fortune 1000, Analytics, and Creative Cloud.
+overview: 'Adobe publishes 68 API contracts, indexed on the [APIs.io](https://apis.io/) network as 120 APIs, including Acrobat Sign API, Analytics API, Firefly API, and 117 more. Tagged areas include E-Signature, Adobe, Fortune 1000, Analytics, and Creative Cloud.
 
 
-  The Adobe catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Adobe catalog on APIs.io includes 1 event-driven AsyncAPI specification, 4 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Adobe''s developer surface includes sandbox, changelog, CLI, authentication, developer portal, documentation, API reference, and 76 more developer resources.'
+  Adobe''s developer surface includes sandbox, changelog, CLI, authentication, developer portal, documentation, API reference, and 103 more developer resources.'
 plans:
 - name: Adobe Plans Pricing
   plan_count: 2
@@ -1744,7 +2306,7 @@ press:
 - date: ''
   title: Adobe (@Adobe) / Posts / X
   url: https://x.com/Adobe
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 10
   name: Adobe Rate Limits
@@ -1762,16 +2324,16 @@ rules:
     warn: 4
   slug: adobe-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: Adobe API Rules
-  rule_count: 15
+  rule_count: 62
   severity_counts:
-    error: 11
+    error: 20
     hint: 0
-    info: 1
-    warn: 3
+    info: 12
+    warn: 30
   slug: adobe-rules
 - authorship: generated
   effective_rule_count: 59
@@ -1785,38 +2347,60 @@ rules:
     info: 1
     warn: 9
   slug: adobe-spectral-rules
+scopes:
+- name: Adobe Scopes
+  scope_count: 25
+  slug: adobe-scopes
+  summary_line: 25 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 76.2
+  composite: 84.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 17.9
+      score: 41.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 75.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 84.47
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 80.4
+    artifact_dirs: 54
+    catalog_earned: 84.0
     catalog_earned_first_party: 20.0
-    catalog_gap: 34.6
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
-    access_clarity: 81.6
+    access_clarity: 66.0
     contract_governance: 45.5
-    contract_quality: 67.9
-    developer_ergonomics: 95.8
-    discoverability: 65.0
-    operational_transparency: 78.9
+    contract_quality: 77.2
+    developer_ergonomics: 97.7
+    discoverability: 71.7
+    operational_transparency: 83.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.2
+  previous_composite: 83.4
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 93.7
       derived: 0
       marker_coverage: 0.0
-      total: 40
+      total: 68
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1824,13 +2408,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 61.1
 screenshot: https://apis.io/screenshots/adobe/adobe-2026-07-25T181652.png
 security:
 - kind: authentication
@@ -1840,7 +2424,7 @@ security:
 - kind: domain-security
   name: Adobe Domain Security
   slug: adobe-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Adobe Vulnerability Disclosure
   slug: adobe-vulnerability-disclosure
@@ -1849,12 +2433,20 @@ security:
   name: Adobe Trust Center
   slug: adobe-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, CSA STAR, GDPR, C5 (Germany), IRAP (Australia), TISAX
-skill_count: 2
+skill_count: 4
 skills:
+- name: adobe-aem-content-fragment-safe-update
+  slug: adobe-aem-content-fragment-safe-update
+  url: https://artifacts.apis.io/adobe/skills/adobe-aem-content-fragment-safe-update.md
+- name: adobe-pdf-extract-text-and-tables
+  slug: adobe-pdf-extract-text-and-tables
+  url: https://artifacts.apis.io/adobe/skills/adobe-pdf-extract-text-and-tables.md
 - name: adobe-pdf-services-async-job-lifecycle
   slug: adobe-pdf-services-async-job-lifecycle
+  url: https://artifacts.apis.io/adobe/skills/adobe-pdf-services-async-job-lifecycle.md
 - name: adobe-pdf-services-webhook-notifications
   slug: adobe-pdf-services-webhook-notifications
+  url: https://artifacts.apis.io/adobe/skills/adobe-pdf-services-webhook-notifications.md
 slug: adobe
 tags:
 - E-Signature
@@ -1871,6 +2463,19 @@ tags:
 - PDF
 - Work Management
 - Image Generation
+- Artificial Intelligence
+- Image Editing
+- Photoshop
+- Plugins
+- REST API
+- Scripting
+- Cloud
+- Creative
+- Design
+- Documents
+- Photography
+- Software-as-a-Service
+- Video
 use_cases:
 - Automating document workflows with PDF Services API
 - Extracting data from invoices and forms with PDF Extract

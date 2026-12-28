@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.2
-  scored_at: '2026-11-06'
+  score: 10.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: A live, unauthenticated Model Context Protocol endpoint served from the neurophos.com host and advertised in the company's own llms.txt. It is provided by the Wix site platform rather than authored by
@@ -120,10 +132,21 @@ overview: 'Neurophos is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Neurophos'' developer surface includes engineering blog, authentication, product news, and 10 more developer resources.'
-random_paper: 11
+random_paper: 35
 score:
   band: emerging
-  composite: 11.4
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 15.1
+      score: 12.6
+      weight: 0.15
+    base: 11.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.26
   coverage:
     artifact_dirs: 9
     catalog_earned: 37.0
@@ -136,10 +159,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 75.8
-    operational_transparency: 2.6
-  previous_composite: 11.4
+    developer_ergonomics: 14.0
+    discoverability: 76.7
+    operational_transparency: 4.8
+  previous_composite: 11.3
   provenance:
     conformance: derived
     mcp: first-party
@@ -148,9 +171,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -165,7 +188,7 @@ security:
 - kind: domain-security
   name: Neurophos Domain Security
   slug: neurophos-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: neurophos
 tags:
 - Company

@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.splashthat.com
@@ -101,6 +113,10 @@ common:
   title: ''
   type: Status
   url: https://status.cvent.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://splashthat.com/platform/integrations
 - group: commercial
   title: ''
   type: TermsOfService
@@ -212,7 +228,7 @@ overview: 'Splash is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Splash catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 JSON-LD context.
 
 
-  Splash''s developer surface includes documentation, support, engineering blog, pricing, status page, API reference, authentication, and 21 more developer resources.'
+  Splash''s developer surface includes documentation, support, engineering blog, pricing, status page, API reference, authentication, and 22 more developer resources.'
 plans:
 - name: Plans
   plan_count: 3
@@ -223,15 +239,26 @@ rate_limits:
   name: Rate Limits
   slug: rate-limits
 scopes:
-- name: Splashthat Scopes
+- name: Splash Scopes
   scope_count: 1
   slug: splashthat-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 46.8
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.93
+      facet: regulatory
+      mean: 15.1
+      score: 34.6
+      weight: 0.15
+    base: 39.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.68
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 60.0
     catalog_earned_first_party: 12.0
     catalog_gap: 55.0
@@ -239,13 +266,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 53.2
-    developer_ergonomics: 40.0
-    discoverability: 67.0
-    operational_transparency: 21.1
-  previous_composite: 46.8
+    developer_ergonomics: 39.1
+    discoverability: 67.9
+    operational_transparency: 21.4
+  previous_composite: 42.7
   provenance:
     conformance: derived
     mcp: derived
@@ -254,9 +281,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -265,11 +292,11 @@ score:
 screenshot: https://apis.io/screenshots/splashthat/splashthat-2026-06-20T194323.png
 security:
 - kind: authentication
-  name: Splashthat Authentication
+  name: Splash Authentication
   slug: splashthat-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Splashthat Domain Security
+  name: Splash Domain Security
   slug: splashthat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: splashthat

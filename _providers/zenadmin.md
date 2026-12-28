@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://console.zenadmin.ai/api/external
@@ -157,6 +169,26 @@ common:
   title: ''
   type: WellKnown
   url: well-known/zenadmin-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/zenadmin/terms/zenadmin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zenadmin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zenadmin/privacy/zenadmin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zenadmin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zenadmin/eligibility/zenadmin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zenadmin-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zenadmin/data-license/zenadmin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zenadmin-data-license.yml
 created: '2026-07-17'
 description: 'ZenAdmin is an all-in-one IT management platform for global teams, covering the full device and employee lifecycle: IT procurement, device lifecycle management, asset and inventory tracking, mobile device management (MDM), identity and access management, SaaS/app management, IT helpdesk, and 24/7 IT support across 150+ countries. ZenAdmin publishes an External API v1 (documented at docs.zenadmin.ai) for programmatic access to devices, hardware orders, a hardware catalog, employees, and outbound webhooks. Authentication is a per-key API key sent via the x-api-key header. This profile was originally surfaced as a 500 Global portfolio company and has been enriched from the live developer documentation.'
 image: https://www.zenadmin.ai/favicon.ico
@@ -165,13 +197,13 @@ modified: '2026-07-21'
 name: ZenAdmin
 nav: Providers
 network: true
-overview: 'ZenAdmin publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Context API, Devices API, and 3 more. Tagged areas include Company, IT Management, Device Management, Mobile Device Management, and IT Asset Management.
+overview: 'ZenAdmin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Catalog API, Context API, Devices API, and 3 more. Tagged areas include Company, IT Management, Device Management, Mobile Device Management, and IT Asset Management.
 
 
   The ZenAdmin catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ZenAdmin''s developer surface includes documentation, API reference, engineering blog, and 11 more developer resources.'
+  ZenAdmin''s developer surface includes documentation, API reference, engineering blog, and 15 more developer resources.'
 random_paper: 14
 rules:
 - authorship: generated
@@ -188,9 +220,26 @@ rules:
   slug: zenadmin-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.41
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -198,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 24.9
-    developer_ergonomics: 42.3
+    contract_quality: 25.9
+    developer_ergonomics: 41.3
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 31.4
+    operational_transparency: 7.1
+  previous_composite: 33.4
   provenance:
     conformance: derived
     contracts:
@@ -219,9 +268,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -229,23 +278,27 @@ score:
 screenshot: https://apis.io/screenshots/zenadmin/zenadmin-2026-09-02T171553.png
 security:
 - kind: authentication
-  name: Zenadmin Authentication
+  name: ZenAdmin Authentication
   slug: zenadmin-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Zenadmin Domain Security
+  name: ZenAdmin Domain Security
   slug: zenadmin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: inventory-devices-employees
   slug: zenadmin-inventory-devices-employees
+  url: https://artifacts.apis.io/zenadmin/skills/zenadmin-inventory-devices-employees.md
 - name: manage-webhooks
   slug: zenadmin-manage-webhooks
+  url: https://artifacts.apis.io/zenadmin/skills/zenadmin-manage-webhooks.md
 - name: order-hardware
   slug: zenadmin-order-hardware
+  url: https://artifacts.apis.io/zenadmin/skills/zenadmin-order-hardware.md
 - name: track-and-cancel-order
   slug: zenadmin-track-and-cancel-order
+  url: https://artifacts.apis.io/zenadmin/skills/zenadmin-track-and-cancel-order.md
 slug: zenadmin
 tags:
 - Company

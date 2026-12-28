@@ -24,26 +24,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
 - description: ytt is a templating tool that understands YAML structure, letting you use familiar YAML constructs and Python-like language (Starlark) to template Kubernetes configuration. Supports overlays, data val
@@ -95,7 +107,7 @@ common:
   type: ContributionGuide
   url: https://github.com/carvel-dev/ytt/blob/develop/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/carvel-dev/ytt/blob/develop/LICENSE
 - group: auth
@@ -137,12 +149,12 @@ common:
   url: https://carvel.dev/shared/docs/latest/security-policy/
 - group: other
   href: https://artifacts.apis.io/carvel/grpc/_index.yml
-  title: ''
+  title: kapp-controller and vendir Kubernetes API protobuf definitions
   type: Protobuf
   url: grpc/_index.yml
 - group: docs
   href: https://artifacts.apis.io/carvel/json-schema/_index.yml
-  title: ''
+  title: Carvel CustomResourceDefinition schemas (12 CRDs, openAPIV3Schema)
   type: JSONSchema
   url: json-schema/_index.yml
 - group: build
@@ -239,14 +251,30 @@ plans:
 - name: Carvel Plans Pricing
   plan_count: 0
   slug: carvel-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: Carvel Rate Limits
   slug: carvel-rate-limits
 score:
-  band: thin
-  composite: 37.2
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.09
+      facet: regulatory
+      mean: 15.1
+      score: 22.4
+      weight: 0.15
+    - against: base
+      contribution: 6.82
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 31.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.75
   coverage:
     artifact_dirs: 24
     catalog_earned: 41.0
@@ -258,14 +286,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 32.0
-    developer_ergonomics: 36.9
+    contract_quality: 38.1
+    developer_ergonomics: 44.2
     discoverability: 69.6
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 37.2
+  previous_composite: 39.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -274,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

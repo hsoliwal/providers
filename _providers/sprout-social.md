@@ -24,26 +24,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 15.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Sprout Social Public API provides programmatic access to publishing, analytics, messaging, listening, and social care case data across major social networks. Requires Advanced plan or higher.
@@ -214,6 +226,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sprout-social-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sprout-social/terms/sprout-social-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sprout-social-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sprout-social/privacy/sprout-social-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sprout-social-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sprout-social/compliance/sprout-social-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sprout-social-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sprout-social/eligibility/sprout-social-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sprout-social-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sprout-social/ai-preferences/sprout-social-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sprout-social-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sprout-social/data-license/sprout-social-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sprout-social-data-license.yml
 created: '2026-06-13'
 description: Sprout Social is a social media management platform with a REST API for publishing posts, monitoring mentions, managing messages, accessing analytics, and reporting across social networks including Instagram, Facebook, LinkedIn, TikTok, YouTube, and X.
 finops:
@@ -241,7 +283,7 @@ overview: 'Sprout Social is listed with 1 API on the [APIs.io](https://apis.io/)
   The Sprout Social catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Sprout Social''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 29 more developer resources.'
+  Sprout Social''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 35 more developer resources.'
 plans:
 - name: Sprout Social Plans Pricing
   plan_count: 7
@@ -249,7 +291,7 @@ plans:
 - name: Sprout Social Price Estimates
   plan_count: 0
   slug: sprout-social-price-estimates
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Sprout Social Rate Limits
@@ -261,9 +303,20 @@ scopes:
   summary_line: 6 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 55.3
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    base: 51.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.97
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 69.5
     catalog_earned_first_party: 20.0
     catalog_gap: 45.5
@@ -271,13 +324,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 6.7
-    developer_ergonomics: 57.1
+    contract_quality: 7.9
+    developer_ergonomics: 55.8
     discoverability: 73.2
-    operational_transparency: 68.4
-  previous_composite: 55.3
+    operational_transparency: 61.9
+  previous_composite: 55.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -286,9 +339,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

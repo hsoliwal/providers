@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -52,6 +64,32 @@ apis:
   baseurl_source: declared
   description: The Evari Quotes microservice - the internal broker and underwriter quoting surface at /api/quotes/** plus a customer-facing mirror at /api/quotes/public/**. 49 paths, 56 operations and 70 definitions
   name: Evari Quotes API
+  phrasing_intents:
+  - id: HealthDiagnostics
+    intent: Run a detailed system diagnostics check
+    question: Can I get a full diagnostic report of the quotes service?
+  - id: HealthHealthCheck
+    intent: Check the quotes service is up
+    question: Is the quotes service responding?
+  - id: QuoteSearch
+    intent: Search quotes by keyword
+    question: How do I find quotes matching a keyword?
+  - id: QuoteCount
+    intent: Count quotes for a product
+    question: How many quotes exist for a product?
+  - id: QuoteGet
+    intent: Get a quote
+    question: How do I fetch one quote by id?
+  - id: QuotePatch
+    intent: Update a quote
+    question: How do I change the customer or dates on a quote?
+  - id: QuoteGetAll
+    intent: List all quotes
+    question: Can I list every quote in the system?
+  - id: QuotePost
+    intent: Create a quote
+    question: How do I create a new quote for a customer?
+  phrasing_ops: 56
   slug: evari-quotes-api
 artifact_total: 16
 collections:
@@ -61,7 +99,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/evari/capabilities/evari-capability-edges.yml
-  title: ''
+  title: Evari Business Capability Map
   type: CapabilityMap
   url: capabilities/evari-capability-edges.yml
 - group: company
@@ -219,6 +257,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/evari/
+- group: commercial
+  href: https://artifacts.apis.io/evari/terms/evari-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/evari-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/evari/privacy/evari-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/evari-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/evari/compliance/evari-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/evari-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/evari/eligibility/evari-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/evari-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/evari/ai-preferences/evari-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/evari-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/evari/data-license/evari-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/evari-data-license.yml
 created: '2026-07-25'
 description: Evari is an insurance technology company founded in Sydney by Daniel Fogarty (former CEO of Zurich Australia and New Zealand), Robert Jeffery and Brack Norris, and now operating as Evari Services UK Ltd. It launched as a digital small-business and trades insurance brand at evari.insure, a Lloyd's coverholder with direct and partner distribution, then moved upstream into core systems with CloudStream, a cloud-native policy administration platform covering quote, bind and issue through endorsement, renewal and cancellation, broker and MGA portals, appetite and eligibility rules, commission tracking and policyholder self-service. Its current positioning is insurance AI operations for brokers, MGAs and insurers, delivered as 30-day assistant deployment sprints powered by the third-party QuivaWorks platform. Evari publishes no developer portal and no API reference, and every running API host is tenant-scoped and closed - api.cloudstream.evari.tech returns 404 unauthenticated, api.envest.evari.tech
   returns 502, and the customer and admin applications are login walls. One real first-party contract does exist off-portal - Evari published its Quotes microservice to npm as evari-quotes-api, and that tarball ships a generated Swagger 2.0 document of 49 paths and 56 operations plus a draft-07 JSON Schema set of 369 definitions, both harvested here. Evari is otherwise a consumer of other vendors' APIs, integrating into Socotra, Vertafore AMS360 and Sagitta, Applied Epic and Guidewire read access, and no ACORD, AL3 or IVANS reference appears anywhere on its site, in its help centre or in its data model.
@@ -246,7 +314,7 @@ overview: 'Evari publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Evari catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Evari''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, authentication, and 28 more developer resources.'
+  Evari''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, authentication, and 34 more developer resources.'
 plans:
 - name: Evari Plans
   plan_count: 6
@@ -254,7 +322,7 @@ plans:
 - name: Evari Price Estimates
   plan_count: 0
   slug: evari-price-estimates
-random_paper: 7
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -270,9 +338,26 @@ rules:
   slug: evari-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.29
+      facet: regulatory
+      mean: 16.6
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.33
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 61.9
     catalog_earned_first_party: 12.0
     catalog_gap: 53.1
@@ -280,12 +365,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 43.5
-    developer_ergonomics: 42.3
+    contract_quality: 52.7
+    developer_ergonomics: 41.3
     discoverability: 73.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -293,7 +378,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 50.8
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -309,9 +394,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -325,7 +410,7 @@ security:
 - kind: domain-security
   name: Evari Domain Security
   slug: evari-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Evari Vulnerability Disclosure
   slug: evari-vulnerability-disclosure
@@ -338,12 +423,16 @@ skill_count: 4
 skills:
 - name: Evari broker quote lifecycle
   slug: evari-broker-quote-lifecycle
+  url: https://artifacts.apis.io/evari/skills/evari-broker-quote-lifecycle.md
 - name: Evari price a mid-term endorsement
   slug: evari-price-an-endorsement
+  url: https://artifacts.apis.io/evari/skills/evari-price-an-endorsement.md
 - name: Evari public quote to confirmation
   slug: evari-public-quote-to-confirmation
+  url: https://artifacts.apis.io/evari/skills/evari-public-quote-to-confirmation.md
 - name: Evari refer a quote to an underwriter
   slug: evari-refer-quote-to-underwriter
+  url: https://artifacts.apis.io/evari/skills/evari-refer-quote-to-underwriter.md
 slug: evari
 tags:
 - Insurance

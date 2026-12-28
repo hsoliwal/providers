@@ -15,37 +15,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-06'
+  score: 52.8
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 0
+- acting_count: 2
   human_in_the_loop: 0
   name: Karumi Agentic Access
-  operation_count: 9
+  operation_count: 11
   slug: karumi-agentic-access
-  summary_line: 9 operations
+  summary_line: 11 operations · 2 acting
 api_count: 1
 apis:
 - description: Hosted, remote MCP server that exposes a Karumi workspace to any MCP-compatible client. 37 published tools cover organizations, agents, sessions, transcripts (keyword and semantic search), leads, comp
@@ -100,11 +112,6 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/karumi-tool-crosswalk.yml
-- group: docs
-  href: https://artifacts.apis.io/karumi/openapi/_original/karumi-public-api-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/karumi-public-api-openapi.json
 - group: other
   href: https://artifacts.apis.io/karumi/overlays/karumi-public-api-overlay.yaml
   title: ''
@@ -218,6 +225,34 @@ common:
   title: ''
   type: Compliance
   url: https://trust.delve.co/karumi
+- group: commercial
+  href: https://artifacts.apis.io/karumi/terms/karumi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/karumi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/karumi/privacy/karumi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/karumi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/karumi/compliance/karumi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/karumi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/karumi/eligibility/karumi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/karumi-eligibility.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.karumi.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://karumi.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Karumi is an agentic demo platform that delivers personalized, AI-powered product demonstrations during live video calls. Its AI agent runs live, interactive demos 24/7 across landing pages, in-app surfaces, and outbound email, adapting each demonstration to the prospect and navigating the product in-browser in real time. It supports multiple languages, logs transcripts, analysis, and next steps into the CRM, and targets B2B SaaS go-to-market teams looking to engage high-intent leads at peak interest instead of waiting days for a human demo. Karumi publishes a read-only Public API over session, transcript, insight, target and analytics data (OpenAPI 3.1.0, X-Api-Key auth) and a hosted, OAuth-protected MCP server exposing 37 tools for operating the platform from an MCP client. Karumi is a Y Combinator (Fall 2025) company founded by Pablo Omenaca (CEO) and Toni Lopez (CTO), both formerly of StackAI (YC W23).
 finops:
@@ -238,13 +273,13 @@ modified: '2026-09-16'
 name: Karumi
 nav: Providers
 network: true
-overview: 'Karumi publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Sessions API, Targets API, and 2 more. Tagged areas include Company, AI Agents, Product Demos, Sales Enablement, and Go-To-Market.
+overview: 'Karumi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Analytics API, Sessions API, Targets API, and 2 more. Tagged areas include Company, AI Agents, Product Demos, Sales Enablement, and Go-To-Market.
 
 
   The Karumi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Karumi''s developer surface includes documentation, API reference, authentication, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  Karumi''s developer surface includes documentation, API reference, authentication, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Karumi Plans Pricing
   plan_count: 2
@@ -252,7 +287,7 @@ plans:
 - name: Karumi Price Estimates
   plan_count: 0
   slug: karumi-price-estimates
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Karumi Rate Limits
@@ -277,31 +312,48 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 44.8
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.03
+      facet: regulatory
+      mean: 17.9
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.24
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 77.7
     contract_governance: 18.2
-    contract_quality: 46.2
-    developer_ergonomics: 32.7
-    discoverability: 68.3
+    contract_quality: 54.8
+    developer_ergonomics: 25.0
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 44.1
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 57.1
-      total: 7
+      marker_coverage: 100.0
+      total: 4
     mcp: first-party
     skills: derived
   regulatory:
@@ -309,9 +361,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -334,12 +386,16 @@ skill_count: 4
 skills:
 - name: Pull session insights, events and recordings
   slug: karumi-analyze-session-outcomes
+  url: https://artifacts.apis.io/karumi/skills/karumi-analyze-session-outcomes.md
 - name: Operate a Karumi workspace over MCP
   slug: karumi-operate-workspace-over-mcp
+  url: https://artifacts.apis.io/karumi/skills/karumi-operate-workspace-over-mcp.md
 - name: Report demo engagement analytics by target
   slug: karumi-report-demo-analytics
+  url: https://artifacts.apis.io/karumi/skills/karumi-report-demo-analytics.md
 - name: Review demo sessions and read a transcript
   slug: karumi-review-demo-sessions
+  url: https://artifacts.apis.io/karumi/skills/karumi-review-demo-sessions.md
 slug: karumi
 tags:
 - Company

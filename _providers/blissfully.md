@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -80,7 +92,7 @@ apis:
   description: Webhook management for event notifications
   name: Blissfully Webhooks API
   slug: blissfully-webhooks-api
-artifact_total: 44
+artifact_total: 48
 collections:
 - collection_type: open
   name: Vendr Catalog Pricing API
@@ -106,7 +118,7 @@ common:
   type: FinOps
   url: finops/blissfully-finops.yml
 - group: other
-  title: ''
+  title: Vendr
   type: ParentCompany
   url: https://apis.io/providers/vendr/
 - group: agent
@@ -169,6 +181,10 @@ common:
   title: ''
   type: Authentication
   url: https://developers.vendr.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.vendr.com/integrations
 created: '2026-03-27'
 description: Blissfully was a SaaS management platform providing SaaS discovery, spend optimization, and workflow automation for IT and finance teams. Blissfully was acquired by Vendr in 2022 and integrated into the Vendr platform. Vendr is now a leading SaaS buying and management platform that helps companies control software spend through vendor negotiations, pricing intelligence, and procurement automation. The Vendr API provides access to software catalog data, pricing intelligence, and scope management capabilities.
 examples:
@@ -206,6 +222,15 @@ finops:
   slug: blissfully-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/blissfully.png
+integrations:
+- description: Native MCP extension for Claude Desktop enabling AI-assisted software procurement research directly in the Claude interface.
+  name: Claude Desktop
+- description: Vendr integrates with Slack for procurement workflow notifications and team collaboration on software purchases.
+  name: Slack
+- description: CRM integration enabling sales teams to access vendor and software catalog data within Salesforce.
+  name: Salesforce
+- description: ERP integration for automated purchase order creation and financial tracking of SaaS spend through Vendr.
+  name: NetSuite
 json_schemas:
 - name: PricingResponse
   property_count: 5
@@ -248,7 +273,7 @@ overview: 'Blissfully is listed with 7 APIs on the [APIs.io](https://apis.io/) n
   The Blissfully catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Blissfully''s developer surface includes authentication, documentation, signup flow, engineering blog, and 12 more developer resources.'
+  Blissfully''s developer surface includes authentication, documentation, signup flow, engineering blog, and 13 more developer resources.'
 plans:
 - name: Blissfully Plans Pricing
   plan_count: 2
@@ -284,7 +309,24 @@ rules:
   slug: blissfully-spectral-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 15.1
+      score: 20.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.06
   coverage:
     artifact_dirs: 19
     catalog_earned: 54.5
@@ -294,13 +336,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 22.4
-    developer_ergonomics: 23.8
-    discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 27.5
+    contract_quality: 25.9
+    developer_ergonomics: 23.3
+    discoverability: 69.6
+    operational_transparency: 9.5
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     contracts:
@@ -313,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

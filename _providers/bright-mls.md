@@ -12,37 +12,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Bright Mls Agentic Access
+  name: Bright MLS Agentic Access
   operation_count: 7
   slug: bright-mls-agentic-access
   summary_line: 7 operations · 4 acting
@@ -58,29 +70,65 @@ apis:
   baseurl_source: declared
   description: The Auth API from Bright MLS — 1 operation(s) for auth.
   name: Bright MLS Auth API
+  phrasing_intents:
+  - id: postDatahubAuthToken
+    intent: Get a DataHub access token
+    question: How do I get an access token for the DataHub distribution service?
+  phrasing_ops: 1
   slug: bright-mls-auth-api
 - baseURL: https://bright-reso.brightmls.com/RESO/OData/bright
   baseurl_source: declared
   description: The Listing API from Bright MLS — 2 operation(s) for listing.
   name: Bright MLS Listing API
+  phrasing_intents:
+  - id: getDatahubListingDeltaByDate
+    intent: Get the daily listing delta package
+    question: Where do I download the new listing data received each day?
+  - id: getDatahubListingHistoricalByDate
+    intent: Get the full listing history up to a date
+    question: Can I get all listing data from the start up to a specific date?
+  phrasing_ops: 2
   slug: bright-mls-listing-api
 - baseURL: https://bright-reso.brightmls.com/RESO/OData/bright
   baseurl_source: declared
   description: Operations available to Manifests
   name: Bright MLS Manifests API
+  phrasing_intents:
+  - id: getManifestsByUuid
+    intent: Get a media vendor manifest
+    question: How do I retrieve a media manifest I uploaded earlier?
+  - id: postManifests
+    intent: Upload a media vendor manifest
+    question: How do I upload a manifest of media files for a property?
+  phrasing_ops: 2
   slug: bright-mls-manifests-api
 - baseURL: https://bright-reso.brightmls.com/RESO/OData/bright
   baseurl_source: declared
   description: The User API from Bright MLS — 1 operation(s) for user.
   name: Bright MLS User API
+  phrasing_intents:
+  - id: postDatahubUser
+    intent: Onboard a user into the Datahub system
+    question: How do I provision a new user into the Datahub API?
+  phrasing_ops: 1
   slug: bright-mls-user-api
 - baseURL: https://bright-reso.brightmls.com/RESO/OData/bright
   baseurl_source: declared
   description: The Data Hub API from Bright MLS — 1 operation(s) for data hub.
   name: Bright MLS Data Hub API
+  phrasing_intents:
+  - id: postDatahub
+    intent: Ingest data into the data lake
+    question: How do I push listing, member or office data into the data lake?
+  phrasing_ops: 1
   slug: bright-mls-data-hub-api
 artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/bright-mls/capabilities/bright-mls-capability-edges.yml
+  title: Bright MLS Business Capability Map
+  type: CapabilityMap
+  url: capabilities/bright-mls-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/bright-mls/plans/bright-mls-plans-pricing.yml
   title: ''
@@ -190,6 +238,31 @@ common:
   title: ''
   type: StatusPage
   url: https://status.brightmls.com/
+- group: commercial
+  href: https://artifacts.apis.io/bright-mls/terms/bright-mls-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bright-mls-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bright-mls/privacy/bright-mls-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bright-mls-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bright-mls/eligibility/bright-mls-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bright-mls-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bright-mls/ai-preferences/bright-mls-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bright-mls-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bright-mls/data-license/bright-mls-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bright-mls-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -202,7 +275,7 @@ description: Bright MLS is one of the largest multiple listing services in the U
 finops:
 - has_sources: true
   method: derived
-  name: Bright Mls Finops
+  name: Bright MLS Finops
   primary_unit: quarter per subscriber
   service_category: ''
   slug: bright-mls-finops
@@ -243,18 +316,18 @@ modified: '2026-10-14'
 name: Bright MLS
 nav: Providers
 network: true
-overview: 'Bright MLS publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Listing API, Manifests API, and 4 more. Tagged areas include Company, Real Estate, MLS, RESO, and OData.
+overview: 'Bright MLS publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Auth API, Listing API, Manifests API, and 4 more. Tagged areas include Company, Real Estate, MLS, RESO, and OData.
 
 
   The Bright MLS catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bright MLS''s developer surface includes authentication, documentation, support, pricing, engineering blog, and 19 more developer resources.'
+  Bright MLS''s developer surface includes authentication, documentation, support, pricing, engineering blog, and 25 more developer resources.'
 plans:
-- name: Bright Mls Plans Pricing
+- name: Bright MLS Plans Pricing
   plan_count: 4
   slug: bright-mls-plans-pricing
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -270,28 +343,45 @@ rules:
   slug: bright-mls-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.03
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 33
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 59.9
-    developer_ergonomics: 19.0
+    contract_quality: 66.1
+    developer_ergonomics: 32.6
     discoverability: 69.6
-    operational_transparency: 10.5
-  previous_composite: 54.1
+    operational_transparency: 11.9
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 40.0
+      callable: 20.0
       derived: 0
       marker_coverage: 0.0
       total: 5
@@ -301,21 +391,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bright-mls/bright-mls-2026-11-03T122612.png
 security:
 - kind: authentication
-  name: Bright Mls Authentication
+  name: Bright MLS Authentication
   slug: bright-mls-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Bright Mls Domain Security
+  name: Bright MLS Domain Security
   slug: bright-mls-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: bright-mls

@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,7 +69,7 @@ artifact_total: 7
 common:
 - group: other
   href: https://artifacts.apis.io/daring-foods/capabilities/daring-foods-capability-edges.yml
-  title: ''
+  title: Daring Foods Business Capability Map
   type: CapabilityMap
   url: capabilities/daring-foods-capability-edges.yml
 - group: auth
@@ -186,6 +198,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/daring-foods/terms/daring-foods-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/daring-foods-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/daring-foods/privacy/daring-foods-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/daring-foods-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/daring-foods/eligibility/daring-foods-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/daring-foods-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/daring-foods/ai-preferences/daring-foods-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/daring-foods-ai-preferences.yml
 created: '2026-08-04'
 description: 'Daring Foods is an American plant-based food company, founded in 2018 by Ross Mackay and Eliott Kessas, that makes 100% plant-based chicken from a deliberately short ingredient list with soy as the protein base. Trading simply as "Daring", it sells retail Plant Chicken in shredded, diced and breaded-pieces formats plus a line of ready-to-heat Plant Chicken Bowls and Plant Chicken Wings through more than 15,000 US grocery stores, and runs a separate foodservice business supplying bulk and gluten-free product to restaurants, campus dining and institutional kitchens. The company raised over $120 million across 2020-2021 during the plant-based protein boom and was acquired by the Australian plant-based meat manufacturer v2food in 2025, under which it retains its own brand. Daring Foods is a consumer packaged goods business, not a software vendor: it operates no developer program, publishes no product API, and offers no portal, SDKs or developer support. The only machine-readable
   interface it exposes is the WordPress REST content API behind daring.com, which is anonymously readable and unusually well-stocked for a CPG site - 208 recipes classified by cooking method, 14 retail products, 7 foodservice products, 17 marketing pages and a 749-item media library - captured here for discovery purposes.'
@@ -198,24 +230,35 @@ network: true
 overview: 'Daring Foods publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food, Consumer Packaged Goods, Plant-Based, and Alternative Protein.
 
 
-  Daring Foods'' developer surface includes support, FAQ, authentication, code examples, and 25 more developer resources.'
+  Daring Foods'' developer surface includes support, FAQ, authentication, code examples, and 29 more developer resources.'
 random_paper: 13
 score:
   band: emerging
-  composite: 18.9
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 20.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.88
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 23.2
+    contract_quality: 7.8
+    developer_ergonomics: 27.3
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -223,7 +266,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 19.8
+  previous_composite: 20.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -234,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -256,10 +299,13 @@ skill_count: 3
 skills:
 - name: Browse Daring recipes by cooking method
   slug: daring-foods-browse-recipes
+  url: https://artifacts.apis.io/daring-foods/skills/daring-foods-browse-recipes.md
 - name: Harvest the Daring product catalog
   slug: daring-foods-harvest-catalog
+  url: https://artifacts.apis.io/daring-foods/skills/daring-foods-harvest-catalog.md
 - name: Search Daring content and cite it correctly
   slug: daring-foods-search-and-cite
+  url: https://artifacts.apis.io/daring-foods/skills/daring-foods-search-and-cite.md
 slug: daring-foods
 tags:
 - Company

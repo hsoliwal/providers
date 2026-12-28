@@ -17,29 +17,46 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
+- group: auth
+  href: https://artifacts.apis.io/neuralink/security/neuralink-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/neuralink-domain-security.yml
 - group: company
   title: ''
   type: Blog
@@ -50,26 +67,26 @@ common:
   url: https://neuralink.com
 - group: agent
   href: https://artifacts.apis.io/neuralink/well-known/neuralink-well-known.yml
-  title: ''
+  title: Well-Known Discovery Index
   type: WellKnown
   url: well-known/neuralink-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/neuralink/well-known/neuralink-security.txt
-  title: ''
+  title: security.txt
   type: SecurityTxt
   url: well-known/neuralink-security.txt
 - group: auth
   href: https://artifacts.apis.io/neuralink/security/neuralink-domain-security.yml
-  title: ''
+  title: Domain Security Posture
   type: DomainSecurity
   url: security/neuralink-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/neuralink/security/neuralink-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability Disclosure Program
   type: VulnerabilityDisclosure
   url: security/neuralink-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Vulnerability Disclosure Policy
   type: Security
   url: https://neuralink.com/vulnerability-disclosure/
 created: '2026-07-17'
@@ -83,13 +100,24 @@ network: true
 overview: 'Neuralink is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Frontier Tech, Brain-Computer Interface, Neurotechnology, and Medical Devices.
 
 
-  Neuralink''s developer surface includes engineering blog and 6 more developer resources.'
+  Neuralink''s developer surface includes engineering blog and 7 more developer resources.'
 random_paper: 9
 score:
   band: minimal
-  composite: 6.3
+  composite: 6.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 12.1
+      score: 11.6
+      weight: 0.15
+    base: 6.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.44
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,18 +128,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 6.3
+    operational_transparency: 9.5
+  previous_composite: 6.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

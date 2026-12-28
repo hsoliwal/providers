@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Apache Httpd Agentic Access
+  name: Apache HTTP Server Agentic Access
   operation_count: 4
   slug: apache-httpd-agentic-access
   summary_line: 4 operations · 1 acting
@@ -60,7 +72,7 @@ apis:
   description: Server status and metrics
   name: Apache HTTP Server Status API
   slug: apache-httpd-status-api
-artifact_total: 45
+artifact_total: 46
 collections:
 - collection_type: open
   name: Apache HTTP Server Status Balancer API
@@ -100,7 +112,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/httpd/blob/trunk/LICENSE
 - group: agent
@@ -144,6 +156,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-httpd-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-httpd/data-license/apache-httpd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-httpd-data-license.yml
 created: '2026-03-16'
 description: Apache HTTP Server (httpd) is the world's most widely used web server software. It serves static and dynamic content, acts as a reverse proxy and load balancer, and exposes a mod_status monitoring API and balancer-manager management interface for operational visibility.
 examples:
@@ -179,7 +196,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Httpd Finops
+  name: Apache HTTP Server Finops
   primary_unit: request
   service_category: API
   slug: apache-httpd-finops
@@ -197,6 +214,9 @@ integrations:
 - description: ModSecurity web application firewall module for OWASP rule-based request filtering.
   name: ModSecurity WAF
 json_schemas:
+- name: ProxyBalancer
+  property_count: 4
+  slug: apache-httpd-proxy-balancer
 - name: BalancerMember
   property_count: 6
   slug: httpd-balancermember
@@ -232,21 +252,21 @@ modified: '2026-05-19'
 name: Apache HTTP Server
 nav: Providers
 network: true
-overview: 'Apache HTTP Server publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balancer API, Status API, and 1 more. Tagged areas include Apache, Load Balancer, Open Source, Proxy, and Reverse Proxy.
+overview: 'Apache HTTP Server publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Balancer API, Status API, and 1 more. Tagged areas include Apache, Load Balancer, Open Source, Proxy, and Reverse Proxy.
 
 
   The Apache HTTP Server catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache HTTP Server''s developer surface includes documentation, getting-started guide, and 14 more developer resources.'
+  Apache HTTP Server''s developer surface includes documentation, getting-started guide, and 15 more developer resources.'
 plans:
-- name: Apache Httpd Plans Pricing
+- name: Apache HTTP Server Plans Pricing
   plan_count: 3
   slug: apache-httpd-plans-pricing
 random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Apache Httpd Rate Limits
+  name: Apache HTTP Server Rate Limits
   slug: apache-httpd-rate-limits
 rules:
 - authorship: generated
@@ -274,9 +294,31 @@ rules:
   slug: apache-httpd-spectral-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 15.1
+      score: 20.2
+      weight: 0.15
+    - against: base
+      contribution: 1.9
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.93
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 60.4
     catalog_earned_first_party: 0.0
     catalog_gap: 54.6
@@ -284,16 +326,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 27.3
-    contract_quality: 47.7
-    developer_ergonomics: 21.4
+    contract_quality: 53.3
+    developer_ergonomics: 20.9
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 31.1
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     contracts:
@@ -306,9 +348,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -316,11 +358,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-httpd/apache-httpd-2026-06-20T172105.png
 security:
 - kind: domain-security
-  name: Apache Httpd Domain Security
+  name: Apache HTTP Server Domain Security
   slug: apache-httpd-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Httpd Vulnerability Disclosure
+  name: Apache HTTP Server Vulnerability Disclosure
   slug: apache-httpd-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-httpd

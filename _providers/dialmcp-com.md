@@ -16,39 +16,51 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Hosted remote MCP server (Streamable HTTP, OAuth 2.1 with SMS verification) exposing four documented tools (place_call, get_call, end_call, list_calls) so AI agents can place and track real outbound p
   name: DialMCP MCP Server
   slug: dialmcp-mcp-server
-artifact_total: 7
+artifact_total: 6
 common:
 - group: operate
   href: https://artifacts.apis.io/dialmcp-com/rate-limits/dialmcp-com-rate-limits.yml
@@ -170,6 +182,31 @@ common:
   title: ''
   type: LLMsTxt
   url: https://dialmcp.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/dialmcp-com/terms/dialmcp-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dialmcp-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dialmcp-com/privacy/dialmcp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dialmcp-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dialmcp-com/eligibility/dialmcp-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dialmcp-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dialmcp-com/ai-preferences/dialmcp-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dialmcp-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dialmcp-com/data-license/dialmcp-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dialmcp-com-data-license.yml
 created: '2026-11-05'
 description: DialMCP is a hosted remote Model Context Protocol (MCP) server that lets Claude, Codex, ChatGPT, Cursor and other MCP-enabled AI agents place real outbound phone calls to US and Canadian numbers on a user's behalf, from the user's own SMS-verified caller ID. Calls are asynchronous (place_call returns a call ID, get_call returns progress, transcript, recording link and a structured outcome) and the voice agent is disclosure-first with anti-abuse limits. It is reached at https://mcp.dialmcp.com/mcp over Streamable HTTP with OAuth 2.1, offers an MIT-licensed stdio bridge for local-only clients, and is built by Datawizz Inc., the makers of Gamut. It is free during launch.
 image: https://dialmcp.com/og-preview.jpg
@@ -185,38 +222,52 @@ network: true
 overview: 'DialMCP is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MCP, AI Agents, Phone Calls, and Voice AI.
 
 
-  DialMCP''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 20 more developer resources.'
+  DialMCP''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
 plans:
-- name: Dialmcp Com Plans Pricing
+- name: DialMCP Plans Pricing
   plan_count: 1
   slug: dialmcp-com-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 7
-  name: Dialmcp Com Rate Limits
+  name: DialMCP Rate Limits
   slug: dialmcp-com-rate-limits
-scopes:
-- name: Dialmcp Com Scopes
-  scope_count: 0
-  slug: dialmcp-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.1
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.12
+      facet: regulatory
+      mean: 17.9
+      score: 18.7
+      weight: 0.15
+    base: 35.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.37
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 50.0
-    discoverability: 71.7
-    operational_transparency: 36.8
+    developer_ergonomics: 48.8
+    discoverability: 75.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -225,20 +276,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dialmcp Com Authentication
+  name: DialMCP Authentication
   slug: dialmcp-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dialmcp Com Domain Security
+  name: DialMCP Domain Security
   slug: dialmcp-com-domain-security
   summary_line: TLSv1.3
 slug: dialmcp-com

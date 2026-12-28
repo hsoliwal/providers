@@ -19,34 +19,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-11-06'
+  score: 54.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Alternativasia Com Agentic Access
+  name: Alternativas IA Agentic Access
   operation_count: 63
   slug: alternativasia-com-agentic-access
   summary_line: 63 operations · 4 acting
@@ -54,6 +66,7 @@ api_count: 1
 apis:
 - baseURL: https://alternativasia.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The A2a API from Alternativas IA — 1 operation(s) for a2a.
   name: Alternativas IA A2a API
   slug: alternativasia-com-a2a-api
@@ -89,6 +102,7 @@ apis:
   slug: alternativasia-com-api-llms-txt-api
 - baseURL: https://alternativasia.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ask API from Alternativas IA — 1 operation(s) for ask.
   name: Alternativas IA Ask API
   slug: alternativasia-com-ask-api
@@ -119,6 +133,7 @@ apis:
   slug: alternativasia-com-docs-llms-txt-api
 - baseURL: https://alternativasia.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Feeds API from Alternativas IA — 2 operation(s) for feeds.
   name: Alternativas IA Feeds API
   slug: alternativasia-com-feeds-api
@@ -139,6 +154,7 @@ apis:
   slug: alternativasia-com-listing-cover-api
 - baseURL: https://alternativasia.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Listings API from Alternativas IA — 2 operation(s) for listings.
   name: Alternativas IA Listings API
   slug: alternativasia-com-listings-api
@@ -179,6 +195,7 @@ apis:
   slug: alternativasia-com-mcp-llms-txt-api
 - baseURL: https://alternativasia.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Me API from Alternativas IA — 1 operation(s) for me.
   name: Alternativas IA Me API
   slug: alternativasia-com-me-api
@@ -189,6 +206,7 @@ apis:
   slug: alternativasia-com-og-api
 - baseURL: https://alternativasia.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from Alternativas IA — 1 operation(s) for openapi.json.
   name: Alternativas IA Openapi.json API
   slug: alternativasia-com-openapi-json-api
@@ -209,6 +227,7 @@ apis:
   slug: alternativasia-com-schemamap-xml-api
 - baseURL: https://alternativasia.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Server.json API from Alternativas IA — 1 operation(s) for server.json.
   name: Alternativas IA Server.json API
   slug: alternativasia-com-server-json-api
@@ -244,6 +263,11 @@ apis:
   slug: alternativasia-com-well-known-api
 artifact_total: 49
 common:
+- group: other
+  href: https://artifacts.apis.io/alternativasia-com/capabilities/alternativasia-com-capability-edges.yml
+  title: Alternativas IA Business Capability Map
+  type: CapabilityMap
+  url: capabilities/alternativasia-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/alternativasia-com/agentic-access/alternativasia-com-agentic-access.yml
   title: ''
@@ -366,6 +390,31 @@ common:
   title: ''
   type: Contact
   url: https://alternativasia.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/alternativasia-com/terms/alternativasia-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alternativasia-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alternativasia-com/privacy/alternativasia-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alternativasia-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alternativasia-com/eligibility/alternativasia-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alternativasia-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/alternativasia-com/ai-preferences/alternativasia-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/alternativasia-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/alternativasia-com/data-license/alternativasia-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alternativasia-com-data-license.yml
 created: '2026-11-01'
 description: 'alternativasia-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
 image: https://alternativasia.com/api/og?site=alternativasia&title=Alternativas+IA&subtitle=Alternativas+a+las+mejores+herramientas+de+IA
@@ -393,18 +442,18 @@ modified: '2026-11-01'
 name: Alternativas IA
 nav: Providers
 network: true
-overview: 'Alternativas IA publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Agent API, Agent Instructions.md API, and 35 more. Tagged areas include Directory, Analytics, and Marketing.
+overview: 'Alternativas IA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including A2a API, Agent API, Agent Instructions.md API, and 35 more. Tagged areas include Directory, Analytics, and Marketing.
 
 
   The Alternativas IA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Alternativas IA''s developer surface includes authentication, documentation, pricing, engineering blog, and 22 more developer resources.'
+  Alternativas IA''s developer surface includes authentication, documentation, pricing, engineering blog, and 28 more developer resources.'
 plans:
-- name: Alternativasia Com Plans Pricing
+- name: Alternativas IA Plans Pricing
   plan_count: 6
   slug: alternativasia-com-plans-pricing
-random_paper: 12
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -419,29 +468,52 @@ rules:
     warn: 1
   slug: alternativasia-com-rules
 scopes:
-- name: Alternativasia Com Scopes
+- name: Alternativas IA Scopes
   scope_count: 2
   slug: alternativasia-com-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.75
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 64.8
+    artifact_dirs: 32
+    catalog_earned: 61.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.3
+    catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 54.9
-    developer_ergonomics: 24.3
-    discoverability: 48.3
+    contract_quality: 59.1
+    developer_ergonomics: 23.7
+    discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 45.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -457,23 +529,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Alternativasia Com Authentication
+  name: Alternativas IA Authentication
   slug: alternativasia-com-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Alternativasia Com Domain Security
+  name: Alternativas IA Domain Security
   slug: alternativasia-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: alternativasia-com
 tags:
 - Directory

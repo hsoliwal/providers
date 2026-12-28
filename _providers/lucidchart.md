@@ -17,39 +17,52 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 3
+- acting_count: 8
   human_in_the_loop: 0
   name: Lucidchart Agentic Access
-  operation_count: 5
+  operation_count: 15
   slug: lucidchart-agentic-access
-  summary_line: 5 operations · 3 acting
+  summary_line: 15 operations · 8 acting
 api_count: 1
 apis:
 - description: Programmatically create, search, read, copy, trash, and restore Lucid documents and folders. Manage collaborators and document permissions. Transfer content (import/export) and embed Lucid documents i
@@ -107,7 +120,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lucidchart/capabilities/lucidchart-capability-edges.yml
-  title: ''
+  title: Lucidchart Business Capability Map
   type: CapabilityMap
   url: capabilities/lucidchart-capability-edges.yml
 - group: agent
@@ -188,7 +201,7 @@ modified: '2026-05-08'
 name: Lucidchart
 nav: Providers
 network: true
-overview: 'Lucidchart publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Groups API, Schemas API, Service Provider Config API, and 8 more. Tagged areas include Productivity, Diagramming, Visualization, Visual Workspace, and Software-as-a-Service.
+overview: 'Lucidchart publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Groups API, Schemas API, Service Provider Config API, and 8 more. Tagged areas include Productivity, Diagramming, Visualization, Visual Workspace, and Software-as-a-Service.
 
 
   The Lucidchart catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -199,7 +212,7 @@ plans:
 - name: Lucidchart Plans Pricing
   plan_count: 4
   slug: lucidchart-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Lucidchart Rate Limits
@@ -218,44 +231,61 @@ rules:
     warn: 2
   slug: lucidchart-rules
 score:
-  band: developing
-  composite: 39.7
+  band: thin
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.48
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 56.1
-    developer_ergonomics: 47.6
+    contract_quality: 65.3
+    developer_ergonomics: 46.5
     discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 38.9
+    operational_transparency: 11.9
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 57.1
-      total: 7
+      marker_coverage: 100.0
+      total: 4
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/lucidchart/lucidchart-2026-06-20T184747.png
 security:
 - kind: authentication

@@ -11,38 +11,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: half
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
-api_count: 7
+  score: 18.6
+  scored_at: '2026-12-26'
+api_count: 6
 apis:
-- description: CloudSEK API provides endpoints for alerts, incidents, events, and related security data as documented in the API reference.
-  name: CloudSEK API
-  slug: cloudsek-api
 - description: The Bulk API from Cloudsek — 1 operation(s) for bulk.
   name: Cloudsek Bulk API
   slug: cloudsek-bulk-api
@@ -160,6 +169,16 @@ common:
   title: ''
   type: Website
   url: https://www.cloudsek.com
+- group: other
+  href: https://artifacts.apis.io/cloudsek/privacy/cloudsek-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudsek-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudsek/compliance/cloudsek-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cloudsek-compliance.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -184,6 +203,9 @@ json_schemas:
 - name: GetV2IncidentsAlertsResponse
   property_count: 4
   slug: cloudsek-get-v2-incidents-alerts-response
+- name: PatchV2EventsIdAssigneeRequest
+  property_count: 1
+  slug: cloudsek-patch-v2-events-id-assignee-request
 - name: PatchV2IncidentsIdRequest
   property_count: 5
   slug: cloudsek-patch-v2-incidents-id-request
@@ -203,13 +225,13 @@ modified: '2026-10-09'
 name: Cloudsek
 nav: Providers
 network: true
-overview: 'Cloudsek is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Bulk API, Comments API, and 5 more. Tagged areas include Security, Threat Intelligence, Attack Path, Predictive Analytics, and Cyber Risk.
+overview: 'Cloudsek is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Bulk API, Comments API, Events API, and 3 more. Tagged areas include Security, Threat Intelligence, Attack Path, Predictive Analytics, and Cyber Risk.
 
 
   The Cloudsek catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cloudsek''s developer surface includes CLI, authentication, support, engineering blog, getting-started guide, and 16 more developer resources.'
+  Cloudsek''s developer surface includes CLI, authentication, support, engineering blog, getting-started guide, and 18 more developer resources.'
 random_paper: 18
 rules:
 - authorship: generated
@@ -225,24 +247,41 @@ rules:
     warn: 1
   slug: cloudsek-rules
 score:
-  band: emerging
-  composite: 24.6
+  band: thin
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.01
+      facet: regulatory
+      mean: 15.1
+      score: 28.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.97
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 22.5
-    developer_ergonomics: 28.6
-    discoverability: 63.4
-    operational_transparency: 5.3
-  previous_composite: 29.8
+    contract_quality: 26.0
+    developer_ergonomics: 39.5
+    discoverability: 64.3
+    operational_transparency: 9.5
+  previous_composite: 32.0
   provenance:
     conformance: derived
     contracts:
@@ -256,10 +295,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

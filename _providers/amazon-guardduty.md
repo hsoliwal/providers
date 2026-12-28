@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -9,146 +9,505 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 39
+- acting_count: 58
   human_in_the_loop: 2
-  name: Amazon Guardduty Agentic Access
-  operation_count: 67
+  name: Amazon GuardDuty Agentic Access
+  operation_count: 103
   slug: amazon-guardduty-agentic-access
-  summary_line: 67 operations · 39 acting · 2 human-in-the-loop
-api_count: 1
+  summary_line: 103 operations · 58 acting · 2 human-in-the-loop
+api_count: 20
 apis:
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Admin API from Amazon GuardDuty — 3 operation(s) for admin.
   name: Amazon GuardDuty Admin API
+  phrasing_intents:
+  - id: DescribeOrganizationConfiguration
+    intent: Get the delegated administrator account
+    question: Which account is the delegated administrator for GuardDuty?
+  - id: UpdateOrganizationConfiguration
+    intent: Configure the delegated administrator
+    question: How do I make a delegated administrator the auto-enable for new members?
+  - id: DisableOrganizationAdminAccount
+    intent: Remove the delegated administrator
+    question: How do I stop an account from being the GuardDuty delegated administrator?
+  - id: EnableOrganizationAdminAccount
+    intent: Designate a delegated administrator
+    question: How do I make an account the GuardDuty delegated administrator?
+  - id: ListOrganizationAdminAccounts
+    intent: List delegated administrator accounts
+    question: Which accounts are delegated administrators for GuardDuty?
+  phrasing_ops: 5
   slug: amazon-guardduty-admin-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Detector API from Amazon GuardDuty — 37 operation(s) for detector.
   name: Amazon GuardDuty Detector API
+  phrasing_intents:
+  - id: CreateDetector
+    intent: Create a GuardDuty detector
+    question: How do I start using GuardDuty in a Region?
+  - id: ListDetectors
+    intent: List GuardDuty detectors
+    question: Which GuardDuty detectors exist in my account?
+  - id: DeleteDetector
+    intent: Delete a GuardDuty detector
+    question: How do I stop using GuardDuty in a Region?
+  - id: GetDetector
+    intent: Get a GuardDuty detector
+    question: What features are enabled on my detector?
+  - id: UpdateDetector
+    intent: Update a GuardDuty detector
+    question: How do I change the finding publishing frequency of my detector?
+  - id: AcceptAdministratorInvitation
+    intent: Accept a GuardDuty administrator invitation
+    question: How do I accept an invitation to be a GuardDuty member?
+  - id: GetAdministratorAccount
+    intent: Get the administrator account
+    question: Which account is my GuardDuty administrator?
+  - id: DisassociateFromAdministratorAccount
+    intent: Disassociate from a GuardDuty administrator
+    question: How do I stop being monitored by a GuardDuty administrator?
+  phrasing_ops: 57
   slug: amazon-guardduty-detector-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Invitation API from Amazon GuardDuty — 4 operation(s) for invitation.
   name: Amazon GuardDuty Invitation API
+  phrasing_intents:
+  - id: DeclineInvitations
+    intent: Decline membership invitations
+    question: How do I decline an invitation to join an organization's GuardDuty account?
+  - id: DeleteInvitations
+    intent: Delete membership invitations
+    question: How do I delete membership invitations I no longer want?
+  - id: GetInvitationsCount
+    intent: Count pending membership invitations
+    question: How many membership invitations are waiting on my account?
+  - id: ListInvitations
+    intent: List membership invitations
+    question: Which GuardDuty membership invitations have been sent to my account?
+  phrasing_ops: 4
   slug: amazon-guardduty-invitation-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon GuardDuty — 2 operation(s) for tags.
   name: Amazon GuardDuty Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a GuardDuty resource
+    question: Which tags are applied to a GuardDuty detector or publishing destination?
+  - id: TagResource
+    intent: Add tags to a GuardDuty resource
+    question: How do I tag a GuardDuty detector with a department and owner?
+  - id: UntagResource
+    intent: Remove tags from a GuardDuty resource
+    question: How do I remove a tag key from a GuardDuty detector?
+  phrasing_ops: 3
   slug: amazon-guardduty-tags-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Administrator API from Amazon GuardDuty — 2 operation(s) for guardduty administrator.
   name: Amazon GuardDuty Guardduty Administrator API
+  phrasing_intents:
+  - id: AcceptAdministratorInvitation
+    intent: Accept an administrator invitation
+    question: How do I accept an invitation to join a GuardDuty administrator account?
+  - id: GetAdministratorAccount
+    intent: Get the administrator account of a member
+    question: Which GuardDuty administrator account is my member account associated with?
+  - id: DisassociateFromAdministratorAccount
+    intent: Leave the administrator account
+    question: How do I disassociate a member account from its administrator?
+  phrasing_ops: 3
   slug: amazon-guardduty-administrator-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Association API from Amazon GuardDuty — 1 operation(s) for guardduty association.
   name: Amazon GuardDuty Guardduty Association API
+  phrasing_intents:
+  - id: DeleteCustomDetectionRuleAssociation
+    intent: Disable a custom detection rule
+    question: How do I stop a custom detection rule from running?
+  - id: GetCustomDetectionRuleAssociation
+    intent: Get a custom detection rule association
+    question: What mode is a custom detection rule currently running in?
+  - id: UpdateCustomDetectionRuleAssociation
+    intent: Change a custom detection rule's mode
+    question: How do I switch a custom detection rule to dry run mode?
+  phrasing_ops: 3
   slug: amazon-guardduty-association-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Custom Detection Rule API from Amazon GuardDuty — 5 operation(s) for guardduty custom detection rule.
   name: Amazon GuardDuty Guardduty Custom Detection Rule API
+  phrasing_intents:
+  - id: CreateCustomDetectionRuleAssociation
+    intent: Enable a custom detection rule in an account
+    question: How do I turn on a custom detection rule for my account?
+  - id: ListCustomDetectionRuleAssociations
+    intent: List custom rule associations
+    question: Which custom detection rules are enabled in my account right now?
+  - id: CreateCustomDetectionRuleOrgConfiguration
+    intent: Enable a custom rule across the organization
+    question: How do I turn on a custom detection rule for every member account in my organization?
+  - id: ListCustomDetectionRuleOrgConfigurations
+    intent: List organization custom rule configurations
+    question: Which custom detection rules are configured at the organization level?
+  - id: DeleteCustomDetectionRuleOrgConfiguration
+    intent: Delete an organization custom rule configuration
+    question: How do I stop a custom detection rule from running across my organization?
+  - id: GetCustomDetectionRuleOrgConfiguration
+    intent: Get an organization custom rule configuration
+    question: What execution mode is a custom rule set to in my organization?
+  - id: UpdateCustomDetectionRuleOrgConfiguration
+    intent: Update an organization custom rule configuration
+    question: How do I change which accounts a custom rule is enabled for organization-wide?
+  - id: GetCustomDetectionRule
+    intent: Get a custom detection rule's logic
+    question: What detection logic does a custom detection rule contain?
+  phrasing_ops: 9
   slug: amazon-guardduty-custom-detection-rule-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Filter API from Amazon GuardDuty — 2 operation(s) for guardduty filter.
   name: Amazon GuardDuty Guardduty Filter API
+  phrasing_intents:
+  - id: CreateFilter
+    intent: Create a saved filter
+    question: How do I save a filter that hides findings I don't care about?
+  - id: ListFilters
+    intent: List saved filters
+    question: Which saved filters are configured on my GuardDuty detector?
+  - id: DeleteFilter
+    intent: Delete a saved filter
+    question: How do I remove a saved filter I no longer need?
+  - id: GetFilter
+    intent: Get a saved filter
+    question: What criteria does a particular saved filter use?
+  - id: UpdateFilter
+    intent: Update a saved filter
+    question: Can I change the criteria of a filter I already saved?
+  phrasing_ops: 5
   slug: amazon-guardduty-filter-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Findings API from Amazon GuardDuty — 7 operation(s) for guardduty findings.
   name: Amazon GuardDuty Guardduty Findings API
+  phrasing_intents:
+  - id: ArchiveFindings
+    intent: Archive findings
+    question: How do I archive findings so they stop showing up in my findings list?
+  - id: CreateSampleFindings
+    intent: Generate sample findings
+    question: How do I generate sample findings for testing GuardDuty?
+  - id: GetFindings
+    intent: Get findings by ID
+    question: How do I look up the details of specific findings by their IDs?
+  - id: GetFindingsStatistics
+    intent: Get findings statistics
+    question: How many findings of each type does GuardDuty have?
+  - id: ListFindings
+    intent: List findings
+    question: Which findings are currently open in my detector?
+  - id: UnarchiveFindings
+    intent: Restore archived findings
+    question: How do I bring archived findings back into my findings list?
+  - id: UpdateFindingsFeedback
+    intent: Mark findings as useful or not useful
+    question: How do I tell GuardDuty whether a finding was useful?
+  phrasing_ops: 7
   slug: amazon-guardduty-findings-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Investigation API from Amazon GuardDuty — 3 operation(s) for guardduty investigation.
   name: Amazon GuardDuty Guardduty Investigation API
+  phrasing_intents:
+  - id: CreateInvestigation
+    intent: Start an automated investigation
+    question: How do I kick off an automated investigation into a finding?
+  - id: GetInvestigation
+    intent: Get an investigation's results
+    question: What has my investigation found so far?
+  - id: ListInvestigations
+    intent: List investigations for a detector
+    question: Which investigations have been run on my detector?
+  phrasing_ops: 3
   slug: amazon-guardduty-investigation-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Ipset API from Amazon GuardDuty — 2 operation(s) for guardduty ipset.
   name: Amazon GuardDuty Guardduty Ipset API
+  phrasing_intents:
+  - id: CreateIPSet
+    intent: Create an IP set
+    question: How do I add a trusted IP list so GuardDuty ignores traffic from it?
+  - id: ListIPSets
+    intent: List IP sets
+    question: Which trusted IP lists exist in my GuardDuty account?
+  - id: DeleteIPSet
+    intent: Delete an IP set
+    question: How do I remove a trusted IP list from GuardDuty?
+  - id: GetIPSet
+    intent: Get an IP set
+    question: What format and location does a particular IP set use?
+  - id: UpdateIPSet
+    intent: Update an IP set
+    question: How do I change the IP addresses in an existing trusted IP list?
+  phrasing_ops: 5
   slug: amazon-guardduty-ipset-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Malware Protection Plan API from Amazon GuardDuty — 2 operation(s) for guardduty malware protection plan.
   name: Amazon GuardDuty Guardduty Malware Protection Plan API
+  phrasing_intents:
+  - id: CreateMalwareProtectionPlan
+    intent: Create a malware protection plan
+    question: How do I protect a resource with malware protection?
+  - id: ListMalwareProtectionPlans
+    intent: List malware protection plans
+    question: Which resources have malware protection plans?
+  - id: DeleteMalwareProtectionPlan
+    intent: Delete a malware protection plan
+    question: How do I stop protecting a resource with malware protection?
+  - id: GetMalwareProtectionPlan
+    intent: Get a malware protection plan
+    question: What role and actions does a malware protection plan use?
+  - id: UpdateMalwareProtectionPlan
+    intent: Update a malware protection plan
+    question: Can I change the role a malware protection plan uses?
+  phrasing_ops: 5
   slug: amazon-guardduty-malware-protection-plan-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Malware Scan API from Amazon GuardDuty — 3 operation(s) for guardduty malware scan.
   name: Amazon GuardDuty Guardduty Malware Scan API
+  phrasing_intents:
+  - id: DescribeMalwareScans
+    intent: List malware scans for a detector
+    question: Which malware scans have run on my GuardDuty detector?
+  - id: GetMalwareScan
+    intent: Get a malware scan
+    question: What is the status of a specific malware scan?
+  - id: ListMalwareScans
+    intent: List malware scans across accounts
+    question: Which malware scans have been run across all my member accounts?
+  - id: StartMalwareScan
+    intent: Start a malware scan on a resource
+    question: How do I start a malware scan on an EC2 instance?
+  phrasing_ops: 4
   slug: amazon-guardduty-malware-scan-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Master API from Amazon GuardDuty — 2 operation(s) for guardduty master.
   name: Amazon GuardDuty Guardduty Master API
+  phrasing_intents:
+  - id: AcceptInvitation
+    intent: Accept an administrator invitation
+    question: How do I accept an invitation to be monitored by a GuardDuty administrator?
+  - id: GetMasterAccount
+    intent: Get the administrator account
+    question: Which GuardDuty administrator account is my member account associated with?
+  - id: DisassociateFromMasterAccount
+    intent: Leave the administrator account
+    question: How do I stop being monitored by a GuardDuty administrator?
+  phrasing_ops: 3
   slug: amazon-guardduty-master-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Member API from Amazon GuardDuty — 9 operation(s) for guardduty member.
   name: Amazon GuardDuty Guardduty Member API
+  phrasing_intents:
+  - id: CreateMembers
+    intent: Add member accounts by account ID
+    question: How do I add new member accounts to GuardDuty by their account IDs?
+  - id: ListMembers
+    intent: List member accounts of an administrator
+    question: Which member accounts are associated with my GuardDuty administrator account?
+  - id: DeleteMembers
+    intent: Remove member accounts from an administrator
+    question: How do I delete member accounts from my GuardDuty administrator account?
+  - id: DisassociateMembers
+    intent: Disassociate member accounts from an administrator
+    question: How do I disassociate member accounts from my GuardDuty administrator account?
+  - id: GetMemberDetectors
+    intent: Check data sources enabled for member detectors
+    question: Which data sources are enabled on the member accounts' detectors?
+  - id: GetMembers
+    intent: Describe member accounts of an administrator
+    question: What are the details of the member accounts on my GuardDuty administrator account?
+  - id: InviteMembers
+    intent: Invite accounts to join as members
+    question: How do I invite other AWS accounts to join my GuardDuty administrator account as members?
+  - id: StartMonitoringMembers
+    intent: Resume monitoring member accounts
+    question: How do I turn GuardDuty monitoring back on for member accounts I stopped?
+  phrasing_ops: 10
   slug: amazon-guardduty-member-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Operations API from Amazon GuardDuty — 8 operation(s) for guardduty operations.
   name: Amazon GuardDuty Guardduty Operations API
+  phrasing_intents:
+  - id: GetCoverageStatistics
+    intent: Get aggregated coverage statistics
+    question: How much of my account is covered by GuardDuty runtime monitoring?
+  - id: ListCoverage
+    intent: List coverage details for resources
+    question: Which resources in my account are covered by GuardDuty runtime monitoring?
+  - id: GetMalwareScanSettings
+    intent: Get malware scan settings
+    question: What malware scan settings are configured for my detector?
+  - id: UpdateMalwareScanSettings
+    intent: Update malware scan settings
+    question: How do I change which resources are scanned for malware?
+  - id: GetOrganizationStatistics
+    intent: Get organization-wide feature usage
+    question: How many member accounts have each GuardDuty feature enabled?
+  - id: GetRemainingFreeTrialDays
+    intent: Count days left in a free trial
+    question: How many days are left on the free trial for my GuardDuty detector?
+  - id: GetUsageStatistics
+    intent: Get GuardDuty usage statistics
+    question: How much have I used GuardDuty over the last 30 days?
+  - id: SendObjectMalwareScan
+    intent: Scan a single S3 object for malware
+    question: Can I scan one S3 object for malware on demand?
+  phrasing_ops: 8
   slug: amazon-guardduty-operations-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Publishingdestination API from Amazon GuardDuty — 2 operation(s) for guardduty publishingdestination.
   name: Amazon GuardDuty Guardduty Publishingdestination API
+  phrasing_intents:
+  - id: CreatePublishingDestination
+    intent: Create a publishing destination for findings
+    question: How do I export GuardDuty findings to an S3 bucket?
+  - id: ListPublishingDestinations
+    intent: List publishing destinations for a detector
+    question: Which S3 buckets are my GuardDuty findings being exported to?
+  - id: DeletePublishingDestination
+    intent: Delete a publishing destination
+    question: How do I stop exporting findings to a bucket?
+  - id: DescribePublishingDestination
+    intent: Describe a publishing destination
+    question: What type and status is a particular publishing destination?
+  - id: UpdatePublishingDestination
+    intent: Update a publishing destination
+    question: Can I change the properties of an existing publishing destination?
+  phrasing_ops: 5
   slug: amazon-guardduty-publishingdestination-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Threatentityset API from Amazon GuardDuty — 2 operation(s) for guardduty threatentityset.
   name: Amazon GuardDuty Guardduty Threatentityset API
+  phrasing_intents:
+  - id: CreateThreatEntitySet
+    intent: Create a threat entity set
+    question: How do I upload a list of known malicious IPs to GuardDuty?
+  - id: ListThreatEntitySets
+    intent: List threat entity sets
+    question: Which threat entity sets are configured on my GuardDuty detector?
+  - id: DeleteThreatEntitySet
+    intent: Delete a threat entity set
+    question: How do I remove a threat entity set I no longer use?
+  - id: GetThreatEntitySet
+    intent: Get a threat entity set
+    question: What format and location does a particular threat entity set use?
+  - id: UpdateThreatEntitySet
+    intent: Update a threat entity set
+    question: How do I change the file location of an existing threat entity set?
+  phrasing_ops: 5
   slug: amazon-guardduty-threatentityset-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Threatintelset API from Amazon GuardDuty — 2 operation(s) for guardduty threatintelset.
   name: Amazon GuardDuty Guardduty Threatintelset API
+  phrasing_intents:
+  - id: CreateThreatIntelSet
+    intent: Create a threat intel set
+    question: How do I upload a list of known malicious IPs to GuardDuty?
+  - id: ListThreatIntelSets
+    intent: List threat intelligence sets
+    question: Which threat intel sets are loaded in my GuardDuty detector?
+  - id: DeleteThreatIntelSet
+    intent: Delete a threat intel set
+    question: How do I remove a threat intel set I no longer use?
+  - id: GetThreatIntelSet
+    intent: Get a threat intel set
+    question: What format and location does a particular threat intel set use?
+  - id: UpdateThreatIntelSet
+    intent: Update a threat intel set
+    question: How do I rotate the file behind an existing threat intel set?
+  phrasing_ops: 5
   slug: amazon-guardduty-threatintelset-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Trustedentityset API from Amazon GuardDuty — 2 operation(s) for guardduty trustedentityset.
   name: Amazon GuardDuty Guardduty Trustedentityset API
+  phrasing_intents:
+  - id: CreateTrustedEntitySet
+    intent: Create a trusted entity set
+    question: How do I stop GuardDuty from flagging traffic from known good IPs?
+  - id: ListTrustedEntitySets
+    intent: List trusted entity sets
+    question: Which IP ranges and domains are on my trusted entity set?
+  - id: DeleteTrustedEntitySet
+    intent: Delete a trusted entity set
+    question: How do I remove a trusted entity set?
+  - id: GetTrustedEntitySet
+    intent: Get a trusted entity set
+    question: What IPs and domains are in a particular trusted entity set?
+  - id: UpdateTrustedEntitySet
+    intent: Update a trusted entity set
+    question: How do I replace the IPs in an existing trusted entity set?
+  phrasing_ops: 5
   slug: amazon-guardduty-trustedentityset-api
-artifact_total: 1237
+artifact_total: 1335
 collections:
 - collection_type: postman
   name: Amazon GuardDuty Admin API
@@ -178,6 +537,140 @@ collections:
   name: Amazon GuardDuty
   slug: open-amazon-guardduty
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/rules/amazon-guardduty-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-guardduty-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/rules/amazon-guardduty-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-guardduty-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/rules/amazon-guardduty-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-guardduty-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/vocabulary/amazon-guardduty-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-guardduty-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-guardduty/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/data-model/amazon-guardduty-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-guardduty-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-guardduty/cli/amazon-guardduty-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-guardduty-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-guardduty/changelog/amazon-guardduty-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-guardduty-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/conventions/amazon-guardduty-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-guardduty-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/conventions/amazon-guardduty-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-guardduty-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  href: https://artifacts.apis.io/amazon-guardduty/lifecycle/amazon-guardduty-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/amazon-guardduty-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/lifecycle/amazon-guardduty-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-guardduty-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/errors/amazon-guardduty-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-guardduty-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/errors/amazon-guardduty-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-guardduty-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-guardduty/conformance/amazon-guardduty-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-guardduty-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-guardduty/llms/amazon-guardduty-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-guardduty-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-guardduty/well-known/amazon-guardduty-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-guardduty-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-guardduty/well-known/amazon-guardduty-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-guardduty-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-guardduty/hosts/amazon-guardduty-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-guardduty-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-guardduty/vendors/amazon-guardduty-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-guardduty-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-guardduty/packages/amazon-guardduty-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-guardduty-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-guardduty/packages/amazon-guardduty-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-guardduty-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://aws.amazon.com/about-aws/whats-new/2023/04/amazon-guardduty-aws-lambda/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   title: ''
   type: Pricing
@@ -199,7 +692,7 @@ common:
   url: plans/amazon-guardduty-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-guardduty/capabilities/amazon-guardduty-capability-edges.yml
-  title: ''
+  title: Amazon GuardDuty Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-guardduty-capability-edges.yml
 - group: company
@@ -289,11 +782,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-guardduty-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-guardduty/terms/amazon-guardduty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-guardduty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-guardduty/compliance/amazon-guardduty-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-guardduty-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-guardduty/ai-preferences/amazon-guardduty-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-guardduty-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon GuardDuty is an intelligent threat detection service that continuously monitors your AWS accounts, workloads, and data for malicious activity. It uses machine learning, anomaly detection, and integrated threat intelligence to identify and prioritize potential threats to your AWS environment.
 examples:
 - key_count: 6
-  name: Amazon Guardduty Example
+  name: Amazon GuardDuty Example
   slug: amazon-guardduty-example
 - key_count: 2
   name: Guardduty Accept Administrator Invitation Request Example
@@ -1217,7 +1725,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Guardduty Finops
+  name: Amazon GuardDuty Finops
   primary_unit: vcpu
   service_category: ''
   slug: amazon-guardduty-finops
@@ -1235,9 +1743,294 @@ integrations:
 - description: Combine with Macie for comprehensive data security and threat detection.
   name: Amazon Macie
 json_schemas:
+- name: AcceptAdministratorInvitationRequest
+  property_count: 3
+  slug: amazon-guardduty-accept-administrator-invitation-request
+- name: AcceptAdministratorInvitationResponse
+  property_count: 0
+  slug: amazon-guardduty-accept-administrator-invitation-response
+- name: AcceptInvitationRequest
+  property_count: 3
+  slug: amazon-guardduty-accept-invitation-request
+- name: AcceptInvitationResponse
+  property_count: 0
+  slug: amazon-guardduty-accept-invitation-response
+- name: ArchiveFindingsRequest
+  property_count: 2
+  slug: amazon-guardduty-archive-findings-request
+- name: CreateCustomDetectionRuleAssociationRequest
+  property_count: 4
+  slug: amazon-guardduty-create-custom-detection-rule-association-request
+- name: CreateCustomDetectionRuleOrgConfigurationRequest
+  property_count: 5
+  slug: amazon-guardduty-create-custom-detection-rule-org-configuration-request
+- name: CreateFilterRequest
+  property_count: 8
+  slug: amazon-guardduty-create-filter-request
+- name: CreateInvestigationRequest
+  property_count: 3
+  slug: amazon-guardduty-create-investigation-request
+- name: CreateInvestigationResponse
+  property_count: 1
+  slug: amazon-guardduty-create-investigation-response
+- name: CreateIPSetRequest
+  property_count: 8
+  slug: amazon-guardduty-create-ipset-request
+- name: CreateMalwareProtectionPlanRequest
+  property_count: 5
+  slug: amazon-guardduty-create-malware-protection-plan-request
+- name: CreateMembersRequest
+  property_count: 2
+  slug: amazon-guardduty-create-members-request
+- name: CreatePublishingDestinationRequest
+  property_count: 5
+  slug: amazon-guardduty-create-publishing-destination-request
+- name: CreateThreatEntitySetRequest
+  property_count: 8
+  slug: amazon-guardduty-create-threat-entity-set-request
+- name: CreateThreatIntelSetRequest
+  property_count: 8
+  slug: amazon-guardduty-create-threat-intel-set-request
+- name: CreateTrustedEntitySetRequest
+  property_count: 8
+  slug: amazon-guardduty-create-trusted-entity-set-request
+- name: DeleteCustomDetectionRuleAssociationRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-custom-detection-rule-association-request
+- name: DeleteCustomDetectionRuleAssociationResponse
+  property_count: 0
+  slug: amazon-guardduty-delete-custom-detection-rule-association-response
+- name: DeleteFilterRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-filter-request
+- name: DeleteIPSetRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-ipset-request
+- name: DeleteMalwareProtectionPlanRequest
+  property_count: 1
+  slug: amazon-guardduty-delete-malware-protection-plan-request
+- name: DeleteThreatEntitySetRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-threat-entity-set-request
+- name: DeleteThreatIntelSetRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-threat-intel-set-request
+- name: DeleteTrustedEntitySetRequest
+  property_count: 2
+  slug: amazon-guardduty-delete-trusted-entity-set-request
+- name: DescribeMalwareScansRequest
+  property_count: 5
+  slug: amazon-guardduty-describe-malware-scans-request
+- name: DescribeMalwareScansResponse
+  property_count: 2
+  slug: amazon-guardduty-describe-malware-scans-response
+- name: DescribePublishingDestinationRequest
+  property_count: 2
+  slug: amazon-guardduty-describe-publishing-destination-request
+- name: DescribePublishingDestinationResponse
+  property_count: 6
+  slug: amazon-guardduty-describe-publishing-destination-response
+- name: DisassociateFromAdministratorAccountRequest
+  property_count: 1
+  slug: amazon-guardduty-disassociate-from-administrator-account-request
+- name: DisassociateFromAdministratorAccountResponse
+  property_count: 0
+  slug: amazon-guardduty-disassociate-from-administrator-account-response
+- name: DisassociateFromMasterAccountRequest
+  property_count: 1
+  slug: amazon-guardduty-disassociate-from-master-account-request
+- name: DisassociateFromMasterAccountResponse
+  property_count: 0
+  slug: amazon-guardduty-disassociate-from-master-account-response
+- name: GetAdministratorAccountRequest
+  property_count: 1
+  slug: amazon-guardduty-get-administrator-account-request
+- name: GetAdministratorAccountResponse
+  property_count: 1
+  slug: amazon-guardduty-get-administrator-account-response
+- name: GetCoverageStatisticsRequest
+  property_count: 3
+  slug: amazon-guardduty-get-coverage-statistics-request
+- name: GetCustomDetectionRuleAssociationRequest
+  property_count: 2
+  slug: amazon-guardduty-get-custom-detection-rule-association-request
+- name: GetCustomDetectionRuleAssociationResponse
+  property_count: 2
+  slug: amazon-guardduty-get-custom-detection-rule-association-response
+- name: GetFilterRequest
+  property_count: 2
+  slug: amazon-guardduty-get-filter-request
+- name: GetFilterResponse
+  property_count: 9
+  slug: amazon-guardduty-get-filter-response
+- name: GetFindingsRequest
+  property_count: 3
+  slug: amazon-guardduty-get-findings-request
+- name: GetFindingsStatisticsRequest
+  property_count: 6
+  slug: amazon-guardduty-get-findings-statistics-request
+- name: GetInvestigationRequest
+  property_count: 2
+  slug: amazon-guardduty-get-investigation-request
+- name: GetInvestigationResponse
+  property_count: 1
+  slug: amazon-guardduty-get-investigation-response
+- name: GetIPSetRequest
+  property_count: 2
+  slug: amazon-guardduty-get-ipset-request
+- name: GetIPSetResponse
+  property_count: 6
+  slug: amazon-guardduty-get-ipset-response
+- name: GetMalwareProtectionPlanResponse
+  property_count: 8
+  slug: amazon-guardduty-get-malware-protection-plan-response
+- name: GetMalwareScanResponse
+  property_count: 17
+  slug: amazon-guardduty-get-malware-scan-response
+- name: GetMasterAccountRequest
+  property_count: 1
+  slug: amazon-guardduty-get-master-account-request
+- name: GetMasterAccountResponse
+  property_count: 1
+  slug: amazon-guardduty-get-master-account-response
+- name: GetMemberDetectorsResponse
+  property_count: 2
+  slug: amazon-guardduty-get-member-detectors-response
+- name: GetRemainingFreeTrialDaysRequest
+  property_count: 2
+  slug: amazon-guardduty-get-remaining-free-trial-days-request
+- name: GetThreatEntitySetRequest
+  property_count: 2
+  slug: amazon-guardduty-get-threat-entity-set-request
+- name: GetThreatEntitySetResponse
+  property_count: 9
+  slug: amazon-guardduty-get-threat-entity-set-response
+- name: GetThreatIntelSetRequest
+  property_count: 2
+  slug: amazon-guardduty-get-threat-intel-set-request
+- name: GetThreatIntelSetResponse
+  property_count: 6
+  slug: amazon-guardduty-get-threat-intel-set-response
+- name: GetTrustedEntitySetRequest
+  property_count: 2
+  slug: amazon-guardduty-get-trusted-entity-set-request
+- name: GetTrustedEntitySetResponse
+  property_count: 9
+  slug: amazon-guardduty-get-trusted-entity-set-response
+- name: GetUsageStatisticsRequest
+  property_count: 6
+  slug: amazon-guardduty-get-usage-statistics-request
+- name: InviteMembersRequest
+  property_count: 4
+  slug: amazon-guardduty-invite-members-request
+- name: ListCoverageRequest
+  property_count: 5
+  slug: amazon-guardduty-list-coverage-request
+- name: ListCustomDetectionRuleAssociationsRequest
+  property_count: 4
+  slug: amazon-guardduty-list-custom-detection-rule-associations-request
+- name: ListCustomDetectionRuleOrgConfigurationsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-custom-detection-rule-org-configurations-request
+- name: ListCustomDetectionRulesRequest
+  property_count: 3
+  slug: amazon-guardduty-list-custom-detection-rules-request
+- name: ListFiltersRequest
+  property_count: 3
+  slug: amazon-guardduty-list-filters-request
+- name: ListFindingsRequest
+  property_count: 5
+  slug: amazon-guardduty-list-findings-request
+- name: ListInvestigationsRequest
+  property_count: 4
+  slug: amazon-guardduty-list-investigations-request
+- name: ListInvestigationsResponse
+  property_count: 2
+  slug: amazon-guardduty-list-investigations-response
+- name: ListIPSetsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-ipsets-request
+- name: ListMalwareProtectionPlansRequest
+  property_count: 1
+  slug: amazon-guardduty-list-malware-protection-plans-request
+- name: ListMalwareProtectionPlansResponse
+  property_count: 2
+  slug: amazon-guardduty-list-malware-protection-plans-response
+- name: ListMalwareScansRequest
+  property_count: 4
+  slug: amazon-guardduty-list-malware-scans-request
+- name: ListMalwareScansResponse
+  property_count: 2
+  slug: amazon-guardduty-list-malware-scans-response
+- name: ListMembersRequest
+  property_count: 4
+  slug: amazon-guardduty-list-members-request
+- name: ListPublishingDestinationsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-publishing-destinations-request
+- name: ListPublishingDestinationsResponse
+  property_count: 2
+  slug: amazon-guardduty-list-publishing-destinations-response
+- name: ListThreatEntitySetsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-threat-entity-sets-request
+- name: ListThreatIntelSetsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-threat-intel-sets-request
+- name: ListTrustedEntitySetsRequest
+  property_count: 3
+  slug: amazon-guardduty-list-trusted-entity-sets-request
 - name: Amazon GuardDuty Finding
   property_count: 12
   slug: amazon-guardduty
+- name: StartMalwareScanRequest
+  property_count: 3
+  slug: amazon-guardduty-start-malware-scan-request
+- name: StartMonitoringMembersRequest
+  property_count: 2
+  slug: amazon-guardduty-start-monitoring-members-request
+- name: UnarchiveFindingsRequest
+  property_count: 2
+  slug: amazon-guardduty-unarchive-findings-request
+- name: UpdateCustomDetectionRuleAssociationRequest
+  property_count: 3
+  slug: amazon-guardduty-update-custom-detection-rule-association-request
+- name: UpdateCustomDetectionRuleAssociationResponse
+  property_count: 0
+  slug: amazon-guardduty-update-custom-detection-rule-association-response
+- name: UpdateCustomDetectionRuleOrgConfigurationRequest
+  property_count: 4
+  slug: amazon-guardduty-update-custom-detection-rule-org-configuration-request
+- name: UpdateFilterRequest
+  property_count: 6
+  slug: amazon-guardduty-update-filter-request
+- name: UpdateFindingsFeedbackRequest
+  property_count: 4
+  slug: amazon-guardduty-update-findings-feedback-request
+- name: UpdateIPSetRequest
+  property_count: 6
+  slug: amazon-guardduty-update-ipset-request
+- name: UpdateMalwareProtectionPlanRequest
+  property_count: 4
+  slug: amazon-guardduty-update-malware-protection-plan-request
+- name: UpdateMalwareScanSettingsRequest
+  property_count: 3
+  slug: amazon-guardduty-update-malware-scan-settings-request
+- name: UpdateMemberDetectorsRequest
+  property_count: 4
+  slug: amazon-guardduty-update-member-detectors-request
+- name: UpdatePublishingDestinationRequest
+  property_count: 3
+  slug: amazon-guardduty-update-publishing-destination-request
+- name: UpdateThreatEntitySetRequest
+  property_count: 6
+  slug: amazon-guardduty-update-threat-entity-set-request
+- name: UpdateThreatIntelSetRequest
+  property_count: 6
+  slug: amazon-guardduty-update-threat-intel-set-request
+- name: UpdateTrustedEntitySetRequest
+  property_count: 6
+  slug: amazon-guardduty-update-trusted-entity-set-request
 - name: AcceptAdministratorInvitationRequest
   property_count: 2
   slug: guardduty-accept-administrator-invitation-request
@@ -2553,7 +3346,7 @@ json_schemas:
   property_count: 3
   slug: guardduty-vpc-config
 json_structures:
-- name: Amazon Guardduty Structure
+- name: Amazon GuardDuty Structure
   property_count: 12
   slug: amazon-guardduty-structure
 - name: Guardduty Accept Administrator Invitation Request Structure
@@ -3880,21 +4673,21 @@ modified: '2026-09-16'
 name: Amazon GuardDuty
 nav: Providers
 network: true
-overview: 'Amazon GuardDuty publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Detector API, Invitation API, and 17 more. Tagged areas include Anomaly Detection, Amazon Web Services, Compliance, Machine Learning, and Monitoring.
+overview: 'Amazon GuardDuty is listed with 20 APIs on the [APIs.io](https://apis.io/) network, including Admin API, Detector API, Invitation API, and 17 more. Tagged areas include Anomaly Detection, Amazon Web Services, Compliance, Machine Learning, and Monitoring.
 
 
-  The Amazon GuardDuty catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon GuardDuty catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon GuardDuty''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 18 more developer resources.'
+  Amazon GuardDuty''s developer surface includes CLI, changelog, signup flow, getting-started guide, pricing, authentication, developer portal, and 49 more developer resources.'
 plans:
-- name: Amazon Guardduty Plans Pricing
+- name: Amazon GuardDuty Plans Pricing
   plan_count: 13
   slug: amazon-guardduty-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 5
-  name: Amazon Guardduty Rate Limits
+  name: Amazon GuardDuty Rate Limits
   slug: amazon-guardduty-rate-limits
 rules:
 - authorship: generated
@@ -3909,6 +4702,18 @@ rules:
     warn: 4
   slug: amazon-guardduty-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Amazon GuardDuty API Rules
+  rule_count: 58
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-guardduty-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -3921,44 +4726,64 @@ rules:
     warn: 9
   slug: amazon-guardduty-spectral-rules
 score:
-  band: strong
-  composite: 64.5
+  band: exemplar
+  composite: 77.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 15.1
+      score: 34.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.09
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 77.2
+    artifact_dirs: 47
+    catalog_earned: 83.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.9
+    catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 17.4
-    contract_quality: 70.4
-    developer_ergonomics: 65.5
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 91.5
+    contract_governance: 22.0
+    contract_quality: 84.3
+    developer_ergonomics: 82.0
+    discoverability: 91.1
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.4
+  previous_composite: 77.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 80.0
+      marker_coverage: 100.0
       total: 20
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -3966,21 +4791,29 @@ score:
 screenshot: https://apis.io/screenshots/amazon-guardduty/amazon-guardduty-2026-06-20T171659.png
 security:
 - kind: authentication
-  name: Amazon Guardduty Authentication
+  name: Amazon GuardDuty Authentication
   slug: amazon-guardduty-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Guardduty Domain Security
+  name: Amazon GuardDuty Domain Security
   slug: amazon-guardduty-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Guardduty Vulnerability Disclosure
+  name: Amazon GuardDuty Vulnerability Disclosure
   slug: amazon-guardduty-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Guardduty Trust Center
+  name: Amazon GuardDuty Trust Center
   slug: amazon-guardduty-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: test-with-sample-findings
+  slug: amazon-guardduty-test-with-sample-findings
+  url: https://artifacts.apis.io/amazon-guardduty/skills/amazon-guardduty-test-with-sample-findings.md
+- name: triage-findings
+  slug: amazon-guardduty-triage-findings
+  url: https://artifacts.apis.io/amazon-guardduty/skills/amazon-guardduty-triage-findings.md
 slug: amazon-guardduty
 tags:
 - Anomaly Detection

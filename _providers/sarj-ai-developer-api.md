@@ -19,37 +19,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 65.6
-  scored_at: '2026-11-06'
+  score: 66.1
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 150
-  human_in_the_loop: 4
-  name: Sarj Ai Developer Api Agentic Access
+- acting_count: 149
+  human_in_the_loop: 3
+  name: Sarj AI Developer API Agentic Access
   operation_count: 281
   slug: sarj-ai-developer-api-agentic-access
-  summary_line: 281 operations · 150 acting · 4 human-in-the-loop
+  summary_line: 281 operations · 149 acting · 3 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://platform-api.sarj.ai/api/v1
@@ -149,6 +161,7 @@ apis:
   slug: sarj-ai-developer-api-sip-api
 - baseURL: https://platform-api.sarj.ai/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health and status.
   name: Sarj AI Developer API System API
   slug: sarj-ai-developer-api-system-api
@@ -399,7 +412,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sarj-ai-developer-api/capabilities/sarj-ai-developer-api-capability-edges.yml
-  title: ''
+  title: Sarj AI Developer API Business Capability Map
   type: CapabilityMap
   url: capabilities/sarj-ai-developer-api-capability-edges.yml
 - group: company
@@ -563,12 +576,31 @@ common:
   title: ''
   type: Contact
   url: https://sarj.ai/contact
+- group: commercial
+  href: https://artifacts.apis.io/sarj-ai-developer-api/terms/sarj-ai-developer-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sarj-ai-developer-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sarj-ai-developer-api/privacy/sarj-ai-developer-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sarj-ai-developer-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sarj-ai-developer-api/eligibility/sarj-ai-developer-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sarj-ai-developer-api-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sarj-ai/code-standards
 created: '2026-08-04'
 description: Sarj.ai is a voice and chat AI agent platform built for Arabic, English and Urdu, focused on the Saudi and wider MENA market. The public developer surface is a REST API for outbound voice calls — place a call against a saved scenario (immediately, or booked up to 30 days ahead), cancel or reschedule it while it is still pending, create a retry policy governing how often a number is re-dialed, and retrieve the call's status, recording, transcript and asynchronous post-call outcome report. Alongside the call API, Sarj publishes two OpenAI-compatible speech APIs (Speech-to-Text with streaming, and Text-to-Speech with voice cloning), a hosted MCP server exposing createCall and getCall as native agent tools, a second unauthenticated MCP server over its documentation, an A2A agent card, a published Agent Skill with an agentskills.io discovery index, an llms.txt, webhook push notifications covering eleven call outcomes, and an official Python SDK.
 finops:
 - has_sources: true
   method: derived
-  name: Sarj Ai Developer Api Finops
+  name: Sarj AI Developer API Finops
   primary_unit: ''
   service_category: ''
   slug: sarj-ai-developer-api-finops
@@ -583,21 +615,21 @@ modified: '2026-09-16'
 name: Sarj AI Developer API
 nav: Providers
 network: true
-overview: 'Sarj AI Developer API publishes 49 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Profiles API, Analytics API, Audio API, and 46 more. Tagged areas include Voice AI, Voice Agents, Conversational AI, Arabic AI, and Outbound Calls.
+overview: 'Sarj AI Developer API publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including Agent Profiles API, Analytics API, Audio API, and 46 more. Tagged areas include Voice AI, Voice Agents, Conversational AI, Arabic AI, and Outbound Calls.
 
 
   The Sarj AI Developer API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sarj AI Developer API''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, developer console, and 29 more developer resources.'
+  Sarj AI Developer API''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, developer console, and 33 more developer resources.'
 plans:
-- name: Sarj Ai Developer Api Plans Pricing
+- name: Sarj AI Developer API Plans Pricing
   plan_count: 0
   slug: sarj-ai-developer-api-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Sarj Ai Developer Api Rate Limits
+  name: Sarj AI Developer API Rate Limits
   slug: sarj-ai-developer-api-rate-limits
 rules:
 - authorship: generated
@@ -613,28 +645,45 @@ rules:
     warn: 16
   slug: sarj-ai-developer-api-rules
 scopes:
-- name: Sarj Ai Developer Api Scopes
+- name: Sarj AI Developer API Scopes
   scope_count: 1
   slug: sarj-ai-developer-api-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 52.0
+  composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.85
+      facet: regulatory
+      mean: 17.9
+      score: 30.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 46.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.55
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 52.7
-    developer_ergonomics: 69.0
+    contract_quality: 54.8
+    developer_ergonomics: 67.4
     discoverability: 80.0
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -643,7 +692,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 42.9
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -659,29 +708,31 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 33.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 30.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/sarj-ai-developer-api/sarj-ai-developer-api-2026-08-17T081723.png
 security:
 - kind: authentication
-  name: Sarj Ai Developer Api Authentication
+  name: Sarj AI Developer API Authentication
   slug: sarj-ai-developer-api-authentication
   summary_line: http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Sarj Ai Developer Api Domain Security
+  name: Sarj AI Developer API Domain Security
   slug: sarj-ai-developer-api-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: Sarj
   slug: sarj-ai-developer-api-sarj
+  url: https://artifacts.apis.io/sarj-ai-developer-api/skills/sarj-ai-developer-api-sarj.md
 - name: sarj-scheduled-calls
   slug: sarj-ai-developer-api-scheduled-calls
+  url: https://artifacts.apis.io/sarj-ai-developer-api/skills/sarj-ai-developer-api-scheduled-calls.md
 slug: sarj-ai-developer-api
 tags:
 - Voice AI

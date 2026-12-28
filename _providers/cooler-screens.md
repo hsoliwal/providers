@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 9.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: A live, OAuth-protected Model Context Protocol endpoint served by CoolerX from its own apex host and discovered through the RFC 9728 protected-resource metadata document at https://coolerx.com/.well-k
@@ -126,22 +138,33 @@ overview: 'CoolerX is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
   CoolerX''s developer surface includes authentication, support, and 11 more developer resources.'
 plans:
-- name: Cooler Screens Plans Pricing
+- name: CoolerX Plans Pricing
   plan_count: 0
   slug: cooler-screens-plans-pricing
 random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Cooler Screens Rate Limits
+  name: CoolerX Rate Limits
   slug: cooler-screens-rate-limits
 scopes:
-- name: Cooler Screens Scopes
+- name: CoolerX Scopes
   scope_count: 1
   slug: cooler-screens-scopes
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 15.9
+  composite: 14.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.13
+      facet: regulatory
+      mean: 15.1
+      score: 22.6
+      weight: 0.15
+    base: 13.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.64
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -151,13 +174,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 15.9
+  previous_composite: 14.6
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -166,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -177,13 +200,13 @@ score:
 screenshot: https://apis.io/screenshots/cooler-screens/cooler-screens-2026-09-02T145143.png
 security:
 - kind: authentication
-  name: Cooler Screens Authentication
+  name: CoolerX Authentication
   slug: cooler-screens-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Cooler Screens Domain Security
+  name: CoolerX Domain Security
   slug: cooler-screens-domain-security
-  summary_line: TLSv1.3
+  summary_line: no transport/DNS hardening detected
 slug: cooler-screens
 tags:
 - Company

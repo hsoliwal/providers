@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'HTTP API behind the Upsolver SQLake platform, used by the first-party Python SDK (DB API 2.0), CLI, and dbt adapter to execute SQLake SQL statements (DDL, DML, continuous data loading). Authenticated '
@@ -46,7 +58,7 @@ apis:
 artifact_total: 3
 common:
 - group: other
-  title: ''
+  title: Qlik
   type: ParentCompany
   url: https://apis.io/providers/qlik/
 - group: company
@@ -113,10 +125,21 @@ overview: 'Upsolver is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Upsolver''s developer surface includes documentation, changelog, CLI, authentication, and 8 more developer resources.'
-random_paper: 8
+random_paper: 16
 score:
   band: emerging
-  composite: 16.4
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 17.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.14
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -129,18 +152,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 37.2
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 16.4
+    operational_transparency: 19.0
+  previous_composite: 16.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -155,7 +179,7 @@ security:
 - kind: domain-security
   name: Upsolver Domain Security
   slug: upsolver-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: upsolver
 tags:
 - Company

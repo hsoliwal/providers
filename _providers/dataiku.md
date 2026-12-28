@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -73,141 +85,461 @@ apis:
   baseurl_source: declared
   description: Manage sign-off workflows on artifacts
   name: Dataiku Artifact Sign-Offs API
+  phrasing_intents:
+  - id: listArtifactSignOffs
+    intent: List sign-off steps on an artifact
+    question: What sign-off steps are still open on an artifact?
+  - id: getArtifactSignOff
+    intent: Get one sign-off step on an artifact
+    question: Who is assigned to a particular sign-off step on an artifact?
+  - id: delegateSignOff
+    intent: Delegate a sign-off step on an artifact
+    question: Can I reassign a sign-off step to someone else?
+  - id: addSignOffReview
+    intent: Approve or reject a sign-off step on an artifact
+    question: Can I approve or reject a sign-off step on an artifact?
+  phrasing_ops: 4
   slug: dataiku-artifact-sign-offs-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage governed artifacts (models, projects, etc.)
   name: Dataiku Artifacts API
+  phrasing_intents:
+  - id: listArtifacts
+    intent: List governed artifacts
+    question: Which artifacts are governed under a given blueprint?
+  - id: createArtifact
+    intent: Create a governed artifact
+    question: How do I register a new artifact under a blueprint?
+  - id: getArtifact
+    intent: Get a governed artifact
+    question: What are the details of one governed artifact?
+  - id: updateArtifact
+    intent: Update a governed artifact
+    question: Can I change the status of an existing artifact?
+  - id: deleteArtifact
+    intent: Delete a governed artifact
+    question: How do I remove an artifact from governance?
+  phrasing_ops: 5
   slug: dataiku-artifacts-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage API keys for service access
   name: Dataiku Authentication API
+  phrasing_intents:
+  - id: listAuthKeys
+    intent: List API authentication keys
+    question: Which API keys are configured for my deployed services?
+  - id: createAuthKey
+    intent: Create an API authentication key
+    question: How do I generate a new API key for a service?
+  - id: getAuthKey
+    intent: Get an API authentication key
+    question: What services can a given API key access?
+  - id: deleteAuthKey
+    intent: Delete an API authentication key
+    question: How do I revoke an API key?
+  phrasing_ops: 4
   slug: dataiku-authentication-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage blueprint version definitions
   name: Dataiku Blueprint Versions API
+  phrasing_intents:
+  - id: listBlueprintVersions
+    intent: List versions of a governance blueprint
+    question: What versions exist for a governance blueprint?
+  - id: createBlueprintVersion
+    intent: Create a version of a governance blueprint
+    question: How do I create a new version of a Dataiku Govern governance blueprint?
+  - id: getBlueprintVersion
+    intent: Get the definition of a blueprint version
+    question: What does a specific version of a governance blueprint contain?
+  phrasing_ops: 3
   slug: dataiku-blueprint-versions-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage governance blueprints that define artifact types
   name: Dataiku Blueprints API
+  phrasing_intents:
+  - id: listBlueprints
+    intent: List governance blueprints
+    question: What governance blueprints are defined in Dataiku Govern?
+  - id: createBlueprint
+    intent: Create a governance blueprint
+    question: How do I define a new blueprint for governed artifacts?
+  - id: getBlueprint
+    intent: Get a governance blueprint
+    question: What does a particular blueprint define?
+  - id: updateBlueprint
+    intent: Update a governance blueprint
+    question: How do I change the sign-off settings on a blueprint?
+  - id: deleteBlueprint
+    intent: Delete a governance blueprint
+    question: How do I delete a blueprint and its versions?
+  phrasing_ops: 5
   slug: dataiku-blueprints-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Import and export project bundles
   name: Dataiku Bundles API
+  phrasing_intents:
+  - id: listBundles
+    intent: List a project's export bundles
+    question: Which export bundles have been saved for a project?
+  - id: createBundle
+    intent: Create an export bundle for a project
+    question: How do I export a project as a bundle?
+  phrasing_ops: 2
   slug: dataiku-bundles-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage code environments for Python and R
   name: Dataiku Code Envs API
+  phrasing_intents:
+  - id: listCodeEnvs
+    intent: List code environments on the instance
+    question: Which Python and R code environments exist on my Dataiku instance?
+  - id: getCodeEnv
+    intent: Get a code environment definition
+    question: What is the definition of a specific code environment?
+  phrasing_ops: 2
   slug: dataiku-code-envs-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage data connections
   name: Dataiku Connections API
+  phrasing_intents:
+  - id: listConnections
+    intent: List data connections on DSS
+    question: Which data connections are configured on my Dataiku DSS instance?
+  - id: getConnection
+    intent: Get a data connection's definition
+    question: How do I see the full definition of one data connection?
+  phrasing_ops: 2
   slug: dataiku-connections-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage custom fields on artifacts
   name: Dataiku Custom Fields API
+  phrasing_intents:
+  - id: getArtifactCustomFields
+    intent: Get an artifact's custom field values
+    question: What custom field values are set on a Governed artifact?
+  - id: setArtifactCustomFields
+    intent: Set an artifact's custom field values
+    question: How do I update the custom field values on an artifact?
+  phrasing_ops: 2
   slug: dataiku-custom-fields-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage datasets within projects
   name: Dataiku Datasets API
+  phrasing_intents:
+  - id: listDatasets
+    intent: List datasets in a project
+    question: Which datasets exist in my Dataiku project?
+  - id: createDataset
+    intent: Create a dataset in a project
+    question: How do I add a new dataset to a project?
+  - id: getDataset
+    intent: Get a dataset's definition and schema
+    question: What type and schema does a dataset have?
+  - id: updateDataset
+    intent: Update a dataset's definition
+    question: How do I change a dataset's schema or format?
+  - id: deleteDataset
+    intent: Delete a dataset from a project
+    question: How do I remove a dataset from a project?
+  - id: getDatasetData
+    intent: Read rows from a dataset
+    question: How do I read the actual rows of a dataset?
+  - id: getDatasetSchema
+    intent: Get a dataset's column schema
+    question: What column names and types does a dataset have?
+  - id: setDatasetSchema
+    intent: Update a dataset's schema
+    question: How do I change the column schema of a dataset?
+  phrasing_ops: 8
   slug: dataiku-datasets-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage instance-level settings
   name: Dataiku General Settings API
+  phrasing_intents:
+  - id: getGeneralSettings
+    intent: Get the instance's general settings
+    question: What are the current general settings of my Dataiku DSS instance?
+  - id: setGeneralSettings
+    intent: Update the instance's general settings
+    question: How do I change the instance-wide settings of my DSS instance?
+  phrasing_ops: 2
   slug: dataiku-general-settings-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage service generations (versions)
   name: Dataiku Generations API
+  phrasing_intents:
+  - id: listGenerations
+    intent: List a service's generations
+    question: Which generations of a deployed service are available?
+  - id: importGeneration
+    intent: Import a new generation for a service
+    question: How do I deploy a new version of a service from a ZIP bundle?
+  - id: getGeneration
+    intent: Get a generation's details
+    question: What are the details of a specific generation of a service?
+  - id: deleteGeneration
+    intent: Delete a generation from a service
+    question: How do I remove an old version of a service?
+  - id: preloadGeneration
+    intent: Preload a generation into memory
+    question: Can I load a generation into memory before it gets its first request?
+  - id: switchGeneration
+    intent: Make a generation the active version
+    question: How do I make a new generation the active version of a service?
+  phrasing_ops: 6
   slug: dataiku-generations-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage global API keys
   name: Dataiku Global API Keys API
+  phrasing_intents:
+  - id: listGlobalAPIKeys
+    intent: List global API keys
+    question: Which global API keys are registered on my Dataiku DSS instance?
+  phrasing_ops: 1
   slug: dataiku-global-api-keys-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage DSS groups
   name: Dataiku Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List user groups on the instance
+    question: Which user groups exist on my Dataiku instance?
+  - id: getGroup
+    intent: Get a user group's details
+    question: What are the details of a specific user group?
+  phrasing_ops: 2
   slug: dataiku-groups-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Run and monitor build jobs
   name: Dataiku Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List build jobs in a project
+    question: Which build jobs have run in my Dataiku project?
+  - id: startJob
+    intent: Start a new build job
+    question: How do I kick off a fresh build of my Dataiku project?
+  - id: getJob
+    intent: Check a build job's status
+    question: Has my Dataiku build job finished yet?
+  - id: abortJob
+    intent: Abort a running build job
+    question: How do I stop a Dataiku build job that is still running?
+  phrasing_ops: 4
   slug: dataiku-jobs-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage folders for unstructured data
   name: Dataiku Managed Folders API
+  phrasing_intents:
+  - id: listManagedFolders
+    intent: List managed folders in a project
+    question: Which managed folders exist in my Dataiku project?
+  - id: listManagedFolderContents
+    intent: List files in a managed folder
+    question: What files are inside a managed folder?
+  phrasing_ops: 2
   slug: dataiku-managed-folders-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage user-defined meanings
   name: Dataiku Meanings API
+  phrasing_intents:
+  - id: listMeanings
+    intent: List user-defined meanings
+    question: What meanings have I defined on this Dataiku instance?
+  phrasing_ops: 1
   slug: dataiku-meanings-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Retrieve metrics and health information
   name: Dataiku Metrics API
+  phrasing_intents:
+  - id: getMetrics
+    intent: Get API node request metrics
+    question: How many requests has my API node served and how fast are they?
+  - id: getHealth
+    intent: Check API node health
+    question: Is my API node up and responding?
+  phrasing_ops: 2
   slug: dataiku-metrics-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage model evaluation stores
   name: Dataiku Model Evaluation Stores API
+  phrasing_intents:
+  - id: listModelEvaluationStores
+    intent: List model evaluation stores
+    question: Which model evaluation stores exist in my project?
+  phrasing_ops: 1
   slug: dataiku-model-evaluation-stores-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage DSS plugins
   name: Dataiku Plugins API
+  phrasing_intents:
+  - id: listPlugins
+    intent: List installed plugins
+    question: Which plugins are installed on my Dataiku DSS instance?
+  - id: getPlugin
+    intent: Get an installed plugin's details
+    question: What are the details of a specific installed plugin?
+  phrasing_ops: 2
   slug: dataiku-plugins-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage DSS projects
   name: Dataiku Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List all projects
+    question: Which projects does my API key have access to?
+  - id: createProject
+    intent: Create a new project
+    question: How do I create a new project in Dataiku?
+  - id: getProject
+    intent: Get a project's details
+    question: What are the metadata and settings of a specific project?
+  - id: deleteProject
+    intent: Delete a project and its contents
+    question: How do I delete a project along with everything in it?
+  - id: getProjectMetadata
+    intent: Get a project's metadata
+    question: What labels, description and tags are set on a project?
+  - id: setProjectMetadata
+    intent: Update a project's metadata
+    question: How do I change a project's description or tags?
+  phrasing_ops: 6
   slug: dataiku-projects-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage recipes and data transformations
   name: Dataiku Recipes API
+  phrasing_intents:
+  - id: listRecipes
+    intent: List recipes in a project
+    question: Which recipes are in my Dataiku project?
+  - id: getRecipe
+    intent: Get a recipe's definition
+    question: How do I see the full definition of one recipe?
+  - id: deleteRecipe
+    intent: Delete a recipe from a project
+    question: How do I remove a recipe from a project?
+  phrasing_ops: 3
   slug: dataiku-recipes-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage governance roles and assignments
   name: Dataiku Roles API
+  phrasing_intents:
+  - id: listRoles
+    intent: List governance roles
+    question: What governance roles exist in Dataiku Govern?
+  phrasing_ops: 1
   slug: dataiku-roles-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage trained machine learning models
   name: Dataiku Saved Models API
+  phrasing_intents:
+  - id: listSavedModels
+    intent: List saved models in a project
+    question: Which machine learning models have I saved in a project?
+  - id: getSavedModel
+    intent: Get a saved model and its active version
+    question: What is the active version of a saved model?
+  phrasing_ops: 2
   slug: dataiku-saved-models-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage and trigger automation scenarios
   name: Dataiku Scenarios API
+  phrasing_intents:
+  - id: listScenarios
+    intent: List scenarios in a project
+    question: What scenarios exist in my Dataiku project?
+  - id: getScenario
+    intent: Get a scenario's definition
+    question: How do I see the full definition of a scenario?
+  - id: runScenario
+    intent: Run a scenario
+    question: How do I trigger a scenario to run?
+  - id: getScenarioRunStatus
+    intent: Check a scenario's last run status
+    question: Did my scenario run succeed or fail?
+  phrasing_ops: 4
   slug: dataiku-scenarios-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: The Services API from Dataiku — 4 operation(s) for services.
   name: Dataiku Services API
+  phrasing_intents:
+  - id: listServices
+    intent: List deployed prediction services
+    question: Which machine learning services are deployed on this API node?
+  - id: getService
+    intent: Get a deployed service's details
+    question: What configuration does a specific deployed service have?
+  - id: deleteService
+    intent: Delete a deployed service
+    question: How do I remove a service and all its generations from the API node?
+  - id: enableService
+    intent: Enable a service for predictions
+    question: How do I turn on a disabled service so it starts accepting requests?
+  - id: disableService
+    intent: Disable a service
+    question: How do I stop a service from accepting prediction requests?
+  phrasing_ops: 5
   slug: dataiku-services-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Execute SQL queries on connections
   name: Dataiku SQL Queries API
+  phrasing_intents:
+  - id: executeSqlQuery
+    intent: Run a SQL query on a DSS connection
+    question: How do I run a SQL query on a database connection in Dataiku?
+  phrasing_ops: 1
   slug: dataiku-sql-queries-api
 - baseURL: https://dss.example.com/public/api
   baseurl_source: declared
   description: Manage Govern users
   name: Dataiku Users API
+  phrasing_intents:
+  - id: listGovernUsers
+    intent: List Govern users
+    question: Which users exist in the Govern instance?
+  - id: listUsers
+    intent: List DSS users
+    question: Who are the users on my DSS instance?
+  - id: createUser
+    intent: Create a DSS user
+    question: How do I add a new user to DSS?
+  - id: getUser
+    intent: Get a DSS user
+    question: What are the details of a specific user?
+  - id: updateUser
+    intent: Update a DSS user
+    question: How do I change a user's email or groups?
+  - id: deleteUser
+    intent: Delete a DSS user
+    question: How do I remove a user from DSS?
+  phrasing_ops: 6
   slug: dataiku-users-api
 arazzos:
 - description: List a project's recipes, read one recipe's inputs and outputs, and list the project's jobs.
@@ -371,7 +703,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/dataiku/capabilities/dataiku-capability-edges.yml
-  title: ''
+  title: Dataiku Business Capability Map
   type: CapabilityMap
   url: capabilities/dataiku-capability-edges.yml
 - group: commercial
@@ -457,7 +789,7 @@ common:
   type: Newsroom
   url: https://www.dataiku.com/company/news
 - group: company
-  title: ''
+  title: Dataiku Business Capability Map
   type: Website
   url: https://www.dataiku.com/
 - group: agent
@@ -486,92 +818,92 @@ common:
   url: https://www.postman.com/kinlaneapi/dataiku/overview
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-audit-recipe-and-jobs-workflow.yml
-  title: ''
+  title: Dataiku Audit Recipe and Project Jobs
   type: Arazzo
   url: arazzo/dataiku-audit-recipe-and-jobs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-bootstrap-project-workflow.yml
-  title: ''
+  title: Dataiku Bootstrap Project with First Dataset
   type: Arazzo
   url: arazzo/dataiku-bootstrap-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-browse-managed-folder-workflow.yml
-  title: ''
+  title: Dataiku Browse Managed Folder Contents
   type: Arazzo
   url: arazzo/dataiku-browse-managed-folder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-build-dataset-job-workflow.yml
-  title: ''
+  title: Dataiku Build Dataset and Poll Job
   type: Arazzo
   url: arazzo/dataiku-build-dataset-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-create-dataset-set-schema-build-workflow.yml
-  title: ''
+  title: Dataiku Create Dataset, Set Schema, and Build
   type: Arazzo
   url: arazzo/dataiku-create-dataset-set-schema-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-create-govern-artifact-workflow.yml
-  title: ''
+  title: Dataiku Create Govern Artifact with Custom Fields
   type: Arazzo
   url: arazzo/dataiku-create-govern-artifact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-create-govern-blueprint-version-workflow.yml
-  title: ''
+  title: Dataiku Create Govern Blueprint and Version
   type: Arazzo
   url: arazzo/dataiku-create-govern-blueprint-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-export-project-bundle-workflow.yml
-  title: ''
+  title: Dataiku Export Project Bundle
   type: Arazzo
   url: arazzo/dataiku-export-project-bundle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-import-and-preload-generation-workflow.yml
-  title: ''
+  title: Dataiku Import and Preload API Node Generation
   type: Arazzo
   url: arazzo/dataiku-import-and-preload-generation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-inspect-and-read-dataset-workflow.yml
-  title: ''
+  title: Dataiku Inspect and Read a Dataset
   type: Arazzo
   url: arazzo/dataiku-inspect-and-read-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-inspect-saved-model-workflow.yml
-  title: ''
+  title: Dataiku Inspect Saved Model
   type: Arazzo
   url: arazzo/dataiku-inspect-saved-model-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-promote-apinode-generation-workflow.yml
-  title: ''
+  title: Dataiku Promote API Node Generation
   type: Arazzo
   url: arazzo/dataiku-promote-apinode-generation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-provision-user-workflow.yml
-  title: ''
+  title: Dataiku Provision DSS User
   type: Arazzo
   url: arazzo/dataiku-provision-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-review-artifact-signoff-workflow.yml
-  title: ''
+  title: Dataiku Review Artifact Sign-Off
   type: Arazzo
   url: arazzo/dataiku-review-artifact-signoff-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-run-scenario-and-poll-workflow.yml
-  title: ''
+  title: Dataiku Run Scenario and Poll to Completion
   type: Arazzo
   url: arazzo/dataiku-run-scenario-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-run-sql-query-workflow.yml
-  title: ''
+  title: Dataiku Resolve Connection and Run SQL Query
   type: Arazzo
   url: arazzo/dataiku-run-sql-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-tag-project-metadata-workflow.yml
-  title: ''
+  title: Dataiku Tag Project Metadata
   type: Arazzo
   url: arazzo/dataiku-tag-project-metadata-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-teardown-project-workflow.yml
-  title: ''
+  title: Dataiku Teardown Project
   type: Arazzo
   url: arazzo/dataiku-teardown-project-workflow.yml
 - group: start
@@ -671,6 +1003,40 @@ common:
   title: ''
   type: Rules
   url: rules/dataiku-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.dataiku.com/partners/
+- group: commercial
+  href: https://artifacts.apis.io/dataiku/terms/dataiku-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dataiku-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dataiku/privacy/dataiku-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dataiku-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dataiku/compliance/dataiku-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dataiku-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dataiku/eligibility/dataiku-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dataiku-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dataiku/ai-preferences/dataiku-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dataiku-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dataiku/data-license/dataiku-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dataiku-data-license.yml
 coverage:
   checked: '2026-10-03'
   detail: API reference pages exist but no OpenAPI/AsyncAPI/GraphQL spec could be retrieved from api.dataiku.com or documentation sites.
@@ -1053,13 +1419,13 @@ modified: '2026-05-19'
 name: Dataiku
 nav: Providers
 network: true
-overview: 'Dataiku publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifact Sign-Offs API, Artifacts API, Authentication API, and 31 more. Tagged areas include Analytics, Artificial Intelligence, Data Platform, Data Science, and Machine Learning.
+overview: 'Dataiku publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Artifact Sign-Offs API, Artifacts API, Authentication API, and 31 more. Tagged areas include Analytics, Artificial Intelligence, Data Platform, Data Science, and Machine Learning.
 
 
   The Dataiku catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Dataiku''s developer surface includes authentication, getting-started guide, documentation, academy / training, engineering blog, GitHub presence, developer portal, and 58 more developer resources.'
+  Dataiku''s developer surface includes authentication, getting-started guide, documentation, academy / training, engineering blog, GitHub presence, developer portal, and 65 more developer resources.'
 plans:
 - name: Dataiku Plans Pricing
   plan_count: 3
@@ -1094,24 +1460,41 @@ rules:
     warn: 3
   slug: dataiku-rules
 score:
-  band: developing
-  composite: 53.4
+  band: strong
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.01
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 66.9
-    developer_ergonomics: 48.2
-    discoverability: 70.5
-    operational_transparency: 39.5
-  previous_composite: 53.3
+    contract_quality: 74.9
+    developer_ergonomics: 47.1
+    discoverability: 82.1
+    operational_transparency: 35.7
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1127,9 +1510,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1152,14 +1535,19 @@ skill_count: 5
 skills:
 - name: dataiku-create-and-get-project
   slug: dataiku-create-and-get-project
+  url: https://artifacts.apis.io/dataiku/skills/dataiku-create-and-get-project.md
 - name: dataiku-get-dataset-schema
   slug: dataiku-get-dataset-schema
+  url: https://artifacts.apis.io/dataiku/skills/dataiku-get-dataset-schema.md
 - name: dataiku-list-and-get-services
   slug: dataiku-list-and-get-services
+  url: https://artifacts.apis.io/dataiku/skills/dataiku-list-and-get-services.md
 - name: dataiku-run-job
   slug: dataiku-run-job
+  url: https://artifacts.apis.io/dataiku/skills/dataiku-run-job.md
 - name: dataiku-run-scenario-and-check-status
   slug: dataiku-run-scenario-and-check-status
+  url: https://artifacts.apis.io/dataiku/skills/dataiku-run-scenario-and-check-status.md
 slug: dataiku
 tags:
 - Analytics

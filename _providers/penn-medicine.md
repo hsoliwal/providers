@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -64,21 +76,78 @@ apis:
   baseurl_source: declared
   description: HL7 FHIR Bulk Data Access (Flat FHIR) Group-level export.
   name: Penn Medicine Bulk Data API
+  phrasing_intents:
+  - id: exportGroup
+    intent: Export a group of patients as flat FHIR
+    question: How do I export a group of patients as flat FHIR files?
+  phrasing_ops: 1
   slug: penn-medicine-bulk-data-api
 - baseURL: https://ssproxy.pennhealth.com/PRD-FHIR/api/FHIR/R4
   baseurl_source: declared
   description: Patient-mediated clinical and claims data resources required under CMS-9115-F.
   name: Penn Medicine Patient Access API
+  phrasing_intents:
+  - id: readPatient
+    intent: Get a patient record
+    question: How do I look up a patient's demographic and contact details by ID?
+  - id: searchPatient
+    intent: Find a patient by ID
+    question: How do I find a patient when I only know their patient ID?
+  - id: searchAllergyIntolerance
+    intent: List a patient's allergies
+    question: What allergies does a patient have on file?
+  - id: searchCondition
+    intent: List a patient's diagnoses
+    question: What diagnoses are recorded for a patient?
+  - id: searchObservation
+    intent: List a patient's vitals and lab results
+    question: What vital signs and lab results are on file for a patient?
+  - id: searchMedicationRequest
+    intent: List a patient's medication orders
+    question: What medications has a patient been prescribed?
+  - id: searchImmunization
+    intent: List a patient's immunizations
+    question: Which vaccines has a patient received?
+  - id: searchProcedure
+    intent: List a patient's procedures
+    question: What procedures has a patient undergone?
+  phrasing_ops: 14
   slug: penn-medicine-patient-access-api
 - baseURL: https://ssproxy.pennhealth.com/PRD-FHIR/api/FHIR/R4
   baseurl_source: declared
   description: Public provider, organization, location, and endpoint resources required under CMS-9115-F.
   name: Penn Medicine Provider Directory API
+  phrasing_intents:
+  - id: searchPractitioner
+    intent: Find a practitioner by name
+    question: How do I look up a doctor by name in the provider directory?
+  - id: searchPractitionerRole
+    intent: Find a practitioner's role or specialty
+    question: Which practitioner role has a given specialty?
+  - id: searchOrganization
+    intent: Find an organization
+    question: How do I find a hospital or practice by name?
+  - id: searchLocation
+    intent: Find a care location
+    question: How do I find a clinic location by address?
+  - id: searchEndpoint
+    intent: Find a service endpoint
+    question: How do I find a service endpoint by ID?
+  phrasing_ops: 5
   slug: penn-medicine-provider-directory-api
 - baseURL: https://ssproxy.pennhealth.com/PRD-FHIR/api/FHIR/R4
   baseurl_source: declared
+  conformant_ops: 0
   description: SMART on FHIR launch and discovery endpoints.
   name: Penn Medicine SMART API
+  phrasing_intents:
+  - id: getCapabilityStatement
+    intent: Read the FHIR capability statement
+    question: Which FHIR resources and interactions does the server support?
+  - id: getSmartConfiguration
+    intent: Read the SMART on FHIR configuration
+    question: Where are the OAuth endpoints for SMART on FHIR apps?
+  phrasing_ops: 2
   slug: penn-medicine-smart-api
 artifact_total: 54
 collections:
@@ -108,7 +177,7 @@ common:
   url: https://www.pennmedicine.org/
 - group: other
   href: https://artifacts.apis.io/penn-medicine/capabilities/penn-medicine-capability-edges.yml
-  title: ''
+  title: Penn Medicine Business Capability Map
   type: CapabilityMap
   url: capabilities/penn-medicine-capability-edges.yml
 - group: operate
@@ -144,7 +213,7 @@ common:
   type: Portal
   url: https://www.pennmedicine.org
 - group: start
-  title: ''
+  title: Epic on FHIR (Penn Medicine — Organization ID 346)
   type: DeveloperPortal
   url: https://fhir.epic.com
 - group: build
@@ -213,6 +282,21 @@ common:
   title: ''
   type: FinOps
   url: finops/penn-medicine-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/penn-medicine/terms/penn-medicine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/penn-medicine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/penn-medicine/eligibility/penn-medicine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/penn-medicine-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/penn-medicine/data-license/penn-medicine-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/penn-medicine-data-license.yml
 created: '2026-05-23'
 description: Penn Medicine is the University of Pennsylvania Health System (UPHS) plus the Perelman School of Medicine. It is an $11.9 billion enterprise powered by nearly 49,000 faculty and staff, operating six hospitals (Hospital of the University of Pennsylvania, Penn Presbyterian Medical Center, Chester County Hospital, Lancaster General Health, Princeton Health, and Pennsylvania Hospital — the first hospital in the United States, chartered in 1751) plus Penn Medicine at Home, Good Shepherd Penn Partners Rehabilitation, Lancaster Behavioral Health Hospital, and Princeton House Behavioral Health. The Perelman School of Medicine was awarded $580 million in NIH funding in fiscal year 2023. From an API perspective, Penn Medicine runs a production Epic-backed HL7 FHIR R4 endpoint at `https://ssproxy.pennhealth.com/PRD-FHIR/api/FHIR/R4` (Epic Organization ID 346, implementation description "University of Pennsylvania Health Systems FHIR Server"). The CapabilityStatement instantiates `us-core-server|6.1.0`
   and the HL7 Bulk Data Access IG, exposes 59 FHIR resource types covering Patient Access (clinical + claims) and Provider Directory per CMS-9115-F, and protects them with OAuth 2.0 / SMART-on-FHIR. Penn Medicine also operates the MyPennMedicine MyChart patient portal and the PhysicianLink referring-provider portal, and publishes open-source informatics work through several Perelman School of Medicine GitHub orgs (Penn-Medicine-CHCI, pennsignals, PMACS, pennbiobank).
@@ -294,18 +378,18 @@ modified: '2026-05-23'
 name: Penn Medicine
 nav: Providers
 network: true
-overview: 'Penn Medicine publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Data API, Patient Access API, Provider Directory API, and 4 more. Tagged areas include Healthcare, Hospitals, Academic Medical Center, FHIR, and SMART on FHIR.
+overview: 'Penn Medicine publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Bulk Data API, Patient Access API, Provider Directory API, and 4 more. Tagged areas include Healthcare, Hospitals, Academic Medical Center, FHIR, and SMART on FHIR.
 
 
   The Penn Medicine catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Penn Medicine''s developer surface includes authentication, developer portal, engineering blog, support, and 22 more developer resources.'
+  Penn Medicine''s developer surface includes authentication, developer portal, engineering blog, support, and 25 more developer resources.'
 plans:
 - name: Penn Medicine Plans Pricing
   plan_count: 3
   slug: penn-medicine-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 3
   name: Penn Medicine Rate Limits
@@ -341,23 +425,34 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 47.1
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.28
+      facet: regulatory
+      mean: 12.1
+      score: 27.3
+      weight: 0.15
+    base: 40.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.35
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.7
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 62.0
-    developer_ergonomics: 44.0
-    discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 38.4
+    contract_quality: 69.6
+    developer_ergonomics: 36.0
+    discoverability: 64.3
+    operational_transparency: 21.4
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     contracts:
@@ -370,10 +465,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 27.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

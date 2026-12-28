@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,33 +22,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 65
+- acting_count: 63
   human_in_the_loop: 1
-  name: Flexera Agentic Access
+  name: Spot by Flexera Agentic Access
   operation_count: 119
   slug: flexera-agentic-access
-  summary_line: 119 operations · 65 acting · 1 human-in-the-loop
+  summary_line: 119 operations · 63 acting · 1 human-in-the-loop
 api_count: 5
 apis:
 - baseURL: https://api.spotinst.io
@@ -342,7 +354,7 @@ common:
   url: finops/flexera-finops.yml
 - group: other
   href: https://artifacts.apis.io/flexera/capabilities/flexera-capability-edges.yml
-  title: ''
+  title: Spot by Flexera Business Capability Map
   type: CapabilityMap
   url: capabilities/flexera-capability-edges.yml
 - group: agent
@@ -721,7 +733,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Flexera Finops
+  name: Spot by Flexera Finops
   primary_unit: ''
   service_category: FinOps / Cloud Cost Optimization
   slug: flexera-finops
@@ -1231,7 +1243,7 @@ modified: '2026-05-19'
 name: Spot by Flexera
 nav: Providers
 network: true
-overview: 'Spot by Flexera publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Spot Access Policies API, Spot Accounts API, Spot Audit API, and 29 more. Tagged areas include Auto-Scaling, Cloud Infrastructure, Containers, Cost Optimization, and FinOps.
+overview: 'Spot by Flexera publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Spot Access Policies API, Spot Accounts API, Spot Audit API, and 29 more. Tagged areas include Auto-Scaling, Cloud Infrastructure, Containers, Cost Optimization, and FinOps.
 
 
   The Spot by Flexera catalog on APIs.io includes 6 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -1239,7 +1251,7 @@ overview: 'Spot by Flexera publishes 32 API contracts indexed on the [APIs.io](h
 
   Spot by Flexera''s developer surface includes authentication, documentation, API reference, engineering blog, and 12 more developer resources.'
 plans:
-- name: Flexera Plans Pricing
+- name: Spot by Flexera Plans Pricing
   plan_count: 3
   slug: flexera-plans-pricing
 - name: Spot Plans Pricing
@@ -1248,7 +1260,7 @@ plans:
 random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Flexera Rate Limits
+  name: Spot by Flexera Rate Limits
   slug: flexera-rate-limits
 - limit_count: 2
   name: Spot Rate Limits
@@ -1290,7 +1302,24 @@ rules:
   slug: spot-spectral-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.09
   coverage:
     artifact_dirs: 18
     catalog_earned: 63.5
@@ -1300,13 +1329,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 64.2
-    developer_ergonomics: 31.0
+    contract_quality: 71.9
+    developer_ergonomics: 30.2
     discoverability: 71.4
-    operational_transparency: 18.4
-  previous_composite: 35.4
+    operational_transparency: 19.0
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     contracts:
@@ -1319,9 +1348,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1329,15 +1358,15 @@ score:
 screenshot: https://apis.io/screenshots/flexera/flexera-2026-06-20T181307.png
 security:
 - kind: authentication
-  name: Flexera Authentication
+  name: Spot by Flexera Authentication
   slug: flexera-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Flexera Domain Security
+  name: Spot by Flexera Domain Security
   slug: flexera-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.2 · DMARC
 - kind: vulnerability-disclosure
-  name: Flexera Vulnerability Disclosure
+  name: Spot by Flexera Vulnerability Disclosure
   slug: flexera-vulnerability-disclosure
   summary_line: no policy recorded
 slug: flexera

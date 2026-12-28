@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Krakend Agentic Access
+  name: KrakenD Agentic Access
   operation_count: 5
   slug: krakend-agentic-access
   summary_line: 5 operations · 1 acting
@@ -111,7 +123,7 @@ common:
   type: ContributionGuide
   url: https://github.com/krakend/.github/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/krakend/krakend-ce/blob/master/LICENSE
 - group: agent
@@ -182,16 +194,34 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/krakend-context.jsonld
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.krakend.io/partners/
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/krakend/mcp-server
+- group: commercial
+  href: https://artifacts.apis.io/krakend/terms/krakend-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/krakend-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/krakend/data-license/krakend-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/krakend-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/krakend/claude-code-plugin
 created: '2026-03-18'
 description: KrakenD is a stateless, distributed, high-performance open-source API gateway written in Go, focused on API aggregation, transformation, and security with a declarative configuration approach.
 finops:
 - has_sources: true
   method: generated
-  name: Krakend Finops
+  name: KrakenD Finops
   primary_unit: ''
   service_category: API Management
   slug: krakend-finops
@@ -230,21 +260,21 @@ modified: '2026-05-19'
 name: KrakenD
 nav: Providers
 network: true
-overview: 'KrakenD publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Debug API, Health API, Metrics API, and 2 more. Tagged areas include Aggregation, API Gateway, Go, and Open Source.
+overview: 'KrakenD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Debug API, Health API, Metrics API, and 2 more. Tagged areas include Aggregation, API Gateway, Go, and Open Source.
 
 
   The KrakenD catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  KrakenD''s developer surface includes documentation, getting-started guide, engineering blog, changelog, Stack Overflow tag, and 19 more developer resources.'
+  KrakenD''s developer surface includes documentation, getting-started guide, engineering blog, changelog, Stack Overflow tag, and 23 more developer resources.'
 plans:
-- name: Krakend Plans Pricing
+- name: KrakenD Plans Pricing
   plan_count: 2
   slug: krakend-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 4
-  name: Krakend Rate Limits
+  name: KrakenD Rate Limits
   slug: krakend-rate-limits
 rules:
 - authorship: generated
@@ -259,10 +289,32 @@ rules:
     warn: 4
   slug: krakend-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: base
+      contribution: 6.13
+      facet: open_source
+      score: 95.6
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.5
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 40.7
     catalog_earned_first_party: 0.0
     catalog_gap: 74.4
@@ -270,16 +322,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 9.8
-    contract_quality: 46.9
-    developer_ergonomics: 33.3
+    contract_quality: 53.9
+    developer_ergonomics: 41.2
     discoverability: 46.7
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
-    score: 100.0
-  previous_composite: 35.7
+    score: 95.6
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
@@ -292,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -302,7 +354,7 @@ score:
 screenshot: https://apis.io/screenshots/krakend/krakend-2026-06-20T184150.png
 security:
 - kind: domain-security
-  name: Krakend Domain Security
+  name: KrakenD Domain Security
   slug: krakend-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: krakend

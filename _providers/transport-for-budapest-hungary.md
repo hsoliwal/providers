@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Budapest public transport API
@@ -66,10 +78,21 @@ name: Transport for Budapest, Hungary
 nav: Providers
 network: true
 overview: Transport for Budapest, Hungary is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Transportation and Public APIs.
-random_paper: 17
+random_paper: 9
 score:
   band: minimal
-  composite: 4.2
+  composite: 2.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 4.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.77
   coverage:
     artifact_dirs: 4
     catalog_earned: 22.0
@@ -82,8 +105,8 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 46.4
+    developer_ergonomics: 4.7
+    discoverability: 39.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -91,15 +114,16 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 4.2
+  previous_composite: 2.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -108,7 +132,7 @@ score:
 screenshot: https://apis.io/screenshots/transport-for-budapest-hungary/transport-for-budapest-hungary-2026-06-20T195554.png
 security:
 - kind: domain-security
-  name: Transport For Budapest Hungary Domain Security
+  name: Transport for Budapest, Hungary Domain Security
   slug: transport-for-budapest-hungary-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: transport-for-budapest-hungary

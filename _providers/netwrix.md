@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: Netwrix provides a developer portal with documentation but no machine‑readable API contract was found.
@@ -208,6 +220,11 @@ common:
   title: ''
   type: Blog
   url: https://netwrix.com/en/resources/blog/
+- group: other
+  href: https://artifacts.apis.io/netwrix/privacy/netwrix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/netwrix-privacy-policy.yml
 coverage:
   detail: Documentation site uses Docusaurus JavaScript rendering, no machine‑readable spec found.
   evidence:
@@ -238,8 +255,8 @@ overview: 'Netwrix is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
   The Netwrix catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Netwrix''s developer surface includes authentication, getting-started guide, documentation, pricing, support, engineering blog, and 26 more developer resources.'
-random_paper: 17
+  Netwrix''s developer surface includes authentication, getting-started guide, documentation, pricing, support, engineering blog, and 27 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -255,23 +272,40 @@ rules:
   slug: netwrix-rules
 score:
   band: thin
-  composite: 27.9
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 15.1
+      score: 31.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.48
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 51.2
     catalog_earned_first_party: 0.0
     catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 18.5
-    developer_ergonomics: 26.2
-    discoverability: 70.5
-    operational_transparency: 21.1
-  previous_composite: 35.7
+    contract_quality: 21.6
+    developer_ergonomics: 39.5
+    discoverability: 82.1
+    operational_transparency: 28.6
+  previous_composite: 36.5
   provenance:
     conformance: derived
     contracts:
@@ -285,10 +319,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: documented
-    dry_run_mode: true
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 3
@@ -46,72 +58,314 @@ agentic_access:
   operation_count: 154
   slug: mindbody-agentic-access
   summary_line: 154 operations · 73 acting · 3 human-in-the-loop
-api_count: 2
+api_count: 13
 apis:
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
   description: Appointment operations.
   name: Mindbody Appointment API
+  phrasing_intents:
+  - id: getActiveSessionTimes
+    intent: List studio hours and bookable increments
+    question: What are the active business hours and booking increments for my studio?
+  - id: getAddOns
+    intent: List active appointment add-ons
+    question: What add-ons are currently offered for appointments?
+  - id: getAppointmentOptions
+    intent: Get appointment booking options
+    question: What appointment options does my studio have configured?
+  - id: getAvailableDates
+    intent: List dates staff are scheduled to work
+    question: Which dates are staff scheduled to work for a given session type?
+  - id: getBookableItems
+    intent: Find open appointment slots to book
+    question: What appointment slots can I book for a session type?
+  - id: getScheduleItems
+    intent: List appointments, availabilities and unavailabilities
+    question: What does the schedule look like, including appointments and blocked times?
+  - id: getStaffAppointments
+    intent: List appointments by staff member
+    question: What appointments are booked for a staff member?
+  - id: getUnavailabilities
+    intent: List times appointments cannot be booked
+    question: When are appointments blocked off, such as holidays or after hours?
+  phrasing_ops: 17
   slug: mindbody-appointment-api
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
   description: Class operations.
   name: Mindbody Class API
+  phrasing_intents:
+  - id: getClassDescriptions
+    intent: Find scheduled class descriptions
+    question: Which class descriptions apply to scheduled classes taught by a particular instructor?
+  - id: getClasses
+    intent: List scheduled classes
+    question: What classes are scheduled to start after a certain date?
+  - id: getClassSchedules
+    intent: List class schedules
+    question: What class schedules cover a given date range?
+  - id: getClassVisits
+    intent: List attendance visits for a class
+    question: Who attended a particular class session?
+  - id: getCourses
+    intent: List courses
+    question: Which courses are running this semester?
+  - id: getSemesters
+    intent: List class semesters
+    question: Which semesters are currently activated?
+  - id: getWaitlistEntries
+    intent: List waitlist entries for a class
+    question: Who is on the waitlist for a class?
+  - id: addClassSchedule
+    intent: Add a class schedule
+    question: How do I schedule a class that runs every Tuesday?
+  phrasing_ops: 16
   slug: mindbody-class-api
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
   description: Client operations.
   name: Mindbody Client API
+  phrasing_intents:
+  - id: getActiveClientMemberships
+    intent: List a client's active memberships
+    question: Which memberships does a particular client currently hold?
+  - id: getActiveClientsMemberships
+    intent: List memberships for several clients
+    question: Can I fetch the active memberships of a whole batch of clients at once?
+  - id: getClientAccountBalances
+    intent: Get a client's account balances
+    question: How much does a client have left on their account?
+  - id: getClientCompleteInfo
+    intent: Get a client's complete profile
+    question: What is a client's full profile including contracts, memberships and arrival programs?
+  - id: getClientContracts
+    intent: List a client's purchased contracts
+    question: Which contracts has a client bought?
+  - id: getDirectDebitInfo
+    intent: Get a client's direct debit info
+    question: What direct debit details are on file for one client?
+  - id: deleteDirectDebitInfo
+    intent: Remove a client's direct debit info
+    question: How do I remove a client's stored direct debit information?
+  - id: getClientDuplicates
+    intent: Find duplicate client records
+    question: Which existing clients have the same first name, last name and email as a new one?
+  phrasing_ops: 42
   slug: mindbody-client-api
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
   description: Cross Site operations.
   name: Mindbody Cross Site API
+  phrasing_intents:
+  - id: copyCreditCard
+    intent: Copy a credit card from one client to another
+    question: Can I copy a client's credit card to a different client with the same email?
+  phrasing_ops: 1
   slug: mindbody-cross-site-api
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
   description: Enrollment operations.
   name: Mindbody Enrollment API
+  phrasing_intents:
+  - id: getEnrollments
+    intent: List enrollments at a site
+    question: Which enrollments are currently running at my studio?
+  - id: addClientToEnrollment
+    intent: Book a client into an enrollment
+    question: How do I book a client into an enrollment?
+  - id: addEnrollmentSchedule
+    intent: Create a new enrollment schedule
+    question: How do I create a new enrollment schedule?
+  - id: updateEnrollmentSchedule
+    intent: Update an existing enrollment schedule
+    question: How do I change an existing enrollment schedule?
+  phrasing_ops: 4
   slug: mindbody-enrollment-api
-- baseURL: https://api.mindbodyonline.com
-  baseurl_source: declared
+- baseURL: https://push-api.mindbodyonline.com
+  baseurl_source: contract
   description: Metrics operations.
   name: Mindbody Metrics API
+  phrasing_intents:
+  - id: getMetrics
+    intent: Get webhook subscription metrics
+    question: How do I see delivery metrics for all my webhook subscriptions?
+  phrasing_ops: 1
   slug: mindbody-metrics-api
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
   description: Payroll operations.
   name: Mindbody Payroll API
+  phrasing_intents:
+  - id: getCommissions
+    intent: List staff commission earnings
+    question: How much commission did my staff earn over a date range?
+  - id: getScheduledServiceEarnings
+    intent: List staff earnings for scheduled services
+    question: How much did staff earn teaching scheduled classes or appointments?
+  - id: getTimeCards
+    intent: List staff time cards
+    question: Which staff members punched in and out, and how many hours?
+  - id: getTips
+    intent: List staff tip earnings
+    question: How much in tips did staff collect over a period?
+  phrasing_ops: 4
   slug: mindbody-payroll-api
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
   description: Pick A Spot operations.
   name: Mindbody Pick A Spot API
+  phrasing_intents:
+  - id: getClassList
+    intent: List pick-a-spot classes
+    question: Which pick-a-spot classes are available at my site?
+  - id: getClass
+    intent: Get a pick-a-spot class
+    question: How do I look up one pick-a-spot class by its ID?
+  - id: getReservation
+    intent: Get a pick-a-spot reservation
+    question: How do I look up a pick-a-spot reservation by its path info?
+  - id: updateReservation
+    intent: Update a pick-a-spot reservation
+    question: How do I change an existing pick-a-spot reservation?
+  - id: createReservation
+    intent: Reserve a spot in a pick-a-spot class
+    question: How do I book a member into a pick-a-spot class?
+  - id: deleteReservation
+    intent: Delete a pick-a-spot reservation
+    question: How do I cancel a pick-a-spot reservation?
+  phrasing_ops: 6
   slug: mindbody-pick-a-spot-api
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
   description: Sale operations.
   name: Mindbody Sale API
+  phrasing_intents:
+  - id: getAcceptedCardTypes
+    intent: List the card types accepted for payments
+    question: Which card types does my site accept for payments?
+  - id: getAlternativePaymentMethods
+    intent: List alternative payments allowed for a site
+    question: Which alternative payments, like iDEAL or Apple Pay, can be used at a site?
+  - id: getContracts
+    intent: List contracts and autopay options
+    question: What recurring contracts and autopay options can I offer at a location?
+  - id: getCustomPaymentMethods
+    intent: List custom payment methods at a site
+    question: What custom payment methods can I use to take a payment at a site?
+  - id: getGiftCardBalance
+    intent: Check a gift card's remaining balance
+    question: What is the remaining balance on a gift card?
+  - id: getGiftCards
+    intent: List gift cards available for purchase
+    question: Which gift cards can I sell to customers?
+  - id: getPackages
+    intent: List packages bundling services and products
+    question: What packages combining services and products can I sell?
+  - id: getProducts
+    intent: List retail products for sale
+    question: What retail products are available to sell at a site?
+  phrasing_ops: 25
   slug: mindbody-sale-api
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
   description: Site operations.
   name: Mindbody Site API
+  phrasing_intents:
+  - id: getActivationCode
+    intent: Get the activation code for live access
+    question: How do I get the activation code to go live with a developer account?
+  - id: getCategories
+    intent: List service and product categories
+    question: What service categories does a site offer?
+  - id: getGenders
+    intent: List configured client gender options
+    question: What gender options are configured for client profiles?
+  - id: getLiabilityWaiver
+    intent: Get the site's liability waiver text
+    question: What does the liability waiver say at my site?
+  - id: getLocations
+    intent: List the site's locations
+    question: Which locations does the site have?
+  - id: getMemberships
+    intent: List site memberships
+    question: What memberships are offered at a site?
+  - id: getMobileProviders
+    intent: List supported SMS mobile providers
+    question: Which mobile providers does the business support?
+  - id: getPaymentTypes
+    intent: List the site's payment types
+    question: What payment types can I accept at a site?
+  phrasing_ops: 20
   slug: mindbody-site-api
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
   description: Staff operations.
   name: Mindbody Staff API
+  phrasing_intents:
+  - id: getStaffImageUrl
+    intent: Get staff member image URLs
+    question: Can I get the desktop and mobile image URLs for a staff member?
+  - id: getSalesReps
+    intent: List staff members marked as sales reps
+    question: Which staff members are sales reps?
+  - id: getStaffSessionTypes
+    intent: List session types assigned to a staff member
+    question: Which session types is a particular staff member assigned to?
+  - id: getStaff
+    intent: List staff members at a site
+    question: Who are the staff members at my business?
+  - id: getStaffPermissions
+    intent: Get a staff member's configured permissions
+    question: What permissions does a specific staff member have?
+  - id: addStaff
+    intent: Create a staff member record
+    question: How do I add a new staff member to the business?
+  - id: assignStaffSessionType
+    intent: Assign a session type and pay rate to staff
+    question: How do I give a staff member a pay rate for an appointment session type?
+  - id: addStaffAvailability
+    intent: Add staff availability or unavailability
+    question: How do I block out time when a staff member is unavailable?
+  phrasing_ops: 10
   slug: mindbody-staff-api
-- baseURL: https://api.mindbodyonline.com
-  baseurl_source: declared
+- baseURL: https://push-api.mindbodyonline.com
+  baseurl_source: contract
   description: Subscriptions operations.
   name: Mindbody Subscriptions API
+  phrasing_intents:
+  - id: getSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions have I created for event notifications?
+  - id: createSubscription
+    intent: Create a webhook subscription
+    question: How do I start receiving event notifications for specific events?
+  - id: deleteSubscription
+    intent: Deactivate a webhook subscription
+    question: How do I stop event notifications for a subscription?
+  - id: getSubscription
+    intent: Get a webhook subscription
+    question: What events and URL does a specific subscription use?
+  - id: patchSubscription
+    intent: Activate or update a webhook subscription
+    question: How do I activate a subscription I just created?
+  phrasing_ops: 5
   slug: mindbody-subscriptions-api
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
   description: User Token operations.
   name: Mindbody User Token API
+  phrasing_intents:
+  - id: issueToken
+    intent: Get a staff user token
+    question: How does a staff member get a user token to authenticate with Mindbody?
+  - id: renewToken
+    intent: Extend a staff token's lifetime
+    question: Can I make an existing staff token last longer?
+  - id: revokeToken
+    intent: Revoke a staff user token
+    question: How do I log a staff member out by invalidating their token?
+  phrasing_ops: 3
   slug: mindbody-user-token-api
 arazzos:
 - description: Create a new client, find an upcoming class, and book the client into it.
@@ -162,7 +416,7 @@ arazzos:
 - description: Look up a staff member and retrieve their booked appointments for a date range.
   name: Mindbody Staff Schedule Lookup
   slug: mindbody-staff-schedule-lookup-workflow
-artifact_total: 1104
+artifact_total: 1170
 collections:
 - collection_type: postman
   name: Mindbody Public API v6
@@ -210,13 +464,103 @@ collections:
   name: Mindbody Public API v6 Appointment User Token API
   slug: open-mindbody-user-token-api
 common:
+- group: build
+  href: https://artifacts.apis.io/mindbody/packages/mindbody-packages.yml
+  title: ''
+  type: Packages
+  url: packages/mindbody-packages.yml
+- group: design
+  href: https://artifacts.apis.io/mindbody/rules/mindbody-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mindbody-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mindbody/rules/mindbody-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mindbody-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mindbody/rules/mindbody-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mindbody-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mindbody/json-ld/mindbody-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/mindbody-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/mindbody/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/mindbody/data-model/mindbody-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/mindbody-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.playlist.com/
+- group: design
+  href: https://artifacts.apis.io/mindbody/errors/mindbody-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mindbody-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mindbody/conformance/mindbody-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mindbody-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/mindbody/overlays/mindbody-appointment-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mindbody-appointment-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/mindbody/well-known/mindbody-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mindbody-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mindbody/hosts/mindbody-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mindbody-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/mindbody/integrations/mindbody-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/mindbody-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/mindbody/vendors/mindbody-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mindbody-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://co.mindbodyonline.com/legal/terms-of-service
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.mindbodyonline.com/company/security/responsible-disclosure
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.mindbodyonline.com/company/legal/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.mindbodyonline.com/company/press
 - group: company
   title: ''
   type: Blog
   url: https://www.mindbodyonline.com/business/education/blog
 - group: other
   href: https://artifacts.apis.io/mindbody/capabilities/mindbody-capability-edges.yml
-  title: ''
+  title: Mindbody Business Capability Map
   type: CapabilityMap
   url: capabilities/mindbody-capability-edges.yml
 - group: operate
@@ -254,82 +598,82 @@ common:
   url: https://www.postman.com/kinlaneapi/mindbody/overview
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-add-client-book-class-workflow.yml
-  title: ''
+  title: Mindbody Add Client and Book Class
   type: Arazzo
   url: arazzo/mindbody-add-client-book-class-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-book-appointment-workflow.yml
-  title: ''
+  title: Mindbody Book Appointment
   type: Arazzo
   url: arazzo/mindbody-book-appointment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-browse-services-checkout-workflow.yml
-  title: ''
+  title: Mindbody Browse Services and Checkout
   type: Arazzo
   url: arazzo/mindbody-browse-services-checkout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-checkout-cart-confirm-sale-workflow.yml
-  title: ''
+  title: Mindbody Checkout Cart and Confirm Sale
   type: Arazzo
   url: arazzo/mindbody-checkout-cart-confirm-sale-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-client-arrival-checkin-workflow.yml
-  title: ''
+  title: Mindbody Client Arrival Check-In
   type: Arazzo
   url: arazzo/mindbody-client-arrival-checkin-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-client-membership-review-workflow.yml
-  title: ''
+  title: Mindbody Client Membership Review
   type: Arazzo
   url: arazzo/mindbody-client-membership-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-client-visit-history-workflow.yml
-  title: ''
+  title: Mindbody Client Visit History
   type: Arazzo
   url: arazzo/mindbody-client-visit-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-enroll-client-in-program-workflow.yml
-  title: ''
+  title: Mindbody Enroll Client in Program
   type: Arazzo
   url: arazzo/mindbody-enroll-client-in-program-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-find-client-purchases-workflow.yml
-  title: ''
+  title: Mindbody Find Client Purchases
   type: Arazzo
   url: arazzo/mindbody-find-client-purchases-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-issue-token-list-clients-workflow.yml
-  title: ''
+  title: Mindbody Issue User Token and List Clients
   type: Arazzo
   url: arazzo/mindbody-issue-token-list-clients-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-log-client-contact-workflow.yml
-  title: ''
+  title: Mindbody Log Client Contact
   type: Arazzo
   url: arazzo/mindbody-log-client-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-resolve-site-list-classes-workflow.yml
-  title: ''
+  title: Mindbody Resolve Site and List Classes
   type: Arazzo
   url: arazzo/mindbody-resolve-site-list-classes-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-schedule-items-by-location-workflow.yml
-  title: ''
+  title: Mindbody Schedule Items by Location
   type: Arazzo
   url: arazzo/mindbody-schedule-items-by-location-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-session-type-book-appointment-workflow.yml
-  title: ''
+  title: Mindbody Session Type Book Appointment
   type: Arazzo
   url: arazzo/mindbody-session-type-book-appointment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-staff-class-schedule-workflow.yml
-  title: ''
+  title: Mindbody Staff Class Schedule
   type: Arazzo
   url: arazzo/mindbody-staff-class-schedule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-staff-schedule-lookup-workflow.yml
-  title: ''
+  title: Mindbody Staff Schedule Lookup
   type: Arazzo
   url: arazzo/mindbody-staff-schedule-lookup-workflow.yml
 - group: company
@@ -409,6 +753,14 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/mindbody-vocabulary.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Provider documentation pages are JavaScript‑rendered HTML with no machine‑readable spec discovered.
+  evidence:
+  - status: 200
+    url: https://developers.mindbodyonline.com/ui/documentation/public-api
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-11'
 description: Mindbody is a business management and consumer marketplace platform for the fitness, beauty, and wellness industries, providing scheduling, point of sale, client management, marketing, and reporting tools for studios, gyms, salons, and spas. The Mindbody Public API (v6) provides REST endpoints for appointments, classes, clients, enrollments, sales, sites, staff, payroll, and cross-site identity, and is paired with a Webhooks API that pushes real-time event notifications using API key + SiteId headers, with optional OAuth 2.0 bearer tokens from the Mindbody Identity Service for staff- and client-scoped operations.
 examples:
@@ -1416,6 +1768,186 @@ integrations:
 - description: Integrated card processing and custom payment methods routed through the Sale endpoints.
   name: Payment Processors
 json_schemas:
+- name: AddAppointmentAddOnRequest
+  property_count: 5
+  slug: mindbody-add-appointment-add-on-request
+- name: AddAppointmentRequest
+  property_count: 19
+  slug: mindbody-add-appointment-request
+- name: AddAvailabilitiesRequest
+  property_count: 10
+  slug: mindbody-add-availabilities-request
+- name: AddClassEnrollmentScheduleRequest
+  property_count: 24
+  slug: mindbody-add-class-enrollment-schedule-request
+- name: AddClientRequest
+  property_count: 60
+  slug: mindbody-add-client-request
+- name: AddClientToClassRequest
+  property_count: 11
+  slug: mindbody-add-client-to-class-request
+- name: AddClientToEnrollmentRequest
+  property_count: 8
+  slug: mindbody-add-client-to-enrollment-request
+- name: AddPromoCodeRequest
+  property_count: 11
+  slug: mindbody-add-promo-code-request
+- name: AddSiteClientIndexRequest
+  property_count: 9
+  slug: mindbody-add-site-client-index-request
+- name: AddSiteClientIndexResponse
+  property_count: 10
+  slug: mindbody-add-site-client-index-response
+- name: AddStaffAvailabilityRequest
+  property_count: 11
+  slug: mindbody-add-staff-availability-request
+- name: AddStaffRequest
+  property_count: 26
+  slug: mindbody-add-staff-request
+- name: AssignStaffSessionTypeRequest
+  property_count: 8
+  slug: mindbody-assign-staff-session-type-request
+- name: AssignStaffSessionTypeResponse
+  property_count: 8
+  slug: mindbody-assign-staff-session-type-response
+- name: CheckoutShoppingCartRequest
+  property_count: 20
+  slug: mindbody-checkout-shopping-cart-request
+- name: ClassSchedule
+  property_count: 24
+  slug: mindbody-class-schedule
+- name: Contract
+  property_count: 38
+  slug: mindbody-contract
+- name: CopyCreditCardRequest
+  property_count: 6
+  slug: mindbody-copy-credit-card-request
+- name: CopyCreditCardResponse
+  property_count: 2
+  slug: mindbody-copy-credit-card-response
+- name: CreateReservationResponse
+  property_count: 2
+  slug: mindbody-create-reservation-response
+- name: CreateSubscriptionRequest
+  property_count: 4
+  slug: mindbody-create-subscription-request
+- name: FormulaNoteResponse
+  property_count: 10
+  slug: mindbody-formula-note-response
+- name: GetActiveSessionTimesResponse
+  property_count: 2
+  slug: mindbody-get-active-session-times-response
+- name: GetCategoriesResponse
+  property_count: 2
+  slug: mindbody-get-categories-response
+- name: GetCommissionsResponse
+  property_count: 2
+  slug: mindbody-get-commissions-response
+- name: GetEnrollmentsResponse
+  property_count: 2
+  slug: mindbody-get-enrollments-response
+- name: GetMetricsResponse
+  property_count: 1
+  slug: mindbody-get-metrics-response
+- name: GetPickASpotClassResponse
+  property_count: 3
+  slug: mindbody-get-pick-aspot-class-response
+- name: GetReservationResponse
+  property_count: 3
+  slug: mindbody-get-reservation-response
+- name: GetSalesRepsResponse
+  property_count: 2
+  slug: mindbody-get-sales-reps-response
+- name: GetScheduledServiceEarningsResponse
+  property_count: 2
+  slug: mindbody-get-scheduled-service-earnings-response
+- name: GetTimeCardsResponse
+  property_count: 2
+  slug: mindbody-get-time-cards-response
+- name: GetTipsResponse
+  property_count: 2
+  slug: mindbody-get-tips-response
+- name: HttpContent
+  property_count: 1
+  slug: mindbody-http-content
+- name: InitiateCheckoutShoppingCartUsingAlternativePaymentsRequest
+  property_count: 15
+  slug: mindbody-initiate-checkout-shopping-cart-using-alternative-payments-request
+- name: InitiatePurchaseContractRequest
+  property_count: 10
+  slug: mindbody-initiate-purchase-contract-request
+- name: IssueRequest
+  property_count: 2
+  slug: mindbody-issue-request
+- name: IssueResponse
+  property_count: 4
+  slug: mindbody-issue-response
+- name: PatchSubscriptionRequest
+  property_count: 5
+  slug: mindbody-patch-subscription-request
+- name: PurchaseAccountCreditRequest
+  property_count: 8
+  slug: mindbody-purchase-account-credit-request
+- name: PurchaseContractRequest
+  property_count: 19
+  slug: mindbody-purchase-contract-request
+- name: PurchaseGiftCardRequest
+  property_count: 17
+  slug: mindbody-purchase-gift-card-request
+- name: PushApiResultCreateSubscriptionResponse
+  property_count: 3
+  slug: mindbody-push-api-result-create-subscription-response
+- name: PushApiResultDeactivateSubscriptionResponse
+  property_count: 3
+  slug: mindbody-push-api-result-deactivate-subscription-response
+- name: PushApiResultGetSubscriptionsResponse
+  property_count: 3
+  slug: mindbody-push-api-result-get-subscriptions-response
+- name: PushApiResultSubscription
+  property_count: 3
+  slug: mindbody-push-api-result-subscription
+- name: RemoveClientFromClassRequest
+  property_count: 7
+  slug: mindbody-remove-client-from-class-request
+- name: RemoveClientsFromClassesRequest
+  property_count: 6
+  slug: mindbody-remove-clients-from-classes-request
+- name: SubstituteClassTeacherRequest
+  property_count: 6
+  slug: mindbody-substitute-class-teacher-request
+- name: UpdateAppointmentRequest
+  property_count: 14
+  slug: mindbody-update-appointment-request
+- name: UpdateAvailabilityRequest
+  property_count: 9
+  slug: mindbody-update-availability-request
+- name: UpdateClassEnrollmentScheduleRequest
+  property_count: 24
+  slug: mindbody-update-class-enrollment-schedule-request
+- name: UpdateClientRequest
+  property_count: 5
+  slug: mindbody-update-client-request
+- name: UpdateClientRewardsRequest
+  property_count: 6
+  slug: mindbody-update-client-rewards-request
+- name: UpdateContactLogRequest
+  property_count: 10
+  slug: mindbody-update-contact-log-request
+- name: UpdateReservationResponse
+  property_count: 2
+  slug: mindbody-update-reservation-response
+- name: UpdateSiteClientIndexRequest
+  property_count: 10
+  slug: mindbody-update-site-client-index-request
+- name: UpdateSiteClientIndexResponse
+  property_count: 10
+  slug: mindbody-update-site-client-index-response
+- name: UpdateStaffRequest
+  property_count: 28
+  slug: mindbody-update-staff-request
+- name: WrittenClassSchedulesInfo
+  property_count: 2
+  slug: mindbody-written-class-schedules-info
 - name: ActionEnum
   property_count: 0
   slug: public-api-v6-action-enum
@@ -3524,6 +4056,10 @@ json_structures:
   property_count: 10
   slug: webhooks-api-subscription-structure
 jsonld:
+- class_count: 120
+  name: Mindbody Context
+  property_count: 348
+  slug: mindbody-context
 - class_count: 309
   name: Mindbody Public Api V6 Context
   property_count: 797
@@ -3537,13 +4073,13 @@ modified: '2026-10-06'
 name: Mindbody
 nav: Providers
 network: true
-overview: 'Mindbody publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointment API, Class API, Client API, and 10 more. Tagged areas include Fitness, Wellness, Beauty, Scheduling, and Booking.
+overview: 'Mindbody is listed with 13 APIs on the [APIs.io](https://apis.io/) network, including Appointment API, Class API, Client API, and 10 more. Tagged areas include Fitness, Wellness, Beauty, Scheduling, and Booking.
 
 
-  The Mindbody catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Mindbody catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Mindbody''s developer surface includes engineering blog, authentication, documentation, getting-started guide, signup flow, pricing, support, and 36 more developer resources.'
+  Mindbody''s developer surface includes engineering blog, authentication, documentation, getting-started guide, signup flow, pricing, support, and 55 more developer resources.'
 plans:
 - name: Mindbody Plans Pricing
   plan_count: 5
@@ -3569,6 +4105,18 @@ rules:
     warn: 4
   slug: mindbody-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 117
+  extends:
+  - spectral:oas
+  name: Mindbody API Rules
+  rule_count: 76
+  severity_counts:
+    error: 70
+    hint: 0
+    info: 1
+    warn: 5
+  slug: mindbody-rules
+- authorship: generated
   effective_rule_count: 94
   extends:
   - spectral:oas
@@ -3586,44 +4134,70 @@ scopes:
   slug: mindbody-scopes
   summary_line: 5 scopes · authorizationCode
 score:
-  band: strong
-  composite: 62.4
+  band: exemplar
+  composite: 72.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 15.1
+      score: 41.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.9
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 75.0
+    artifact_dirs: 41
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 71.1
-    contract_governance: 27.3
-    contract_quality: 64.5
+    access_clarity: 80.9
+    contract_governance: 31.8
+    contract_quality: 83.5
     developer_ergonomics: 75.0
-    discoverability: 66.1
-    operational_transparency: 42.1
+    discoverability: 73.2
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 13
+      total: 15
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -3642,6 +4216,20 @@ security:
   name: Mindbody Trust Center
   slug: mindbody-trust-center
   summary_line: PCI DSS
+skill_count: 4
+skills:
+- name: mindbody-add-client-and-fetch-complete-info
+  slug: mindbody-add-client-and-fetch-complete-info
+  url: https://artifacts.apis.io/mindbody/skills/mindbody-add-client-and-fetch-complete-info.md
+- name: mindbody-checkout-sale
+  slug: mindbody-checkout-sale
+  url: https://artifacts.apis.io/mindbody/skills/mindbody-checkout-sale.md
+- name: mindbody-subscription-lifecycle
+  slug: mindbody-subscription-lifecycle
+  url: https://artifacts.apis.io/mindbody/skills/mindbody-subscription-lifecycle.md
+- name: mindbody-user-token-lifecycle
+  slug: mindbody-user-token-lifecycle
+  url: https://artifacts.apis.io/mindbody/skills/mindbody-user-token-lifecycle.md
 slug: mindbody
 solutions:
 - description: Yoga, pilates, barre, indoor cycling, HIIT, and martial-arts studios.

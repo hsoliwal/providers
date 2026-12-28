@@ -19,37 +19,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 2
+- acting_count: 1
   human_in_the_loop: 0
-  name: Accuracite Agentic Access
-  operation_count: 2
+  name: AccuraCite Agentic Access
+  operation_count: 3
   slug: accuracite-agentic-access
-  summary_line: 2 operations · 2 acting
+  summary_line: 3 operations · 1 acting
 api_count: 1
 apis:
 - description: 'Synchronous REST API for citation verification and claim-to-source lookup. Two operations, both POST and both keyed by an X-API-Key header: /api/v1/verify checks a citation string (or a bare URL, or a'
@@ -59,16 +71,31 @@ apis:
   baseurl_source: declared
   description: The Generate API from AccuraCite — 1 operation(s) for generate.
   name: AccuraCite Generate API
+  phrasing_intents:
+  - id: generateCitations
+    intent: Find literature supporting a claim
+    question: Can I find real published papers that back up a scientific claim?
+  phrasing_ops: 1
   slug: accuracite-generate-api
 - baseURL: https://accuracite.com/api/v1
   baseurl_source: declared
   description: The Verify API from AccuraCite — 1 operation(s) for verify.
   name: AccuraCite Verify API
+  phrasing_intents:
+  - id: verifyCitation
+    intent: Verify citations against academic databases
+    question: Is this citation real, or was it made up or garbled?
+  phrasing_ops: 1
   slug: accuracite-verify-api
 - baseURL: https://accuracite.com/api/v1
   baseurl_source: declared
   description: The Usage API from AccuraCite — 1 operation(s) for usage.
   name: AccuraCite Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Check my credit usage
+    question: How many credits have I used and how many remain?
+  phrasing_ops: 1
   slug: accuracite-usage-api
 artifact_total: 22
 common:
@@ -230,12 +257,27 @@ common:
   title: ''
   type: SecurityTxt
   url: https://accuracite.com/.well-known/security.txt
+- group: commercial
+  href: https://artifacts.apis.io/accuracite/terms/accuracite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accuracite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accuracite/privacy/accuracite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accuracite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accuracite/eligibility/accuracite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accuracite-eligibility.yml
 created: '2026-08-31'
 description: 'AccuraCite verifies bibliographies and finds real citations, catching AI-hallucinated references before they are published. Every citation supplied as raw text, BibTeX, RIS or an uploaded PDF is checked against eight academic indexes -- OpenAlex, Crossref, Semantic Scholar, PubMed, DBLP, arXiv, CORE and Google Scholar -- and returned as verified, mismatch or not_found, with the matched bibliographic record and a field-level list of what disagreed. A second surface runs the other direction: given a claim, it returns real papers whose abstracts actually support it rather than papers whose titles merely look related. Both are exposed over a small synchronous REST API (POST /api/v1/verify and POST /api/v1/generate) keyed by an X-API-Key header and metered from a shared monthly credit pool. AccuraCite is a solo-founder product built by a computer-science PhD after finding fabricated citations in a co-authored, partly AI-drafted paper.'
 finops:
 - has_sources: true
   method: derived
-  name: Accuracite Finops
+  name: AccuraCite Finops
   primary_unit: pass
   service_category: ''
   slug: accuracite-finops
@@ -274,24 +316,24 @@ modified: '2026-08-31'
 name: AccuraCite
 nav: Providers
 network: true
-overview: 'AccuraCite publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Generate API, Verify API, Usage API, and 1 more. Tagged areas include Citations, Research, Bibliography, Academic, and Verification.
+overview: 'AccuraCite publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Generate API, Verify API, Usage API, and 1 more. Tagged areas include Citations, Research, Bibliography, Academic, and Verification.
 
 
   The AccuraCite catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AccuraCite''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, signup flow, and 27 more developer resources.'
+  AccuraCite''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, signup flow, and 30 more developer resources.'
 plans:
-- name: Accuracite Plans Pricing
+- name: AccuraCite Plans Pricing
   plan_count: 7
   slug: accuracite-plans-pricing
-- name: Accuracite Price Estimates
+- name: AccuraCite Price Estimates
   plan_count: 0
   slug: accuracite-price-estimates
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: Accuracite Rate Limits
+  name: AccuraCite Rate Limits
   slug: accuracite-rate-limits
 rules:
 - authorship: generated
@@ -308,31 +350,48 @@ rules:
   slug: accuracite-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.04
+      facet: regulatory
+      mean: 18.4
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.73
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 70.3
-    developer_ergonomics: 44.6
-    discoverability: 81.7
-    operational_transparency: 34.2
-  previous_composite: 60.9
+    contract_quality: 82.0
+    developer_ergonomics: 43.6
+    discoverability: 88.3
+    operational_transparency: 33.3
+  previous_composite: 63.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 6
+      marker_coverage: 100.0
+      total: 3
     mcp: first-party
     skills: derived
   regulatory:
@@ -340,9 +399,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -350,21 +409,22 @@ score:
 screenshot: https://apis.io/screenshots/accuracite/accuracite-2026-09-02T144112.png
 security:
 - kind: authentication
-  name: Accuracite Authentication
+  name: AccuraCite Authentication
   slug: accuracite-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Accuracite Domain Security
+  name: AccuraCite Domain Security
   slug: accuracite-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Accuracite Vulnerability Disclosure
+  name: AccuraCite Vulnerability Disclosure
   slug: accuracite-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: accuracite-verify-and-generate-citations
   slug: accuracite-verify-and-generate-citations
+  url: https://artifacts.apis.io/accuracite/skills/accuracite-verify-and-generate-citations.md
 slug: accuracite
 tags:
 - Citations

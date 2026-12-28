@@ -18,107 +18,255 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Anodes API from Benchmark Minerals — 3 operation(s) for anodes.
   name: Benchmark Minerals Anodes API
+  phrasing_intents:
+  - id: anode-list-prices
+    intent: List anode prices
+    question: What are the anode prices for a given date range and purity?
+  - id: anode-summary
+    intent: Summarize anode prices
+    question: Can I get a summary of anode prices for certain categories?
+  - id: anode-index
+    intent: Get anode price indexes
+    question: What are the anode price indexes for a date range?
+  phrasing_ops: 3
   slug: benchmark-minerals-anodes-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Black Mass API from Benchmark Minerals — 3 operation(s) for black mass.
   name: Benchmark Minerals Black Mass API
+  phrasing_intents:
+  - id: black-mass-list-prices
+    intent: List black mass prices over a date range
+    question: What are the black mass prices between two dates?
+  - id: black-mass-summary
+    intent: Summarize black mass prices
+    question: Can I get a summary of black mass prices for certain products?
+  - id: black-mass-index
+    intent: Get a black mass price index
+    question: Can I get a black mass index for a date range?
+  phrasing_ops: 3
   slug: benchmark-minerals-black-mass-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Cathodes API from Benchmark Minerals — 3 operation(s) for cathodes.
   name: Benchmark Minerals Cathodes API
+  phrasing_intents:
+  - id: cathodes-list-prices
+    intent: List cathode prices over a date range
+    question: What are the latest prices for lithium iron phosphate cathodes?
+  - id: cathodes-summary
+    intent: Summarize cathode prices
+    question: What is the average cathode price for a given category?
+  - id: cathodes-index
+    intent: Get a cathode price index
+    question: What is the index value for cathode prices?
+  phrasing_ops: 3
   slug: benchmark-minerals-cathodes-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Cobalt API from Benchmark Minerals — 3 operation(s) for cobalt.
   name: Benchmark Minerals Cobalt API
+  phrasing_intents:
+  - id: cobalt-list-prices
+    intent: List cobalt prices over a date range
+    question: What is the cobalt price for a given purity and shipping route?
+  - id: cobalt-summary
+    intent: Summarize cobalt prices by category and purity
+    question: What is the average cobalt price for a category and purity?
+  - id: cobalt-index
+    intent: Get cobalt price indexes
+    question: What cobalt price indexes are available?
+  phrasing_ops: 3
   slug: benchmark-minerals-cobalt-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Electrolyte API from Benchmark Minerals — 2 operation(s) for electrolyte.
   name: Benchmark Minerals Electrolyte API
+  phrasing_intents:
+  - id: electrolyte-list-prices
+    intent: List electrolyte prices over a date range
+    question: What are the electrolyte prices between two dates?
+  - id: electrolyte-summary
+    intent: Summarize electrolyte prices by shipping route
+    question: Can I get a summary of electrolyte prices by shipping route?
+  phrasing_ops: 2
   slug: benchmark-minerals-electrolyte-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Lithium API from Benchmark Minerals — 3 operation(s) for lithium.
   name: Benchmark Minerals Lithium API
+  phrasing_intents:
+  - id: lithium-list-prices
+    intent: List lithium prices for a date range
+    question: What is the price of lithium for a given date range?
+  - id: lithium-summary
+    intent: Summarize lithium prices by shipping route
+    question: Can I get a summary of lithium prices for a shipping route?
+  - id: lithium-index
+    intent: Get lithium price indexes
+    question: What are the lithium price indexes for a date range?
+  phrasing_ops: 3
   slug: benchmark-minerals-lithium-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Lithium ion Battery API from Benchmark Minerals — 3 operation(s) for lithium ion battery.
   name: Benchmark Minerals Lithium ion Battery API
+  phrasing_intents:
+  - id: lithium-ion-battery-list-prices
+    intent: List lithium-ion battery prices
+    question: What are lithium-ion battery prices for a given date range?
+  - id: lithium-ion-battery-summary
+    intent: Summarize lithium-ion battery prices
+    question: What is the summary of lithium-ion battery prices by category?
+  - id: lithium-ion-battery-index
+    intent: Get lithium-ion battery price indexes
+    question: What price indexes are available for lithium-ion batteries?
+  phrasing_ops: 3
   slug: benchmark-minerals-lithium-ion-battery-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Lithium ion Battery Raw Material API from Benchmark Minerals — 1 operation(s) for lithium ion battery raw material.
   name: Benchmark Minerals Lithium ion Battery Raw Material API
+  phrasing_intents:
+  - id: lithium-ion-battery-raw-material-index
+    intent: Get a lithium battery raw material index
+    question: Can I get a benchmark index for lithium battery raw materials?
+  phrasing_ops: 1
   slug: benchmark-minerals-lithium-ion-battery-raw-material-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Manganese API from Benchmark Minerals — 2 operation(s) for manganese.
   name: Benchmark Minerals Manganese API
+  phrasing_intents:
+  - id: manganese-list-prices
+    intent: List manganese prices over a date range
+    question: What were the manganese prices between two dates?
+  - id: manganese-summary
+    intent: Summarize manganese prices by category and purity
+    question: What is the average manganese price for a category and purity?
+  phrasing_ops: 2
   slug: benchmark-minerals-manganese-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Natural Graphite API from Benchmark Minerals — 3 operation(s) for natural graphite.
   name: Benchmark Minerals Natural Graphite API
+  phrasing_intents:
+  - id: natural-graphite-list-prices
+    intent: List natural graphite prices
+    question: What is the price of natural graphite for a given purity and mesh size?
+  - id: natural-graphite-summary
+    intent: Summarize natural graphite prices
+    question: What is the average natural graphite price for a category?
+  - id: natural-graphite-index
+    intent: Get a natural graphite price index
+    question: What is the natural graphite price index for a date range?
+  phrasing_ops: 3
   slug: benchmark-minerals-natural-graphite-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Nickel API from Benchmark Minerals — 3 operation(s) for nickel.
   name: Benchmark Minerals Nickel API
+  phrasing_intents:
+  - id: nickel-list-prices
+    intent: List nickel prices over a date range
+    question: What was the price of nickel between two dates?
+  - id: nickel-summary
+    intent: Summarize nickel prices
+    question: What is the nickel price summary for a given period?
+  - id: nickel-index
+    intent: Get nickel price indexes
+    question: What nickel price indexes are available?
+  phrasing_ops: 3
   slug: benchmark-minerals-nickel-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Rare Earths API from Benchmark Minerals — 3 operation(s) for rare earths.
   name: Benchmark Minerals Rare Earths API
+  phrasing_intents:
+  - id: rare-earths-list-prices
+    intent: List rare earth prices for a date range
+    question: What are the rare earth prices between two dates?
+  - id: rare-earths-summary
+    intent: Summarize rare earth prices
+    question: Can I get a summary of rare earth prices by category?
+  - id: rare-earths-index
+    intent: Get rare earth price indexes
+    question: What are the rare earth price indexes?
+  phrasing_ops: 3
   slug: benchmark-minerals-rare-earths-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Spotlight API from Benchmark Minerals — 1 operation(s) for spotlight.
   name: Benchmark Minerals Spotlight API
+  phrasing_intents:
+  - id: spotlight-list-prices
+    intent: List spotlight prices
+    question: What are the spotlight prices for a given currency?
+  phrasing_ops: 1
   slug: benchmark-minerals-spotlight-api
 - baseURL: https://api.benchmarkminerals.com/v2
   baseurl_source: declared
   description: The Synthetic-Graphite API from Benchmark Minerals — 3 operation(s) for synthetic-graphite.
   name: Benchmark Minerals Synthetic Graphite API
+  phrasing_intents:
+  - id: synthetic-graphite-list-prices
+    intent: List synthetic graphite prices
+    question: What is the price of synthetic graphite for a given purity and shipping route?
+  - id: synthetic-graphite-summary
+    intent: Summarize synthetic graphite prices
+    question: Can I get a summary of synthetic graphite prices for certain routes?
+  - id: synthetic-graphite-index
+    intent: Get synthetic graphite price indexes
+    question: What price indexes are available for synthetic graphite?
+  phrasing_ops: 3
   slug: benchmark-minerals-synthetic-graphite-api
-artifact_total: 37
+artifact_total: 36
 common:
 - group: other
   href: https://artifacts.apis.io/benchmark-minerals/capabilities/benchmark-minerals-capability-edges.yml
-  title: ''
+  title: Benchmark Minerals Business Capability Map
   type: CapabilityMap
   url: capabilities/benchmark-minerals-capability-edges.yml
 - group: operate
@@ -265,6 +413,31 @@ common:
   title: Subscription Plans
   type: Pricing
   url: https://www.benchmarkminerals.com/plans
+- group: commercial
+  href: https://artifacts.apis.io/benchmark-minerals/terms/benchmark-minerals-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/benchmark-minerals-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/benchmark-minerals/privacy/benchmark-minerals-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/benchmark-minerals-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/benchmark-minerals/eligibility/benchmark-minerals-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/benchmark-minerals-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/benchmark-minerals/ai-preferences/benchmark-minerals-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/benchmark-minerals-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/benchmark-minerals/data-license/benchmark-minerals-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/benchmark-minerals-data-license.yml
 created: '2025-03-01'
 description: Benchmark Mineral Intelligence is the world's leading market intelligence and price reporting agency for the lithium-ion battery supply chain and energy transition materials. The company provides mine-to-grid supply chain data, price assessments, forecasts, and databases covering lithium, nickel, cobalt, graphite, batteries, electric vehicles, rare earths, and permanent magnets. Benchmark's proprietary price assessment methodologies are assured to Type 2 IOSCO standards. API access is available to subscribers for programmatic integration of price data, supply chain data, and market intelligence into business systems and analytics platforms.
 features:
@@ -303,18 +476,18 @@ modified: '2026-09-04'
 name: Benchmark Minerals
 nav: Providers
 network: true
-overview: 'Benchmark Minerals publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anodes API, Black Mass API, Cathodes API, and 11 more. Tagged areas include Batteries, Cobalt, Critical Minerals, Electric Vehicles, and Energy Transition.
+overview: 'Benchmark Minerals publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Anodes API, Black Mass API, Cathodes API, and 11 more. Tagged areas include Batteries, Cobalt, Critical Minerals, Electric Vehicles, and Energy Transition.
 
 
   The Benchmark Minerals catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Benchmark Minerals'' developer surface includes authentication, sandbox, documentation, API reference, support, engineering blog, pricing, and 25 more developer resources.'
+  Benchmark Minerals'' developer surface includes authentication, sandbox, documentation, API reference, support, engineering blog, pricing, and 30 more developer resources.'
 plans:
 - name: Benchmark Minerals Plans Pricing
   plan_count: 3
   slug: benchmark-minerals-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Benchmark Minerals Rate Limits
@@ -332,30 +505,42 @@ rules:
     info: 1
     warn: 4
   slug: benchmark-minerals-rules
-scopes:
-- name: Benchmark Minerals Scopes
-  scope_count: 0
-  slug: benchmark-minerals-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.5
+  composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 13.2
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.56
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 49.6
-    developer_ergonomics: 54.2
+    contract_quality: 56.9
+    developer_ergonomics: 52.9
     discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 50.3
+    operational_transparency: 4.8
+  previous_composite: 50.6
   provenance:
     conformance: first-party
     contracts:
@@ -370,9 +555,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 38.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -391,10 +576,13 @@ skill_count: 3
 skills:
 - name: benchmark-minerals-market-movement-summary
   slug: benchmark-minerals-market-movement-summary
+  url: https://artifacts.apis.io/benchmark-minerals/skills/benchmark-minerals-market-movement-summary.md
 - name: benchmark-minerals-pull-price-series
   slug: benchmark-minerals-pull-price-series
+  url: https://artifacts.apis.io/benchmark-minerals/skills/benchmark-minerals-pull-price-series.md
 - name: benchmark-minerals-track-composite-index
   slug: benchmark-minerals-track-composite-index
+  url: https://artifacts.apis.io/benchmark-minerals/skills/benchmark-minerals-track-composite-index.md
 slug: benchmark-minerals
 tags:
 - Batteries

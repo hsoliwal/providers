@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'cite42-dev API as documented publicly: 21 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
@@ -168,6 +180,39 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.cite42.dev/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/cite42-dev/terms/cite42-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cite42-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cite42-dev/privacy/cite42-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cite42-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cite42-dev/eligibility/cite42-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cite42-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cite42-dev/ai-preferences/cite42-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cite42-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cite42-dev/data-license/cite42-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cite42-dev-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://cite42.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.cite42.dev/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -221,15 +266,15 @@ overview: 'cite42-dev is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The cite42-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  cite42-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 20 more developer resources.'
+  cite42-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Cite42 Dev Plans Pricing
+- name: cite42-dev Plans Pricing
   plan_count: 0
   slug: cite42-dev-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Cite42 Dev Rate Limits
+  name: cite42-dev Rate Limits
   slug: cite42-dev-rate-limits
 rules:
 - authorship: generated
@@ -245,24 +290,41 @@ rules:
     warn: 1
   slug: cite42-dev-rules
 score:
-  band: thin
-  composite: 30.6
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    base: 40.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.74
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 41.0
-    discoverability: 56.7
-    operational_transparency: 21.1
-  previous_composite: 38.7
+    contract_quality: 28.9
+    developer_ergonomics: 55.1
+    discoverability: 66.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.7
   provenance:
     conformance: derived
     contracts:
@@ -277,10 +339,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -288,11 +350,11 @@ score:
 screenshot: https://apis.io/screenshots/cite42-dev/cite42-dev-2026-11-03T124234.png
 security:
 - kind: authentication
-  name: Cite42 Dev Authentication
+  name: cite42-dev Authentication
   slug: cite42-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cite42 Dev Domain Security
+  name: cite42-dev Domain Security
   slug: cite42-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cite42-dev

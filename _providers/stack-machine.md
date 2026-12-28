@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Single GraphQL endpoint for deploying and managing StackMachine apps, custom domains and DNS, managed databases and volumes, cron jobs, secrets, transactional email, cloud storage, package publishing,
@@ -186,10 +198,21 @@ overview: 'Stack Machine is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   Stack Machine''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 21 more developer resources.'
-random_paper: 8
+random_paper: 24
 score:
   band: thin
-  composite: 39.2
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 15.1
+      score: 10.2
+      weight: 0.15
+    base: 39.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.53
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -199,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 4.5
-    contract_quality: 39.4
-    developer_ergonomics: 70.8
+    contract_quality: 45.1
+    developer_ergonomics: 69.2
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 39.2
+    operational_transparency: 19.0
+  previous_composite: 38.5
   provenance:
     conformance: derived
     mcp: derived
@@ -215,9 +238,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -237,12 +260,16 @@ skill_count: 4
 skills:
 - name: Attach and verify a custom domain
   slug: stack-machine-custom-domain
+  url: https://artifacts.apis.io/stack-machine/skills/stack-machine-custom-domain.md
 - name: Deploy and publish an app
   slug: stack-machine-deploy-app
+  url: https://artifacts.apis.io/stack-machine/skills/stack-machine-deploy-app.md
 - name: Manage DNS records
   slug: stack-machine-dns
+  url: https://artifacts.apis.io/stack-machine/skills/stack-machine-dns.md
 - name: Manage app secrets and env vars
   slug: stack-machine-secrets
+  url: https://artifacts.apis.io/stack-machine/skills/stack-machine-secrets.md
 slug: stack-machine
 tags:
 - Company

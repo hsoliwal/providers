@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Conceptual GraphQL schema for the Peloton connected fitness platform, derived from community reverse-engineering of the internal REST API. Covers authentication, users, subscriptions, hardware devices
@@ -82,10 +94,21 @@ overview: 'Peloton is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Peloton''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 1
+random_paper: 9
 score:
   band: minimal
-  composite: 8.2
+  composite: 8.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 15.1
+      score: 14.4
+      weight: 0.15
+    base: 8.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.42
   coverage:
     artifact_dirs: 6
     catalog_earned: 37.0
@@ -98,10 +121,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 8.2
+    operational_transparency: 9.5
+  previous_composite: 8.4
   provenance:
     mcp: first-party
   regulatory:
@@ -109,9 +132,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

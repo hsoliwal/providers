@@ -1,16 +1,17 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Free · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: free
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -22,309 +23,623 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 27
+- acting_count: 38
   human_in_the_loop: 0
-  name: Amazon Ec2 Image Builder Agentic Access
-  operation_count: 56
+  name: Amazon EC2 Image Builder Agentic Access
+  operation_count: 77
   slug: amazon-ec2-image-builder-agentic-access
-  summary_line: 56 operations · 27 acting
-api_count: 1
+  summary_line: 77 operations · 38 acting
+api_count: 55
 apis:
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The CancelImageCreation API from Amazon EC2 Image Builder — 1 operation(s) for cancelimagecreation.
   name: Amazon EC2 Image Builder CancelImageCreation API
+  phrasing_intents:
+  - id: CancelImageCreation
+    intent: Cancel an image build in progress
+    question: How do I stop an AMI build that is still running?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-cancelimagecreation-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The CreateComponent API from Amazon EC2 Image Builder — 1 operation(s) for createcomponent.
   name: Amazon EC2 Image Builder CreateComponent API
+  phrasing_intents:
+  - id: CreateComponent
+    intent: Create a build or test component
+    question: How do I create a reusable component for my AMI builds?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-createcomponent-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The CreateContainerRecipe API from Amazon EC2 Image Builder — 1 operation(s) for createcontainerrecipe.
   name: Amazon EC2 Image Builder CreateContainerRecipe API
+  phrasing_intents:
+  - id: CreateContainerRecipe
+    intent: Create a container image recipe
+    question: How do I define how a container image is built, tested and assessed?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-createcontainerrecipe-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The CreateDistributionConfiguration API from Amazon EC2 Image Builder — 1 operation(s) for createdistributionconfiguration.
   name: Amazon EC2 Image Builder CreateDistributionConfiguration API
+  phrasing_intents:
+  - id: CreateDistributionConfiguration
+    intent: Create a distribution configuration
+    question: How do I define where my AMIs are distributed to?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-createdistributionconfiguration-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The CreateImagePipeline API from Amazon EC2 Image Builder — 1 operation(s) for createimagepipeline.
   name: Amazon EC2 Image Builder CreateImagePipeline API
+  phrasing_intents:
+  - id: CreateImagePipeline
+    intent: Create an image pipeline
+    question: How do I create a pipeline that builds and distributes images automatically?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-createimagepipeline-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The CreateImageRecipe API from Amazon EC2 Image Builder — 1 operation(s) for createimagerecipe.
   name: Amazon EC2 Image Builder CreateImageRecipe API
+  phrasing_intents:
+  - id: CreateImageRecipe
+    intent: Create an image recipe
+    question: How do I define how an AMI is built, tested and assessed?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-createimagerecipe-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The CreateInfrastructureConfiguration API from Amazon EC2 Image Builder — 1 operation(s) for createinfrastructureconfiguration.
   name: Amazon EC2 Image Builder CreateInfrastructureConfiguration API
+  phrasing_intents:
+  - id: CreateInfrastructureConfiguration
+    intent: Create an infrastructure configuration for AMI builds
+    question: How do I define the instance type and networking for an AMI build?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-createinfrastructureconfiguration-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ImportComponent API from Amazon EC2 Image Builder — 1 operation(s) for importcomponent.
   name: Amazon EC2 Image Builder ImportComponent API
+  phrasing_intents:
+  - id: ImportComponent
+    intent: Import a script as an Image Builder component
+    question: How do I import a shell script into Image Builder as a component?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-importcomponent-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ImportVmImage API from Amazon EC2 Image Builder — 1 operation(s) for importvmimage.
   name: Amazon EC2 Image Builder ImportVmImage API
+  phrasing_intents:
+  - id: ImportVmImage
+    intent: Import a VM import task as an image
+    question: How do I import an EC2 VM import task into Image Builder as a base image?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-importvmimage-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListComponentBuildVersions API from Amazon EC2 Image Builder — 1 operation(s) for listcomponentbuildversions.
   name: Amazon EC2 Image Builder ListComponentBuildVersions API
+  phrasing_intents:
+  - id: ListComponentBuildVersions
+    intent: List build versions of a component
+    question: Which build versions exist for a component version ARN?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listcomponentbuildversions-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListContainerRecipes API from Amazon EC2 Image Builder — 1 operation(s) for listcontainerrecipes.
   name: Amazon EC2 Image Builder ListContainerRecipes API
+  phrasing_intents:
+  - id: ListContainerRecipes
+    intent: List container recipes
+    question: Which container recipes have I built or been shared with?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listcontainerrecipes-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListDistributionConfigurations API from Amazon EC2 Image Builder — 1 operation(s) for listdistributionconfigurations.
   name: Amazon EC2 Image Builder ListDistributionConfigurations API
+  phrasing_intents:
+  - id: ListDistributionConfigurations
+    intent: List image distribution configurations
+    question: Which image distribution configurations are set up for my AMI builds?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listdistributionconfigurations-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListImageBuildVersions API from Amazon EC2 Image Builder — 1 operation(s) for listimagebuildversions.
   name: Amazon EC2 Image Builder ListImageBuildVersions API
+  phrasing_intents:
+  - id: ListImageBuildVersions
+    intent: List build versions of an image
+    question: What build versions exist for an AMI I built with Image Builder?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listimagebuildversions-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListImagePackages API from Amazon EC2 Image Builder — 1 operation(s) for listimagepackages.
   name: Amazon EC2 Image Builder ListImagePackages API
+  phrasing_intents:
+  - id: ListImagePackages
+    intent: List packages in an image build version
+    question: Which software packages were installed in an image build version?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listimagepackages-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListImagePipelineImages API from Amazon EC2 Image Builder — 1 operation(s) for listimagepipelineimages.
   name: Amazon EC2 Image Builder ListImagePipelineImages API
+  phrasing_intents:
+  - id: ListImagePipelineImages
+    intent: List images created by an image pipeline
+    question: Which AMIs has my image pipeline built?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listimagepipelineimages-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListImagePipelines API from Amazon EC2 Image Builder — 1 operation(s) for listimagepipelines.
   name: Amazon EC2 Image Builder ListImagePipelines API
+  phrasing_intents:
+  - id: ListImagePipelines
+    intent: List image pipelines
+    question: Which image pipelines are set up in my account?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listimagepipelines-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListImageRecipes API from Amazon EC2 Image Builder — 1 operation(s) for listimagerecipes.
   name: Amazon EC2 Image Builder ListImageRecipes API
+  phrasing_intents:
+  - id: ListImageRecipes
+    intent: List image recipes
+    question: Which AMI image recipes are available to me?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listimagerecipes-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListImageScanFindingAggregations API from Amazon EC2 Image Builder — 1 operation(s) for listimagescanfindingaggregations.
   name: Amazon EC2 Image Builder ListImageScanFindingAggregations API
+  phrasing_intents:
+  - id: ListImageScanFindingAggregations
+    intent: Aggregate image scan findings
+    question: How do I get a severity breakdown of vulnerabilities found in my AMI builds?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listimagescanfindingaggregations-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListImageScanFindings API from Amazon EC2 Image Builder — 1 operation(s) for listimagescanfindings.
   name: Amazon EC2 Image Builder ListImageScanFindings API
+  phrasing_intents:
+  - id: ListImageScanFindings
+    intent: List scan findings for an image
+    question: What vulnerabilities did Amazon Inspector find in my custom AMI?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listimagescanfindings-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListInfrastructureConfigurations API from Amazon EC2 Image Builder — 1 operation(s) for listinfrastructureconfigurations.
   name: Amazon EC2 Image Builder ListInfrastructureConfigurations API
+  phrasing_intents:
+  - id: ListInfrastructureConfigurations
+    intent: List infrastructure configurations
+    question: Which infrastructure configurations are available for my image builds?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listinfrastructureconfigurations-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListWorkflowExecutions API from Amazon EC2 Image Builder — 1 operation(s) for listworkflowexecutions.
   name: Amazon EC2 Image Builder ListWorkflowExecutions API
+  phrasing_intents:
+  - id: ListWorkflowExecutions
+    intent: List workflow executions for an image build
+    question: What runtime instances ran during an image build version?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listworkflowexecutions-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The ListWorkflowStepExecutions API from Amazon EC2 Image Builder — 1 operation(s) for listworkflowstepexecutions.
   name: Amazon EC2 Image Builder ListWorkflowStepExecutions API
+  phrasing_intents:
+  - id: ListWorkflowStepExecutions
+    intent: List steps run in a workflow execution
+    question: What did each step of a workflow run do when it executed?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-listworkflowstepexecutions-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The PutComponentPolicy API from Amazon EC2 Image Builder — 1 operation(s) for putcomponentpolicy.
   name: Amazon EC2 Image Builder PutComponentPolicy API
+  phrasing_intents:
+  - id: PutComponentPolicy
+    intent: Apply a resource policy to a component
+    question: How do I share an AMI component with another account using a resource policy?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-putcomponentpolicy-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The PutContainerRecipePolicy API from Amazon EC2 Image Builder — 1 operation(s) for putcontainerrecipepolicy.
   name: Amazon EC2 Image Builder PutContainerRecipePolicy API
+  phrasing_intents:
+  - id: PutContainerRecipePolicy
+    intent: Apply a policy to a container recipe
+    question: How do I share a container recipe with another account?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-putcontainerrecipepolicy-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The PutImagePolicy API from Amazon EC2 Image Builder — 1 operation(s) for putimagepolicy.
   name: Amazon EC2 Image Builder PutImagePolicy API
+  phrasing_intents:
+  - id: PutImagePolicy
+    intent: Apply a resource policy to an image
+    question: How do I share an AMI by applying a resource policy to it?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-putimagepolicy-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The PutImageRecipePolicy API from Amazon EC2 Image Builder — 1 operation(s) for putimagerecipepolicy.
   name: Amazon EC2 Image Builder PutImageRecipePolicy API
+  phrasing_intents:
+  - id: PutImageRecipePolicy
+    intent: Apply a policy to an image recipe
+    question: How do I share an image recipe with another account?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-putimagerecipepolicy-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The StartImagePipelineExecution API from Amazon EC2 Image Builder — 1 operation(s) for startimagepipelineexecution.
   name: Amazon EC2 Image Builder StartImagePipelineExecution API
+  phrasing_intents:
+  - id: StartImagePipelineExecution
+    intent: Manually trigger an image pipeline
+    question: How do I kick off an image build manually instead of waiting for the schedule?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-startimagepipelineexecution-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon EC2 Image Builder — 2 operation(s) for tags.
   name: Amazon EC2 Image Builder Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an Image Builder resource
+    question: What tags are applied to my Image Builder resource?
+  - id: TagResource
+    intent: Add tags to an Image Builder resource
+    question: How do I tag an Image Builder resource with a key and value?
+  - id: UntagResource
+    intent: Remove tags from an Image Builder resource
+    question: How do I remove a tag from an Image Builder resource?
+  phrasing_ops: 3
   slug: amazon-ec2-image-builder-tags-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The UpdateDistributionConfiguration API from Amazon EC2 Image Builder — 1 operation(s) for updatedistributionconfiguration.
   name: Amazon EC2 Image Builder UpdateDistributionConfiguration API
+  phrasing_intents:
+  - id: UpdateDistributionConfiguration
+    intent: Update a distribution configuration
+    question: How do I change the target regions and accounts an image is distributed to?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-updatedistributionconfiguration-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The UpdateImagePipeline API from Amazon EC2 Image Builder — 1 operation(s) for updateimagepipeline.
   name: Amazon EC2 Image Builder UpdateImagePipeline API
+  phrasing_intents:
+  - id: UpdateImagePipeline
+    intent: Update an image pipeline
+    question: How do I change the schedule of an image pipeline?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-updateimagepipeline-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The UpdateInfrastructureConfiguration API from Amazon EC2 Image Builder — 1 operation(s) for updateinfrastructureconfiguration.
   name: Amazon EC2 Image Builder UpdateInfrastructureConfiguration API
+  phrasing_intents:
+  - id: UpdateInfrastructureConfiguration
+    intent: Update an AMI build infrastructure configuration
+    question: How do I change the instance type or subnet used to build an AMI?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-updateinfrastructureconfiguration-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The DeleteComponent API from Amazon EC2 Image Builder — 1 operation(s) for deletecomponent.
   name: Amazon EC2 Image Builder Delete Component API
+  phrasing_intents:
+  - id: DeleteComponent
+    intent: Delete a component build version
+    question: How do I delete a component version I no longer need?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-deletecomponent-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The DeleteContainerRecipe API from Amazon EC2 Image Builder — 1 operation(s) for deletecontainerrecipe.
   name: Amazon EC2 Image Builder Delete Container Recipe API
+  phrasing_intents:
+  - id: DeleteContainerRecipe
+    intent: Delete a container recipe
+    question: How do I delete a container recipe I no longer use?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-deletecontainerrecipe-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The DeleteDistributionConfiguration API from Amazon EC2 Image Builder — 1 operation(s) for deletedistributionconfiguration.
   name: Amazon EC2 Image Builder Delete Distribution Configuration API
+  phrasing_intents:
+  - id: DeleteDistributionConfiguration
+    intent: Delete a distribution configuration
+    question: How do I delete a distribution configuration I no longer use?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-deletedistributionconfiguration-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The DeleteImage API from Amazon EC2 Image Builder — 1 operation(s) for deleteimage.
   name: Amazon EC2 Image Builder Delete Image API
+  phrasing_intents:
+  - id: DeleteImage
+    intent: Delete an Image Builder image
+    question: How do I delete an Image Builder image?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-deleteimage-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The DeleteImagePipeline API from Amazon EC2 Image Builder — 1 operation(s) for deleteimagepipeline.
   name: Amazon EC2 Image Builder Delete Image Pipeline API
+  phrasing_intents:
+  - id: DeleteImagePipeline
+    intent: Delete an image pipeline
+    question: How do I delete an image pipeline I no longer use?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-deleteimagepipeline-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The DeleteImageRecipe API from Amazon EC2 Image Builder — 1 operation(s) for deleteimagerecipe.
   name: Amazon EC2 Image Builder Delete Image Recipe API
+  phrasing_intents:
+  - id: DeleteImageRecipe
+    intent: Delete an image recipe
+    question: How do I delete an image recipe I no longer need?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-deleteimagerecipe-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The DeleteInfrastructureConfiguration API from Amazon EC2 Image Builder — 1 operation(s) for deleteinfrastructureconfiguration.
   name: Amazon EC2 Image Builder Delete Infrastructure Configuration API
+  phrasing_intents:
+  - id: DeleteInfrastructureConfiguration
+    intent: Delete an infrastructure configuration
+    question: Can I delete an infrastructure configuration that an image pipeline still references?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-deleteinfrastructureconfiguration-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetComponentPolicy API from Amazon EC2 Image Builder — 1 operation(s) for getcomponentpolicy.
   name: Amazon EC2 Image Builder Get Component Policy API
+  phrasing_intents:
+  - id: GetComponentPolicy
+    intent: Get a component's policy
+    question: How do I read the resource policy attached to an Image Builder component?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getcomponentpolicy-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetContainerRecipe API from Amazon EC2 Image Builder — 1 operation(s) for getcontainerrecipe.
   name: Amazon EC2 Image Builder Get Container Recipe API
+  phrasing_intents:
+  - id: GetContainerRecipe
+    intent: Get a container recipe
+    question: How do I fetch the details of a container recipe?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getcontainerrecipe-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetContainerRecipePolicy API from Amazon EC2 Image Builder — 1 operation(s) for getcontainerrecipepolicy.
   name: Amazon EC2 Image Builder Get Container Recipe Policy API
+  phrasing_intents:
+  - id: GetContainerRecipePolicy
+    intent: Get a container recipe's resource policy
+    question: What permissions are attached to a container recipe?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getcontainerrecipepolicy-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetDistributionConfiguration API from Amazon EC2 Image Builder — 1 operation(s) for getdistributionconfiguration.
   name: Amazon EC2 Image Builder Get Distribution Configuration API
+  phrasing_intents:
+  - id: GetDistributionConfiguration
+    intent: Get an image distribution configuration
+    question: How do I view the settings of an AMI distribution configuration?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getdistributionconfiguration-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetImage API from Amazon EC2 Image Builder — 1 operation(s) for getimage.
   name: Amazon EC2 Image Builder Get Image API
+  phrasing_intents:
+  - id: GetImage
+    intent: Get an image build version
+    question: How do I retrieve a specific image build version by its ARN?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getimage-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetImagePipeline API from Amazon EC2 Image Builder — 1 operation(s) for getimagepipeline.
   name: Amazon EC2 Image Builder Get Image Pipeline API
+  phrasing_intents:
+  - id: GetImagePipeline
+    intent: Get an image pipeline
+    question: How do I look up an image pipeline by its ARN?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getimagepipeline-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetImagePolicy API from Amazon EC2 Image Builder — 1 operation(s) for getimagepolicy.
   name: Amazon EC2 Image Builder Get Image Policy API
+  phrasing_intents:
+  - id: GetImagePolicy
+    intent: Get an image's policy
+    question: How do I read the policy attached to an AMI I built?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getimagepolicy-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetImageRecipe API from Amazon EC2 Image Builder — 1 operation(s) for getimagerecipe.
   name: Amazon EC2 Image Builder Get Image Recipe API
+  phrasing_intents:
+  - id: GetImageRecipe
+    intent: Get an image recipe
+    question: How do I view the steps and components of an AMI image recipe?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getimagerecipe-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetImageRecipePolicy API from Amazon EC2 Image Builder — 1 operation(s) for getimagerecipepolicy.
   name: Amazon EC2 Image Builder Get Image Recipe Policy API
+  phrasing_intents:
+  - id: GetImageRecipePolicy
+    intent: Get an image recipe's resource policy
+    question: How do I read the resource policy attached to an image recipe?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getimagerecipepolicy-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetInfrastructureConfiguration API from Amazon EC2 Image Builder — 1 operation(s) for getinfrastructureconfiguration.
   name: Amazon EC2 Image Builder Get Infrastructure Configuration API
+  phrasing_intents:
+  - id: GetInfrastructureConfiguration
+    intent: Get an infrastructure configuration
+    question: How do I view the settings of an EC2 Image Builder infrastructure configuration?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getinfrastructureconfiguration-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetWorkflowExecution API from Amazon EC2 Image Builder — 1 operation(s) for getworkflowexecution.
   name: Amazon EC2 Image Builder Get Workflow Execution API
+  phrasing_intents:
+  - id: GetWorkflowExecution
+    intent: Get a workflow execution's runtime details
+    question: How do I see the runtime status of a specific workflow execution?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getworkflowexecution-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The GetWorkflowStepExecution API from Amazon EC2 Image Builder — 1 operation(s) for getworkflowstepexecution.
   name: Amazon EC2 Image Builder Get Workflow Step Execution API
+  phrasing_intents:
+  - id: GetWorkflowStepExecution
+    intent: Get a workflow step's runtime execution
+    question: How do I see the runtime details of a step execution in an image build?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-getworkflowstepexecution-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The Get Component API from Amazon EC2 Image Builder — 1 operation(s) for get component.
   name: Amazon EC2 Image Builder Get Component API
+  phrasing_intents:
+  - id: GetComponent
+    intent: Get an Image Builder component
+    question: How do I retrieve a component's details from Image Builder?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-get-component-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The Ec2 Image Builder Operations API from Amazon EC2 Image Builder — 21 operation(s) for ec2 image builder operations.
   name: Amazon EC2 Image Builder Ec2 Image Builder Operations API
+  phrasing_intents:
+  - id: CancelLifecycleExecution
+    intent: Cancel a running lifecycle execution
+    question: How do I stop a lifecycle policy run that's still in progress?
+  - id: CreateLifecyclePolicy
+    intent: Create a lifecycle policy
+    question: How do I create a policy that automatically deletes old AMIs?
+  - id: CreateWorkflow
+    intent: Create a workflow
+    question: How do I create a reusable workflow for image builds?
+  - id: DeleteLifecyclePolicy
+    intent: Delete a lifecycle policy
+    question: How do I remove a lifecycle policy so it stops running?
+  - id: DeleteWorkflow
+    intent: Delete a workflow build version
+    question: How do I delete a workflow version I no longer need?
+  - id: DistributeImage
+    intent: Distribute an existing AMI to Regions
+    question: How do I distribute an AMI I already built to other Regions?
+  - id: GetLifecycleExecution
+    intent: Get a lifecycle execution's runtime status
+    question: What is the current status of a lifecycle execution?
+  - id: GetLifecyclePolicy
+    intent: Get a lifecycle policy's details
+    question: What rules does a lifecycle policy contain?
+  phrasing_ops: 21
   slug: amazon-ec2-image-builder-operations-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The Create Image API from Amazon EC2 Image Builder — 1 operation(s) for create image.
   name: Amazon EC2 Image Builder Create Image API
+  phrasing_intents:
+  - id: CreateImage
+    intent: Create an AMI from a recipe
+    question: How do I build a new AMI from an image recipe?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-create-image-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The List Components API from Amazon EC2 Image Builder — 1 operation(s) for list components.
   name: Amazon EC2 Image Builder List Components API
+  phrasing_intents:
+  - id: ListComponents
+    intent: List Image Builder components
+    question: Which custom components have I created in Image Builder?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-list-components-api
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
   description: The List Images API from Amazon EC2 Image Builder — 1 operation(s) for list images.
   name: Amazon EC2 Image Builder List Images API
+  phrasing_intents:
+  - id: ListImages
+    intent: List AMI images I can access
+    question: Which AMI images have I built with Image Builder?
+  phrasing_ops: 1
   slug: amazon-ec2-image-builder-list-images-api
 arazzos:
 - description: Build a component and container recipe, create infrastructure, and wire them into a container image pipeline.
@@ -363,7 +678,7 @@ arazzos:
 - description: Read an existing image pipeline, point it at a new distribution configuration, enable it, and trigger a build.
   name: Amazon EC2 Image Builder Update Pipeline and Run
   slug: amazon-ec2-image-builder-update-pipeline-and-run-workflow
-artifact_total: 1213
+artifact_total: 1333
 collections:
 - collection_type: postman
   name: EC2 Image Builder CancelImageCreation API
@@ -690,6 +1005,129 @@ collections:
   name: EC2 Image Builder CancelImageCreation UpdateInfrastructureConfiguration API
   slug: open-amazon-ec2-image-builder-updateinfrastructureconfiguration-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/rules/amazon-ec2-image-builder-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ec2-image-builder-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/rules/amazon-ec2-image-builder-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ec2-image-builder-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/rules/amazon-ec2-image-builder-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ec2-image-builder-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/vocabulary/amazon-ec2-image-builder-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-ec2-image-builder-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/data-model/amazon-ec2-image-builder-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-ec2-image-builder-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/cli/amazon-ec2-image-builder-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-ec2-image-builder-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/changelog/amazon-ec2-image-builder-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-ec2-image-builder-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/conventions/amazon-ec2-image-builder-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-ec2-image-builder-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/conventions/amazon-ec2-image-builder-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-ec2-image-builder-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/lifecycle/amazon-ec2-image-builder-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-ec2-image-builder-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/errors/amazon-ec2-image-builder-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-ec2-image-builder-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/errors/amazon-ec2-image-builder-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-ec2-image-builder-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/conformance/amazon-ec2-image-builder-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-ec2-image-builder-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/llms/amazon-ec2-image-builder-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-ec2-image-builder-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/mcp/amazon-ec2-image-builder-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-ec2-image-builder-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/well-known/amazon-ec2-image-builder-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ec2-image-builder-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/well-known/amazon-ec2-image-builder-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ec2-image-builder-repost-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/well-known/amazon-ec2-image-builder-builder-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ec2-image-builder-builder-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/well-known/amazon-ec2-image-builder-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-ec2-image-builder-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/hosts/amazon-ec2-image-builder-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-ec2-image-builder-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/vendors/amazon-ec2-image-builder-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-ec2-image-builder-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/packages/amazon-ec2-image-builder-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-ec2-image-builder-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/packages/amazon-ec2-image-builder-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-ec2-image-builder-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-ec2-image-builder/plans/amazon-ec2-image-builder-plans-pricing.yml
   title: ''
@@ -711,7 +1149,7 @@ common:
   url: https://aws.amazon.com/image-builder/
 - group: other
   href: https://artifacts.apis.io/amazon-ec2-image-builder/capabilities/amazon-ec2-image-builder-capability-edges.yml
-  title: ''
+  title: Amazon EC2 Image Builder Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-ec2-image-builder-capability-edges.yml
 - group: agent
@@ -745,62 +1183,62 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-ec2-image-builder/overview
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-assemble-container-pipeline-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Assemble Container Pipeline
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-assemble-container-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-assemble-image-pipeline-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Assemble Image Pipeline
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-assemble-image-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-build-image-with-failure-cleanup-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Build Image with Failure Cleanup
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-build-image-with-failure-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-cancel-running-image-build-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Cancel Running Image Build
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-cancel-running-image-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-component-version-audit-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Component Version Audit
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-component-version-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-create-image-and-poll-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Create Image and Poll
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-create-image-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-decommission-pipeline-stack-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Decommission Pipeline Stack
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-decommission-pipeline-stack-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-distribute-image-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Distribute Image
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-distribute-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-inspect-latest-pipeline-image-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Inspect Latest Pipeline Image
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-inspect-latest-pipeline-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-run-pipeline-and-poll-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Run Pipeline and Poll
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-run-pipeline-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-scan-image-and-review-findings-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Scan Image and Review Findings
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-scan-image-and-review-findings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-image-builder/arazzo/amazon-ec2-image-builder-update-pipeline-and-run-workflow.yml
-  title: ''
+  title: Amazon EC2 Image Builder Update Pipeline and Run
   type: Arazzo
   url: arazzo/amazon-ec2-image-builder-update-pipeline-and-run-workflow.yml
 - group: start
@@ -885,6 +1323,25 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-ec2-image-builder-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/terms/amazon-ec2-image-builder-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-ec2-image-builder-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/compliance/amazon-ec2-image-builder-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-ec2-image-builder-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/eligibility/amazon-ec2-image-builder-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-ec2-image-builder-eligibility.yml
 created: '2026-03-16'
 description: EC2 Image Builder simplifies the building, testing, and deployment of Virtual Machine and container images for use on AWS or on-premises. It provides an automated pipeline to create and maintain secure, up-to-date server images without requiring scripting expertise.
 examples:
@@ -1920,15 +2377,364 @@ features:
 - description: Automatically rebuild images on a schedule to incorporate OS patches and security updates.
   name: Scheduled Builds
 finops:
-- has_sources: false
-  method: generated
-  name: Amazon Ec2 Image Builder Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: Amazon EC2 Image Builder Finops
+  primary_unit: ''
+  service_category: ''
   slug: amazon-ec2-image-builder-finops
   template: true
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Produces AMIs that can be launched as EC2 instances across regions and accounts.
+  name: Amazon EC2
+- description: Publishes container images to ECR repositories as part of container image build pipelines.
+  name: Amazon ECR
+- description: Uses SSM Agent for image build and test execution on temporary build instances.
+  name: AWS Systems Manager
+- description: Integrates with Amazon Inspector for automated vulnerability scanning of built images.
+  name: Amazon Inspector
+- description: Encrypts AMIs and snapshots using KMS customer-managed keys during distribution.
+  name: AWS Key Management Service
+- description: Logs all Image Builder API calls for auditing and compliance tracking.
+  name: AWS CloudTrail
 json_schemas:
+- name: CancelImageCreationRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-cancel-image-creation-request
+- name: CancelImageCreationResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-cancel-image-creation-response
+- name: CreateComponentRequest
+  property_count: 12
+  slug: amazon-ec2-image-builder-create-component-request
+- name: CreateComponentResponse
+  property_count: 4
+  slug: amazon-ec2-image-builder-create-component-response
+- name: CreateContainerRecipeRequest
+  property_count: 17
+  slug: amazon-ec2-image-builder-create-container-recipe-request
+- name: CreateContainerRecipeResponse
+  property_count: 4
+  slug: amazon-ec2-image-builder-create-container-recipe-response
+- name: CreateDistributionConfigurationRequest
+  property_count: 6
+  slug: amazon-ec2-image-builder-create-distribution-configuration-request
+- name: CreateDistributionConfigurationResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-create-distribution-configuration-response
+- name: CreateImagePipelineRequest
+  property_count: 18
+  slug: amazon-ec2-image-builder-create-image-pipeline-request
+- name: CreateImagePipelineResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-create-image-pipeline-response
+- name: CreateImageRecipeRequest
+  property_count: 13
+  slug: amazon-ec2-image-builder-create-image-recipe-request
+- name: CreateImageRecipeResponse
+  property_count: 4
+  slug: amazon-ec2-image-builder-create-image-recipe-response
+- name: CreateImageRequest
+  property_count: 12
+  slug: amazon-ec2-image-builder-create-image-request
+- name: CreateImageResponse
+  property_count: 4
+  slug: amazon-ec2-image-builder-create-image-response
+- name: CreateInfrastructureConfigurationRequest
+  property_count: 18
+  slug: amazon-ec2-image-builder-create-infrastructure-configuration-request
+- name: CreateInfrastructureConfigurationResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-create-infrastructure-configuration-response
+- name: CreateLifecyclePolicyRequest
+  property_count: 10
+  slug: amazon-ec2-image-builder-create-lifecycle-policy-request
+- name: CreateWorkflowRequest
+  property_count: 11
+  slug: amazon-ec2-image-builder-create-workflow-request
+- name: DeleteComponentRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-component-request
+- name: DeleteComponentResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-component-response
+- name: DeleteContainerRecipeRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-container-recipe-request
+- name: DeleteContainerRecipeResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-container-recipe-response
+- name: DeleteDistributionConfigurationRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-distribution-configuration-request
+- name: DeleteDistributionConfigurationResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-distribution-configuration-response
+- name: DeleteImagePipelineRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-image-pipeline-request
+- name: DeleteImagePipelineResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-image-pipeline-response
+- name: DeleteImageRecipeRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-image-recipe-request
+- name: DeleteImageRecipeResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-image-recipe-response
+- name: DeleteImageRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-image-request
+- name: DeleteImageResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-image-response
+- name: DeleteInfrastructureConfigurationRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-infrastructure-configuration-request
+- name: DeleteInfrastructureConfigurationResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-infrastructure-configuration-response
+- name: DistributeImageRequest
+  property_count: 6
+  slug: amazon-ec2-image-builder-distribute-image-request
+- name: GetComponentPolicyRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-component-policy-request
+- name: GetComponentPolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-component-policy-response
+- name: GetComponentRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-component-request
+- name: GetComponentResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-get-component-response
+- name: GetContainerRecipePolicyRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-container-recipe-policy-request
+- name: GetContainerRecipePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-container-recipe-policy-response
+- name: GetContainerRecipeRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-container-recipe-request
+- name: GetContainerRecipeResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-get-container-recipe-response
+- name: GetDistributionConfigurationRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-distribution-configuration-request
+- name: GetDistributionConfigurationResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-distribution-configuration-response
+- name: GetImagePolicyRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-image-policy-request
+- name: GetImagePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-image-policy-response
+- name: GetImageRecipePolicyRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-image-recipe-policy-request
+- name: GetImageRecipePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-image-recipe-policy-response
+- name: GetImageRecipeRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-image-recipe-request
+- name: GetImageRecipeResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-get-image-recipe-response
+- name: GetImageRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-image-request
+- name: GetImageResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-get-image-response
+- name: GetInfrastructureConfigurationRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-infrastructure-configuration-request
+- name: GetInfrastructureConfigurationResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-infrastructure-configuration-response
+- name: GetWorkflowExecutionRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-workflow-execution-request
+- name: GetWorkflowExecutionResponse
+  property_count: 14
+  slug: amazon-ec2-image-builder-get-workflow-execution-response
+- name: GetWorkflowStepExecutionRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-workflow-step-execution-request
+- name: GetWorkflowStepExecutionResponse
+  property_count: 19
+  slug: amazon-ec2-image-builder-get-workflow-step-execution-response
+- name: ImportComponentRequest
+  property_count: 12
+  slug: amazon-ec2-image-builder-import-component-request
+- name: ImportComponentResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-import-component-response
+- name: ImportDiskImageRequest
+  property_count: 13
+  slug: amazon-ec2-image-builder-import-disk-image-request
+- name: ImportVmImageRequest
+  property_count: 9
+  slug: amazon-ec2-image-builder-import-vm-image-request
+- name: ImportVmImageResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-import-vm-image-response
+- name: ListComponentBuildVersionsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-component-build-versions-request
+- name: ListComponentBuildVersionsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-component-build-versions-response
+- name: ListComponentsRequest
+  property_count: 5
+  slug: amazon-ec2-image-builder-list-components-request
+- name: ListComponentsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-components-response
+- name: ListContainerRecipesRequest
+  property_count: 4
+  slug: amazon-ec2-image-builder-list-container-recipes-request
+- name: ListContainerRecipesResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-container-recipes-response
+- name: ListDistributionConfigurationsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-distribution-configurations-request
+- name: ListDistributionConfigurationsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-distribution-configurations-response
+- name: ListImageBuildVersionsRequest
+  property_count: 4
+  slug: amazon-ec2-image-builder-list-image-build-versions-request
+- name: ListImageBuildVersionsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-build-versions-response
+- name: ListImagePackagesRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-packages-request
+- name: ListImagePackagesResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-packages-response
+- name: ListImagePipelineImagesRequest
+  property_count: 4
+  slug: amazon-ec2-image-builder-list-image-pipeline-images-request
+- name: ListImagePipelineImagesResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-pipeline-images-response
+- name: ListImageRecipesRequest
+  property_count: 4
+  slug: amazon-ec2-image-builder-list-image-recipes-request
+- name: ListImageRecipesResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-recipes-response
+- name: ListImageScanFindingsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-scan-findings-request
+- name: ListImageScanFindingsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-scan-findings-response
+- name: ListImagesRequest
+  property_count: 6
+  slug: amazon-ec2-image-builder-list-images-request
+- name: ListImagesResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-images-response
+- name: ListInfrastructureConfigurationsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-infrastructure-configurations-request
+- name: ListInfrastructureConfigurationsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-infrastructure-configurations-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-ec2-image-builder-list-tags-for-resource-response
+- name: ListWorkflowExecutionsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-workflow-executions-request
+- name: ListWorkflowExecutionsResponse
+  property_count: 5
+  slug: amazon-ec2-image-builder-list-workflow-executions-response
+- name: ListWorkflowStepExecutionsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-workflow-step-executions-request
+- name: ListWorkflowStepExecutionsResponse
+  property_count: 7
+  slug: amazon-ec2-image-builder-list-workflow-step-executions-response
+- name: PutComponentPolicyRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-component-policy-request
+- name: PutComponentPolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-component-policy-response
+- name: PutContainerRecipePolicyRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-container-recipe-policy-request
+- name: PutContainerRecipePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-container-recipe-policy-response
+- name: PutImagePolicyRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-image-policy-request
+- name: PutImagePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-image-policy-response
+- name: PutImageRecipePolicyRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-image-recipe-policy-request
+- name: PutImageRecipePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-image-recipe-policy-response
+- name: StartImagePipelineExecutionRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-start-image-pipeline-execution-request
+- name: StartImagePipelineExecutionResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-start-image-pipeline-execution-response
+- name: StartResourceStateUpdateRequest
+  property_count: 7
+  slug: amazon-ec2-image-builder-start-resource-state-update-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-ec2-image-builder-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-ec2-image-builder-untag-resource-response
+- name: UpdateDistributionConfigurationRequest
+  property_count: 4
+  slug: amazon-ec2-image-builder-update-distribution-configuration-request
+- name: UpdateDistributionConfigurationResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-update-distribution-configuration-response
+- name: UpdateImagePipelineRequest
+  property_count: 16
+  slug: amazon-ec2-image-builder-update-image-pipeline-request
+- name: UpdateImagePipelineResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-update-image-pipeline-response
+- name: UpdateInfrastructureConfigurationRequest
+  property_count: 16
+  slug: amazon-ec2-image-builder-update-infrastructure-configuration-request
+- name: UpdateInfrastructureConfigurationResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-update-infrastructure-configuration-response
+- name: UpdateLifecyclePolicyRequest
+  property_count: 8
+  slug: amazon-ec2-image-builder-update-lifecycle-policy-request
 - name: AccountAggregation
   property_count: 2
   slug: ec2-image-builder-account-aggregation
@@ -3964,25 +4770,29 @@ jsonld:
   property_count: 200
   slug: amazon-ec2-image-builder-context
 layout: provider
+mcp_servers:
+- description: ''
+  name: Amazon EC2 Image Builder MCP
+  slug: amazon-ec2-image-builder-mcp
 modified: '2026-09-16'
 name: Amazon EC2 Image Builder
 nav: Providers
 network: true
-overview: 'Amazon EC2 Image Builder publishes 55 API contracts indexed on the [APIs.io](https://apis.io/) network, including CancelImageCreation API, CreateComponent API, CreateContainerRecipe API, and 52 more. Tagged areas include Amazon Web Services, Automation, Container Images, EC2, and Image Building.
+overview: 'Amazon EC2 Image Builder is listed with 55 APIs on the [APIs.io](https://apis.io/) network, including CancelImageCreation API, CreateComponent API, CreateContainerRecipe API, and 52 more. Tagged areas include Amazon Web Services, Automation, Container Images, EC2, and Image Building.
 
 
-  The Amazon EC2 Image Builder catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon EC2 Image Builder catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon EC2 Image Builder''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 36 more developer resources.'
+  Amazon EC2 Image Builder''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 65 more developer resources.'
 plans:
-- name: Amazon Ec2 Image Builder Plans Pricing
-  plan_count: 3
+- name: Amazon EC2 Image Builder Plans Pricing
+  plan_count: 1
   slug: amazon-ec2-image-builder-plans-pricing
 random_paper: 9
 rate_limits:
-- limit_count: 5
-  name: Amazon Ec2 Image Builder Rate Limits
+- limit_count: 16
+  name: Amazon EC2 Image Builder Rate Limits
   slug: amazon-ec2-image-builder-rate-limits
 rules:
 - authorship: generated
@@ -3997,6 +4807,18 @@ rules:
     warn: 3
   slug: amazon-ec2-image-builder-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon EC2 Image Builder API Rules
+  rule_count: 60
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 4
+  slug: amazon-ec2-image-builder-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -4009,44 +4831,63 @@ rules:
     warn: 13
   slug: amazon-ec2-image-builder-spectral-rules
 score:
-  band: strong
-  composite: 58.6
+  band: exemplar
+  composite: 76.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.97
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 72.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 43.0
+    artifact_dirs: 46
+    catalog_earned: 89.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 51.3
-    contract_governance: 27.3
-    contract_quality: 70.1
-    developer_ergonomics: 65.5
-    discoverability: 73.2
-    operational_transparency: 36.8
+    access_clarity: 68.1
+    contract_governance: 31.8
+    contract_quality: 87.4
+    developer_ergonomics: 80.2
+    discoverability: 88.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.8
+  previous_composite: 76.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 3.6
+      marker_coverage: 100.0
       total: 55
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -4054,19 +4895,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-ec2-image-builder/amazon-ec2-image-builder-2026-07-25T200008.png
 security:
 - kind: authentication
-  name: Amazon Ec2 Image Builder Authentication
+  name: Amazon EC2 Image Builder Authentication
   slug: amazon-ec2-image-builder-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Ec2 Image Builder Domain Security
+  name: Amazon EC2 Image Builder Domain Security
   slug: amazon-ec2-image-builder-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Ec2 Image Builder Vulnerability Disclosure
+  name: Amazon EC2 Image Builder Vulnerability Disclosure
   slug: amazon-ec2-image-builder-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Ec2 Image Builder Trust Center
+  name: Amazon EC2 Image Builder Trust Center
   slug: amazon-ec2-image-builder-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-ec2-image-builder

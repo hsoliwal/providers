@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -141,7 +153,7 @@ common:
   url: finops/synchrony-financial-finops.yml
 - group: other
   href: https://artifacts.apis.io/synchrony-financial/capabilities/synchrony-financial-capability-edges.yml
-  title: ''
+  title: Synchrony Financial Business Capability Map
   type: CapabilityMap
   url: capabilities/synchrony-financial-capability-edges.yml
 - group: company
@@ -214,6 +226,35 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/synchrony-financial-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.synchrony.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/synchrony-financial/terms/synchrony-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/synchrony-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/synchrony-financial/privacy/synchrony-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/synchrony-financial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/synchrony-financial/eligibility/synchrony-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/synchrony-financial-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/synchrony-financial/ai-preferences/synchrony-financial-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/synchrony-financial-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/synchrony-financial/data-license/synchrony-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/synchrony-financial-data-license.yml
 created: '2026-05-03'
 description: Synchrony Financial is one of the nation's premier consumer financial services companies, providing a range of credit products through programs established with retailers, manufacturers, and merchants. Synchrony offers APIs enabling partners and retailers to integrate credit applications, authorizations, payments, loyalty, and account management into their digital commerce experiences.
 examples:
@@ -253,18 +294,18 @@ modified: '2026-05-19'
 name: Synchrony Financial
 nav: Providers
 network: true
-overview: 'Synchrony Financial publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Decisions API, Payments API, and 6 more. Tagged areas include Financial Services, Credit, Payments, Consumer Finance, and Retail Finance.
+overview: 'Synchrony Financial publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Applications API, Decisions API, Payments API, and 6 more. Tagged areas include Financial Services, Credit, Payments, Consumer Finance, and Retail Finance.
 
 
   The Synchrony Financial catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Synchrony Financial''s developer surface includes engineering blog, support, authentication, sandbox, and 16 more developer resources.'
+  Synchrony Financial''s developer surface includes engineering blog, support, authentication, sandbox, and 22 more developer resources.'
 plans:
 - name: Synchrony Financial Plans Pricing
   plan_count: 1
   slug: synchrony-financial-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Synchrony Financial Rate Limits
@@ -295,9 +336,26 @@ rules:
   slug: synchrony-financial-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 19.5
+      score: 29.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.02
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
@@ -305,13 +363,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 27.3
-    contract_quality: 56.9
-    developer_ergonomics: 45.2
+    contract_quality: 63.9
+    developer_ergonomics: 44.2
     discoverability: 60.7
-    operational_transparency: 15.8
-  previous_composite: 40.4
+    operational_transparency: 14.3
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     contracts:
@@ -324,9 +382,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

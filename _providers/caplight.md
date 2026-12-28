@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.7
-  scored_at: '2026-11-06'
+  score: 58.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -184,7 +196,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/caplight/capabilities/caplight-capability-edges.yml
-  title: ''
+  title: Caplight Business Capability Map
   type: CapabilityMap
   url: capabilities/caplight-capability-edges.yml
 - group: other
@@ -316,6 +328,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/caplight/terms/caplight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/caplight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/caplight/privacy/caplight-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/caplight-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/caplight/eligibility/caplight-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/caplight-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/caplight/data-license/caplight-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/caplight-data-license.yml
 created: '2026-08-09'
 description: Caplight Technologies is a San Francisco private-markets data and trading platform for institutional investors, covering 50,000+ VC-backed private companies with secondary-market pricing, a live institutional order book, trade and order history, funding rounds with valuations and participants, investor participation, SEC-derived fund marks, COI filings, stock splits, news, company signals and comparable-company indices. Its proprietary MarketPrice(TM) estimate is implied from live bids, asks and closed secondary trades. Caplight exposes the dataset through a versioned REST API (v1 and v2, api_key header auth, documented with a public OpenAPI 3.1.0 definition rendered in Redoc), a hosted OAuth-protected MCP server for Claude, and a one-line embeddable widget. Securities are offered through Caplight Markets LLC, member FINRA/SIPC.
 image: https://www.caplight.com/assets/og/og-image-2026.png
@@ -328,13 +360,13 @@ modified: '2026-08-09'
 name: Caplight
 nav: Providers
 network: true
-overview: 'Caplight publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Company API, Company Details API, and 14 more. Tagged areas include Private Markets, Secondary Market, Market Data, Venture Capital, and Company Data.
+overview: 'Caplight publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Companies API, Company API, Company Details API, and 14 more. Tagged areas include Private Markets, Secondary Market, Market Data, Venture Capital, and Company Data.
 
 
   The Caplight catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Caplight''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, changelog, authentication, and 22 more developer resources.'
+  Caplight''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, changelog, authentication, and 26 more developer resources.'
 random_paper: 4
 rules:
 - authorship: generated
@@ -351,23 +383,34 @@ rules:
   slug: caplight-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 20.6
+      score: 26.1
+      weight: 0.15
+    base: 43.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.55
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 56.9
-    developer_ergonomics: 51.8
-    discoverability: 68.3
-    operational_transparency: 15.8
-  previous_composite: 40.1
+    contract_quality: 64.4
+    developer_ergonomics: 50.6
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -383,9 +426,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -405,10 +448,13 @@ skill_count: 3
 skills:
 - name: Benchmark a private company with comps and composite indices
   slug: caplight-benchmark-with-comps-and-indices
+  url: https://artifacts.apis.io/caplight/skills/caplight-benchmark-with-comps-and-indices.md
 - name: Price a private company on the Caplight secondary market
   slug: caplight-price-a-private-company
+  url: https://artifacts.apis.io/caplight/skills/caplight-price-a-private-company.md
 - name: Track funding rounds and investors, and keep a local copy fresh
   slug: caplight-track-funding-rounds-and-investors
+  url: https://artifacts.apis.io/caplight/skills/caplight-track-funding-rounds-and-investors.md
 slug: caplight
 tags:
 - Private Markets
@@ -416,7 +462,7 @@ tags:
 - Market Data
 - Venture Capital
 - Company Data
-- investor-data
+- Investor Data
 - Funding Rounds
 - Pricing Data
 - Financial Data

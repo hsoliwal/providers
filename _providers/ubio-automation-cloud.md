@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: REST API for running automation jobs on the Automation Cloud. Clients create jobs against a service, supply initial and deferred inputs, poll job events, retrieve outputs, handle 3-D Secure challenges
@@ -155,10 +167,21 @@ overview: 'UBIO Automation Cloud is listed with 2 APIs on the [APIs.io](https://
 
 
   UBIO Automation Cloud''s developer surface includes API reference, authentication, sandbox, and 16 more developer resources.'
-random_paper: 9
+random_paper: 25
 score:
   band: emerging
-  composite: 13.0
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 13.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.2
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -171,9 +194,9 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 2.6
+    developer_ergonomics: 25.6
+    discoverability: 73.2
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -182,7 +205,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 13.0
+  previous_composite: 13.2
   provenance:
     conformance: derived
     mcp: derived
@@ -191,9 +214,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -202,11 +225,11 @@ score:
 screenshot: https://apis.io/screenshots/ubio-automation-cloud/ubio-automation-cloud-2026-09-02T164916.png
 security:
 - kind: authentication
-  name: Ubio Automation Cloud Authentication
+  name: UBIO Automation Cloud Authentication
   slug: ubio-automation-cloud-authentication
   summary_line: http/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Ubio Automation Cloud Domain Security
+  name: UBIO Automation Cloud Domain Security
   slug: ubio-automation-cloud-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ubio-automation-cloud

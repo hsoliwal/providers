@@ -17,37 +17,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 194
-  human_in_the_loop: 3
+- acting_count: 192
+  human_in_the_loop: 2
   name: Invendor Agentic Access
-  operation_count: 353
+  operation_count: 350
   slug: invendor-agentic-access
-  summary_line: 353 operations · 194 acting · 3 human-in-the-loop
+  summary_line: 350 operations · 192 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.invendor.com
@@ -395,7 +407,7 @@ common:
   url: https://invendor.com/invendor-blog/feed/
 - group: other
   href: https://artifacts.apis.io/invendor/capabilities/invendor-capability-edges.yml
-  title: ''
+  title: Invendor Business Capability Map
   type: CapabilityMap
   url: capabilities/invendor-capability-edges.yml
 - group: other
@@ -500,6 +512,21 @@ common:
   title: ''
   type: Website
   url: https://invendor.com/
+- group: commercial
+  href: https://artifacts.apis.io/invendor/terms/invendor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/invendor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/invendor/privacy/invendor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/invendor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/invendor/eligibility/invendor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/invendor-eligibility.yml
 created: '2026-07-17'
 description: Invendor is a smart industrial vending and vendor-managed inventory (VMI) platform for industrial distributors and manufacturers, combining weight-sensing (Gravity) and scan-based (Capture) smart cabinets, a Storeroom mobile app, and cloud warehouse software to automate tool and consumable replenishment across customer locations. Invendor (formerly Scanbro, a Techstars company based in Tallinn, Estonia) exposes two public OAS3 REST APIs - a Common API for managing accounts, items, locations, operations, orders, users, and devices, and a Reporting API for scans, consumption, replenishment, and unique-item status data - both secured with OAuth2 (authorization code) through the identity.scanbro.com identity server.
 image: https://invendor.com/wp-content/uploads/2026/06/invendor-social-image.jpg
@@ -508,14 +535,14 @@ modified: '2026-10-06'
 name: Invendor
 nav: Providers
 network: true
-overview: 'Invendor publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Auth API, Barcodes API, and 39 more. Tagged areas include Company, Inventory, Vendor Managed Inventory, Industrial Vending, and Supply Chain.
+overview: 'Invendor publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Accounts API, Auth API, Barcodes API, and 39 more. Tagged areas include Company, Inventory, Vendor Managed Inventory, Industrial Vending, and Supply Chain.
 
 
   The Invendor catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Invendor''s developer surface includes authentication, documentation, engineering blog, support, signup flow, and 19 more developer resources.'
-random_paper: 5
+  Invendor''s developer surface includes authentication, documentation, engineering blog, support, signup flow, and 22 more developer resources.'
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -535,21 +562,38 @@ scopes:
   slug: invendor-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 40.1
+  band: thin
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 15.1
+      score: 24.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 33.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.45
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 24.5
     contract_governance: 18.2
-    contract_quality: 48.1
-    developer_ergonomics: 37.5
+    contract_quality: 52.4
+    developer_ergonomics: 29.7
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -560,7 +604,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 39.0
+  previous_composite: 37.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -576,9 +620,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -597,12 +641,16 @@ skill_count: 4
 skills:
 - name: Catalog an item and attach a barcode
   slug: invendor-catalog-item-with-barcode
+  url: https://artifacts.apis.io/invendor/skills/invendor-catalog-item-with-barcode.md
 - name: Pull consumption and scan activity
   slug: invendor-consumption-and-scans-report
+  url: https://artifacts.apis.io/invendor/skills/invendor-consumption-and-scans-report.md
 - name: Provision a location and bind a cabinet device
   slug: invendor-provision-location-and-device
+  url: https://artifacts.apis.io/invendor/skills/invendor-provision-location-and-device.md
 - name: Raise and fulfil a replenishment order
   slug: invendor-replenishment-order
+  url: https://artifacts.apis.io/invendor/skills/invendor-replenishment-order.md
 slug: invendor
 tags:
 - Company

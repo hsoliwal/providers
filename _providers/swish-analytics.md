@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.swishanalytics.com
@@ -228,7 +240,7 @@ modified: '2026-07-21'
 name: Swish Analytics
 nav: Providers
 network: true
-overview: 'Swish Analytics publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including ATP Tennis API, Bet Request API, MLB API, and 7 more. Tagged areas include Company, Sports, Sports Betting, Sportsbook, and Analytics.
+overview: 'Swish Analytics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including ATP Tennis API, Bet Request API, MLB API, and 7 more. Tagged areas include Company, Sports, Sports Betting, Sportsbook, and Analytics.
 
 
   The Swish Analytics catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -251,9 +263,20 @@ rules:
   slug: swish-analytics-rules
 score:
   band: emerging
-  composite: 17.9
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 15.1
+      score: 10.5
+      weight: 0.15
+    base: 18.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.83
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 46.5
     catalog_earned_first_party: 5.0
     catalog_gap: 68.5
@@ -263,11 +286,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 33.3
-    contract_quality: 13.9
-    developer_ergonomics: 13.7
+    contract_quality: 15.6
+    developer_ergonomics: 13.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 17.9
+    operational_transparency: 4.8
+  previous_composite: 17.8
   provenance:
     conformance: derived
     contracts:
@@ -282,9 +305,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -299,15 +322,18 @@ security:
 - kind: domain-security
   name: Swish Analytics Domain Security
   slug: swish-analytics-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Poll live player props from Swish Analytics
   slug: swish-analytics-live-player-props
+  url: https://artifacts.apis.io/swish-analytics/skills/swish-analytics-live-player-props.md
 - name: Load pre-match match/team markets from Swish Analytics
   slug: swish-analytics-prematch-markets
+  url: https://artifacts.apis.io/swish-analytics/skills/swish-analytics-prematch-markets.md
 - name: Price a bet or parlay with Swish Analytics
   slug: swish-analytics-price-a-bet
+  url: https://artifacts.apis.io/swish-analytics/skills/swish-analytics-price-a-bet.md
 slug: swish-analytics
 tags:
 - Company

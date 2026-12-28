@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: The same host publishes a SAML 2.0 IDPSSODescriptor at /identity/metadata/saml2, entityID `sso.qu.edu.qa`, with separate signing and encryption key descriptors, HTTP-POST and HTTP-Redirect single sign
@@ -72,6 +84,7 @@ apis:
   slug: qatar-client-registration-api
 - baseURL: https://sso.qu.edu.qa
   baseurl_source: declared
+  conformant_ops: 2
   description: Provider metadata and signing keys.
   name: Qatar University Discovery API
   slug: qatar-discovery-api
@@ -90,7 +103,7 @@ apis:
   description: Token issuance, introspection and revocation.
   name: Qatar University O Auth API
   slug: qatar-oauth-api
-artifact_total: 27
+artifact_total: 26
 common:
 - group: company
   title: ''
@@ -200,21 +213,21 @@ description: 'Qatar University is the national public research university of the
   client cannot verify, the SAML entityID is a bare hostname rather than a URI so the IdP cannot be federated as published, and the OAI-PMH endpoint emits record identifiers that its own GetRecord verb rejects.'
 examples:
 - key_count: 4
-  name: Qatar Crossref Member
+  name: Qatar University Crossref Member
   slug: qatar-crossref-member
 - key_count: 3
-  name: Qatar Handle Resolution
+  name: Qatar University Handle Resolution
   slug: qatar-handle-resolution
 - key_count: 27
-  name: Qatar Qu Sso Openid Configuration
+  name: Qatar University Qu Sso Openid Configuration
   slug: qatar-qu-sso-openid-configuration
 - key_count: 11
-  name: Qatar Ror Record
+  name: Qatar University Ror Record
   slug: qatar-ror-record
 finops:
 - has_sources: true
   method: generated
-  name: Qatar Finops
+  name: Qatar University Finops
   primary_unit: ''
   service_category: Education
   slug: qatar-finops
@@ -237,7 +250,7 @@ modified: '2026-09-01'
 name: Qatar University
 nav: Providers
 network: true
-overview: 'Qatar University publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Client Registration API, Discovery API, OAI PMH API, and 10 more. Tagged areas include Education, Higher Education, University, Qatar, and Middle East.
+overview: 'Qatar University publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Client Registration API, Discovery API, OAI PMH API, and 10 more. Tagged areas include Education, Higher Education, University, Qatar, and Middle East.
 
 
   The Qatar University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -245,13 +258,13 @@ overview: 'Qatar University publishes 13 API contracts indexed on the [APIs.io](
 
   Qatar University''s developer surface includes authentication, code examples, documentation, and 19 more developer resources.'
 plans:
-- name: Qatar Plans Pricing
+- name: Qatar University Plans Pricing
   plan_count: 2
   slug: qatar-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Qatar Rate Limits
+  name: Qatar University Rate Limits
   slug: qatar-rate-limits
 rules:
 - authorship: derived
@@ -265,14 +278,26 @@ rules:
     info: 0
     warn: 0
   slug: qatar-rules
-scopes:
-- name: Qatar Scopes
-  scope_count: 0
-  slug: qatar-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 20.2
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 18.4
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 19.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.38
   coverage:
     artifact_dirs: 20
     catalog_earned: 55.8
@@ -282,12 +307,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 3.8
-    contract_quality: 24.1
-    developer_ergonomics: 21.4
+    contract_quality: 26.9
+    developer_ergonomics: 20.9
     discoverability: 71.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -296,11 +321,17 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 20.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.4
   provenance:
     conformance: derived
     contracts:
-      callable: 80.0
+      callable: 100.0
       derived: 5
       marker_coverage: 100.0
       total: 5
@@ -309,9 +340,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -319,11 +350,11 @@ score:
 screenshot: https://apis.io/screenshots/qatar/qatar-2026-06-20T192353.png
 security:
 - kind: authentication
-  name: Qatar Authentication
+  name: Qatar University Authentication
   slug: qatar-authentication
   summary_line: none/oauth2/openIdConnect/saml · 7 schemes
 - kind: domain-security
-  name: Qatar Domain Security
+  name: Qatar University Domain Security
   slug: qatar-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: qatar

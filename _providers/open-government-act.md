@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Australian Capital Territory Open Data
@@ -74,7 +86,18 @@ overview: Open Government, ACT is listed with 1 API on the [APIs.io](https://api
 random_paper: 9
 score:
   band: minimal
-  composite: 7.7
+  composite: 7.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 13.3
+      score: 15.6
+      weight: 0.15
+    base: 7.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.37
   coverage:
     artifact_dirs: 4
     catalog_earned: 22.0
@@ -87,18 +110,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 46.4
-    operational_transparency: 10.5
-  previous_composite: 7.7
+    developer_ergonomics: 9.3
+    discoverability: 39.3
+    operational_transparency: 9.5
+  previous_composite: 7.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -107,11 +131,11 @@ score:
 screenshot: https://apis.io/screenshots/open-government-act/open-government-act-2026-06-20T190748.png
 security:
 - kind: domain-security
-  name: Open Government Act Domain Security
+  name: Open Government, ACT Domain Security
   slug: open-government-act-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Open Government Act Vulnerability Disclosure
+  name: Open Government, ACT Vulnerability Disclosure
   slug: open-government-act-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: open-government-act

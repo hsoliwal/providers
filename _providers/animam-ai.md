@@ -18,34 +18,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 59.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Animam Ai Agentic Access
+  name: Animam.ai Agentic Access
   operation_count: 26
   slug: animam-ai-agentic-access
   summary_line: 26 operations · 18 acting
@@ -66,8 +78,13 @@ apis:
   description: Tenant settings, persona, MCP tools config.
   name: Animam.ai Tenants API
   slug: animam-ai-tenants-api
-artifact_total: 19
+artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/animam-ai/capabilities/animam-ai-capability-edges.yml
+  title: Animam.ai Business Capability Map
+  type: CapabilityMap
+  url: capabilities/animam-ai-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/animam-ai/well-known/animam-ai-modelcontextprotocol-security.txt
   title: ''
@@ -240,8 +257,33 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/animam
+- group: other
+  href: https://artifacts.apis.io/animam-ai/compliance/animam-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/animam-ai-compliance.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://animam.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.animam.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.animam.ai/.well-known/skills/index.json
 created: '2026-11-01'
 description: Animam.ai provides an API‑first platform for deploying AI‑powered conversational agents at scale. It offers multi‑tenant, multi‑channel, white‑label agents with built‑in tools for contact forms, quote generation, meeting booking, and payment processing. The service includes a public REST API, an MCP server for model‑context protocol, a widget CDN, and voice integration via Vapi. Hosted in France, it is GDPR‑compliant and billed per bot with flat monthly pricing. Developers can use managed Claude models or bring their own keys (BYOK) across major providers.
+finops:
+- has_sources: true
+  method: derived
+  name: Animam.ai Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: animam-ai-finops
+  template: false
 image: https://animam.ai/logo/logo-horizontal.svg
 json_schemas:
 - name: CorpusEntry
@@ -276,21 +318,21 @@ modified: '2026-11-01'
 name: Animam.ai
 nav: Providers
 network: true
-overview: 'Animam.ai publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Corpus API, Segments API, and Tenants API. Tagged areas include Artificial Intelligence, Automation, Lead Generation, Chatbots, and Software-as-a-Service.
+overview: 'Animam.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Corpus API, Segments API, and Tenants API. Tagged areas include Artificial Intelligence, Automation, Lead Generation, Chatbots, and Software-as-a-Service.
 
 
   The Animam.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Animam.ai''s developer surface includes documentation, authentication, getting-started guide, API reference, pricing, and 31 more developer resources.'
+  Animam.ai''s developer surface includes documentation, authentication, getting-started guide, API reference, pricing, and 36 more developer resources.'
 plans:
-- name: Animam Ai Plans Pricing
+- name: Animam.ai Plans Pricing
   plan_count: 4
   slug: animam-ai-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 2
-  name: Animam Ai Rate Limits
+  name: Animam.ai Rate Limits
   slug: animam-ai-rate-limits
 rules:
 - authorship: generated
@@ -306,29 +348,52 @@ rules:
     warn: 1
   slug: animam-ai-rules
 scopes:
-- name: Animam Ai Scopes
+- name: Animam.ai Scopes
   scope_count: 7
   slug: animam-ai-scopes
   summary_line: 7 scopes
 score:
-  band: developing
-  composite: 48.9
+  band: exemplar
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 17.9
+      score: 34.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 8.18
+      facet: upsert
+      mean: 7.06
+      score: 88.9
+      weight: 0.1
+    base: 57.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.65
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 82.8
+    artifact_dirs: 40
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 61.6
-    developer_ergonomics: 33.3
-    discoverability: 65.0
-    operational_transparency: 34.2
-  previous_composite: 55.3
+    contract_quality: 71.7
+    developer_ergonomics: 52.8
+    discoverability: 85.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -343,25 +408,25 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 88.9
+screenshot: https://apis.io/screenshots/animam-ai/animam-ai-2026-12-08T192252.png
 security:
 - kind: authentication
-  name: Animam Ai Authentication
+  name: Animam.ai Authentication
   slug: animam-ai-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Animam Ai Domain Security
+  name: Animam.ai Domain Security
   slug: animam-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Animam Ai Vulnerability Disclosure
+  name: Animam.ai Vulnerability Disclosure
   slug: animam-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: animam-ai

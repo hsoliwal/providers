@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 18.0
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 4
 asyncapis:
@@ -156,6 +168,31 @@ common:
   title: ''
   type: Website
   url: https://masv.io/
+- group: commercial
+  href: https://artifacts.apis.io/masv-inc/terms/masv-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/masv-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/masv-inc/privacy/masv-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/masv-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/masv-inc/compliance/masv-inc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/masv-inc-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/masv-inc/eligibility/masv-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/masv-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/masv-inc/ai-preferences/masv-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/masv-inc-ai-preferences.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -179,37 +216,48 @@ overview: 'MASV Inc. is profiled on the [APIs.io](https://apis.io/) network. Tag
   The MASV Inc. catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  MASV Inc.''s developer surface includes API reference, changelog, support, pricing, engineering blog, getting-started guide, documentation, and 18 more developer resources.'
+  MASV Inc.''s developer surface includes API reference, changelog, support, pricing, engineering blog, getting-started guide, documentation, and 23 more developer resources.'
 plans:
-- name: Masv Inc Plans Pricing
+- name: MASV Inc. Plans Pricing
   plan_count: 9
   slug: masv-inc-plans-pricing
-random_paper: 6
+random_paper: 38
 score:
-  band: thin
-  composite: 36.8
+  band: developing
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.04
+      facet: regulatory
+      mean: 15.1
+      score: 22.0
+      weight: 0.15
+    base: 47.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.47
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 80.9
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 26.2
-    discoverability: 56.3
-    operational_transparency: 36.8
+    developer_ergonomics: 44.2
+    discoverability: 67.9
+    operational_transparency: 45.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.9
+  previous_composite: 48.5
   provenance:
     mcp: unknown
   regulatory:
@@ -217,10 +265,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -228,11 +276,11 @@ score:
 screenshot: https://apis.io/screenshots/masv-inc/masv-inc-2026-11-03T135347.png
 security:
 - kind: domain-security
-  name: Masv Inc Domain Security
+  name: MASV Inc. Domain Security
   slug: masv-inc-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Masv Inc Trust Center
+  name: MASV Inc. Trust Center
   slug: masv-inc-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: masv-inc

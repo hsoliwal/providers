@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -49,25 +61,29 @@ api_count: 1
 apis:
 - baseURL: https://de1.api.radio-browser.info
   baseurl_source: declared
+  conformant_ops: 6
   description: Aggregated counts of countries, languages, tags, codecs, and states.
   name: Radio Browser Categories API
   slug: radio-browser-categories-api
 - baseURL: https://de1.api.radio-browser.info
   baseurl_source: declared
+  conformant_ops: 2
   description: Click counting, voting, and station submission.
   name: Radio Browser Interactions API
   slug: radio-browser-interactions-api
 - baseURL: https://de1.api.radio-browser.info
   baseurl_source: declared
+  conformant_ops: 3
   description: Server stats, mirror discovery, and configuration.
   name: Radio Browser Service API
   slug: radio-browser-service-api
 - baseURL: https://de1.api.radio-browser.info
   baseurl_source: declared
+  conformant_ops: 0
   description: Browse, search, and list radio stations.
   name: Radio Browser Stations API
   slug: radio-browser-stations-api
-artifact_total: 44
+artifact_total: 45
 collections:
 - collection_type: open
   name: Radio Browser Categories API
@@ -85,6 +101,46 @@ collections:
   name: Radio Browser API
   slug: open-radio-browser
 common:
+- group: agent
+  href: https://artifacts.apis.io/radio-browser/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/radio-browser/rules/radio-browser-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/radio-browser-rules.yml
+- group: design
+  href: https://artifacts.apis.io/radio-browser/rules/radio-browser-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/radio-browser-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/radio-browser/data-model/radio-browser-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/radio-browser-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/radio-browser/conformance/radio-browser-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/radio-browser-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/radio-browser/hosts/radio-browser-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/radio-browser-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/radio-browser/vendors/radio-browser-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/radio-browser-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/radio-browser/packages/radio-browser-packages.yml
+  title: ''
+  type: Packages
+  url: packages/radio-browser-packages.yml
 - group: company
   title: ''
   type: Blog
@@ -195,6 +251,14 @@ common:
   title: ''
   type: SDKs
   url: https://hexdocs.pm/radio_browser/
+coverage:
+  checked: '2026-12-10'
+  detail: Provider documentation is HTML without a machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://api.radio-browser.info/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-28'
 description: Radio Browser is a free, community-driven directory of internet radio stations. The project publishes a public REST API exposing the full catalog of stations along with category aggregates (countries, states, languages, tags, codecs), click counting, voting, and station submission. Mirrors are discovered through a round-robin DNS pool (all.api.radio-browser.info) and the canonical server software (radiobrowser-api-rust) is released under AGPL-3.0, so anyone can self-host an additional mirror.
 examples:
@@ -261,18 +325,18 @@ modified: '2026-10-06'
 name: Radio Browser
 nav: Providers
 network: true
-overview: 'Radio Browser publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories API, Interactions API, Service API, and 1 more. Tagged areas include Music, Radio, Streaming, Open Source, and Open Data.
+overview: 'Radio Browser publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Categories API, Interactions API, Service API, and 1 more. Tagged areas include Music, Radio, Streaming, Open Source, and Open Data.
 
 
   The Radio Browser catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Radio Browser''s developer surface includes engineering blog, documentation, API reference, and 23 more developer resources.'
+  Radio Browser''s developer surface includes engineering blog, documentation, API reference, and 31 more developer resources.'
 plans:
 - name: Radio Browser Plans Pricing
   plan_count: 1
   slug: radio-browser-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Radio Browser Rate Limits
@@ -302,10 +366,27 @@ rules:
     warn: 4
   slug: radio-browser-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.26
+      facet: regulatory
+      mean: 13.3
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.44
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 28
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
@@ -313,28 +394,31 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 27.3
-    contract_quality: 55.6
-    developer_ergonomics: 47.6
+    access_clarity: 4.3
+    contract_governance: 31.8
+    contract_quality: 60.6
+    developer_ergonomics: 52.8
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 37.6
+    operational_transparency: 26.2
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -345,6 +429,11 @@ security:
   name: Radio Browser Domain Security
   slug: radio-browser-domain-security
   summary_line: TLSv1.3 · HSTS
+skill_count: 1
+skills:
+- name: get-stations
+  slug: radio-browser-get-stations
+  url: https://artifacts.apis.io/radio-browser/skills/radio-browser-get-stations.md
 slug: radio-browser
 solutions:
 - description: The free, hosted, AGPL-licensed Radio Browser mirror network — the default for most apps.

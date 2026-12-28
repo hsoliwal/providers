@@ -20,34 +20,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 49.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Cybermaxtools Com Agentic Access
+  name: cybermaxtools-com Agentic Access
   operation_count: 4
   slug: cybermaxtools-com-agentic-access
   summary_line: 4 operations · 2 acting
@@ -57,9 +69,28 @@ apis:
   baseurl_source: declared
   description: The Namewhere API from cybermaxtools-com — 2 operation(s) for namewhere.
   name: cybermaxtools-com Namewhere API
+  phrasing_intents:
+  - id: companyToDomainGet
+    intent: Find a company's official website
+    question: How do I find the official website of a company from its name?
+  - id: companyToDomainPost
+    intent: Find a company's website domain
+    question: What is the official website of a company?
+  - id: companyToDomainGetPayPerCall
+    intent: Pay-per-call lookup of a company's website
+    question: Can I pay per call to find a company's website without an API key?
+  - id: companyToDomainPostPayPerCall
+    intent: Look up a company domain with pay-per-call
+    question: Can I pay per company domain lookup without an API key?
+  phrasing_ops: 4
   slug: cybermaxtools-com-namewhere-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/cybermaxtools-com/capabilities/cybermaxtools-com-capability-edges.yml
+  title: cybermaxtools-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cybermaxtools-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cybermaxtools-com/agentic-access/cybermaxtools-com-agentic-access.yml
   title: ''
@@ -197,8 +228,49 @@ common:
   title: ''
   type: Documentation
   url: https://cybermaxtools.com/store/c/apis/
+- group: commercial
+  href: https://artifacts.apis.io/cybermaxtools-com/terms/cybermaxtools-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cybermaxtools-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cybermaxtools-com/privacy/cybermaxtools-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cybermaxtools-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cybermaxtools-com/eligibility/cybermaxtools-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cybermaxtools-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cybermaxtools-com/ai-preferences/cybermaxtools-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cybermaxtools-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cybermaxtools-com/data-license/cybermaxtools-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cybermaxtools-com-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://cybermaxtools.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://cybermaxtools.com/.well-known/skills/index.json
 created: '2026-10-29'
 description: CyberMax offers a marketplace of free browser games, AI-powered applications, data APIs, and creator kits for game developers and small businesses. Users can play daily games, access AI tools, purchase Roblox asset packs, and integrate a variety of data APIs such as company domain lookup, Google Trends, and US tariff information. The platform provides one‑click checkout with a 14‑day fix‑or‑refund policy and supports both developers and end‑users with free tiers and paid options.
+finops:
+- has_sources: true
+  method: derived
+  name: cybermaxtools-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: cybermaxtools-com-finops
+  template: true
 image: https://cybermaxtools.com/store/img/favicon.webp
 jsonld:
 - class_count: 1
@@ -220,15 +292,15 @@ overview: 'cybermaxtools-com publishes 1 API contract indexed on the [APIs.io](h
   The cybermaxtools-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  cybermaxtools-com''s developer surface includes authentication, engineering blog, API reference, documentation, and 25 more developer resources.'
+  cybermaxtools-com''s developer surface includes authentication, engineering blog, API reference, documentation, and 33 more developer resources.'
 plans:
-- name: Cybermaxtools Com Plans Pricing
+- name: cybermaxtools-com Plans Pricing
   plan_count: 8
   slug: cybermaxtools-com-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Cybermaxtools Com Rate Limits
+  name: cybermaxtools-com Rate Limits
   slug: cybermaxtools-com-rate-limits
 rules:
 - authorship: generated
@@ -243,36 +315,48 @@ rules:
     info: 1
     warn: 1
   slug: cybermaxtools-com-rules
-scopes:
-- name: Cybermaxtools Com Scopes
-  scope_count: 0
-  slug: cybermaxtools-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.0
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.41
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 43
     catalog_earned: 67.8
     catalog_earned_first_party: 20.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 57.3
-    developer_ergonomics: 27.9
-    discoverability: 75.8
-    operational_transparency: 26.3
+    contract_quality: 64.4
+    developer_ergonomics: 36.5
+    discoverability: 86.7
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.4
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -288,31 +372,32 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/cybermaxtools-com/cybermaxtools-com-2026-11-03T125945.png
 security:
 - kind: authentication
-  name: Cybermaxtools Com Authentication
+  name: cybermaxtools-com Authentication
   slug: cybermaxtools-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Cybermaxtools Com Domain Security
+  name: cybermaxtools-com Domain Security
   slug: cybermaxtools-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cybermaxtools Com Vulnerability Disclosure
+  name: cybermaxtools-com Vulnerability Disclosure
   slug: cybermaxtools-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: company-to-domain
   slug: cybermaxtools-com-company_to_domain
+  url: https://artifacts.apis.io/cybermaxtools-com/skills/cybermaxtools-com-company_to_domain.md
 slug: cybermaxtools-com
 tags:
 - Games

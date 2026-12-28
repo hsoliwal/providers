@@ -18,56 +18,68 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Powerreviews Agentic Access
+  name: PowerReviews Agentic Access
   operation_count: 12
   slug: powerreviews-agentic-access
   summary_line: 12 operations · 4 acting
 api_count: 2
 apis:
-- baseURL: https://readservices-b2c.powerreviews.com
-  baseurl_source: declared
+- baseURL: https://writeservices.powerreviews.com
+  baseurl_source: contract
   description: Endpoint for submitting answers.
   name: PowerReviews B2B Answer API
   slug: powerreviews-b2b-answer-api
-- baseURL: https://readservices-b2c.powerreviews.com
-  baseurl_source: declared
+- baseURL: https://writeservices.powerreviews.com
+  baseurl_source: contract
   description: Endpoint for submitting merchant responses.
   name: PowerReviews B2B MerchantResponse API
   slug: powerreviews-b2b-merchantresponse-api
-- baseURL: https://readservices-b2c.powerreviews.com
-  baseurl_source: declared
+- baseURL: https://writeservices.powerreviews.com
+  baseurl_source: contract
   description: Endpoint for submitting questions
   name: PowerReviews B2B Question API
   slug: powerreviews-b2b-question-api
-- baseURL: https://readservices-b2c.powerreviews.com
-  baseurl_source: declared
+- baseURL: https://writeservices.powerreviews.com
+  baseurl_source: contract
   description: Endpoints designed to provide external integration to PowerReviews WAR
   name: PowerReviews B2B Write a Review API
   slug: powerreviews-b2b-write-a-review-api
@@ -100,7 +112,7 @@ common:
   url: finops/powerreviews-finops.yml
 - group: other
   href: https://artifacts.apis.io/powerreviews/capabilities/powerreviews-capability-edges.yml
-  title: ''
+  title: PowerReviews Business Capability Map
   type: CapabilityMap
   url: capabilities/powerreviews-capability-edges.yml
 - group: other
@@ -184,7 +196,7 @@ common:
   url: https://developers.powerreviews.com/Content/What's%20New/Changelog.htm
 - group: operate
   href: https://artifacts.apis.io/powerreviews/changelog/powerreviews-changelog.yml
-  title: ''
+  title: PowerReviews changelog artifact
   type: ChangeLog
   url: changelog/powerreviews-changelog.yml
 - group: design
@@ -262,12 +274,32 @@ common:
   title: ''
   type: DomainSecurity
   url: security/powerreviews-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/powerreviews/terms/powerreviews-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/powerreviews-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/powerreviews/eligibility/powerreviews-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/powerreviews-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/powerreviews/ai-preferences/powerreviews-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/powerreviews-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/powerreviews/data-license/powerreviews-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/powerreviews-data-license.yml
 created: '2026-03-16'
 description: 'PowerReviews provides ratings and reviews software and APIs for collecting, syndicating, and displaying user-generated reviews, questions, and answers so shoppers can make better purchase decisions and retailers and brands can drive e-commerce conversion. The platform publishes two public HTTP API surfaces: a Read API (readservices-b2c.powerreviews.com) that returns reviews, questions, answers, product snippets, and merchant display configuration for a merchant and locale, and a Write API (writeservices.powerreviews.com) that retrieves the write-a-review template and submits reviews, questions, answers, and merchant responses server-to-server. Both are authenticated with a merchant-scoped apikey query parameter issued by PowerReviews support, and are documented in a MadCap Flare developer portal with Swagger 2.0 references. PowerReviews was acquired by Syndigo and now sits inside the Syndigo Product Experience Cloud.'
 finops:
 - has_sources: true
   method: derived
-  name: Powerreviews Finops
+  name: PowerReviews Finops
   primary_unit: ''
   service_category: ''
   slug: powerreviews-finops
@@ -278,21 +310,21 @@ modified: '2026-08-13'
 name: PowerReviews
 nav: Providers
 network: true
-overview: 'PowerReviews publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including B2B Answer API, B2B MerchantResponse API, B2B Question API, and 5 more. Tagged areas include E-Commerce, Ratings and Reviews, User Generated Content, Retail, and Marketing.
+overview: 'PowerReviews publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including B2B Answer API, B2B MerchantResponse API, B2B Question API, and 5 more. Tagged areas include E-Commerce, Ratings and Reviews, User Generated Content, Retail, and Marketing.
 
 
   The PowerReviews catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PowerReviews'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 30 more developer resources.'
+  PowerReviews'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 34 more developer resources.'
 plans:
-- name: Powerreviews Plans Pricing
+- name: PowerReviews Plans Pricing
   plan_count: 0
   slug: powerreviews-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 2
-  name: Powerreviews Rate Limits
+  name: PowerReviews Rate Limits
   slug: powerreviews-rate-limits
 rules:
 - authorship: generated
@@ -309,28 +341,51 @@ rules:
   slug: powerreviews-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.99
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 40.9
-    developer_ergonomics: 58.9
+    contract_quality: 46.3
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 63.2
-  previous_composite: 46.7
+    operational_transparency: 59.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 50.0
+      callable: 100.0
       derived: 0
       marker_coverage: 50.0
       total: 8
@@ -341,9 +396,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -351,23 +406,27 @@ score:
 screenshot: https://apis.io/screenshots/powerreviews/powerreviews-2026-06-20T192030.png
 security:
 - kind: authentication
-  name: Powerreviews Authentication
+  name: PowerReviews Authentication
   slug: powerreviews-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Powerreviews Domain Security
+  name: PowerReviews Domain Security
   slug: powerreviews-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4
 skills:
 - name: Render reviews and rating snippets for product pages
   slug: powerreviews-display-product-reviews
+  url: https://artifacts.apis.io/powerreviews/skills/powerreviews-display-product-reviews.md
 - name: Post merchant responses and Q&A content
   slug: powerreviews-respond-to-reviews
+  url: https://artifacts.apis.io/powerreviews/skills/powerreviews-respond-to-reviews.md
 - name: Submit a review server-to-server
   slug: powerreviews-submit-review-server-to-server
+  url: https://artifacts.apis.io/powerreviews/skills/powerreviews-submit-review-server-to-server.md
 - name: Sync PowerReviews review content into a downstream system
   slug: powerreviews-sync-reviews-to-crm
+  url: https://artifacts.apis.io/powerreviews/skills/powerreviews-sync-reviews-to-crm.md
 slug: powerreviews
 tags:
 - E-Commerce

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -125,14 +137,25 @@ modified: '2026-08-04'
 name: Essential AI
 nav: Providers
 network: true
-overview: 'Essential AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Machine Learning, LLM, open-weight-models, and AI Research.
+overview: 'Essential AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Machine Learning, LLM, Open-Weight Models, and AI Research.
 
 
   Essential AI''s developer surface includes product news and 17 more developer resources.'
 random_paper: 15
 score:
   band: minimal
-  composite: 4.6
+  composite: 4.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.37
+      facet: regulatory
+      mean: 17.9
+      score: 2.1
+      weight: 0.15
+    base: 7.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.9
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -145,18 +168,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 56.3
-    operational_transparency: 2.6
-  previous_composite: 4.6
+    developer_ergonomics: 4.7
+    discoverability: 57.1
+    operational_transparency: 4.8
+  previous_composite: 4.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -165,18 +189,18 @@ score:
 screenshot: https://apis.io/screenshots/essential-ai/essential-ai-2026-08-07T165012.png
 security:
 - kind: domain-security
-  name: Essential Ai Domain Security
+  name: Essential AI Domain Security
   slug: essential-ai-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 slug: essential-ai
 tags:
 - Artificial Intelligence
 - Machine Learning
 - LLM
-- open-weight-models
+- Open-Weight Models
 - AI Research
 - Foundation Models
-- training-datasets
+- Training Datasets
 - Open Source
 - Generative AI
 - AI Agents

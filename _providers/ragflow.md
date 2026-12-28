@@ -20,30 +20,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.0
-  scored_at: '2026-11-06'
+  score: 12.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The RAGFlow RESTful HTTP API — 95 documented operations under /api/v1, authenticated with a tenant API key carried as a bearer token. Covers dataset management, document upload / parse / ingest, chunk
@@ -52,7 +64,7 @@ apis:
 artifact_total: 10
 common:
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/infiniflow/ragflow/blob/main/LICENSE
 - group: company
@@ -224,12 +236,27 @@ common:
   title: ''
   type: Components
   url: components/ragflow-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/ragflow/terms/ragflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ragflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ragflow/privacy/ragflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ragflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ragflow/eligibility/ragflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ragflow-eligibility.yml
 created: '2026-08-27'
 description: RAGFlow is the open-source Retrieval-Augmented Generation engine built by InfiniFlow Inc. It combines deep document understanding (DeepDoc parsing of PDFs, images, tables and scanned files) with hybrid retrieval — dense vector search, BM25 full-text and tensor/multi-vector re-ranking — and an integrated visual agent platform, to serve as a context layer for LLM applications. The platform ships as an Apache-2.0 self-hosted Docker deployment and as RAGFlow Cloud, a hosted multi-tenant service. Its RESTful HTTP API covers dataset (knowledge base) management, document ingestion and parsing, chunk management, retrieval, chat assistants, sessions, agents, memory, workspace file versioning and search apps, plus an OpenAI-compatible chat-completions surface. A first-party Python SDK and an optional self-hosted Model Context Protocol server expose the same retrieval core to agents.
 finops:
 - has_sources: true
   method: derived
-  name: Ragflow Finops
+  name: RAGFlow Finops
   primary_unit: subscription
   service_category: ''
   slug: ragflow-finops
@@ -247,24 +274,35 @@ network: true
 overview: 'RAGFlow is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, RAG, Search, and Vector Search.
 
 
-  RAGFlow''s developer surface includes documentation, getting-started guide, API reference, engineering blog, support, pricing, signup flow, and 31 more developer resources.'
+  RAGFlow''s developer surface includes documentation, getting-started guide, API reference, engineering blog, support, pricing, signup flow, and 34 more developer resources.'
 plans:
-- name: Ragflow Plans Pricing
+- name: RAGFlow Plans Pricing
   plan_count: 6
   slug: ragflow-plans-pricing
-- name: Ragflow Price Estimates
+- name: RAGFlow Price Estimates
   plan_count: 0
   slug: ragflow-price-estimates
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 3
-  name: Ragflow Rate Limits
+  name: RAGFlow Rate Limits
   slug: ragflow-rate-limits
 score:
   band: developing
-  composite: 49.4
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.55
+      facet: regulatory
+      mean: 15.1
+      score: 32.1
+      weight: 0.15
+    base: 45.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.72
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -272,25 +310,31 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 69.0
+    developer_ergonomics: 67.4
     discoverability: 65.0
-    operational_transparency: 73.7
-  previous_composite: 49.4
+    operational_transparency: 69.0
+  previous_composite: 47.7
   provenance:
     conformance: first-party
     mcp: first-party
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -299,21 +343,22 @@ score:
 screenshot: https://apis.io/screenshots/ragflow/ragflow-2026-09-02T152804.png
 security:
 - kind: authentication
-  name: Ragflow Authentication
+  name: RAGFlow Authentication
   slug: ragflow-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ragflow Domain Security
+  name: RAGFlow Domain Security
   slug: ragflow-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ragflow Vulnerability Disclosure
+  name: RAGFlow Vulnerability Disclosure
   slug: ragflow-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 1
 skills:
 - name: ragflow-dataset-ingest
   slug: ragflow-dataset-ingest
+  url: https://artifacts.apis.io/ragflow/skills/ragflow-dataset-ingest.md
 slug: ragflow
 tags:
 - Company

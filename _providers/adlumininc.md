@@ -14,36 +14,49 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 40.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Adlumininc Agentic Access
+  name: Adlumin Agentic Access
   operation_count: 11
   slug: adlumininc-agentic-access
   summary_line: 11 operations · 1 acting
@@ -56,31 +69,76 @@ apis:
   baseurl_source: declared
   description: Hosts, groups, and shares flagged as at-risk
   name: Adlumin At-Risk Assets API
+  phrasing_intents:
+  - id: getAtRiskGroups
+    intent: List at-risk Active Directory groups
+    question: Which Active Directory groups have overly permissive permissions?
+  - id: getAtRiskShares
+    intent: List at-risk network shares
+    question: Which network shares have world-readable or writable access?
+  - id: getAtRiskSystems
+    intent: List at-risk hosts and workstations
+    question: Which workstations are flagged as at-risk?
+  phrasing_ops: 3
   slug: adlumininc-at-risk-assets-api
 - baseURL: https://api.adlumin.com/v1
   baseurl_source: declared
   description: Compliance and policy insights
   name: Adlumin Compliance API
+  phrasing_intents:
+  - id: getComplianceInsights
+    intent: Get compliance and policy violation metrics
+    question: How many inactive AD accounts does my tenant have?
+  phrasing_ops: 1
   slug: adlumininc-compliance-api
 - baseURL: https://api.adlumin.com/v1
   baseurl_source: declared
   description: Security detection events and acknowledgement
   name: Adlumin Detections API
+  phrasing_intents:
+  - id: getDetections
+    intent: List security detections
+    question: Which detections has Adlumin found in my tenant?
+  - id: postAcknowledgeDetections
+    intent: Acknowledge detections
+    question: How do I mark detections as acknowledged so they leave the active dashboard?
+  phrasing_ops: 2
   slug: adlumininc-detections-api
 - baseURL: https://api.adlumin.com/v1
   baseurl_source: declared
   description: Endpoint agent and device telemetry
   name: Adlumin Endpoint API
+  phrasing_intents:
+  - id: getEndpointData
+    intent: List endpoint agent telemetry
+    question: What telemetry does each agent report about the device it monitors?
+  - id: getCompleteEndpointData
+    intent: Get a tenant-wide endpoint summary
+    question: How many endpoints are at risk across my whole tenant right now?
+  - id: getDeviceData
+    intent: List registered devices
+    question: Which hosts are registered with my tenant, regardless of whether an agent is installed?
+  phrasing_ops: 3
   slug: adlumininc-endpoint-api
 - baseURL: https://api.adlumin.com/v1
   baseurl_source: declared
   description: Firewall event logs
   name: Adlumin Firewall API
+  phrasing_intents:
+  - id: getFirewall
+    intent: List firewall log events
+    question: Which firewall rules blocked traffic on my network?
+  phrasing_ops: 1
   slug: adlumininc-firewall-api
 - baseURL: https://api.adlumin.com/v1
   baseurl_source: declared
   description: Network health and traffic data
   name: Adlumin Network API
+  phrasing_intents:
+  - id: getNetworkData
+    intent: Get network health statistics
+    question: What is my network health score and which risk metrics drive it?
+  phrasing_ops: 1
   slug: adlumininc-network-api
 artifact_total: 20
 common:
@@ -90,7 +148,7 @@ common:
   url: https://www.n-able.com/feed
 - group: other
   href: https://artifacts.apis.io/adlumininc/capabilities/adlumininc-capability-edges.yml
-  title: ''
+  title: Adlumin Business Capability Map
   type: CapabilityMap
   url: capabilities/adlumininc-capability-edges.yml
 - group: agent
@@ -262,7 +320,7 @@ description: Adlumin is an N-able company providing a cloud-native security oper
 finops:
 - has_sources: true
   method: derived
-  name: Adlumininc Finops
+  name: Adlumin Finops
   primary_unit: ''
   service_category: ''
   slug: adlumininc-finops
@@ -277,7 +335,7 @@ modified: '2026-10-06'
 name: Adlumin
 nav: Providers
 network: true
-overview: 'Adlumin publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including At-Risk Assets API, Compliance API, Detections API, and 4 more. Tagged areas include Security, Cybersecurity, Managed Detection and Response, Extended Detection and Response, and SIEM.
+overview: 'Adlumin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including At-Risk Assets API, Compliance API, Detections API, and 4 more. Tagged areas include Security, Cybersecurity, Managed Detection and Response, Extended Detection and Response, and SIEM.
 
 
   The Adlumin catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -285,13 +343,13 @@ overview: 'Adlumin publishes 7 API contracts indexed on the [APIs.io](https://ap
 
   Adlumin''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 31 more developer resources.'
 plans:
-- name: Adlumininc Plans Pricing
+- name: Adlumin Plans Pricing
   plan_count: 0
   slug: adlumininc-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Adlumininc Rate Limits
+  name: Adlumin Rate Limits
   slug: adlumininc-rate-limits
 rules:
 - authorship: generated
@@ -308,23 +366,40 @@ rules:
   slug: adlumininc-rules
 score:
   band: developing
-  composite: 51.0
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.34
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 53.3
-    developer_ergonomics: 49.4
+    contract_quality: 58.0
+    developer_ergonomics: 48.3
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 45.3
+    operational_transparency: 42.9
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -340,37 +415,41 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/adlumininc/adlumininc-2026-10-11T092815.png
 security:
 - kind: authentication
-  name: Adlumininc Authentication
+  name: Adlumin Authentication
   slug: adlumininc-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Adlumininc Domain Security
+  name: Adlumin Domain Security
   slug: adlumininc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Adlumininc Vulnerability Disclosure
+  name: Adlumin Vulnerability Disclosure
   slug: adlumininc-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4
 skills:
 - name: Adlumin Active Directory hygiene audit
   slug: adlumininc-ad-hygiene-audit
+  url: https://artifacts.apis.io/adlumininc/skills/adlumininc-ad-hygiene-audit.md
 - name: Adlumin endpoint coverage gap check
   slug: adlumininc-endpoint-coverage-gap
+  url: https://artifacts.apis.io/adlumininc/skills/adlumininc-endpoint-coverage-gap.md
 - name: Adlumin executive security briefing
   slug: adlumininc-executive-security-briefing
+  url: https://artifacts.apis.io/adlumininc/skills/adlumininc-executive-security-briefing.md
 - name: Adlumin daily SOC triage
   slug: adlumininc-soc-triage
+  url: https://artifacts.apis.io/adlumininc/skills/adlumininc-soc-triage.md
 slug: adlumininc
 tags:
 - Security

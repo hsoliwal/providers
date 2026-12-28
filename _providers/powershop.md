@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -107,7 +119,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/powershop/capabilities/powershop-capability-edges.yml
-  title: ''
+  title: Powershop Business Capability Map
   type: CapabilityMap
   url: capabilities/powershop-capability-edges.yml
 - group: agent
@@ -161,11 +173,11 @@ common:
   type: Lifecycle
   url: lifecycle/powershop-lifecycle.yml
 - group: operate
-  title: ''
+  title: CDS Discovery Status endpoint — Powershop's only status surface, mandated by the Consumer Data Standards
   type: StatusPage
   url: https://public.cdr.powershop.com.au/cds-au/v1/discovery/status
 - group: operate
-  title: ''
+  title: Consumer Data Standards versioning and obsolescence policy — binding on Powershop by regulation
   type: Deprecation
   url: https://consumerdatastandardsaustralia.github.io/standards/#versioning
 - group: operate
@@ -282,14 +294,14 @@ modified: '2026-07-27'
 name: Powershop
 nav: Providers
 network: true
-overview: 'Powershop publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Holder Customers API, Data Holder Operations API, Distributed Energy Resources API, and 6 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Gas.
+overview: 'Powershop publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Data Holder Customers API, Data Holder Operations API, Distributed Energy Resources API, and 6 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Gas.
 
 
   The Powershop catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Powershop''s developer surface includes authentication, changelog, API reference, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
-random_paper: 15
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -310,9 +322,20 @@ scopes:
   summary_line: 11 scopes
 score:
   band: developing
-  composite: 44.6
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 13.2
+      score: 26.4
+      weight: 0.15
+    base: 40.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.86
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -320,12 +343,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 44.7
-    developer_ergonomics: 37.5
+    contract_quality: 48.7
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -333,7 +356,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 44.6
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -346,16 +369,21 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: AU
+      standard: consumer-data-standards
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/powershop/powershop-2026-08-17T124837.png
 security:
 - kind: authentication
@@ -365,15 +393,18 @@ security:
 - kind: domain-security
   name: Powershop Domain Security
   slug: powershop-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Check Powershop CDR availability before sharing data
   slug: powershop-check-cdr-status
+  url: https://artifacts.apis.io/powershop/skills/powershop-check-cdr-status.md
 - name: Look up Powershop energy plans (CDR Generic Tariff)
   slug: powershop-lookup-energy-plans
+  url: https://artifacts.apis.io/powershop/skills/powershop-lookup-energy-plans.md
 - name: Share Powershop consumer energy data as an accredited data recipient
   slug: powershop-share-consumer-energy-data
+  url: https://artifacts.apis.io/powershop/skills/powershop-share-consumer-energy-data.md
 slug: powershop
 tags:
 - Energy

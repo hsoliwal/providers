@@ -12,40 +12,52 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 62
+- acting_count: 60
   human_in_the_loop: 0
   name: Sitecore Agentic Access
   operation_count: 107
   slug: sitecore-agentic-access
-  summary_line: 107 operations · 62 acting
+  summary_line: 107 operations · 60 acting
 api_count: 6
 apis:
 - description: The Sitecore XM Cloud GraphQL Delivery API provides access to approved and published content from Sitecore XM Cloud via a GraphQL endpoint optimized for production delivery. Developers use this API to
@@ -339,7 +351,7 @@ common:
   url: https://sitecore.com
 - group: other
   href: https://artifacts.apis.io/sitecore/capabilities/sitecore-capability-edges.yml
-  title: ''
+  title: sitecore Business Capability Map
   type: CapabilityMap
   url: capabilities/sitecore-capability-edges.yml
 - group: agent
@@ -438,7 +450,7 @@ modified: '2026-10-06'
 name: Sitecore
 nav: Providers
 network: true
-overview: 'Sitecore publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including CDP Stream API, Audit API, Authentication API, and 30 more. Tagged areas include Headless CMS, Customer Data Platform, and Content Management.
+overview: 'Sitecore publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including CDP Stream API, Audit API, Authentication API, and 30 more. Tagged areas include Headless CMS, Customer Data Platform, and Content Management.
 
 
   The Sitecore catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -492,7 +504,24 @@ rules:
   slug: sitecore-rules
 score:
   band: thin
-  composite: 32.7
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.23
   coverage:
     artifact_dirs: 23
     catalog_earned: 58.4
@@ -502,17 +531,17 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 69.4
-    developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 32.7
+    contract_quality: 71.5
+    developer_ergonomics: 23.3
+    discoverability: 64.3
+    operational_transparency: 9.5
+  previous_composite: 33.2
   provenance:
     agentic_access: derived
     contracts:
-      callable: 89.3
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 28
@@ -521,9 +550,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -537,7 +566,7 @@ security:
 - kind: domain-security
   name: Sitecore Domain Security
   slug: sitecore-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: sitecore
 tags:
 - Headless CMS

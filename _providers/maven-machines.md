@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-12-26'
 api_count: 21
 apis:
 - baseURL: https://integrations.mavenmachines.com
@@ -72,8 +84,8 @@ apis:
   description: The forms API from Maven Machines — 2 operation(s) for forms.
   name: Maven Machines Forms API
   slug: maven-machines-forms-api
-- baseURL: https://integrations.mavenmachines.com
-  baseurl_source: declared
+- baseURL: https://reddy-ice.middleware.mavenmachines.com
+  baseurl_source: contract
   description: The health API from Maven Machines — 1 operation(s) for health.
   name: Maven Machines Health API
   slug: maven-machines-health-api
@@ -117,13 +129,13 @@ apis:
   description: The PickupRequests API from Maven Machines — 1 operation(s) for pickuprequests.
   name: Maven Machines Pickup Requests API
   slug: maven-machines-pickuprequests-api
-- baseURL: https://integrations.mavenmachines.com
-  baseurl_source: declared
+- baseURL: https://reddy-ice.middleware.mavenmachines.com
+  baseurl_source: contract
   description: The product-eligibility API from Maven Machines — 1 operation(s) for product-eligibility.
   name: Maven Machines Product Eligibility API
   slug: maven-machines-product-eligibility-api
-- baseURL: https://integrations.mavenmachines.com
-  baseurl_source: declared
+- baseURL: https://reddy-ice.middleware.mavenmachines.com
+  baseurl_source: contract
   description: The reddy-ice API from Maven Machines — 1 operation(s) for reddy-ice.
   name: Maven Machines Reddy Ice API
   slug: maven-machines-reddy-ice-api
@@ -137,8 +149,8 @@ apis:
   description: The Return Events API from Maven Machines — 1 operation(s) for return events.
   name: Maven Machines Return Events API
   slug: maven-machines-return-events-api
-- baseURL: https://integrations.mavenmachines.com
-  baseurl_source: declared
+- baseURL: https://reddy-ice.middleware.mavenmachines.com
+  baseurl_source: contract
   description: The servicetechs API from Maven Machines — 3 operation(s) for servicetechs.
   name: Maven Machines Servicetechs API
   slug: maven-machines-servicetechs-api
@@ -190,7 +202,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/maven-machines/capabilities/maven-machines-capability-edges.yml
-  title: ''
+  title: Maven Machines Business Capability Map
   type: CapabilityMap
   url: capabilities/maven-machines-capability-edges.yml
 - group: auth
@@ -335,6 +347,11 @@ common:
   title: ''
   type: WellKnownProbe
   url: well-known/maven-machines-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/maven-machines/privacy/maven-machines-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/maven-machines-privacy-policy.yml
 created: '2026-08-25'
 description: Maven Machines (branded "Maven") is a Pittsburgh, Pennsylvania software company that builds a cloud platform for automating the planning and execution of daily trucking operations. The product suite spans route planning and optimization, dispatch execution, driver workflow, ELD / hours-of-service compliance, telematics and fleet management, delivered through a web portal for planners and dispatchers and an Android driver application. Maven publishes a public developer hub at maven-machines.readme.io covering fifteen separate OpenAPI definitions against a single production base URL, https://integrations.mavenmachines.com, secured with an `apiKey` request header. The integration model is TMS-to-Maven — master data (users, vehicles, trailers, company locations), transactional data (shipments, P&D manifests, linehaul manifests and trips, truckload trips and stops) flows in, and business activity flows back out through a polled `GET /return-events` queue and an event-sourced manifest/movement
   commands API. Maven also operates per-customer integration middleware services on <customer>.middleware.mavenmachines.com, several of which publish their own Swagger/OpenAPI documents publicly.
@@ -352,18 +369,18 @@ modified: '2026-08-25'
 name: Maven Machines
 nav: Providers
 network: true
-overview: 'Maven Machines publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Shipments API, Company Locations API, Customers API, and 25 more. Tagged areas include Transportation, Logistics, Trucking, Fleet Management, and Telematics.
+overview: 'Maven Machines publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Bulk Shipments API, Company Locations API, Customers API, and 25 more. Tagged areas include Transportation, Logistics, Trucking, Fleet Management, and Telematics.
 
 
   The Maven Machines catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Maven Machines'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 25 more developer resources.'
+  Maven Machines'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 26 more developer resources.'
 plans:
 - name: Maven Machines Plans Pricing
   plan_count: 0
   slug: maven-machines-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Maven Machines Rate Limits
@@ -383,23 +400,46 @@ rules:
   slug: maven-machines-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 42.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.14
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 59.6
-    developer_ergonomics: 56.5
+    contract_quality: 59.9
+    developer_ergonomics: 52.9
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 42.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.1
   provenance:
     conformance: derived
     contracts:
@@ -414,9 +454,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -435,14 +475,19 @@ skill_count: 5
 skills:
 - name: maven-machines-consume-return-events
   slug: maven-machines-consume-return-events
+  url: https://artifacts.apis.io/maven-machines/skills/maven-machines-consume-return-events.md
 - name: maven-machines-feed-shipments-and-manifests
   slug: maven-machines-feed-shipments-and-manifests
+  url: https://artifacts.apis.io/maven-machines/skills/maven-machines-feed-shipments-and-manifests.md
 - name: maven-machines-hos-and-telematics
   slug: maven-machines-hos-and-telematics
+  url: https://artifacts.apis.io/maven-machines/skills/maven-machines-hos-and-telematics.md
 - name: maven-machines-linehaul-commands
   slug: maven-machines-linehaul-commands
+  url: https://artifacts.apis.io/maven-machines/skills/maven-machines-linehaul-commands.md
 - name: maven-machines-onboard-fleet-master-data
   slug: maven-machines-onboard-fleet-master-data
+  url: https://artifacts.apis.io/maven-machines/skills/maven-machines-onboard-fleet-master-data.md
 slug: maven-machines
 tags:
 - Transportation

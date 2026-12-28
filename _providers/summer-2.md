@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -79,6 +91,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.summeros.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/summer-2/terms/summer-2-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/summer-2-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/summer-2/privacy/summer-2-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/summer-2-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/summer-2/eligibility/summer-2-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/summer-2-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/summer-2/ai-preferences/summer-2-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/summer-2-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/summer-2/data-license/summer-2-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/summer-2-data-license.yml
 created: '2026-07-17'
 description: SummerOS (formerly reached at gosummer.com, which now 308-redirects to summeros.com) is an AI-driven asset-intelligence platform for short-term rental operators, owners, investors, and property managers. It provides professional-grade revenue forecasting, competitive market intelligence, and portfolio-wide performance analytics, plus an AI assistant (Sunny AI), so short-term rental teams can make data-driven pricing and investment decisions instead of relying on spreadsheets. It connects to property-management systems (Guesty, Hospitable, Streamline, Track) rather than exposing a public developer API. Surfaced as a QED Investors portfolio lead and enriched from its live public surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/summer-2.png
@@ -90,17 +127,28 @@ network: true
 overview: 'Summer 2 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Short-Term Rental, Vacation Rentals, Property Management, and Analytics.
 
 
-  Summer 2''s developer surface includes documentation, support, pricing, signup flow, and 5 more developer resources.'
+  Summer 2''s developer surface includes documentation, support, pricing, signup flow, and 10 more developer resources.'
 plans:
 - name: Summer 2 Plans Pricing
   plan_count: 4
   slug: summer-2-plans-pricing
-random_paper: 16
+random_paper: 0
 score:
   band: emerging
-  composite: 22.6
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.91
+      facet: regulatory
+      mean: 15.1
+      score: 9.0
+      weight: 0.15
+    base: 22.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.03
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -108,21 +156,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 22.6
+  previous_composite: 22.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -133,7 +182,7 @@ security:
 - kind: domain-security
   name: Summer 2 Domain Security
   slug: summer-2-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: summer-2
 tags:
 - Company

@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -128,7 +140,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/height/capabilities/height-capability-edges.yml
-  title: ''
+  title: Height Business Capability Map
   type: CapabilityMap
   url: capabilities/height-capability-edges.yml
 - group: agent
@@ -214,7 +226,7 @@ modified: '2026-06-13'
 name: Height
 nav: Providers
 network: true
-overview: 'Height publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Field Templates API, Groups API, and 6 more. Tagged areas include Project Management, Task Management, Collaboration, Productivity, and Workflow Automation.
+overview: 'Height publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Activities API, Field Templates API, Groups API, and 6 more. Tagged areas include Project Management, Task Management, Collaboration, Productivity, and Workflow Automation.
 
 
   The Height catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -225,7 +237,7 @@ plans:
 - name: Height Plans Pricing
   plan_count: 4
   slug: height-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 3
   name: Height Rate Limits
@@ -275,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -291,7 +303,7 @@ security:
 - kind: domain-security
   name: Height Domain Security
   slug: height-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: DMARC
 slug: height
 tags:
 - Project Management

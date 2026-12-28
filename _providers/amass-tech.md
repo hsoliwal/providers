@@ -11,38 +11,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 57.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Amass Tech Agentic Access
+  name: Amass Agentic Access
   operation_count: 50
   slug: amass-tech-agentic-access
   summary_line: 50 operations · 2 acting
@@ -83,8 +94,13 @@ apis:
   description: The credits API from Amass — 1 operation(s) for credits.
   name: Amass Credits API
   slug: amass-tech-credits-api
-artifact_total: 20
+artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/amass-tech/capabilities/amass-tech-capability-edges.yml
+  title: Amass Business Capability Map
+  type: CapabilityMap
+  url: capabilities/amass-tech-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/amass-tech/agentic-access/amass-tech-agentic-access.yml
   title: ''
@@ -200,6 +216,36 @@ common:
   title: ''
   type: Website
   url: https://amass.tech/
+- group: commercial
+  href: https://artifacts.apis.io/amass-tech/terms/amass-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amass-tech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amass-tech/privacy/amass-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amass-tech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amass-tech/compliance/amass-tech-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amass-tech-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amass-tech/eligibility/amass-tech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amass-tech-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amass-tech/ai-preferences/amass-tech-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amass-tech-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amass-tech/data-license/amass-tech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amass-tech-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -213,11 +259,22 @@ coverage:
   state: gated
 created: '2026-11-01'
 description: Amass provides scientific intelligence for life sciences, aggregating papers, trials, drugs, genes, patents, regulatory records and live web data. Their platform offers an API and MCP, delivering cited answers to support research and development in biotech and healthcare.
+finops:
+- has_sources: true
+  method: derived
+  name: Amass Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: amass-tech-finops
+  template: false
 image: https://amass.tech/api/og?label=Scientific+intelligence+for+life+science&title=Scientific+intelligence+you+can+verify.&footer=amass.tech
 json_schemas:
 - name: BiomedCoreRecord
   property_count: 30
   slug: amass-tech-biomed-core-record
+- name: DrugCoreChangedRecord
+  property_count: 4
+  slug: amass-tech-drug-core-changed-record
 - name: GeneCoreLookupItem
   property_count: 0
   slug: amass-tech-gene-core-lookup-item
@@ -243,18 +300,18 @@ modified: '2026-11-01'
 name: Amass
 nav: Providers
 network: true
-overview: 'Amass publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cores/biomedcore API, Cores/drugcore API, Cores/genecore API, and 4 more. Tagged areas include Company, Life Sciences, Data Intelligence, and MCP.
+overview: 'Amass publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Cores/biomedcore API, Cores/drugcore API, Cores/genecore API, and 4 more. Tagged areas include Company, Life Sciences, Data Intelligence, and MCP.
 
 
   The Amass catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Amass'' developer surface includes pricing, documentation, getting-started guide, API reference, and 21 more developer resources.'
+  Amass'' developer surface includes pricing, documentation, getting-started guide, API reference, and 28 more developer resources.'
 plans:
-- name: Amass Tech Plans Pricing
+- name: Amass Plans Pricing
   plan_count: 5
   slug: amass-tech-plans-pricing
-random_paper: 14
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -270,23 +327,40 @@ rules:
   slug: amass-tech-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 12.1
+      score: 25.1
+      weight: 0.15
+    base: 50.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.34
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 69.8
+    artifact_dirs: 35
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 61.2
-    developer_ergonomics: 16.1
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 50.2
+    contract_quality: 70.1
+    developer_ergonomics: 20.3
+    discoverability: 64.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,27 +376,29 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+screenshot: https://apis.io/screenshots/amass-tech/amass-tech-2026-12-08T192058.png
 security:
 - kind: domain-security
-  name: Amass Tech Domain Security
+  name: Amass Domain Security
   slug: amass-tech-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Amass Tech Trust Center
+  name: Amass Trust Center
   slug: amass-tech-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 1
 skills:
 - name: get-records
   slug: amass-tech-get-records
+  url: https://artifacts.apis.io/amass-tech/skills/amass-tech-get-records.md
 slug: amass-tech
 tags:
 - Company

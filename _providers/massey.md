@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Massey University's own SAML 2.0 / Shibboleth Identity Provider. The metadata document is public, machine-readable and continuously published to federation partners. It advertises SAML 2.0, SAML 1.1 a
@@ -65,11 +77,13 @@ apis:
   slug: libanswers
 - baseURL: https://mro.massey.ac.nz/server/oai/request
   baseurl_source: declared
+  conformant_ops: 2
   description: Communities, collections, items and bitstreams.
   name: Massey University Core API
   slug: massey-core-api
 - baseURL: https://mro.massey.ac.nz/server/oai/request
   baseurl_source: declared
+  conformant_ops: 1
   description: Search and browse indexes.
   name: Massey University Discovery API
   slug: massey-discovery-api
@@ -80,6 +94,7 @@ apis:
   slug: massey-news-api
 - baseURL: https://mro.massey.ac.nz/server/oai/request
   baseurl_source: declared
+  conformant_ops: 1
   description: The Root API from Massey University — 1 operation(s) for root.
   name: Massey University Root API
   slug: massey-root-api
@@ -225,23 +240,33 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/massey/privacy/massey-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/massey-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/massey/ai-preferences/massey-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/massey-ai-preferences.yml
 created: '2026-06-03'
 description: 'Massey University (Te Kunenga ki Pūrehuroa) is a public research university in New Zealand with campuses in Palmerston North (Manawatū), Wellington and Albany (Auckland). Its machine-readable footprint is real but small, and it is three different things at once. The university itself operates three callable surfaces: an OAI-PMH 2.0 endpoint and a DSpace 8.3 HAL/JSON REST API on its own host for Massey Research Online / Pātaka Rangahau, and the M-API, a news, events and staff-directory web service documented at www.massey.ac.nz/api/v1/ which is live and answering but API-key gated, self-described as unsupported, and closed to new key applications; the later M-API v1_2 host, api.massey.ac.nz, now states the service is no longer available. It operates two identity surfaces that are stronger than any of its APIs: a Shibboleth SAML 2.0 Identity Provider at idp.massey.ac.nz published through the Tuakiri Federation and eduGAIN, and a Microsoft Entra ID tenant discoverable by domain.
   And it is registered in three identifier registries - DataCite (as a DataCite New Zealand consortium organization with two repositories), Crossref (two members, three prefixes) and ROR. Everything else that looks like a Massey API is a vendor''s: library discovery is EBSCO Discovery Service, opening hours and enquiries run on Springshare LibCal and LibAnswers. There is no central developer portal, no published API catalog, no llms.txt and no .well-known/apis.json.'
 examples:
 - key_count: 10
-  name: Massey Idp Metadata Summary
+  name: Massey University Idp Metadata Summary
   slug: massey-idp-metadata-summary
 - key_count: 2
-  name: Massey Mro Communities
+  name: Massey University Mro Communities
   slug: massey-mro-communities
 - key_count: 2
-  name: Massey Mro Root
+  name: Massey University Mro Root
   slug: massey-mro-root
 finops:
 - has_sources: true
   method: generated
-  name: Massey Finops
+  name: Massey University Finops
   primary_unit: ''
   service_category: Education
   slug: massey-finops
@@ -270,21 +295,21 @@ modified: '2026-09-16'
 name: Massey University
 nav: Providers
 network: true
-overview: 'Massey University publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core API, Discovery API, News API, and 9 more. Tagged areas include Education, Higher Education, University, New Zealand, and Research.
+overview: 'Massey University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Core API, Discovery API, News API, and 9 more. Tagged areas include Education, Higher Education, University, New Zealand, and Research.
 
 
   The Massey University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Massey University''s developer surface includes documentation, API reference, support, engineering blog, product news, authentication, and 25 more developer resources.'
+  Massey University''s developer surface includes documentation, API reference, support, engineering blog, product news, authentication, and 27 more developer resources.'
 plans:
-- name: Massey Plans Pricing
+- name: Massey University Plans Pricing
   plan_count: 2
   slug: massey-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Massey Rate Limits
+  name: Massey University Rate Limits
   slug: massey-rate-limits
 rules:
 - authorship: generated
@@ -300,9 +325,20 @@ rules:
   slug: massey-openapi-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 18.4
+      score: 20.9
+      weight: 0.15
+    base: 27.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.06
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 10.0
     catalog_gap: 57.3
@@ -310,12 +346,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 11.4
-    contract_quality: 29.2
-    developer_ergonomics: 35.7
-    discoverability: 58.0
-    operational_transparency: 7.9
+    contract_quality: 32.3
+    developer_ergonomics: 27.9
+    discoverability: 58.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -323,7 +359,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 28.8
+  previous_composite: 28.1
   provenance:
     conformance: derived
     contracts:
@@ -336,9 +372,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -347,13 +383,13 @@ score:
 screenshot: https://apis.io/screenshots/massey/massey-2026-06-20T185021.png
 security:
 - kind: authentication
-  name: Massey Authentication
+  name: Massey University Authentication
   slug: massey-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Massey Domain Security
+  name: Massey University Domain Security
   slug: massey-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: massey
 tags:
 - Education

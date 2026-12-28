@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,16 +68,46 @@ apis:
   baseurl_source: declared
   description: The Entity API API from Golden Recursion — 2 operation(s) for entity api.
   name: Golden Recursion Entity API
+  phrasing_intents:
+  - id: public_api_entities_list
+    intent: List entities
+    question: Which entities exist in my Golden account?
+  - id: public_api_entities_retrieve
+    intent: Get an entity
+    question: How do I look up one entity by ID?
+  phrasing_ops: 2
   slug: golden-recursion-entity-api-api
 - baseURL: https://golden.com/api/v2/public
   baseurl_source: declared
   description: The Query API API from Golden Recursion — 2 operation(s) for query api.
   name: Golden Recursion Query API
+  phrasing_intents:
+  - id: public_api_queries_results_list
+    intent: Get the results of a saved query
+    question: How do I fetch the results of a saved query by its ID?
+  - id: public_api_queries_permalink_list
+    intent: Get the results of a query from its permalink
+    question: How do I run a query using its permalink?
+  phrasing_ops: 2
   slug: golden-recursion-query-api-api
 - baseURL: https://golden.com/api/v2/public
   baseurl_source: declared
   description: The Schema API API from Golden Recursion — 4 operation(s) for schema api.
   name: Golden Recursion Schema API
+  phrasing_intents:
+  - id: public_api_schema_entityTypes_list
+    intent: List entity types in the schema
+    question: Which entity types are defined in the Golden schema?
+  - id: public_api_schema_entityTypes_retrieve
+    intent: Get one entity type definition
+    question: What fields and constraints does a specific entity type have?
+  - id: public_api_schema_predicates_list
+    intent: List predicates in the schema
+    question: Which predicates are defined in the Golden schema?
+  - id: public_api_schema_predicates_retrieve
+    intent: Get one predicate definition
+    question: What does a specific predicate constrain in the schema?
+  phrasing_ops: 4
   slug: golden-recursion-schema-api-api
 arazzos:
 - description: Introspect the predicate schema, search entities by type, then retrieve the full cited entity.
@@ -74,7 +116,7 @@ arazzos:
 - description: Resolve a saved Golden query by its permalink and page through its entity results.
   name: Golden — run a saved query by permalink
   slug: golden-recursion-saved-query
-artifact_total: 17
+artifact_total: 18
 collections:
 - collection_type: open
   name: Golden API v2 Entity API API
@@ -204,12 +246,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/golden-recursion/arazzo/golden-recursion-enrich-entity.yml
-  title: ''
+  title: Discover schema then enrich an entity
   type: Arazzo
   url: arazzo/golden-recursion-enrich-entity.yml
 - group: design
   href: https://artifacts.apis.io/golden-recursion/arazzo/golden-recursion-saved-query.yml
-  title: ''
+  title: Run a saved query by permalink
   type: Arazzo
   url: arazzo/golden-recursion-saved-query.yml
 - group: agent
@@ -232,27 +274,60 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/golden-recursion-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/golden-recursion/terms/golden-recursion-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/golden-recursion-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/golden-recursion/privacy/golden-recursion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/golden-recursion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/golden-recursion/eligibility/golden-recursion-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/golden-recursion-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/golden-recursion/ai-preferences/golden-recursion-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/golden-recursion-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/golden-recursion/data-license/golden-recursion-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/golden-recursion-data-license.yml
 created: '2026-07-17'
 description: 'Golden Recursion Inc. builds Golden, a San Francisco company using machine intelligence to construct a self-building knowledge graph of millions of connected entities — companies, people, venture-capital firms and products — each described by structured, cited properties. The Golden API v2 gives developers read-only, programmatic access to the same data that powers the Golden Query Tool: retrieve entities and their cited properties, pull the results of saved queries by ID or permalink, and introspect the entity-type and predicate schema. Responses are structured JSON with underlying source citations so every value can be traced. Authentication is a simple apikey header. Golden also published godel, an open-source Python SDK for its separate golden.xyz protocol GraphQL API. Backed by a16z ($59.5M raised); Golden was acquired by ComplyAdvantage on 2024-04-24 and golden.com now serves an acquisition notice, though the API v2 endpoints and the Scalar API reference at docs.golden.com
   remain live and were re-verified 2026-08-14.'
+finops:
+- has_sources: true
+  method: derived
+  name: Golden Recursion Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: golden-recursion-finops
+  template: false
 image: https://golden.com/static/images/38d57130206f78fb48c9.png
 layout: provider
 modified: '2026-10-06'
 name: Golden Recursion
 nav: Providers
 network: true
-overview: 'Golden Recursion publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Entity API, Query API, and Schema API. Tagged areas include Company, Knowledge Graph, Data Enrichment, Entity Data, and Company Data.
+overview: 'Golden Recursion publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Entity API, Query API, and Schema API. Tagged areas include Company, Knowledge Graph, Data Enrichment, Entity Data, and Company Data.
 
 
   The Golden Recursion catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Golden Recursion''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 25 more developer resources.'
+  Golden Recursion''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Golden Recursion Plans Pricing
   plan_count: 4
   slug: golden-recursion-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Golden Recursion Rate Limits
@@ -271,24 +346,35 @@ rules:
     warn: 1
   slug: golden-recursion-rules
 score:
-  band: developing
-  composite: 50.6
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    base: 55.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.82
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 65.5
+    artifact_dirs: 36
+    catalog_earned: 68.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 49.5
+    catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.9
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 55.1
-    developer_ergonomics: 49.4
+    contract_quality: 62.2
+    developer_ergonomics: 45.9
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 39.7
+    operational_transparency: 33.3
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,10 +390,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 19.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -326,10 +412,13 @@ skill_count: 3
 skills:
 - name: Enrich an entity from Golden
   slug: golden-recursion-enrich-entity
+  url: https://artifacts.apis.io/golden-recursion/skills/golden-recursion-enrich-entity.md
 - name: Explore the Golden schema
   slug: golden-recursion-explore-schema
+  url: https://artifacts.apis.io/golden-recursion/skills/golden-recursion-explore-schema.md
 - name: Run a saved Golden query
   slug: golden-recursion-run-saved-query
+  url: https://artifacts.apis.io/golden-recursion/skills/golden-recursion-run-saved-query.md
 slug: golden-recursion
 tags:
 - Company

@@ -13,34 +13,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
-  name: Cohereon Io Agentic Access
+  name: Cohereon Agentic Access
   operation_count: 23
   slug: cohereon-io-agentic-access
   summary_line: 23 operations · 9 acting · 1 human-in-the-loop
@@ -148,6 +160,11 @@ apis:
   slug: cohereon-io-well-known-api
 artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/cohereon-io/capabilities/cohereon-io-capability-edges.yml
+  title: Cohereon Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cohereon-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cohereon-io/agentic-access/cohereon-io-agentic-access.yml
   title: ''
@@ -276,14 +293,14 @@ modified: '2026-11-04'
 name: Cohereon
 nav: Providers
 network: true
-overview: 'Cohereon publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Claim API, Components API, Declare API, and 17 more. Tagged areas include Cohereon, AI Risk, Governance, Nonhuman Intelligence, and Standards.
+overview: 'Cohereon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Claim API, Components API, Declare API, and 17 more. Tagged areas include Cohereon, AI Risk, Governance, Nonhuman Intelligence, and Standards.
 
 
   The Cohereon catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cohereon''s developer surface includes documentation and 19 more developer resources.'
-random_paper: 8
+  Cohereon''s developer surface includes documentation and 20 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -299,21 +316,40 @@ rules:
   slug: cohereon-io-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.61
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 60.4
-    developer_ergonomics: 11.3
-    discoverability: 66.1
-    operational_transparency: 10.5
+    contract_quality: 69.0
+    developer_ergonomics: 11.0
+    discoverability: 83.9
+    operational_transparency: 9.5
+  previous_composite: 31.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -329,26 +365,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Cohereon Io Domain Security
+  name: Cohereon Domain Security
   slug: cohereon-io-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cohereon Io Vulnerability Disclosure
+  name: Cohereon Vulnerability Disclosure
   slug: cohereon-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: cohereon-io-obtain-component
   slug: cohereon-io-obtain-component
+  url: https://artifacts.apis.io/cohereon-io/skills/cohereon-io-obtain-component.md
 slug: cohereon-io
 tags:
 - Cohereon

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -109,6 +121,21 @@ common:
   title: ''
   type: Security
   url: https://www.afilio.de/.well-known/security.txt
+- group: commercial
+  href: https://artifacts.apis.io/afilio/terms/afilio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/afilio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/afilio/privacy/afilio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/afilio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/afilio/eligibility/afilio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/afilio-eligibility.yml
 created: '2026-07-17'
 description: Afilio (Afilio - Gesellschaft für Vorsorge mbH) is a Berlin-based digital provision platform ("Vorsorgeplattform") that helps German families prepare for emergencies, care situations, and death. Through a paid membership, users create legally valid advance directives (Patientenverfügung), healthcare powers of attorney (Vorsorgevollmacht), and wills (Testament), and maintain a digital inventory of documents and assets. A central emergency card gives doctors and relatives 24/7 access to critical medical and provision information, and Afilio also assists with care-level (Pflegegrad) applications and expert consultation. Over four million families use the GDPR-compliant service. Afilio is a consumer (B2C) platform and does not currently publish a public developer API; this profile captures its public product, legal, and security surface. Backed by Speedinvest.
 image: https://static.afilio.de/images/afilio_brand/logo_color_v2.min.svg
@@ -120,13 +147,24 @@ network: true
 overview: 'Afilio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal Tech, Estate Planning, Digital Provision, and Healthcare.
 
 
-  Afilio''s developer surface includes engineering blog, pricing, signup flow, support, and 12 more developer resources.'
-random_paper: 4
+  Afilio''s developer surface includes engineering blog, pricing, signup flow, support, and 15 more developer resources.'
+random_paper: 28
 score:
   band: emerging
-  composite: 17.1
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.09
+      facet: regulatory
+      mean: 12.1
+      score: 19.4
+      weight: 0.15
+    base: 16.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.02
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -134,12 +172,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -148,15 +186,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 17.1
+  previous_composite: 18.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

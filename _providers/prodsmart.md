@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.5
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://fusionoperations.autodesk.com
@@ -178,11 +190,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/prodsmart/capabilities/prodsmart-capability-edges.yml
-  title: ''
+  title: Prodsmart Business Capability Map
   type: CapabilityMap
   url: capabilities/prodsmart-capability-edges.yml
 - group: other
-  title: ''
+  title: Autodesk
   type: ParentCompany
   url: https://apis.io/providers/autodesk/
 - group: other
@@ -272,14 +284,14 @@ modified: '2026-07-20'
 name: Prodsmart
 nav: Providers
 network: true
-overview: 'Prodsmart publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Changes Feed API, Clients API, and 13 more. Tagged areas include Company, Manufacturing, Manufacturing Execution System, Production Management, and Inventory.
+overview: 'Prodsmart publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Authorization API, Changes Feed API, Clients API, and 13 more. Tagged areas include Company, Manufacturing, Manufacturing Execution System, Production Management, and Inventory.
 
 
   The Prodsmart catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Prodsmart''s developer surface includes documentation, API reference, getting-started guide, support, authentication, changelog, and 13 more developer resources.'
-random_paper: 4
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -295,9 +307,26 @@ rules:
   slug: prodsmart-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.84
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -308,10 +337,10 @@ score:
     access_clarity: 0.0
     contract_governance: 13.6
     contract_quality: 53.1
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 36.1
+    operational_transparency: 28.6
+  previous_composite: 34.8
   provenance:
     contracts:
       callable: 100.0
@@ -324,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -340,7 +369,7 @@ security:
 - kind: domain-security
   name: Prodsmart Domain Security
   slug: prodsmart-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: prodsmart
 tags:
 - Company

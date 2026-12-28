@@ -19,37 +19,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.5
-  scored_at: '2026-11-06'
+  score: 52.2
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 54
-  human_in_the_loop: 2
+- acting_count: 122
+  human_in_the_loop: 6
   name: Lago Agentic Access
-  operation_count: 93
+  operation_count: 224
   slug: lago-agentic-access
-  summary_line: 93 operations · 54 acting · 2 human-in-the-loop
+  summary_line: 224 operations · 122 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.getlago.com/api/v1
@@ -271,7 +283,7 @@ common:
   url: finops/lago-finops.yml
 - group: other
   href: https://artifacts.apis.io/lago/capabilities/lago-capability-edges.yml
-  title: ''
+  title: Lago Business Capability Map
   type: CapabilityMap
   url: capabilities/lago-capability-edges.yml
 - group: agent
@@ -316,7 +328,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/getlago/lago
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getlago/inside-lago-voice-skill
 - group: agent
@@ -331,6 +343,19 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/getlago/lago-openapi/blob/0607afeb3ab69b138485b64d96fc43cdce000d15/.spectral.yml
+- group: other
+  href: https://artifacts.apis.io/lago/compliance/lago-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lago-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/getlago/lago-plugin
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://getlago.com/.well-known/agent-skills/index.json
 created: '2024-07-02'
 description: Lago offers a self-hosted and cloud, scalable and modular architecture for metering and usage-based billing, at every stage of your company.
 finops:
@@ -351,18 +376,18 @@ modified: '2026-05-19'
 name: Lago
 nav: Providers
 network: true
-overview: 'Lago publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add_ons API, Analytics API, Billable_metrics API, and 26 more. Tagged areas include Billing, Metering, Open Source, and Usage-Based.
+overview: 'Lago publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Add_ons API, Analytics API, Billable_metrics API, and 26 more. Tagged areas include Billing, Metering, Open Source, and Usage-Based.
 
 
   The Lago catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lago''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
+  Lago''s developer surface includes authentication, documentation, engineering blog, and 17 more developer resources.'
 plans:
 - name: Lago Plans Pricing
   plan_count: 3
   slug: lago-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Lago Rate Limits
@@ -382,39 +407,56 @@ rules:
   slug: lago-lago-openapi-spectral-rules
 score:
   band: developing
-  composite: 41.7
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 40.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.24
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 43.0
     catalog_earned_first_party: 15.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 45.5
-    contract_quality: 60.2
-    developer_ergonomics: 30.2
+    contract_quality: 73.0
+    developer_ergonomics: 29.5
     discoverability: 50.0
-    operational_transparency: 21.1
-  previous_composite: 40.9
+    operational_transparency: 21.4
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 59.6
-      total: 47
+      marker_coverage: 96.6
+      total: 29
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

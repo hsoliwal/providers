@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,204 +12,519 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: full
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 48.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 32
+- acting_count: 31
   human_in_the_loop: 1
-  name: Uipath Agentic Access
+  name: UiPath Agentic Access
   operation_count: 79
   slug: uipath-agentic-access
-  summary_line: 79 operations · 32 acting · 1 human-in-the-loop
-api_count: 6
+  summary_line: 79 operations · 31 acting · 1 human-in-the-loop
+api_count: 7
 apis:
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Retrieve and manage system and automation alerts
   name: UiPath Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List system and automation alerts
+    question: Which jobs, robots or queues have raised alerts?
+  phrasing_ops: 1
   slug: uipath-alerts-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage the application inventory used in automation assessments
   name: UiPath AppInventory API
+  phrasing_intents:
+  - id: listAppInventory
+    intent: List business applications in the app inventory
+    question: Which business applications are in the application inventory for automation assessments?
+  - id: bulkUpsertAppInventory
+    intent: Synchronize the application inventory from a CMDB
+    question: How do I sync my CMDB application list into the app inventory?
+  - id: deleteApplication
+    intent: Remove an application from the app inventory
+    question: How do I remove an application from the app inventory?
+  phrasing_ops: 3
   slug: uipath-appinventory-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage shared assets such as credentials, text values, integers, and boolean values
   name: UiPath Assets API
+  phrasing_intents:
+  - id: listAssets
+    intent: List assets in a folder
+    question: Which credentials and values are stored as assets in a folder?
+  - id: createAsset
+    intent: Create an asset
+    question: How do I store a username and password as a credential asset?
+  - id: getAsset
+    intent: Get an asset by ID
+    question: What type and value does a specific asset hold?
+  - id: updateAsset
+    intent: Update an asset
+    question: How do I rotate the password stored in a credential asset?
+  - id: deleteAsset
+    intent: Delete an asset
+    question: What happens to processes that use an asset I delete?
+  phrasing_ops: 5
   slug: uipath-assets-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage automation ideas and projects in the pipeline
   name: UiPath Automations API
+  phrasing_intents:
+  - id: listAutomations
+    intent: List automation ideas and projects
+    question: Which automation ideas are in the pipeline right now?
+  - id: createAutomationIdea
+    intent: Submit a new automation idea
+    question: How do I submit an automation idea for assessment?
+  - id: getAutomation
+    intent: Get one automation idea or project
+    question: What phase and status is a specific automation in?
+  - id: updateAutomation
+    intent: Advance an automation through the pipeline
+    question: How do I move an automation idea to the next phase?
+  - id: deleteAutomation
+    intent: Delete an automation idea
+    question: Can I permanently delete an automation idea?
+  - id: listAutomationCollaborators
+    intent: List collaborators on an automation
+    question: Who is assigned as a collaborator on an automation?
+  - id: removeAutomationCollaborator
+    intent: Remove a collaborator from an automation
+    question: How do I take a user off an automation idea?
+  phrasing_ops: 7
   slug: uipath-automations-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Classify documents into predefined document types
   name: UiPath Classification API
+  phrasing_intents:
+  - id: classifyDocumentAsync
+    intent: Start asynchronous classification of a digitized document
+    question: How do I classify a digitized document in a Document Understanding project?
+  - id: getClassificationResult
+    intent: Get the result of an asynchronous classification request
+    question: Has my asynchronous document classification finished?
+  phrasing_ops: 2
   slug: uipath-classification-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Convert documents into a digitized format for downstream processing
   name: UiPath Digitization API
+  phrasing_intents:
+  - id: digitizeDocument
+    intent: Digitize a scanned document into a structured record
+    question: How do I turn a scanned PDF into a structured document I can classify and extract from?
+  phrasing_ops: 1
   slug: uipath-digitization-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Discover available projects, classifiers, and extractors
   name: UiPath Discovery API
+  phrasing_intents:
+  - id: listProjects
+    intent: List Document Understanding projects
+    question: Which Document Understanding projects do I have access to?
+  - id: listExtractors
+    intent: List extractors in a project
+    question: What extractors are configured in a Document Understanding project?
+  - id: listClassifiers
+    intent: List classifiers in a project
+    question: Which classifiers are configured in a Document Understanding project?
+  phrasing_ops: 3
   slug: uipath-discovery-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Perform CRUD operations on custom data entity records
   name: UiPath Entities API
+  phrasing_intents:
+  - id: listEntityRecords
+    intent: List records of a custom entity
+    question: How do I list all records of a custom entity type?
+  - id: createEntityRecord
+    intent: Create a record in a custom entity
+    question: How do I add a new record to a custom entity?
+  - id: getEntityRecord
+    intent: Get one record from a custom entity
+    question: How do I fetch a single entity record by its ID?
+  - id: updateEntityRecord
+    intent: Update a record in a custom entity
+    question: How do I change an existing record in a custom entity?
+  - id: deleteEntityRecord
+    intent: Delete a record from a custom entity
+    question: How do I permanently delete an entity record?
+  - id: queryEntityRecords
+    intent: Query an entity with a structured filter
+    question: How do I run a complex query against a custom entity?
+  phrasing_ops: 6
   slug: uipath-entities-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Extract structured data fields from documents
   name: UiPath Extraction API
+  phrasing_intents:
+  - id: extractDocumentAsync
+    intent: Start asynchronous extraction of a digitized document
+    question: How do I extract data from a scanned invoice in Document Understanding?
+  - id: getExtractionResult
+    intent: Get the result of an asynchronous extraction
+    question: Did my document extraction job finish successfully?
+  phrasing_ops: 2
   slug: uipath-extraction-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage organizational folders for grouping automation resources
   name: UiPath Folders API
+  phrasing_intents:
+  - id: listFolders
+    intent: List organizational folders
+    question: Which folders group my processes, robots and assets?
+  phrasing_ops: 1
   slug: uipath-folders-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage user groups and group memberships
   name: UiPath Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List user groups in an organization
+    question: Which user groups exist in my organization's identity partition?
+  - id: getGroup
+    intent: Get a user group by ID
+    question: How do I look up one group's details by its ID?
+  - id: createGroup
+    intent: Create a user group
+    question: How do I create a new group to assign roles and licenses to?
+  phrasing_ops: 3
   slug: uipath-groups-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage automation job execution, including starting, stopping, and querying job state
   name: UiPath Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List automation jobs
+    question: Which robot jobs ran in my folder last week?
+  - id: getJob
+    intent: Get a job's details
+    question: What state is a particular job in, and which robot ran it?
+  - id: startJobs
+    intent: Start a process as a job
+    question: How do I kick off a new automation job for a process?
+  - id: stopJob
+    intent: Stop a running job
+    question: How do I stop a robot that's stuck on a job?
+  phrasing_ops: 4
   slug: uipath-jobs-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage license allocations across user groups and services
   name: UiPath Licenses API
+  phrasing_intents:
+  - id: getGroupLicenseAllocation
+    intent: Get a group's license allocation
+    question: Which license types are allocated to a particular user group?
+  - id: updateGroupLicenseAllocation
+    intent: Allocate licenses to a group
+    question: How do I give a user group its own license allocation?
+  phrasing_ops: 2
   slug: uipath-licenses-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage machine templates and registered physical or virtual machines
   name: UiPath Machines API
+  phrasing_intents:
+  - id: listMachines
+    intent: List machines and machine templates
+    question: Which machines and machine templates are registered in Orchestrator?
+  phrasing_ops: 1
   slug: uipath-machines-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage automation package uploads and versions
   name: UiPath Packages API
+  phrasing_intents:
+  - id: listPackages
+    intent: List uploaded automation packages
+    question: Which automation packages have I uploaded to Orchestrator?
+  phrasing_ops: 1
   slug: uipath-packages-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Retrieve automation pipeline data and status views
   name: UiPath Pipeline API
+  phrasing_intents:
+  - id: getAutomationPipeline
+    intent: Get automation pipeline data
+    question: How are automations distributed across phases and statuses in the automation program?
+  phrasing_ops: 1
   slug: uipath-pipeline-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage automation processes (published packages deployed to folders)
   name: UiPath Processes API
+  phrasing_intents:
+  - id: listProcesses
+    intent: List deployed automation processes
+    question: Which automation processes are deployed in my folder?
+  phrasing_ops: 1
   slug: uipath-processes-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage test projects within Test Manager
   name: UiPath Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List test projects
+    question: Which test projects do I have access to in Test Manager?
+  - id: createProject
+    intent: Create a test project
+    question: How do I create a new test project for a testing effort?
+  - id: getProject
+    intent: Get a test project
+    question: What are the details of one test project?
+  phrasing_ops: 3
   slug: uipath-projects-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage individual queue transaction items and their processing state
   name: UiPath QueueItems API
+  phrasing_intents:
+  - id: listQueueItems
+    intent: List queue transaction items
+    question: How do I see the items sitting in a queue?
+  - id: addQueueItem
+    intent: Add an item to a queue
+    question: How do I add a transaction item to a queue?
+  phrasing_ops: 2
   slug: uipath-queueitems-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage transaction queues for distributing work items to robots
   name: UiPath Queues API
+  phrasing_intents:
+  - id: listQueues
+    intent: List queue definitions
+    question: Which queues are defined in my folder?
+  - id: createQueue
+    intent: Create a queue definition
+    question: How do I create a new queue for transaction items?
+  phrasing_ops: 2
   slug: uipath-queues-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage requirements and their traceability links to test cases
   name: UiPath Requirements API
+  phrasing_intents:
+  - id: listRequirements
+    intent: List requirements in a test project
+    question: What business or technical requirements are defined in a test project?
+  - id: createRequirement
+    intent: Create a requirement in a test project
+    question: How do I add a new requirement to a test project?
+  phrasing_ops: 2
   slug: uipath-requirements-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage software robots registered with Orchestrator
   name: UiPath Robots API
+  phrasing_intents:
+  - id: listRobots
+    intent: List software robots
+    question: Which robots are registered in Orchestrator?
+  phrasing_ops: 1
   slug: uipath-robots-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage roles and their associated permissions
   name: UiPath Roles API
+  phrasing_intents:
+  - id: listRoles
+    intent: List roles in Orchestrator
+    question: Which roles are defined in Orchestrator?
+  phrasing_ops: 1
   slug: uipath-roles-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage time-based and recurring triggers for automation processes
   name: UiPath Schedules API
+  phrasing_intents:
+  - id: listSchedules
+    intent: List process schedules
+    question: Which processes are scheduled to run on my robots?
+  phrasing_ops: 1
   slug: uipath-schedules-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage cloud storage buckets for storing automation artifacts
   name: UiPath StorageBuckets API
+  phrasing_intents:
+  - id: listStorageBuckets
+    intent: List storage buckets
+    question: Which storage buckets are defined in my current folder?
+  phrasing_ops: 1
   slug: uipath-storagebuckets-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage users and their roles within Automation Hub
   name: UiPath Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List Automation Hub users
+    question: Which users are registered in Automation Hub?
+  - id: addUser
+    intent: Add an existing user to Automation Hub
+    question: How do I let an existing identity directory user collaborate in Automation Hub?
+  - id: editUser
+    intent: Change an Automation Hub user's role or status
+    question: Can I deactivate an Automation Hub user?
+  - id: listRoles
+    intent: List roles available in Automation Hub
+    question: What roles can I assign to Automation Hub users?
+  - id: getOdataUsers
+    intent: List Orchestrator users with OData
+    question: Can I filter Orchestrator users by state with OData?
+  - id: getUser
+    intent: Get an Automation Cloud user by ID
+    question: What are the authentication settings of a specific Automation Cloud user?
+  - id: deleteUser
+    intent: Delete an Automation Cloud user account
+    question: Can I permanently remove a user from Automation Cloud?
+  - id: createUser
+    intent: Create a user account in an organization
+    question: How do I invite a new user to my organization?
+  phrasing_ops: 8
   slug: uipath-users-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Validate and correct digitization, classification, and extraction results
   name: UiPath Validation API
+  phrasing_intents:
+  - id: validateDocumentAsync
+    intent: Validate digitized document results
+    question: How do I check the accuracy of extracted document results?
+  phrasing_ops: 1
   slug: uipath-validation-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage webhook subscriptions for Orchestrator event notifications
   name: UiPath Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are configured in Orchestrator?
+  - id: createWebhook
+    intent: Create a webhook subscription
+    question: How do I get Orchestrator to send job or queue events to my endpoint?
+  - id: deleteWebhook
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from sending notifications?
+  - id: getWebhookEventTypes
+    intent: List webhook event types
+    question: What event types can I subscribe to for webhooks?
+  phrasing_ops: 4
   slug: uipath-webhooks-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Retrieve and download organization and tenant audit event logs
   name: UiPath Audit Logs API
+  phrasing_intents:
+  - id: getOrganizationAuditSources
+    intent: List audit event sources for an org
+    question: Which services generate audit events for my organization?
+  - id: queryOrganizationAuditEvents
+    intent: Search an organization's audit events
+    question: Who logged in to my organization recently?
+  - id: queryTenantAuditEvents
+    intent: Search a tenant's audit events
+    question: What actions were taken in a specific tenant?
+  phrasing_ops: 3
   slug: uipath-audit-logs-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage test cases and their definitions
   name: UiPath Test Cases API
+  phrasing_intents:
+  - id: listTestCases
+    intent: List test cases in a project
+    question: What test cases are defined in my test project?
+  - id: createTestCase
+    intent: Create a test case in a project
+    question: How do I add a new test case to a test project?
+  - id: getTestCase
+    intent: Get a test case by ID
+    question: How do I view the steps and preconditions of one test case?
+  phrasing_ops: 3
   slug: uipath-test-cases-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Retrieve test execution results and logs
   name: UiPath Test Executions API
+  phrasing_intents:
+  - id: listTestExecutions
+    intent: List test execution results in a project
+    question: What was the pass or fail result of each test set run in a project?
+  phrasing_ops: 1
   slug: uipath-test-executions-api
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
   description: Manage test sets that group test cases for execution
   name: UiPath Test Sets API
+  phrasing_intents:
+  - id: listTestSets
+    intent: List test sets in a test project
+    question: Which test sets are in my test project?
+  - id: createTestSet
+    intent: Create a test set in a test project
+    question: How do I group test cases into a test set?
+  phrasing_ops: 2
   slug: uipath-test-sets-api
 arazzos:
 - description: Resolve an existing queue, add a transaction item, and read back its status.
@@ -266,7 +581,7 @@ arazzos:
 - description: Query an entity by a key field and update the match or create a new record.
   name: UiPath Upsert a Data Service Entity Record
   slug: uipath-upsert-entity-record-workflow
-artifact_total: 442
+artifact_total: 465
 asyncapis:
 - description: The UiPath Orchestrator webhook system delivers real-time event notifications to registered HTTP endpoints when automation events occur within the platform. Webhooks cover events for jobs, robots, que
   name: UiPath Orchestrator Webhook Events
@@ -422,7 +737,7 @@ common:
   url: finops/uipath-finops.yml
 - group: other
   href: https://artifacts.apis.io/uipath/capabilities/uipath-capability-edges.yml
-  title: ''
+  title: UiPath Business Capability Map
   type: CapabilityMap
   url: capabilities/uipath-capability-edges.yml
 - group: agent
@@ -456,92 +771,92 @@ common:
   url: https://www.postman.com/kinlaneapi/uipath/overview
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-add-and-track-queue-item-workflow.yml
-  title: ''
+  title: UiPath Add and Track a Queue Item
   type: Arazzo
   url: arazzo/uipath-add-and-track-queue-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-asset-lifecycle-workflow.yml
-  title: ''
+  title: UiPath Asset Lifecycle
   type: Arazzo
   url: arazzo/uipath-asset-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-bootstrap-test-project-workflow.yml
-  title: ''
+  title: UiPath Bootstrap a Test Project
   type: Arazzo
   url: arazzo/uipath-bootstrap-test-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-cleanup-webhook-workflow.yml
-  title: ''
+  title: UiPath Find and Remove a Webhook
   type: Arazzo
   url: arazzo/uipath-cleanup-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-digitize-classify-extract-workflow.yml
-  title: ''
+  title: UiPath Digitize, Classify, and Extract a Document
   type: Arazzo
   url: arazzo/uipath-digitize-classify-extract-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-discover-and-extract-document-workflow.yml
-  title: ''
+  title: UiPath Discover Extractors and Extract a Document
   type: Arazzo
   url: arazzo/uipath-discover-and-extract-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-entity-record-lifecycle-workflow.yml
-  title: ''
+  title: UiPath Data Service Entity Record Lifecycle
   type: Arazzo
   url: arazzo/uipath-entity-record-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-fleet-readiness-audit-workflow.yml
-  title: ''
+  title: UiPath Fleet Readiness Audit
   type: Arazzo
   url: arazzo/uipath-fleet-readiness-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-provision-credential-asset-workflow.yml
-  title: ''
+  title: UiPath Provision a Credential Asset
   type: Arazzo
   url: arazzo/uipath-provision-credential-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-provision-queue-and-add-item-workflow.yml
-  title: ''
+  title: UiPath Provision a Queue and Add an Item
   type: Arazzo
   url: arazzo/uipath-provision-queue-and-add-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-register-job-webhook-workflow.yml
-  title: ''
+  title: UiPath Register a Job Event Webhook
   type: Arazzo
   url: arazzo/uipath-register-job-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-requirement-traceability-workflow.yml
-  title: ''
+  title: UiPath Establish Requirement Traceability
   type: Arazzo
   url: arazzo/uipath-requirement-traceability-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-resolve-folder-start-job-workflow.yml
-  title: ''
+  title: UiPath Resolve Folder and Start a Job
   type: Arazzo
   url: arazzo/uipath-resolve-folder-start-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-rotate-asset-value-workflow.yml
-  title: ''
+  title: UiPath Rotate an Asset Value
   type: Arazzo
   url: arazzo/uipath-rotate-asset-value-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-start-and-monitor-job-workflow.yml
-  title: ''
+  title: UiPath Start and Monitor a Job
   type: Arazzo
   url: arazzo/uipath-start-and-monitor-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-stop-running-job-workflow.yml
-  title: ''
+  title: UiPath Find and Stop a Running Job
   type: Arazzo
   url: arazzo/uipath-stop-running-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-trigger-scheduled-process-now-workflow.yml
-  title: ''
+  title: UiPath Trigger a Scheduled Process On Demand
   type: Arazzo
   url: arazzo/uipath-trigger-scheduled-process-now-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-upsert-entity-record-workflow.yml
-  title: ''
+  title: UiPath Upsert a Data Service Entity Record
   type: Arazzo
   url: arazzo/uipath-upsert-entity-record-workflow.yml
 - group: company
@@ -651,17 +966,51 @@ common:
   type: Vocabulary
   url: vocabulary/uipath-vocabulary.yaml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/UiPath/uipath-mcp-python
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/UiPath/skills
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.uipath.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/uipath/terms/uipath-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uipath-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uipath/privacy/uipath-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uipath-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/uipath/coder_eval
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/uipath/skills-library
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/uipath/uipath-python
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/uipath/uipath-typescript
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/uipath/uipath-dev-python
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/uipath/uipath-langchain-python
 created: '2025-01-01'
 description: UiPath is an enterprise automation platform offering robotic process automation (RPA), AI-powered automation, and agentic automation capabilities. The platform includes Orchestrator for managing robots and automation jobs, Studio for developing automation workflows, Document Understanding for intelligent document processing, Data Service for structured data storage, Automation Hub for pipeline management and governance, Test Manager for automated testing, and Platform Management for organization and tenant administration. UiPath provides Python SDKs, REST APIs, and a rich integration ecosystem supporting enterprise automation at scale.
 examples:
@@ -942,10 +1291,10 @@ examples:
   name: Test Manager Test Set List Response Example
   slug: test-manager-test-set-list-response-example
 - key_count: 0
-  name: Uipath Document Understanding Example
+  name: UiPath Document Understanding Example
   slug: uipath-document-understanding-example
 - key_count: 3
-  name: Uipath Orchestrator Example
+  name: UiPath Orchestrator Example
   slug: uipath-orchestrator-example
 features:
 - description: Automate repetitive tasks across any application using software robots with no-code, low-code, and coded automation options.
@@ -967,7 +1316,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Uipath Finops
+  name: UiPath Finops
   primary_unit: 2,500 vus
   service_category: ''
   slug: uipath-finops
@@ -1263,12 +1612,63 @@ json_schemas:
 - name: TestSet
   property_count: 5
   slug: test-manager-test-set
+- name: CreateUserCommand
+  property_count: 15
+  slug: uipath-create-user-command
 - name: UiPath Document Understanding Entities
   property_count: 0
   slug: uipath-document-understanding
+- name: GroupDto
+  property_count: 7
+  slug: uipath-group-dto
+- name: JobDto
+  property_count: 58
+  slug: uipath-job-dto
 - name: UiPath Orchestrator Entities
   property_count: 3
   slug: uipath-orchestrator
+- name: ProcessScheduleDto
+  property_count: 50
+  slug: uipath-process-schedule-dto
+- name: QueueItemDto
+  property_count: 45
+  slug: uipath-queue-item-dto
+- name: RobotAccountDto
+  property_count: 6
+  slug: uipath-robot-account-dto
+- name: RobotDto
+  property_count: 25
+  slug: uipath-robot-dto
+- name: TaskFormDto
+  property_count: 38
+  slug: uipath-task-form-dto
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Discovery.GetClassifierDetailsResponse
+  property_count: 11
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-discovery-get-classifier-details-response
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Discovery.GetDocumentTypeDetailsResponse
+  property_count: 8
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-discovery-get-document-type-details-response
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Discovery.GetExtractorDetailsResponse
+  property_count: 14
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-discovery-get-extractor-details-response
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Discovery.GetProjectDetailsResponse
+  property_count: 10
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-discovery-get-project-details-response
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Validation.StartClassificationValidationTaskRequest
+  property_count: 9
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-validation-start-classification-validation-task-request
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Validation.StartExtractionValidationTaskRequest
+  property_count: 11
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-validation-start-extraction-validation-task-request
+- name: UpdateRobotAccountCommand
+  property_count: 4
+  slug: uipath-update-robot-account-command
+- name: UpdateUserCommand
+  property_count: 12
+  slug: uipath-update-user-command
+- name: UserDto
+  property_count: 44
+  slug: uipath-user-dto
 json_structures:
 - name: Automation Hub Add User Request Structure
   property_count: 2
@@ -1546,10 +1946,10 @@ json_structures:
 - name: Test Manager Test Set Structure
   property_count: 5
   slug: test-manager-test-set-structure
-- name: Uipath Document Understanding Structure
+- name: UiPath Document Understanding Structure
   property_count: 0
   slug: uipath-document-understanding-structure
-- name: Uipath Orchestrator Structure
+- name: UiPath Orchestrator Structure
   property_count: 3
   slug: uipath-orchestrator-structure
 jsonld:
@@ -1594,24 +1994,24 @@ modified: '2026-05-19'
 name: UiPath
 nav: Providers
 network: true
-overview: 'UiPath publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, AppInventory API, Assets API, and 29 more. Tagged areas include Automation, RPA, Artificial Intelligence, Document Processing, and Enterprise Automation.
+overview: 'UiPath publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Alerts API, AppInventory API, Assets API, and 29 more. Tagged areas include Automation, RPA, Artificial Intelligence, Document Processing, and Enterprise Automation.
 
 
-  The UiPath catalog on APIs.io includes 1 event-driven AsyncAPI specification, 8 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The UiPath catalog on APIs.io includes 1 event-driven AsyncAPI specification, 8 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  UiPath''s developer surface includes authentication, documentation, developer portal, engineering blog, pricing, support, academy / training, and 50 more developer resources.'
+  UiPath''s developer surface includes authentication, documentation, developer portal, engineering blog, pricing, support, academy / training, and 58 more developer resources.'
 plans:
-- name: Uipath Plans Pricing
+- name: UiPath Plans Pricing
   plan_count: 10
   slug: uipath-plans-pricing
-- name: Uipath Price Estimates
+- name: UiPath Price Estimates
   plan_count: 0
   slug: uipath-price-estimates
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Uipath Rate Limits
+  name: UiPath Rate Limits
   slug: uipath-rate-limits
 rules:
 - authorship: generated
@@ -1638,6 +2038,18 @@ rules:
     warn: 4
   slug: uipath-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: UiPath API Rules
+  rule_count: 71
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 6
+    warn: 26
+  slug: uipath-rules
+- authorship: generated
   effective_rule_count: 86
   extends:
   - spectral:oas
@@ -1649,109 +2061,146 @@ rules:
     info: 6
     warn: 24
   slug: uipath-spectral-rules
+scopes:
+- name: UiPath Scopes
+  scope_count: 13
+  slug: uipath-scopes
+  summary_line: 13 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 72.9
+  composite: 72.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.3
+      facet: regulatory
+      mean: 15.1
+      score: 43.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 65.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.64
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 49
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.3
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 78.8
-    developer_ergonomics: 55.2
-    discoverability: 76.7
-    operational_transparency: 36.8
+    access_clarity: 83.0
+    contract_governance: 45.5
+    contract_quality: 80.0
+    developer_ergonomics: 51.7
+    discoverability: 86.7
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.9
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 32
+      total: 35
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/uipath/uipath-2026-06-20T200001.png
 security:
 - kind: authentication
-  name: Uipath Authentication
+  name: UiPath Authentication
   slug: uipath-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Uipath Domain Security
+  name: UiPath Domain Security
   slug: uipath-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Uipath Vulnerability Disclosure
+  name: UiPath Vulnerability Disclosure
   slug: uipath-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Uipath Trust Center
+  name: UiPath Trust Center
   slug: uipath-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA
-skill_count: 20
+skill_count: 40
 skills:
+- name: uipath-admin
+  slug: uipath-admin-2
 - name: uipath-admin
   slug: uipath-admin
 - name: uipath-agents
+  slug: uipath-agents-2
+- name: uipath-agents
   slug: uipath-agents
+- name: uipath-api-workflow
+  slug: uipath-api-workflow-2
 - name: uipath-api-workflow
   slug: uipath-api-workflow
 - name: uipath-coded-apps
+  slug: uipath-coded-apps-2
+- name: uipath-coded-apps
   slug: uipath-coded-apps
+- name: uipath-data-fabric
+  slug: uipath-data-fabric-2
 - name: uipath-data-fabric
   slug: uipath-data-fabric
 - name: uipath-feedback
+  slug: uipath-feedback-2
+- name: uipath-feedback
   slug: uipath-feedback
+- name: uipath-governance
+  slug: uipath-governance-2
 - name: uipath-governance
   slug: uipath-governance
 - name: uipath-human-in-the-loop
+  slug: uipath-human-in-the-loop-2
+- name: uipath-human-in-the-loop
   slug: uipath-human-in-the-loop
+- name: uipath-ixp
+  slug: uipath-ixp-2
 - name: uipath-ixp
   slug: uipath-ixp
 - name: uipath-maestro-bpmn
+  slug: uipath-maestro-bpmn-2
+- name: uipath-maestro-bpmn
   slug: uipath-maestro-bpmn
+- name: uipath-maestro-case
+  slug: uipath-maestro-case-2
 - name: uipath-maestro-case
   slug: uipath-maestro-case
 - name: uipath-maestro-flow
+  slug: uipath-maestro-flow-2
+- name: uipath-maestro-flow
   slug: uipath-maestro-flow
-- name: uipath-planner
-  slug: uipath-planner
-- name: uipath-platform
-  slug: uipath-platform
-- name: uipath-review
-  slug: uipath-review
-- name: uipath-rpa
-  slug: uipath-rpa
-- name: uipath-solution
-  slug: uipath-solution
-- name: uipath-tasks
-  slug: uipath-tasks
-- name: uipath-test
-  slug: uipath-test
-- name: uipath-troubleshoot
-  slug: uipath-troubleshoot
 slug: uipath
 solutions:
 - description: Entry-level cloud automation for individuals and small teams with basic RPA and limited scale.

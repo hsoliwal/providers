@@ -16,34 +16,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 53.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Crunchbase Data Agentic Access
+  name: Crunchbase Agentic Access
   operation_count: 109
   slug: crunchbase-data-agentic-access
   summary_line: 109 operations
@@ -56,26 +68,102 @@ apis:
   baseurl_source: declared
   description: The Autocomplete API from Crunchbase — 1 operation(s) for autocomplete.
   name: Crunchbase Autocomplete API
+  phrasing_intents:
+  - id: autocompletes
+    intent: Autocomplete company or person identifiers
+    question: How do I suggest company or person identifiers as a user types?
+  phrasing_ops: 1
   slug: crunchbase-data-autocomplete-api
 - baseURL: https://api.crunchbase.com/v4/data
   baseurl_source: declared
   description: The Deleted Entities API from Crunchbase — 2 operation(s) for deleted entities.
   name: Crunchbase Deleted Entities API
+  phrasing_intents:
+  - id: getDeletedEntities
+    intent: List entities deleted from the data
+    question: Which companies or people were deleted from Crunchbase data?
+  - id: getDeletedEntitiesForCollection
+    intent: List deleted entities in one collection
+    question: What was deleted from the acquisitions collection?
+  phrasing_ops: 2
   slug: crunchbase-data-deleted-entities-api
 - baseURL: https://api.crunchbase.com/v4/data
   baseurl_source: declared
   description: The Entity API from Crunchbase — 60 operation(s) for entity.
   name: Crunchbase Entity API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Look up an organization
+    question: How do I get the Crunchbase profile of a company?
+  - id: getOrganizationCard
+    intent: Get one card of an organization
+    question: How do I see the investors in a company?
+  - id: getPerson
+    intent: Look up a person
+    question: How do I get a person's Crunchbase profile?
+  - id: getPersonCard
+    intent: Get a card on a person
+    question: What degrees did a founder earn, by person?
+  - id: getFundingRound
+    intent: Look up a funding round
+    question: How do I get the details of a funding round?
+  - id: getFundingRoundCard
+    intent: Get a card on a funding round
+    question: Who invested in a particular funding round?
+  - id: getAcquisition
+    intent: Look up an acquisition
+    question: How do I get the details of an acquisition?
+  - id: getAcquisitionCard
+    intent: Get a card on an acquisition
+    question: Which acquirer bought an organization?
+  phrasing_ops: 60
   slug: crunchbase-data-entity-api
 - baseURL: https://api.crunchbase.com/v4/data
   baseurl_source: declared
   description: The Metadata API from Crunchbase — 3 operation(s) for metadata.
   name: Crunchbase Metadata API
+  phrasing_intents:
+  - id: getOpenApiSpecYaml
+    intent: Download the OpenAPI spec as YAML
+    question: Where can I get the OpenAPI spec for the Crunchbase data catalog in YAML?
+  - id: getOpenApiSpecJson
+    intent: Download the OpenAPI spec as JSON
+    question: Where can I get the OpenAPI spec for the Crunchbase data catalog in JSON?
+  - id: getFieldsMetadata
+    intent: List field metadata for collections
+    question: What fields exist in the Crunchbase data collections?
+  phrasing_ops: 3
   slug: crunchbase-data-metadata-api
 - baseURL: https://api.crunchbase.com/v4/data
   baseurl_source: declared
   description: The Search API from Crunchbase — 43 operation(s) for search.
   name: Crunchbase Search API
+  phrasing_intents:
+  - id: searchOrganizations
+    intent: Search organizations
+    question: How do I find companies in a particular industry or location?
+  - id: searchPeople
+    intent: Search people
+    question: How do I find executives or employees at a company?
+  - id: searchFundingRounds
+    intent: Search funding rounds
+    question: How do I find funding rounds for a company?
+  - id: searchAcquisitions
+    intent: Search acquisitions
+    question: How do I find companies that were acquired?
+  - id: searchInvestments
+    intent: Search investments
+    question: How do I find venture investments in a company?
+  - id: searchEvents
+    intent: Search events
+    question: How do I find press events or conferences a company attended?
+  - id: searchPressReferences
+    intent: Search press references
+    question: How do I find news articles about a company?
+  - id: searchFunds
+    intent: Search venture funds
+    question: How do I find venture capital funds that invest in a sector?
+  phrasing_ops: 43
   slug: crunchbase-data-search-api
 artifact_total: 25
 collections:
@@ -97,7 +185,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/crunchbase-data/capabilities/crunchbase-data-capability-edges.yml
-  title: ''
+  title: Crunchbase Business Capability Map
   type: CapabilityMap
   url: capabilities/crunchbase-data-capability-edges.yml
 - group: other
@@ -301,16 +389,41 @@ common:
   type: FinOps
   url: finops/crunchbase-data-finops.yml
 - group: company
-  title: ''
+  title: Crunchbase Blog
   type: Blog
   url: https://www.crunchbase.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/crunchbase-data/terms/crunchbase-data-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crunchbase-data-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crunchbase-data/privacy/crunchbase-data-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crunchbase-data-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crunchbase-data/eligibility/crunchbase-data-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crunchbase-data-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crunchbase-data/ai-preferences/crunchbase-data-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crunchbase-data-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crunchbase-data/data-license/crunchbase-data-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crunchbase-data-data-license.yml
 created: '2026-07-11'
 description: Crunchbase is a leading source of private and public company, funding, and investor data - firmographics, funding rounds, acquisitions, investors, people, events, and AI-generated predictions and insights across the global startup and business landscape. The Crunchbase Data API (REST v4, base https://api.crunchbase.com/v4/data) exposes this graph programmatically through Entity Lookup, Search, Autocomplete, and Deleted Entities across 43 entity collections, and is published as six package-scoped OpenAPI 3.0.1 documents - Firmographic, Core Financials, Advanced Financials, Insights, Predictions, and Predictions & Insights - discoverable through an RFC 9727 api-catalog at data.crunchbase.com. Crunchbase also ships a first-party remote MCP server at mcp.crunchbase.com over Streamable HTTP with fourteen documented tools, authenticated with OAuth 2.1 + PKCE and sold as per-user MCP seats. The REST API is read-only and authenticated with a single account-level API key (user_key query
   parameter or X-cb-user-key header); which of the six packages that key is provisioned against determines which operations it can call. Access is subscription-gated with no published pricing - the full API requires a Crunchbase Enterprise or Applications licence, with a reduced Basic API for Crunchbase Basic plan holders.
 finops:
 - has_sources: true
   method: derived
-  name: Crunchbase Data Finops
+  name: Crunchbase Finops
   primary_unit: ''
   service_category: ''
   slug: crunchbase-data-finops
@@ -331,15 +444,15 @@ overview: 'Crunchbase publishes 6 API contracts indexed on the [APIs.io](https:/
   The Crunchbase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Crunchbase''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 38 more developer resources.'
+  Crunchbase''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 43 more developer resources.'
 plans:
-- name: Crunchbase Data Plans Pricing
+- name: Crunchbase Plans Pricing
   plan_count: 8
   slug: crunchbase-data-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 5
-  name: Crunchbase Data Rate Limits
+  name: Crunchbase Rate Limits
   slug: crunchbase-data-rate-limits
 rules:
 - authorship: generated
@@ -355,37 +468,54 @@ rules:
     warn: 7
   slug: crunchbase-data-rules
 scopes:
-- name: Crunchbase Data Scopes
+- name: Crunchbase Scopes
   scope_count: 2
   slug: crunchbase-data-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.9
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 24.3
-    developer_ergonomics: 58.9
+    contract_quality: 52.9
+    developer_ergonomics: 57.6
     discoverability: 80.0
-    operational_transparency: 60.5
-  previous_composite: 50.0
+    operational_transparency: 57.1
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 30.0
-      total: 10
+      marker_coverage: 60.0
+      total: 5
     mcp: first-party
     skills: derived
   regulatory:
@@ -393,9 +523,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -403,27 +533,31 @@ score:
 screenshot: https://apis.io/screenshots/crunchbase-data/crunchbase-data-2026-07-25T210816.png
 security:
 - kind: authentication
-  name: Crunchbase Data Authentication
+  name: Crunchbase Authentication
   slug: crunchbase-data-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Crunchbase Data Domain Security
+  name: Crunchbase Domain Security
   slug: crunchbase-data-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Crunchbase Data Vulnerability Disclosure
+  name: Crunchbase Vulnerability Disclosure
   slug: crunchbase-data-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4
 skills:
 - name: Read Crunchbase predictions and insights safely
   slug: crunchbase-data-read-predictions-and-insights
+  url: https://artifacts.apis.io/crunchbase-data/skills/crunchbase-data-read-predictions-and-insights.md
 - name: Resolve and enrich a company with Crunchbase
   slug: crunchbase-data-resolve-and-enrich-a-company
+  url: https://artifacts.apis.io/crunchbase-data/skills/crunchbase-data-resolve-and-enrich-a-company.md
 - name: Screen recent funding rounds with Crunchbase Search
   slug: crunchbase-data-screen-funding-rounds
+  url: https://artifacts.apis.io/crunchbase-data/skills/crunchbase-data-screen-funding-rounds.md
 - name: Keep a local Crunchbase mirror reconciled
   slug: crunchbase-data-sync-and-reconcile-deletions
+  url: https://artifacts.apis.io/crunchbase-data/skills/crunchbase-data-sync-and-reconcile-deletions.md
 slug: crunchbase-data
 tags:
 - Company Data
@@ -431,7 +565,7 @@ tags:
 - Funding Data
 - Firmographics
 - B2B Data
-- investor-data
+- Investor Data
 - Reference Data
 - Private Markets
 - Predictions

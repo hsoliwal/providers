@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: The core big xyt (xyt hub) API gives trading firms and exchanges programmatic access to normalised and raw tick data and analytics across 120+ venues without in-house tick data infrastructure. Publicl
@@ -113,6 +125,11 @@ common:
   title: ''
   type: Support
   url: https://xythub.github.io/support.html
+- group: other
+  href: https://artifacts.apis.io/big-xyt/privacy/big-xyt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/big-xyt-privacy-policy.yml
 created: '2026-07-21'
 description: big xyt AG (now branded simply xyt, with big-xyt.com redirecting to xyt.one) is an independent, majority employee-owned market data analytics firm headquartered in Frankfurt am Main, Germany. It sells tick-data-driven market intelligence covering equities, ETFs, listed derivatives, FX, and fixed income across 120+ venues, processing 12bn+ messages per day with roughly ten years of history at nanosecond precision and market-by-order granularity. Products include the Liquidity Cockpit (market share and liquidity analytics), Transaction Cost Analysis against its SMART benchmark, pre-trade cost modeling, a Datashop of analysis-ready datasets and APIs, and an xyt AI natural-language query layer. Three API products are publicly named - the big xyt API, Liquidity Cockpit API, and TCA API - but their reference documentation sits behind a login at docs.big-xyt.com (HTTP 403 unauthenticated), and access is sales-gated via a book-a-demo motion with no self-serve signup, public pricing,
   or public OpenAPI.
@@ -125,13 +142,24 @@ network: true
 overview: 'big xyt is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Tick Data, Trading, and Analytics.
 
 
-  big xyt''s developer surface includes engineering blog, authentication, developer portal, documentation, support, and 9 more developer resources.'
-random_paper: 12
+  big xyt''s developer surface includes engineering blog, authentication, developer portal, documentation, support, and 10 more developer resources.'
+random_paper: 28
 score:
   band: emerging
-  composite: 17.5
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.31
+      facet: regulatory
+      mean: 20.6
+      score: 11.9
+      weight: 0.15
+    base: 19.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.4
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -139,12 +167,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 69.6
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -153,15 +181,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 17.5
+  previous_composite: 18.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -170,11 +199,11 @@ score:
 screenshot: https://apis.io/screenshots/big-xyt/big-xyt-2026-07-22T202227.png
 security:
 - kind: authentication
-  name: Big Xyt Authentication
+  name: big xyt Authentication
   slug: big-xyt-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Big Xyt Domain Security
+  name: big xyt Domain Security
   slug: big-xyt-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: big-xyt

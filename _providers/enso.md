@@ -16,78 +16,75 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 26.0
+  scored_at: '2026-12-26'
+api_count: 1
 apis:
-- baseURL: https://api.enso.finance
+- baseURL: https://api.enso.build
   baseurl_source: declared
-  description: The ccip API from Enso — 2 operation(s) for ccip.
-  name: Enso Ccip API
-  slug: enso-ccip-api
-- baseURL: https://api.enso.finance
+  description: The Account API from Enso — 1 operation(s) for account.
+  name: Enso Account API
+  slug: enso-account-api
+- baseURL: https://api.enso.build
   baseurl_source: declared
-  description: The cctp API from Enso — 3 operation(s) for cctp.
-  name: Enso Cctp API
-  slug: enso-cctp-api
-- baseURL: https://api.enso.finance
+  description: The Crosschain API from Enso — 1 operation(s) for crosschain.
+  name: Enso Crosschain API
+  slug: enso-crosschain-api
+- baseURL: https://api.enso.build
   baseurl_source: declared
-  description: The layerzero API from Enso — 4 operation(s) for layerzero.
-  name: Enso Layerzero API
-  slug: enso-layerzero-api
-- baseURL: https://api.enso.finance
+  description: The DeFi API from Enso — 3 operation(s) for defi.
+  name: Enso De Fi API
+  slug: enso-defi-api
+- baseURL: https://api.enso.build
   baseurl_source: declared
-  description: The metadata API from Enso — 8 operation(s) for metadata.
-  name: Enso Metadata API
-  slug: enso-metadata-api
-- baseURL: https://api.enso.finance
+  description: The DeFi Shortcuts API from Enso — 7 operation(s) for defi shortcuts.
+  name: Enso DeFi Shortcuts API
+  slug: enso-defi-shortcuts-api
+- baseURL: https://api.enso.build
   baseurl_source: declared
-  description: The projects API from Enso — 2 operation(s) for projects.
-  name: Enso Projects API
-  slug: enso-projects-api
-- baseURL: https://api.enso.finance
+  description: The Integration API from Enso — 10 operation(s) for integration.
+  name: Enso Integration API
+  slug: enso-integration-api
+- baseURL: https://api.enso.build
   baseurl_source: declared
-  description: The relay API from Enso — 1 operation(s) for relay.
-  name: Enso Relay API
-  slug: enso-relay-api
-- baseURL: https://api.enso.finance
-  baseurl_source: declared
-  description: The shortcuts API from Enso — 5 operation(s) for shortcuts.
-  name: Enso Shortcuts API
-  slug: enso-shortcuts-api
-- baseURL: https://api.enso.finance
-  baseurl_source: declared
-  description: The standards API from Enso — 4 operation(s) for standards.
-  name: Enso Standards API
-  slug: enso-standards-api
-- baseURL: https://api.enso.finance
-  baseurl_source: declared
-  description: The wallet API from Enso — 2 operation(s) for wallet.
-  name: Enso Wallet API
-  slug: enso-wallet-api
-artifact_total: 25
+  description: The Tokens API from Enso — 4 operation(s) for tokens.
+  name: Enso Tokens API
+  slug: enso-tokens-api
+artifact_total: 22
 collections:
 - collection_type: open
   name: Enso ccip API
@@ -117,6 +114,11 @@ collections:
   name: Enso ccip wallet API
   slug: open-enso-wallet-api
 common:
+- group: other
+  href: https://artifacts.apis.io/enso/capabilities/enso-capability-edges.yml
+  title: Enso Business Capability Map
+  type: CapabilityMap
+  url: capabilities/enso-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -240,6 +242,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/enso-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/enso/terms/enso-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/enso-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/enso/eligibility/enso-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/enso-eligibility.yml
 created: '2026-07-17'
 description: Enso is onchain infrastructure that turns DeFi product intent into signer-ready transaction data. Its Route API finds the optimal path between any two tokens or positions across 250+ protocols and multiple chains, while the Bundle API composes ordered onchain Actions (deposit, swap, borrow, bridge, flashloan, transfer and more) into a single executable transaction. Enso also exposes protocol, token, price and balance data, a Quoter for a simulate-then-validate transaction-safety model, cross-chain routing over Stargate/LayerZero, Chainlink CCIP, Relay and Circle CCTP, and prebuilt React widgets (Checkout, cross-chain route). Developers authenticate with a Bearer API key and integrate via the @ensofinance/sdk TypeScript SDK. Backed by Multicoin Capital and Techstars; 100+ apps and 1,900+ developers build on Enso.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/enso.png
@@ -248,14 +260,14 @@ modified: '2026-10-06'
 name: Enso
 nav: Providers
 network: true
-overview: 'Enso publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ccip API, Cctp API, Layerzero API, and 6 more. Tagged areas include Company, Web3, DeFi, Blockchain, and Cross-Chain.
+overview: 'Enso publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Crosschain API, De Fi API, and 3 more. Tagged areas include Company, Web3, DeFi, Blockchain, and Cross-Chain.
 
 
   The Enso catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Enso''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 20 more developer resources.'
-random_paper: 5
+  Enso''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 23 more developer resources.'
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: Enso Rate Limits
@@ -275,30 +287,53 @@ rules:
   slug: enso-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.05
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 14.9
     contract_governance: 18.2
-    contract_quality: 31.5
-    developer_ergonomics: 73.2
+    contract_quality: 58.6
+    developer_ergonomics: 62.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 39.9
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.0
   provenance:
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 44.0
-      total: 25
+      marker_coverage: 100.0
+      total: 6
     mcp: derived
     skills: derived
   regulatory:
@@ -306,9 +341,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -322,15 +357,18 @@ security:
 - kind: domain-security
   name: Enso Domain Security
   slug: enso-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Compose ordered onchain actions with the Bundle API
   slug: enso-bundle-actions
+  url: https://artifacts.apis.io/enso/skills/enso-bundle-actions.md
 - name: Quote a swap and read wallet balances
   slug: enso-quote-balances
+  url: https://artifacts.apis.io/enso/skills/enso-quote-balances.md
 - name: Swap or zap between two tokens with the Route API
   slug: enso-route-swap
+  url: https://artifacts.apis.io/enso/skills/enso-route-swap.md
 slug: enso
 tags:
 - Company

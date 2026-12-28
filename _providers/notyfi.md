@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 3
@@ -100,7 +112,7 @@ common:
   url: https://perceptronml.com/blog/
 - group: other
   href: https://artifacts.apis.io/notyfi/capabilities/notyfi-capability-edges.yml
-  title: ''
+  title: Notyfi Business Capability Map
   type: CapabilityMap
   url: capabilities/notyfi-capability-edges.yml
 - group: company
@@ -217,14 +229,14 @@ modified: '2026-10-06'
 name: Notyfi
 nav: Providers
 network: true
-overview: 'Notyfi publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Billing API, Keys API, and 2 more. Tagged areas include Company, Notification, Monitoring, Webhook, and Real-Time.
+overview: 'Notyfi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Billing API, Keys API, and 2 more. Tagged areas include Company, Notification, Monitoring, Webhook, and Real-Time.
 
 
   The Notyfi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Notyfi''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, authentication, and 18 more developer resources.'
-random_paper: 17
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -240,9 +252,26 @@ rules:
   slug: notyfi-rules
 score:
   band: thin
-  composite: 26.8
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.01
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -252,11 +281,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 54.0
-    developer_ergonomics: 16.1
+    contract_quality: 58.2
+    developer_ergonomics: 15.7
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 26.8
+    operational_transparency: 7.1
+  previous_composite: 27.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -272,9 +301,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -288,13 +317,15 @@ security:
 - kind: domain-security
   name: Notyfi Domain Security
   slug: notyfi-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Create a Notyfi tracker and read its events
   slug: notyfi-create-tracker-and-read-events
+  url: https://artifacts.apis.io/notyfi/skills/notyfi-create-tracker-and-read-events.md
 - name: Subscribe to Notyfi tracker events over webhooks
   slug: notyfi-subscribe-webhooks
+  url: https://artifacts.apis.io/notyfi/skills/notyfi-subscribe-webhooks.md
 slug: notyfi
 tags:
 - Company

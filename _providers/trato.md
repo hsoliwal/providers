@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - baseURL: https://enterprise.api.trato.io
@@ -219,6 +231,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/trato-openapi-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/trato/terms/trato-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trato-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trato/privacy/trato-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trato-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trato/eligibility/trato-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trato-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trato/ai-preferences/trato-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trato-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trato/data-license/trato-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trato-data-license.yml
 created: '2026-07-17'
 description: TRATO is an AI-powered Contract Lifecycle Management (CLM) and electronic signature platform used by more than 180,000 users to centralize, draft, approve, sign and track contracts. It offers template-based smart drafting, automated approval routing, real-time contract tracking, and secure e-signatures, with multi-jurisdiction legal expertise across Mexico, Spain and Germany and support for Mexican NOM-151 advanced electronic signatures. TRATO exposes a JWT-authenticated REST API (Contracts, Templates, Milestones) and webhook events for programmatic contract generation and integration with CRM, document management and payment systems. Founded in 2014 in Mexico City and backed by 500 Global.
 image: https://trato.io
@@ -233,8 +270,8 @@ overview: 'Trato is listed with 5 APIs on the [APIs.io](https://apis.io/) networ
   The Trato catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Trato''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, authentication, and 22 more developer resources.'
-random_paper: 2
+  Trato''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, authentication, and 27 more developer resources.'
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -249,10 +286,27 @@ rules:
     warn: 3
   slug: trato-rules
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.78
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -260,13 +314,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 20.5
-    developer_ergonomics: 64.9
+    contract_quality: 21.8
+    developer_ergonomics: 64.5
     discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 38.9
+    operational_transparency: 31.0
+  previous_composite: 41.8
   provenance:
     conformance: derived
     contracts:
@@ -281,9 +335,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -302,6 +356,7 @@ skill_count: 1
 skills:
 - name: Create and send a TRATO contract for signature
   slug: trato-create-and-send-contract
+  url: https://artifacts.apis.io/trato/skills/trato-create-and-send-contract.md
 slug: trato
 tags:
 - Company

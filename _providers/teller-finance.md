@@ -13,30 +13,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.9
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -49,7 +61,7 @@ common:
   type: IssueTracker
   url: https://github.com/teller-protocol/teller-protocol-v2/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/teller-protocol/teller-protocol-v2/blob/develop/LICENSE
 - group: company
@@ -97,6 +109,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/teller-finance-domain-security.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/teller-protocol/teller-borrow-mcp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/teller-protocol/teller-mcp
 created: '2026-07-17'
 description: Teller Finance (Teller Protocol) is a decentralized, multi-chain lending and borrowing protocol on Ethereum, Base, Arbitrum, Polygon, and BNB Chain. Borrowers take fixed-APR, time-based loans from isolated lending pools using their tokens as collateral, with no oracle-driven margin-call liquidations, through an open order-book of markets governed by the TellerV2 smart contract. The developer surface is on-chain (Solidity smart contracts) plus a GraphQL subgraph for read-side data and an embeddable Cash Advance widget (npm) that any dapp can drop into its front end - there is no hosted REST API, OAuth server, or API-key program; authentication is wallet-based. Teller was surfaced as a portfolio company of Bessemer Venture Partners and enriched here from its public developer surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/teller-finance.png
@@ -108,11 +128,27 @@ network: true
 overview: 'Teller Finance is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, DeFi, Lending, and Blockchain.
 
 
-  Teller Finance''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
-random_paper: 1
+  Teller Finance''s developer surface includes documentation, engineering blog, and 13 more developer resources.'
+random_paper: 17
 score:
   band: minimal
-  composite: 7.3
+  composite: 8.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.6
+      facet: regulatory
+      mean: 15.1
+      score: 4.4
+      weight: 0.15
+    - against: base
+      contribution: -1.11
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 11.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.42
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -125,21 +161,22 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 24.9
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 7.3
+  previous_composite: 8.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -150,7 +187,7 @@ security:
 - kind: domain-security
   name: Teller Finance Domain Security
   slug: teller-finance-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: teller-finance
 tags:
 - Company

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: A FREE API for developers to build and monetize personalized ML based chat apps
@@ -72,10 +84,21 @@ name: MessengerX.io
 nav: Providers
 network: true
 overview: MessengerX.io is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Machine Learning and Public APIs.
-random_paper: 6
+random_paper: 30
 score:
   band: minimal
-  composite: 7.3
+  composite: 6.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 15.1
+      score: 11.4
+      weight: 0.15
+    base: 7.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.47
   coverage:
     artifact_dirs: 3
     catalog_earned: 22.0
@@ -88,18 +111,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 46.4
-    operational_transparency: 10.5
-  previous_composite: 7.3
+    developer_ergonomics: 9.3
+    discoverability: 39.3
+    operational_transparency: 9.5
+  previous_composite: 6.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -108,11 +132,11 @@ score:
 screenshot: https://apis.io/screenshots/messengerx-io/messengerx-io-2026-06-20T185236.png
 security:
 - kind: domain-security
-  name: Messengerx Io Domain Security
+  name: MessengerX.io Domain Security
   slug: messengerx-io-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Messengerx Io Vulnerability Disclosure
+  name: MessengerX.io Vulnerability Disclosure
   slug: messengerx-io-vulnerability-disclosure
   summary_line: security.txt
 slug: messengerx-io

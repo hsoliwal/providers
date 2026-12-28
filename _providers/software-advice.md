@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Software Advice provides software review data, ratings, and recommendations through their platform. As a Gartner subsidiary, Software Advice aggregates user reviews and expert analysis across 300+ sof
@@ -71,55 +83,55 @@ common:
   type: DomainSecurity
   url: security/software-advice-domain-security.yml
 - group: company
-  title: ''
+  title: Software Advice Website
   type: Website
   url: https://www.softwareadvice.com/
 - group: company
-  title: ''
+  title: About Us
   type: About
   url: https://www.softwareadvice.com/about-us/
 - group: operate
-  title: ''
+  title: Contact
   type: Contact
   url: https://www.softwareadvice.com/contact/
 - group: other
-  title: ''
+  title: Vendor Listing
   type: VendorListing
   url: https://www.softwareadvice.com/vendors/
 - group: operate
-  title: ''
+  title: Vendor Listing FAQ
   type: FAQ
   url: https://www.softwareadvice.com/vendor-listing-faq/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.softwareadvice.com/legal-page/privacy/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.softwareadvice.com/general-user-terms
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.softwareadvice.com/blog/
 - group: other
-  title: ''
+  title: Software Advice on X
   type: X
   url: https://twitter.com/SoftwareAdvice
 - group: company
-  title: ''
+  title: Software Advice on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/software-advice
 - group: company
-  title: ''
+  title: Software Advice on Facebook
   type: Facebook
   url: https://www.facebook.com/softwareadvice
 - group: learn
-  title: ''
+  title: Software Advice on YouTube
   type: YouTube
   url: https://www.youtube.com/user/SoftwareAdvice
 - group: build
-  title: ''
+  title: Software Advice GitHub
   type: GitHubRepository
   url: https://github.com/api-evangelist/software-advice
 - group: design
@@ -130,6 +142,31 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/software-advice/refs/heads/main/vocabulary/software-advice-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/software-advice/terms/software-advice-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/software-advice-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/software-advice/privacy/software-advice-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/software-advice-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/software-advice/eligibility/software-advice-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/software-advice-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/software-advice/ai-preferences/software-advice-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/software-advice-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/software-advice/data-license/software-advice-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/software-advice-data-license.yml
 created: '2026-03-24'
 description: Software Advice is a free online service that helps businesses navigate the software buying process by providing software reviews, comparisons, and personalized recommendations. As a Gartner subsidiary founded in 1999, Software Advice covers over 300 software market categories with user reviews, ratings, and expert advisory services to help buyers find the best software solutions for their needs.
 examples:
@@ -169,12 +206,12 @@ overview: 'Software Advice is listed with 1 API on the [APIs.io](https://apis.io
   The Software Advice catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Software Advice''s developer surface includes FAQ, engineering blog, YouTube channel, and 17 more developer resources.'
+  Software Advice''s developer surface includes FAQ, engineering blog, YouTube channel, and 22 more developer resources.'
 plans:
 - name: Software Advice Plans Pricing
   plan_count: 3
   slug: software-advice-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Software Advice Rate Limits
@@ -192,32 +229,44 @@ rules:
     warn: 3
   slug: software-advice-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 15.1
+      score: 27.6
+      weight: 0.15
+    base: 25.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.03
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 56.2
+    artifact_dirs: 18
+    catalog_earned: 51.7
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.9
+    catalog_gap: 63.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 23.5
-    contract_quality: 17.9
-    developer_ergonomics: 11.9
-    discoverability: 51.8
-    operational_transparency: 23.7
-  previous_composite: 25.1
+    access_clarity: 38.3
+    contract_governance: 9.8
+    contract_quality: 21.3
+    developer_ergonomics: 11.6
+    discoverability: 58.9
+    operational_transparency: 21.4
+  previous_composite: 27.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

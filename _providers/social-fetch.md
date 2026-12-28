@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Freemium · Self-serve signup
   onboarding: self-serve
   pricing: freemium
   public: false
@@ -14,201 +14,224 @@ access_model:
   - scopes
   - rate-limits
   - security
-  trial: true
+  trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: three_quarters
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
-    idempotency: false
+    event_surface_described: verified
+    idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 57.1
-  scored_at: '2026-11-06'
+  score: 69.7
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 30
+  human_in_the_loop: 3
+  name: Social Fetch Agentic Access
+  operation_count: 1232
+  slug: social-fetch-agentic-access
+  summary_line: 1232 operations · 30 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.socialfetch.dev
   baseurl_source: declared
-  description: The Amazon API from Social Fetch — 1 operation(s) for amazon.
-  name: Social Fetch Amazon API
-  slug: social-fetch-amazon-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Apple Music API from Social Fetch — 4 operation(s) for apple music.
-  name: Social Fetch Apple Music API
-  slug: social-fetch-apple-music-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Auth API from Social Fetch — 2 operation(s) for auth.
-  name: Social Fetch Auth API
-  slug: social-fetch-auth-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Bluesky API from Social Fetch — 3 operation(s) for bluesky.
-  name: Social Fetch Bluesky API
-  slug: social-fetch-bluesky-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Facebook API from Social Fetch — 21 operation(s) for facebook.
-  name: Social Fetch Facebook API
-  slug: social-fetch-facebook-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The GitHub API from Social Fetch — 10 operation(s) for github.
-  name: Social Fetch Git Hub API
-  slug: social-fetch-github-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Google API from Social Fetch — 3 operation(s) for google.
-  name: Social Fetch Google API
-  slug: social-fetch-google-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Hacker News API from Social Fetch — 13 operation(s) for hacker news.
-  name: Social Fetch Hacker News API
-  slug: social-fetch-hacker-news-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Instagram API from Social Fetch — 20 operation(s) for instagram.
-  name: Social Fetch Instagram API
-  slug: social-fetch-instagram-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Linktree API from Social Fetch — 1 operation(s) for linktree.
-  name: Social Fetch Linktree API
-  slug: social-fetch-linktree-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Monitors API from Social Fetch — 12 operation(s) for monitors.
-  name: Social Fetch Monitors API
-  slug: social-fetch-monitors-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Pinterest API from Social Fetch — 4 operation(s) for pinterest.
-  name: Social Fetch Pinterest API
-  slug: social-fetch-pinterest-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Reddit API from Social Fetch — 7 operation(s) for reddit.
-  name: Social Fetch Reddit API
-  slug: social-fetch-reddit-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Rumble API from Social Fetch — 5 operation(s) for rumble.
-  name: Social Fetch Rumble API
-  slug: social-fetch-rumble-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The SoundCloud API from Social Fetch — 3 operation(s) for soundcloud.
-  name: Social Fetch Sound Cloud API
-  slug: social-fetch-soundcloud-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Spotify API from Social Fetch — 3 operation(s) for spotify.
-  name: Social Fetch Spotify API
-  slug: social-fetch-spotify-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The System API from Social Fetch — 2 operation(s) for system.
-  name: Social Fetch System API
-  slug: social-fetch-system-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Telegram API from Social Fetch — 3 operation(s) for telegram.
-  name: Social Fetch Telegram API
-  slug: social-fetch-telegram-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Threads API from Social Fetch — 5 operation(s) for threads.
-  name: Social Fetch Threads API
-  slug: social-fetch-threads-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The TikTok API from Social Fetch — 29 operation(s) for tiktok.
-  name: Social Fetch Tik Tok API
-  slug: social-fetch-tiktok-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Twitch API from Social Fetch — 4 operation(s) for twitch.
-  name: Social Fetch Twitch API
-  slug: social-fetch-twitch-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Twitter API from Social Fetch — 9 operation(s) for twitter.
-  name: Social Fetch Twitter API
-  slug: social-fetch-twitter-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Web API from Social Fetch — 7 operation(s) for web.
-  name: Social Fetch Web API
-  slug: social-fetch-web-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The YouTube API from Social Fetch — 13 operation(s) for youtube.
-  name: Social Fetch You Tube API
-  slug: social-fetch-youtube-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The Linked In API from Social Fetch — 13 operation(s) for linked in.
-  name: Social Fetch Linked In API
-  slug: social-fetch-linked-in-api
-- baseURL: https://api.socialfetch.dev
-  baseurl_source: declared
-  description: The truthsocial API from Social Fetch — 3 operation(s) for truthsocial.
-  name: Social Fetch Truthsocial API
-  slug: social-fetch-truthsocial-api
-artifact_total: 41
+  description: REST API that fetches public data from social platforms and the web on request and returns it in one { data, meta } envelope. It also runs Boolean queries across platforms, bulk jobs, and scheduled mo
+  name: Social Fetch API
+  slug: social-fetch-api
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Social Fetch Webhooks
   slug: social-fetch-webhooks
 common:
-- group: company
-  title: ''
-  type: BlogRSS
-  url: https://www.socialfetch.dev/blog/rss.xml
-- group: other
-  href: https://artifacts.apis.io/social-fetch/capabilities/social-fetch-capability-edges.yml
-  title: ''
-  type: CapabilityMap
-  url: capabilities/social-fetch-capability-edges.yml
 - group: agent
+  href: https://artifacts.apis.io/social-fetch/agentic-access/social-fetch-agentic-access.yml
   title: ''
-  type: MCPServer
-  url: https://api.socialfetch.dev/mcp
+  type: AgenticAccess
+  url: agentic-access/social-fetch-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/social-fetch/rate-limits/social-fetch-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/social-fetch-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/social-fetch/plans/social-fetch-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/social-fetch-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/social-fetch/rules/social-fetch-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/social-fetch-rules.yml
+- group: design
+  href: https://artifacts.apis.io/social-fetch/json-ld/social-fetch-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/social-fetch-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/social-fetch/vocabulary/social-fetch-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/social-fetch-vocabulary.yml
 - group: agent
+  href: https://artifacts.apis.io/social-fetch/skills/_index.yml
   title: ''
   type: AgentSkill
-  url: https://www.socialfetch.dev/docs/integrations/skills.mdx
-- group: company
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/social-fetch/asyncapi/social-fetch-webhooks.yml
   title: ''
-  type: Website
-  url: https://www.socialfetch.dev
+  type: Webhooks
+  url: asyncapi/social-fetch-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/social-fetch/data-model/social-fetch-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/social-fetch-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/social-fetch/cli/social-fetch-cli.yml
+  title: ''
+  type: CLI
+  url: cli/social-fetch-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/social-fetch/changelog/social-fetch-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/social-fetch-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/social-fetch/conventions/social-fetch-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/social-fetch-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/social-fetch/conventions/social-fetch-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/social-fetch-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/social-fetch/scopes/social-fetch-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/social-fetch-scopes.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://www.socialfetch.dev/docs/changelog
+- group: design
+  href: https://artifacts.apis.io/social-fetch/lifecycle/social-fetch-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/social-fetch-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/social-fetch/errors/social-fetch-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/social-fetch-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/social-fetch/conformance/social-fetch-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/social-fetch-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/social-fetch/overlays/social-fetch-openapi-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/social-fetch-openapi-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/social-fetch/llms/social-fetch-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/social-fetch-llms.txt
 - group: build
   href: https://artifacts.apis.io/social-fetch/mcp/social-fetch-tool-crosswalk.yml
   title: ''
-  type: x-ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/social-fetch-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/social-fetch/mcp/social-fetch-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/social-fetch-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/social-fetch/well-known/social-fetch-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/social-fetch-security.txt
+- group: agent
+  href: https://artifacts.apis.io/social-fetch/well-known/social-fetch-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/social-fetch-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/social-fetch/hosts/social-fetch-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/social-fetch-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/social-fetch/integrations/social-fetch-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/social-fetch-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/social-fetch/vendors/social-fetch-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/social-fetch-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/social-fetch/packages/social-fetch-packages.yml
+  title: ''
+  type: Packages
+  url: packages/social-fetch-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.socialfetch.dev/security
+- group: build
+  title: ''
+  type: SDKs
+  url: https://www.npmjs.com/package/@socialfetch/sdk
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.socialfetch.dev/team
+- group: auth
+  href: https://artifacts.apis.io/social-fetch/authentication/social-fetch-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/social-fetch-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/social-fetch/security/social-fetch-trust-center.yml
   title: ''
@@ -224,116 +247,30 @@ common:
   title: ''
   type: DomainSecurity
   url: security/social-fetch-domain-security.yml
-- group: auth
-  href: https://artifacts.apis.io/social-fetch/authentication/social-fetch-authentication.yml
+- group: company
   title: ''
-  type: Authentication
-  url: authentication/social-fetch-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/social-fetch/security/social-fetch-vulnerability-disclosure.yml
+  type: Website
+  url: https://www.socialfetch.dev
+- group: docs
   title: ''
-  type: Security
-  url: security/social-fetch-vulnerability-disclosure.yml
-- group: agent
-  href: https://artifacts.apis.io/social-fetch/well-known/social-fetch-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/social-fetch-well-known.yml
-- group: auth
-  href: https://artifacts.apis.io/social-fetch/well-known/social-fetch-well-known.yml
-  title: ''
-  type: SecurityTxt
-  url: well-known/social-fetch-well-known.yml
-- group: agent
-  href: https://artifacts.apis.io/social-fetch/llms/social-fetch-llms.yml
-  title: ''
-  type: LLMsTxt
-  url: llms/social-fetch-llms.yml
-- group: build
-  href: https://artifacts.apis.io/social-fetch/packages/social-fetch-packages.yml
-  title: ''
-  type: Packages
-  url: packages/social-fetch-packages.yml
-- group: build
-  href: https://artifacts.apis.io/social-fetch/packages/social-fetch-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/social-fetch-packages.yml
-- group: design
-  href: https://artifacts.apis.io/social-fetch/conformance/social-fetch-conformance.yml
-  title: ''
-  type: Conformance
-  url: conformance/social-fetch-conformance.yml
-- group: design
-  href: https://artifacts.apis.io/social-fetch/errors/social-fetch-problem-types.yml
-  title: ''
-  type: ErrorCatalog
-  url: errors/social-fetch-problem-types.yml
-- group: design
-  href: https://artifacts.apis.io/social-fetch/lifecycle/social-fetch-lifecycle.yml
-  title: ''
-  type: Lifecycle
-  url: lifecycle/social-fetch-lifecycle.yml
-- group: auth
-  href: https://artifacts.apis.io/social-fetch/scopes/social-fetch-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/social-fetch-scopes.yml
-- group: design
-  href: https://artifacts.apis.io/social-fetch/conventions/social-fetch-conventions.yml
-  title: ''
-  type: Conventions
-  url: conventions/social-fetch-conventions.yml
-- group: commercial
-  href: https://artifacts.apis.io/social-fetch/plans/social-fetch-plans-pricing.yml
-  title: ''
-  type: Plans
-  url: plans/social-fetch-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/social-fetch/rate-limits/social-fetch-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/social-fetch-rate-limits.yml
-- group: design
-  href: https://artifacts.apis.io/social-fetch/asyncapi/social-fetch-webhooks.yml
-  title: ''
-  type: Webhooks
-  url: asyncapi/social-fetch-webhooks.yml
-- group: agent
-  href: https://artifacts.apis.io/social-fetch/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
-- group: other
-  href: https://artifacts.apis.io/social-fetch/overlays/social-fetch-openapi-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/social-fetch-openapi-overlay.yaml
-- group: agent
-  href: https://artifacts.apis.io/social-fetch/mcp/social-fetch-mcp.yml
-  title: ''
-  type: MCPServer
-  url: mcp/social-fetch-mcp.yml
+  type: Documentation
+  url: https://www.socialfetch.dev/docs
 - group: start
   title: ''
-  type: DeveloperPortal
+  type: Portal
   url: https://www.socialfetch.dev/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.socialfetch.dev/docs/api
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.socialfetch.dev/docs/quickstart
 - group: commercial
   title: ''
   type: Pricing
   url: https://www.socialfetch.dev/pricing
-- group: start
-  title: ''
-  type: SignUp
-  url: https://app.socialfetch.dev/api-keys
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.socialfetch.dev/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.socialfetch.dev/privacy
 - group: company
   title: ''
   type: Blog
@@ -342,60 +279,103 @@ common:
   title: ''
   type: Support
   url: https://www.socialfetch.dev/contact
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.socialfetch.dev/signup
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.socialfetch.dev/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.socialfetch.dev/privacy
 - group: build
   title: ''
   type: GitHubOrganization
   url: https://github.com/social-freak-ltd
-created: '2026-09-10'
-description: Hosted social-media scraper API returning structured JSON for public profiles, posts, comments, engagement metrics, transcripts, and search across ~23 platforms. Offers a REST API with public OpenAPI contract, a hosted MCP server, an llms.txt file set, published agent skills, and x402 pay-per-call payments.
-finops:
-- has_sources: true
-  method: derived
-  name: Social Fetch Finops
-  primary_unit: workspace
-  service_category: ''
-  slug: social-fetch-finops
-  template: false
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.socialfetch.dev/docs/changelog
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.socialfetch.dev
+- group: build
+  title: ''
+  type: Postman
+  url: https://www.socialfetch.dev/integrations/postman/social-fetch.postman_collection.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.socialfetch.dev/docs/integrations
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://www.socialfetch.dev/subprocessors
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://www.socialfetch.dev/privacy
+- group: operate
+  title: ''
+  type: IncidentNotification
+  url: https://www.socialfetch.dev/dpa
+- group: other
+  title: ''
+  type: ExitAssistance
+  url: https://www.socialfetch.dev/dpa
+created: '2026-12-25'
+description: Social Fetch is a hosted scraping API for public social media and web data, operated by Social Freak Ltd in the UK. One REST API returns profiles, posts, comments, followers, transcripts and search results from platforms such as TikTok, Instagram, YouTube, X, Reddit, LinkedIn and Facebook in a single JSON envelope. The data is retrieved live from third-party platforms that Social Fetch is not affiliated with, covers only what is publicly visible, and can contain personal data, so callers need their own lawful basis for using it. Access is by API key and prepaid credits, by pay-per-call x402 payments, or through a hosted MCP server.
+image: https://www.socialfetch.dev/og/home?v=d3-1141-88-8M-99.8
+json_schemas:
+- name: LinkedInV2Activity
+  property_count: 13
+  slug: social-fetch-linked-in-v2-activity
+jsonld:
+- class_count: 1
+  name: Social Fetch Context
+  property_count: 13
+  slug: social-fetch-context
 layout: provider
 mcp_servers:
-- description: ''
-  name: Social Fetch MCP Server
-  slug: mcp
-modified: '2026-10-06'
+- description: Remote MCP server at api.socialfetch.dev over streamable HTTP requiring OAuth; 47 tools listed.
+  name: Social Fetch
+  slug: social-fetch
+modified: '2026-12-25'
 name: Social Fetch
 nav: Providers
 network: true
-overview: 'Social Fetch publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amazon API, Apple Music API, Auth API, and 23 more. Tagged areas include Social Media, Web Scraping, Data Extraction, Social Listening, and Monitoring.
+overview: 'Social Fetch is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Social Media, Web Scraping, Data, Social Listening, and Creators.
 
 
-  The Social Fetch catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Social Fetch catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Social Fetch''s developer surface includes authentication, pricing, signup flow, engineering blog, support, and 30 more developer resources.'
+  Social Fetch''s developer surface includes CLI, changelog, authentication, documentation, developer portal, API reference, getting-started guide, and 48 more developer resources.'
 plans:
 - name: Social Fetch Plans Pricing
-  plan_count: 11
+  plan_count: 8
   slug: social-fetch-plans-pricing
-- name: Social Fetch Price Estimates
-  plan_count: 0
-  slug: social-fetch-price-estimates
 random_paper: 2
 rate_limits:
-- limit_count: 2
+- limit_count: 13
   name: Social Fetch Rate Limits
   slug: social-fetch-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Social Fetch API Rules
-  rule_count: 60
+  rule_count: 58
   severity_counts:
-    error: 48
+    error: 50
     hint: 0
-    info: 2
-    warn: 10
+    info: 1
+    warn: 7
   slug: social-fetch-rules
 scopes:
 - name: Social Fetch Scopes
@@ -403,51 +383,60 @@ scopes:
   slug: social-fetch-scopes
   summary_line: 5 scopes
 score:
-  band: strong
-  composite: 64.5
+  band: exemplar
+  composite: 81.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.84
+      facet: regulatory
+      mean: 15.1
+      score: 60.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 71.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.18
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 62.5
-    catalog_earned_first_party: 20.0
-    catalog_gap: 52.5
+    artifact_dirs: 30
+    catalog_earned: 80.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 34.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
-    access_clarity: 78.9
-    contract_governance: 31.8
-    contract_quality: 60.9
-    developer_ergonomics: 66.1
-    discoverability: 71.7
-    operational_transparency: 42.1
-  previous_composite: 64.5
+    access_clarity: 68.1
+    contract_governance: 35.6
+    contract_quality: 64.2
+    developer_ergonomics: 83.7
+    discoverability: 93.3
+    operational_transparency: 85.7
   provenance:
+    agentic_access: derived
     conformance: first-party
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 26
     mcp: first-party
-    skills: derived
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 60.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   upsert:
     applies: true
-    score: 0.0
-screenshot: https://apis.io/screenshots/social-fetch/social-fetch-2026-10-11T130036.png
+    score: 38.9
 security:
 - kind: authentication
   name: Social Fetch Authentication
   slug: social-fetch-authentication
-  summary_line: apiKey · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Social Fetch Domain Security
   slug: social-fetch-domain-security
@@ -460,28 +449,31 @@ security:
   name: Social Fetch Trust Center
   slug: social-fetch-trust-center
   summary_line: trust center published
-skill_count: 3
+skill_count: 4
 skills:
-- name: social-fetch-brand-monitoring
-  slug: social-fetch-brand-monitoring
-- name: social-fetch-profile-lookup
-  slug: social-fetch-profile-lookup
-- name: social-fetch-transcripts
-  slug: social-fetch-transcripts
+- name: linkedin-company-research
+  slug: linkedin-company-research
+  url: https://artifacts.apis.io/social-fetch/skills/linkedin-company-research.md
+- name: npm-package-due-diligence
+  slug: npm-package-due-diligence
+  url: https://artifacts.apis.io/social-fetch/skills/npm-package-due-diligence.md
+- name: socialfetch
+  slug: social-fetch-provider-skill
+  url: https://artifacts.apis.io/social-fetch/skills/social-fetch-provider-skill.md
+- name: yelp-review-research
+  slug: yelp-review-research
+  url: https://artifacts.apis.io/social-fetch/skills/yelp-review-research.md
 slug: social-fetch
 tags:
 - Social Media
 - Web Scraping
-- Data Extraction
+- Data
 - Social Listening
-- Monitoring
-- Structured Data
-- JSON:API
-- REST
-- MCP
-- Agent-Native
-- TypeScript SDK
+- Creators
 - Transcripts
-- ads intelligence
+- Search
+- Monitoring
+- MCP
+- x402
 website: https://www.socialfetch.dev
 ---

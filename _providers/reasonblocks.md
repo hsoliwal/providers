@@ -15,34 +15,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
-  name: Reasonblocks Agentic Access
+  name: ReasonBlocks Agentic Access
   operation_count: 47
   slug: reasonblocks-agentic-access
   summary_line: 47 operations · 22 acting
@@ -234,14 +246,14 @@ modified: '2026-07-21'
 name: ReasonBlocks
 nav: Providers
 network: true
-overview: 'ReasonBlocks publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Codebase Findings API, Health API, and 6 more. Tagged areas include Company, AI Agents, Agent Observability, LLM, and Developer Tools.
+overview: 'ReasonBlocks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Billing API, Codebase Findings API, Health API, and 6 more. Tagged areas include Company, AI Agents, Agent Observability, LLM, and Developer Tools.
 
 
   The ReasonBlocks catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   ReasonBlocks'' developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, and 17 more developer resources.'
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -258,22 +270,39 @@ rules:
 score:
   band: thin
   composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.57
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 48.6
-    developer_ergonomics: 66.1
+    contract_quality: 55.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 34.4
+    operational_transparency: 4.8
+  previous_composite: 35.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,9 +318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -299,21 +328,24 @@ score:
 screenshot: https://apis.io/screenshots/reasonblocks/reasonblocks-2026-09-02T153021.png
 security:
 - kind: authentication
-  name: Reasonblocks Authentication
+  name: ReasonBlocks Authentication
   slug: reasonblocks-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Reasonblocks Domain Security
+  name: ReasonBlocks Domain Security
   slug: reasonblocks-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Persist and recall codebase findings
   slug: reasonblocks-codebase-memory
+  url: https://artifacts.apis.io/reasonblocks/skills/reasonblocks-codebase-memory.md
 - name: Track a monitored agent run with telemetry
   slug: reasonblocks-monitor-run-telemetry
+  url: https://artifacts.apis.io/reasonblocks/skills/reasonblocks-monitor-run-telemetry.md
 - name: Retrieve steering patterns and submit a trace
   slug: reasonblocks-retrieve-and-steer
+  url: https://artifacts.apis.io/reasonblocks/skills/reasonblocks-retrieve-and-steer.md
 slug: reasonblocks
 tags:
 - Company

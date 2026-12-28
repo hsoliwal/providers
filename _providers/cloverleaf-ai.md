@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: A remote, OAuth-protected Model Context Protocol server that exposes Cloverleaf AI's government meeting intelligence to AI agents and assistants. Found by host discovery (mcp.cloverleaf.ai) rather tha
@@ -164,6 +176,31 @@ common:
   title: ''
   type: BlogRSS
   url: https://www.cloverleaf.ai/feed/
+- group: commercial
+  href: https://artifacts.apis.io/cloverleaf-ai/terms/cloverleaf-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloverleaf-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloverleaf-ai/privacy/cloverleaf-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloverleaf-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloverleaf-ai/compliance/cloverleaf-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cloverleaf-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cloverleaf-ai/eligibility/cloverleaf-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloverleaf-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloverleaf-ai/data-license/cloverleaf-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cloverleaf-ai-data-license.yml
 created: '2026-07-17'
 description: Cloverleaf AI is a business-to-government (B2G) sales intelligence platform, headquartered in Denver, Colorado, that monitors 45,000+ government organizations across federal, state, local, and education (SLED) agencies and turns 1.5 million public government meetings into pre-RFP buying signals. It analyzes committee meetings, budget discussions, and procurement activity, applies custom speech-to-text and speaker "vocal fingerprinting" (70,000+ verified speakers) to attribute officials' positions, and delivers a prioritized, territory-specific daily brief to each seller, synced to Salesforce, so government contractors reach buyers before the RFP is published. Products include the Opportunity Database and Vocal Fingerprinting. Cloverleaf AI is Techstars-backed and raised seed funding led by Jackson Square Ventures. It publishes no REST API, OpenAPI, SDK or developer portal, but it does operate a remote, OAuth-protected Model Context Protocol (MCP) server at mcp.cloverleaf.ai
   that exposes the platform to AI agents — an agent surface the company documents nowhere on its own site. The platform is otherwise delivered as a SaaS product with a Salesforce integration and a demo-request sales motion.
@@ -180,26 +217,37 @@ network: true
 overview: 'Cloverleaf AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Government, B2G, Sales Intelligence, and Public Sector.
 
 
-  Cloverleaf AI''s developer surface includes engineering blog, signup flow, getting-started guide, support, authentication, and 21 more developer resources.'
+  Cloverleaf AI''s developer surface includes engineering blog, signup flow, getting-started guide, support, authentication, and 26 more developer resources.'
 plans:
-- name: Cloverleaf Ai Plans Pricing
+- name: Cloverleaf AI Plans Pricing
   plan_count: 0
   slug: cloverleaf-ai-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 0
-  name: Cloverleaf Ai Rate Limits
+  name: Cloverleaf AI Rate Limits
   slug: cloverleaf-ai-rate-limits
 scopes:
-- name: Cloverleaf Ai Scopes
+- name: Cloverleaf AI Scopes
   scope_count: 4
   slug: cloverleaf-ai-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 26.5
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.9
+      facet: regulatory
+      mean: 13.3
+      score: 26.0
+      weight: 0.15
+    base: 26.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.12
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -207,12 +255,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -220,7 +268,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.5
+  previous_composite: 28.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -229,9 +277,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -240,15 +288,15 @@ score:
 screenshot: https://apis.io/screenshots/cloverleaf-ai/cloverleaf-ai-2026-07-25T205722.png
 security:
 - kind: authentication
-  name: Cloverleaf Ai Authentication
+  name: Cloverleaf AI Authentication
   slug: cloverleaf-ai-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Cloverleaf Ai Domain Security
+  name: Cloverleaf AI Domain Security
   slug: cloverleaf-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Cloverleaf Ai Trust Center
+  name: Cloverleaf AI Trust Center
   slug: cloverleaf-ai-trust-center
   summary_line: trust center published
 slug: cloverleaf-ai

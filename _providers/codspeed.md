@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 10
 common:
@@ -113,17 +125,17 @@ common:
   url: https://codspeed.io/changelog
 - group: operate
   href: https://artifacts.apis.io/codspeed/changelog/codspeed-changelog.yml
-  title: ''
+  title: CodSpeed Changelog (structured)
   type: ChangeLog
   url: changelog/codspeed-changelog.yml
 - group: agent
   href: https://artifacts.apis.io/codspeed/mcp/codspeed-mcp.yml
-  title: ''
+  title: CodSpeed MCP Server
   type: MCPServer
   url: mcp/codspeed-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/codspeed/skills/_index.yml
-  title: ''
+  title: CodSpeed Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: build
@@ -178,12 +190,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/codspeed-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/codspeed/terms/codspeed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/codspeed-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/codspeed/privacy/codspeed-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/codspeed-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/codspeed/compliance/codspeed-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/codspeed-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/codspeed/eligibility/codspeed-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/codspeed-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/codspeed/ai-preferences/codspeed-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/codspeed-ai-preferences.yml
 created: '2026-07-17'
 description: CodSpeed is a continuous performance testing and optimization platform that automatically detects performance regressions in pull requests and proposes autonomous optimizations. It runs benchmarks with sub-1% variance inside CI (GitHub Actions, GitLab CI, Buildkite), generates differential flamegraphs to pinpoint the exact lines that degraded, and gates PRs that fail performance standards. CodSpeed supports Rust, C++, Go, Java, Python, and Node.js via first-party harnesses (pytest-codspeed, cargo-codspeed / codspeed-rust, google_benchmark, JMH, vitest, tinybench, benchmark.js), CPU-simulation, walltime, and memory instruments, plus MongoDB database instrumentation. It ships an open-source CLI, a GitHub Action, a hosted MCP server, and packaged Agent Skills so AI coding assistants can investigate regressions and optimize code directly. CodSpeed is a Techstars-backed company.
 finops:
 - has_sources: true
   method: derived
-  name: Codspeed Finops
+  name: CodSpeed Finops
   primary_unit: user
   service_category: ''
   slug: codspeed-finops
@@ -201,20 +238,31 @@ network: true
 overview: 'CodSpeed is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Performance, Benchmarking, Continuous Integration, and Developer Tools.
 
 
-  CodSpeed''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 24 more developer resources.'
+  CodSpeed''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Codspeed Plans Pricing
+- name: CodSpeed Plans Pricing
   plan_count: 3
   slug: codspeed-plans-pricing
-- name: Codspeed Price Estimates
+- name: CodSpeed Price Estimates
   plan_count: 0
   slug: codspeed-price-estimates
-random_paper: 23
+random_paper: 39
 score:
   band: developing
-  composite: 43.4
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    base: 42.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.44
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
@@ -222,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 67.4
     discoverability: 58.3
-    operational_transparency: 28.9
-  previous_composite: 43.4
+    operational_transparency: 28.6
+  previous_composite: 44.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -238,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -249,27 +297,29 @@ score:
 screenshot: https://apis.io/screenshots/codspeed/codspeed-2026-07-25T205952.png
 security:
 - kind: authentication
-  name: Codspeed Authentication
+  name: CodSpeed Authentication
   slug: codspeed-authentication
   summary_line: oauth2/oidc/token/github-app · 4 schemes
 - kind: domain-security
-  name: Codspeed Domain Security
+  name: CodSpeed Domain Security
   slug: codspeed-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Codspeed Vulnerability Disclosure
+  name: CodSpeed Vulnerability Disclosure
   slug: codspeed-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Codspeed Trust Center
+  name: CodSpeed Trust Center
   slug: codspeed-trust-center
   summary_line: SOC 2 Type II
 skill_count: 2
 skills:
 - name: codspeed-optimize
   slug: codspeed-optimize
+  url: https://artifacts.apis.io/codspeed/skills/codspeed-optimize.md
 - name: codspeed-setup-harness
   slug: codspeed-setup-harness
+  url: https://artifacts.apis.io/codspeed/skills/codspeed-setup-harness.md
 slug: codspeed
 tags:
 - Company

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The first-party Python client library for LeapYear Core. The Client class opens an authenticated connection to a self-hosted LeapYear server and exposes administrative resources (databases, tables, co
@@ -126,8 +138,19 @@ overview: 'LeapYear is listed with 1 API on the [APIs.io](https://apis.io/) netw
   LeapYear''s developer surface includes documentation, API reference, getting-started guide, authentication, and 10 more developer resources.'
 random_paper: 11
 score:
-  band: emerging
-  composite: 16.6
+  band: minimal
+  composite: 9.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.84
+      facet: regulatory
+      mean: 15.1
+      score: 9.5
+      weight: 0.15
+    base: 10.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.85
   coverage:
     artifact_dirs: 12
     catalog_earned: 32.0
@@ -140,10 +163,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 18.6
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 16.6
+  previous_composite: 9.9
   provenance:
     conformance: derived
   regulatory:
@@ -151,9 +174,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -162,13 +185,13 @@ score:
 screenshot: https://apis.io/screenshots/leapyear/leapyear-2026-07-25T224754.png
 security:
 - kind: authentication
-  name: Leapyear Authentication
+  name: LeapYear Authentication
   slug: leapyear-authentication
   summary_line: password/public-key · 3 schemes
 - kind: domain-security
-  name: Leapyear Domain Security
+  name: LeapYear Domain Security
   slug: leapyear-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 slug: leapyear
 tags:
 - Company

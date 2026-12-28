@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.4
-  scored_at: '2026-11-06'
+  score: 65.9
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: 'The hosted MCP mesh: ninety-two endpoints under tooloracle.io (plus five on feedoracle.io / mcp.feedoracle.io) answered an anonymous tools/list on 2026-09-19/20 with 1,178 tool entries and 919 unique '
@@ -179,6 +191,7 @@ apis:
   slug: tooloracle-io-ampeloracle-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: DAP attestation (Public)
   name: FeedOracle Technologies Attestation API
   phrasing_intents:
@@ -272,6 +285,7 @@ apis:
   slug: tooloracle-io-blockchain-risk-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Business API from FeedOracle Technologies — 3 operation(s) for business.
   name: FeedOracle Technologies Business API
   phrasing_intents:
@@ -288,6 +302,7 @@ apis:
   slug: tooloracle-io-business-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: Carbon data (Key required)
   name: FeedOracle Technologies Carbon API
   phrasing_intents:
@@ -330,6 +345,7 @@ apis:
   slug: tooloracle-io-cloudoracle-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Commodities API from FeedOracle Technologies — 3 operation(s) for commodities.
   name: FeedOracle Technologies Commodities API
   phrasing_intents:
@@ -365,6 +381,7 @@ apis:
   slug: tooloracle-io-compliance-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Credit API from FeedOracle Technologies — 4 operation(s) for credit.
   name: FeedOracle Technologies Credit API
   phrasing_intents:
@@ -394,6 +411,7 @@ apis:
   slug: tooloracle-io-cross-border-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Crypto API from FeedOracle Technologies — 2 operation(s) for crypto.
   name: FeedOracle Technologies Crypto API
   phrasing_intents:
@@ -407,6 +425,7 @@ apis:
   slug: tooloracle-io-crypto-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: v3 Sustainability disclosure (Public)
   name: FeedOracle Technologies Disclosure API
   phrasing_intents:
@@ -420,6 +439,7 @@ apis:
   slug: tooloracle-io-disclosure-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: Well-known endpoints for agent discovery (ANP/A2A-compatible).
   name: FeedOracle Technologies Discovery API
   phrasing_intents:
@@ -476,6 +496,7 @@ apis:
   slug: tooloracle-io-driftoracle-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: The ECB API from FeedOracle Technologies — 7 operation(s) for ecb.
   name: FeedOracle Technologies ECB API
   phrasing_intents:
@@ -504,6 +525,7 @@ apis:
   slug: tooloracle-io-ecb-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Enterprise Trust Layer API from FeedOracle Technologies — 2 operation(s) for enterprise trust layer.
   name: FeedOracle Technologies Enterprise Trust Layer API
   phrasing_intents:
@@ -527,6 +549,7 @@ apis:
   slug: tooloracle-io-epm-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Equities API from FeedOracle Technologies — 2 operation(s) for equities.
   name: FeedOracle Technologies Equities API
   phrasing_intents:
@@ -540,6 +563,7 @@ apis:
   slug: tooloracle-io-equities-api
 - baseURL: https://tooloracle.io/mcp/
   baseurl_source: declared
+  conformant_ops: 0
   description: The ESMA Register API from FeedOracle Technologies — 8 operation(s) for esma register.
   name: FeedOracle Technologies ESMA Register API
   phrasing_intents:
@@ -1766,7 +1790,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/tooloracle-io/capabilities/tooloracle-io-capability-edges.yml
-  title: ''
+  title: FeedOracle Technologies Business Capability Map
   type: CapabilityMap
   url: capabilities/tooloracle-io-capability-edges.yml
 - group: other
@@ -1804,7 +1828,7 @@ common:
   type: Website
   url: https://tooloracle.io/
 - group: company
-  title: ''
+  title: FeedOracle (sibling brand, same legal entity)
   type: Website
   url: https://feedoracle.io/
 - group: start
@@ -1861,7 +1885,7 @@ common:
   type: LLMsTxt
   url: llms/tooloracle-io-llms.txt
 - group: agent
-  title: ''
+  title: provider-hosted llms.txt
   type: LLMsTxt
   url: https://tooloracle.io/llms.txt
 - group: agent
@@ -1998,12 +2022,41 @@ common:
   title: ''
   type: Packages
   url: packages/tooloracle-io-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/tooloracle-io/terms/tooloracle-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tooloracle-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tooloracle-io/privacy/tooloracle-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tooloracle-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tooloracle-io/eligibility/tooloracle-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tooloracle-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tooloracle-io/ai-preferences/tooloracle-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tooloracle-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tooloracle-io/data-license/tooloracle-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tooloracle-io-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/tooloracle/oraclenet-mesh-skill
 created: '2026-09-19'
 description: FeedOracle Technologies (Herford, Germany) operates two agent-facing brands on one shared OAuth 2.1 identity layer. ToolOracle / OracleNet at tooloracle.io is a capability router and hosted mesh of about ninety Model Context Protocol servers for autonomous agents (1,178 tool entries across blockchain intelligence, EU regulatory compliance, finance, business intelligence, travel and agent trust), reachable over MCP Streamable HTTP, an A2A 0.3 agent with a published Agent Card, a free ANP soft-handshake router, and x402 v2 pay-per-call settlement in USDC on Base for eighteen priced /v2 compliance and agent-safety REST routes. FeedOracle at feedoracle.io is the sibling compliance-evidence API (227-path OpenAPI 3.1 at api.feedoracle.io, ES256K-signed responses) and hosts the RFC 8414 / RFC 7591 authorization server both brands use.
 finops:
 - has_sources: true
   method: derived
-  name: Tooloracle Io Finops
+  name: FeedOracle Technologies Finops
   primary_unit: call
   service_category: ''
   slug: tooloracle-io-finops
@@ -2021,21 +2074,21 @@ modified: '2026-09-19'
 name: FeedOracle Technologies
 nav: Providers
 network: true
-overview: 'FeedOracle Technologies publishes 119 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Readiness API, Agent Safety API, Agent Trust Management API, and 116 more. Tagged areas include Company, MCP, Agent Infrastructure, A2A, and x402.
+overview: 'FeedOracle Technologies publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 119 APIs, including Agent Readiness API, Agent Safety API, Agent Trust Management API, and 116 more. Tagged areas include Company, MCP, Agent Infrastructure, A2A, and x402.
 
 
   The FeedOracle Technologies catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  FeedOracle Technologies'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
+  FeedOracle Technologies'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 50 more developer resources.'
 plans:
-- name: Tooloracle Io Plans Pricing
+- name: FeedOracle Technologies Plans Pricing
   plan_count: 17
   slug: tooloracle-io-plans-pricing
 random_paper: 17
 rate_limits:
 - limit_count: 8
-  name: Tooloracle Io Rate Limits
+  name: FeedOracle Technologies Rate Limits
   slug: tooloracle-io-rate-limits
 rules:
 - authorship: generated
@@ -2051,28 +2104,45 @@ rules:
     warn: 11
   slug: tooloracle-io-rules
 scopes:
-- name: Tooloracle Io Scopes
+- name: FeedOracle Technologies Scopes
   scope_count: 8
   slug: tooloracle-io-scopes
   summary_line: 8 scopes · authorizationCode/clientCredentials/refreshToken
 score:
-  band: strong
-  composite: 62.2
+  band: exemplar
+  composite: 74.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.15
+      facet: regulatory
+      mean: 15.1
+      score: 56.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.99
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 59.8
-    developer_ergonomics: 45.2
-    discoverability: 80.0
-    operational_transparency: 71.1
+    developer_ergonomics: 69.8
+    discoverability: 90.0
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2081,7 +2151,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 73.3
+  previous_composite: 74.0
   provenance:
     conformance: first-party
     contracts:
@@ -2096,35 +2166,38 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 52.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 56.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/tooloracle-io/tooloracle-io-2026-10-11T131011.png
 security:
 - kind: authentication
-  name: Tooloracle Io Authentication
+  name: FeedOracle Technologies Authentication
   slug: tooloracle-io-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Tooloracle Io Domain Security
+  name: FeedOracle Technologies Domain Security
   slug: tooloracle-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Tooloracle Io Vulnerability Disclosure
+  name: FeedOracle Technologies Vulnerability Disclosure
   slug: tooloracle-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
 - name: Route an intent through OracleNet and call the tool (free-first)
   slug: tooloracle-io-free-first-route-and-call
+  url: https://artifacts.apis.io/tooloracle-io/skills/tooloracle-io-free-first-route-and-call.md
 - name: oraclenet-mesh
   slug: tooloracle-io-oraclenet-mesh-SKILL
+  url: https://artifacts.apis.io/tooloracle-io/skills/tooloracle-io-oraclenet-mesh-SKILL.md
 - name: Buy one compliance or safety verdict with x402 v2
   slug: tooloracle-io-pay-per-call-x402-v2
+  url: https://artifacts.apis.io/tooloracle-io/skills/tooloracle-io-pay-per-call-x402-v2.md
 slug: tooloracle-io
 tags:
 - Company

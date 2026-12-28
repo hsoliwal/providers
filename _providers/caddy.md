@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 17.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -54,26 +66,69 @@ apis:
   baseurl_source: declared
   description: The Adapt API from Caddy — 1 operation(s) for adapt.
   name: Caddy Adapt API
+  phrasing_intents:
+  - id: adaptConfig
+    intent: Convert a Caddyfile to JSON
+    question: How do I turn a Caddyfile into JSON without loading it?
+  phrasing_ops: 1
   slug: caddy-adapt-api
 - baseURL: http://localhost:2019
   baseurl_source: declared
   description: The Configuration API from Caddy — 1 operation(s) for configuration.
   name: Caddy Configuration API
+  phrasing_intents:
+  - id: getConfigPath
+    intent: Read the running configuration at a path
+    question: How do I read the current Caddy configuration at a given path?
+  - id: postConfigPath
+    intent: Append to configuration at a path
+    question: How do I append a new site to the config at a path?
+  - id: putConfigPath
+    intent: Create or overwrite configuration at a path
+    question: How do I create a new site block in the running config at a path?
+  - id: patchConfigPath
+    intent: Replace values in configuration at a path
+    question: How do I change an existing value in the running config at a path?
+  - id: deleteConfigPath
+    intent: Remove configuration at a path
+    question: How do I remove a site block from the running config at a path?
+  phrasing_ops: 5
   slug: caddy-configuration-api
 - baseURL: http://localhost:2019
   baseurl_source: declared
   description: The Lifecycle API from Caddy — 2 operation(s) for lifecycle.
   name: Caddy Lifecycle API
+  phrasing_intents:
+  - id: loadConfig
+    intent: Replace the active configuration
+    question: How do I reload my Caddy configuration without restarting?
+  - id: stopServer
+    intent: Shut down the server gracefully
+    question: How do I stop the Caddy server without killing it?
+  phrasing_ops: 2
   slug: caddy-lifecycle-api
 - baseURL: http://localhost:2019
   baseurl_source: declared
   description: The PKI API from Caddy — 2 operation(s) for pki.
   name: Caddy PKI API
+  phrasing_intents:
+  - id: getPkiCa
+    intent: Get a PKI certificate authority
+    question: What details are stored for a PKI certificate authority?
+  - id: getPkiCaCertificates
+    intent: Get a PKI CA certificate chain
+    question: How do I fetch the certificate chain of a PKI CA?
+  phrasing_ops: 2
   slug: caddy-pki-api
 - baseURL: http://localhost:2019
   baseurl_source: declared
   description: The Reverse Proxy API from Caddy — 1 operation(s) for reverse proxy.
   name: Caddy Reverse Proxy API
+  phrasing_intents:
+  - id: getReverseProxyUpstreams
+    intent: Show upstream status for reverse proxy
+    question: Are my reverse proxy upstreams up and healthy?
+  phrasing_ops: 1
   slug: caddy-reverse-proxy-api
 artifact_total: 18
 collections:
@@ -128,7 +183,7 @@ common:
   type: ContributionGuide
   url: https://github.com/caddyserver/caddy/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/caddyserver/caddy/blob/master/LICENSE
 - group: agent
@@ -192,7 +247,7 @@ plans:
 - name: Caddy Plans Pricing
   plan_count: 3
   slug: caddy-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 5
   name: Caddy Rate Limits
@@ -212,9 +267,31 @@ rules:
   slug: caddy-rules
 score:
   band: thin
-  composite: 27.3
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    - against: base
+      contribution: 2.14
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.11
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -222,16 +299,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 34.2
-    developer_ergonomics: 21.4
+    contract_quality: 42.5
+    developer_ergonomics: 20.9
     discoverability: 62.5
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 27.3
+  previous_composite: 29.1
   provenance:
     agentic_access: derived
     contracts:
@@ -244,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST API served on each Nimble Storage array (NimbleOS 5.x) for managing arrays, pools, volumes, snapshots, volume/snapshot collections, protection templates, initiator groups, access control records,
@@ -46,7 +58,7 @@ apis:
 artifact_total: 3
 common:
 - group: other
-  title: ''
+  title: Hewlett Packard Enterprise
   type: ParentCompany
   url: https://apis.io/providers/hewlett-packard-enterprise/
 - group: company
@@ -135,10 +147,21 @@ overview: 'Nimble Storage is listed with 1 API on the [APIs.io](https://apis.io/
 
 
   Nimble Storage''s developer surface includes documentation, API reference, engineering blog, authentication, and 13 more developer resources.'
-random_paper: 17
+random_paper: 33
 score:
   band: emerging
-  composite: 18.0
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    base: 17.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.21
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -151,10 +174,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 18.0
+    operational_transparency: 4.8
+  previous_composite: 17.2
   provenance:
     conformance: derived
     mcp: derived
@@ -163,9 +186,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -180,7 +203,7 @@ security:
 - kind: domain-security
   name: Nimble Storage Domain Security
   slug: nimble-storage-domain-security
-  summary_line: DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 slug: nimble-storage
 tags:
 - Company

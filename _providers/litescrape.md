@@ -18,30 +18,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -58,42 +70,116 @@ apis:
   baseurl_source: declared
   description: The Apple API from Litescrape — 2 operation(s) for apple.
   name: Litescrape Apple API
+  phrasing_intents:
+  - id: apple_maps_places
+    intent: Resolve Apple Maps place IDs to results
+    question: How do I turn Apple Maps place IDs into place results?
+  - id: apple_maps_reviews
+    intent: Get ratings and reviews for a place
+    question: What ratings and reviews does Apple Maps show for a place?
+  phrasing_ops: 2
   slug: litescrape-apple-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Bing API from Litescrape — 2 operation(s) for bing.
   name: Litescrape Bing API
+  phrasing_intents:
+  - id: bing_maps
+    intent: Search Bing Maps places
+    question: How do I find a restaurant on a map with Bing Maps?
+  - id: bing_search
+    intent: Search the web with Bing
+    question: How do I get Bing web results with ads and answer boxes?
+  phrasing_ops: 2
   slug: litescrape-bing-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Duckduckgo API from Litescrape — 2 operation(s) for duckduckgo.
   name: Litescrape Duckduckgo API
+  phrasing_intents:
+  - id: duckduckgo_maps
+    intent: Search local places on a map
+    question: Where are restaurants near a given latitude and longitude?
+  - id: duckduckgo_search
+    intent: Search the web with DuckDuckGo
+    question: How do I get ranked web results for a keyword?
+  phrasing_ops: 2
   slug: litescrape-duckduckgo-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Google API from Litescrape — 11 operation(s) for google.
   name: Litescrape Google API
+  phrasing_intents:
+  - id: google_ai_mode
+    intent: Ask Google AI Mode a question
+    question: Can I ask Google AI Mode a follow-up question with a previous token?
+  - id: google_ai_overview
+    intent: Get the AI Overview from a Google search
+    question: Does Google show an AI Overview for a search query?
+  - id: google_contributor_reviews
+    intent: Get a Google Maps contributor's reviews
+    question: How do I see the public review history of a Google Maps contributor?
+  - id: google_maps
+    intent: Search Google Maps places
+    question: Can I search Google Maps for places near a location?
+  - id: google_maps_photo_meta
+    intent: Get the metadata of a Google Maps photo
+    question: Who contributed a Google Maps photo and when was it taken?
+  - id: google_maps_popular_times
+    intent: Get live foot traffic for a place
+    question: How busy is a place right now compared with its usual pattern?
+  - id: google_maps_posts
+    intent: Get a business's Google Maps posts
+    question: How do I read the posts a business published on Google Maps?
+  - id: google_reviews
+    intent: Get Google Maps reviews for a place
+    question: How do I read the reviews Google Maps has for a place?
+  phrasing_ops: 11
   slug: litescrape-google-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Tripadvisor API from Litescrape — 3 operation(s) for tripadvisor.
   name: Litescrape Tripadvisor API
+  phrasing_intents:
+  - id: tripadvisor_place
+    intent: Get details of one Tripadvisor place
+    question: What is the rating and location of a specific Tripadvisor place?
+  - id: tripadvisor_reviews
+    intent: Get public reviews for a place
+    question: What do guests say about a restaurant or hotel on Tripadvisor?
+  - id: tripadvisor_search
+    intent: Search Tripadvisor hotels, restaurants and attractions
+    question: Which hotels and restaurants are near a location I'm visiting?
+  phrasing_ops: 3
   slug: litescrape-tripadvisor-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Yelp API from Litescrape — 2 operation(s) for yelp.
   name: Litescrape Yelp API
+  phrasing_intents:
+  - id: yelp_reviews
+    intent: Get reviews for a business
+    question: What are the reviews for a business on Yelp?
+  - id: yelp_search
+    intent: Search for businesses on Yelp
+    question: Which businesses are near a location on Yelp?
+  phrasing_ops: 2
   slug: litescrape-yelp-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Zeroclick API from Litescrape — 1 operation(s) for zeroclick.
   name: Litescrape Zeroclick API
+  phrasing_intents:
+  - id: sellerAgentQuote
+    intent: Get a free API quote and purchase guide
+    question: How do I get a price quote for an API before buying it?
+  phrasing_ops: 1
   slug: litescrape-zeroclick-api
 artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/litescrape/capabilities/litescrape-capability-edges.yml
-  title: ''
+  title: Litescrape Business Capability Map
   type: CapabilityMap
   url: capabilities/litescrape-capability-edges.yml
 - group: agent
@@ -265,6 +351,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/litescrape
+- group: commercial
+  href: https://artifacts.apis.io/litescrape/terms/litescrape-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/litescrape-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/litescrape/privacy/litescrape-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/litescrape-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/litescrape/deprecation/litescrape-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/litescrape-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/litescrape/eligibility/litescrape-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/litescrape-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/litescrape/ai-preferences/litescrape-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/litescrape-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/litescrape/data-license/litescrape-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/litescrape-data-license.yml
 created: '2026-10-07'
 description: Litescrape is a search-results and web-data API from Litescrape LLC (Sheridan, Wyoming) that returns structured JSON from Google Search, Google AI Overview and AI Mode, Google Maps and reviews, Google Shopping, Bing, DuckDuckGo, Apple Maps, Yelp, Tripadvisor, Google Play and the Apple App Store, plus a browser-rendered Fetch and Screenshot API, billed at a flat $0.15 per 1,000 requests on prepaid credits with no subscription. It ships Python and TypeScript SDKs, an n8n node, a hosted MCP server at mcp.litescrape.com with a free keyless allowance, and a ZeroClick agent storefront at agents.litescrape.com that publishes its OpenAPI.
 finops:
@@ -290,13 +406,13 @@ modified: '2026-10-07'
 name: Litescrape
 nav: Providers
 network: true
-overview: 'Litescrape publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apple API, Bing API, Duckduckgo API, and 5 more. Tagged areas include Company, SERP, Web Scraping, Search, and Google Maps.
+overview: 'Litescrape publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Apple API, Bing API, Duckduckgo API, and 5 more. Tagged areas include Company, SERP, Web Scraping, Search, and Google Maps.
 
 
   The Litescrape catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Litescrape''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, pricing, and 31 more developer resources.'
+  Litescrape''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, pricing, and 37 more developer resources.'
 plans:
 - name: Litescrape Plans Pricing
   plan_count: 1
@@ -304,7 +420,7 @@ plans:
 - name: Litescrape Price Estimates
   plan_count: 0
   slug: litescrape-price-estimates
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: Litescrape Rate Limits
@@ -323,29 +439,46 @@ rules:
     warn: 3
   slug: litescrape-rules
 score:
-  band: developing
-  composite: 45.8
+  band: strong
+  composite: 57.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.22
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 63.8
     catalog_earned_first_party: 16.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 56.8
-    developer_ergonomics: 33.9
+    contract_quality: 68.1
+    developer_ergonomics: 45.9
     discoverability: 75.0
-    operational_transparency: 48.7
-  previous_composite: 52.4
+    operational_transparency: 59.5
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 7
@@ -356,10 +489,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -381,10 +514,13 @@ skill_count: 3
 skills:
 - name: litescrape-ai-answers
   slug: litescrape-ai-answers
+  url: https://artifacts.apis.io/litescrape/skills/litescrape-ai-answers.md
 - name: litescrape-google-search
   slug: litescrape-google-search
+  url: https://artifacts.apis.io/litescrape/skills/litescrape-google-search.md
 - name: litescrape-maps-and-reviews
   slug: litescrape-maps-and-reviews
+  url: https://artifacts.apis.io/litescrape/skills/litescrape-maps-and-reviews.md
 slug: litescrape
 tags:
 - Company

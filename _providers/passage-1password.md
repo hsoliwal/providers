@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
-  name: Passage 1Password Agentic Access
+  name: Passage by 1Password Agentic Access
   operation_count: 11
   slug: passage-1password-agentic-access
   summary_line: 11 operations · 8 acting · 1 human-in-the-loop
@@ -99,7 +111,7 @@ common:
   url: https://1password.com/blog/index.xml
 - group: other
   href: https://artifacts.apis.io/passage-1password/capabilities/passage-1password-capability-edges.yml
-  title: ''
+  title: Passage by 1Password Business Capability Map
   type: CapabilityMap
   url: capabilities/passage-1password-capability-edges.yml
 - group: agent
@@ -158,12 +170,17 @@ common:
   title: ''
   type: FinOps
   url: finops/passage-1password-finops.yml
+- group: other
+  href: https://artifacts.apis.io/passage-1password/compliance/passage-1password-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/passage-1password-compliance.yml
 created: '2026-06-20'
 description: Passage by 1Password is a passwordless authentication platform that lets developers add passkeys (WebAuthn), magic links, and biometric login to their apps. It exposes a REST Management API at https://api.passage.id/v1 for server-side user administration (CRUD, devices, tokens) and magic link creation, alongside frontend Auth/WebAuthn flows. Note - 1Password has announced that the Passage product is being retired on 2026-01-16; this catalog documents the API as published and is distinct from the separate 1Password secrets-manager catalog.
 finops:
 - has_sources: true
   method: generated
-  name: Passage 1Password Finops
+  name: Passage by 1Password Finops
   primary_unit: ''
   service_category: Identity and Access Management
   slug: passage-1password-finops
@@ -174,21 +191,21 @@ modified: '2026-10-06'
 name: Passage by 1Password
 nav: Providers
 network: true
-overview: 'Passage by 1Password publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Devices API, Magic Links API, Tokens API, and 1 more. Tagged areas include Authentication, Passkeys, WebAuthn, Passwordless, and Identity.
+overview: 'Passage by 1Password publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Devices API, Magic Links API, Tokens API, and 1 more. Tagged areas include Authentication, Passkeys, WebAuthn, Passwordless, and Identity.
 
 
   The Passage by 1Password catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Passage by 1Password''s developer surface includes engineering blog, authentication, documentation, and 12 more developer resources.'
+  Passage by 1Password''s developer surface includes engineering blog, authentication, documentation, and 13 more developer resources.'
 plans:
-- name: Passage 1Password Plans Pricing
+- name: Passage by 1Password Plans Pricing
   plan_count: 3
   slug: passage-1password-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 2
-  name: Passage 1Password Rate Limits
+  name: Passage by 1Password Rate Limits
   slug: passage-1password-rate-limits
 rules:
 - authorship: generated
@@ -205,9 +222,26 @@ rules:
   slug: passage-1password-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 15.1
+      score: 25.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.46
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -215,13 +249,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 50.7
-    developer_ergonomics: 23.8
+    contract_quality: 55.2
+    developer_ergonomics: 23.3
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 31.6
+    operational_transparency: 19.0
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     contracts:
@@ -234,9 +268,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -244,19 +278,19 @@ score:
 screenshot: https://apis.io/screenshots/passage-1password/passage-1password-2026-06-20T191432.png
 security:
 - kind: authentication
-  name: Passage 1Password Authentication
+  name: Passage by 1Password Authentication
   slug: passage-1password-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Passage 1Password Domain Security
+  name: Passage by 1Password Domain Security
   slug: passage-1password-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Passage 1Password Vulnerability Disclosure
+  name: Passage by 1Password Vulnerability Disclosure
   slug: passage-1password-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Passage 1Password Trust Center
+  name: Passage by 1Password Trust Center
   slug: passage-1password-trust-center
   summary_line: SOC 2
 slug: passage-1password

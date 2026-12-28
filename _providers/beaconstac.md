@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-11-06'
+  score: 52.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST API (v2.0) to programmatically create static and dynamic QR Codes across 20+ campaign types, apply design templates, generate codes in bulk from CSV/XLSX, manage Digital Business Cards, leads and
@@ -261,7 +273,7 @@ plans:
 - name: Beaconstac Price Estimates
   plan_count: 0
   slug: beaconstac-price-estimates
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Beaconstac Rate Limits
@@ -273,9 +285,20 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 62.9
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.95
+      facet: regulatory
+      mean: 15.1
+      score: 34.8
+      weight: 0.15
+    base: 54.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.84
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -283,13 +306,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 75.0
-    operational_transparency: 73.7
-  previous_composite: 62.9
+    operational_transparency: 69.0
+  previous_composite: 57.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -302,12 +325,12 @@ score:
     - jurisdiction: US
       standard: hipaa
     jurisdictions_satisfied: 2
-    matched_via: tags
-    regime: Payments
-    regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 34.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -331,12 +354,16 @@ skill_count: 4
 skills:
 - name: Generate QR Codes in bulk from a CSV
   slug: beaconstac-bulk-qr-generation
+  url: https://artifacts.apis.io/beaconstac/skills/beaconstac-bulk-qr-generation.md
 - name: Create a dynamic QR Code and read its scan analytics
   slug: beaconstac-create-and-track-dynamic-qr
+  url: https://artifacts.apis.io/beaconstac/skills/beaconstac-create-and-track-dynamic-qr.md
 - name: Issue Digital Business Cards for a team and collect leads
   slug: beaconstac-issue-cards-and-collect-leads
+  url: https://artifacts.apis.io/beaconstac/skills/beaconstac-issue-cards-and-collect-leads.md
 - name: Subscribe to Uniqode events with a webhook
   slug: beaconstac-subscribe-to-webhooks
+  url: https://artifacts.apis.io/beaconstac/skills/beaconstac-subscribe-to-webhooks.md
 slug: beaconstac
 tags:
 - Company

@@ -17,30 +17,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-11-06'
+  score: 47.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The NodeZero API is a publicly accessible GraphQL API that exposes a subset of the Horizon3.ai Portal: schedule and control autonomous pentest operations, and read pentests, ops, weaknesses, attack pa'
@@ -222,12 +234,22 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/horizon3ai/privacy/horizon3ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/horizon3ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/horizon3ai/compliance/horizon3ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/horizon3ai-compliance.yml
 created: '2026-07-17'
 description: Horizon3.ai is a cybersecurity company whose NodeZero platform delivers autonomous penetration testing and continuous security posture management. NodeZero safely attacks your internal, external, cloud, and hybrid environments the way a real adversary would, proving exploitable attack paths, prioritizing the fixes that matter, and verifying that remediations actually work. Horizon3.ai exposes a publicly documented GraphQL API (the NodeZero API) plus an h3-cli command-line tool and a hosted Model Context Protocol (MCP) server, letting teams schedule pentests, retrieve findings, weaknesses, attack paths, credentials, and host inventory, and wire results into CI/CD, ticketing (Jira, ServiceNow), and agentic workflows. NodeZero Federal is FedRAMP High authorized for public-sector use.
 finops:
 - has_sources: true
   method: derived
-  name: Horizon3Ai Finops
+  name: Horizon3.ai Finops
   primary_unit: asset
   service_category: ''
   slug: horizon3ai-finops
@@ -248,22 +270,33 @@ overview: 'Horizon3.ai is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Horizon3.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Horizon3.ai''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, CLI, and 31 more developer resources.'
+  Horizon3.ai''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, CLI, and 33 more developer resources.'
 plans:
-- name: Horizon3Ai Plans Pricing
+- name: Horizon3.ai Plans Pricing
   plan_count: 9
   slug: horizon3ai-plans-pricing
-random_paper: 22
+random_paper: 30
 scopes:
-- name: Horizon3Ai Scopes
+- name: Horizon3.ai Scopes
   scope_count: 2
   slug: horizon3ai-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.7
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    base: 52.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.02
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -271,13 +304,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 49.4
+    developer_ergonomics: 52.9
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 57.7
+    operational_transparency: 52.4
+  previous_composite: 57.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -291,9 +324,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -302,29 +335,32 @@ score:
 screenshot: https://apis.io/screenshots/horizon3ai/horizon3ai-2026-07-25T221429.png
 security:
 - kind: authentication
-  name: Horizon3Ai Authentication
+  name: Horizon3.ai Authentication
   slug: horizon3ai-authentication
   summary_line: apiKey/http-bearer/oauth2 · 3 schemes
 - kind: domain-security
-  name: Horizon3Ai Domain Security
+  name: Horizon3.ai Domain Security
   slug: horizon3ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Horizon3Ai Vulnerability Disclosure
+  name: Horizon3.ai Vulnerability Disclosure
   slug: horizon3ai-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Horizon3Ai Trust Center
+  name: Horizon3.ai Trust Center
   slug: horizon3ai-trust-center
   summary_line: FedRAMP High, SOC 2, CMMC 2.0, NIST SP 800-53 Rev. 5
 skill_count: 3
 skills:
 - name: Run an autonomous NodeZero pentest and fetch the report
   slug: horizon3ai-run-autonomous-pentest
+  url: https://artifacts.apis.io/horizon3ai/skills/horizon3ai-run-autonomous-pentest.md
 - name: Schedule recurring NodeZero pentests
   slug: horizon3ai-schedule-recurring-pentests
+  url: https://artifacts.apis.io/horizon3ai/skills/horizon3ai-schedule-recurring-pentests.md
 - name: Triage and re-verify NodeZero weaknesses
   slug: horizon3ai-triage-weaknesses
+  url: https://artifacts.apis.io/horizon3ai/skills/horizon3ai-triage-weaknesses.md
 slug: horizon3ai
 tags:
 - Company

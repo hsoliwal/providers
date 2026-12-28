@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 15.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Read-only JSON API of aicomputeradar.dev providing model signals, GPU rental prices and hardware-fit verdicts.
@@ -44,6 +56,7 @@ apis:
   slug: ai-compute-radar-api
 - baseURL: https://aicomputeradar.dev/api/v1
   baseurl_source: declared
+  conformant_ops: 5
   description: Read-only JSON API of aicomputeradar.dev. Every response carries provenance (meta.source, meta.collectedAt). Data compilation is licensed CC BY 4.0 — attribute 'AI Compute Radar (https://aicomputerada
   name: AI Compute Radar API V1 API
   slug: ai-compute-radar-api-v1-api
@@ -111,6 +124,11 @@ common:
   title: ''
   type: Website
   url: https://aicomputeradar.dev/
+- group: other
+  href: https://artifacts.apis.io/aicomputeradar-dev/privacy/aicomputeradar-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aicomputeradar-dev-privacy-policy.yml
 created: '2026-11-01'
 description: AI Compute Radar provides a web platform that ranks and matches open AI models to your GPU capabilities. It aggregates model metadata, compute requirements, and pricing from public sources, presenting them in an easy-to-use interface for developers and researchers to select suitable models for their hardware.
 image: https://aicomputeradar.dev/opengraph-image?16d7484b21669be5
@@ -143,14 +161,14 @@ modified: '2026-11-01'
 name: AI Compute Radar
 nav: Providers
 network: true
-overview: 'AI Compute Radar publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API V1 API, and 1 more. Tagged areas include Artificial Intelligence, Compute, Radar, Models, and GPU.
+overview: 'AI Compute Radar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API V1 API, and 1 more. Tagged areas include Artificial Intelligence, Compute, Radar, Models, and GPU.
 
 
   The AI Compute Radar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI Compute Radar''s developer surface includes API reference and 12 more developer resources.'
-random_paper: 5
+  AI Compute Radar''s developer surface includes API reference and 13 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -165,24 +183,35 @@ rules:
     warn: 1
   slug: aicomputeradar-dev-rules
 score:
-  band: emerging
-  composite: 23.3
+  band: thin
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 28.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.5
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 51.0
-    developer_ergonomics: 3.6
-    discoverability: 66.1
+    contract_quality: 57.5
+    developer_ergonomics: 7.0
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 25.3
+  previous_composite: 27.5
   provenance:
     conformance: derived
     mcp: unknown
@@ -191,17 +220,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Aicomputeradar Dev Domain Security
+  name: AI Compute Radar Domain Security
   slug: aicomputeradar-dev-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: aicomputeradar-dev

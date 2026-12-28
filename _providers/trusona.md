@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -56,36 +68,95 @@ apis:
   baseurl_source: declared
   description: The Devices API from Trusona — 1 operation(s) for devices.
   name: Trusona Devices API
+  phrasing_intents:
+  - id: getDevices
+    intent: List devices used in a verification
+    question: Which devices has a user used to complete a verification?
+  phrasing_ops: 1
   slug: trusona-devices-api
 - baseURL: https://authcloud.trusona.net
   baseurl_source: declared
   description: The Documents API from Trusona — 2 operation(s) for documents.
   name: Trusona Documents API
+  phrasing_intents:
+  - id: getDocument
+    intent: Get a verification's scanned document
+    question: How do I download the scanned ID document from a verification?
+  - id: getScannedImages
+    intent: Get the scanned images of a verification document
+    question: Where are the scanned image pages of a verification's document?
+  phrasing_ops: 2
   slug: trusona-documents-api
 - baseURL: https://authcloud.trusona.net
   baseurl_source: declared
   description: The Encrypted Verifications API from Trusona — 3 operation(s) for encrypted verifications.
   name: Trusona Encrypted Verifications API
+  phrasing_intents:
+  - id: createEncryptedVerification
+    intent: Create a verification with encrypted response
+    question: How do I send a verification back to me encrypted with my own key?
+  - id: getEncryptedVerification
+    intent: Get an encrypted verification
+    question: How do I decrypt the encrypted verification response?
+  - id: getEncryptedDocument
+    intent: Get the encrypted document of a verification
+    question: Can I get the encrypted document of a verification?
+  phrasing_ops: 3
   slug: trusona-encrypted-verifications-api
 - baseURL: https://authcloud.trusona.net
   baseurl_source: declared
   description: The ID Verifications API from Trusona — 2 operation(s) for id verifications.
   name: Trusona ID Verifications API
+  phrasing_intents:
+  - id: createIdVerification
+    intent: Verify a driver's license against DMV and MNO databases
+    question: How do I start a driver license verification against DMV and MNO databases?
+  - id: getIdVerification
+    intent: Get driver license verification results
+    question: Did the driver license verification I started come back?
+  phrasing_ops: 2
   slug: trusona-id-verifications-api
 - baseURL: https://authcloud.trusona.net
   baseurl_source: declared
   description: The Messages API from Trusona — 2 operation(s) for messages.
   name: Trusona Messages API
+  phrasing_intents:
+  - id: getMessages
+    intent: List messages sent in a verification
+    question: What messages have been sent to the user during a verification?
+  - id: createMessage
+    intent: Send a message to a verification
+    question: How do I send a message to a user during a verification?
+  - id: getMessage
+    intent: Get one message from a verification
+    question: Can I fetch a single message from a verification?
+  phrasing_ops: 3
   slug: trusona-messages-api
 - baseURL: https://authcloud.trusona.net
   baseurl_source: declared
   description: The Risk Scores API from Trusona — 1 operation(s) for risk scores.
   name: Trusona Risk Scores API
+  phrasing_intents:
+  - id: getRiskScores
+    intent: Get risk scores for a verification
+    question: What risk scores were assigned to a verification?
+  phrasing_ops: 1
   slug: trusona-risk-scores-api
 - baseURL: https://authcloud.trusona.net
   baseurl_source: declared
   description: The Verifications API from Trusona — 2 operation(s) for verifications.
   name: Trusona Verifications API
+  phrasing_intents:
+  - id: getVerifications
+    intent: List verifications since a time or verification
+    question: Which verifications were created or updated since a given date?
+  - id: createVerification
+    intent: Start a new verification
+    question: How do I start a new verification with a callback URL?
+  - id: getVerification
+    intent: Get a verification by ID
+    question: What is the status of a specific verification?
+  phrasing_ops: 3
   slug: trusona-verifications-api
 artifact_total: 18
 asyncapis:
@@ -95,7 +166,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/trusona/capabilities/trusona-capability-edges.yml
-  title: ''
+  title: Trusona Business Capability Map
   type: CapabilityMap
   url: capabilities/trusona-capability-edges.yml
 - group: other
@@ -245,6 +316,15 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/trusona-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/trusona/privacy/trusona-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trusona-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/trusona/atop-agent-skill
 created: '2026-09-01'
 description: Trusona is a Scottsdale, Arizona identity impersonation detection company founded in 2015 by fraud-prevention expert Ori Eisen, funded by Kleiner Perkins and advised by Frank Abagnale. Its ATO Protect suite verifies that the person behind a help-desk call, account-recovery request, MFA reset, HR onboarding or wire approval is really who they claim to be — checking a government-issued ID against authoritative sources such as State DMVs over the AAMVA network and layering SIM-swap/port-out detection, patented man-in-the-middle detection (US Patent 10,601,859) and anti-replay technology, deliberately without a liveness selfie. Trusona publishes two OpenAPI 3.1 contracts at authcloud.trusona.net — the Verification API (v2.2.0) and the Driver License Verification API (v1.0.0) — a legacy AAMVA ID Proofing v2 REST surface, an Apache-2.0 Claude Agent Skill, an llms.txt, and server/mobile SDKs for Java, Ruby, JavaScript, .NET, C, iOS and Android.
 finops:
@@ -261,18 +341,18 @@ modified: '2026-09-01'
 name: Trusona
 nav: Providers
 network: true
-overview: 'Trusona publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Devices API, Documents API, Encrypted Verifications API, and 5 more. Tagged areas include Company, Authentication, Identity, Identity Verification, and Fraud Prevention.
+overview: 'Trusona publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Devices API, Documents API, Encrypted Verifications API, and 5 more. Tagged areas include Company, Authentication, Identity, Identity Verification, and Fraud Prevention.
 
 
   The Trusona catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Trusona''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 26 more developer resources.'
+  Trusona''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 28 more developer resources.'
 plans:
 - name: Trusona Plans Pricing
   plan_count: 0
   slug: trusona-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Trusona Rate Limits
@@ -292,23 +372,40 @@ rules:
   slug: trusona-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.32
+      facet: regulatory
+      mean: 17.9
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.43
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 63.7
-    developer_ergonomics: 78.6
+    contract_quality: 66.8
+    developer_ergonomics: 76.7
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 51.7
+    operational_transparency: 26.2
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -324,9 +421,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -349,6 +446,7 @@ skill_count: 1
 skills:
 - name: atop-api
   slug: trusona-atop-api
+  url: https://artifacts.apis.io/trusona/skills/trusona-atop-api.md
 slug: trusona
 tags:
 - Company

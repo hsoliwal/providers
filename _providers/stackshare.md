@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The StackShare GraphQL API provides programmatic access to StackShare''s database of developer tools and company tech stacks. It exposes four primary capability areas: Leads (find companies using speci'
@@ -70,63 +82,88 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/stackshare
 - group: company
-  title: ''
+  title: StackShare Website
   type: Website
   url: https://stackshare.io/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://docs.stackshare.io/
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.stackshare.io/reference/getting-started
 - group: start
-  title: ''
+  title: Sign Up for API Access
   type: Signup
   url: https://stackshare.io/api
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://stackshare.io/pricing
 - group: commercial
-  title: ''
+  title: Enterprise
   type: Pricing
   url: https://stackshare.io/enterprise
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://docs.stackshare.io/reference/authentication
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://stackshare.io/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://stackshare.io/privacy
 - group: company
-  title: ''
+  title: StackShare Blog
   type: Blog
   url: https://medium.com/@stackshareio
 - group: other
-  title: ''
+  title: StackShare on X
   type: X
   url: https://twitter.com/stackshare
 - group: build
-  title: ''
+  title: StackShare on GitHub
   type: GitHub
   url: https://github.com/stackshare
+- group: commercial
+  href: https://artifacts.apis.io/stackshare/terms/stackshare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stackshare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stackshare/privacy/stackshare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stackshare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stackshare/eligibility/stackshare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stackshare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stackshare/ai-preferences/stackshare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stackshare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stackshare/data-license/stackshare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stackshare-data-license.yml
 created: '2026-03-24'
 description: StackShare is a platform where developers and companies share information about the technologies and tools they use to build software. The StackShare GraphQL API provides programmatic access to StackShare's database of developer tools and company tech stacks, exposing Leads (find companies using specific tools), Enrichment (retrieve the full tech stack for a domain), Tools (query metadata about technologies), and Search capabilities.
 examples:
 - key_count: 4
-  name: Stackshare Enrichment Example
+  name: StackShare Enrichment Example
   slug: stackshare-enrichment-example
 finops:
 - has_sources: false
   method: generated
-  name: Stackshare Finops
+  name: StackShare Finops
   primary_unit: request
   service_category: API
   slug: stackshare-finops
@@ -144,7 +181,7 @@ json_schemas:
   property_count: 8
   slug: stackshare-tool
 json_structures:
-- name: Stackshare Tool Structure
+- name: StackShare Tool Structure
   property_count: 0
   slug: stackshare-tool-structure
 jsonld:
@@ -163,15 +200,15 @@ overview: 'StackShare is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The StackShare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  StackShare''s developer surface includes documentation, getting-started guide, signup flow, pricing, authentication, engineering blog, GitHub presence, and 10 more developer resources.'
+  StackShare''s developer surface includes documentation, getting-started guide, signup flow, pricing, authentication, engineering blog, GitHub presence, and 15 more developer resources.'
 plans:
-- name: Stackshare Plans Pricing
+- name: StackShare Plans Pricing
   plan_count: 3
   slug: stackshare-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Stackshare Rate Limits
+  name: StackShare Rate Limits
   slug: stackshare-rate-limits
 rules:
 - authorship: generated
@@ -187,9 +224,20 @@ rules:
   slug: stackshare-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 30.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.61
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
@@ -197,21 +245,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 9.8
-    contract_quality: 10.7
-    developer_ergonomics: 35.7
+    contract_quality: 12.7
+    developer_ergonomics: 34.9
     discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 30.3
+    operational_transparency: 11.9
+  previous_composite: 30.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -220,7 +269,7 @@ score:
 screenshot: https://apis.io/screenshots/stackshare/stackshare-2026-10-11T192917.png
 security:
 - kind: domain-security
-  name: Stackshare Domain Security
+  name: StackShare Domain Security
   slug: stackshare-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: stackshare

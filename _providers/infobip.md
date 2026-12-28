@@ -18,37 +18,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: true
     openapi_examples: verified
-    operation_distinctiveness: false
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.3
-  scored_at: '2026-11-06'
+  score: 64.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 576
-  human_in_the_loop: 15
+- acting_count: 586
+  human_in_the_loop: 16
   name: Infobip Agentic Access
-  operation_count: 943
+  operation_count: 969
   slug: infobip-agentic-access
-  summary_line: 943 operations · 576 acting · 15 human-in-the-loop
+  summary_line: 969 operations · 586 acting · 16 human-in-the-loop
 api_count: 50
 apis:
 - baseURL: https://api.infobip.com
@@ -66,6 +78,7 @@ apis:
   slug: infobip-ai-hub-api
 - baseURL: https://api.infobip.com
   baseurl_source: declared
+  conformant_ops: 11
   description: Create a perfect customer experience by using the channels your customer already use and love.
   name: Infobip Channels API
   phrasing_intents:
@@ -128,6 +141,7 @@ apis:
   slug: infobip-connectivity-api
 - baseURL: https://api.infobip.com
   baseurl_source: declared
+  conformant_ops: 7
   description: Complete solutions that will help you drive better outcomes for your customers and business across the entire customer journey.
   name: Infobip Customer Engagement API
   phrasing_intents:
@@ -159,6 +173,7 @@ apis:
   slug: infobip-customer-engagement-api
 - baseURL: https://api.infobip.com
   baseurl_source: declared
+  conformant_ops: 6
   description: Modular tools to scale and automate your business.
   name: Infobip Platform API
   phrasing_intents:
@@ -190,6 +205,7 @@ apis:
   slug: infobip-platform-api
 - baseURL: https://api.infobip.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Developer utilities to help you integrate and work with Infobip APIs more efficiently.
   name: Infobip Tools API
   phrasing_intents:
@@ -204,7 +220,7 @@ apis:
     question: Which product identifiers can I use when fetching a per-product OpenAPI spec?
   phrasing_ops: 3
   slug: infobip-tools-api
-artifact_total: 151
+artifact_total: 154
 asyncapis:
 - description: AsyncAPI projection of the 102 webhooks published in the Infobip platform OpenAPI 3.1 document (the "webhooks" object). Each channel is an Infobip-originated HTTP callback delivered to a customer-conf
   name: Infobip platform webhooks
@@ -493,6 +509,30 @@ collections:
   name: Infobip OpenAPI Specification
   slug: open-infobip-zalo
 common:
+- group: start
+  href: https://artifacts.apis.io/infobip/well-known/infobip-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-26)
+  type: APIOnboarding
+  url: well-known/infobip-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, own trial account, 2026-12-26)
+  type: Certification
+  url: https://artifacts.apis.io/infobip/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/infobip/json-ld/infobip-agent-onboarding-howto.jsonld
+  title: 'HowTo: set up phone verification (2FA) with Infobip as an AI agent over MCP'
+  type: JSONLD
+  url: json-ld/infobip-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/infobip/json-ld/infobip-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Infobip'
+  type: JSONLD
+  url: json-ld/infobip-agent-onboarding-faq.jsonld
+- group: agent
+  href: https://artifacts.apis.io/infobip/skills/infobip-agent-2fa-over-mcp.md
+  title: 'Skill: run 2FA phone verification over Infobip''s MCP'
+  type: AgentSkill
+  url: skills/infobip-agent-2fa-over-mcp.md
 - group: other
   href: https://artifacts.apis.io/infobip/hosts/infobip-hosts.yml
   title: ''
@@ -552,7 +592,7 @@ common:
   url: plans/infobip-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/infobip/capabilities/infobip-capability-edges.yml
-  title: ''
+  title: Infobip Business Capability Map
   type: CapabilityMap
   url: capabilities/infobip-capability-edges.yml
 - group: other
@@ -1022,42 +1062,42 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-send-sms-and-confirm-delivery.md
-  title: ''
+  title: Send an SMS and confirm delivery
   type: AgentSkill
   url: skills/infobip-send-sms-and-confirm-delivery.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-send-whatsapp-template-message.md
-  title: ''
+  title: Send a WhatsApp template message and handle the session
   type: AgentSkill
   url: skills/infobip-send-whatsapp-template-message.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-two-factor-authentication.md
-  title: ''
+  title: Run a 2FA PIN verification flow
   type: AgentSkill
   url: skills/infobip-two-factor-authentication.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-verify-identity-with-network-apis.md
-  title: ''
+  title: Verify identity with CAMARA network APIs
   type: AgentSkill
   url: skills/infobip-verify-identity-with-network-apis.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-send-email-and-manage-deliverability.md
-  title: ''
+  title: Send email and manage deliverability
   type: AgentSkill
   url: skills/infobip-send-email-and-manage-deliverability.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-manage-people-profiles.md
-  title: ''
+  title: Manage customer profiles in People
   type: AgentSkill
   url: skills/infobip-manage-people-profiles.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-provision-numbers-and-webhooks.md
-  title: ''
+  title: Provision a number and wire up its webhooks
   type: AgentSkill
   url: skills/infobip-provision-numbers-and-webhooks.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-omnichannel-send-with-failover.md
-  title: ''
+  title: Send omnichannel with failover
   type: AgentSkill
   url: skills/infobip-omnichannel-send-with-failover.md
 - group: start
@@ -1112,6 +1152,47 @@ common:
   title: ''
   type: ExitAssistance
   url: https://www.infobip.com/policies/data-retention-notice
+- group: commercial
+  href: https://artifacts.apis.io/infobip/terms/infobip-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/infobip-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/infobip/privacy/infobip-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/infobip-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/infobip/compliance/infobip-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/infobip-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/infobip/eligibility/infobip-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/infobip-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/infobip/data-license/infobip-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/infobip-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/infobip/agentic-development-workflow
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/infobip-community/demystifying-evals-talk
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://infobip.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.infobip.com/.well-known/agent-skills/index.json
 created: '2026-07-25'
 description: 'Infobip is a global communications platform as a service (CPaaS) provider headquartered in Vodnjan, Croatia, and is Croatia''s largest technology company. It sells programmable messaging, voice, video, email and customer engagement APIs on top of direct connections into mobile network operators worldwide, sitting in the aggregator layer of the telecom value chain: it buys and resells carrier connectivity, and it is the developer-facing surface that most businesses actually integrate with rather than the carriers themselves. Its API posture is openly self-serve — a free-trial account, a documentation hub at infobip.com/docs/api, first-party SDKs in six languages, a public Postman workspace, remote MCP servers, and an unauthenticated OpenAPI 3.1 endpoint at https://api.infobip.com/platform/1/openapi that returns the complete specification for all public endpoints and webhooks, plus per-product specifications for 46 products. On the network-API side Infobip is a GSMA Open Gateway
   participant certified for SIM Swap and Number Verification (September 2025) and an Aduna channel partner, and it publishes callable CAMARA endpoints — Number Verification, SIM Swap, Device Location Verification and KYC Match — though CAMARA access itself is sales-gated behind a contact form even while the specification is public.'
@@ -1216,6 +1297,14 @@ json_schemas:
   property_count: 4
   slug: infobip-d76a8e2b7d80b5cb0751e11a31b96eabeaf6b2ec1de2932507f7f2749e61e91c-segment-update-dto
 jsonld:
+- class_count: 0
+  name: Infobip Agent Onboarding Faq Context
+  property_count: 0
+  slug: infobip-agent-onboarding-faq
+- class_count: 0
+  name: Infobip Agent Onboarding Howto Context
+  property_count: 0
+  slug: infobip-agent-onboarding-howto
 - class_count: 120
   name: Infobip Context
   property_count: 193
@@ -1233,13 +1322,13 @@ modified: '2026-10-08'
 name: Infobip
 nav: Providers
 network: true
-overview: 'Infobip publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Hub API, Channels API, Connectivity API, and 3 more. Tagged areas include Telecommunications, Croatia, CPaaS, Messaging, and SMS.
+overview: 'Infobip publishes 50 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including AI Hub API, Channels API, Connectivity API, and 3 more. Tagged areas include Telecommunications, Croatia, CPaaS, Messaging, and SMS.
 
 
-  The Infobip catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Infobip catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 3 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  Infobip''s developer surface includes authentication, documentation, API reference, SDKs, signup flow, pricing, changelog, and 124 more developer resources.'
+  Infobip''s developer surface includes authentication, documentation, API reference, SDKs, signup flow, pricing, changelog, and 138 more developer resources.'
 plans:
 - name: Infobip Plans Pricing
   plan_count: 4
@@ -1269,22 +1358,39 @@ scopes:
   summary_line: 159 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 86.3
+  composite: 85.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 7.49
+      facet: regulatory
+      mean: 20.4
+      score: 70.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 72.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 85.64
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 48
     catalog_earned: 83.8
     catalog_earned_first_party: 12.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -0.5
   facets:
-    access_clarity: 94.7
+    access_clarity: 97.9
     contract_governance: 35.6
-    contract_quality: 77.6
-    developer_ergonomics: 68.5
-    discoverability: 81.7
-    operational_transparency: 68.4
+    contract_quality: 75.3
+    developer_ergonomics: 66.9
+    discoverability: 83.3
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1293,14 +1399,14 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 86.4
+  previous_composite: 86.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 33.3
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 6
     mcp: first-party
     skills: derived
@@ -1313,9 +1419,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 70.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 70.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1338,24 +1444,35 @@ security:
   name: Infobip Trust Center
   slug: infobip-trust-center
   summary_line: ISO 9001, ISO 22301, ISO 27001, ISO 27017, ISO 27018, SOC 2 Type 2, PCI DSS, CSA STAR Level 1, ENS Category Basic, GSMA Open Connectivity Certified, GSMA Mobile Connect Certified, Mobile Ecosystem Forum Certified, Philippines National Privacy Commission Seal of Registration
-skill_count: 8
+skill_count: 9
 skills:
+- name: infobip-agent-2fa-over-mcp
+  slug: infobip-agent-2fa-over-mcp
+  url: https://artifacts.apis.io/infobip/skills/infobip-agent-2fa-over-mcp.md
 - name: manage-customer-profiles-in-people
   slug: infobip-manage-people-profiles
+  url: https://artifacts.apis.io/infobip/skills/infobip-manage-people-profiles.md
 - name: send-omnichannel-with-failover
   slug: infobip-omnichannel-send-with-failover
+  url: https://artifacts.apis.io/infobip/skills/infobip-omnichannel-send-with-failover.md
 - name: provision-number-and-wire-up-webhooks
   slug: infobip-provision-numbers-and-webhooks
+  url: https://artifacts.apis.io/infobip/skills/infobip-provision-numbers-and-webhooks.md
 - name: send-email-and-manage-deliverability
   slug: infobip-send-email-and-manage-deliverability
+  url: https://artifacts.apis.io/infobip/skills/infobip-send-email-and-manage-deliverability.md
 - name: send-sms-and-confirm-delivery
   slug: infobip-send-sms-and-confirm-delivery
+  url: https://artifacts.apis.io/infobip/skills/infobip-send-sms-and-confirm-delivery.md
 - name: send-whatsapp-template-message-and-handle-session
   slug: infobip-send-whatsapp-template-message
+  url: https://artifacts.apis.io/infobip/skills/infobip-send-whatsapp-template-message.md
 - name: two-factor-authentication
   slug: infobip-two-factor-authentication
+  url: https://artifacts.apis.io/infobip/skills/infobip-two-factor-authentication.md
 - name: verify-identity-with-network-apis
   slug: infobip-verify-identity-with-network-apis
+  url: https://artifacts.apis.io/infobip/skills/infobip-verify-identity-with-network-apis.md
 slug: infobip
 tags:
 - Telecommunications

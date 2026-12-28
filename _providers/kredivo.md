@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - baseURL: https://sandbox.kredivo.com
@@ -91,7 +103,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/kredivo/capabilities/kredivo-capability-edges.yml
-  title: ''
+  title: Kredivo Business Capability Map
   type: CapabilityMap
   url: capabilities/kredivo-capability-edges.yml
 - group: other
@@ -250,6 +262,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/kredivo-checkout-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/kredivo/terms/kredivo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kredivo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kredivo/privacy/kredivo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kredivo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kredivo/eligibility/kredivo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kredivo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kredivo/ai-preferences/kredivo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kredivo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kredivo/data-license/kredivo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kredivo-data-license.yml
 created: '2026-07-17'
 description: Kredivo is a Southeast Asian consumer credit platform operated by FinAccel (Kredivo Group), best known for its "Buy Now, Pay Later" product offering instant real-time credit decisioning for online and offline purchases across Indonesia, Vietnam, Thailand and the Philippines. For developers, Kredivo publishes the Kredivo Checkout API — a merchant-facing HTTP/JSON payment API that lets an ecommerce store, marketplace, POS or EDC terminal offer installment payment (30 days through 24 months) at checkout. The API covers 2-click redirect checkout, 0-click tokenized express checkout, dynamic and static QR checkout for physical stores, EDC terminal checkout, transaction status polling, full and partial cancellation, user credit-limit lookup, and an installment/interest calculator, with asynchronous push notifications to a merchant-supplied push_uri and a signature-key confirmation callback. Kredivo Group also operates KrediFazz (instant cash loans), Krom (digital bank), Timo and GajiGesa.
 image: https://doc.kredivo.com/images/logo.png
@@ -264,8 +301,8 @@ overview: 'Kredivo is listed with 5 APIs on the [APIs.io](https://apis.io/) netw
   The Kredivo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kredivo''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 28 more developer resources.'
-random_paper: 12
+  Kredivo''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 33 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -281,9 +318,26 @@ rules:
   slug: kredivo-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 19.5
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.36
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -291,12 +345,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 22.0
-    developer_ergonomics: 73.2
+    contract_quality: 23.4
+    developer_ergonomics: 71.5
     discoverability: 78.6
-    operational_transparency: 34.2
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -304,7 +358,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 42.0
+  previous_composite: 43.4
   provenance:
     conformance: derived
     contracts:
@@ -319,9 +373,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -335,7 +389,7 @@ security:
 - kind: domain-security
   name: Kredivo Domain Security
   slug: kredivo-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Kredivo Vulnerability Disclosure
   slug: kredivo-vulnerability-disclosure
@@ -344,12 +398,16 @@ skill_count: 4
 skills:
 - name: kredivo-cancellations-and-refunds
   slug: kredivo-cancellations-and-refunds
+  url: https://artifacts.apis.io/kredivo/skills/kredivo-cancellations-and-refunds.md
 - name: kredivo-offline-qr-edc-checkout
   slug: kredivo-offline-qr-edc-checkout
+  url: https://artifacts.apis.io/kredivo/skills/kredivo-offline-qr-edc-checkout.md
 - name: kredivo-online-checkout
   slug: kredivo-online-checkout
+  url: https://artifacts.apis.io/kredivo/skills/kredivo-online-checkout.md
 - name: kredivo-tokenized-express-checkout
   slug: kredivo-tokenized-express-checkout
+  url: https://artifacts.apis.io/kredivo/skills/kredivo-tokenized-express-checkout.md
 slug: kredivo
 tags:
 - Company

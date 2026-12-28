@@ -22,34 +22,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: full
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 59.7
-  scored_at: '2026-11-06'
+  score: 68.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 85
   human_in_the_loop: 3
-  name: Deliverd Dev Agentic Access
+  name: Deliverd Agentic Access
   operation_count: 142
   slug: deliverd-dev-agentic-access
   summary_line: 142 operations · 85 acting · 3 human-in-the-loop
@@ -198,8 +210,13 @@ apis:
   description: The Workspaces API from Deliverd — 1 operation(s) for workspaces.
   name: Deliverd Workspaces API
   slug: deliverd-dev-workspaces-api
-artifact_total: 49
+artifact_total: 50
 common:
+- group: other
+  href: https://artifacts.apis.io/deliverd-dev/capabilities/deliverd-dev-capability-edges.yml
+  title: Deliverd Business Capability Map
+  type: CapabilityMap
+  url: capabilities/deliverd-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/deliverd-dev/agentic-access/deliverd-dev-agentic-access.yml
   title: ''
@@ -424,6 +441,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/deliverd-dev
+- group: build
+  title: ''
+  type: Integrations
+  url: https://deliverd.dev/integrations
 - group: company
   title: ''
   type: About
@@ -432,8 +453,45 @@ common:
   title: ''
   type: X
   url: https://x.com/deliverd_dev
+- group: commercial
+  href: https://artifacts.apis.io/deliverd-dev/terms/deliverd-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deliverd-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deliverd-dev/privacy/deliverd-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deliverd-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deliverd-dev/eligibility/deliverd-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deliverd-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deliverd-dev/ai-preferences/deliverd-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deliverd-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deliverd-dev/data-license/deliverd-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deliverd-dev-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/deliverd-dev/deliverd-skills
 created: '2026-11-05'
 description: 'Deliverd is human-in-the-loop infrastructure for AI agents. When an agent needs a person - for an approval, a decision, missing information or a review - it makes one call: Deliverd can check the agent''s action against policy or ask the right person under your rules about who may decide, returns the answer to the agent, and keeps evidence of who decided what. It works with any agent or tool over MCP, a REST API, TypeScript and Python SDKs and a CLI, with products for approvals, gates, tasks, publishing and compliance.'
+finops:
+- has_sources: true
+  method: derived
+  name: Deliverd Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: deliverd-dev-finops
+  template: false
 image: https://deliverd.dev/opengraph-image-pwu6ef?9de8ef7e68eaf9b5
 layout: provider
 mcp_servers:
@@ -444,21 +502,21 @@ modified: '2026-11-05'
 name: Deliverd
 nav: Providers
 network: true
-overview: 'Deliverd publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Agents API, Ai Systems API, and 26 more. Tagged areas include Company, AI Agents, Human-in-the-Loop, Approvals, and MCP.
+overview: 'Deliverd publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Actions API, Agents API, Ai Systems API, and 26 more. Tagged areas include Company, AI Agents, Human-in-the-loop, Approvals, and MCP.
 
 
   The Deliverd catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Deliverd''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 43 more developer resources.'
+  Deliverd''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 51 more developer resources.'
 plans:
-- name: Deliverd Dev Plans Pricing
+- name: Deliverd Plans Pricing
   plan_count: 5
   slug: deliverd-dev-plans-pricing
 random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Deliverd Dev Rate Limits
+  name: Deliverd Rate Limits
   slug: deliverd-dev-rate-limits
 rules:
 - authorship: generated
@@ -474,27 +532,52 @@ rules:
     warn: 5
   slug: deliverd-dev-rules
 scopes:
-- name: Deliverd Dev Scopes
+- name: Deliverd Scopes
   scope_count: 29
   slug: deliverd-dev-scopes
   summary_line: 29 scopes
 score:
   band: exemplar
-  composite: 68.5
+  composite: 73.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 68.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.06
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 61.5
+    artifact_dirs: 42
+    catalog_earned: 64.5
     catalog_earned_first_party: 20.0
-    catalog_gap: 53.5
+    catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 45.3
-    developer_ergonomics: 85.7
-    discoverability: 65.0
-    operational_transparency: 52.6
+    contract_quality: 50.1
+    developer_ergonomics: 86.0
+    discoverability: 91.7
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 73.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -510,57 +593,67 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Deliverd Dev Authentication
+  name: Deliverd Authentication
   slug: deliverd-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Deliverd Dev Domain Security
+  name: Deliverd Domain Security
   slug: deliverd-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Deliverd Dev Vulnerability Disclosure
+  name: Deliverd Vulnerability Disclosure
   slug: deliverd-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Deliverd Dev Trust Center
+  name: Deliverd Trust Center
   slug: deliverd-dev-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: SOC 2, GDPR
 skill_count: 10
 skills:
 - name: approval
   slug: deliverd-dev-approval
+  url: https://artifacts.apis.io/deliverd-dev/skills/deliverd-dev-approval.md
 - name: artifact
   slug: deliverd-dev-artifact
+  url: https://artifacts.apis.io/deliverd-dev/skills/deliverd-dev-artifact.md
 - name: checkpoint
   slug: deliverd-dev-checkpoint
+  url: https://artifacts.apis.io/deliverd-dev/skills/deliverd-dev-checkpoint.md
 - name: compliance
   slug: deliverd-dev-compliance
+  url: https://artifacts.apis.io/deliverd-dev/skills/deliverd-dev-compliance.md
 - name: ethics-rules
   slug: deliverd-dev-ethics-rules
+  url: https://artifacts.apis.io/deliverd-dev/skills/deliverd-dev-ethics-rules.md
 - name: ethics
   slug: deliverd-dev-ethics
+  url: https://artifacts.apis.io/deliverd-dev/skills/deliverd-dev-ethics.md
 - name: policy
   slug: deliverd-dev-policy
+  url: https://artifacts.apis.io/deliverd-dev/skills/deliverd-dev-policy.md
 - name: prompts
   slug: deliverd-dev-prompts
+  url: https://artifacts.apis.io/deliverd-dev/skills/deliverd-dev-prompts.md
 - name: screen
   slug: deliverd-dev-screen
+  url: https://artifacts.apis.io/deliverd-dev/skills/deliverd-dev-screen.md
 - name: tasks
   slug: deliverd-dev-tasks
+  url: https://artifacts.apis.io/deliverd-dev/skills/deliverd-dev-tasks.md
 slug: deliverd-dev
 tags:
 - Company
 - AI Agents
-- Human-in-the-Loop
+- Human-in-the-loop
 - Approvals
 - MCP
 - Agent Governance

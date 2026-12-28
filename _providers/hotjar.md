@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -64,21 +76,44 @@ apis:
   baseurl_source: declared
   description: OAuth 2.0 client credentials authentication endpoints for obtaining access tokens.
   name: hotjar Authentication API
+  phrasing_intents:
+  - id: createOAuthToken
+    intent: Get an access token for the Hotjar API
+    question: How do I get an access token to call the Hotjar API?
+  phrasing_ops: 1
   slug: hotjar-authentication-api
 - baseURL: https://api.hotjar.com
   baseurl_source: declared
   description: Endpoints for exporting and listing survey response data with cursor-based pagination.
   name: hotjar Survey Responses API
+  phrasing_intents:
+  - id: listSurveyResponses
+    intent: List survey responses
+    question: How do I pull all the responses from a survey?
+  phrasing_ops: 1
   slug: hotjar-survey-responses-api
 - baseURL: https://api.hotjar.com
   baseurl_source: declared
   description: Endpoints for listing surveys and retrieving survey details for a specific site.
   name: hotjar Surveys API
+  phrasing_intents:
+  - id: listSurveys
+    intent: List surveys on a site
+    question: Which surveys are set up on my site?
+  - id: getSurvey
+    intent: Get a survey's details
+    question: What questions and status does a specific survey have?
+  phrasing_ops: 2
   slug: hotjar-surveys-api
 - baseURL: https://api.hotjar.com
   baseurl_source: declared
   description: Endpoints for looking up user data and submitting deletion requests for GDPR compliance.
   name: hotjar User Lookup API
+  phrasing_intents:
+  - id: userLookup
+    intent: Look up or delete a user's data
+    question: How do I find all the data Hotjar holds about a specific user?
+  phrasing_ops: 1
   slug: hotjar-user-lookup-api
 artifact_total: 50
 collections:
@@ -119,7 +154,7 @@ common:
   url: https://contentsquare.com/blog/
 - group: other
   href: https://artifacts.apis.io/hotjar/capabilities/hotjar-capability-edges.yml
-  title: ''
+  title: Hotjar Business Capability Map
   type: CapabilityMap
   url: capabilities/hotjar-capability-edges.yml
 - group: company
@@ -246,7 +281,7 @@ modified: '2026-10-06'
 name: Hotjar
 nav: Providers
 network: true
-overview: 'Hotjar publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Survey Responses API, Surveys API, and 4 more. Tagged areas include Analytics, Surveys, Tracking, Personalization, and Segmentation.
+overview: 'Hotjar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authentication API, Survey Responses API, Surveys API, and 4 more. Tagged areas include Analytics, Surveys, Tracking, Personalization, and Segmentation.
 
 
   The Hotjar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -257,7 +292,7 @@ plans:
 - name: Hotjar Plans Pricing
   plan_count: 6
   slug: hotjar-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Hotjar Rate Limits
@@ -276,9 +311,26 @@ rules:
   slug: hotjar-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 15.1
+      score: 14.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.69
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 42.3
     catalog_earned_first_party: 0.0
     catalog_gap: 72.8
@@ -286,13 +338,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 55.3
-    developer_ergonomics: 23.8
+    contract_quality: 62.2
+    developer_ergonomics: 23.3
     discoverability: 51.8
-    operational_transparency: 5.3
-  previous_composite: 26.7
+    operational_transparency: 4.8
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
     contracts:
@@ -305,9 +357,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

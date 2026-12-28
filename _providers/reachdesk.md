@@ -18,30 +18,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-11-06'
+  score: 54.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Reachdesk operates a first-party remote Model Context Protocol server at https://app.reachdesk.com/mcp, on the same host as its REST API. It is a hosted HTTP endpoint an MCP client POSTs to directly —
@@ -51,36 +63,77 @@ apis:
   baseurl_source: declared
   description: The Bulk Sends API from Reachdesk — 1 operation(s) for bulk sends.
   name: Reachdesk Bulk Sends API
+  phrasing_intents:
+  - id: bulk-create
+    intent: Send a campaign gift to many recipients
+    question: How do I send a gift from a campaign to a long list of recipients at once?
+  phrasing_ops: 1
   slug: reachdesk-bulk-sends-api
 - baseURL: https://app.reachdesk.com/api/v2
   baseurl_source: declared
   description: The Campaigns API from Reachdesk — 1 operation(s) for campaigns.
   name: Reachdesk Campaigns API
+  phrasing_intents:
+  - id: trigger-campaign
+    intent: Send a gift from a campaign
+    question: How do I trigger a gift send from a campaign?
+  phrasing_ops: 1
   slug: reachdesk-campaigns-api
 - baseURL: https://app.reachdesk.com/api/v2
   baseurl_source: declared
   description: The Contacts API from Reachdesk — 1 operation(s) for contacts.
   name: Reachdesk Contacts API
+  phrasing_intents:
+  - id: list-contacts
+    intent: List organization contacts
+    question: Who are the people in my organization?
+  phrasing_ops: 1
   slug: reachdesk-contacts-api
 - baseURL: https://app.reachdesk.com/api/v2
   baseurl_source: declared
   description: The Gdpr API from Reachdesk — 2 operation(s) for gdpr.
   name: Reachdesk Gdpr API
+  phrasing_intents:
+  - id: create-gdpr-request
+    intent: Submit a GDPR erasure or export request
+    question: How do I request erasure of a subject's data under GDPR?
+  - id: get-gdpr-request
+    intent: Check a GDPR request's status
+    question: Has my GDPR erasure request been processed yet?
+  phrasing_ops: 2
   slug: reachdesk-gdpr-api
 - baseURL: https://app.reachdesk.com/api/v2
   baseurl_source: declared
   description: The Organization API from Reachdesk — 1 operation(s) for organization.
   name: Reachdesk Organization API
+  phrasing_intents:
+  - id: get-organization
+    intent: Get my organization's details
+    question: Which organization does my API token belong to?
+  phrasing_ops: 1
   slug: reachdesk-organization-api
 - baseURL: https://app.reachdesk.com/api/v2
   baseurl_source: declared
   description: The Sends API from Reachdesk — 1 operation(s) for sends.
   name: Reachdesk Sends API
+  phrasing_intents:
+  - id: list-sends
+    intent: List sent messages
+    question: Which messages did my team send last month?
+  - id: get-send
+    intent: Get a sent message
+    question: How do I look up one sent message?
+  phrasing_ops: 2
   slug: reachdesk-sends-api
 - baseURL: https://app.reachdesk.com/api/v2
   baseurl_source: declared
   description: The Transactions API from Reachdesk — 1 operation(s) for transactions.
   name: Reachdesk Transactions API
+  phrasing_intents:
+  - id: list-transactions
+    intent: List credit transactions
+    question: How do I see the credit balance transactions in my organization?
+  phrasing_ops: 1
   slug: reachdesk-transactions-api
 artifact_total: 25
 asyncapis:
@@ -94,7 +147,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/reachdesk/capabilities/reachdesk-capability-edges.yml
-  title: ''
+  title: Reachdesk Business Capability Map
   type: CapabilityMap
   url: capabilities/reachdesk-capability-edges.yml
 - group: auth
@@ -258,6 +311,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/reachdesk-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/reachdesk/terms/reachdesk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reachdesk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reachdesk/privacy/reachdesk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reachdesk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reachdesk/compliance/reachdesk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/reachdesk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/reachdesk/eligibility/reachdesk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reachdesk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/reachdesk/ai-preferences/reachdesk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/reachdesk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/reachdesk/data-license/reachdesk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reachdesk-data-license.yml
 created: '2026-06-13'
 description: Reachdesk is a global B2B corporate gifting and direct mail platform that enables sales, marketing, and customer success teams to send physical gifts, branded merchandise, and digital rewards at scale. The Reachdesk REST API allows programmatic triggering of gift campaigns, integration with CRM and marketing automation tools, and management of sending workflows across 180+ countries. API tokens are generated via the platform settings and used to authenticate requests for campaign triggering and gift delivery operations.
 finops:
@@ -283,13 +366,13 @@ modified: '2026-08-13'
 name: Reachdesk
 nav: Providers
 network: true
-overview: 'Reachdesk publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Sends API, Campaigns API, Contacts API, and 5 more. Tagged areas include Corporate Gifting, Direct Mail, Swag, B2B, and Sales Enablement.
+overview: 'Reachdesk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bulk Sends API, Campaigns API, Contacts API, and 5 more. Tagged areas include Corporate Gifting, Direct Mail, Swag, B2B, and Sales Enablement.
 
 
   The Reachdesk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Reachdesk''s developer surface includes authentication, documentation, support, engineering blog, pricing, API reference, getting-started guide, and 29 more developer resources.'
+  Reachdesk''s developer surface includes authentication, documentation, support, engineering blog, pricing, API reference, getting-started guide, and 35 more developer resources.'
 plans:
 - name: Reachdesk Plans Pricing
   plan_count: 5
@@ -297,7 +380,7 @@ plans:
 - name: Reachdesk Price Estimates
   plan_count: 0
   slug: reachdesk-price-estimates
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Reachdesk Rate Limits
@@ -322,23 +405,40 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 61.6
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.95
+      facet: regulatory
+      mean: 15.1
+      score: 34.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.4
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 67.5
     catalog_earned_first_party: 12.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 65.5
-    developer_ergonomics: 58.9
+    contract_quality: 67.3
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 59.9
+    operational_transparency: 26.2
+  previous_composite: 62.4
   provenance:
     conformance: derived
     contracts:
@@ -350,12 +450,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -378,12 +482,16 @@ skill_count: 4
 skills:
 - name: reachdesk-bulk-send
   slug: reachdesk-bulk-send
+  url: https://artifacts.apis.io/reachdesk/skills/reachdesk-bulk-send.md
 - name: reachdesk-gdpr-request
   slug: reachdesk-gdpr-request
+  url: https://artifacts.apis.io/reachdesk/skills/reachdesk-gdpr-request.md
 - name: reachdesk-reconcile-spend
   slug: reachdesk-reconcile-spend
+  url: https://artifacts.apis.io/reachdesk/skills/reachdesk-reconcile-spend.md
 - name: reachdesk-send-a-gift
   slug: reachdesk-send-a-gift
+  url: https://artifacts.apis.io/reachdesk/skills/reachdesk-send-a-gift.md
 slug: reachdesk
 tags:
 - Corporate Gifting

@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 5.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The REST API served by every Qumulo cluster for managing files, snapshots, quotas, replication, multi-protocol shares (NFS/SMB/S3/FTP), networking, cluster lifecycle, monitoring/analytics, and access '
@@ -157,6 +169,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/qumulo-llms.txt
+- group: other
+  href: https://artifacts.apis.io/qumulo/privacy/qumulo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qumulo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qumulo/compliance/qumulo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qumulo-compliance.yml
 created: '2026-07-17'
 description: Qumulo is an enterprise data platform company that delivers a single, unified file and object storage system spanning on-premises data centers, the edge, and the public cloud (AWS, Azure, GCP) at exabyte scale. Every Qumulo cluster exposes a comprehensive versioned REST API (v1/v2/v3+) and the companion `qq` command-line tool for programmatic administration of files, snapshots, quotas, replication, multi-protocol access (NFS, SMB, S3, FTP), networking, cluster operations, monitoring/analytics, and access control. The platform targets data-intensive workloads such as AI/ML, high-performance computing, media and entertainment, genomics, and enterprise backup, giving organizations a global namespace and real-time analytics across their unstructured data.
 image: https://www.datocms-assets.com/195389/1770871886-share-qumulo.jpg
@@ -168,13 +190,24 @@ network: true
 overview: 'Qumulo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Storage, File Storage, Data Platform, and Cloud Storage.
 
 
-  Qumulo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 18 more developer resources.'
-random_paper: 3
+  Qumulo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 20 more developer resources.'
+random_paper: 35
 score:
-  band: developing
-  composite: 39.9
+  band: thin
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    base: 35.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.25
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -182,13 +215,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 39.9
+    operational_transparency: 26.2
+  previous_composite: 37.2
   provenance:
     conformance: first-party
   regulatory:
@@ -196,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

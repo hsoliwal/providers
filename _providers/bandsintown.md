@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,7 +69,7 @@ apis:
   description: The artist information API from Bandsintown — 1 operation(s) for artist information.
   name: Bandsintown artist information API
   slug: bandsintown-artist-information-api
-artifact_total: 17
+artifact_total: 20
 collections:
 - collection_type: open
   name: Bandsintown artist events API
@@ -66,6 +78,76 @@ collections:
   name: Bandsintown artist events artist information API
   slug: open-bandsintown-artist-information-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/bandsintown/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bandsintown/rules/bandsintown-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bandsintown-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bandsintown/rules/bandsintown-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bandsintown-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bandsintown/json-ld/bandsintown-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bandsintown-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bandsintown/vocabulary/bandsintown-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bandsintown-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/bandsintown/data-model/bandsintown-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bandsintown-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/bandsintown/conformance/bandsintown-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bandsintown-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/bandsintown/llms/bandsintown-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bandsintown-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/bandsintown/well-known/bandsintown-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bandsintown-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bandsintown/well-known/bandsintown-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bandsintown-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bandsintown/hosts/bandsintown-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bandsintown-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bandsintown/integrations/bandsintown-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bandsintown-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bandsintown/vendors/bandsintown-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bandsintown-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bandsintown/packages/bandsintown-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bandsintown-packages.yml
 - group: agent
   href: https://artifacts.apis.io/bandsintown/agentic-access/bandsintown-agentic-access.yml
   title: ''
@@ -131,8 +213,38 @@ common:
   title: ''
   type: FinOps
   url: finops/bandsintown-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/bandsintown/terms/bandsintown-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bandsintown-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bandsintown/privacy/bandsintown-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bandsintown-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bandsintown/eligibility/bandsintown-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bandsintown-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bandsintown/data-license/bandsintown-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bandsintown-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Documentation pages are JavaScript-rendered and provide no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 404
+    url: https://help.artists.bandsintown.com/openapi.json
+  - status: 403
+    url: https://rest.bandsintown.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-28'
-description: Bandsintown is a concert discovery platform that connects fans with live music events through a REST API for accessing artist event listings, venue information, and fan notification management. The platform serves as the largest database of upcoming concert listings and concert tickets, enabling artists, developers, and partners to display tour dates, retrieve artist metadata, filter events by date range, and drive fan engagement through RSVP and notification tracking. API access requires an app_id parameter obtained through the Bandsintown for Artists account settings or via a partnership request for broader integration use cases.
+description: Bandsintown is the world’s leading live‑music discovery platform, helping concert‑goers connect with their favorite artists. Through a REST API developers can access artist event listings, venue information, and fan‑notification management. The service powers the largest database of upcoming concert listings and tickets, enabling partners to display tour dates, retrieve artist metadata, filter events by date range, and drive fan engagement via RSVP and notifications. It also offers community features such as fan reviews, concert photos, and exclusive content, fostering a vibrant musical community. API access requires an app_id obtained via the Bandsintown for Artists account settings or a partnership request for broader integration use cases.
 examples:
 - key_count: 9
   name: Artist Data Example
@@ -153,6 +265,12 @@ json_schemas:
 - name: ArtistData
   property_count: 9
   slug: artist-data
+- name: ArtistData
+  property_count: 9
+  slug: bandsintown-artist-data
+- name: EventData
+  property_count: 9
+  slug: bandsintown-event-data
 - name: EventData
   property_count: 9
   slug: event-data
@@ -172,18 +290,18 @@ modified: '2026-06-13'
 name: Bandsintown
 nav: Providers
 network: true
-overview: 'Bandsintown publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: artist events API and artist information API. Tagged areas include Concerts, Live Music, Event, Artists, and Venues.
+overview: 'Bandsintown publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: artist events API and artist information API. Tagged areas include Concerts, Live Music, Event, Artists, and Venues.
 
 
-  The Bandsintown catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Bandsintown catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Bandsintown''s developer surface includes documentation, getting-started guide, engineering blog, and 12 more developer resources.'
+  Bandsintown''s developer surface includes documentation, getting-started guide, engineering blog, and 30 more developer resources.'
 plans:
 - name: Bandsintown Plans Pricing
   plan_count: 2
   slug: bandsintown-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 1
   name: Bandsintown Rate Limits
@@ -200,40 +318,66 @@ rules:
     info: 1
     warn: 4
   slug: bandsintown-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 89
+  extends:
+  - spectral:oas
+  name: Bandsintown API Rules
+  rule_count: 48
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 1
+    warn: 1
+  slug: bandsintown-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    base: 46.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.33
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 55.3
+    artifact_dirs: 33
+    catalog_earned: 63.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.8
+    catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
-    contract_governance: 9.8
-    contract_quality: 44.8
-    developer_ergonomics: 45.2
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 37.8
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 58.1
+    developer_ergonomics: 50.5
+    discoverability: 83.9
+    operational_transparency: 33.3
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

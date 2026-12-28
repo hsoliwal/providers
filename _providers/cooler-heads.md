@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Anonymous Model Context Protocol endpoint served from the Cooler Heads web host. It is the Wix Site MCP surface (platform-provided, not a first-party Cooler Heads API): nine tools that let an agent re'
@@ -122,7 +134,18 @@ overview: 'Cooler Heads is listed with 1 API on the [APIs.io](https://apis.io/) 
 random_paper: 6
 score:
   band: emerging
-  composite: 12.1
+  composite: 11.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.31
+      facet: regulatory
+      mean: 12.1
+      score: 10.0
+      weight: 0.15
+    base: 11.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.62
   coverage:
     artifact_dirs: 10
     catalog_earned: 37.0
@@ -135,10 +158,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 75.8
+    developer_ergonomics: 18.6
+    discoverability: 76.7
     operational_transparency: 0.0
-  previous_composite: 12.1
+  previous_composite: 11.6
   provenance:
     conformance: derived
     mcp: platform-generated
@@ -147,9 +170,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

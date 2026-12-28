@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,6 +64,7 @@ apis:
   slug: shibboleth-idp
 - baseURL: https://spiral.imperial.ac.uk/server/api
   baseurl_source: declared
+  conformant_ops: 4
   description: 'Imperial''s institutional open-access repository, exposed over the DSpace 7 HAL+JSON REST API at https://spiral.imperial.ac.uk/server/api. The read-oriented subset is genuinely public: /core/communitie'
   name: Spiral Open Access Repository (DSpace 7 REST API)
   slug: spiral-dspace-rest
@@ -78,7 +91,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/imperial-college-london/capabilities/imperial-college-london-capability-edges.yml
-  title: ''
+  title: Imperial College London Business Capability Map
   type: CapabilityMap
   url: capabilities/imperial-college-london-capability-edges.yml
 - group: company
@@ -172,6 +185,15 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/imperial-college-london/privacy/imperial-college-london-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/imperial-college-london-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/imperialcollegelondon/ese-borg-skills
 coverage:
   detail: 'Verified institution-operated and machine-readable: the Shibboleth IdP metadata document (200, 12,549 bytes of SAML 2.0 EntityDescriptor, entityID https://shibboleth.imperial.ac.uk/shibboleth, present in the UK Access Management Federation aggregate alongside 11,112 other entities) and www.imperial.ac.uk/llms.txt (200, 5,803 bytes, self-dated 2026-06-23, with per-section crawl priorities and attribution rules). Verified live but tenant-operated: the Spiral DSpace 7.6.1 REST API and its OAI-PMH endpoint (11 metadata prefixes, OpenAIRE CERIF 1.1), the Canvas LTI 1.3 JWKS and OIDC discovery documents, and the Blackboard Learn public REST version endpoint. Institution-operated but gated: api.imperial.ac.uk resolves to 20.77.142.125 (Azure) and answers every path — /, /v1, /docs, /openapi.json, /swagger.json, /health, /.well-known/openapi.json — with `{"statusCode":404,"message":"Resource not found"}` as application/json. That is a live API gateway with no published surface, not a
     dead host. Confirmed dead or absent, and removed from or never added to this profile: data.imperial.ac.uk, developer.imperial.ac.uk and openaccess.imperial.ac.uk (no DNS); www.imperial.ac.uk/business-school/icbs-apis/ (403 that renders a "Page not found" body — soft-404, and robots.txt disallows it); profiles.imperial.ac.uk (200 but the identical 4,151-byte SPA shell at /, /api and /server/api — soft-200, no API); /.well-known/security.txt and /news/rss/ (404 HTML).'
@@ -267,18 +289,18 @@ modified: '2026-08-19'
 name: Imperial College London
 nav: Providers
 network: true
-overview: 'Imperial College London publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Spiral Open Access Repository (DSpace 7 REST API), and 4 more. Tagged areas include University, Higher Education, Education, Russell Group, and United Kingdom.
+overview: 'Imperial College London publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Spiral Open Access Repository (DSpace 7 REST API), and 4 more. Tagged areas include University, Higher Education, Education, Russell Group, and United Kingdom.
 
 
   The Imperial College London catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Imperial College London''s developer surface includes engineering blog, support, and 20 more developer resources.'
+  Imperial College London''s developer surface includes engineering blog, support, and 22 more developer resources.'
 plans:
 - name: Imperial College London Plans Pricing
   plan_count: 2
   slug: imperial-college-london-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Imperial College London Rate Limits
@@ -308,9 +330,20 @@ rules:
   slug: imperial-college-london-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 18.4
+      score: 10.6
+      weight: 0.15
+    base: 32.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.05
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 47.3
     catalog_earned_first_party: 0.0
     catalog_gap: 67.8
@@ -318,12 +351,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 9.8
-    contract_quality: 49.9
-    developer_ergonomics: 23.8
+    contract_quality: 56.3
+    developer_ergonomics: 29.5
     discoverability: 64.3
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -332,7 +365,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 28.5
+  previous_composite: 31.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -346,9 +379,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -14,37 +14,49 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: full
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.0
-  scored_at: '2026-11-06'
+  score: 73.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 35
+- acting_count: 34
   human_in_the_loop: 0
   name: Loops Agentic Access
   operation_count: 64
   slug: loops-agentic-access
-  summary_line: 64 operations · 35 acting
+  summary_line: 64 operations · 34 acting
 api_count: 1
 apis:
 - baseURL: https://app.loops.so/api/v1
@@ -420,7 +432,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/loops/capabilities/loops-capability-edges.yml
-  title: ''
+  title: Loops Business Capability Map
   type: CapabilityMap
   url: capabilities/loops-capability-edges.yml
 - group: agent
@@ -626,10 +638,48 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/sendwithloops
+- group: build
+  title: ''
+  type: Integrations
+  url: https://loops.so/docs/integrations
 - group: other
   title: ''
   type: Glossary
   url: https://loops.so/glossary
+- group: commercial
+  href: https://artifacts.apis.io/loops/terms/loops-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/loops-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/loops/privacy/loops-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/loops-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/loops/compliance/loops-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/loops-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/loops/eligibility/loops-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/loops-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/loops/ai-preferences/loops-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/loops-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/loops/data-license/loops-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/loops-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://loops.so/.well-known/agent-skills/index.json
 created: '2026-05-08'
 description: Loops is an email platform built for software companies, combining marketing campaigns, product and lifecycle automation, and transactional email on one contact model. Its REST API v1 exposes 64 operations across contacts, contact properties, mailing lists, audience segments, events and event patterns, campaigns, transactional emails, email messages authored in its own LMX markup, themes, components, uploads and workflow graphs, plus a 17-event signed webhook surface. Loops publishes its OpenAPI 3.1 document openly, ships first-party SDKs for JavaScript, Go, PHP, Ruby and Nuxt, a Go CLI, four versioned Agent Skills, and a hosted OAuth-protected MCP server at mcp.loops.so. Pricing is based on stored subscribed contacts rather than send volume, with a permanent free tier. The operating company is Astrodon Corporation.
 finops:
@@ -650,13 +700,13 @@ modified: '2026-08-13'
 name: Loops
 nav: Providers
 network: true
-overview: 'Loops publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including API key API, Audience segments API, Campaign groups API, and 18 more. Tagged areas include Email, Email API, Marketing Automation, Transactional Email, and Lifecycle Email.
+overview: 'Loops publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including API key API, Audience segments API, Campaign groups API, and 18 more. Tagged areas include Email, Email API, Marketing Automation, Transactional Email, and Lifecycle Email.
 
 
   The Loops catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Loops'' developer surface includes authentication, code examples, CLI, changelog, documentation, API reference, getting-started guide, and 39 more developer resources.'
+  Loops'' developer surface includes authentication, code examples, CLI, changelog, documentation, API reference, getting-started guide, and 47 more developer resources.'
 plans:
 - name: Loops Plans Pricing
   plan_count: 3
@@ -664,7 +714,7 @@ plans:
 - name: Loops Price Estimates
   plan_count: 0
   slug: loops-price-estimates
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 8
   name: Loops Rate Limits
@@ -689,23 +739,40 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 76.6
+  composite: 77.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.95
+      facet: regulatory
+      mean: 15.1
+      score: 34.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 73.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.96
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 63.7
-    developer_ergonomics: 78.6
+    contract_quality: 70.0
+    developer_ergonomics: 79.1
     discoverability: 75.0
-    operational_transparency: 73.7
-  previous_composite: 75.4
+    operational_transparency: 69.0
+  previous_composite: 77.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -721,9 +788,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -746,12 +813,16 @@ skill_count: 4
 skills:
 - name: loops-api
   slug: loops-api
+  url: https://artifacts.apis.io/loops/skills/loops-api.md
 - name: loops-cli
   slug: loops-cli
+  url: https://artifacts.apis.io/loops/skills/loops-cli.md
 - name: loops-email-sending-best-practices
   slug: loops-email-sending-best-practices
+  url: https://artifacts.apis.io/loops/skills/loops-email-sending-best-practices.md
 - name: loops-lmx
   slug: loops-lmx
+  url: https://artifacts.apis.io/loops/skills/loops-lmx.md
 slug: loops
 tags:
 - Email

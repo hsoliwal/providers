@@ -11,37 +11,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Startup Jobs Agentic Access
+  name: startup-jobs Agentic Access
   operation_count: 7
   slug: startup-jobs-agentic-access
   summary_line: 7 operations
@@ -64,6 +76,7 @@ apis:
   slug: startup-jobs-locations-api
 - baseURL: https://api.startup.jobs
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from startup-jobs — 1 operation(s) for openapi.json.
   name: startup-jobs Openapi.json API
   slug: startup-jobs-openapi-json-api
@@ -72,8 +85,13 @@ apis:
   description: The Roles API from startup-jobs — 1 operation(s) for roles.
   name: startup-jobs Roles API
   slug: startup-jobs-roles-api
-artifact_total: 26
+artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/startup-jobs/capabilities/startup-jobs-capability-edges.yml
+  title: startup-jobs Business Capability Map
+  type: CapabilityMap
+  url: capabilities/startup-jobs-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/startup-jobs/agentic-access/startup-jobs-agentic-access.yml
   title: ''
@@ -184,21 +202,21 @@ modified: '2026-10-31'
 name: startup-jobs
 nav: Providers
 network: true
-overview: 'startup-jobs publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Jobs API, Locations API, and 2 more. Tagged areas include Company.
+overview: 'startup-jobs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Companies API, Jobs API, Locations API, and 2 more. Tagged areas include Company.
 
 
   The startup-jobs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  startup-jobs'' developer surface includes authentication and 15 more developer resources.'
+  startup-jobs'' developer surface includes authentication and 16 more developer resources.'
 plans:
-- name: Startup Jobs Plans Pricing
+- name: startup-jobs Plans Pricing
   plan_count: 0
   slug: startup-jobs-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Startup Jobs Rate Limits
+  name: startup-jobs Rate Limits
   slug: startup-jobs-rate-limits
 rules:
 - authorship: generated
@@ -213,16 +231,22 @@ rules:
     info: 3
     warn: 1
   slug: startup-jobs-rules
-scopes:
-- name: Startup Jobs Scopes
-  scope_count: 0
-  slug: startup-jobs-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.0
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 29.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.64
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
@@ -232,11 +256,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 63.1
-    developer_ergonomics: 13.7
-    discoverability: 44.6
-    operational_transparency: 5.3
-  previous_composite: 28.0
+    contract_quality: 71.7
+    developer_ergonomics: 13.4
+    discoverability: 51.8
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -252,39 +282,46 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Startup Jobs Authentication
+  name: startup-jobs Authentication
   slug: startup-jobs-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Startup Jobs Domain Security
+  name: startup-jobs Domain Security
   slug: startup-jobs-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 7
 skills:
 - name: get-lcompany
   slug: startup-jobs-get-lcompany
+  url: https://artifacts.apis.io/startup-jobs/skills/startup-jobs-get-lcompany.md
 - name: get-ljob
   slug: startup-jobs-get-ljob
+  url: https://artifacts.apis.io/startup-jobs/skills/startup-jobs-get-ljob.md
 - name: get-lopen-lapi-lspec
   slug: startup-jobs-get-lopen-lapi-lspec
+  url: https://artifacts.apis.io/startup-jobs/skills/startup-jobs-get-lopen-lapi-lspec.md
 - name: list-lcompany-ljobs
   slug: startup-jobs-list-lcompany-ljobs
+  url: https://artifacts.apis.io/startup-jobs/skills/startup-jobs-list-lcompany-ljobs.md
 - name: list-ljobs
   slug: startup-jobs-list-ljobs
+  url: https://artifacts.apis.io/startup-jobs/skills/startup-jobs-list-ljobs.md
 - name: list-llocations
   slug: startup-jobs-list-llocations
+  url: https://artifacts.apis.io/startup-jobs/skills/startup-jobs-list-llocations.md
 - name: list-lroles
   slug: startup-jobs-list-lroles
+  url: https://artifacts.apis.io/startup-jobs/skills/startup-jobs-list-lroles.md
 slug: startup-jobs
 tags:
 - Company

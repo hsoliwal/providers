@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: The business-to-business FHIR Gateway for connecting conformant clinical software to the My Health Record national shared health record. Exposes FHIR-based read and upload interactions for clinical do
@@ -185,7 +197,7 @@ overview: 'Australian Digital Health Agency is listed with 6 APIs on the [APIs.i
 
 
   Australian Digital Health Agency''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, support, and 18 more developer resources.'
-random_paper: 14
+random_paper: 6
 scopes:
 - name: Australian Digital Health Agency Scopes
   scope_count: 2
@@ -193,9 +205,20 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.8
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 12.1
+      score: 27.0
+      weight: 0.15
+    base: 28.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.43
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -205,10 +228,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 32.3
-    developer_ergonomics: 47.0
+    contract_quality: 37.0
+    developer_ergonomics: 45.9
     discoverability: 69.6
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -216,7 +239,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 30.8
+  previous_composite: 30.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -226,9 +249,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -248,10 +271,13 @@ skill_count: 3
 skills:
 - name: Expand a value set on the NCTS FHIR terminology server
   slug: australian-digital-health-agency-expand-valueset
+  url: https://artifacts.apis.io/australian-digital-health-agency/skills/australian-digital-health-agency-expand-valueset.md
 - name: Download terminology releases from the NCTS syndication feed
   slug: australian-digital-health-agency-syndicate-terminology
+  url: https://artifacts.apis.io/australian-digital-health-agency/skills/australian-digital-health-agency-syndicate-terminology.md
 - name: Validate a code against a value set (NCTS)
   slug: australian-digital-health-agency-validate-code
+  url: https://artifacts.apis.io/australian-digital-health-agency/skills/australian-digital-health-agency-validate-code.md
 slug: australian-digital-health-agency
 tags:
 - Healthcare

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
 - description: 'UBS''s EU PSD2-compliant open banking API set covering Account Information Services (AIS), Payment Initiation Services (PIS), and Confirmation of Funds (CoF). Used by licensed third-party providers to '
@@ -131,10 +143,21 @@ overview: 'UBS is listed with 7 APIs on the [APIs.io](https://apis.io/) network.
 
 
   UBS''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, support, and 4 more developer resources.'
-random_paper: 18
+random_paper: 10
 score:
   band: emerging
-  composite: 11.3
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.66
+      facet: regulatory
+      mean: 20.4
+      score: 2.7
+      weight: 0.15
+    base: 14.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.84
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -147,18 +170,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
-    discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 11.3
+    developer_ergonomics: 37.2
+    discoverability: 64.3
+    operational_transparency: 4.8
+  previous_composite: 11.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -167,7 +191,7 @@ score:
 screenshot: https://apis.io/screenshots/ubs/ubs-2026-06-20T195946.png
 security:
 - kind: domain-security
-  name: Ubs Domain Security
+  name: UBS Domain Security
   slug: ubs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ubs

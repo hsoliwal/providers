@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.havenly.com
@@ -47,6 +59,7 @@ apis:
   slug: havenly-addresses-api
 - baseURL: https://api.havenly.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Attribute Types API from Havenly — 1 operation(s) for attribute types.
   name: Havenly Attribute Types API
   slug: havenly-attribute-types-api
@@ -136,7 +149,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/havenly/capabilities/havenly-capability-edges.yml
-  title: ''
+  title: Havenly Business Capability Map
   type: CapabilityMap
   url: capabilities/havenly-capability-edges.yml
 - group: agent
@@ -213,6 +226,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/havenly-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/havenly/terms/havenly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/havenly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/havenly/privacy/havenly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/havenly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/havenly/eligibility/havenly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/havenly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/havenly/ai-preferences/havenly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/havenly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/havenly/data-license/havenly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/havenly-data-license.yml
 created: '2026-07-17'
 description: Havenly is an online interior-design platform that connects clients with professional designers for virtual and in-person home-decorating services. Clients take a style quiz, match with a designer, collaborate on 3D room renderings, and shop curated furniture and decor from partner brands at exclusive prices. Havenly also offers AI-assisted design. The company exposes a REST API (documented publicly via Postman at api-docs.havenly.com) covering users and profiles, addresses, design boards and board products, a vendor product catalog (vendor variants), attribute types, board feedback, and user opinions/likes. Authentication is OAuth2 (password grant) returning a Bearer token; HAL+JSON responses use page/limit pagination and zf-doctrine-querybuilder query filters. Havenly is backed by 500 Global and Foundry Group.
 image: https://havenly.com/favicon.ico
@@ -221,14 +259,14 @@ modified: '2026-07-19'
 name: Havenly
 nav: Providers
 network: true
-overview: 'Havenly publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Attribute Types API, Authentication API, and 8 more. Tagged areas include Company, Interior Design, Home Decor, Furniture, and E-Commerce.
+overview: 'Havenly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Addresses API, Attribute Types API, Authentication API, and 8 more. Tagged areas include Company, Interior Design, Home Decor, Furniture, and E-Commerce.
 
 
   The Havenly catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Havenly''s developer surface includes documentation, API reference, pricing, signup flow, engineering blog, support, and 12 more developer resources.'
-random_paper: 15
+  Havenly''s developer surface includes documentation, API reference, pricing, signup flow, engineering blog, support, and 17 more developer resources.'
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -248,10 +286,27 @@ scopes:
   slug: havenly-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.89
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -259,13 +314,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 13.6
-    contract_quality: 47.3
-    developer_ergonomics: 38.7
+    contract_quality: 51.5
+    developer_ergonomics: 37.8
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 38.6
+  previous_composite: 39.9
   provenance:
     contracts:
       callable: 100.0
@@ -279,9 +334,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -300,8 +355,10 @@ skill_count: 2
 skills:
 - name: Add a vendor product to a design board
   slug: havenly-add-product-to-board
+  url: https://artifacts.apis.io/havenly/skills/havenly-add-product-to-board.md
 - name: Authenticate and browse the Havenly vendor catalog
   slug: havenly-authenticate-and-list-catalog
+  url: https://artifacts.apis.io/havenly/skills/havenly-authenticate-and-list-catalog.md
 slug: havenly
 tags:
 - Company

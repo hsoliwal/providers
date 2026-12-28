@@ -17,33 +17,60 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 4.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
-- description: API for Aqta's Seal product providing AI verification and receipt generation.
+- description: Seal API for authorizing agent actions and model calls against operator policy and returning Ed25519-signed decision receipts, plus the public attestation key for offline verification.
   name: Seal API
   slug: seal-api
 artifact_total: 5
 common:
+- group: build
+  href: https://artifacts.apis.io/aqta-ai/packages/aqta-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/aqta-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/aqta-ai/packages/aqta-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aqta-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/aqta-ai/integrations/aqta-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/aqta-ai-integration-edges.yml
 - group: auth
   title: ''
   type: Compliance
@@ -148,58 +175,100 @@ common:
   title: ''
   type: Website
   url: https://aqta.ai/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://app.aqta.ai/docs
+- group: auth
+  title: ''
+  type: BugBounty
+  url: https://aqta.ai/bounty
+- group: commercial
+  href: https://artifacts.apis.io/aqta-ai/terms/aqta-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aqta-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aqta-ai/privacy/aqta-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aqta-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aqta-ai/eligibility/aqta-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aqta-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aqta-ai/ai-preferences/aqta-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aqta-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aqta-ai/data-license/aqta-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aqta-ai-data-license.yml
 coverage:
-  checked: '2026-11-01'
-  detail: Documentation pages are client‑side rendered JavaScript, preventing machine‑readable spec discovery.
+  checked: '2026-12-02'
+  detail: Documentation is publicly available at https://doc.aqta.ai but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
   evidence:
   - status: 200
-    url: https://doc.aqta.ai/docs
-  reason: js-rendered-docs
+    url: https://doc.aqta.ai
+  reason: no-machine-readable-spec
   state: unreadable
 created: '2026-11-01'
-description: Aqta builds AI verification products that ensure autonomous agents act within approved parameters. Their flagship Seal product checks and signs AI decisions before they are executed, providing an auditable receipt. Testera offers free language‑learning AI tutors in over 20 languages. Based in Dublin, the team combines AI safety expertise with cloud security and risk consulting to create transparent, verifiable AI workflows for enterprises and developers.
+description: Aqta (Aqta Technologies Limited, Dublin) builds Seal and Testera. Seal produces signed decision records for AI systems - a gateway checks each model call or agent tool action against the operator's policy and any human approval, then signs the decision with Ed25519 so anyone can verify it offline against Aqta's published key, starting with supplier payments. Testera offers free AI voice tutors and language games for speaking practice, Irish first.
 image: https://aqta.ai/og-aqta-2026-10-25.jpg
 layout: provider
 mcp_servers:
 - description: Remote MCP server at app.aqta.ai.
   name: Aqta MCP Server
   slug: aqta-ai-mcp-yml
-modified: '2026-11-01'
+modified: '2026-12-02'
 name: Aqta
 nav: Providers
 network: true
 overview: 'Aqta is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Verification, Transparency, Dublin, and Startups.
 
 
-  Aqta''s developer surface includes support, engineering blog, documentation, and 20 more developer resources.'
-random_paper: 22
+  Aqta''s developer surface includes support, engineering blog, documentation, API reference, and 29 more developer resources.'
+random_paper: 30
 score:
-  band: emerging
-  composite: 14.2
+  band: thin
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    base: 27.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.52
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 32.0
+    artifact_dirs: 17
+    catalog_earned: 37.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 57.5
-    operational_transparency: 15.8
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - ireland
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-    regions:
-    - europe
-    - united-kingdom-ireland
-  previous_composite: 21.8
+    developer_ergonomics: 30.2
+    discoverability: 86.7
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.5
   provenance:
     mcp: first-party
   regulatory:
@@ -207,25 +276,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aqta-ai/aqta-ai-2026-12-08T192657.png
 security:
 - kind: domain-security
-  name: Aqta Ai Domain Security
+  name: Aqta Domain Security
   slug: aqta-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aqta Ai Vulnerability Disclosure
+  name: Aqta Vulnerability Disclosure
   slug: aqta-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Aqta Ai Trust Center
+  name: Aqta Trust Center
   slug: aqta-ai-trust-center
   summary_line: HIPAA, GDPR
 slug: aqta-ai

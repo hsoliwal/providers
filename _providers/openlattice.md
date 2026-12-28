@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.openlattice.com
@@ -120,7 +132,7 @@ common:
   url: plans/openlattice-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/openlattice/capabilities/openlattice-capability-edges.yml
-  title: ''
+  title: OpenLattice Business Capability Map
   type: CapabilityMap
   url: capabilities/openlattice-capability-edges.yml
 - group: other
@@ -194,7 +206,7 @@ modified: '2026-07-20'
 name: OpenLattice
 nav: Providers
 network: true
-overview: 'OpenLattice publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorizations API, Data API, Edm API, and 4 more. Tagged areas include Company, Data Integration, Entity Data Model, Public Sector, and Analytics.
+overview: 'OpenLattice publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authorizations API, Data API, Edm API, and 4 more. Tagged areas include Company, Data Integration, Entity Data Model, Public Sector, and Analytics.
 
 
   The OpenLattice catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -202,16 +214,16 @@ overview: 'OpenLattice publishes 7 API contracts indexed on the [APIs.io](https:
 
   OpenLattice''s developer surface includes pricing, authentication, and 15 more developer resources.'
 plans:
-- name: Openlattice Plans Pricing
+- name: OpenLattice Plans Pricing
   plan_count: 5
   slug: openlattice-plans-pricing
-- name: Openlattice Price Estimates
+- name: OpenLattice Price Estimates
   plan_count: 0
   slug: openlattice-price-estimates
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Openlattice Rate Limits
+  name: OpenLattice Rate Limits
   slug: openlattice-rate-limits
 rules:
 - authorship: generated
@@ -228,7 +240,24 @@ rules:
   slug: openlattice-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.96
+      facet: regulatory
+      mean: 13.3
+      score: 6.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 32.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.13
   coverage:
     artifact_dirs: 22
     catalog_earned: 53.5
@@ -238,13 +267,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 39.8
-    developer_ergonomics: 28.0
+    contract_quality: 43.4
+    developer_ergonomics: 27.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 33.4
+    operational_transparency: 4.8
+  previous_composite: 32.1
   provenance:
     contracts:
       callable: 0.0
@@ -258,9 +287,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -268,21 +297,24 @@ score:
 screenshot: https://apis.io/screenshots/openlattice/openlattice-2026-08-07T190610.png
 security:
 - kind: authentication
-  name: Openlattice Authentication
+  name: OpenLattice Authentication
   slug: openlattice-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Openlattice Domain Security
+  name: OpenLattice Domain Security
   slug: openlattice-domain-security
   summary_line: no transport/DNS hardening detected
 skill_count: 3
 skills:
 - name: explore-entity-data-model
   slug: explore-entity-data-model
+  url: https://artifacts.apis.io/openlattice/skills/explore-entity-data-model.md
 - name: manage-organization-permissions
   slug: manage-organization-permissions
+  url: https://artifacts.apis.io/openlattice/skills/manage-organization-permissions.md
 - name: search-entity-neighbors
   slug: search-entity-neighbors
+  url: https://artifacts.apis.io/openlattice/skills/search-entity-neighbors.md
 slug: openlattice
 tags:
 - Company

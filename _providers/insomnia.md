@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -203,37 +215,62 @@ common:
   type: Authentication
   url: authentication/insomnia-authentication.yml
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://docs.insomnia.rest/
 - group: build
-  title: ''
+  title: GitHub Repository
   type: GitHubRepository
   url: https://github.com/Kong/insomnia
 - group: build
-  title: ''
+  title: Plugins
   type: Plugins
   url: https://insomnia.rest/plugins
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://insomnia.rest/changelog
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://konghq.com/blog
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://insomnia.rest/pricing
 - group: build
-  title: ''
+  title: Inso CLI
   type: CLI
   url: https://docs.insomnia.rest/inso-cli/introduction/
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://insomnia.rest/
+- group: commercial
+  href: https://artifacts.apis.io/insomnia/terms/insomnia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/insomnia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/insomnia/privacy/insomnia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/insomnia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/insomnia/eligibility/insomnia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/insomnia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/insomnia/ai-preferences/insomnia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/insomnia-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/insomnia/data-license/insomnia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/insomnia-data-license.yml
 created: '2025-01-08'
 description: Insomnia is an open-source, cross-platform API development platform by Kong for designing, debugging, and testing HTTP, REST, GraphQL, gRPC, SOAP, WebSockets, SSE, and Socket.IO APIs. It includes an Inso CLI for CI/CD integration, cloud-hosted and self-hosted mock servers, OpenAPI spec design tools, and collaborative features with cloud sync, local vault, and Git storage options.
 finops:
@@ -265,13 +302,13 @@ modified: '2026-05-19'
 name: Insomnia
 nav: Providers
 network: true
-overview: 'Insomnia publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Mock Logs API, Mock Routes API, Mock Servers API, and 1 more. Tagged areas include API Design, CLI, Clients, Developer Tools, and Mocking.
+overview: 'Insomnia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Mock Logs API, Mock Routes API, Mock Servers API, and 1 more. Tagged areas include API Design, CLI, Clients, Developer Tools, and Mocking.
 
 
   The Insomnia catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Insomnia''s developer surface includes CLI, changelog, support, getting-started guide, authentication, documentation, engineering blog, and 26 more developer resources.'
+  Insomnia''s developer surface includes CLI, changelog, support, getting-started guide, authentication, documentation, engineering blog, and 31 more developer resources.'
 plans:
 - name: Insomnia Plans Pricing
   plan_count: 3
@@ -309,24 +346,41 @@ rules:
     warn: 1
   slug: insomnia-rules
 score:
-  band: developing
-  composite: 52.3
+  band: strong
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.71
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 62.5
-    developer_ergonomics: 47.0
+    contract_quality: 70.1
+    developer_ergonomics: 61.0
     discoverability: 57.1
-    operational_transparency: 28.9
-  previous_composite: 58.9
+    operational_transparency: 26.2
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -342,10 +396,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -363,6 +417,7 @@ skill_count: 1
 skills:
 - name: insomnia-manage-mock-routes
   slug: insomnia-manage-mock-routes
+  url: https://artifacts.apis.io/insomnia/skills/insomnia-manage-mock-routes.md
 slug: insomnia
 tags:
 - API Design

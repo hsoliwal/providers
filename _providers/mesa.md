@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.joinmesa.com/v1
@@ -167,6 +179,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/mesa-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/mesa/compliance/mesa-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mesa-compliance.yml
 created: '2026-07-17'
 description: Mesa is a Boulder, Colorado fintech that provides embedded electronic-invoicing, payments, and invoice-financing (early-payment) infrastructure for B2B supplier networks. Suppliers get paid early via ACH while Mesa automates repayment once the buyer settles. Mesa ships as drop-in embedded UI — a JavaScript SDK (MesaClient) that renders Mesa's onboarding, dashboard, and instant-payout flows in an origin-pinned iframe inside a partner's web app — backed by a Partner REST API for user authentication and invoice retrieval. Auth is via API keys (clientId/clientSecret) exchanged for a short-lived JWT, with optional OIDC (Okta, Azure AD, Google). Backed by Matrix Partners; SOC 2.
 image: https://www.joinmesa.com/favicon.ico
@@ -175,14 +192,14 @@ modified: '2026-10-06'
 name: Mesa
 nav: Providers
 network: true
-overview: 'Mesa publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Authentication API and Invoices API. Tagged areas include Company, Fintech, Payments, Invoice Financing, and Embedded Finance.
+overview: 'Mesa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Authentication API and Invoices API. Tagged areas include Company, Fintech, Payments, Invoice Financing, and Embedded Finance.
 
 
   The Mesa catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mesa''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, signup flow, support, and 17 more developer resources.'
-random_paper: 14
+  Mesa''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, signup flow, support, and 18 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -198,9 +215,26 @@ rules:
   slug: mesa-rules
 score:
   band: emerging
-  composite: 16.9
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 19.5
+      score: 10.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 19.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.49
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 38.5
     catalog_earned_first_party: 0.0
     catalog_gap: 76.5
@@ -208,13 +242,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 4.3
     contract_governance: 31.8
-    contract_quality: 14.0
-    developer_ergonomics: 20.8
+    contract_quality: 16.2
+    developer_ergonomics: 20.3
     discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 16.9
+  previous_composite: 17.5
   provenance:
     conformance: first-party
     contracts:
@@ -229,9 +263,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -254,8 +288,10 @@ skill_count: 2
 skills:
 - name: Embed Mesa early-pay in a partner web app
   slug: mesa-embed-early-pay
+  url: https://artifacts.apis.io/mesa/skills/mesa-embed-early-pay.md
 - name: Authenticate a user and list their invoices
   slug: mesa-list-invoices
+  url: https://artifacts.apis.io/mesa/skills/mesa-list-invoices.md
 slug: mesa
 tags:
 - Company

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Unified API providing access to OpenAI, Claude, Gemini, DeepSeek and other models via a single endpoint.
@@ -46,8 +58,13 @@ apis:
 - description: 'store-api-com API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: store-api-com API
   slug: store-api-com-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/store-api-com/capabilities/store-api-com-capability-edges.yml
+  title: store-api-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/store-api-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/store-api-com/rules/store-api-com-rules.yml
   title: ''
@@ -151,6 +168,26 @@ common:
   title: ''
   type: Pricing
   url: https://store-api.com/#plans
+- group: commercial
+  href: https://artifacts.apis.io/store-api-com/terms/store-api-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/store-api-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/store-api-com/privacy/store-api-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/store-api-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/store-api-com/eligibility/store-api-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/store-api-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/store-api-com/data-license/store-api-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/store-api-com-data-license.yml
 created: '2026-10-31'
 description: Store API (store-api.com) provides a unified API key for accessing OpenAI, Claude, Gemini, and DeepSeek models from within Russia. It offers fast token‑based activation, Russian‑card payments, no VPN requirement, and transparent pricing. The service includes documentation, a playground, and support tailored for Russian developers and businesses. By aggregating multiple large‑language‑model providers, Store API simplifies integration, handling authentication, request routing, and billing in a single endpoint, enabling developers to build AI‑powered applications quickly and cost‑effectively.
 image: https://store-api.com/icon.svg
@@ -187,15 +224,15 @@ overview: 'store-api-com is listed with 2 APIs on the [APIs.io](https://apis.io/
   The store-api-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  store-api-com''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 16 more developer resources.'
+  store-api-com''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
 plans:
-- name: Store Api Com Plans Pricing
+- name: store-api-com Plans Pricing
   plan_count: 0
   slug: store-api-com-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Store Api Com Rate Limits
+  name: store-api-com Rate Limits
   slug: store-api-com-rate-limits
 rules:
 - authorship: generated
@@ -210,29 +247,35 @@ rules:
     info: 1
     warn: 1
   slug: store-api-com-rules
-scopes:
-- name: Store Api Com Scopes
-  scope_count: 0
-  slug: store-api-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 26.4
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 19.5
+      score: 16.0
+      weight: 0.15
+    base: 36.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.88
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 20.1
-    developer_ergonomics: 33.3
-    discoverability: 56.7
-    operational_transparency: 7.9
+    contract_quality: 22.4
+    developer_ergonomics: 53.5
+    discoverability: 66.7
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -241,7 +284,13 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 36.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.9
   provenance:
     conformance: derived
     contracts:
@@ -255,10 +304,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -266,11 +315,11 @@ score:
 screenshot: https://apis.io/screenshots/store-api-com/store-api-com-2026-11-03T143841.png
 security:
 - kind: authentication
-  name: Store Api Com Authentication
+  name: store-api-com Authentication
   slug: store-api-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Store Api Com Domain Security
+  name: store-api-com Domain Security
   slug: store-api-com-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: store-api-com

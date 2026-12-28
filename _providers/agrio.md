@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,7 +78,7 @@ apis:
   description: Plant disease and pest diagnosis from images.
   name: agrio Diagnose API
   slug: agrio-diagnose-api
-artifact_total: 51
+artifact_total: 53
 collections:
 - collection_type: open
   name: Agrio Agriculture Balance API
@@ -84,6 +96,56 @@ collections:
   name: Agrio Agriculture Balance Diagnosis API
   slug: open-agrio-diagnosis-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/agrio/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/agrio/rules/agrio-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agrio-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agrio/rules/agrio-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agrio-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agrio/rules/agrio-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agrio-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agrio/vocabulary/agrio-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/agrio-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/agrio/data-model/agrio-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/agrio-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/agrio/errors/agrio-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/agrio-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/agrio/conformance/agrio-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/agrio-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/agrio/llms/agrio-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/agrio-llms.txt
+- group: other
+  href: https://artifacts.apis.io/agrio/hosts/agrio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/agrio-hosts.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -105,7 +167,7 @@ common:
   url: finops/agrio-finops.yml
 - group: other
   href: https://artifacts.apis.io/agrio/capabilities/agrio-capability-edges.yml
-  title: ''
+  title: agrio Business Capability Map
   type: CapabilityMap
   url: capabilities/agrio-capability-edges.yml
 - group: agent
@@ -153,6 +215,14 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/agrio-vocabulary.yaml
+coverage:
+  checked: '2026-12-06'
+  detail: Documentation page is HTML with JavaScript rendering and provides no machine‑readable API spec.
+  evidence:
+  - status: 200
+    url: https://agrio.app/Agriculture-API/
+  reason: js-rendered-docs
+  state: unreadable
 description: Agrio is a precision plant protection solution that helps growers and crop advisors forecast, identify, and treat plant diseases, pests, and nutrient deficiencies. With Agrio APIs, developers can access AI-powered plant disease diagnosis from images, crop advisory data, weather pattern analysis, pest and disease predictions, and satellite vegetation monitoring to build accurate crop advisory tools.
 examples:
 - key_count: 3
@@ -257,18 +327,18 @@ modified: '2026-05-19'
 name: Agrio
 nav: Providers
 network: true
-overview: 'Agrio publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Balance API, Crops API, and Diagnose API. Tagged areas include Agriculture, Plant Disease, Pest Detection, Artificial Intelligence, and Crop Advisory.
+overview: 'Agrio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Balance API, Crops API, and Diagnose API. Tagged areas include Agriculture, Plant Disease, Pest Detection, Artificial Intelligence, and Crop Advisory.
 
 
-  The Agrio catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Agrio catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Agrio''s developer surface includes authentication, engineering blog, developer portal, support, and 11 more developer resources.'
+  Agrio''s developer surface includes authentication, engineering blog, developer portal, support, and 21 more developer resources.'
 plans:
 - name: Agrio Plans Pricing
   plan_count: 3
   slug: agrio-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Agrio Rate Limits
@@ -286,6 +356,18 @@ rules:
     warn: 3
   slug: agrio-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Agrio API Rules
+  rule_count: 63
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 1
+  slug: agrio-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -298,10 +380,27 @@ rules:
     warn: 15
   slug: agrio-spectral-rules
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.84
+      facet: regulatory
+      mean: 15.1
+      score: 9.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.61
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 32
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
@@ -309,28 +408,31 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 27.3
-    contract_quality: 67.5
-    developer_ergonomics: 39.3
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 36.6
+    access_clarity: 6.4
+    contract_governance: 31.8
+    contract_quality: 75.5
+    developer_ergonomics: 44.7
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -344,7 +446,12 @@ security:
 - kind: domain-security
   name: Agrio Domain Security
   slug: agrio-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: diagnose
+  slug: agrio-diagnose-skill
+  url: https://artifacts.apis.io/agrio/skills/agrio-diagnose-skill.md
 slug: agrio
 tags:
 - Agriculture

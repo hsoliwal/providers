@@ -13,34 +13,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 23.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Cadencetranslate Com Agentic Access
+  name: Cadence Agentic Access
   operation_count: 7
   slug: cadencetranslate-com-agentic-access
   summary_line: 7 operations · 1 acting
@@ -147,6 +159,21 @@ common:
   title: ''
   type: Website
   url: https://www.cadencetranslate.com
+- group: commercial
+  href: https://artifacts.apis.io/cadencetranslate-com/terms/cadencetranslate-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cadencetranslate-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cadencetranslate-com/privacy/cadencetranslate-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cadencetranslate-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cadencetranslate-com/eligibility/cadencetranslate-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cadencetranslate-com-eligibility.yml
 created: '2026-10-25'
 description: Cadence Translate provides interpretation, translation, transcription, and market research services tailored for capital markets, expert networks, consultancies, and corporations. Trusted by global investment teams since 2014, the company enables seamless multilingual communication for investment and business decisions worldwide. Their platform supports a range of language services, ensuring accuracy and compliance across financial sectors.
 image: https://framerusercontent.com/assets/NsFtNAF7HyvrUoH1oBwY2DYHDQo.jpg
@@ -179,13 +206,13 @@ modified: '2026-10-25'
 name: Cadence
 nav: Providers
 network: true
-overview: 'Cadence publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Cadence Info API, Orders API, and Public API. Tagged areas include Company, Language Services, Financial Technology, Translation, and Global Markets.
+overview: 'Cadence publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Cadence Info API, Orders API, and Public API. Tagged areas include Company, Language Services, Financial Technology, Translation, and Global Markets.
 
 
   The Cadence catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cadence''s developer surface includes support, engineering blog, documentation, and 15 more developer resources.'
+  Cadence''s developer surface includes support, engineering blog, documentation, and 18 more developer resources.'
 random_paper: 5
 rules:
 - authorship: generated
@@ -202,20 +229,37 @@ rules:
   slug: cadencetranslate-com-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.3
+      facet: regulatory
+      mean: 15.1
+      score: 13.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.07
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 35.6
-    contract_quality: 51.2
-    developer_ergonomics: 14.8
+    contract_quality: 57.7
+    developer_ergonomics: 22.6
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -224,7 +268,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.1
+  previous_composite: 35.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -244,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -254,7 +298,7 @@ score:
 screenshot: https://apis.io/screenshots/cadencetranslate-com/cadencetranslate-com-2026-11-03T122929.png
 security:
 - kind: domain-security
-  name: Cadencetranslate Com Domain Security
+  name: Cadence Domain Security
   slug: cadencetranslate-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cadencetranslate-com

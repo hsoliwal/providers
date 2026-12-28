@@ -19,28 +19,48 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
+coverage:
+  checked: '2026-12-21'
+  detail: 'Marked dead 2026-12-21: Consona Corporation no longer exists as a company (its own record describes it in the past tense); consona.com does not respond.'
+  evidence:
+  - status: no response
+    url: https://www.consona.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Consona Corporation was an Indianapolis, Indiana enterprise software company founded in 1986 as Made2Manage Systems and taken private by Battery Ventures in 2003. Operating a roll-up strategy, it acquired multiple ERP and CRM product lines (DTR, Cimnet, AXIS, Encompix, Intuitive, Relevant, SupplyWorks) serving small and midsize manufacturers and field-service businesses. On August 7, 2012 Consona merged with CDC Software to form Aptean, and the Consona brand was retired from commercial use. The company is defunct, has no live web domain (consona.com does not resolve) and no public API or developer surface; its former products live on inside Aptean.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/consona.png
@@ -50,12 +70,12 @@ name: Consona
 nav: Providers
 network: true
 overview: Consona is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, ERP, CRM, Enterprise Software, and Manufacturing.
-random_paper: 9
+random_paper: 33
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 1
+    artifact_dirs: 3
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -79,14 +99,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -15,34 +15,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Roosteragents Ai Agentic Access
+  name: roosteragents-ai Agentic Access
   operation_count: 6
   slug: roosteragents-ai-agentic-access
   summary_line: 6 operations · 1 acting
@@ -55,6 +67,7 @@ apis:
   slug: roosteragents-ai-agent-readiness-api
 - baseURL: https://roosteragents.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Gateway API from roosteragents-ai — 2 operation(s) for gateway.
   name: roosteragents-ai Gateway API
   slug: roosteragents-ai-gateway-api
@@ -70,6 +83,11 @@ apis:
   slug: roosteragents-ai-scan-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/roosteragents-ai/capabilities/roosteragents-ai-capability-edges.yml
+  title: roosteragents-ai Business Capability Map
+  type: CapabilityMap
+  url: capabilities/roosteragents-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/roosteragents-ai/agentic-access/roosteragents-ai-agentic-access.yml
   title: ''
@@ -203,6 +221,25 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://roosteragents.ai/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/roosteragents-ai/terms/roosteragents-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/roosteragents-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/roosteragents-ai/privacy/roosteragents-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/roosteragents-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/roosteragents-ai/eligibility/roosteragents-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/roosteragents-ai-eligibility.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://roosteragents.ai/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: 'Rooster Agents builds and runs the AI marketing machine behind MON$TER MONEY ambassadors and the Data Kings & Queens, enabling businesses to become the #1 name in their market for monetizing data. The platform automates, optimizes, and outperforms marketing efforts through 25 AI agents managed by Rudy, requiring no dashboard interaction.'
 image: https://roosteragents.ai/uploads/og-card-v1.png
@@ -215,18 +252,18 @@ modified: '2026-10-29'
 name: roosteragents-ai
 nav: Providers
 network: true
-overview: 'roosteragents-ai publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Readiness API, Gateway API, MCP API, and 1 more. Tagged areas include Artificial Intelligence, Marketing, Automation, Software-as-a-Service, and Data.
+overview: 'roosteragents-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agent Readiness API, Gateway API, MCP API, and 1 more. Tagged areas include Artificial Intelligence, Marketing, Automation, Software-as-a-Service, and Data.
 
 
   The roosteragents-ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  roosteragents-ai''s developer surface includes support, pricing, authentication, documentation, API reference, getting-started guide, engineering blog, and 22 more developer resources.'
+  roosteragents-ai''s developer surface includes support, pricing, authentication, documentation, API reference, getting-started guide, engineering blog, and 27 more developer resources.'
 plans:
-- name: Roosteragents Ai Plans Pricing
+- name: roosteragents-ai Plans Pricing
   plan_count: 2
   slug: roosteragents-ai-plans-pricing
-random_paper: 15
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -241,30 +278,47 @@ rules:
     warn: 1
   slug: roosteragents-ai-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 15.1
+      score: 28.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.32
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 49.0
-    developer_ergonomics: 41.0
-    discoverability: 75.8
-    operational_transparency: 5.3
+    contract_quality: 55.3
+    developer_ergonomics: 62.1
+    discoverability: 86.7
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.0
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -280,33 +334,35 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/roosteragents-ai/roosteragents-ai-2026-11-03T142404.png
 security:
 - kind: authentication
-  name: Roosteragents Ai Authentication
+  name: roosteragents-ai Authentication
   slug: roosteragents-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Roosteragents Ai Domain Security
+  name: roosteragents-ai Domain Security
   slug: roosteragents-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Roosteragents Ai Vulnerability Disclosure
+  name: roosteragents-ai Vulnerability Disclosure
   slug: roosteragents-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
 skills:
 - name: discover-businesses
   slug: roosteragents-ai-discover-businesses
+  url: https://artifacts.apis.io/roosteragents-ai/skills/roosteragents-ai-discover-businesses.md
 - name: get-business
   slug: roosteragents-ai-get-business
+  url: https://artifacts.apis.io/roosteragents-ai/skills/roosteragents-ai-get-business.md
 slug: roosteragents-ai
 tags:
 - Artificial Intelligence

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 10
 apis:
 - description: The University's own Shibboleth Identity Provider, entityID https://shibserv.abdn.ac.uk/shibboleth, asserting shibmd:Scope abdn.ac.uk. Its entity descriptor is published as signed, machine-readable SA
@@ -159,6 +171,16 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-aberdeen/privacy/university-of-aberdeen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-aberdeen-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-aberdeen/ai-preferences/university-of-aberdeen-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-aberdeen-ai-preferences.yml
 created: '2026-06-03'
 description: 'The University of Aberdeen is a public research university in Aberdeen, Scotland, founded in 1495 and one of the four ancient universities of Scotland. Its programmable footprint is small, real, and almost entirely operated by somebody else. The University publishes NO institution-operated API contract: there is no api.abdn.ac.uk, no developer.abdn.ac.uk, no data.abdn.ac.uk, no open data portal, no public course, timetable or student-information-system API, no llms.txt and no sitemap.xml, and its verified GitHub organization (github.com/uofa) holds seventeen repositories of which every single one is a fork. What it does operate in machine-readable form is its identity estate: a Shibboleth SAML 2.0 Identity Provider, entityID https://shibserv.abdn.ac.uk/shibboleth, scope abdn.ac.uk, registered in the Jisc UK Access Management Federation and served as signed metadata through the federation MDQ service and directly from shibserv2.abdn.ac.uk, plus a Microsoft Entra ID tenant (8c2b19ad-5f9c-49d4-9077-3ec3cfc52b3f)
   with live OIDC discovery and WS-Federation metadata. Everything else that looks like an Aberdeen API is a tenancy. AURA, the Aberdeen University Research Archive, runs DSpace 8.1 and exposes a HATEOAS REST API and a thirteen-format OAI-PMH 2.0 endpoint — but aura.abdn.ac.uk CNAMEs to aura.abdn-lb.is.ed.ac.uk and resolves into University of Edinburgh Information Services address space, so the deployment is Edinburgh''s and the software is DSpace''s. The research portal at abdn.elsevierpure.com is Elsevier Pure; it serves a second OAI-PMH repository and a publicly readable 1.3MB openapi.yaml whose own info.title is "Pure API" and whose contact is pure-support@elsevier.com — that contract is Elsevier''s and is deliberately not held under this slug. MyAberdeen is Blackboard Learn and library discovery is Ex Libris Primo. The University is a Crossref member (12669, prefixes 10.57064 and 10.57132) and a DataCite member (HUGZ) operating the registered institutional repository BL.ABDN. Recorded
@@ -166,7 +188,7 @@ description: 'The University of Aberdeen is a public research university in Aber
 finops:
 - has_sources: true
   method: generated
-  name: University Of Aberdeen Finops
+  name: University of Aberdeen Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-aberdeen-finops
@@ -188,21 +210,32 @@ overview: 'University of Aberdeen is listed with 9 APIs on the [APIs.io](https:/
   The University of Aberdeen catalog on APIs.io includes 1 JSON-LD context.
 
 
-  University of Aberdeen''s developer surface includes engineering blog, support, GitHub presence, and 17 more developer resources.'
+  University of Aberdeen''s developer surface includes engineering blog, support, GitHub presence, and 19 more developer resources.'
 plans:
-- name: University Of Aberdeen Plans Pricing
+- name: University of Aberdeen Plans Pricing
   plan_count: 2
   slug: university-of-aberdeen-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: University Of Aberdeen Rate Limits
+  name: University of Aberdeen Rate Limits
   slug: university-of-aberdeen-rate-limits
 score:
   band: emerging
-  composite: 20.3
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 18.4
+      score: 23.9
+      weight: 0.15
+    base: 20.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.72
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -210,12 +243,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 0.0
-    contract_quality: 14.3
-    developer_ergonomics: 16.7
+    contract_quality: 16.8
+    developer_ergonomics: 16.3
     discoverability: 71.4
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -224,7 +257,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 20.3
+  previous_composite: 21.7
   provenance:
     conformance: first-party
   regulatory:
@@ -232,9 +265,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -243,11 +276,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-aberdeen/university-of-aberdeen-2026-06-20T200131.png
 security:
 - kind: domain-security
-  name: University Of Aberdeen Domain Security
+  name: University of Aberdeen Domain Security
   slug: university-of-aberdeen-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Aberdeen Vulnerability Disclosure
+  name: University of Aberdeen Vulnerability Disclosure
   slug: university-of-aberdeen-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: university-of-aberdeen

@@ -17,29 +17,55 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/dulcetta/hosts/dulcetta-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/dulcetta-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/dulcetta/vendors/dulcetta-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/dulcetta-vendors.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/FocusAtWill
 - group: auth
   href: https://artifacts.apis.io/dulcetta/security/dulcetta-domain-security.yml
   title: ''
@@ -49,6 +75,14 @@ common:
   title: ''
   type: Website
   url: https://focusatwill.com
+coverage:
+  checked: '2026-12-19'
+  detail: Provider site returns a JavaScript shell with no machine‑readable API spec.
+  evidence:
+  - status: 200
+    url: https://focusatwill.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Dulcetta is the company behind Focus@Will (focusatwill.com), a functional-music streaming service that curates instrumental soundtracks scientifically designed to improve concentration and productivity during focused work. Backed by 500 Global, Dulcetta operates a consumer subscription product marketing measurable gains in focus for knowledge workers, students, and creative professionals who work with music. It is tracked in the API Evangelist network as a portfolio-sourced lead; no public developer API or documentation surface has been identified to date, so this profile carries company identity and probed domain-security posture only.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dulcetta.png
@@ -61,9 +95,20 @@ overview: Dulcetta is profiled on the [APIs.io](https://apis.io/) network. Tagge
 random_paper: 14
 score:
   band: minimal
-  composite: 3.4
+  composite: 3.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 5.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.67
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -76,16 +121,18 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 0.0
-  previous_composite: 3.4
+    operational_transparency: 4.8
+  previous_composite: 3.7
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

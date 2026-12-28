@@ -17,29 +17,51 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/huntsman/hosts/huntsman-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/huntsman-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/huntsman/vendors/huntsman-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/huntsman-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/huntsman/security/huntsman-domain-security.yml
   title: ''
@@ -68,7 +90,7 @@ network: true
 overview: 'Huntsman is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Chemicals, Manufacturing, Materials, Specialty Chemicals, and Fortune 500.
 
 
-  Huntsman''s developer surface includes engineering blog and 3 more developer resources.'
+  Huntsman''s developer surface includes engineering blog and 5 more developer resources.'
 press:
 - date: ''
   title: Huntsman Announces First Quarter 2026 Earnings
@@ -94,12 +116,23 @@ press:
 - date: ''
   title: Huntsman Announces Fourth Quarter 2025 Earnings
   url: https://www.huntsman.com/news/media-releases/detail/618/huntsman-announces-fourth-quarter-2025-earnings
-random_paper: 14
+random_paper: 38
 score:
   band: minimal
-  composite: 3.9
+  composite: 3.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    base: 5.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.35
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -110,18 +143,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 3.9
+  previous_composite: 3.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -132,7 +166,7 @@ security:
 - kind: domain-security
   name: Huntsman Domain Security
   slug: huntsman-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: huntsman
 tags:
 - Chemicals

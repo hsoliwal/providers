@@ -15,37 +15,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
-    pagination_ratio: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 48
+- acting_count: 47
   human_in_the_loop: 0
   name: Lune Agentic Access
   operation_count: 97
   slug: lune-agentic-access
-  summary_line: 97 operations · 48 acting
+  summary_line: 97 operations · 47 acting
 api_count: 1
 apis:
 - baseURL: https://api.lune.co/v1
@@ -123,8 +135,13 @@ apis:
   description: A way to get notified about order state changes.
   name: Lune Webhooks API
   slug: lune-webhooks-api
-artifact_total: 28
+artifact_total: 59
 common:
+- group: other
+  href: https://artifacts.apis.io/lune/capabilities/lune-capability-edges.yml
+  title: Lune Business Capability Map
+  type: CapabilityMap
+  url: capabilities/lune-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lune/agentic-access/lune-agentic-access.yml
   title: ''
@@ -234,28 +251,141 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/lune
+- group: commercial
+  href: https://artifacts.apis.io/lune/terms/lune-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lune-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lune/privacy/lune-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lune-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lune/eligibility/lune-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lune-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lune/data-license/lune-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lune-data-license.yml
 created: '2026-10-29'
 description: Lune provides accurate, audit‑ready CO₂ emissions data for every shipment, covering data collection, calculation, reporting and reduction. Built for enterprise shippers and logistics providers, it validates and standardises supplier data to GLEC standards, enabling climate‑positive supply‑chain decisions.
 image: https://lune.co/images/og/og-home.jpg
 json_schemas:
+- name: AccountPair
+  property_count: 2
+  slug: lune-account-pair
+- name: Account
+  property_count: 13
+  slug: lune-account
 - name: AggregatedAnalyticsByProperty
   property_count: 5
   slug: lune-aggregated-analytics-by-property
+- name: BundlePortfolio
+  property_count: 4
+  slug: lune-bundle-portfolio
+- name: Bundle
+  property_count: 17
+  slug: lune-bundle
+- name: BundleSelectionRequest
+  property_count: 0
+  slug: lune-bundle-selection-request
+- name: BundleSelection
+  property_count: 0
+  slug: lune-bundle-selection
+- name: ClientAccount
+  property_count: 13
+  slug: lune-client-account
+- name: CreateAccountRequest
+  property_count: 5
+  slug: lune-create-account-request
+- name: CreateClientAccountRequest
+  property_count: 6
+  slug: lune-create-client-account-request
 - name: CreateMultiLegShippingEstimateByFuelResponse
   property_count: 12
   slug: lune-create-multi-leg-shipping-estimate-by-fuel-response
+- name: CreateOrderByEstimateRequest
+  property_count: 5
+  slug: lune-create-order-by-estimate-request
+- name: CreateOrderByValueRequest
+  property_count: 5
+  slug: lune-create-order-by-value-request
+- name: CreateWebhookRequest
+  property_count: 2
+  slug: lune-create-webhook-request
+- name: EmissionFactorRegions
+  property_count: 0
+  slug: lune-emission-factor-regions
 - name: MultiLegShippingEmissionEstimate
   property_count: 18
   slug: lune-multi-leg-shipping-emission-estimate
+- name: Order by quantity
+  property_count: 21
+  slug: lune-order-by-quantity
+- name: Order by value
+  property_count: 21
+  slug: lune-order-by-value
+- name: OrderQuoteByQuantity
+  property_count: 8
+  slug: lune-order-quote-by-quantity
+- name: OrderQuoteByValue
+  property_count: 8
+  slug: lune-order-quote-by-value
+- name: PaginatedAccounts
+  property_count: 3
+  slug: lune-paginated-accounts
+- name: PaginatedBundles
+  property_count: 3
+  slug: lune-paginated-bundles
+- name: PaginatedClientAccounts
+  property_count: 3
+  slug: lune-paginated-client-accounts
+- name: PaginatedEmissionFactors
+  property_count: 3
+  slug: lune-paginated-emission-factors
 - name: PaginatedShipments
   property_count: 4
   slug: lune-paginated-shipments
+- name: PartialUpdateAccountRequest
+  property_count: 6
+  slug: lune-partial-update-account-request
+- name: Payment
+  property_count: 0
+  slug: lune-payment
 - name: Project
   property_count: 39
   slug: lune-project
 - name: PublicSustainabilityPage
   property_count: 8
   slug: lune-public-sustainability-page
+- name: SetBundlePortfolioRequest
+  property_count: 1
+  slug: lune-set-bundle-portfolio-request
+- name: UpdateAccountRequest
+  property_count: 5
+  slug: lune-update-account-request
+- name: UpdateClientAccountRequest
+  property_count: 6
+  slug: lune-update-client-account-request
+- name: UpdateWebhookRequest
+  property_count: 3
+  slug: lune-update-webhook-request
+- name: UploadLogoResponse
+  property_count: 1
+  slug: lune-upload-logo-response
+- name: WebhookFullSecret
+  property_count: 7
+  slug: lune-webhook-full-secret
+- name: WebhookRequest
+  property_count: 1
+  slug: lune-webhook-request
+- name: Webhook
+  property_count: 7
+  slug: lune-webhook
 jsonld:
 - class_count: 120
   name: Lune Context
@@ -266,14 +396,14 @@ modified: '2026-10-29'
 name: Lune
 nav: Providers
 network: true
-overview: 'Lune publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Analytics API, Bundle portfolios API, and 12 more. Tagged areas include Logistics, Emissions, Carbon, Supply Chain, and Sustainability.
+overview: 'Lune publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounts API, Analytics API, Bundle portfolios API, and 12 more. Tagged areas include Logistics, Emissions, Carbon, Supply Chain, and Sustainability.
 
 
   The Lune catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lune''s developer surface includes authentication, documentation, engineering blog, and 20 more developer resources.'
-random_paper: 4
+  Lune''s developer surface includes authentication, documentation, engineering blog, and 25 more developer resources.'
+random_paper: 36
 rate_limits:
 - limit_count: 1
   name: Lune Rate Limits
@@ -293,29 +423,46 @@ rules:
   slug: lune-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.44
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 61.1
-    developer_ergonomics: 35.0
+    contract_quality: 69.1
+    developer_ergonomics: 43.5
     discoverability: 66.1
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.5
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,13 +478,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/lune/lune-2026-11-03T135132.png
 security:
 - kind: authentication
@@ -352,6 +499,7 @@ skill_count: 1
 skills:
 - name: get-account
   slug: lune-get-account
+  url: https://artifacts.apis.io/lune/skills/lune-get-account.md
 slug: lune
 tags:
 - Logistics

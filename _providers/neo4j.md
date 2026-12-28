@@ -16,37 +16,48 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
-    consent_identity: false
-    delegated_identity: served
+    auth_clarity: bearer
+    cli: half
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Neo4J Agentic Access
+  name: Neo4j Agentic Access
   operation_count: 21
   slug: neo4j-agentic-access
   summary_line: 21 operations · 14 acting
@@ -56,6 +67,11 @@ apis:
   baseurl_source: spec
   description: The Neo4j Query API enables the execution of Cypher statements against a Neo4j server through HTTP requests. It provides a streamlined interface for running graph database queries, supporting both sel
   name: Neo4j Query API
+  phrasing_intents:
+  - id: executeQuery
+    intent: Run a Cypher query on a database
+    question: How do I run a Cypher query against a Neo4j database over HTTP?
+  phrasing_ops: 1
   slug: query-api
 - description: The Neo4j GraphQL Library is an open source JavaScript library that enables rapid development of GraphQL APIs backed by a Neo4j graph database. It automatically generates a single optimized Cypher que
   name: Neo4j GraphQL Library
@@ -76,31 +92,103 @@ apis:
   baseurl_source: spec
   description: OAuth2 token management for authenticating API requests. Access tokens are temporary and expire after one hour.
   name: Neo4j Authentication API
+  phrasing_intents:
+  - id: getAccessToken
+    intent: Get an OAuth2 access token
+    question: How do I get a bearer token to call the Neo4j Aura API?
+  phrasing_ops: 1
   slug: neo4j-authentication-api
 - baseURL: http://localhost:7474
   baseurl_source: spec
   description: Server discovery endpoint that returns available endpoints, server version, edition, and authentication configuration.
   name: Neo4j Discovery API
+  phrasing_intents:
+  - id: getDiscovery
+    intent: Discover the Neo4j server's endpoints
+    question: Which Bolt URIs and endpoints does my Neo4j server expose?
+  phrasing_ops: 1
   slug: neo4j-discovery-api
 - baseURL: https://api.neo4j.io/v1
   baseurl_source: spec
   description: Manage AuraDB cloud database instances including provisioning, configuration, lifecycle operations such as pause and resume, and deletion.
   name: Neo4j Instances API
+  phrasing_intents:
+  - id: listInstances
+    intent: List AuraDB instances
+    question: Which AuraDB instances do I have access to?
+  - id: createInstance
+    intent: Create an AuraDB instance
+    question: How do I provision a new AuraDB instance in a cloud region?
+  - id: getInstance
+    intent: Get an AuraDB instance's details
+    question: What is the status, configuration and connection URI of one instance?
+  - id: updateInstance
+    intent: Resize or rename an AuraDB instance
+    question: Can I resize an existing instance's memory?
+  - id: deleteInstance
+    intent: Delete an AuraDB instance
+    question: How do I permanently delete an AuraDB instance and its data?
+  - id: pauseInstance
+    intent: Pause an AuraDB instance
+    question: How do I stop compute charges on an instance without deleting it?
+  - id: resumeInstance
+    intent: Resume a paused AuraDB instance
+    question: How do I bring a paused instance back online?
+  - id: overwriteInstance
+    intent: Restore an instance from a snapshot
+    question: How do I restore an instance to an earlier point in time?
+  phrasing_ops: 8
   slug: neo4j-instances-api
 - baseURL: https://api.neo4j.io/v1
   baseurl_source: spec
   description: Manage database snapshots which are point-in-time copies of instance data used for backup and restore operations.
   name: Neo4j Snapshots API
+  phrasing_intents:
+  - id: listSnapshots
+    intent: List snapshots of an instance
+    question: What snapshots exist for my AuraDB instance?
+  - id: createSnapshot
+    intent: Take an on-demand snapshot of an instance
+    question: How do I capture the current state of an instance as a snapshot?
+  - id: getSnapshot
+    intent: Get details of a snapshot
+    question: What is the status and size of a specific snapshot?
+  - id: restoreSnapshot
+    intent: Restore a snapshot to a new instance
+    question: How do I restore a snapshot into a new AuraDB instance?
+  phrasing_ops: 4
   slug: neo4j-snapshots-api
 - baseURL: https://api.neo4j.io/v1
   baseurl_source: spec
   description: Manage tenants (projects) which organize multiple database instances under a single administrative unit for access control and configuration.
   name: Neo4j Tenants API
+  phrasing_intents:
+  - id: listTenants
+    intent: List my Aura tenants
+    question: Which Aura tenants do I have access to?
+  - id: getTenant
+    intent: Get a tenant's details
+    question: What instance count does a specific tenant have?
+  phrasing_ops: 2
   slug: neo4j-tenants-api
 - baseURL: http://localhost:7474
   baseurl_source: spec
   description: Manage explicit transactions with full control over the transaction lifecycle including open, run, commit, and rollback operations.
   name: Neo4j Transactions API
+  phrasing_intents:
+  - id: openTransaction
+    intent: Open an explicit transaction
+    question: How do I start a transaction on a named database?
+  - id: executeInTransaction
+    intent: Run statements in an open transaction
+    question: How do I run more statements inside a transaction I already opened?
+  - id: rollbackTransaction
+    intent: Roll back an open transaction
+    question: How do I discard all changes made in a transaction?
+  - id: commitTransaction
+    intent: Commit an open transaction
+    question: How do I make the changes in a transaction permanent?
+  phrasing_ops: 4
   slug: neo4j-transactions-api
 artifact_total: 59
 collections:
@@ -359,8 +447,12 @@ common:
   title: ''
   type: Login
   url: https://console.neo4j.io/
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://neo4j.com/partners/
+- group: agent
+  title: Agent Skills
   type: AgentSkills
   url: https://neo4j.com/blog/developer/introducing-neo4j-agent-skills/
 - group: agent
@@ -369,15 +461,42 @@ common:
   url: https://neo4j.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/neo4j/capabilities/neo4j-capability-edges.yml
-  title: ''
+  title: Neo4j Business Capability Map
   type: CapabilityMap
   url: capabilities/neo4j-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/neo4j/terms/neo4j-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/neo4j-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/neo4j/privacy/neo4j-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/neo4j-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/neo4j/eligibility/neo4j-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/neo4j-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/neo4j/agent-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/neo4j/studio-agent-use-cases
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://neo4j.com/.well-known/agent-skills/index.json
 created: '2025-03-05'
 description: Neo4j is the leading graph database platform, enabling developers to build applications powered by connected data. Their developer platform provides HTTP, Query, and Aura cloud APIs alongside official drivers for Python, Java, and JavaScript, as well as a GraphQL library for rapid API development backed by the Neo4j graph database.
 finops:
 - has_sources: true
   method: derived
-  name: Neo4J Finops
+  name: Neo4j Finops
   primary_unit: gb/hour
   service_category: ''
   slug: neo4j-finops
@@ -449,21 +568,21 @@ modified: '2026-05-19'
 name: Neo4j
 nav: Providers
 network: true
-overview: 'Neo4j publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Query API, Authentication API, Discovery API, and 9 more. Tagged areas include Neo4j, Graph Database, Cypher, Cloud, and GraphQL.
+overview: 'Neo4j publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Query API, Authentication API, Discovery API, and 9 more. Tagged areas include Neo4j, Graph Database, Cypher, Cloud, and GraphQL.
 
 
   The Neo4j catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Neo4j''s developer surface includes CLI, changelog, pricing, API reference, getting-started guide, authentication, developer portal, and 41 more developer resources.'
+  Neo4j''s developer surface includes CLI, changelog, pricing, API reference, getting-started guide, authentication, developer portal, and 48 more developer resources.'
 plans:
-- name: Neo4J Plans Pricing
+- name: Neo4j Plans Pricing
   plan_count: 11
   slug: neo4j-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 3
-  name: Neo4J Rate Limits
+  name: Neo4j Rate Limits
   slug: neo4j-rate-limits
 rules:
 - authorship: generated
@@ -490,24 +609,41 @@ rules:
     warn: 2
   slug: neo4j-rules
 score:
-  band: strong
-  composite: 60.1
+  band: exemplar
+  composite: 69.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 15.1
+      score: 37.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.54
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 91.5
     contract_governance: 22.0
-    contract_quality: 64.0
-    developer_ergonomics: 64.9
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 66.1
+    contract_quality: 73.6
+    developer_ergonomics: 75.0
+    discoverability: 78.6
+    operational_transparency: 35.7
+  previous_composite: 69.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -523,37 +659,39 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/neo4j/neo4j-2026-08-17T124223.png
 security:
 - kind: authentication
-  name: Neo4J Authentication
+  name: Neo4j Authentication
   slug: neo4j-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Neo4J Domain Security
+  name: Neo4j Domain Security
   slug: neo4j-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Neo4J Vulnerability Disclosure
+  name: Neo4j Vulnerability Disclosure
   slug: neo4j-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Neo4J Trust Center
+  name: Neo4j Trust Center
   slug: neo4j-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, GDPR, CSA STAR
 skill_count: 2
 skills:
 - name: neo4j-create-and-restore-snapshot
   slug: neo4j-create-and-restore-snapshot
+  url: https://artifacts.apis.io/neo4j/skills/neo4j-create-and-restore-snapshot.md
 - name: neo4j-transaction-execute-commit
   slug: neo4j-transaction-execute-commit
+  url: https://artifacts.apis.io/neo4j/skills/neo4j-transaction-execute-commit.md
 slug: neo4j
 tags:
 - Neo4j

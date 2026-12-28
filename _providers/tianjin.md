@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: The university's own Shibboleth identity provider, and the only credential-free, machine-readable contract anywhere in this profile. https://idp.tju.edu.cn/idp/shibboleth returns HTTP 200 and 14,410 b
@@ -131,7 +143,7 @@ description: 'Tianjin University (天津大学, TJU) is a national public resear
 finops:
 - has_sources: true
   method: generated
-  name: Tianjin Finops
+  name: Tianjin University Finops
   primary_unit: ''
   service_category: Education
   slug: tianjin-finops
@@ -155,17 +167,28 @@ overview: 'Tianjin University is listed with 6 APIs on the [APIs.io](https://api
 
   Tianjin University''s developer surface includes authentication, engineering blog, GitHub presence, and 10 more developer resources.'
 plans:
-- name: Tianjin Plans Pricing
+- name: Tianjin University Plans Pricing
   plan_count: 2
   slug: tianjin-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 1
-  name: Tianjin Rate Limits
+  name: Tianjin University Rate Limits
   slug: tianjin-rate-limits
 score:
   band: emerging
-  composite: 15.6
+  composite: 15.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 18.4
+      score: 12.4
+      weight: 0.15
+    base: 16.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.32
   coverage:
     artifact_dirs: 12
     catalog_earned: 47.0
@@ -175,12 +198,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 17.3
-    developer_ergonomics: 14.3
+    contract_quality: 20.3
+    developer_ergonomics: 14.0
     discoverability: 62.5
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -188,7 +211,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 15.6
+  previous_composite: 15.3
   provenance:
     conformance: first-party
   regulatory:
@@ -196,9 +219,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -207,11 +230,11 @@ score:
 screenshot: https://apis.io/screenshots/tianjin/tianjin-2026-06-20T195443.png
 security:
 - kind: authentication
-  name: Tianjin Authentication
+  name: Tianjin University Authentication
   slug: tianjin-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Tianjin Domain Security
+  name: Tianjin University Domain Security
   slug: tianjin-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: tianjin

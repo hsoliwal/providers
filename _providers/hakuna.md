@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 1
@@ -240,6 +252,21 @@ common:
   title: ''
   type: Website
   url: https://www.hakuna.ch
+- group: commercial
+  href: https://artifacts.apis.io/hakuna/terms/hakuna-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hakuna-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hakuna/privacy/hakuna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hakuna-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hakuna/eligibility/hakuna-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hakuna-eligibility.yml
 created: '2026-07-17'
 description: 'hakuna AG is a Swiss digital time-tracking and personnel-management platform for SMEs. The browser- and mobile-based product centralizes workforce administration: time recording with a running timer, absence and vacation management, expense processing, project and client tracking, task categorization, shift planning, personnel records, and compliance monitoring against Swiss labor-law requirements. hakuna is "100% Swiss" — all data is stored in Switzerland under Swiss data-protection law (DSG) — and requires no additional hardware terminals or badges. It exposes a token-authenticated REST API (X-Auth-Token) over JSON at app.hakuna.ch/api/v1 covering the timer, time entries, absences, projects, tasks, clients, users, company settings, and an organization-wide presence status endpoint, with admin-only management endpoints and a documented 100 requests/minute rate limit.'
 image: https://www.hakuna.ch/favicon.ico
@@ -248,14 +275,14 @@ modified: '2026-07-19'
 name: Hakuna
 nav: Providers
 network: true
-overview: 'Hakuna publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absences API, Company API, Management API, and 7 more. Tagged areas include Company, Time Tracking, Human Resources, Workforce Management, and Absence Management.
+overview: 'Hakuna publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Absences API, Company API, Management API, and 7 more. Tagged areas include Company, Time Tracking, Human Resources, Workforce Management, and Absence Management.
 
 
   The Hakuna catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hakuna''s developer surface includes authentication, documentation, API reference, signup flow, pricing, support, engineering blog, and 17 more developer resources.'
-random_paper: 8
+  Hakuna''s developer surface includes authentication, documentation, API reference, signup flow, pricing, support, engineering blog, and 20 more developer resources.'
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Hakuna Rate Limits
@@ -275,9 +302,26 @@ rules:
   slug: hakuna-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.02
+      facet: regulatory
+      mean: 18.8
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.37
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -285,12 +329,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 17.2
-    developer_ergonomics: 47.0
+    contract_quality: 18.8
+    developer_ergonomics: 45.9
     discoverability: 73.2
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -299,7 +343,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 35.0
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -315,9 +359,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -336,8 +380,10 @@ skill_count: 2
 skills:
 - name: Manage hakuna projects and clients
   slug: hakuna-manage-projects
+  url: https://artifacts.apis.io/hakuna/skills/hakuna-manage-projects.md
 - name: Track time with hakuna
   slug: hakuna-track-time
+  url: https://artifacts.apis.io/hakuna/skills/hakuna-track-time.md
 slug: hakuna
 tags:
 - Company

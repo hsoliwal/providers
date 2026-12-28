@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 37.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -58,136 +70,457 @@ apis:
   baseurl_source: declared
   description: The BuyerTaxonomy API from Etsy — 2 operation(s) for buyertaxonomy.
   name: Etsy BuyerTaxonomy API
+  phrasing_intents:
+  - id: getBuyerTaxonomyNodes
+    intent: Get the buyer taxonomy hierarchy
+    question: What buyer taxonomy nodes exist for product categories?
+  - id: getPropertiesByBuyerTaxonomyId
+    intent: List properties for a buyer taxonomy node
+    question: Which product properties and scales apply to a buyer taxonomy node?
+  phrasing_ops: 2
   slug: etsy-buyertaxonomy-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Ledger Entry API from Etsy — 2 operation(s) for ledger entry.
   name: Etsy Ledger Entry API
+  phrasing_intents:
+  - id: getShopPaymentAccountLedgerEntry
+    intent: Get one shop payment ledger entry
+    question: How do I see a single payment ledger entry for my shop?
+  - id: getShopPaymentAccountLedgerEntries
+    intent: List shop payment ledger entries
+    question: How do I list payment ledger entries for my shop?
+  phrasing_ops: 2
   slug: etsy-ledger-entry-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Other API from Etsy — 2 operation(s) for other.
   name: Etsy Other API
+  phrasing_intents:
+  - id: ping
+    intent: Check connectivity to the Etsy API
+    question: Is the Etsy API up and reachable from my app?
+  - id: tokenScopes
+    intent: Check what a given access token can do
+    question: What scopes does my current Etsy access token have?
+  phrasing_ops: 2
   slug: etsy-other-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Payment API from Etsy — 3 operation(s) for payment.
   name: Etsy Payment API
+  phrasing_intents:
+  - id: getPaymentAccountLedgerEntryPayments
+    intent: Get payments from a payment account ledger
+    question: How do I see the payments that made up a payment account ledger entry?
+  - id: getShopPaymentByReceiptId
+    intent: Get a payment from a receipt
+    question: How do I find the payment made on a specific receipt?
+  - id: getPayments
+    intent: List payments for a shop
+    question: Which payments has my shop received?
+  phrasing_ops: 3
   slug: etsy-payment-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Review API from Etsy — 2 operation(s) for review.
   name: Etsy Review API
+  phrasing_intents:
+  - id: getReviewsByListing
+    intent: List reviews for a listing
+    question: What reviews have customers left on a particular listing?
+  - id: getReviewsByShop
+    intent: List reviews for a shop
+    question: What reviews have customers left on my shop?
+  phrasing_ops: 2
   slug: etsy-review-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The SellerTaxonomy API from Etsy — 2 operation(s) for sellertaxonomy.
   name: Etsy SellerTaxonomy API
+  phrasing_intents:
+  - id: getSellerTaxonomyNodes
+    intent: Get the seller taxonomy hierarchy
+    question: What categories and subcategories make up the seller taxonomy?
+  - id: getPropertiesByTaxonomyId
+    intent: List product properties for a taxonomy node
+    question: Which product properties and scales apply to a given seller taxonomy node?
+  phrasing_ops: 2
   slug: etsy-sellertaxonomy-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop API from Etsy — 3 operation(s) for shop.
   name: Etsy Shop API
+  phrasing_intents:
+  - id: getShop
+    intent: Get a shop by its ID
+    question: How do I look up a shop's details from its shop ID?
+  - id: updateShop
+    intent: Update a shop's title, announcement or sale message
+    question: How do I change the title or announcement on my shop?
+  - id: getShopByOwnerUserId
+    intent: Find the shop owned by a user
+    question: Which shop does a particular user own?
+  - id: findShops
+    intent: Search shops by name
+    question: How do I find shops whose name matches a word?
+  phrasing_ops: 4
   slug: etsy-shop-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop HolidayPreferences API from Etsy — 2 operation(s) for shop holidaypreferences.
   name: Etsy Shop HolidayPreferences API
+  phrasing_intents:
+  - id: getHolidayPreferences
+    intent: List holidays a shop can set preferences for
+    question: Which holidays can a shop choose to work or not work?
+  - id: updateHolidayPreferences
+    intent: Set whether a shop works on a holiday
+    question: How do I tell Etsy my shop will not process orders on a holiday?
+  phrasing_ops: 2
   slug: etsy-shop-holidaypreferences-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop ProcessingProfiles API from Etsy — 2 operation(s) for shop processingprofiles.
   name: Etsy Shop ProcessingProfiles API
+  phrasing_intents:
+  - id: createShopReadinessStateDefinition
+    intent: Create a processing profile
+    question: How do I add a ready-to-ship processing profile?
+  - id: getShopReadinessStateDefinitions
+    intent: List a shop's processing profiles
+    question: What processing profiles does my shop offer?
+  - id: deleteShopReadinessStateDefinition
+    intent: Delete a processing profile
+    question: Can I delete a processing profile that is still linked to offerings?
+  - id: getShopReadinessStateDefinition
+    intent: Get a processing profile
+    question: What are the processing times of a specific profile?
+  - id: updateShopReadinessStateDefinition
+    intent: Update a processing profile
+    question: Can I change the minimum processing time of a profile?
+  phrasing_ops: 5
   slug: etsy-shop-processingprofiles-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop ProductionPartner API from Etsy — 1 operation(s) for shop productionpartner.
   name: Etsy Shop ProductionPartner API
+  phrasing_intents:
+  - id: getShopProductionPartners
+    intent: List a shop's production partners
+    question: Which production partners can my shop use for fulfillment?
+  phrasing_ops: 1
   slug: etsy-shop-productionpartner-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop Receipt API from Etsy — 3 operation(s) for shop receipt.
   name: Etsy Shop Receipt API
+  phrasing_intents:
+  - id: getShopReceipt
+    intent: Get a shop receipt
+    question: How do I look up one receipt on my shop?
+  - id: updateShopReceipt
+    intent: Mark a receipt as shipped or paid
+    question: How do I mark a receipt as shipped?
+  - id: getShopReceipts
+    intent: List a shop's receipts
+    question: Which receipts in my shop have been paid?
+  - id: createReceiptShipment
+    intent: Record tracking for a receipt
+    question: How do I record a tracking number for a receipt?
+  phrasing_ops: 4
   slug: etsy-shop-receipt-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop Receipt Transactions API from Etsy — 4 operation(s) for shop receipt transactions.
   name: Etsy Shop Receipt Transactions API
+  phrasing_intents:
+  - id: getShopReceiptTransactionsByListing
+    intent: List transactions for a listing
+    question: Which transactions were made on a particular listing?
+  - id: getShopReceiptTransactionsByReceipt
+    intent: List transactions on a receipt
+    question: What transactions make up a receipt?
+  - id: getShopReceiptTransaction
+    intent: Get one transaction
+    question: How do I look up a single transaction by ID?
+  - id: getShopReceiptTransactionsByShop
+    intent: List a shop's transactions
+    question: What transactions has my shop had overall?
+  phrasing_ops: 4
   slug: etsy-shop-receipt-transactions-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop Return Policy API from Etsy — 3 operation(s) for shop return policy.
   name: Etsy Shop Return Policy API
+  phrasing_intents:
+  - id: consolidateShopReturnPolicies
+    intent: Merge two return policies
+    question: How do I merge two return policies so the listings move to one?
+  - id: createShopReturnPolicy
+    intent: Create a return policy
+    question: How do I create a return policy that accepts returns or exchanges?
+  - id: getShopReturnPolicies
+    intent: List a shop's return policies
+    question: What return policies does my shop have?
+  - id: deleteShopReturnPolicy
+    intent: Delete a return policy
+    question: How do I delete a return policy that still has listings?
+  - id: getShopReturnPolicy
+    intent: Get a return policy
+    question: What does a specific return policy say?
+  - id: updateShopReturnPolicy
+    intent: Update a return policy
+    question: How do I change the return deadline on an existing policy?
+  phrasing_ops: 6
   slug: etsy-shop-return-policy-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop Section API from Etsy — 2 operation(s) for shop section.
   name: Etsy Shop Section API
+  phrasing_intents:
+  - id: createShopSection
+    intent: Create a shop section
+    question: How do I add a new section to my shop?
+  - id: getShopSections
+    intent: List a shop's sections
+    question: How do I see the sections in my Etsy shop?
+  - id: deleteShopSection
+    intent: Delete a shop section
+    question: How do I remove a section from my shop?
+  - id: getShopSection
+    intent: Get a shop section
+    question: How do I look up one section in my shop?
+  - id: updateShopSection
+    intent: Rename a shop section
+    question: How do I rename an existing section in my shop?
+  phrasing_ops: 5
   slug: etsy-shop-section-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop ShippingProfile API from Etsy — 7 operation(s) for shop shippingprofile.
   name: Etsy Shop ShippingProfile API
+  phrasing_intents:
+  - id: getShippingCarriers
+    intent: List shipping carriers and mail classes for a country
+    question: Which shipping carriers and mail classes can I offer to buyers in a given country?
+  - id: createShopShippingProfile
+    intent: Create a shipping profile
+    question: How do I set up a new shipping profile for my shop?
+  - id: getShopShippingProfiles
+    intent: List a shop's shipping profiles
+    question: What shipping profiles are set up in my Etsy shop?
+  - id: deleteShopShippingProfile
+    intent: Delete a shipping profile
+    question: How do I remove a shipping profile I no longer offer?
+  - id: getShopShippingProfile
+    intent: Get one shipping profile
+    question: What are the settings of a specific shipping profile?
+  - id: updateShopShippingProfile
+    intent: Update a shipping profile
+    question: Can I change the processing time on an existing shipping profile?
+  - id: createShopShippingProfileDestination
+    intent: Add a destination to a shipping profile
+    question: How do I add a new country to an existing shipping profile?
+  - id: getShopShippingProfileDestinationsByShippingProfile
+    intent: List destinations in a shipping profile
+    question: Which countries or regions does a shipping profile cover?
+  phrasing_ops: 14
   slug: etsy-shop-shippingprofile-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing API from Etsy — 13 operation(s) for shoplisting.
   name: Etsy ShopListing API
+  phrasing_intents:
+  - id: createDraftListing
+    intent: Create a draft listing
+    question: How do I create a draft listing for my shop?
+  - id: getListingsByShop
+    intent: List a shop's listings
+    question: Which listings are in my Etsy shop?
+  - id: deleteListing
+    intent: Delete a listing
+    question: How do I delete a listing from my shop?
+  - id: getListing
+    intent: Get a listing
+    question: What are the details of a specific listing?
+  - id: findAllListingsActive
+    intent: Search all active listings
+    question: What active listings are on Etsy right now?
+  - id: findAllActiveListingsByShop
+    intent: List a shop's active listings
+    question: Which listings in my shop are currently active?
+  - id: getListingsByListingIds
+    intent: Get several listings by ID
+    question: Can I fetch many of my shop's listings at once by their IDs?
+  - id: getFeaturedListingsByShop
+    intent: List a shop's featured listings
+    question: Which listings are featured on my shop page?
+  phrasing_ops: 16
   slug: etsy-shoplisting-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing File API from Etsy — 2 operation(s) for shoplisting file.
   name: Etsy ShopListing File API
+  phrasing_intents:
+  - id: deleteListingFile
+    intent: Delete a file from a digital listing
+    question: What happens to a digital listing when I delete its last file?
+  - id: getListingFile
+    intent: Get a file attached to a digital listing
+    question: How do I download a file attached to a digital listing?
+  - id: getAllListingFiles
+    intent: List all files on a digital listing
+    question: Which files are attached to a digital listing?
+  - id: uploadListingFile
+    intent: Upload or associate a file with a listing
+    question: How do I add a file to a digital listing?
+  phrasing_ops: 4
   slug: etsy-shoplisting-file-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Image API from Etsy — 4 operation(s) for shoplisting image.
   name: Etsy ShopListing Image API
+  phrasing_intents:
+  - id: deleteListingImage
+    intent: Delete a listing image
+    question: How do I remove a photo from a listing without deleting the image file?
+  - id: getListingImage
+    intent: Get one listing image
+    question: What are the details of a single image on a listing?
+  - id: getListingImages
+    intent: List all images on a listing
+    question: What photos are attached to a listing?
+  - id: uploadListingImage
+    intent: Upload or assign a listing image
+    question: How do I add a new photo to a listing?
+  phrasing_ops: 4
   slug: etsy-shoplisting-image-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Inventory API from Etsy — 1 operation(s) for shoplisting inventory.
   name: Etsy ShopListing Inventory API
+  phrasing_intents:
+  - id: getListingInventory
+    intent: Get a listing's inventory
+    question: What is the current inventory on a listing?
+  - id: updateListingInventory
+    intent: Update a listing's inventory
+    question: How do I change the quantity of products on a listing?
+  phrasing_ops: 2
   slug: etsy-shoplisting-inventory-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Offering API from Etsy — 1 operation(s) for shoplisting offering.
   name: Etsy ShopListing Offering API
+  phrasing_intents:
+  - id: getListingOffering
+    intent: Get one offering on a listing product
+    question: How do I look up a single offering on a product of a listing?
+  phrasing_ops: 1
   slug: etsy-shoplisting-offering-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Personalization API from Etsy — 2 operation(s) for shoplisting personalization.
   name: Etsy ShopListing Personalization API
+  phrasing_intents:
+  - id: deleteListingPersonalization
+    intent: Remove personalization questions from a listing
+    question: How do I clear the personalization questions from a listing?
+  - id: updateListingPersonalization
+    intent: Set or replace a listing's personalization questions
+    question: How do I let buyers personalize a listing with text or dropdown questions?
+  - id: getListingPersonalization
+    intent: Get a listing's personalization questions
+    question: What personalization questions are set on a listing?
+  phrasing_ops: 3
   slug: etsy-shoplisting-personalization-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Product API from Etsy — 1 operation(s) for shoplisting product.
   name: Etsy ShopListing Product API
+  phrasing_intents:
+  - id: getListingProduct
+    intent: Get a product from a listing
+    question: What are the details of a product a customer bought from my listing?
+  phrasing_ops: 1
   slug: etsy-shoplisting-product-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Translation API from Etsy — 1 operation(s) for shoplisting translation.
   name: Etsy ShopListing Translation API
+  phrasing_intents:
+  - id: createListingTranslation
+    intent: Create a listing translation
+    question: How do I add a translated title and description for a listing?
+  - id: getListingTranslation
+    intent: Get a listing translation in a language
+    question: How do I get the German translation of a listing?
+  - id: updateListingTranslation
+    intent: Update a listing translation
+    question: How do I change the translated title of a listing?
+  phrasing_ops: 3
   slug: etsy-shoplisting-translation-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing VariationImage API from Etsy — 1 operation(s) for shoplisting variationimage.
   name: Etsy ShopListing VariationImage API
+  phrasing_intents:
+  - id: getListingVariationImages
+    intent: List a listing's variation images
+    question: Which images are shown for each variation of a listing?
+  - id: updateVariationImages
+    intent: Set variation images on a listing
+    question: How do I show different images for each variation of a listing?
+  phrasing_ops: 2
   slug: etsy-shoplisting-variationimage-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Video API from Etsy — 4 operation(s) for shoplisting video.
   name: Etsy ShopListing Video API
+  phrasing_intents:
+  - id: deleteListingVideo
+    intent: Delete a video from a listing
+    question: How do I remove a video from a listing without deleting the video file?
+  - id: getListingVideo
+    intent: Get one video on a listing
+    question: What are the details of a single video attached to a listing?
+  - id: getListingVideos
+    intent: List all videos on a listing
+    question: Which videos are attached to a listing?
+  - id: uploadListingVideo
+    intent: Upload or attach a video to a listing
+    question: How do I add a video to a listing?
+  phrasing_ops: 4
   slug: etsy-shoplisting-video-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The User API from Etsy — 2 operation(s) for user.
   name: Etsy User API
+  phrasing_intents:
+  - id: getUser
+    intent: Look up a user profile by ID
+    question: How do I fetch a buyer's profile from their user ID?
+  - id: getMe
+    intent: Get my own user profile
+    question: What basic info is available for the user making this request?
+  phrasing_ops: 2
   slug: etsy-user-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The UserAddress API from Etsy — 2 operation(s) for useraddress.
   name: Etsy UserAddress API
+  phrasing_intents:
+  - id: deleteUserAddress
+    intent: Delete one of my addresses
+    question: How do I remove an address from my account?
+  - id: getUserAddress
+    intent: Get one of my addresses
+    question: What does a single address on my account look like?
+  - id: getUserAddresses
+    intent: List my addresses
+    question: Which addresses are on my account?
+  phrasing_ops: 3
   slug: etsy-useraddress-api
 arazzos:
 - description: Read a source listing's images, create a new draft listing, and assign the source image.
@@ -244,11 +577,14 @@ arazzos:
 - description: Fetch a user profile, then resolve the shop that user owns.
   name: Etsy User Shop Profile
   slug: etsy-user-shop-profile-workflow
-artifact_total: 345
+artifact_total: 405
 asyncapis:
 - description: AsyncAPI description of Etsy's outbound webhook surface for the Open API v3. Etsy delivers event notifications by issuing HTTP POST requests with a JSON body to a subscriber-configured callback URL. S
   name: Etsy Open API v3 Webhooks
   slug: etsy-webhooks-asyncapi
+- description: ''
+  name: Etsy Webhooks
+  slug: etsy-webhooks
 collections:
 - collection_type: postman
   name: Etsy Open API v3
@@ -332,9 +668,123 @@ collections:
   name: Etsy Open API v3 BuyerTaxonomy UserAddress API
   slug: open-etsy-useraddress-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/etsy/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/asyncapi/etsy-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/etsy-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/rules/etsy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/etsy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/rules/etsy-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/etsy-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/rules/etsy-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/etsy-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/json-ld/etsy-webhooks-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/etsy-webhooks-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/etsy/json-ld/etsy-open-api-v3-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/etsy-open-api-v3-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/etsy/json-ld/etsy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/etsy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/etsy/asyncapi/etsy-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/etsy-webhooks-asyncapi.yml
+- group: docs
+  href: https://artifacts.apis.io/etsy/asyncapi/etsy-webhooks-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/etsy-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/data-model/etsy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/etsy-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/errors/etsy-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/etsy-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/etsy/conformance/etsy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/etsy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/etsy/overlays/etsy-buyertaxonomy-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/etsy-buyertaxonomy-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/etsy/llms/etsy-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/etsy-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/etsy/well-known/etsy-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/etsy-security.txt
+- group: agent
+  href: https://artifacts.apis.io/etsy/well-known/etsy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/etsy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/etsy/hosts/etsy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/etsy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/etsy/integrations/etsy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/etsy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/etsy/vendors/etsy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/etsy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/etsy/packages/etsy-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/etsy-packages.yml
+- group: build
+  href: https://artifacts.apis.io/etsy/packages/etsy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/etsy-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.etsycorp.com/documentation/tutorials/quickstart
 - group: other
   href: https://artifacts.apis.io/etsy/capabilities/etsy-capability-edges.yml
-  title: ''
+  title: Etsy Business Capability Map
   type: CapabilityMap
   url: capabilities/etsy-capability-edges.yml
 - group: operate
@@ -380,92 +830,92 @@ common:
   url: https://www.postman.com/kinlaneapi/etsy/overview
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-clone-image-to-new-listing-workflow.yml
-  title: ''
+  title: Etsy Clone an Image to a New Listing
   type: Arazzo
   url: arazzo/etsy-clone-image-to-new-listing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-create-return-policy-and-listing-workflow.yml
-  title: ''
+  title: Etsy Create Return Policy and Listing
   type: Arazzo
   url: arazzo/etsy-create-return-policy-and-listing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-create-shipping-profile-and-listing-workflow.yml
-  title: ''
+  title: Etsy Create Shipping Profile and Listing
   type: Arazzo
   url: arazzo/etsy-create-shipping-profile-and-listing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-fulfill-receipt-workflow.yml
-  title: ''
+  title: Etsy Fulfill a Receipt
   type: Arazzo
   url: arazzo/etsy-fulfill-receipt-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-get-my-shop-listings-workflow.yml
-  title: ''
+  title: Etsy Get My Shop Listings
   type: Arazzo
   url: arazzo/etsy-get-my-shop-listings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-listing-reviews-workflow.yml
-  title: ''
+  title: Etsy Listing Reviews
   type: Arazzo
   url: arazzo/etsy-listing-reviews-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-listing-with-inventory-workflow.yml
-  title: ''
+  title: Etsy Listing with Inventory
   type: Arazzo
   url: arazzo/etsy-listing-with-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-organize-listing-into-section-workflow.yml
-  title: ''
+  title: Etsy Organize a Listing into a Section
   type: Arazzo
   url: arazzo/etsy-organize-listing-into-section-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-process-unshipped-orders-workflow.yml
-  title: ''
+  title: Etsy Process Unshipped Orders
   type: Arazzo
   url: arazzo/etsy-process-unshipped-orders-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-publish-physical-listing-workflow.yml
-  title: ''
+  title: Etsy Publish a Physical Listing
   type: Arazzo
   url: arazzo/etsy-publish-physical-listing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-receipt-listings-detail-workflow.yml
-  title: ''
+  title: Etsy Receipt Listings Detail
   type: Arazzo
   url: arazzo/etsy-receipt-listings-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-receipt-with-transactions-workflow.yml
-  title: ''
+  title: Etsy Receipt with Transactions
   type: Arazzo
   url: arazzo/etsy-receipt-with-transactions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-reprice-listing-inventory-workflow.yml
-  title: ''
+  title: Etsy Reprice Listing Inventory
   type: Arazzo
   url: arazzo/etsy-reprice-listing-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-shop-reviews-overview-workflow.yml
-  title: ''
+  title: Etsy Shop Reviews Overview
   type: Arazzo
   url: arazzo/etsy-shop-reviews-overview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-shop-shipping-profiles-workflow.yml
-  title: ''
+  title: Etsy Shop Shipping Profiles
   type: Arazzo
   url: arazzo/etsy-shop-shipping-profiles-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-shop-transactions-report-workflow.yml
-  title: ''
+  title: Etsy Shop Transactions Report
   type: Arazzo
   url: arazzo/etsy-shop-transactions-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-update-shop-storefront-workflow.yml
-  title: ''
+  title: Etsy Update Shop Storefront
   type: Arazzo
   url: arazzo/etsy-update-shop-storefront-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-user-shop-profile-workflow.yml
-  title: ''
+  title: Etsy User Shop Profile
   type: Arazzo
   url: arazzo/etsy-user-shop-profile-workflow.yml
 - group: company
@@ -520,10 +970,6 @@ common:
   title: ''
   type: Support
   url: mailto:developers@etsy.com
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://developers.etsy.com/changelog
 - group: build
   title: ''
   type: CodeOfConduct
@@ -828,14 +1274,176 @@ examples:
   slug: webhooks-webhook-envelope-example
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Etsy Finops
   primary_unit: ''
-  service_category: Marketplace + Payments
+  service_category: ''
   slug: etsy-finops
-  template: false
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/etsy.png
 json_schemas:
+- name: BuyerTaxonomyNodeProperties
+  property_count: 2
+  slug: etsy-buyer-taxonomy-node-properties
+- name: BuyerTaxonomyNodes
+  property_count: 2
+  slug: etsy-buyer-taxonomy-nodes
+- name: Etsy_Modules_ListingPersonalization_Api_Resources_OpenApi_ListingPersonalization
+  property_count: 1
+  slug: etsy-etsy-modules-listing-personalization-api-resources-open-api-listing-personalization
+- name: ListingImage
+  property_count: 20
+  slug: etsy-listing-image
+- name: ListingImages
+  property_count: 2
+  slug: etsy-listing-images
+- name: ListingInventoryProductOffering
+  property_count: 6
+  slug: etsy-listing-inventory-product-offering
+- name: ListingInventoryProduct
+  property_count: 5
+  slug: etsy-listing-inventory-product
+- name: ListingInventory
+  property_count: 5
+  slug: etsy-listing-inventory
+- name: ListingInventoryWithAssociations
+  property_count: 6
+  slug: etsy-listing-inventory-with-associations
+- name: ListingPropertyValue
+  property_count: 6
+  slug: etsy-listing-property-value
+- name: ListingPropertyValues
+  property_count: 2
+  slug: etsy-listing-property-values
+- name: ListingReviews
+  property_count: 2
+  slug: etsy-listing-reviews
+- name: ListingTranslation
+  property_count: 5
+  slug: etsy-listing-translation
+- name: ListingVariationImages
+  property_count: 2
+  slug: etsy-listing-variation-images
+- name: ListingVideo
+  property_count: 6
+  slug: etsy-listing-video
+- name: ListingVideos
+  property_count: 2
+  slug: etsy-listing-videos
+- name: PaymentAccountLedgerEntries
+  property_count: 2
+  slug: etsy-payment-account-ledger-entries
+- name: PaymentAccountLedgerEntry
+  property_count: 14
+  slug: etsy-payment-account-ledger-entry
+- name: Payments
+  property_count: 2
+  slug: etsy-payments
+- name: Pong
+  property_count: 1
+  slug: etsy-pong
+- name: Scopes
+  property_count: 0
+  slug: etsy-scopes
+- name: Self
+  property_count: 2
+  slug: etsy-self
+- name: SellerTaxonomyNodes
+  property_count: 2
+  slug: etsy-seller-taxonomy-nodes
+- name: ShopHolidayPreference
+  property_count: 5
+  slug: etsy-shop-holiday-preference
+- name: ShopListingFile
+  property_count: 9
+  slug: etsy-shop-listing-file
+- name: ShopListingFiles
+  property_count: 2
+  slug: etsy-shop-listing-files
+- name: ShopListing
+  property_count: 49
+  slug: etsy-shop-listing
+- name: ShopListingWithAssociations
+  property_count: 61
+  slug: etsy-shop-listing-with-associations
+- name: ShopListings
+  property_count: 2
+  slug: etsy-shop-listings
+- name: ShopListingsWithAssociations
+  property_count: 2
+  slug: etsy-shop-listings-with-associations
+- name: ShopProcessingProfile
+  property_count: 6
+  slug: etsy-shop-processing-profile
+- name: ShopProcessingProfiles
+  property_count: 2
+  slug: etsy-shop-processing-profiles
+- name: ShopProductionPartners
+  property_count: 2
+  slug: etsy-shop-production-partners
+- name: ShopReceipt
+  property_count: 40
+  slug: etsy-shop-receipt
+- name: ShopReceiptTransaction
+  property_count: 30
+  slug: etsy-shop-receipt-transaction
+- name: ShopReceiptTransactions
+  property_count: 2
+  slug: etsy-shop-receipt-transactions
+- name: ShopReceipts
+  property_count: 2
+  slug: etsy-shop-receipts
+- name: ShopReturnPolicies
+  property_count: 2
+  slug: etsy-shop-return-policies
+- name: ShopReturnPolicy
+  property_count: 5
+  slug: etsy-shop-return-policy
+- name: Shop
+  property_count: 47
+  slug: etsy-shop
+- name: ShopSection
+  property_count: 5
+  slug: etsy-shop-section
+- name: ShopSections
+  property_count: 2
+  slug: etsy-shop-sections
+- name: ShopShippingProfileDestination
+  property_count: 11
+  slug: etsy-shop-shipping-profile-destination
+- name: ShopShippingProfileDestinations
+  property_count: 2
+  slug: etsy-shop-shipping-profile-destinations
+- name: ShopShippingProfile
+  property_count: 11
+  slug: etsy-shop-shipping-profile
+- name: ShopShippingProfileUpgrade
+  property_count: 12
+  slug: etsy-shop-shipping-profile-upgrade
+- name: ShopShippingProfileUpgrades
+  property_count: 2
+  slug: etsy-shop-shipping-profile-upgrades
+- name: ShopShippingProfiles
+  property_count: 2
+  slug: etsy-shop-shipping-profiles
+- name: Shops
+  property_count: 2
+  slug: etsy-shops
+- name: TaxonomyNodeProperties
+  property_count: 2
+  slug: etsy-taxonomy-node-properties
+- name: TransactionReviews
+  property_count: 2
+  slug: etsy-transaction-reviews
+- name: UserAddress
+  property_count: 11
+  slug: etsy-user-address
+- name: UserAddresses
+  property_count: 2
+  slug: etsy-user-addresses
+- name: User
+  property_count: 5
+  slug: etsy-user
 - name: BuyerTaxonomyNodeProperties
   property_count: 2
   slug: open-api-v3-buyer-taxonomy-node-properties
@@ -1354,6 +1962,10 @@ json_structures:
   property_count: 3
   slug: webhooks-webhook-envelope-structure
 jsonld:
+- class_count: 79
+  name: Etsy Context
+  property_count: 347
+  slug: etsy-context
 - class_count: 81
   name: Etsy Open Api V3 Context
   property_count: 348
@@ -1367,18 +1979,18 @@ modified: '2026-05-30'
 name: Etsy
 nav: Providers
 network: true
-overview: 'Etsy publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Open API v3 Webhooks, BuyerTaxonomy API, Ledger Entry API, and 25 more. Tagged areas include Marketplace, E-Commerce, Handmade, Listings, and Order.
+overview: 'Etsy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Open API v3 Webhooks, BuyerTaxonomy API, Ledger Entry API, and 25 more. Tagged areas include Marketplace, E-Commerce, Handmade, Listings, and Order.
 
 
-  The Etsy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Etsy catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Etsy''s developer surface includes authentication, documentation, pricing, support, changelog, tooling, and 45 more developer resources.'
+  Etsy''s developer surface includes getting-started guide, authentication, documentation, pricing, support, tooling, and 67 more developer resources.'
 plans:
 - name: Etsy Plans Pricing
   plan_count: 3
   slug: etsy-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Etsy Rate Limits
@@ -1425,39 +2037,59 @@ scopes:
   slug: etsy-scopes
   summary_line: 20 scopes · authorizationCode
 score:
-  band: developing
-  composite: 50.3
+  band: strong
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 19.5
+      score: 36.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 58.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.02
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 58.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    artifact_dirs: 41
+    catalog_earned: 76.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
-    contract_governance: 27.3
-    contract_quality: 67.6
-    developer_ergonomics: 44.0
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 50.3
+    access_clarity: 51.1
+    contract_governance: 31.8
+    contract_quality: 72.9
+    developer_ergonomics: 63.4
+    discoverability: 75.0
+    operational_transparency: 42.9
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 27
+      total: 28
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 36.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1476,6 +2108,20 @@ security:
   name: Etsy Vulnerability Disclosure
   slug: etsy-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
+skill_count: 4
+skills:
+- name: etsy-create-and-manage-draft-listing
+  slug: etsy-create-and-manage-draft-listing
+  url: https://artifacts.apis.io/etsy/skills/etsy-create-and-manage-draft-listing.md
+- name: etsy-create-shop-shipping-profile-with-destinations-and-upgr
+  slug: etsy-create-shop-shipping-profile-with-destinations-and-upgr
+  url: https://artifacts.apis.io/etsy/skills/etsy-create-shop-shipping-profile-with-destinations-and-upgr.md
+- name: etsy-manage-shop-receipt
+  slug: etsy-manage-shop-receipt
+  url: https://artifacts.apis.io/etsy/skills/etsy-manage-shop-receipt.md
+- name: etsy-shop-processing-profiles-manage-readiness-state
+  slug: etsy-shop-processing-profiles-manage-readiness-state
+  url: https://artifacts.apis.io/etsy/skills/etsy-shop-processing-profiles-manage-readiness-state.md
 slug: etsy
 tags:
 - Marketplace

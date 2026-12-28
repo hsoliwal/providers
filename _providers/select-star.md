@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.production.selectstar.com
@@ -253,7 +265,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/select-star/capabilities/select-star-capability-edges.yml
-  title: ''
+  title: Select Star Business Capability Map
   type: CapabilityMap
   url: capabilities/select-star-capability-edges.yml
 - group: company
@@ -386,6 +398,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/select-star/terms/select-star-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/select-star-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/select-star/privacy/select-star-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/select-star-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/select-star/compliance/select-star-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/select-star-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/select-star/eligibility/select-star-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/select-star-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/select-star/ai-preferences/select-star-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/select-star-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/select-star/data-license/select-star-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/select-star-data-license.yml
 created: '2026-07-17'
 description: Select Star is a metadata context platform that provides an automated data catalog, column-level data lineage, and semantic model generation across a company's data infrastructure. It indexes and documents metadata from warehouses and BI tools (Snowflake, Databricks, BigQuery, Looker, Tableau, Mode, Sigma, ThoughtSpot, dbt and more) to create a single source of truth for both humans and AI. Select Star exposes a REST Metadata API and a hosted MCP server so teams can search assets, traverse lineage, manage tags and documentation, and make enterprise metadata AI-ready. Surfaced as a portfolio company of Lightspeed Venture Partners and enriched into the API Evangelist network.
 image: https://www.selectstar.com/
@@ -398,14 +440,14 @@ modified: '2026-07-21'
 name: Select Star
 nav: Providers
 network: true
-overview: 'Select Star publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bi API, Collections API, Columns API, and 23 more. Tagged areas include Company, Data Catalog, Data Lineage, Metadata, and Data Governance.
+overview: 'Select Star publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Bi API, Collections API, Columns API, and 23 more. Tagged areas include Company, Data Catalog, Data Lineage, Metadata, and Data Governance.
 
 
   The Select Star catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Select Star''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, pricing, and 23 more developer resources.'
-random_paper: 23
+  Select Star''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, pricing, and 29 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -421,23 +463,40 @@ rules:
   slug: select-star-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.82
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 62.8
     contract_governance: 18.2
-    contract_quality: 50.4
-    developer_ergonomics: 58.9
+    contract_quality: 55.9
+    developer_ergonomics: 57.6
     discoverability: 71.7
-    operational_transparency: 31.6
-  previous_composite: 47.6
+    operational_transparency: 28.6
+  previous_composite: 51.8
   provenance:
     conformance: derived
     contracts:
@@ -452,9 +511,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -477,8 +536,10 @@ skill_count: 2
 skills:
 - name: select-star-tag-and-document
   slug: select-star-tag-and-document
+  url: https://artifacts.apis.io/select-star/skills/select-star-tag-and-document.md
 - name: select-star-trace-lineage
   slug: select-star-trace-lineage
+  url: https://artifacts.apis.io/select-star/skills/select-star-trace-lineage.md
 slug: select-star
 tags:
 - Company

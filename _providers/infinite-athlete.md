@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'FusionFeed is Infinite Athlete''s sports and performance data API, built on the Tempus Ex platform. It provides schedules, team rosters on a game-by-game basis, official stats delivered the moment the '
@@ -139,7 +151,7 @@ overview: 'Infinite Athlete is listed with 1 API on the [APIs.io](https://apis.i
 
 
   Infinite Athlete''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 11 more developer resources.'
-random_paper: 10
+random_paper: 2
 scopes:
 - name: Infinite Athlete Scopes
   scope_count: 7
@@ -147,7 +159,18 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: emerging
-  composite: 24.7
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    base: 22.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.48
   coverage:
     artifact_dirs: 10
     catalog_earned: 37.0
@@ -157,13 +180,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 24.7
+    operational_transparency: 4.8
+  previous_composite: 23.5
   provenance:
     conformance: first-party
   regulatory:
@@ -171,9 +194,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

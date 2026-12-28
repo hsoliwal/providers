@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Alloplex Biotherapeutics website at alloplexbio.com: the route index of the site''s content management system, catalogued as one site surface rather than '
@@ -188,6 +200,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/alloplex-biotherapeutics/terms/alloplex-biotherapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alloplex-biotherapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alloplex-biotherapeutics/privacy/alloplex-biotherapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alloplex-biotherapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alloplex-biotherapeutics/eligibility/alloplex-biotherapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alloplex-biotherapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/alloplex-biotherapeutics/data-license/alloplex-biotherapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alloplex-biotherapeutics-data-license.yml
 created: '2026-08-06'
 description: Alloplex Biotherapeutics, Inc. is a privately held clinical-stage cellular immunotherapy company founded in 2016 and headquartered in Woburn, Massachusetts, with a wholly owned subsidiary, Alloplex Australia Pty Ltd, in Adelaide, South Australia. It develops non-engineered, autologous multi-cellular therapies intended to retrain a patient's own immune system against solid tumors and autoimmune disease. Its ENLIST platform uses an irradiated, engineered melanoma cell line expressing multiple immunomodulatory factors to activate, differentiate and expand a patient's peripheral blood mononuclear cells; the resulting product, SUPLEXA, is manufactured by a defined, GMP-compatible process that uses no genetic engineering and no feeder cells and yields a full course of treatment from a small blood draw in roughly one month. The first-in-human Phase 1 SUPLEXA-101 trial, conducted in Australia in 35 patients with metastatic solid tumors who had exhausted standard options, met its endpoints,
   and the FDA granted SUPLEXA Fast Track designation for MSI-H colorectal cancer. Alloplex Biotherapeutics runs no developer program and publishes no product API, developer portal, SDK or API documentation; the only machine-readable surface reachable without credentials is the WordPress REST content API behind alloplexbio.com, catalogued here.
@@ -212,25 +244,36 @@ overview: 'Alloplex Biotherapeutics publishes 1 API contract indexed on the [API
   The Alloplex Biotherapeutics catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Alloplex Biotherapeutics'' developer surface includes product news, engineering blog, FAQ, support, authentication, and 27 more developer resources.'
+  Alloplex Biotherapeutics'' developer surface includes product news, engineering blog, FAQ, support, authentication, and 31 more developer resources.'
 random_paper: 1
 score:
   band: emerging
-  composite: 20.0
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 12.1
+      score: 15.1
+      weight: 0.15
+    base: 22.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.16
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 4.5
-    contract_quality: 6.7
-    developer_ergonomics: 25.6
-    discoverability: 60.8
+    contract_quality: 7.9
+    developer_ergonomics: 29.7
+    discoverability: 61.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -239,7 +282,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.0
+  previous_composite: 23.2
   provenance:
     conformance: derived
     mcp: site-plugin
@@ -249,9 +292,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -271,10 +314,13 @@ skill_count: 3
 skills:
 - name: Harvest the Alloplex Biotherapeutics media library
   slug: alloplex-biotherapeutics-harvest-media-library
+  url: https://artifacts.apis.io/alloplex-biotherapeutics/skills/alloplex-biotherapeutics-harvest-media-library.md
 - name: Read Alloplex Biotherapeutics corporate and scientific content
   slug: alloplex-biotherapeutics-read-corporate-content
+  url: https://artifacts.apis.io/alloplex-biotherapeutics/skills/alloplex-biotherapeutics-read-corporate-content.md
 - name: Track Alloplex Biotherapeutics clinical, regulatory and scientific news
   slug: alloplex-biotherapeutics-track-clinical-and-regulatory-news
+  url: https://artifacts.apis.io/alloplex-biotherapeutics/skills/alloplex-biotherapeutics-track-clinical-and-regulatory-news.md
 slug: alloplex-biotherapeutics
 tags:
 - Company
@@ -286,7 +332,7 @@ tags:
 - Clinical Trials
 - Life Sciences
 - Drug Development
-- autoimmunity
-- content-api
+- Autoimmunity
+- Content API
 website: https://alloplexbio.com/
 ---

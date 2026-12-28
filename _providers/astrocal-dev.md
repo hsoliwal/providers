@@ -25,30 +25,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-06'
+  score: 42.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 2
-  name: Astrocal Dev Agentic Access
+  name: Astrocal Agentic Access
   operation_count: 79
   slug: astrocal-dev-agentic-access
   summary_line: 79 operations · 39 acting · 2 human-in-the-loop
@@ -156,6 +168,11 @@ apis:
   slug: astrocal-dev-webhooks-api
 artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/astrocal-dev/capabilities/astrocal-dev-capability-edges.yml
+  title: Astrocal Business Capability Map
+  type: CapabilityMap
+  url: capabilities/astrocal-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/astrocal-dev/agentic-access/astrocal-dev-agentic-access.yml
   title: ''
@@ -302,6 +319,31 @@ common:
   title: ''
   type: Login
   url: https://www.astrocal.dev/login
+- group: commercial
+  href: https://artifacts.apis.io/astrocal-dev/terms/astrocal-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/astrocal-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/astrocal-dev/privacy/astrocal-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/astrocal-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/astrocal-dev/eligibility/astrocal-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/astrocal-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/astrocal-dev/ai-preferences/astrocal-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/astrocal-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/astrocal-dev/data-license/astrocal-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/astrocal-dev-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -315,27 +357,35 @@ coverage:
   state: gated
 created: '2026-11-01'
 description: Astrocal provides a booking page and scheduling platform for small businesses, offering live booking in minutes, calendar sync, confirmations, reminders, Stripe payments, and a full developer API for integration.
+finops:
+- has_sources: true
+  method: derived
+  name: Astrocal Finops
+  primary_unit: ''
+  service_category: ''
+  slug: astrocal-dev-finops
+  template: true
 image: https://www.astrocal.dev/opengraph-image?ccd96e5c8f398fae
 layout: provider
 modified: '2026-11-01'
 name: Astrocal
 nav: Providers
 network: true
-overview: 'Astrocal publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, API Keys API, Availability API, and 17 more. Tagged areas include Scheduling, Booking, Small Business, and Payments.
+overview: 'Astrocal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Activity API, API Keys API, Availability API, and 17 more. Tagged areas include Scheduling, Booking, Small Business, and Payments.
 
 
   The Astrocal catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Astrocal''s developer surface includes changelog, sandbox, authentication, support, API reference, documentation, getting-started guide, and 25 more developer resources.'
+  Astrocal''s developer surface includes changelog, sandbox, authentication, support, API reference, documentation, getting-started guide, and 31 more developer resources.'
 plans:
-- name: Astrocal Dev Plans Pricing
+- name: Astrocal Plans Pricing
   plan_count: 4
   slug: astrocal-dev-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 8
-  name: Astrocal Dev Rate Limits
+  name: Astrocal Rate Limits
   slug: astrocal-dev-rate-limits
 rules:
 - authorship: generated
@@ -350,30 +400,48 @@ rules:
     info: 2
     warn: 5
   slug: astrocal-dev-rules
-scopes:
-- name: Astrocal Dev Scopes
-  scope_count: 0
-  slug: astrocal-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.7
+  band: strong
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 19.5
+      score: 17.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.68
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 39
     catalog_earned: 61.8
     catalog_earned_first_party: 24.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 48.5
-    developer_ergonomics: 48.8
-    discoverability: 57.1
-    operational_transparency: 42.1
-  previous_composite: 59.5
+    contract_quality: 56.6
+    developer_ergonomics: 65.1
+    discoverability: 64.3
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -388,21 +456,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/astrocal-dev/astrocal-dev-2026-12-08T193113.png
 security:
 - kind: authentication
-  name: Astrocal Dev Authentication
+  name: Astrocal Authentication
   slug: astrocal-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Astrocal Dev Domain Security
+  name: Astrocal Domain Security
   slug: astrocal-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: astrocal-dev

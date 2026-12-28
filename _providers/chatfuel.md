@@ -11,33 +11,45 @@ access_model:
   trial: true
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: The only documented Chatfuel API operation as of 2026-08-13. POST https://panel.chatfuel.com/api/contacts/{automation_id}/whatsapp/ imports a batch of up to 1,000 WhatsApp phone numbers into an automa
@@ -51,6 +63,11 @@ apis:
   slug: chatfuel-dashboard-api
 artifact_total: 9
 common:
+- group: agent
+  href: https://artifacts.apis.io/chatfuel/mcp/chatfuel-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/chatfuel-hosted-mcp.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -165,6 +182,48 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://academy.chatfuel.com
+- group: commercial
+  href: https://artifacts.apis.io/chatfuel/terms/chatfuel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chatfuel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chatfuel/privacy/chatfuel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chatfuel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chatfuel/compliance/chatfuel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chatfuel-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/chatfuel/eligibility/chatfuel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chatfuel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chatfuel/ai-preferences/chatfuel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chatfuel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chatfuel/data-license/chatfuel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chatfuel-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chatfuel-lab/wizard
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chatfuel-lab/chatfuel-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chatfuel-lab/cursor-mcp-plugin
 created: '2026-07-17'
 description: 'Chatfuel is a no-code AI-powered chatbot and business-automation platform for conversational commerce across Meta-owned messaging channels — WhatsApp, Instagram, Facebook Messenger, TikTok, and an embeddable website chat widget. An official Meta Business Partner, Chatfuel lets teams build automated flows and Fuely AI agents that qualify leads, answer customer questions, take bookings, run re-engagement campaigns, and hand off to live agents. Its developer surface is deliberately small and has been shrinking: the single documented HTTP operation is a Contacts API on panel.chatfuel.com that imports up to 1,000 WhatsApp numbers into an automation with a Bearer account token. The older Broadcasting API (api.chatfuel.com) and Dashboard API (dashboard.chatfuel.com/api) still respond, but Chatfuel retired their documentation along with the whole docs.chatfuel.com help center during 2026, leaving no reference, no deprecation notice and no redirect. A live GraphQL gateway runs at panel.chatfuel.com/graphql
   with introspection disabled, and a Swagger route on the API host is walled behind Google SSO. Chatfuel publishes no OpenAPI, no AsyncAPI, no first-party SDK and no MCP server.'
@@ -185,7 +244,7 @@ network: true
 overview: 'Chatfuel is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Chatbots, Conversational AI, Messaging, and Marketing Automation.
 
 
-  Chatfuel''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
+  Chatfuel''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Chatfuel Plans Pricing
   plan_count: 17
@@ -200,9 +259,20 @@ rate_limits:
   slug: chatfuel-rate-limits
 score:
   band: developing
-  composite: 43.4
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 17.9
+      score: 26.7
+      weight: 0.15
+    base: 40.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.76
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 63.0
     catalog_earned_first_party: 20.0
     catalog_gap: 52.0
@@ -210,16 +280,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 57.1
-    discoverability: 71.4
-    operational_transparency: 39.5
-  previous_composite: 43.4
+    developer_ergonomics: 43.5
+    discoverability: 80.0
+    operational_transparency: 38.1
+  previous_composite: 41.8
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     jurisdictions:
@@ -229,9 +299,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

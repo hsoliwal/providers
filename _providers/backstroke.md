@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 15.4
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -88,6 +100,31 @@ common:
   title: ''
   type: Website
   url: https://www.backstroke.com/
+- group: commercial
+  href: https://artifacts.apis.io/backstroke/terms/backstroke-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/backstroke-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/backstroke/privacy/backstroke-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/backstroke-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/backstroke/eligibility/backstroke-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/backstroke-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/backstroke/ai-preferences/backstroke-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/backstroke-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/backstroke/data-license/backstroke-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/backstroke-data-license.yml
 coverage:
   checked: 2026-09-27
   detail: OpenAPI endpoints on api.backstroke.com return 403, no machine‑readable spec found.
@@ -107,27 +144,38 @@ network: true
 overview: 'Backstroke is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Technology, Data, and Services.
 
 
-  Backstroke''s developer surface includes support, engineering blog, and 9 more developer resources.'
-random_paper: 9
+  Backstroke''s developer surface includes support, engineering blog, and 14 more developer resources.'
+random_paper: 25
 score:
-  band: minimal
-  composite: 9.7
+  band: emerging
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 14.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.16
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 40.2
+    developer_ergonomics: 7.0
+    discoverability: 41.1
     operational_transparency: 0.0
-  previous_composite: 14.3
+  previous_composite: 15.2
   provenance:
     mcp: unknown
   regulatory:
@@ -135,9 +183,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

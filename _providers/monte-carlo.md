@@ -18,30 +18,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.6
-  scored_at: '2026-11-06'
+  score: 58.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -257,6 +269,20 @@ common:
   title: ''
   type: Blog
   url: https://montecarlo.ai/blog
+- group: other
+  href: https://artifacts.apis.io/monte-carlo/privacy/monte-carlo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/monte-carlo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/monte-carlo/compliance/monte-carlo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/monte-carlo-compliance.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://montecarlo.ai/.well-known/agent-skills/index.json
 created: '2026-05-11'
 description: Monte Carlo is a data and AI observability platform that monitors data warehouses, lakes, and pipelines for freshness, volume, schema, and quality anomalies, helping data teams detect, resolve, and prevent data downtime across Snowflake, Databricks, BigQuery, Redshift, and other modern data stack tools. Monte Carlo exposes a GraphQL API at https://api.getmontecarlo.com/graphql used for programmatic access to monitors, incidents, lineage, assets, alerts, custom rules, and lake/metastore integrations, with a supporting Python SDK and CLI (pycarlo / montecarlo). Authentication uses an API Key ID and Token pair sent via headers.
 finops:
@@ -281,18 +307,18 @@ modified: '2026-09-16'
 name: Monte Carlo
 nav: Providers
 network: true
-overview: 'Monte Carlo publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Graph QL API, and 3 more. Tagged areas include Data Observability, Data Quality, Data Reliability, Data Lake, and Data Warehouse.
+overview: 'Monte Carlo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Graph QL API, and 3 more. Tagged areas include Data Observability, Data Quality, Data Reliability, Data Lake, and Data Warehouse.
 
 
   The Monte Carlo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Monte Carlo''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, API reference, CLI, and 32 more developer resources.'
+  Monte Carlo''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, API reference, CLI, and 35 more developer resources.'
 plans:
 - name: Monte Carlo Plans Pricing
   plan_count: 4
   slug: monte-carlo-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Monte Carlo Rate Limits
@@ -317,23 +343,40 @@ scopes:
   summary_line: 6 scopes
 score:
   band: exemplar
-  composite: 71.4
+  composite: 69.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.63
+      facet: regulatory
+      mean: 15.1
+      score: 39.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.91
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 53.2
-    developer_ergonomics: 73.8
-    discoverability: 75.0
-    operational_transparency: 92.1
-  previous_composite: 69.2
+    contract_quality: 55.0
+    developer_ergonomics: 74.4
+    discoverability: 85.0
+    operational_transparency: 85.7
+  previous_composite: 69.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -349,9 +392,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -378,42 +421,61 @@ skill_count: 19
 skills:
 - name: monte-carlo-analyze-root-cause
   slug: monte-carlo-analyze-root-cause
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-analyze-root-cause.md
 - name: monte-carlo-asset-health
   slug: monte-carlo-asset-health
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-asset-health.md
 - name: automated-triage
   slug: monte-carlo-automated-triage
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-automated-triage.md
 - name: connection-auth-rules
   slug: monte-carlo-connection-auth-rules
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-connection-auth-rules.md
 - name: monte-carlo-context-detection
   slug: monte-carlo-context-detection
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-context-detection.md
 - name: generate-validation-notebook
   slug: monte-carlo-generate-validation-notebook
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-generate-validation-notebook.md
 - name: monte-carlo-incident-response
   slug: monte-carlo-incident-response
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-incident-response.md
 - name: monte-carlo-instrument-agent
   slug: monte-carlo-instrument-agent
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-instrument-agent.md
 - name: monte-carlo-manage-mac
   slug: monte-carlo-manage-mac
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-manage-mac.md
 - name: monte-carlo-monitoring-advisor
   slug: monte-carlo-monitoring-advisor
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-monitoring-advisor.md
 - name: monte-carlo-performance-diagnosis
   slug: monte-carlo-performance-diagnosis
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-performance-diagnosis.md
 - name: monte-carlo-prevent
   slug: monte-carlo-prevent
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-prevent.md
 - name: monte-carlo-proactive-monitoring
   slug: monte-carlo-proactive-monitoring
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-proactive-monitoring.md
 - name: push-ingestion
   slug: monte-carlo-push-ingestion
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-push-ingestion.md
 - name: monte-carlo-reinforce-agent
   slug: monte-carlo-reinforce-agent
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-reinforce-agent.md
 - name: monte-carlo-remediation
   slug: monte-carlo-remediation
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-remediation.md
 - name: monte-carlo-storage-cost-analysis
   slug: monte-carlo-storage-cost-analysis
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-storage-cost-analysis.md
 - name: monte-carlo-troubleshoot-agent-traces
   slug: monte-carlo-troubleshoot-agent-traces
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-troubleshoot-agent-traces.md
 - name: tune-monitor
   slug: monte-carlo-tune-monitor
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-tune-monitor.md
 slug: monte-carlo
 tags:
 - Data Observability

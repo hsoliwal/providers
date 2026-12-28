@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.1
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: http://localhost:33334/
@@ -207,6 +219,26 @@ common:
   title: ''
   type: Security
   url: https://lookingglassfactory.com/product-security-policy
+- group: commercial
+  href: https://artifacts.apis.io/looking-glass/terms/looking-glass-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/looking-glass-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/looking-glass/privacy/looking-glass-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/looking-glass-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/looking-glass/eligibility/looking-glass-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/looking-glass-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/looking-glass/ai-preferences/looking-glass-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/looking-glass-ai-preferences.yml
 created: '2026-07-17'
 description: 'Looking Glass Factory builds light field (holographic) displays — group-viewable 3D screens ranging from the pocket-sized Looking Glass Go to 16", 27", 32" and 65" panels — plus the software that drives them. For developers, the core surface is Looking Glass Bridge: a local runtime that exposes an HTTP REST API on http://localhost:33334/ for enumerating connected displays, opening the media player, building playlists of Quilt and RGBD holograms, and controlling playback. Around it Looking Glass ships official client libraries — the typesafe bridge.js (@lookingglass/bridge), a WebXR polyfill (@lookingglass/webxr) that targets the displays from any WebXR framework, a Python Bridge SDK, the legacy HoloPlay Core C/C++/C# SDK, and engine plugins for Unity, Unreal and Blender. Looking Glass Blocks (blocks.glass) hosts holograms on the internet. The company is backed by Uncork Capital and headquartered in Brooklyn, New York.'
 image: https://lookingglassfactory.com/favicon.ico
@@ -215,13 +247,13 @@ modified: '2026-10-06'
 name: Looking Glass
 nav: Providers
 network: true
-overview: 'Looking Glass publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autostart API, Devices API, Orchestration API, and 3 more. Tagged areas include Company, Holographic Displays, Light Field, 3D, and Developer Tools.
+overview: 'Looking Glass publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Autostart API, Devices API, Orchestration API, and 3 more. Tagged areas include Company, Holographic Displays, Light Field, 3D, and Developer Tools.
 
 
   The Looking Glass catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Looking Glass'' developer surface includes documentation, API reference, engineering blog, pricing, signup flow, authentication, and 19 more developer resources.'
+  Looking Glass'' developer surface includes documentation, API reference, engineering blog, pricing, signup flow, authentication, and 23 more developer resources.'
 random_paper: 18
 rules:
 - authorship: generated
@@ -238,9 +270,26 @@ rules:
   slug: looking-glass-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.9
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -248,12 +297,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 36.1
-    developer_ergonomics: 49.4
+    contract_quality: 41.3
+    developer_ergonomics: 48.3
     discoverability: 64.3
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -261,7 +310,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 39.8
+  previous_composite: 41.9
   provenance:
     conformance: derived
     contracts:
@@ -276,9 +325,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -301,6 +350,7 @@ skill_count: 1
 skills:
 - name: Cast a hologram to a Looking Glass display
   slug: looking-glass-cast-hologram
+  url: https://artifacts.apis.io/looking-glass/skills/looking-glass-cast-hologram.md
 slug: looking-glass
 tags:
 - Company

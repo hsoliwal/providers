@@ -21,37 +21,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 8
+- acting_count: 18
   human_in_the_loop: 0
   name: Availity Agentic Access
-  operation_count: 19
+  operation_count: 41
   slug: availity-agentic-access
-  summary_line: 19 operations · 8 acting
+  summary_line: 41 operations · 18 acting
 api_count: 14
 apis:
 - description: The Availity Healthcare HIPAA Transactions API provides a unified interface for standard HIPAA EDI transactions. REST APIs enable healthcare providers and vendors to submit and receive X12 EDI transac
@@ -170,46 +182,115 @@ apis:
   baseurl_source: declared
   description: The Availity Payer List API from Availity — 1 operation(s) for availity payer list.
   name: Availity Availity Payer List API
+  phrasing_intents:
+  - id: getCustomPayerList
+    intent: List payers and their transactions
+    question: Which payers support a given transaction type like 270 eligibility inquiries?
+  phrasing_ops: 1
   slug: availity-availity-payer-list-api
 - baseURL: https://api.availity.com
   baseurl_source: declared
   description: The Claim Statuses API from Availity — 2 operation(s) for claim statuses.
   name: Availity Claim Statuses API
+  phrasing_intents:
+  - id: findClaimStatus
+    intent: Check a claim's status with a status request
+    question: How do I check the status of a claim submitted to a payer?
+  - id: deleteClaimStatusesById
+    intent: Delete a claim status record
+    question: Can I delete a claim status record?
+  - id: getClaimStatusById
+    intent: Get a claim status by id
+    question: What does a specific claim status record contain?
+  phrasing_ops: 3
   slug: availity-claim-statuses-api
 - baseURL: https://api.availity.com
   baseurl_source: declared
   description: The Configurations API from Availity — 1 operation(s) for configurations.
   name: Availity Configurations API
+  phrasing_intents:
+  - id: findConfigurations
+    intent: Get configuration settings
+    question: What payer settings are configured for a given type?
+  phrasing_ops: 1
   slug: availity-configurations-api
 - baseURL: https://api.availity.com
   baseurl_source: declared
   description: The Coverages API from Availity — 2 operation(s) for coverages.
   name: Availity Coverages API
+  phrasing_intents:
+  - id: createCoverage
+    intent: Start or view a coverage request
+    question: How do I check a patient's insurance coverage with a payer ID?
+  - id: deleteCoverageById
+    intent: Delete a coverage request
+    question: How do I remove a coverage request?
+  - id: getCoverageById
+    intent: Get a coverage request
+    question: What does a specific coverage request contain?
+  phrasing_ops: 3
   slug: availity-coverages-api
 - baseURL: https://api.availity.com
   baseurl_source: declared
   description: The Dental Claims API from Availity — 2 operation(s) for dental claims.
   name: Availity Dental Claims API
+  phrasing_intents:
+  - id: createDentalClaim
+    intent: Submit a dental insurance claim
+    question: How do I submit a dental claim for a patient?
+  - id: getDentalClaim
+    intent: Get a dental claim
+    question: What does a submitted dental claim contain?
+  phrasing_ops: 2
   slug: availity-dental-claims-api
 - baseURL: https://api.availity.com
   baseurl_source: declared
   description: The Dfs API from Availity — 1 operation(s) for dfs.
   name: Availity Dfs API
+  phrasing_intents:
+  - id: download
+    intent: Download a stored file by ID
+    question: How do I download a file I stored in DFS?
+  phrasing_ops: 1
   slug: availity-dfs-api
 - baseURL: https://api.availity.com
   baseurl_source: declared
   description: The Institutional Claims API from Availity — 2 operation(s) for institutional claims.
   name: Availity Institutional Claims API
+  phrasing_intents:
+  - id: createInstitutionalClaim
+    intent: Submit an institutional insurance claim
+    question: How do I submit a hospital or institutional claim for a patient?
+  - id: getInstitutionalClaim
+    intent: Get an institutional claim
+    question: What are the details of an institutional claim I submitted?
+  phrasing_ops: 2
   slug: availity-institutional-claims-api
 - baseURL: https://api.availity.com
   baseurl_source: declared
   description: The Patient Cost Estimator 2.0.0 Professional API from Availity — 2 operation(s) for patient cost estimator 2.0.0 professional.
   name: Availity Patient Cost Estimator 2.0.0 Professional API
+  phrasing_intents:
+  - id: submitProfPredetermination
+    intent: Submit a professional predetermination request
+    question: How do I get a professional claim estimated before billing a patient?
+  - id: getProfessionalClaim
+    intent: Check a professional predetermination result
+    question: Has my professional predetermination request been processed?
+  phrasing_ops: 2
   slug: availity-patient-cost-estimator-2-0-0-professional-api
 - baseURL: https://api.availity.com
   baseurl_source: declared
   description: The Professional Claims API from Availity — 2 operation(s) for professional claims.
   name: Availity Professional Claims API
+  phrasing_intents:
+  - id: createProfessionalClaim
+    intent: Submit a professional claim
+    question: How do I submit a professional claim for a patient?
+  - id: getProfessionalClaim
+    intent: Get a professional claim
+    question: What are the details of a professional claim?
+  phrasing_ops: 2
   slug: availity-professional-claims-api
 arazzos:
 - description: Submit an X12 275 claim attachment, then poll for its processing status until the payer accepts it.
@@ -321,7 +402,7 @@ common:
   url: vendors/availity-vendors.yml
 - group: other
   href: https://artifacts.apis.io/availity/capabilities/availity-capability-edges.yml
-  title: ''
+  title: Availity Business Capability Map
   type: CapabilityMap
   url: capabilities/availity-capability-edges.yml
 - group: company
@@ -517,114 +598,134 @@ common:
   url: llms/availity-llms.txt
 - group: docs
   href: https://artifacts.apis.io/availity/openapi/_harvested/availity-aws-payer-list-swagger.json
-  title: ''
+  title: Availity AWS Payer List (Swagger 2.0, first-party)
   type: OpenAPI
   url: openapi/_harvested/availity-aws-payer-list-swagger.json
 - group: docs
   href: https://artifacts.apis.io/availity/openapi/_harvested/availity-care-cost-estimator-institutional-swagger.json
-  title: ''
+  title: Availity Patient Cost Estimator 1.0.0 - Institutional (Swagger 2.0, first-party)
   type: OpenAPI
   url: openapi/_harvested/availity-care-cost-estimator-institutional-swagger.json
 - group: docs
   href: https://artifacts.apis.io/availity/openapi/_harvested/availity-care-cost-estimator-professional-swagger.json
-  title: ''
+  title: Availity Patient Cost Estimator 1.0.0 - Professional (Swagger 2.0, first-party)
   type: OpenAPI
   url: openapi/_harvested/availity-care-cost-estimator-professional-swagger.json
 - group: docs
   href: https://artifacts.apis.io/availity/openapi/_harvested/availity-claim-statuses-swagger.json
-  title: ''
+  title: Availity Claim Statuses (Swagger 2.0, first-party)
   type: OpenAPI
   url: openapi/_harvested/availity-claim-statuses-swagger.json
 - group: docs
   href: https://artifacts.apis.io/availity/openapi/_harvested/availity-configurations-swagger.json
-  title: ''
+  title: Availity Configurations (Swagger 2.0, first-party)
   type: OpenAPI
   url: openapi/_harvested/availity-configurations-swagger.json
 - group: docs
   href: https://artifacts.apis.io/availity/openapi/_harvested/availity-coverages-swagger.json
-  title: ''
+  title: Availity Coverages (Swagger 2.0, first-party)
   type: OpenAPI
   url: openapi/_harvested/availity-coverages-swagger.json
 - group: docs
   href: https://artifacts.apis.io/availity/openapi/_harvested/availity-dental-claims-swagger.json
-  title: ''
+  title: Availity Dental Claims (Swagger 2.0, first-party)
   type: OpenAPI
   url: openapi/_harvested/availity-dental-claims-swagger.json
 - group: docs
   href: https://artifacts.apis.io/availity/openapi/_harvested/availity-dfs-swagger.json
-  title: ''
+  title: Availity Dfs (Swagger 2.0, first-party)
   type: OpenAPI
   url: openapi/_harvested/availity-dfs-swagger.json
 - group: docs
   href: https://artifacts.apis.io/availity/openapi/_harvested/availity-patient-cost-estimator-professional-swagger.json
-  title: ''
+  title: Availity Patient Cost Estimator 2.0.0 - Professional (Swagger 2.0, first-party)
   type: OpenAPI
   url: openapi/_harvested/availity-patient-cost-estimator-professional-swagger.json
 - group: docs
   href: https://artifacts.apis.io/availity/openapi/_harvested/availity-payer-list-swagger.json
-  title: ''
+  title: Availity Payer List (Swagger 2.0, first-party)
   type: OpenAPI
   url: openapi/_harvested/availity-payer-list-swagger.json
 - group: docs
   href: https://artifacts.apis.io/availity/openapi/_harvested/availity-service-reviews-swagger.json
-  title: ''
+  title: Availity Service Reviews (Swagger 2.0, first-party)
   type: OpenAPI
   url: openapi/_harvested/availity-service-reviews-swagger.json
 - group: other
   href: https://artifacts.apis.io/availity/overlays/availity-aws-payer-list-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for Availity AWS Payer List
   type: Overlay
   url: overlays/availity-aws-payer-list-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/availity/overlays/availity-care-cost-estimator-institutional-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for Availity Patient Cost Estimator 1.0.0 - Institutional
   type: Overlay
   url: overlays/availity-care-cost-estimator-institutional-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/availity/overlays/availity-care-cost-estimator-professional-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for Availity Patient Cost Estimator 1.0.0 - Professional
   type: Overlay
   url: overlays/availity-care-cost-estimator-professional-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/availity/overlays/availity-claim-statuses-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for Availity Claim Statuses
   type: Overlay
   url: overlays/availity-claim-statuses-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/availity/overlays/availity-configurations-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for Availity Configurations
   type: Overlay
   url: overlays/availity-configurations-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/availity/overlays/availity-coverages-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for Availity Coverages
   type: Overlay
   url: overlays/availity-coverages-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/availity/overlays/availity-dental-claims-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for Availity Dental Claims
   type: Overlay
   url: overlays/availity-dental-claims-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/availity/overlays/availity-dfs-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for Availity Dfs
   type: Overlay
   url: overlays/availity-dfs-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/availity/overlays/availity-patient-cost-estimator-professional-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for Availity Patient Cost Estimator 2.0.0 - Professional
   type: Overlay
   url: overlays/availity-patient-cost-estimator-professional-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/availity/overlays/availity-payer-list-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for Availity Payer List
   type: Overlay
   url: overlays/availity-payer-list-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/availity/overlays/availity-service-reviews-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for Availity Service Reviews
   type: Overlay
   url: overlays/availity-service-reviews-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/availity/terms/availity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/availity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/availity/privacy/availity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/availity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/availity/compliance/availity-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/availity-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/availity/eligibility/availity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/availity-eligibility.yml
 created: '2026-04-20'
 description: Availity is a healthcare information network and clearinghouse providing REST APIs for real-time HIPAA EDI transactions. The platform processes over 11 billion annual healthcare transactions connecting providers, health plans, and vendors nationwide. Create your application and subscribe to a plan to make use of Availity APIs for eligibility verification, claims management, prior authorization, and patient cost estimation.
 examples:
@@ -1092,18 +1193,18 @@ modified: '2026-10-20'
 name: Availity
 nav: Providers
 network: true
-overview: 'Availity publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth Attachments API, Claim Attachments API, Claim Status API, and 15 more. Tagged areas include Healthcare, Clearinghouse, HIPAA, X12 EDI, and Eligibility.
+overview: 'Availity publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Auth Attachments API, Claim Attachments API, Claim Status API, and 15 more. Tagged areas include Healthcare, Clearinghouse, HIPAA, X12 EDI, and Eligibility.
 
 
   The Availity catalog on APIs.io includes 5 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Availity''s developer surface includes developer portal, documentation, getting-started guide, support, authentication, API reference, engineering blog, and 71 more developer resources.'
+  Availity''s developer surface includes developer portal, documentation, getting-started guide, support, authentication, API reference, engineering blog, and 75 more developer resources.'
 plans:
 - name: Availity Plans Pricing
   plan_count: 7
   slug: availity-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: Availity Rate Limits
@@ -1151,9 +1252,26 @@ scopes:
   summary_line: 10 scopes
 score:
   band: strong
-  composite: 65.8
+  composite: 66.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 16.6
+      score: 27.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.18
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 47
     catalog_earned: 89.4
     catalog_earned_first_party: 24.0
     catalog_gap: 25.6
@@ -1161,13 +1279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 60.8
-    developer_ergonomics: 78.0
+    contract_quality: 68.7
+    developer_ergonomics: 78.5
     discoverability: 78.6
-    operational_transparency: 60.5
-  previous_composite: 65.8
+    operational_transparency: 54.8
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1183,9 +1301,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1204,14 +1322,19 @@ skill_count: 5
 skills:
 - name: availity-authenticate
   slug: availity-authenticate
+  url: https://artifacts.apis.io/availity/skills/availity-authenticate.md
 - name: availity-claim-status-inquiry
   slug: availity-claim-status-inquiry
+  url: https://artifacts.apis.io/availity/skills/availity-claim-status-inquiry.md
 - name: availity-eligibility-and-benefits
   slug: availity-eligibility-and-benefits
+  url: https://artifacts.apis.io/availity/skills/availity-eligibility-and-benefits.md
 - name: availity-patient-cost-estimate
   slug: availity-patient-cost-estimate
+  url: https://artifacts.apis.io/availity/skills/availity-patient-cost-estimate.md
 - name: availity-prior-authorization
   slug: availity-prior-authorization
+  url: https://artifacts.apis.io/availity/skills/availity-prior-authorization.md
 slug: availity
 tags:
 - Healthcare

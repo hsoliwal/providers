@@ -15,37 +15,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 246
-  human_in_the_loop: 10
+- acting_count: 240
+  human_in_the_loop: 9
   name: Macrometa Agentic Access
   operation_count: 469
   slug: macrometa-agentic-access
-  summary_line: 469 operations · 246 acting · 10 human-in-the-loop
+  summary_line: 469 operations · 240 acting · 9 human-in-the-loop
 api_count: 8
 apis:
 - baseURL: https://api-play.paas.macrometa.io
@@ -562,7 +574,7 @@ common:
   url: plans/macrometa-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/macrometa/capabilities/macrometa-capability-edges.yml
-  title: ''
+  title: Macrometa Business Capability Map
   type: CapabilityMap
   url: capabilities/macrometa-capability-edges.yml
 - group: auth
@@ -700,7 +712,7 @@ modified: '2026-07-20'
 name: Macrometa
 nav: Providers
 network: true
-overview: 'Macrometa publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity Metrics API, Administration API, API key API, and 60 more. Tagged areas include Company, Infrastructure, Edge Computing, Database, and NoSQL.
+overview: 'Macrometa publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Activity Metrics API, Administration API, API key API, and 60 more. Tagged areas include Company, Infrastructure, Edge Computing, Database, and NoSQL.
 
 
   The Macrometa catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -711,7 +723,7 @@ plans:
 - name: Macrometa Plans Pricing
   plan_count: 1
   slug: macrometa-plans-pricing
-random_paper: 17
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -726,10 +738,27 @@ rules:
     warn: 16
   slug: macrometa-rules
 score:
-  band: developing
-  composite: 47.6
+  band: thin
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 34.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.71
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -737,13 +766,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 50.8
-    developer_ergonomics: 73.2
+    contract_quality: 55.6
+    developer_ergonomics: 29.7
     discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 47.6
+    operational_transparency: 11.9
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -759,9 +788,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -775,15 +804,18 @@ security:
 - kind: domain-security
   name: Macrometa Domain Security
   slug: macrometa-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: Macrometa API key management
   slug: macrometa-api-key-management
+  url: https://artifacts.apis.io/macrometa/skills/macrometa-api-key-management.md
 - name: Macrometa document store
   slug: macrometa-document-store
+  url: https://artifacts.apis.io/macrometa/skills/macrometa-document-store.md
 - name: Macrometa streams pub/sub
   slug: macrometa-streams-pubsub
+  url: https://artifacts.apis.io/macrometa/skills/macrometa-streams-pubsub.md
 slug: macrometa
 tags:
 - Company

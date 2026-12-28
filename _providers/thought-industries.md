@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 23.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -84,7 +96,7 @@ apis:
   description: User lifecycle management
   name: Thought Industries Users API
   slug: thought-industries-users-api
-artifact_total: 36
+artifact_total: 44
 collections:
 - collection_type: postman
   name: Thought Industries REST Content API
@@ -143,7 +155,7 @@ common:
   url: finops/thought-industries-finops.yml
 - group: other
   href: https://artifacts.apis.io/thought-industries/capabilities/thought-industries-capability-edges.yml
-  title: ''
+  title: Thought Industries Business Capability Map
   type: CapabilityMap
   url: capabilities/thought-industries-capability-edges.yml
 - group: build
@@ -210,6 +222,14 @@ common:
   title: ''
   type: Support
   url: https://support.thoughtindustries.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.thoughtindustries.com/partners/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/thoughtindustries/ti-admin-plugin
 created: '2025-03-01'
 description: Thought Industries is a B2B learning platform (LMS/LXP) providing REST and GraphQL APIs for programmatic access to courses, users, enrollments, content management, and reporting. Their developer portal enables integration of learning experiences into enterprise workflows with webhook support and comprehensive API coverage for user lifecycle, content, and analytics.
 examples:
@@ -233,9 +253,33 @@ graphqls:
   slug: thought-industries-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/thought-industries.png
 json_schemas:
+- name: AddUserToGroupRequest
+  property_count: 1
+  slug: thought-industries-add-user-to-group-request
+- name: CategoryListResponse
+  property_count: 1
+  slug: thought-industries-category-list-response
+- name: ContentListResponse
+  property_count: 2
+  slug: thought-industries-content-list-response
+- name: CourseListResponse
+  property_count: 2
+  slug: thought-industries-course-list-response
+- name: CourseResponse
+  property_count: 1
+  slug: thought-industries-course-response
 - name: Enrollment
   property_count: 7
   slug: thought-industries-enrollment
+- name: GroupListResponse
+  property_count: 2
+  slug: thought-industries-group-list-response
+- name: GroupMembershipResponse
+  property_count: 3
+  slug: thought-industries-group-membership-response
+- name: ReportResponse
+  property_count: 2
+  slug: thought-industries-report-response
 - name: User
   property_count: 8
   slug: thought-industries-user
@@ -253,18 +297,18 @@ modified: '2026-05-19'
 name: Thought Industries
 nav: Providers
 network: true
-overview: 'Thought Industries publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Content API, Courses API, Enrollments API, and 4 more. Tagged areas include Education, Learning, LMS, LXP, and E-Learning.
+overview: 'Thought Industries publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Content API, Courses API, Enrollments API, and 4 more. Tagged areas include Education, Learning, LMS, LXP, and E-Learning.
 
 
   The Thought Industries catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Thought Industries'' developer surface includes authentication, engineering blog, documentation, getting-started guide, support, and 14 more developer resources.'
+  Thought Industries'' developer surface includes authentication, engineering blog, documentation, getting-started guide, support, and 16 more developer resources.'
 plans:
 - name: Thought Industries Plans Pricing
   plan_count: 3
   slug: thought-industries-plans-pricing
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: Thought Industries Rate Limits
@@ -295,7 +339,24 @@ rules:
   slug: thought-industries-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.37
+      facet: regulatory
+      mean: 18.4
+      score: 15.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.02
   coverage:
     artifact_dirs: 23
     catalog_earned: 64.5
@@ -305,13 +366,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 62.9
-    developer_ergonomics: 39.3
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 37.2
+    contract_quality: 64.7
+    developer_ergonomics: 44.7
+    discoverability: 73.2
+    operational_transparency: 19.0
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     contracts:
@@ -324,9 +385,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

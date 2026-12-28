@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -74,10 +86,21 @@ name: Office for Promotion of Regional Revitalization, Cabinet Office of Japan
 nav: Providers
 network: true
 overview: Office for Promotion of Regional Revitalization, Cabinet Office of Japan is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Government, Regional Development, Japan, Economic Policy, and Community Support.
-random_paper: 11
+random_paper: 19
 score:
   band: minimal
-  composite: 3.4
+  composite: 2.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.67
+      facet: regulatory
+      mean: 13.3
+      score: 2.2
+      weight: 0.15
+    base: 4.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.8
   coverage:
     artifact_dirs: 7
     catalog_earned: 25.0
@@ -100,7 +123,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 3.4
+  previous_composite: 2.8
   provenance:
     mcp: unknown
   regulatory:
@@ -108,9 +131,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -118,7 +141,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Office For Promotion Of Regional Revitalization Cabinet Office Of Japan Domain Security
+  name: Office for Promotion of Regional Revitalization, Cabinet Office of Japan Domain Security
   slug: office-for-promotion-of-regional-revitalization-cabinet-office-of-japan-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: office-for-promotion-of-regional-revitalization-cabinet-office-of-japan

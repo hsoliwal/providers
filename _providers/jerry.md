@@ -7,40 +7,92 @@ access_model:
   public: false
   source:
   - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-ready
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: true
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
-api_count: 0
-artifact_total: 4
+  score: 36.2
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: Remote Model Context Protocol server (Streamable HTTP, stateless) that lets an AI assistant shop car, motorcycle, home, condo and renters insurance for a signed-in Jerry customer - fill in the applica
+  name: Jerry MCP Server
+  slug: jerry-mcp-server
+artifact_total: 11
 common:
+- group: design
+  href: https://artifacts.apis.io/jerry/conventions/jerry-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/jerry-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/jerry/security/jerry-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/jerry-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/jerry/security/jerry-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/jerry-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/jerry/a2a/jerry-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/jerry-a2a.yml
+- group: build
+  href: https://artifacts.apis.io/jerry/integrations/jerry-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/jerry-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/jerry/vendors/jerry-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/jerry-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://jerry.ai/Team
 - group: company
   title: ''
   type: BlogRSS
@@ -49,14 +101,14 @@ common:
   title: ''
   type: Website
   url: https://jerry.ai/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://mcp.jerry.ai/docs
 - group: other
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/jerry_stock/
-- group: other
-  title: ''
-  type: HowItWorks
-  url: https://jerry.ai/how-jerry-works/
 - group: operate
   title: ''
   type: Support
@@ -113,10 +165,6 @@ common:
   title: ''
   type: Investors
   url: https://jerry.ai/investors/
-- group: company
-  title: ''
-  type: Partners
-  url: https://jerry.ai/affiliate/
 - group: other
   title: ''
   type: iOSApp
@@ -164,54 +212,103 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/jerry-vulnerability-disclosure.yml
-- group: build
-  href: https://artifacts.apis.io/jerry/packages/jerry-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/jerry/terms/jerry-terms-of-service.yml
   title: ''
-  type: Packages
-  url: packages/jerry-packages.yml
+  type: UsageTerms
+  url: terms/jerry-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jerry/privacy/jerry-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jerry-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jerry/eligibility/jerry-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jerry-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jerry/ai-preferences/jerry-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jerry-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jerry/data-license/jerry-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jerry-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://jerry.ai/.well-known/agent-skills/index.json
 created: '2026-08-04'
-description: Jerry (Jerry Services, Inc. / Jerry Insurance Agency, LLC) is a Palo Alto, California based AI-powered car ownership super app and the largest digital car insurance broker in the United States, licensed as an insurance producer in all 50 states and the District of Columbia. Through its iOS and Android apps and jerry.ai, Jerry compares real car, home, renters and motorcycle insurance quotes from 100+ carriers, surfaces applicable discounts, and handles buying, bundling, switching and cancelling policies end to end. Beyond insurance the app bundles auto refinancing, the GarageGuard repair-cost and maintenance toolset, PriceProtect rate monitoring, and the phone-sensor DriveShield telematics safe-driving program. Founded in 2017 by Art Agrawal, Lina Zhang and Musawir Shah, Jerry serves more than five million customers. Jerry publishes no public developer API, developer portal or machine-readable API contract; its public machine-readable surface is limited to an OpenID Connect discovery
-  document, a published llms.txt, a Content Signals declaration in robots.txt, an Upptime-backed status page and a Vanta trust center.
+description: Jerry (Jerry Services, Inc. / Jerry Insurance Agency, LLC) is a Palo Alto, California based AI-powered service that simplifies ownership, and a licensed insurance broker in all 50 states and the District of Columbia. Through its iOS and Android apps and jerry.ai it offers Insurance (compare and buy car, home, renters and motorcycle policies from 100+ insurers), Car Care (maintenance reminders, recall alerts, repair estimates and shop quotes) and Driver Safety (app-based trip tracking and a Drive Score that can qualify drivers for insurance discounts). Jerry offers insurance shopping in compatible AI assistants via its remote MCP server at mcp.jerry.ai, WebMCP on jerry.ai and an agent-optimized site, letting an assistant compare real-time car, motorcycle, home and renters quotes for a signed-in customer, who confirms and buys on a Jerry page.
 image: https://jerry.ai/imgs/icon-app.png
 layout: provider
-modified: '2026-10-06'
+mcp_servers:
+- description: Remote MCP server at mcp.jerry.ai requiring OAuth; 10 tools listed.
+  name: Jerry MCP server
+  slug: jerry-mcp-server
+modified: '2026-12-06'
 name: Jerry
 nav: Providers
 network: true
-overview: 'Jerry is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Auto Insurance, and Insurance Broker.
+overview: 'Jerry is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Auto Insurance, and Insurance Broker.
 
 
-  Jerry''s developer surface includes support, engineering blog, product news, signup flow, authentication, and 25 more developer resources.'
-random_paper: 4
+  Jerry''s developer surface includes documentation, support, engineering blog, product news, signup flow, authentication, and 35 more developer resources.'
+random_paper: 36
+rate_limits:
+- limit_count: 2
+  name: Jerry Rate Limits
+  slug: jerry-rate-limits
+scopes:
+- name: Jerry Scopes
+  scope_count: 8
+  slug: jerry-scopes
+  summary_line: 8 scopes
 score:
   band: thin
-  composite: 28.2
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 16.6
+      score: 39.7
+      weight: 0.15
+    base: 34.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.33
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 27.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    artifact_dirs: 27
+    catalog_earned: 45.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 56.3
-    operational_transparency: 28.9
-  previous_composite: 28.2
+    developer_ergonomics: 34.9
+    discoverability: 78.3
+    operational_transparency: 52.4
+  previous_composite: 38.3
   provenance:
     conformance: first-party
+    mcp: first-party
+    skills: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 35.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -222,7 +319,7 @@ security:
 - kind: authentication
   name: Jerry Authentication
   slug: jerry-authentication
-  summary_line: openIdConnect · 1 scheme
+  summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
   name: Jerry Domain Security
   slug: jerry-domain-security
@@ -230,11 +327,22 @@ security:
 - kind: vulnerability-disclosure
   name: Jerry Vulnerability Disclosure
   slug: jerry-vulnerability-disclosure
-  summary_line: Hackerone · contact published
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Jerry Trust Center
   slug: jerry-trust-center
   summary_line: trust center published
+skill_count: 3
+skills:
+- name: compare-insurance-quotes
+  slug: jerry-compare-insurance-quotes
+  url: https://artifacts.apis.io/jerry/skills/jerry-compare-insurance-quotes.md
+- name: contact-jerry
+  slug: jerry-contact-jerry
+  url: https://artifacts.apis.io/jerry/skills/jerry-contact-jerry.md
+- name: estimate-car-repair-cost
+  slug: jerry-estimate-car-repair-cost
+  url: https://artifacts.apis.io/jerry/skills/jerry-estimate-car-repair-cost.md
 slug: jerry
 tags:
 - Company
@@ -244,7 +352,7 @@ tags:
 - Insurance Broker
 - Automotive
 - Consumer Finance
-- Lending
+- MCP
 - Telematics
 - Mobile App
 - Artificial Intelligence

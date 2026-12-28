@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,115 +11,322 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    dynamic_client_registration: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 31
-  human_in_the_loop: 1
-  name: Dust Tt Agentic Access
-  operation_count: 64
+- acting_count: 33
+  human_in_the_loop: 0
+  name: Dust Agentic Access
+  operation_count: 69
   slug: dust-tt-agentic-access
-  summary_line: 64 operations · 31 acting · 1 human-in-the-loop
+  summary_line: 69 operations · 33 acting
 api_count: 1
 apis:
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Agent configurations
   name: Dust Agents API
+  phrasing_intents:
+  - id: getApiV1WByWIdAssistantAgentConfigurations
+    intent: List agent configurations
+    question: Which agent configurations exist in my workspace?
+  - id: getApiV1WByWIdAssistantAgentConfigurationsBySIdExportYaml
+    intent: Export an agent configuration as YAML
+    question: How do I download an agent configuration as a YAML file?
+  - id: getApiV1WByWIdAssistantAgentConfigurationsBySId
+    intent: Get an agent configuration
+    question: What instructions and tools does a specific agent configuration have?
+  - id: patchApiV1WByWIdAssistantAgentConfigurationsBySId
+    intent: Update an agent configuration
+    question: How do I change an agent's instructions or generation settings?
+  - id: deleteApiV1WByWIdAssistantAgentConfigurationsBySId
+    intent: Archive an agent configuration
+    question: How do I archive an agent so its triggers stop?
+  - id: postApiV1WByWIdAssistantAgentConfigurationsImport
+    intent: Import an agent configuration
+    question: How do I create a new agent configuration from a JSON body?
+  - id: getApiV1WByWIdAssistantAgentConfigurationsSearch
+    intent: Search agent configurations by name
+    question: Which agent configurations match a name I'm looking for?
+  phrasing_ops: 7
   slug: dust-tt-agents-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Dust apps
   name: Dust Apps API
+  phrasing_intents:
+  - id: getApiV1WByWIdSpacesBySpaceIdAppsByAIdRunsByRunId
+    intent: Get a run of an app
+    question: How do I see the output of a specific run of an app?
+  - id: postApiV1WByWIdSpacesBySpaceIdAppsByAIdRuns
+    intent: Run an app with inputs
+    question: How do I execute an app in a space with my own inputs?
+  - id: getApiV1WByWIdSpacesBySpaceIdApps
+    intent: List apps in a space
+    question: Which apps are available in a space?
+  phrasing_ops: 3
   slug: dust-tt-apps-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Conversations
   name: Dust Conversations API
+  phrasing_intents:
+  - id: postApiV1WByWIdAssistantConversationsByCIdCancel
+    intent: Cancel message generation in a conversation
+    question: How do I stop an agent from generating more messages in a conversation?
+  - id: getApiV1WByWIdAssistantConversationsByCIdConsumption
+    intent: Get a conversation's credit consumption
+    question: How many credits did a conversation actually cost?
+  - id: postApiV1WByWIdAssistantConversationsByCIdContentFragments
+    intent: Create a content fragment in a conversation
+    question: How do I save a snippet of text as a reusable content fragment in a conversation?
+  - id: getApiV1WByWIdAssistantConversationsByCIdEvents
+    intent: Stream a conversation's events
+    question: Can I watch a conversation's events in real time with Server-Sent Events?
+  - id: getApiV1WByWIdAssistantConversationsByCIdFilesByRel
+    intent: Download a file from a conversation's file system
+    question: How do I download a file generated by an agent in a conversation?
+  - id: getApiV1WByWIdAssistantConversationsByCId
+    intent: Get a conversation's messages
+    question: How do I read all the messages in a conversation?
+  - id: patchApiV1WByWIdAssistantConversationsByCId
+    intent: Rename or mark a conversation read
+    question: How do I rename a conversation?
+  - id: postApiV1WByWIdAssistantConversationsByCIdMessagesByMIdAnswerQuestion
+    intent: Answer a question asked by an agent
+    question: How do I answer a question an agent asked in a message?
+  phrasing_ops: 14
   slug: dust-tt-conversations-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Data source views
   name: Dust DatasourceViews API
+  phrasing_intents:
+  - id: getApiV1WByWIdSpacesBySpaceIdDataSourceViewsByDsvId
+    intent: Get a data source view
+    question: What does a data source view contain?
+  - id: patchApiV1WByWIdSpacesBySpaceIdDataSourceViewsByDsvId
+    intent: Update a data source view
+    question: Can I rename or reconfigure a data source view?
+  - id: deleteApiV1WByWIdSpacesBySpaceIdDataSourceViewsByDsvId
+    intent: Delete a data source view
+    question: How do I delete a data source view?
+  - id: getApiV1WByWIdSpacesBySpaceIdDataSourceViewsByDsvIdSearch
+    intent: Search a data source view
+    question: How do I search the documents in a data source view?
+  - id: getApiV1WByWIdSpacesBySpaceIdDataSourceViews
+    intent: List data source views in a space
+    question: Which data source views exist in a space?
+  phrasing_ops: 5
   slug: dust-tt-datasourceviews-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Message feedbacks
   name: Dust Feedbacks API
+  phrasing_intents:
+  - id: getApiV1WByWIdAssistantConversationsByCIdFeedbacks
+    intent: List feedback on a conversation
+    question: What feedback has been given on a whole conversation?
+  - id: postApiV1WByWIdAssistantConversationsByCIdMessagesByMIdFeedbacks
+    intent: Give thumbs up or down on a message
+    question: How do I thumbs up or down a message in a conversation?
+  - id: deleteApiV1WByWIdAssistantConversationsByCIdMessagesByMIdFeedbacks
+    intent: Remove feedback on a message
+    question: Can I undo my thumbs up on a message?
+  phrasing_ops: 3
   slug: dust-tt-feedbacks-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: MCP servers
   name: Dust MCP API
+  phrasing_intents:
+  - id: postApiV1WByWIdMcpDeregister
+    intent: Deregister a client-side MCP server
+    question: How do I remove an MCP server registration from my workspace?
+  - id: postApiV1WByWIdMcpHeartbeat
+    intent: Send an MCP server heartbeat
+    question: How do I keep an MCP server registration alive?
+  - id: postApiV1WByWIdMcpRegister
+    intent: Register a client-side MCP server
+    question: How do I register my own MCP server with Dust?
+  - id: getApiV1WByWIdMcpRequests
+    intent: Stream MCP tool requests
+    question: How does an MCP server get tool requests in real time?
+  - id: postApiV1WByWIdMcpResults
+    intent: Submit MCP tool execution results
+    question: How do I send back the output of a tool run from my MCP server?
+  phrasing_ops: 5
   slug: dust-tt-mcp-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Mentions
   name: Dust Mentions API
+  phrasing_intents:
+  - id: getApiV1WByWIdAssistantConversationsByCIdMentionsSuggestions
+    intent: Suggest mentions in a conversation
+    question: Which agents or users can I mention in a specific conversation?
+  - id: postApiV1WByWIdAssistantMentionsParse
+    intent: Parse @mentions in markdown
+    question: How do I convert pasted @mentions into the right format?
+  - id: getApiV1WByWIdAssistantMentionsSuggestions
+    intent: Suggest agents and users to mention
+    question: What agents and users can I mention across my workspace?
+  phrasing_ops: 3
   slug: dust-tt-mentions-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Search
   name: Dust Search API
+  phrasing_intents:
+  - id: getApiV1WByWIdSearch
+    intent: Search a workspace with server-sent events
+    question: How do I stream workspace search results as they come in?
+  - id: postApiV1WByWIdSearch
+    intent: Search a workspace with a POST body
+    question: Can I search a workspace by posting the query in the body?
+  - id: postApiV1WByWIdSearchToolsUpload
+    intent: Upload a tool file to Dust
+    question: How do I download a file from a tool and upload it to Dust?
+  phrasing_ops: 3
   slug: dust-tt-search-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Skills
   name: Dust Skills API
+  phrasing_intents:
+  - id: deleteApiV1WByWIdSkillsBySkillId
+    intent: Archive a custom skill
+    question: How do I archive a custom skill in a workspace?
+  - id: getApiV1WByWIdSkills
+    intent: List custom skills in a workspace
+    question: Which custom skills are available in my workspace?
+  - id: postApiV1WByWIdSkills
+    intent: Import skills from uploaded files
+    question: How do I import skills from uploaded files into a workspace?
+  phrasing_ops: 3
   slug: dust-tt-skills-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Spaces
   name: Dust Spaces API
+  phrasing_intents:
+  - id: getApiV1WByWIdSpaces
+    intent: List accessible spaces
+    question: Which spaces can I access in my workspace?
+  phrasing_ops: 1
   slug: dust-tt-spaces-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Tools
   name: Dust Tools API
+  phrasing_intents:
+  - id: getApiV1WByWIdSpacesBySpaceIdMcpServerViews
+    intent: List MCP server views in a space
+    question: Which MCP server views are enabled in my space?
+  phrasing_ops: 1
   slug: dust-tt-tools-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Triggers
   name: Dust Triggers API
+  phrasing_intents:
+  - id: getApiV1WByWIdTriggersByTId
+    intent: Get a scheduled run or webhook trigger
+    question: How do I look up one scheduled run trigger by its ID?
+  - id: postApiV1WByWIdTriggersHooksByWebhookSourceId
+    intent: Receive an external webhook to trigger flows
+    question: How does an external webhook source fire a flow in my workspace?
+  - id: getApiV1WByWIdTriggers
+    intent: List scheduled runs and webhooks in a workspace
+    question: Which scheduled runs and webhooks are configured in my workspace?
+  phrasing_ops: 3
   slug: dust-tt-triggers-api
 - baseURL: https://dust.tt/api/v1
   baseurl_source: declared
   description: Workspace analytics
   name: Dust Analytics API
+  phrasing_intents:
+  - id: postApiV1WByWIdAnalyticsConsumptionExport
+    intent: Export per-call consumption analytics
+    question: How do I get per-call credit usage for my workspace?
+  - id: getApiV1WByWIdAnalyticsExport
+    intent: Export workspace analytics
+    question: How do I export usage metrics for my workspace?
+  phrasing_ops: 2
   slug: dust-tt-analytics-api
-- baseURL: https://dust.tt/api/v1
+- baseURL: https://dust.tt
   baseurl_source: declared
   description: Data sources
   name: Dust Data Sources API
+  phrasing_intents:
+  - id: getApiV1WByWIdSpacesBySpaceIdDataSourcesByDsIdCheckUpsertQueue
+    intent: Check how many upsert workflows are running
+    question: How many document upsert workflows are running for a data source?
+  - id: getApiV1WByWIdSpacesBySpaceIdDataSourcesByDsIdDocumentsByDocumentId
+    intent: Get one document from a data source
+    question: How do I fetch a single document from a data source?
+  - id: postApiV1WByWIdSpacesBySpaceIdDataSourcesByDsIdDocumentsByDocumentId
+    intent: Upsert a document into a data source
+    question: How do I add a document to a data source?
+  - id: deleteApiV1WByWIdSpacesBySpaceIdDataSourcesByDsIdDocumentsByDocumentId
+    intent: Delete a document from a data source
+    question: How do I remove a document from a data source?
+  - id: postApiV1WByWIdSpacesBySpaceIdDataSourcesByDsIdDocumentsByDocumentIdParents
+    intent: Update a document's parents
+    question: How do I make a document a child of another document in a data source?
+  - id: getApiV1WByWIdSpacesBySpaceIdDataSourcesByDsIdDocuments
+    intent: List documents in a data source
+    question: Which documents are in a data source?
+  - id: getApiV1WByWIdSpacesBySpaceIdDataSourcesByDsIdSearch
+    intent: Search a data source
+    question: How do I find documents in a data source by keyword?
+  - id: getApiV1WByWIdSpacesBySpaceIdDataSourcesByDsIdTablesByTId
+    intent: Get a table in a data source
+    question: How do I fetch one table from a data source?
+  phrasing_ops: 16
   slug: dust-tt-data-sources-api
 arazzos:
 - description: Start a conversation, wait for the agent to request a tool action, then approve or reject it.
@@ -158,7 +365,11 @@ arazzos:
 - description: Upsert a document into a data source, wait for the upsert queue to drain, then search for it.
   name: Dust Upsert a Document and Search the Data Source
   slug: dust-tt-upsert-document-and-search-workflow
-artifact_total: 73
+artifact_total: 88
+asyncapis:
+- description: ''
+  name: Dust Tt Webhooks
+  slug: dust-tt-webhooks
 collections:
 - collection_type: postman
   name: Dust Agents API
@@ -257,27 +468,153 @@ collections:
   name: Dust Workspace API
   slug: open-dust-workspace-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/dust-tt/changelog/dust-tt-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/dust-tt-changelog.yml
+- group: build
+  href: https://artifacts.apis.io/dust-tt/packages/dust-tt-packages.yml
+  title: ''
+  type: Packages
+  url: packages/dust-tt-packages.yml
+- group: operate
+  href: https://artifacts.apis.io/dust-tt/rate-limits/dust-tt-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/dust-tt-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/dust-tt/plans/dust-tt-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/dust-tt-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/rules/dust-tt-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dust-tt-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/rules/dust-tt-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dust-tt-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/json-ld/dust-tt-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dust-tt-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dust-tt/vocabulary/dust-tt-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dust-tt-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/dust-tt/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/asyncapi/dust-tt-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/dust-tt-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/data-model/dust-tt-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dust-tt-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/errors/dust-tt-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/dust-tt-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/dust-tt/conformance/dust-tt-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/dust-tt-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/dust-tt/overlays/dust-tt-agents-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/dust-tt-agents-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/dust-tt/llms/dust-tt-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/dust-tt-llms.txt
+- group: other
+  href: https://artifacts.apis.io/dust-tt/a2a/dust-tt-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/dust-tt-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/dust-tt/mcp/dust-tt-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/dust-tt-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/dust-tt/well-known/dust-tt-dust-community-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dust-tt-dust-community-security.txt
+- group: auth
+  href: https://artifacts.apis.io/dust-tt/well-known/dust-tt-community-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dust-tt-community-security.txt
+- group: auth
+  href: https://artifacts.apis.io/dust-tt/well-known/dust-tt-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dust-tt-app-security.txt
+- group: auth
+  href: https://artifacts.apis.io/dust-tt/well-known/dust-tt-api-tightknit-community-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/dust-tt-api-tightknit-community-security.txt
+- group: agent
+  href: https://artifacts.apis.io/dust-tt/well-known/dust-tt-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/dust-tt-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/dust-tt/hosts/dust-tt-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dust-tt-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dust-tt/integrations/dust-tt-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dust-tt-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dust-tt/vendors/dust-tt-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dust-tt-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://dust.tt/home/support
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.dust.tt/sign-up?state=eyJub25jZSI6InNrUVA5Z00zZVJOenBUa0ZJRmJxNzZkZGV4cXJiWjVhdm5VTFlIVnV3OWsiLCJyZXR1cm5UbyI6Ii9hcGkvbG9naW4ifQ%3D%3D&redirect_uri=https%3A%2F%2Fdust.tt%2Fapi%2Fworkos%2Fcallback&authorization_session_id=01M9AF3KZEZZ88ERWEXKF1P865
+- group: auth
+  href: https://artifacts.apis.io/dust-tt/security/dust-tt-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/dust-tt-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/dust-tt/capabilities/dust-tt-capability-edges.yml
-  title: ''
+  title: Dust Business Capability Map
   type: CapabilityMap
   url: capabilities/dust-tt-capability-edges.yml
 - group: company
   title: ''
   type: Website
   url: https://www.dust.tt/
-- group: operate
-  title: ''
-  type: IssueTracker
-  url: https://github.com/dust-tt/dust/issues
-- group: operate
-  title: ''
-  type: Releases
-  url: https://github.com/dust-tt/dust/releases
-- group: auth
-  title: ''
-  type: SecurityPolicy
-  url: https://github.com/dust-tt/dust/blob/main/SECURITY.md
 - group: agent
   href: https://artifacts.apis.io/dust-tt/agentic-access/dust-tt-agentic-access.yml
   title: ''
@@ -299,62 +636,62 @@ common:
   url: https://www.postman.com/kinlaneapi/dust/overview
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-approve-agent-action-workflow.yml
-  title: ''
+  title: Dust Approve a Pending Agent Tool Action
   type: Arazzo
   url: arazzo/dust-tt-approve-agent-action-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-attach-file-and-ask-workflow.yml
-  title: ''
+  title: Dust Attach a File and Ask an Agent
   type: Arazzo
   url: arazzo/dust-tt-attach-file-and-ask-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-converse-with-agent-workflow.yml
-  title: ''
+  title: Dust Converse with an Agent
   type: Arazzo
   url: arazzo/dust-tt-converse-with-agent-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-create-table-and-upsert-rows-workflow.yml
-  title: ''
+  title: Dust Create a Table and Upsert Rows
   type: Arazzo
   url: arazzo/dust-tt-create-table-and-upsert-rows-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-discover-spaces-and-data-sources-workflow.yml
-  title: ''
+  title: Dust Discover Spaces and Data Sources
   type: Arazzo
   url: arazzo/dust-tt-discover-spaces-and-data-sources-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-find-agent-and-start-conversation-workflow.yml
-  title: ''
+  title: Dust Find Agent and Start a Conversation
   type: Arazzo
   url: arazzo/dust-tt-find-agent-and-start-conversation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-import-agent-and-converse-workflow.yml
-  title: ''
+  title: Dust Import an Agent and Start a Conversation
   type: Arazzo
   url: arazzo/dust-tt-import-agent-and-converse-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-message-and-submit-feedback-workflow.yml
-  title: ''
+  title: Dust Message an Agent and Submit Feedback
   type: Arazzo
   url: arazzo/dust-tt-message-and-submit-feedback-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-post-message-and-poll-workflow.yml
-  title: ''
+  title: Dust Post Follow-up Message and Poll
   type: Arazzo
   url: arazzo/dust-tt-post-message-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-run-app-and-poll-workflow.yml
-  title: ''
+  title: Dust Run an App and Poll for Completion
   type: Arazzo
   url: arazzo/dust-tt-run-app-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-suggest-mention-and-converse-workflow.yml
-  title: ''
+  title: Dust Suggest a Mention and Start a Conversation
   type: Arazzo
   url: arazzo/dust-tt-suggest-mention-and-converse-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-upsert-document-and-search-workflow.yml
-  title: ''
+  title: Dust Upsert a Document and Search the Data Source
   type: Arazzo
   url: arazzo/dust-tt-upsert-document-and-search-workflow.yml
 - group: start
@@ -366,7 +703,7 @@ common:
   type: Documentation
   url: https://docs.dust.tt
 - group: docs
-  title: ''
+  title: Dust API Reference
   type: APIReference
   url: https://docs.dust.tt/reference
 - group: start
@@ -374,7 +711,7 @@ common:
   type: GettingStarted
   url: https://docs.dust.tt/docs/intro
 - group: start
-  title: ''
+  title: Programmatic Usage Guide
   type: GettingStarted
   url: https://docs.dust.tt/docs/programmatic-usage
 - group: commercial
@@ -385,16 +722,8 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/dust-tt
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/dust-tt/dust
-- group: commercial
-  title: ''
-  type: License
-  url: https://github.com/dust-tt/dust/blob/main/LICENSE
 - group: operate
-  title: ''
+  title: Dust Latest Updates
   type: ChangeLog
   url: https://docs.dust.tt/changelog
 - group: start
@@ -422,59 +751,55 @@ common:
   type: PrivacyPolicy
   url: https://dust.tt/website-privacy
 - group: auth
-  title: ''
+  title: SOC 2 Type II, GDPR, HIPAA-ready
   type: Compliance
   url: https://dust.tt/home/security
 - group: build
-  title: ''
+  title: Dust JavaScript / TypeScript SDK
   type: SDKs
   url: https://github.com/dust-tt/dust-sdk-js
 - group: build
-  title: ''
+  title: JavaScript SDK reference
   type: SDKs
   url: https://docs.dust.tt/reference/javascript-sdk
 - group: build
-  title: ''
+  title: Dust CLI
   type: CLI
   url: https://docs.dust.tt/reference/cli
 - group: build
-  title: ''
+  title: dust-labs (experimental Dust API scripts)
   type: Tools
   url: https://github.com/dust-tt/dust-labs
 - group: build
-  title: ''
+  title: dust-github-action (push data to Dust from CI)
   type: Tools
   url: https://github.com/dust-tt/dust-github-action
 - group: build
-  title: ''
+  title: Dust n8n node
   type: Tools
   url: https://github.com/dust-tt/dust-n8n-node
 - group: build
-  title: ''
+  title: Dust Raycast extension
   type: Tools
   url: https://github.com/dust-tt/raycast-extension
 - group: build
-  title: ''
+  title: browse (agentic browser-use CLI)
   type: Tools
   url: https://github.com/dust-tt/browse
 - group: build
-  title: ''
+  title: srchd (research agents harness)
   type: Tools
   url: https://github.com/dust-tt/srchd
 - group: build
-  title: ''
+  title: Dust Chrome Extension
   type: BrowserExtension
   url: https://dust.tt/home/chrome-extension
 - group: build
-  title: ''
+  title: Dust Postman collection
   type: Postman
   url: https://app.getpostman.com/run-collection/34241185-c7e0fdbe-b2c5-47d5-a923-8244d45cd95e
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://dust.tt/swagger.json
 - group: learn
-  title: ''
+  title: Dust Academy
   type: AcademyMode
   url: https://dust.tt/academy
 - group: company
@@ -482,35 +807,115 @@ common:
   type: Blog
   url: https://blog.dust.tt
 - group: operate
-  title: ''
+  title: Dust Community (Slack)
   type: Forums
   url: https://dust-community.tightknit.community/join
 - group: operate
   title: ''
   type: StatusPage
   url: https://status.dust.tt
+- group: build
+  title: Dust integrations directory
+  type: Integrations
+  url: https://dust.tt/integrations
+- group: build
+  title: Slack
+  type: Integrations
+  url: https://docs.dust.tt/docs/slack
+- group: build
+  title: Notion (MCP)
+  type: Integrations
+  url: https://docs.dust.tt/docs/notion-mcp
+- group: build
+  title: GitHub
+  type: Integrations
+  url: https://docs.dust.tt/docs/github-connection
+- group: build
+  title: Google Drive
+  type: Integrations
+  url: https://docs.dust.tt/docs/google-drive-connection
+- group: build
+  title: Confluence
+  type: Integrations
+  url: https://docs.dust.tt/docs/confluence-connection
+- group: build
+  title: Salesforce
+  type: Integrations
+  url: https://docs.dust.tt/docs/salesforce
+- group: build
+  title: HubSpot
+  type: Integrations
+  url: https://docs.dust.tt/docs/hubspot
+- group: build
+  title: Zendesk
+  type: Integrations
+  url: https://docs.dust.tt/docs/zendesk
+- group: build
+  title: Jira
+  type: Integrations
+  url: https://docs.dust.tt/docs/jira
+- group: build
+  title: BigQuery
+  type: Integrations
+  url: https://docs.dust.tt/docs/bigquery
+- group: other
+  title: Sales
+  type: Solutions
+  url: https://dust.tt/home/solutions/sales
+- group: other
+  title: Customer Support
+  type: Solutions
+  url: https://dust.tt/home/solutions/customer-support
+- group: other
+  title: Marketing
+  type: Solutions
+  url: https://dust.tt/home/solutions/marketing
+- group: other
+  title: Engineering
+  type: Solutions
+  url: https://dust.tt/home/solutions/engineering
+- group: other
+  title: Data & Analytics
+  type: Solutions
+  url: https://dust.tt/home/solutions/data-analytics
+- group: other
+  title: Knowledge
+  type: Solutions
+  url: https://dust.tt/home/solutions/knowledge
+- group: other
+  title: IT
+  type: Solutions
+  url: https://dust.tt/home/solutions/it
+- group: other
+  title: Legal
+  type: Solutions
+  url: https://dust.tt/home/solutions/legal
+- group: other
+  title: Recruiting & People
+  type: Solutions
+  url: https://dust.tt/home/solutions/recruiting-people
 - group: start
-  title: ''
+  title: B2B SaaS
   type: Industry
   url: https://dust.tt/home/industry/b2b-saas
 - group: start
-  title: ''
+  title: Financial Services
   type: Industry
   url: https://dust.tt/home/industry/financial-services
 - group: start
-  title: ''
+  title: Consulting
   type: Industry
   url: https://dust.tt/home/industry/consulting
 - group: start
-  title: ''
+  title: Insurance
   type: Industry
   url: https://dust.tt/home/industry/insurance
 - group: start
-  title: ''
+  title: Marketplace
   type: Industry
   url: https://dust.tt/home/industry/marketplace
 - group: start
-  title: ''
+  title: Retail & E-commerce
   type: Industry
   url: https://dust.tt/home/industry/retail-ecommerce
 - group: company
@@ -523,19 +928,28 @@ common:
   url: https://twitter.com/dust4ai
 - group: commercial
   href: https://artifacts.apis.io/dust-tt/plans/dust-plans-pricing.yml
-  title: ''
+  title: Plans (API Commons)
   type: Plans
   url: plans/dust-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/dust-tt/rate-limits/dust-rate-limits.yml
-  title: ''
+  title: Rate Limits (API Commons)
   type: RateLimits
   url: rate-limits/dust-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/dust-tt/finops/dust-finops.yml
-  title: ''
+  title: FinOps (FOCUS mapping)
   type: FinOps
   url: finops/dust-finops.yml
+- group: other
+  href: https://artifacts.apis.io/dust-tt/compliance/dust-tt-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dust-tt-compliance.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://dust.tt/blog
 created: '2026-05-24'
 description: Dust is a Paris-based enterprise AI platform for building, deploying, and operating teams of AI agents that have shared context across a company's knowledge and tools. Dust positions itself as the platform for "AI Operators" — the people who design, govern, and continuously improve agentic workflows across Sales, Customer Support, Marketing, Engineering, Data & Analytics, IT, Legal, Recruiting, and Knowledge teams. Agents in Dust are model-agnostic (OpenAI, Anthropic, Google, Mistral), grounded on company data through 100+ connectors (Slack, Notion, GitHub, Google Drive, Salesforce, Zendesk, Jira, Confluence, HubSpot, BigQuery, Snowflake), exposed via a REST API, MCP servers (client- and server-side), webhooks, and OAuth2, and reachable from a multiplayer conversation UI, Slack, a Chrome extension, a Raycast extension, and a CLI. The Dust core platform is open source under the MIT license at github.com/dust-tt/dust. The hosted service is available on a per-seat Pro plan (29
   EUR / user / month) and a custom Enterprise tier (100+ seats) with SSO, SCIM, dedicated environments, EU residency, and SOC 2 Type II / GDPR / HIPAA-ready compliance.
@@ -564,11 +978,27 @@ json_schemas:
 - name: Dust Skill
   property_count: 22
   slug: dust-skill
+- name: Datasource
+  property_count: 8
+  slug: dust-tt-datasource
+- name: Document
+  property_count: 16
+  slug: dust-tt-document
+- name: Section
+  property_count: 3
+  slug: dust-tt-section
+- name: Table
+  property_count: 10
+  slug: dust-tt-table
 jsonld:
 - class_count: 17
   name: Dust Context
   property_count: 17
   slug: dust-context
+- class_count: 27
+  name: Dust Tt Context
+  property_count: 139
+  slug: dust-tt-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at dust.tt over HTTP.
@@ -578,18 +1008,21 @@ modified: '2026-05-24'
 name: Dust
 nav: Providers
 network: true
-overview: 'Dust publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Apps API, Conversations API, and 11 more. Tagged areas include Agents, Artificial Intelligence, Custom Workflows, Data Sources, and Dust.
+overview: 'Dust publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agents API, Apps API, Conversations API, and 11 more. Tagged areas include Agents, Artificial Intelligence, Custom Workflows, Data Sources, and Dust.
 
 
-  The Dust catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Dust catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Dust''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, pricing, changelog, and 58 more developer resources.'
+  Dust''s developer surface includes changelog, support, signup flow, authentication, developer portal, documentation, API reference, and 102 more developer resources.'
 plans:
 - name: Dust Plans Pricing
   plan_count: 7
   slug: dust-plans-pricing
-- name: Dust Tt Price Estimates
+- name: Dust Plans Pricing
+  plan_count: 4
+  slug: dust-tt-plans-pricing
+- name: Dust Price Estimates
   plan_count: 0
   slug: dust-tt-price-estimates
 random_paper: 5
@@ -597,6 +1030,9 @@ rate_limits:
 - limit_count: 4
   name: Dust Rate Limits
   slug: dust-rate-limits
+- limit_count: 5
+  name: Dust Rate Limits
+  slug: dust-tt-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -609,24 +1045,53 @@ rules:
     info: 2
     warn: 4
   slug: dust-tt-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Dust API Rules
+  rule_count: 69
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 3
+    warn: 10
+  slug: dust-tt-rules
 score:
   band: exemplar
-  composite: 72.3
+  composite: 76.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 69.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.88
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 78.3
+    artifact_dirs: 42
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 36.8
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 96.1
-    contract_governance: 9.8
-    contract_quality: 62.9
-    developer_ergonomics: 76.2
-    discoverability: 68.3
-    operational_transparency: 52.6
+    access_clarity: 81.9
+    contract_governance: 22.0
+    contract_quality: 74.4
+    developer_ergonomics: 78.5
+    discoverability: 85.0
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -635,23 +1100,25 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 71.8
+  previous_composite: 76.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 37.8
-      total: 37
+      marker_coverage: 100.0
+      total: 14
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -659,13 +1126,34 @@ score:
 screenshot: https://apis.io/screenshots/dust-tt/dust-tt-2026-06-20T180330.png
 security:
 - kind: authentication
-  name: Dust Tt Authentication
+  name: Dust Authentication
   slug: dust-tt-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dust Tt Domain Security
+  name: Dust Domain Security
   slug: dust-tt-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Dust Trust Center
+  slug: dust-tt-trust-center
+  summary_line: SOC 2, HIPAA, GDPR
+skill_count: 5
+skills:
+- name: dust-tt-create-conversation-and-send-message
+  slug: dust-tt-create-conversation-and-send-message
+  url: https://artifacts.apis.io/dust-tt/skills/dust-tt-create-conversation-and-send-message.md
+- name: dust-tt-export-agent-configuration
+  slug: dust-tt-export-agent-configuration
+  url: https://artifacts.apis.io/dust-tt/skills/dust-tt-export-agent-configuration.md
+- name: dust-tt-import-list-archive-skill
+  slug: dust-tt-import-list-archive-skill
+  url: https://artifacts.apis.io/dust-tt/skills/dust-tt-import-list-archive-skill.md
+- name: dust-tt-run-app
+  slug: dust-tt-run-app
+  url: https://artifacts.apis.io/dust-tt/skills/dust-tt-run-app.md
+- name: dust-tt-upsert-document-and-check-status
+  slug: dust-tt-upsert-document-and-check-status
+  url: https://artifacts.apis.io/dust-tt/skills/dust-tt-upsert-document-and-check-status.md
 slug: dust-tt
 tags:
 - Agents
@@ -679,5 +1167,9 @@ tags:
 - MCP
 - Multi-Model
 - RAG
+- AI Platform
+- Multiplayer AI
+- Software-as-a-Service
+- LLM Applications
 website: https://www.dust.tt/
 ---

@@ -13,34 +13,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Coinpaprika Agentic Access
+  name: CoinPaprika Agentic Access
   operation_count: 5
   slug: coinpaprika-agentic-access
   summary_line: 5 operations
@@ -53,6 +65,7 @@ apis:
   slug: coinpaprika-coins-api
 - baseURL: https://api.coinpaprika.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The global API from CoinPaprika — 1 operation(s) for global.
   name: CoinPaprika Global API
   slug: coinpaprika-global-api
@@ -143,6 +156,18 @@ common:
   title: ''
   type: FinOps
   url: finops/coinpaprika-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coinpaprika/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coinpaprika/claude-marketplace
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://coinpaprika.com/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: Free cryptocurrency data REST API providing coin information, exchanges, market data, OHLCV history, ICO data, and global market statistics for 2,000+ coins on the free tier and 59,000+ assets on paid plans.
 examples:
@@ -161,7 +186,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Coinpaprika Finops
+  name: CoinPaprika Finops
   primary_unit: ''
   service_category: ''
   slug: coinpaprika-finops
@@ -185,21 +210,21 @@ modified: '2026-06-13'
 name: CoinPaprika
 nav: Providers
 network: true
-overview: 'CoinPaprika publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Coins API, Global API, Search API, and 1 more. Tagged areas include Cryptocurrency, Market Data, Finance, OHLCV, and Blockchain.
+overview: 'CoinPaprika publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Coins API, Global API, Search API, and 1 more. Tagged areas include Cryptocurrency, Market Data, Finance, OHLCV, and Blockchain.
 
 
   The CoinPaprika catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CoinPaprika''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
+  CoinPaprika''s developer surface includes documentation, engineering blog, pricing, and 14 more developer resources.'
 plans:
-- name: Coinpaprika Plans Pricing
+- name: CoinPaprika Plans Pricing
   plan_count: 0
   slug: coinpaprika-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Coinpaprika Rate Limits
+  name: CoinPaprika Rate Limits
   slug: coinpaprika-rate-limits
 rules:
 - authorship: generated
@@ -214,10 +239,21 @@ rules:
     warn: 4
   slug: coinpaprika-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 20.6
+      score: 20.0
+      weight: 0.15
+    base: 28.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.4
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 40.3
     catalog_earned_first_party: 0.0
     catalog_gap: 74.8
@@ -225,13 +261,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 9.8
-    contract_quality: 38.0
-    developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 25.3
+    contract_quality: 44.0
+    developer_ergonomics: 17.9
+    discoverability: 73.2
+    operational_transparency: 28.6
+  previous_composite: 28.4
   provenance:
     agentic_access: derived
     contracts:
@@ -244,9 +280,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -255,11 +291,11 @@ score:
 screenshot: https://apis.io/screenshots/coinpaprika/coinpaprika-2026-06-20T174741.png
 security:
 - kind: domain-security
-  name: Coinpaprika Domain Security
+  name: CoinPaprika Domain Security
   slug: coinpaprika-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Coinpaprika Vulnerability Disclosure
+  name: CoinPaprika Vulnerability Disclosure
   slug: coinpaprika-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: coinpaprika

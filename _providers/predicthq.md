@@ -19,34 +19,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 47.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Predicthq Agentic Access
+  name: PredictHQ Agentic Access
   operation_count: 5
   slug: predicthq-agentic-access
   summary_line: 5 operations
@@ -92,7 +104,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/predicthq/capabilities/predicthq-capability-edges.yml
-  title: ''
+  title: PredictHQ Business Capability Map
   type: CapabilityMap
   url: capabilities/predicthq-capability-edges.yml
 - group: commercial
@@ -181,16 +193,24 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/predicthq
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.predicthq.com/partners
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.predicthq.com/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/predicthq/agent-skills
 created: '2025-02-24'
 description: PredictHQ is an AI-powered demand intelligence platform that predicts the impact of real-world events on business demand. The PredictHQ API delivers structured, deduplicated event data, machine learning features, demand forecasts, and impact analytics across categories such as concerts, sports, conferences, public holidays, school terms, severe weather, and more, helping enterprises make smarter decisions about staffing, inventory, pricing, and marketing.
 finops:
 - has_sources: false
   method: generated
-  name: Predicthq Finops
+  name: PredictHQ Finops
   primary_unit: request
   service_category: API
   slug: predicthq-finops
@@ -211,15 +231,15 @@ overview: 'PredictHQ is listed with 4 APIs on the [APIs.io](https://apis.io/) ne
   The PredictHQ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PredictHQ''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, support, and 15 more developer resources.'
+  PredictHQ''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, support, and 17 more developer resources.'
 plans:
-- name: Predicthq Plans Pricing
+- name: PredictHQ Plans Pricing
   plan_count: 3
   slug: predicthq-plans-pricing
 random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Predicthq Rate Limits
+  name: PredictHQ Rate Limits
   slug: predicthq-rate-limits
 rules:
 - authorship: generated
@@ -235,8 +255,25 @@ rules:
     warn: 1
   slug: predicthq-rules
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.28
   coverage:
     artifact_dirs: 20
     catalog_earned: 45.5
@@ -246,13 +283,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 30.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 46.5
-    developer_ergonomics: 48.8
+    contract_quality: 56.0
+    developer_ergonomics: 55.1
     discoverability: 71.7
-    operational_transparency: 23.7
-  previous_composite: 38.5
+    operational_transparency: 19.0
+  previous_composite: 40.3
   provenance:
     agentic_access: derived
     contracts:
@@ -266,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -276,13 +313,13 @@ score:
 screenshot: https://apis.io/screenshots/predicthq/predicthq-2026-06-20T192049.png
 security:
 - kind: authentication
-  name: Predicthq Authentication
+  name: PredictHQ Authentication
   slug: predicthq-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Predicthq Domain Security
+  name: PredictHQ Domain Security
   slug: predicthq-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: predicthq
 tags:
 - Demand Intelligence

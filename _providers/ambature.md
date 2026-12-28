@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -79,7 +91,18 @@ overview: Ambature is profiled on the [APIs.io](https://apis.io/) network. Tagge
 random_paper: 9
 score:
   band: minimal
-  composite: 1.8
+  composite: 1.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 3.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 1.4
   coverage:
     artifact_dirs: 6
     catalog_earned: 15.0
@@ -101,7 +124,7 @@ score:
     reasons:
     - owner: catalog
       reason: venue_as_website
-  previous_composite: 1.8
+  previous_composite: 1.4
   provenance:
     mcp: site-plugin
   regulatory:
@@ -109,9 +132,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

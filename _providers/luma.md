@@ -23,33 +23,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-11-06'
+  score: 46.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 40
+- acting_count: 48
   human_in_the_loop: 0
   name: Luma Agentic Access
-  operation_count: 62
+  operation_count: 74
   slug: luma-agentic-access
-  summary_line: 62 operations · 40 acting
+  summary_line: 74 operations · 48 acting
 api_count: 1
 apis:
 - baseURL: https://public-api.luma.com
@@ -125,7 +137,7 @@ common:
   url: finops/finops.yml
 - group: other
   href: https://artifacts.apis.io/luma/capabilities/luma-capability-edges.yml
-  title: ''
+  title: Luma Business Capability Map
   type: CapabilityMap
   url: capabilities/luma-capability-edges.yml
 - group: company
@@ -816,7 +828,7 @@ modified: '2026-06-13'
 name: Luma
 nav: Providers
 network: true
-overview: 'Luma publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendars API, Events API, Memberships API, and 4 more. Tagged areas include Event, Event Management, Ticketing, Community, and Calendar.
+overview: 'Luma publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Calendars API, Events API, Memberships API, and 4 more. Tagged areas include Event, Event Management, Ticketing, Community, and Calendar.
 
 
   The Luma catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -827,7 +839,7 @@ plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -846,7 +858,24 @@ rules:
   slug: luma-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 15.1
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.32
   coverage:
     artifact_dirs: 21
     catalog_earned: 46.3
@@ -854,31 +883,31 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 57.4
-    developer_ergonomics: 31.0
+    contract_quality: 66.5
+    developer_ergonomics: 30.2
     discoverability: 60.0
-    operational_transparency: 21.1
-  previous_composite: 33.9
+    operational_transparency: 21.4
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 46.2
-      total: 13
+      marker_coverage: 85.7
+      total: 7
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

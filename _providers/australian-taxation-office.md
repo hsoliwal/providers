@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -54,64 +66,144 @@ apis:
   baseurl_source: declared
   description: This will return the status and version of the API
   name: Australian Taxation Office API Info API
+  phrasing_intents:
+  - id: GetStatus
+    intent: Check the status of the ATO API
+    question: Is the ATO API up and responding right now?
+  phrasing_ops: 1
   slug: australian-taxation-office-apiinfo-api
 - baseURL: https://api.ato.gov.au/idp/v1/relyingparties
   baseurl_source: declared
   description: The Combined Global and Domestic Group Entity Tax Return API from Australian Taxation Office — 1 operation(s) for combined global and domestic group entity tax return.
   name: Australian Taxation Office Combined Global and Domestic Group Entity Tax Return API
+  phrasing_intents:
+  - id: requestGlobalDomesticGroupEntityTaxReturnForm
+    intent: Lodge a group entity tax return
+    question: How do I lodge a Combined Global and Domestic Group Entity Tax Return?
+  phrasing_ops: 1
   slug: australian-taxation-office-combined-global-and-domestic-group-entity-tax-return-api
 - baseURL: https://api.ato.gov.au/idp/v1/relyingparties
   baseurl_source: declared
   description: The Combined Global and Domestic Minimum Tax Return API from Australian Taxation Office — 1 operation(s) for combined global and domestic minimum tax return.
   name: Australian Taxation Office Combined Global and Domestic Minimum Tax Return API
+  phrasing_intents:
+  - id: requestGlobalDomesticMinimumTaxReturnFormABN
+    intent: Lodge or amend a global and domestic minimum tax return
+    question: How do I lodge a Combined Global and Domestic Minimum Tax Return for an ABN?
+  phrasing_ops: 1
   slug: australian-taxation-office-combined-global-and-domestic-minimum-tax-return-api
 - baseURL: https://api.ato.gov.au/idp/v1/relyingparties
   baseurl_source: declared
   description: The Get Payee Stapled Super Fund for Receipt API from Australian Taxation Office — 1 operation(s) for get payee stapled super fund for receipt.
   name: Australian Taxation Office Get Payee Stapled Super Fund for Receipt API
+  phrasing_intents:
+  - id: requestStapledSuperFundForPayeeWithReceiptNumberAndAbn
+    intent: Get a payee's stapled super fund
+    question: What super fund is stapled to a payee's ABN?
+  phrasing_ops: 1
   slug: australian-taxation-office-get-payee-stapled-super-fund-for-receipt-api
 - baseURL: https://api.ato.gov.au/idp/v1/relyingparties
   baseurl_source: declared
   description: The Get Payment Reference Number API from Australian Taxation Office — 1 operation(s) for get payment reference number.
   name: Australian Taxation Office Get Payment Reference Number API
+  phrasing_intents:
+  - id: retrievePaymentReferenceNumberFormat4
+    intent: Get a payment reference number for a transaction
+    question: How do I get a PRN for a transaction I lodged?
+  phrasing_ops: 1
   slug: australian-taxation-office-get-payment-reference-number-api
 - baseURL: https://api.ato.gov.au/idp/v1/relyingparties
   baseurl_source: declared
   description: The GST Property Settlement Date Confirmation API from Australian Taxation Office — 2 operation(s) for gst property settlement date confirmation.
   name: Australian Taxation Office GST Property Settlement Date Confirmation API
+  phrasing_intents:
+  - id: postClientsABNByIdentifierValueChangeOfPropertySettlements
+    intent: Confirm a property settlement date for GST
+    question: How do I confirm the GST property settlement date for a client?
+  - id: postClientsABNByIdentifierValueChangeOfPropertySettlementsValidationResults
+    intent: Validate a settlement date confirmation
+    question: Can I check a settlement date submission for errors before lodging it?
+  phrasing_ops: 2
   slug: australian-taxation-office-gst-property-settlement-date-confirmation-api
 - baseURL: https://api.ato.gov.au/idp/v1/relyingparties
   baseurl_source: declared
   description: The GST Property Settlement Withholding Notification API from Australian Taxation Office — 2 operation(s) for gst property settlement withholding notification.
   name: Australian Taxation Office GST Property Settlement Withholding Notification API
+  phrasing_intents:
+  - id: postClientsABNByIdentifierValuePropertySettlements
+    intent: Submit a GST property settlement withholding notification
+    question: How do I lodge a GST property settlement withholding notification for a client?
+  - id: postClientsABNByIdentifierValuePropertySettlementsValidationResults
+    intent: Validate GST property settlement withholding data
+    question: Can I check a property settlement withholding payload for errors before lodging it?
+  phrasing_ops: 2
   slug: australian-taxation-office-gst-property-settlement-withholding-notification-api
 - baseURL: https://api.ato.gov.au/idp/v1/relyingparties
   baseurl_source: declared
   description: This will make sure the DSG is running successfully and will return a successful response
   name: Australian Taxation Office Heartbeat API
+  phrasing_intents:
+  - id: GetHeartbeat
+    intent: Check the DSG heartbeat
+    question: Is the DSG running?
+  - id: GetHeartbeatABN
+    intent: Check the DSG heartbeat for an ABN payer
+    question: How do I confirm the DSG is running for a payer with an ABN?
+  - id: GetHeartbeatWPN
+    intent: Check the DSG heartbeat for a withholding payment
+    question: Is my withholding payer connection running?
+  phrasing_ops: 3
   slug: australian-taxation-office-heartbeat-api
 - baseURL: https://api.ato.gov.au/idp/v1/relyingparties
   baseurl_source: declared
   description: This endpoint returns a list of SMSF messaging providers
   name: Australian Taxation Office Providers API
+  phrasing_intents:
+  - id: GetProviders
+    intent: List SMSF messaging providers
+    question: Which SMSF messaging providers can I send SMSF messages through?
+  phrasing_ops: 1
   slug: australian-taxation-office-providers-api
 - baseURL: https://api.ato.gov.au/idp/v1/relyingparties
   baseurl_source: declared
   description: The Register a new software application instance API from Australian Taxation Office — 1 operation(s) for register a new software application instance.
   name: Australian Taxation Office Register a new software application instance API
+  phrasing_intents:
+  - id: postClientRegistration
+    intent: Register a new software application instance
+    question: How do I register a new desktop application instance with the ATO auth server?
+  phrasing_ops: 1
   slug: australian-taxation-office-register-a-new-software-application-instance-api
 - baseURL: https://api.ato.gov.au/idp/v1/relyingparties
   baseurl_source: declared
   description: The Request Stapled Super Fund for Payee API from Australian Taxation Office — 1 operation(s) for request stapled super fund for payee.
   name: Australian Taxation Office Request Stapled Super Fund for Payee API
+  phrasing_intents:
+  - id: requestStapledSuperFundForPayeeWithAbn
+    intent: Request a stapled super fund for a payee
+    question: How do I find the stapled super fund for a new employee?
+  phrasing_ops: 1
   slug: australian-taxation-office-request-stapled-super-fund-for-payee-api
 - baseURL: https://api.ato.gov.au/idp/v1/relyingparties
   baseurl_source: declared
   description: This will allow the specs to be viewed either in a browser or do a file download of the API spec
   name: Australian Taxation Office Spec API
+  phrasing_intents:
+  - id: GetSpecYaml
+    intent: View the API spec in the browser
+    question: Can I see the API spec as YAML inside my browser?
+  - id: DownloadSpecYaml
+    intent: Download the API spec as a file
+    question: How do I download the API spec as a YAML file?
+  phrasing_ops: 2
   slug: australian-taxation-office-spec-api
 artifact_total: 36
 common:
+- group: other
+  href: https://artifacts.apis.io/australian-taxation-office/capabilities/australian-taxation-office-capability-edges.yml
+  title: Australian Taxation Office Business Capability Map
+  type: CapabilityMap
+  url: capabilities/australian-taxation-office-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/australian-taxation-office/agentic-access/australian-taxation-office-agentic-access.yml
   title: ''
@@ -255,6 +347,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://apiportal.ato.gov.au/privacy
+- group: commercial
+  href: https://artifacts.apis.io/australian-taxation-office/terms/australian-taxation-office-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/australian-taxation-office-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/australian-taxation-office/privacy/australian-taxation-office-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/australian-taxation-office-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/australian-taxation-office/eligibility/australian-taxation-office-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/australian-taxation-office-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/australian-taxation-office/data-license/australian-taxation-office-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/australian-taxation-office-data-license.yml
 created: '2026-10-22'
 description: The Australian Taxation Office (ATO) is the Australian Government's principal revenue collection agency, administering the tax and superannuation systems. Through the ATO API Portal (apiportal.ato.gov.au) it gives digital service providers (DSPs) an API product catalogue with documentation and subscriptions, listing APIs such as SMSF Alias Lookup, the Digital Services Gateway Health Check, Stapled Super Fund, OAuth Dynamic Client Registration, Global and Domestic Minimum Tax lodgment and the GST Property Settlement Service.
 image: https://apiportal.ato.gov.au/themes/custom/b5_apigee/logo.svg
@@ -305,13 +417,13 @@ modified: '2026-10-22'
 name: Australian Taxation Office
 nav: Providers
 network: true
-overview: 'Australian Taxation Office publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Info API, Combined Global and Domestic Group Entity Tax Return API, Combined Global and Domestic Minimum Tax Return API, and 9 more. Tagged areas include Company, Government, Taxation, Superannuation, and Australia.
+overview: 'Australian Taxation Office publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including API Info API, Combined Global and Domestic Group Entity Tax Return API, Combined Global and Domestic Minimum Tax Return API, and 9 more. Tagged areas include Company, Government, Taxation, Superannuation, and Australia.
 
 
   The Australian Taxation Office catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Australian Taxation Office''s developer surface includes changelog, sandbox, authentication, API reference, getting-started guide, support, and 24 more developer resources.'
+  Australian Taxation Office''s developer surface includes changelog, sandbox, authentication, API reference, getting-started guide, support, and 29 more developer resources.'
 plans:
 - name: Australian Taxation Office Plans Pricing
   plan_count: 0
@@ -340,23 +452,40 @@ scopes:
   slug: australian-taxation-office-scopes
   summary_line: 4 scopes · clientCredentials
 score:
-  band: developing
-  composite: 45.0
+  band: strong
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.2
+      facet: regulatory
+      mean: 13.3
+      score: 34.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.2
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 59.9
-    developer_ergonomics: 42.3
-    discoverability: 71.4
-    operational_transparency: 47.4
+    contract_quality: 69.0
+    developer_ergonomics: 62.2
+    discoverability: 82.1
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -370,12 +499,12 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.0
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 12
@@ -386,10 +515,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -407,12 +536,16 @@ skill_count: 4
 skills:
 - name: dsg-health-check
   slug: australian-taxation-office-dsg-health-check
+  url: https://artifacts.apis.io/australian-taxation-office/skills/australian-taxation-office-dsg-health-check.md
 - name: global-domestic-minimum-tax-return
   slug: australian-taxation-office-global-domestic-minimum-tax-return
+  url: https://artifacts.apis.io/australian-taxation-office/skills/australian-taxation-office-global-domestic-minimum-tax-return.md
 - name: payment-reference-number
   slug: australian-taxation-office-payment-reference-number
+  url: https://artifacts.apis.io/australian-taxation-office/skills/australian-taxation-office-payment-reference-number.md
 - name: stapled-super-fund-lookup
   slug: australian-taxation-office-stapled-super-fund-lookup
+  url: https://artifacts.apis.io/australian-taxation-office/skills/australian-taxation-office-stapled-super-fund-lookup.md
 slug: australian-taxation-office
 tags:
 - Company

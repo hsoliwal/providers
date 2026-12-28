@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: 'Order management across stocks, options, futures, crypto, and event contracts — place, preview, replace, cancel, batch (combo OTO/OCO/OTOCO), and algo (TWAP/VWAP/POV) orders, plus accounts, balances, '
@@ -173,6 +185,10 @@ common:
   title: ''
   type: WellKnown
   url: well-known/webull-well-known.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/webull-inc/webull-openapi-skills
 created: '2026-07-17'
 description: Webull is a commission-free online brokerage whose Webull OpenAPI platform gives quantitative and algorithmic traders programmatic access to trading and market data across US and Hong Kong regions. It exposes four API products — a Trading API (place/preview/replace/cancel orders for stocks, options, futures, crypto, and event contracts, including combo OTO/OCO/OTOCO and TWAP/VWAP/POV algo orders), a Market Data API (real-time and historical snapshots, ticks, quotes/depth, footprint and OHLCV bars), a Broker API (enterprise account opening, funding, and cash journals), and a Connect API (OAuth 2.0 third-party authorization). Requests are authenticated with an App Key / App Secret pair and HMAC-SHA1 request signing, with real-time streaming over gRPC (trading events) and MQTT (market data). Webull ships official Python and Java SDKs, a Go CLI, a published MCP server, and an Agent Skill.
 image: https://www.webull.com/favicon.ico
@@ -191,11 +207,22 @@ overview: 'Webull is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Webull catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Webull''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, authentication, CLI, and 18 more developer resources.'
-random_paper: 3
+  Webull''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, authentication, CLI, and 19 more developer resources.'
+random_paper: 11
 score:
   band: thin
-  composite: 37.0
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 20.6
+      score: 12.8
+      weight: 0.15
+    base: 37.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.67
   coverage:
     artifact_dirs: 21
     catalog_earned: 40.0
@@ -208,10 +235,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 81.0
+    developer_ergonomics: 81.4
     discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 37.0
+    operational_transparency: 26.2
+  previous_composite: 36.7
   provenance:
     conformance: derived
     mcp: first-party
@@ -221,9 +248,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -243,6 +270,7 @@ skill_count: 1
 skills:
 - name: webull-openapi
   slug: webull-openapi
+  url: https://artifacts.apis.io/webull/skills/webull-openapi.md
 slug: webull
 tags:
 - Company

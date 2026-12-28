@@ -22,31 +22,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
-api_count: 6
+  score: 16.9
+  scored_at: '2026-12-26'
+api_count: 5
 apis:
-- description: API for 0CodeKit low-code platform
-  name: 0CodeKit API
-  slug: 0codekit-api
 - description: The Ai API from relyon — 1 operation(s) for ai.
   name: relyon AI API
   slug: 0codekit-ai-api
@@ -62,7 +71,7 @@ apis:
 - description: The Pdf API from relyon — 1 operation(s) for pdf.
   name: relyon PDF API
   slug: 0codekit-pdf-api
-artifact_total: 19
+artifact_total: 18
 common:
 - group: commercial
   href: https://artifacts.apis.io/0codekit/plans/0codekit-plans-pricing.yml
@@ -169,6 +178,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.0codekit.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/0codekit/terms/0codekit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/0codekit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/0codekit/privacy/0codekit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0codekit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/0codekit/eligibility/0codekit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/0codekit-eligibility.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -181,8 +205,8 @@ description: Relyon, operating under the brand 0CodeKit, offers a low‑code and
 finops:
 - has_sources: true
   method: derived
-  name: 0Codekit Finops
-  primary_unit: seat
+  name: relyon Finops
+  primary_unit: subscription
   service_category: ''
   slug: 0codekit-finops
   template: false
@@ -216,21 +240,21 @@ modified: '2026-10-15'
 name: relyon
 nav: Providers
 network: true
-overview: 'relyon is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including 0CodeKit API, AI API, Docs API, and 3 more. Tagged areas include Company, Low-Code, No-Code, PDF Tools, and AI Integration.
+overview: 'relyon is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including AI API, Docs API, Image API, and 2 more. Tagged areas include Company, Low-Code, No-Code, PDF Tools, and AI Integration.
 
 
   The relyon catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  relyon''s developer surface includes authentication, support, getting-started guide, documentation, engineering blog, pricing, and 17 more developer resources.'
+  relyon''s developer surface includes authentication, support, getting-started guide, documentation, engineering blog, pricing, and 20 more developer resources.'
 plans:
-- name: 0Codekit Plans Pricing
+- name: relyon Plans Pricing
   plan_count: 8
   slug: 0codekit-plans-pricing
-- name: 0Codekit Price Estimates
+- name: relyon Price Estimates
   plan_count: 0
   slug: 0codekit-price-estimates
-random_paper: 19
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -245,24 +269,41 @@ rules:
     warn: 1
   slug: 0codekit-rules
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 15.1
+      score: 27.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.26
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 24.4
-    developer_ergonomics: 26.2
-    discoverability: 62.5
-    operational_transparency: 13.2
-  previous_composite: 44.3
+    contract_quality: 28.0
+    developer_ergonomics: 39.5
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 45.3
   provenance:
     conformance: first-party
     contracts:
@@ -280,21 +321,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/0codekit/0codekit-2026-11-03T120302.png
 security:
 - kind: authentication
-  name: 0Codekit Authentication
+  name: relyon Authentication
   slug: 0codekit-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: 0Codekit Domain Security
+  name: relyon Domain Security
   slug: 0codekit-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: 0codekit

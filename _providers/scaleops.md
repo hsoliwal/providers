@@ -17,27 +17,39 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The ScaleOps Platform API provides programmatic access to Kubernetes cost optimization features including workload resource recommendations, real-time optimization controls, cost monitoring dashboards
@@ -110,7 +122,7 @@ description: ScaleOps is an autonomous Kubernetes cost optimization and resource
 finops:
 - has_sources: false
   method: generated
-  name: Scaleops Finops
+  name: ScaleOps Finops
   primary_unit: request
   service_category: API
   slug: scaleops-finops
@@ -121,7 +133,7 @@ json_schemas:
   property_count: 10
   slug: scaleops-workload
 json_structures:
-- name: Scaleops Workload Structure
+- name: ScaleOps Workload Structure
   property_count: 0
   slug: scaleops-workload-structure
 jsonld:
@@ -146,13 +158,13 @@ overview: 'ScaleOps is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
   ScaleOps'' developer surface includes documentation, GitHub presence, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Scaleops Plans Pricing
+- name: ScaleOps Plans Pricing
   plan_count: 3
   slug: scaleops-plans-pricing
 random_paper: 18
 rate_limits:
 - limit_count: 5
-  name: Scaleops Rate Limits
+  name: ScaleOps Rate Limits
   slug: scaleops-rate-limits
 rules:
 - authorship: generated
@@ -168,7 +180,18 @@ rules:
   slug: scaleops-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 18.9
+  composite: 18.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 15.1
+      score: 8.0
+      weight: 0.15
+    base: 19.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.69
   coverage:
     artifact_dirs: 15
     catalog_earned: 53.8
@@ -178,13 +201,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 10.7
-    developer_ergonomics: 13.1
-    discoverability: 60.0
-    operational_transparency: 13.2
-  previous_composite: 18.9
+    contract_quality: 12.7
+    developer_ergonomics: 12.8
+    discoverability: 66.7
+    operational_transparency: 11.9
+  previous_composite: 18.7
   provenance:
     mcp: first-party
   regulatory:
@@ -192,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -203,7 +226,7 @@ score:
 screenshot: https://apis.io/screenshots/scaleops/scaleops-2026-06-20T193510.png
 security:
 - kind: domain-security
-  name: Scaleops Domain Security
+  name: ScaleOps Domain Security
   slug: scaleops-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: scaleops

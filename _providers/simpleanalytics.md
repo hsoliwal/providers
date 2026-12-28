@@ -15,34 +15,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Simpleanalytics Agentic Access
+  name: Simple Analytics Agentic Access
   operation_count: 5
   slug: simpleanalytics-agentic-access
   summary_line: 5 operations · 2 acting
@@ -52,21 +64,44 @@ apis:
   baseurl_source: declared
   description: The Events API from Simple Analytics — server-side collection of custom events and page views, with customer-defined metadata, posted unauthenticated to the collection queue.
   name: Simple Analytics Events API
+  phrasing_intents:
+  - id: collectEvent
+    intent: Send a server-side event or pageview
+    question: How do I send a pageview from my server instead of the browser?
+  phrasing_ops: 1
   slug: simpleanalytics-events-api
 - baseURL: https://simpleanalytics.com
   baseurl_source: declared
   description: The Export API from Simple Analytics — raw, unsampled data point export (page views and events) as JSON or CSV over a date range, with per-field selection.
   name: Simple Analytics Export API
+  phrasing_intents:
+  - id: exportDataPoints
+    intent: Export raw pageviews or events as CSV or JSON
+    question: How do I download every pageview or event for a hostname as CSV?
+  phrasing_ops: 1
   slug: simpleanalytics-export-api
 - baseURL: https://simpleanalytics.com
   baseurl_source: declared
   description: The Stats API from Simple Analytics — the aggregated dashboard statistics (pageviews, visitors, histogram, pages, countries, referrers, UTM and device breakdowns) as JSON for any tracked hostname.
   name: Simple Analytics Stats API
+  phrasing_intents:
+  - id: getStats
+    intent: Get dashboard stats for a website
+    question: How many pageviews did my site get last month?
+  phrasing_ops: 1
   slug: simpleanalytics-stats-api
 - baseURL: https://simpleanalytics.com
   baseurl_source: declared
   description: The Websites API from Simple Analytics — the Admin surface for listing the websites in an account and adding a new one with timezone, visibility and label.
   name: Simple Analytics Websites API
+  phrasing_intents:
+  - id: listWebsites
+    intent: List websites in the dashboard
+    question: Which websites are in my Simple Analytics dashboard?
+  - id: addWebsite
+    intent: Add a new website to the dashboard
+    question: How do I add a new website to my dashboard?
+  phrasing_ops: 2
   slug: simpleanalytics-websites-api
 artifact_total: 22
 collections:
@@ -88,7 +123,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/simpleanalytics/capabilities/simpleanalytics-capability-edges.yml
-  title: ''
+  title: Simple Analytics Business Capability Map
   type: CapabilityMap
   url: capabilities/simpleanalytics-capability-edges.yml
 - group: agent
@@ -258,12 +293,32 @@ common:
   title: ''
   type: FinOps
   url: finops/simpleanalytics-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/simpleanalytics/terms/simpleanalytics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simpleanalytics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simpleanalytics/privacy/simpleanalytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simpleanalytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simpleanalytics/compliance/simpleanalytics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/simpleanalytics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/simpleanalytics/eligibility/simpleanalytics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simpleanalytics-eligibility.yml
 created: '2026-06-21'
 description: Simple Analytics is a privacy-first, cookieless web analytics platform built and hosted in the European Union by Simple Analytics B.V. in the Netherlands. It collects no personal data, sets no cookies, stores no IP addresses and needs no consent banner, while exposing a REST API surface to pull aggregated dashboard statistics, export raw unsampled data points (page views and events) to warehouses and BI tools, collect custom events server-side from backends and mobile apps, and administer the websites in an account. Public websites can be read anonymously on both read APIs, and a large first-party plugin library installs the tracking script across common frameworks and CMSes.
 finops:
 - has_sources: true
   method: derived
-  name: Simpleanalytics Finops
+  name: Simple Analytics Finops
   primary_unit: 100k pageviews (slider 100k–2.5m)
   service_category: ''
   slug: simpleanalytics-finops
@@ -274,24 +329,24 @@ modified: '2026-08-13'
 name: Simple Analytics
 nav: Providers
 network: true
-overview: 'Simple Analytics publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Export API, Stats API, and 1 more. Tagged areas include Analytics, Web Analytics, Privacy, Cookieless, and GDPR.
+overview: 'Simple Analytics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Events API, Export API, Stats API, and 1 more. Tagged areas include Analytics, Web Analytics, Privacy, Cookieless, and GDPR.
 
 
   The Simple Analytics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Simple Analytics'' developer surface includes authentication, changelog, sandbox, engineering blog, documentation, API reference, getting-started guide, and 31 more developer resources.'
+  Simple Analytics'' developer surface includes authentication, changelog, sandbox, engineering blog, documentation, API reference, getting-started guide, and 35 more developer resources.'
 plans:
-- name: Simpleanalytics Plans Pricing
+- name: Simple Analytics Plans Pricing
   plan_count: 3
   slug: simpleanalytics-plans-pricing
-- name: Simpleanalytics Price Estimates
+- name: Simple Analytics Price Estimates
   plan_count: 0
   slug: simpleanalytics-price-estimates
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Simpleanalytics Rate Limits
+  name: Simple Analytics Rate Limits
   slug: simpleanalytics-rate-limits
 rules:
 - authorship: generated
@@ -308,9 +363,26 @@ rules:
   slug: simpleanalytics-rules
 score:
   band: strong
-  composite: 64.5
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.81
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -318,18 +390,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 47.8
-    developer_ergonomics: 74.4
+    contract_quality: 52.7
+    developer_ergonomics: 72.7
     discoverability: 73.2
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 64.5
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -349,9 +421,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -359,27 +431,31 @@ score:
 screenshot: https://apis.io/screenshots/simpleanalytics/simpleanalytics-2026-08-17T080419.png
 security:
 - kind: authentication
-  name: Simpleanalytics Authentication
+  name: Simple Analytics Authentication
   slug: simpleanalytics-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Simpleanalytics Domain Security
+  name: Simple Analytics Domain Security
   slug: simpleanalytics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Simpleanalytics Trust Center
+  name: Simple Analytics Trust Center
   slug: simpleanalytics-trust-center
-  summary_line: SOC 2 Type II, ISO 27001, HIPAA, PCI DSS
+  summary_line: ISO 27001, HIPAA, PCI DSS
 skill_count: 4
 skills:
 - name: simpleanalytics-collect-server-side-events
   slug: simpleanalytics-collect-server-side-events
+  url: https://artifacts.apis.io/simpleanalytics/skills/simpleanalytics-collect-server-side-events.md
 - name: simpleanalytics-export-raw-data-points
   slug: simpleanalytics-export-raw-data-points
+  url: https://artifacts.apis.io/simpleanalytics/skills/simpleanalytics-export-raw-data-points.md
 - name: simpleanalytics-manage-websites
   slug: simpleanalytics-manage-websites
+  url: https://artifacts.apis.io/simpleanalytics/skills/simpleanalytics-manage-websites.md
 - name: simpleanalytics-pull-website-stats
   slug: simpleanalytics-pull-website-stats
+  url: https://artifacts.apis.io/simpleanalytics/skills/simpleanalytics-pull-website-stats.md
 slug: simpleanalytics
 tags:
 - Analytics

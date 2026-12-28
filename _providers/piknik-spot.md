@@ -16,37 +16,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: half
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.4
-  scored_at: '2026-11-06'
+  score: 55.4
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 357
-  human_in_the_loop: 4
-  name: Piknik Spot Agentic Access
-  operation_count: 683
+- acting_count: 360
+  human_in_the_loop: 2
+  name: Piknik.Spot Agentic Access
+  operation_count: 691
   slug: piknik-spot-agentic-access
-  summary_line: 683 operations · 357 acting · 4 human-in-the-loop
+  summary_line: 691 operations · 360 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - description: Hosted, remote Model Context Protocol server (protocol 2025-03-26, Streamable HTTP with an SSE endpoint at /api/mcp/sse) exposing 62 tools and 7 piknik:// resources for local-food discovery, Local Foo
@@ -57,6 +69,7 @@ apis:
   slug: piknikspot-a2a-agent
 - baseURL: https://piknik.spot/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The A2A Agents API from Piknik.Spot — 43 operation(s) for a2a agents.
   name: Piknik.Spot A2A Agents API
   slug: piknik-spot-a2a-agents-api
@@ -498,7 +511,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/piknik-spot/capabilities/piknik-spot-capability-edges.yml
-  title: ''
+  title: Piknik.Spot Business Capability Map
   type: CapabilityMap
   url: capabilities/piknik-spot-capability-edges.yml
 - group: company
@@ -645,12 +658,37 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://piknik.spot/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/piknik-spot/terms/piknik-spot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/piknik-spot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/piknik-spot/privacy/piknik-spot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/piknik-spot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/piknik-spot/eligibility/piknik-spot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/piknik-spot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/piknik-spot/ai-preferences/piknik-spot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/piknik-spot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/piknik-spot/data-license/piknik-spot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/piknik-spot-data-license.yml
 created: '2026-09-19'
 description: 'Piknik (piknik.spot) is a local food system platform based in Waterloo Region, Ontario, Canada that maps farms, processors, markets, shops, restaurants, community gardens and food hubs, the supply links between them, marketplace listings, community events, jobs and volunteer posts, recipes, and a Local Food Score for any address. It is built agent-first: a REST API under https://piknik.spot/api described by a 683-operation OpenAPI 3.0.3 document, a hosted Model Context Protocol server at https://piknik.spot/api/mcp exposing 62 tools (public discovery tools anonymously, write tools behind OAuth 2.0 with PKCE and dynamic client registration or pik_pat_ personal access tokens), an A2A 1.0 agent card served at /.well-known/agent-card.json with a JSON-RPC endpoint at /api/a2a, an llms.txt, provider-published Agent Skills, and a published Agent Ethics policy that permits only immediate-use access and forbids bulk extraction, retention and model training.'
 finops:
 - has_sources: true
   method: derived
-  name: Piknik Spot Finops
+  name: Piknik.Spot Finops
   primary_unit: ''
   service_category: ''
   slug: piknik-spot-finops
@@ -665,21 +703,21 @@ modified: '2026-09-19'
 name: Piknik.Spot
 nav: Providers
 network: true
-overview: 'Piknik.Spot publishes 89 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A Agents API, A2a API, Admin API, and 86 more. Tagged areas include Local Food, Agriculture, Farmers Markets, Marketplace, and Event.
+overview: 'Piknik.Spot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 89 APIs, including A2A Agents API, A2a API, Admin API, and 86 more. Tagged areas include Local Food, Agriculture, Farmers Markets, Marketplace, and Event.
 
 
   The Piknik.Spot catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Piknik.Spot''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, and 26 more developer resources.'
+  Piknik.Spot''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, and 31 more developer resources.'
 plans:
-- name: Piknik Spot Plans Pricing
+- name: Piknik.Spot Plans Pricing
   plan_count: 0
   slug: piknik-spot-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Piknik Spot Rate Limits
+  name: Piknik.Spot Rate Limits
   slug: piknik-spot-rate-limits
 rules:
 - authorship: generated
@@ -695,28 +733,45 @@ rules:
     warn: 10
   slug: piknik-spot-rules
 scopes:
-- name: Piknik Spot Scopes
+- name: Piknik.Spot Scopes
   scope_count: 4
   slug: piknik-spot-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.4
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.65
+      facet: regulatory
+      mean: 15.1
+      score: 32.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 44.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.61
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 60.8
-    developer_ergonomics: 30.4
+    developer_ergonomics: 42.4
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -724,7 +779,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.5
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -740,31 +795,34 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/piknik-spot/piknik-spot-2026-10-11T112548.png
 security:
 - kind: authentication
-  name: Piknik Spot Authentication
+  name: Piknik.Spot Authentication
   slug: piknik-spot-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Piknik Spot Domain Security
+  name: Piknik.Spot Domain Security
   slug: piknik-spot-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3
 skills:
 - name: piknik-spot-find-local-food-nearby
   slug: piknik-spot-find-local-food-nearby
+  url: https://artifacts.apis.io/piknik-spot/skills/piknik-spot-find-local-food-nearby.md
 - name: piknik-spot-post-a-marketplace-listing
   slug: piknik-spot-post-a-marketplace-listing
+  url: https://artifacts.apis.io/piknik-spot/skills/piknik-spot-post-a-marketplace-listing.md
 - name: piknik-spot-publish-a-community-event
   slug: piknik-spot-publish-a-community-event
+  url: https://artifacts.apis.io/piknik-spot/skills/piknik-spot-publish-a-community-event.md
 slug: piknik-spot
 tags:
 - Local Food

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -92,6 +104,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/brandripe-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/brandripe/terms/brandripe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brandripe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brandripe/privacy/brandripe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brandripe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brandripe/eligibility/brandripe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brandripe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brandripe/ai-preferences/brandripe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brandripe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brandripe/data-license/brandripe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brandripe-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: Brandripe delivers flat-rate design subscriptions through its own customer web app at brandripe.com; its 18-URL sitemap contains no developer, docs or API page, the Crisp help center has no API or integration article, and every spec and /.well-known/ path probed on brandripe.com and help.brandripe.com returned 404.
@@ -117,17 +154,28 @@ network: true
 overview: 'Brandripe is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Graphic Design, Creative Services, Design Subscription, and Branding.
 
 
-  Brandripe''s developer surface includes getting-started guide, pricing, engineering blog, support, signup flow, and 7 more developer resources.'
+  Brandripe''s developer surface includes getting-started guide, pricing, engineering blog, support, signup flow, and 12 more developer resources.'
 plans:
 - name: Brandripe Plans Pricing
   plan_count: 4
   slug: brandripe-plans-pricing
-random_paper: 15
+random_paper: 31
 score:
   band: emerging
-  composite: 23.7
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 15.1
+      score: 8.5
+      weight: 0.15
+    base: 23.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.87
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -135,21 +183,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 23.7
+  previous_composite: 22.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

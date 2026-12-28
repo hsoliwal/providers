@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Courses, lecture videos, detailed information for courses etc. for the University of Oslo (Norway)
@@ -71,10 +83,21 @@ name: University of Oslo
 nav: Providers
 network: true
 overview: University of Oslo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data and Public APIs.
-random_paper: 22
+random_paper: 30
 score:
   band: minimal
-  composite: 7.7
+  composite: 7.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.16
+      facet: regulatory
+      mean: 13.3
+      score: 14.4
+      weight: 0.15
+    base: 7.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.19
   coverage:
     artifact_dirs: 3
     catalog_earned: 22.0
@@ -87,18 +110,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 46.4
-    operational_transparency: 10.5
-  previous_composite: 7.7
+    developer_ergonomics: 9.3
+    discoverability: 39.3
+    operational_transparency: 9.5
+  previous_composite: 7.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -107,11 +131,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-oslo/university-of-oslo-2026-06-20T200211.png
 security:
 - kind: domain-security
-  name: University Of Oslo Domain Security
+  name: University of Oslo Domain Security
   slug: university-of-oslo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Oslo Vulnerability Disclosure
+  name: University of Oslo Vulnerability Disclosure
   slug: university-of-oslo-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: university-of-oslo

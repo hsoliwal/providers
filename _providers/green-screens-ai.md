@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
-  name: Green Screens Ai Agentic Access
+  name: Green Screens AI Agentic Access
   operation_count: 54
   slug: green-screens-ai-agentic-access
   summary_line: 54 operations · 36 acting
@@ -127,7 +139,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/green-screens-ai/capabilities/green-screens-ai-capability-edges.yml
-  title: ''
+  title: Green Screens AI Business Capability Map
   type: CapabilityMap
   url: capabilities/green-screens-ai-capability-edges.yml
 - group: commercial
@@ -159,6 +171,10 @@ common:
   title: ''
   type: Website
   url: https://triumph.io/solutions/rates/
+- group: other
+  title: Triumph
+  type: ParentCompany
+  url: https://apis.io/providers/triumphpay/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -222,7 +238,7 @@ common:
   url: https://intelligencehelp.triumph.io/en/articles/8520083-what-s-new
 - group: operate
   href: https://artifacts.apis.io/green-screens-ai/changelog/green-screens-ai-changelog.yml
-  title: ''
+  title: Green Screens AI Change Log
   type: ChangeLog
   url: changelog/green-screens-ai-changelog.yml
 - group: design
@@ -310,7 +326,7 @@ description: 'Green Screens AI — now sold as Triumph Intelligence following it
 finops:
 - has_sources: true
   method: derived
-  name: Green Screens Ai Finops
+  name: Green Screens AI Finops
   primary_unit: ''
   service_category: ''
   slug: green-screens-ai-finops
@@ -321,21 +337,21 @@ modified: '2026-09-12'
 name: Green Screens AI
 nav: Providers
 network: true
-overview: 'Green Screens AI publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Prediction API, Auth API, Analytics API, and 6 more. Tagged areas include Artificial Intelligence, Freight, Logistics, Machine Learning, and Pricing.
+overview: 'Green Screens AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Prediction API, Auth API, Analytics API, and 6 more. Tagged areas include Artificial Intelligence, Freight, Logistics, Machine Learning, and Pricing.
 
 
   The Green Screens AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Green Screens AI''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, support, engineering blog, and 32 more developer resources.'
+  Green Screens AI''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, support, engineering blog, and 33 more developer resources.'
 plans:
-- name: Green Screens Ai Plans Pricing
+- name: Green Screens AI Plans Pricing
   plan_count: 0
   slug: green-screens-ai-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Green Screens Ai Rate Limits
+  name: Green Screens AI Rate Limits
   slug: green-screens-ai-rate-limits
 rules:
 - authorship: generated
@@ -352,23 +368,40 @@ rules:
   slug: green-screens-ai-rules
 score:
   band: developing
-  composite: 46.3
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.63
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 51.2
-    developer_ergonomics: 73.2
+    contract_quality: 57.3
+    developer_ergonomics: 71.5
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 45.2
+    operational_transparency: 28.6
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -384,9 +417,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -394,23 +427,27 @@ score:
 screenshot: https://apis.io/screenshots/green-screens-ai/green-screens-ai-2026-06-20T182355.png
 security:
 - kind: authentication
-  name: Green Screens Ai Authentication
+  name: Green Screens AI Authentication
   slug: green-screens-ai-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Green Screens Ai Domain Security
+  name: Green Screens AI Domain Security
   slug: green-screens-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: green-screens-ai-price-an-rfp-batch
   slug: green-screens-ai-price-an-rfp-batch
+  url: https://artifacts.apis.io/green-screens-ai/skills/green-screens-ai-price-an-rfp-batch.md
 - name: green-screens-ai-quote-a-lane
   slug: green-screens-ai-quote-a-lane
+  url: https://artifacts.apis.io/green-screens-ai/skills/green-screens-ai-quote-a-lane.md
 - name: green-screens-ai-source-capacity-and-bid
   slug: green-screens-ai-source-capacity-and-bid
+  url: https://artifacts.apis.io/green-screens-ai/skills/green-screens-ai-source-capacity-and-bid.md
 - name: green-screens-ai-sync-tms-and-quotes
   slug: green-screens-ai-sync-tms-and-quotes
+  url: https://artifacts.apis.io/green-screens-ai/skills/green-screens-ai-sync-tms-and-quotes.md
 slug: green-screens-ai
 tags:
 - Artificial Intelligence

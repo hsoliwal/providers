@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -95,26 +107,60 @@ apis:
   baseurl_source: declared
   description: Account information and management
   name: Verizon Accounts API
+  phrasing_intents:
+  - id: getAccountInformation
+    intent: Get information about a ThingSpace account
+    question: What type of account is a given account name?
+  phrasing_ops: 1
   slug: verizon-accounts-api
 - baseURL: https://thingspace.verizon.com/api/m2m/v2
   baseurl_source: declared
   description: Callback subscription management
   name: Verizon Callbacks API
+  phrasing_intents:
+  - id: listRegisteredCallbacks
+    intent: List registered callback endpoints
+    question: Which callback URLs are registered for my account?
+  - id: registerCallback
+    intent: Register a callback URL for device events
+    question: How do I get notified when devices change status?
+  phrasing_ops: 2
   slug: verizon-callbacks-api
 - baseURL: https://thingspace.verizon.com/api/m2m/v2
   baseurl_source: declared
   description: Device activation, deactivation, and management
   name: Verizon Devices API
+  phrasing_intents:
+  - id: listDevicesInAccount
+    intent: List devices in an account
+    question: Which devices are in my ThingSpace account?
+  - id: activateDevices
+    intent: Activate multiple devices at once
+    question: How do I activate many devices to a service plan in one call?
+  - id: deactivateDevices
+    intent: Deactivate devices from the network
+    question: How do I deactivate devices from the network?
+  phrasing_ops: 3
   slug: verizon-devices-api
 - baseURL: https://thingspace.verizon.com/api/m2m/v2
   baseurl_source: declared
   description: Session management and authentication
   name: Verizon Session API
+  phrasing_intents:
+  - id: loginSession
+    intent: Log in to ThingSpace and get an access token
+    question: How do I get an access token for the ThingSpace API?
+  phrasing_ops: 1
   slug: verizon-session-api
 - baseURL: https://thingspace.verizon.com/api/m2m/v2
   baseurl_source: declared
   description: SMS messaging to devices
   name: Verizon SMS API
+  phrasing_intents:
+  - id: sendSmsToDevices
+    intent: Send an SMS to one or more devices
+    question: How do I text a message to several IoT devices at once?
+  phrasing_ops: 1
   slug: verizon-sms-api
 artifact_total: 98
 asyncapis:
@@ -195,27 +241,27 @@ common:
   type: Website
   url: https://www.verizon.com
 - group: agent
-  title: ''
+  title: Verizon llms.txt
   type: LlmsText
   url: https://www.verizon.com/llms.txt
 - group: start
-  title: ''
+  title: Portal
   type: Portal
   url: https://developers.verizon.com/
 - group: operate
-  title: ''
+  title: Help - Verizon API Marketplace
   type: Support
   url: https://developers.verizon.com/#/apis/ns/documentation/help
 - group: operate
-  title: ''
+  title: FAQ - Verizon API Marketplace
   type: FAQ
   url: https://developers.verizon.com/#/apis/ns/documentation/frequently-asked-questions
 - group: start
-  title: ''
+  title: My Verizon login. Sign in to your Verizon Wireless or Fios Account
   type: Login
   url: https://secure.verizon.com/signin?goto=https://developers.verizon.com/apis/sec/v1/login
 - group: start
-  title: ''
+  title: Register a service
   type: Signup
   url: https://secure.verizon.com/account/register/start?goto=https%3A%2F%2Fdevelopers.verizon.com%2Fapis%2Fsec%2Fv1%2Flogin
 - group: commercial
@@ -236,7 +282,7 @@ common:
   url: https://raw.githubusercontent.com/api-evangelist/verizon/refs/heads/main/vocabulary/verizon-vocabulary.yaml
 - group: agent
   href: https://artifacts.apis.io/verizon/llms/verizon-llms.txt
-  title: ''
+  title: llms.txt (API Evangelist generated)
   type: LLMsTxt
   url: llms/verizon-llms.txt
 - group: build
@@ -246,22 +292,22 @@ common:
   url: packages/verizon-packages.yml
 - group: build
   href: https://artifacts.apis.io/verizon/packages/verizon-packages.yml
-  title: ''
+  title: Verizon API client libraries
   type: SDKs
   url: packages/verizon-packages.yml
 - group: agent
   href: https://artifacts.apis.io/verizon/mcp/verizon-mcp.yml
-  title: ''
+  title: ThingSpace MCP tool candidate (API Evangelist derived — Verizon operates no MCP server)
   type: X-MCPServerCandidate
   url: mcp/verizon-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/verizon/skills/_index.yml
-  title: ''
+  title: Verizon ThingSpace agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/verizon/grpc/verizon-etx-protobuf.yml
-  title: ''
+  title: Edge Transportation Exchange protobuf
   type: Protobuf
   url: grpc/verizon-etx-protobuf.yml
 - group: design
@@ -271,12 +317,12 @@ common:
   url: conformance/verizon-conformance.yml
 - group: design
   href: https://artifacts.apis.io/verizon/errors/verizon-error-codes.yml
-  title: ''
+  title: ThingSpace error-code registry
   type: ErrorCatalog
   url: errors/verizon-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/verizon/errors/verizon-problem-types.yml
-  title: ''
+  title: HTTP problem types derived from the OpenAPI
   type: ErrorCatalog
   url: errors/verizon-problem-types.yml
 - group: design
@@ -285,7 +331,7 @@ common:
   type: Lifecycle
   url: lifecycle/verizon-lifecycle.yml
 - group: operate
-  title: ''
+  title: Verizon service outage status (network services, not API-scoped)
   type: StatusPage
   url: https://www.verizon.com/support/service-outage-status/
 - group: design
@@ -295,12 +341,12 @@ common:
   url: conventions/verizon-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/verizon/changelog/verizon-changelog.yml
-  title: ''
+  title: ThingSpace What's New
   type: ChangeLog
   url: changelog/verizon-changelog.yml
 - group: start
   href: https://artifacts.apis.io/verizon/sandbox/verizon-sandbox.yml
-  title: ''
+  title: ThingSpace API Console and simulator
   type: Sandbox
   url: sandbox/verizon-sandbox.yml
 - group: design
@@ -310,54 +356,59 @@ common:
   url: data-model/verizon-data-model.yml
 - group: design
   href: https://artifacts.apis.io/verizon/asyncapi/verizon-thingspace-callbacks-webhooks.yml
-  title: ''
+  title: ThingSpace callback services
   type: Webhooks
   url: asyncapi/verizon-thingspace-callbacks-webhooks.yml
 - group: auth
-  title: ''
+  title: Report a security vulnerability
   type: Security
   url: https://www.verizon.com/solutions-and-services/report-security-vulnerability/
 - group: other
   href: https://artifacts.apis.io/verizon/overlays/verizon-accounts-api-overlay.yaml
-  title: ''
+  title: Accounts API overlay
   type: Overlay
   url: overlays/verizon-accounts-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/verizon/overlays/verizon-callbacks-api-overlay.yaml
-  title: ''
+  title: Callbacks API overlay
   type: Overlay
   url: overlays/verizon-callbacks-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/verizon/overlays/verizon-devices-api-overlay.yaml
-  title: ''
+  title: Devices API overlay
   type: Overlay
   url: overlays/verizon-devices-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/verizon/overlays/verizon-session-api-overlay.yaml
-  title: ''
+  title: Session API overlay
   type: Overlay
   url: overlays/verizon-session-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/verizon/overlays/verizon-sms-api-overlay.yaml
-  title: ''
+  title: SMS API overlay
   type: Overlay
   url: overlays/verizon-sms-api-overlay.yaml
 - group: docs
-  title: ''
+  title: ThingSpace API documentation
   type: Documentation
   url: https://thingspace.verizon.com/documentation/api-documentation.html
 - group: docs
-  title: ''
+  title: Connectivity Management API Reference
   type: APIReference
   url: https://thingspace.verizon.com/documentation/apis/connectivity-management/api-reference.html
 - group: start
-  title: ''
+  title: Introduction to the Connectivity Management API
   type: GettingStarted
   url: https://thingspace.verizon.com/documentation/apis/connectivity-management/getting-started.html
 - group: build
-  title: ''
+  title: Verizon on GitHub
   type: GitHubOrganization
   url: https://github.com/Verizon
+- group: other
+  href: https://artifacts.apis.io/verizon/privacy/verizon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/verizon-privacy-policy.yml
 created: '2024-11-19'
 description: Verizon is a leading telecommunications company providing wireless, wireline, broadband, and global enterprise services. Verizon offers developer APIs for IoT device management via ThingSpace, 5G edge computing, TM Forum service management, dynamic network bandwidth, and communications platform APIs for contact center and SMS solutions.
 examples:
@@ -545,7 +596,7 @@ overview: 'Verizon is listed with 18 APIs on the [APIs.io](https://apis.io/) net
   The Verizon catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Verizon''s developer surface includes engineering blog, authentication, developer portal, support, FAQ, signup flow, changelog, and 41 more developer resources.'
+  Verizon''s developer surface includes engineering blog, authentication, developer portal, support, FAQ, signup flow, changelog, and 42 more developer resources.'
 plans:
 - name: Verizon Plans Pricing
   plan_count: 1
@@ -566,7 +617,7 @@ press:
 - date: ''
   title: Verizon unveils AI strategy to power next-gen AI demands
   url: https://www.verizon.com/about/news/verizon-unveils-ai-strategy-power-next-gen-ai-demands
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Verizon Rate Limits
@@ -601,29 +652,46 @@ scopes:
   slug: verizon-scopes
   summary_line: 3 scopes · clientCredentials
 score:
-  band: strong
-  composite: 56.9
+  band: developing
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.39
+      facet: regulatory
+      mean: 20.4
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.91
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 73.0
+    artifact_dirs: 42
+    catalog_earned: 68.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 42.0
+    catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
-    contract_governance: 31.8
-    contract_quality: 36.3
-    developer_ergonomics: 83.9
+    access_clarity: 36.2
+    contract_governance: 18.2
+    contract_quality: 37.7
+    developer_ergonomics: 82.0
     discoverability: 78.6
-    operational_transparency: 60.5
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.9
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -639,9 +707,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 49.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -655,7 +723,7 @@ security:
 - kind: domain-security
   name: Verizon Domain Security
   slug: verizon-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Verizon Vulnerability Disclosure
   slug: verizon-vulnerability-disclosure
@@ -664,10 +732,13 @@ skill_count: 3
 skills:
 - name: Activate IoT devices on a Verizon ThingSpace account
   slug: verizon-activate-iot-devices
+  url: https://artifacts.apis.io/verizon/skills/verizon-activate-iot-devices.md
 - name: Register Verizon ThingSpace callback listeners
   slug: verizon-register-callback-listeners
+  url: https://artifacts.apis.io/verizon/skills/verizon-register-callback-listeners.md
 - name: Send SMS to Verizon ThingSpace IoT devices
   slug: verizon-send-sms-to-devices
+  url: https://artifacts.apis.io/verizon/skills/verizon-send-sms-to-devices.md
 slug: verizon
 tags:
 - Wireless

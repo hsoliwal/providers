@@ -15,37 +15,49 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 57.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Freecurrencyapi Agentic Access
+  name: Free Currency API Agentic Access
   operation_count: 4
   slug: freecurrencyapi-agentic-access
   summary_line: 4 operations
@@ -73,6 +85,11 @@ collections:
   name: Free Currency Currencies Status API
   slug: open-freecurrencyapi-status-api
 common:
+- group: other
+  href: https://artifacts.apis.io/freecurrencyapi/capabilities/freecurrencyapi-capability-edges.yml
+  title: Free Currency API Business Capability Map
+  type: CapabilityMap
+  url: capabilities/freecurrencyapi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/freecurrencyapi/agentic-access/freecurrencyapi-agentic-access.yml
   title: ''
@@ -120,6 +137,10 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/freecurrencyapi/refs/heads/main/finops/freecurrencyapi-finops.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://freecurrencyapi.com/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: Free Currency API provides real-time and historical currency exchange rate data for 150+ currencies via a simple REST API. No registration is required for basic usage, making it ideal for hobby and development projects. The API offers daily-updated current exchange rates, historical rates dating back to 1999, and multi-currency support with official SDKs for JavaScript, Python, PHP, Go, Ruby, Rust, C#, and R.
 examples:
@@ -138,7 +159,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Freecurrencyapi Finops
+  name: Free Currency API Finops
   primary_unit: ''
   service_category: ''
   slug: freecurrencyapi-finops
@@ -167,21 +188,21 @@ modified: '2026-06-13'
 name: Free Currency API
 nav: Providers
 network: true
-overview: 'Free Currency API publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Metadata API and Rates API. Tagged areas include Currency, Exchange Rates, Finance, Historical Data, and Free.
+overview: 'Free Currency API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Metadata API and Rates API. Tagged areas include Currency, Exchange Rates, Finance, Historical Data, and Free.
 
 
   The Free Currency API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Free Currency API''s developer surface includes authentication, documentation, pricing, and 8 more developer resources.'
+  Free Currency API''s developer surface includes authentication, documentation, pricing, and 10 more developer resources.'
 plans:
-- name: Freecurrencyapi Plans Pricing
+- name: Free Currency API Plans Pricing
   plan_count: 2
   slug: freecurrencyapi-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Freecurrencyapi Rate Limits
+  name: Free Currency API Rate Limits
   slug: freecurrencyapi-rate-limits
 rules:
 - authorship: generated
@@ -197,38 +218,49 @@ rules:
   slug: freecurrencyapi-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 35.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.49
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 57.4
-    developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 31.7
+    contract_quality: 68.9
+    developer_ergonomics: 27.2
+    discoverability: 73.2
+    operational_transparency: 16.7
+  previous_composite: 35.5
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 33.3
-      total: 6
+      marker_coverage: 100.0
+      total: 2
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -237,13 +269,13 @@ score:
 screenshot: https://apis.io/screenshots/freecurrencyapi/freecurrencyapi-2026-06-20T181521.png
 security:
 - kind: authentication
-  name: Freecurrencyapi Authentication
+  name: Free Currency API Authentication
   slug: freecurrencyapi-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Freecurrencyapi Domain Security
+  name: Free Currency API Domain Security
   slug: freecurrencyapi-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: freecurrencyapi
 tags:
 - Currency

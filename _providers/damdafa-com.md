@@ -17,34 +17,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 3
-  name: Damdafa Com Agentic Access
+  name: damdafa-com Agentic Access
   operation_count: 123
   slug: damdafa-com-agentic-access
   summary_line: 123 operations · 50 acting · 3 human-in-the-loop
@@ -168,8 +180,13 @@ apis:
   description: The Video API from damdafa-com — 2 operation(s) for video.
   name: damdafa-com Video API
   slug: damdafa-com-video-api
-artifact_total: 46
+artifact_total: 67
 common:
+- group: other
+  href: https://artifacts.apis.io/damdafa-com/capabilities/damdafa-com-capability-edges.yml
+  title: damdafa-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/damdafa-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/damdafa-com/agentic-access/damdafa-com-agentic-access.yml
   title: ''
@@ -240,30 +257,87 @@ json_schemas:
 - name: ActionResponse
   property_count: 9
   slug: damdafa-com-action-response
+- name: ApiKeyCreateRequest
+  property_count: 1
+  slug: damdafa-com-api-key-create-request
+- name: ApiKeyResponse
+  property_count: 6
+  slug: damdafa-com-api-key-response
+- name: AppStoreProfileCreate
+  property_count: 4
+  slug: damdafa-com-app-store-profile-create
+- name: AppStoreProfile
+  property_count: 6
+  slug: damdafa-com-app-store-profile
 - name: AuthCreateRequest
   property_count: 3
   slug: damdafa-com-auth-create-request
+- name: Body_create_project_invite_api_v1_projects__projectId__invites_post
+  property_count: 1
+  slug: damdafa-com-body-create-project-invite-api-v1-projects-project-id-invites-post
+- name: Body_submit_segmentation_api_v1_segmentation_post
+  property_count: 1
+  slug: damdafa-com-body-submit-segmentation-api-v1-segmentation-post
+- name: CoreServerDrainStatus
+  property_count: 2
+  slug: damdafa-com-core-server-drain-status
+- name: DesignStyleListResponse
+  property_count: 1
+  slug: damdafa-com-design-style-list-response
+- name: DeviceCatalog
+  property_count: 2
+  slug: damdafa-com-device-catalog
 - name: ExportJob
   property_count: 16
   slug: damdafa-com-export-job
+- name: GenerateVersionRequest
+  property_count: 10
+  slug: damdafa-com-generate-version-request
+- name: GenerateVersionResponse
+  property_count: 1
+  slug: damdafa-com-generate-version-response
 - name: GenerationCreateRequest
   property_count: 13
   slug: damdafa-com-generation-create-request
+- name: GoogleFont
+  property_count: 9
+  slug: damdafa-com-google-font
+- name: JobCancelRequest
+  property_count: 1
+  slug: damdafa-com-job-cancel-request
 - name: MockupScreen
   property_count: 23
   slug: damdafa-com-mockup-screen
+- name: ProjectCreate
+  property_count: 6
+  slug: damdafa-com-project-create
+- name: Project
+  property_count: 12
+  slug: damdafa-com-project
 - name: PurchaseRequest
   property_count: 6
   slug: damdafa-com-purchase-request
+- name: PushAppStoreRequest
+  property_count: 1
+  slug: damdafa-com-push-app-store-request
 - name: ReferralRedeemResponse
   property_count: 4
   slug: damdafa-com-referral-redeem-response
 - name: RenderJob
   property_count: 21
   slug: damdafa-com-render-job
+- name: SalesNotificationRequest
+  property_count: 3
+  slug: damdafa-com-sales-notification-request
 - name: ScreenshotGroup
   property_count: 11
   slug: damdafa-com-screenshot-group
+- name: SegmentationServiceResponseSchema
+  property_count: 3
+  slug: damdafa-com-segmentation-service-response-schema
+- name: SegmentationStartResponse
+  property_count: 2
+  slug: damdafa-com-segmentation-start-response
 - name: TelemetryRequest
   property_count: 5
   slug: damdafa-com-telemetry-request
@@ -282,6 +356,15 @@ json_schemas:
 - name: UserUpdateRequest
   property_count: 6
   slug: damdafa-com-user-update-request
+- name: VideoDocument
+  property_count: 12
+  slug: damdafa-com-video-document
+- name: VideoGenerateRequest
+  property_count: 6
+  slug: damdafa-com-video-generate-request
+- name: VideoGenerateResponse
+  property_count: 2
+  slug: damdafa-com-video-generate-response
 jsonld:
 - class_count: 120
   name: Damdafa Com Context
@@ -292,14 +375,14 @@ modified: '2026-10-29'
 name: damdafa-com
 nav: Providers
 network: true
-overview: 'damdafa-com publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, App Store Push API, Auth API, and 21 more. Tagged areas include Company, Artificial Intelligence, Application, Tools, and Developer Platform.
+overview: 'damdafa-com publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Analytics API, App Store Push API, Auth API, and 21 more. Tagged areas include Company, Artificial Intelligence, Application, Tools, and Developer Platform.
 
 
   The damdafa-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  damdafa-com''s developer surface includes engineering blog and 12 more developer resources.'
-random_paper: 10
+  damdafa-com''s developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -313,27 +396,39 @@ rules:
     info: 1
     warn: 5
   slug: damdafa-com-rules
-scopes:
-- name: Damdafa Com Scopes
-  scope_count: 0
-  slug: damdafa-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 26.2
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.31
+      facet: regulatory
+      mean: 15.1
+      score: 6.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.36
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 60.0
-    developer_ergonomics: 7.6
+    contract_quality: 67.5
+    developer_ergonomics: 8.6
     discoverability: 71.4
     operational_transparency: 0.0
   needs_work:
@@ -358,9 +453,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -368,17 +463,18 @@ score:
 screenshot: https://apis.io/screenshots/damdafa-com/damdafa-com-2026-11-03T130029.png
 security:
 - kind: authentication
-  name: Damdafa Com Authentication
+  name: damdafa-com Authentication
   slug: damdafa-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Damdafa Com Domain Security
+  name: damdafa-com Domain Security
   slug: damdafa-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: health-check
   slug: damdafa-com-health
+  url: https://artifacts.apis.io/damdafa-com/skills/damdafa-com-health.md
 slug: damdafa-com
 tags:
 - Company

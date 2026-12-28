@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-06'
+  score: 40.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,8 +65,34 @@ apis:
   baseurl_source: declared
   description: The Analytics API from Basis — 31 operation(s) for analytics.
   name: Basis Analytics API
+  phrasing_intents:
+  - id: getV1Me
+    intent: Get the authenticated user
+    question: Which user am I authenticated as?
+  - id: getV1Agency
+    intent: Get the agency details
+    question: What details are stored for my agency?
+  - id: getV1BrandsById
+    intent: Get a brand
+    question: How do I look up one brand by its ID?
+  - id: getV1Brands
+    intent: List brands
+    question: Which brands does my agency manage?
+  - id: getV1ClientsById
+    intent: Get a client
+    question: How do I look up one client by its ID?
+  - id: getV1Clients
+    intent: List clients
+    question: Which clients does my agency represent?
+  - id: getV1VendorsById
+    intent: Get a vendor
+    question: How do I look up one vendor by its ID?
+  - id: getV1Vendors
+    intent: List vendors
+    question: Which vendors sell products or services for payment?
+  phrasing_ops: 31
   slug: basis-analytics-api
-artifact_total: 32
+artifact_total: 31
 collections:
 - collection_type: open
   name: Basis Platform Analytics API
@@ -141,7 +179,7 @@ common:
   url: conformance/basis-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/basis/conformance/basis-conformance.yml
-  title: ''
+  title: EU-U.S. Data Privacy Framework, IAB member, DAA AdChoices participant
   type: Compliance
   url: conformance/basis-conformance.yml
 - group: design
@@ -156,12 +194,12 @@ common:
   url: sandbox/basis-sandbox.yml
 - group: agent
   href: https://artifacts.apis.io/basis/well-known/basis-well-known.yml
-  title: ''
+  title: OIDC discovery + RFC 8414 metadata served at auth.basis.net
   type: WellKnown
   url: well-known/basis-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/basis/mcp/basis-mcp.yml
-  title: ''
+  title: Candidate tool surface derived from the Basis OpenAPI — Basis operates no MCP server
   type: X-MCPServerCandidate
   url: mcp/basis-mcp.yml
 - group: agent
@@ -176,7 +214,7 @@ common:
   url: skills/_index.yml
 - group: build
   href: https://artifacts.apis.io/basis/packages/basis-packages.yml
-  title: ''
+  title: No first-party SDK published in any registry
   type: Packages
   url: packages/basis-packages.yml
 - group: design
@@ -196,6 +234,11 @@ common:
   title: ''
   type: Support
   url: https://basis.com/connect
+- group: other
+  href: https://artifacts.apis.io/basis/privacy/basis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/basis-privacy-policy.yml
 created: '2026-06-13'
 description: Basis is an advertising automation platform providing REST APIs for programmatic DSP campaign management, audience targeting, publisher management, reporting, and omnichannel media buying automation across display, video, audio, native, connected TV, and site-direct channels.
 examples:
@@ -279,12 +322,12 @@ overview: 'Basis publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Basis catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Basis'' developer surface includes authentication, documentation, engineering blog, pricing, sandbox, signup flow, support, and 22 more developer resources.'
+  Basis'' developer surface includes authentication, documentation, engineering blog, pricing, sandbox, signup flow, support, and 23 more developer resources.'
 plans:
 - name: Basis Plans Pricing
   plan_count: 1
   slug: basis-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Basis Rate Limits
@@ -301,30 +344,36 @@ rules:
     info: 1
     warn: 4
   slug: basis-jsonschema-spectral-rules
-scopes:
-- name: Basis Scopes
-  scope_count: 0
-  slug: basis-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 54.1
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    base: 50.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.08
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 78.2
     catalog_earned_first_party: 20.0
     catalog_gap: 36.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 41.7
-    contract_quality: 65.6
-    developer_ergonomics: 44.6
+    contract_quality: 71.4
+    developer_ergonomics: 43.6
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 52.7
+    operational_transparency: 28.6
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -340,9 +389,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -362,10 +411,13 @@ skill_count: 3
 skills:
 - name: Authenticate against the Basis Platform API and make a first read
   slug: basis-authenticate-and-read
+  url: https://artifacts.apis.io/basis/skills/basis-authenticate-and-read.md
 - name: Build a campaign delivery and performance report from Basis
   slug: basis-campaign-delivery-report
+  url: https://artifacts.apis.io/basis/skills/basis-campaign-delivery-report.md
 - name: Sync the Basis account hierarchy and reference taxonomy
   slug: basis-sync-account-hierarchy
+  url: https://artifacts.apis.io/basis/skills/basis-sync-account-hierarchy.md
 slug: basis
 tags:
 - Programmatic Advertising

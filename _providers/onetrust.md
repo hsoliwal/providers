@@ -22,34 +22,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.3
-  scored_at: '2026-11-06'
+  score: 52.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 349
   human_in_the_loop: 24
-  name: Onetrust Agentic Access
+  name: OneTrust Agentic Access
   operation_count: 631
   slug: onetrust-agentic-access
   summary_line: 631 operations · 349 acting · 24 human-in-the-loop
@@ -2712,7 +2724,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/onetrust/capabilities/onetrust-capability-edges.yml
-  title: ''
+  title: OneTrust Business Capability Map
   type: CapabilityMap
   url: capabilities/onetrust-capability-edges.yml
 - group: other
@@ -2948,6 +2960,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/onetrust
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.onetrust.com/integrations/
 - group: operate
   title: ''
   type: StatusPage
@@ -3097,12 +3113,46 @@ common:
   title: ''
   type: DomainSecurity
   url: security/onetrust-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/onetrust/terms/onetrust-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onetrust-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onetrust/privacy/onetrust-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onetrust-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onetrust/compliance/onetrust-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onetrust-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/onetrust/eligibility/onetrust-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onetrust-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/onetrust/ai-preferences/onetrust-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/onetrust-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/onetrust/data-license/onetrust-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/onetrust-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/onetrust-oss/ai-guard-sdk
 created: '2026-05-08'
 description: OneTrust is an enterprise trust, privacy, and AI-governance platform. Its developer portal publishes 37 downloadable OpenAPI definitions covering roughly 631 operations across Universal Consent & Preference Management, Cookie Consent / CMP, Consent Receipts, Data Subject Request (DSR) Automation, Assessment Automation (PIA/DPIA), Data Mapping, Data Catalog and Data Discovery, Incident Management, IT & Security Risk Management, Audit Management, Issues Management, Enterprise Policy Management, Compliance Automation, Third-Party Risk Management, ESG Program Reporting, AI Governance, and the shared platform services (Access Management, SCIM 2.0 User Provisioning, Object Manager, Inventory, Bulk Export, Documents, Integrations, Task Management, Global Activity). Every API is authorized with OAuth 2.0 client credentials against a per-tenant environment host, and the portal also serves an RFC 9727 /.well-known/api-catalog, an llms.txt, and a public remote MCP server.
 finops:
 - has_sources: true
   method: derived
-  name: Onetrust Finops
+  name: OneTrust Finops
   primary_unit: ''
   service_category: ''
   slug: onetrust-finops
@@ -3117,21 +3167,21 @@ modified: '2026-08-27'
 name: OneTrust
 nav: Providers
 network: true
-overview: 'OneTrust publishes 138 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity Log API, Applications API, Assessment Actions API, and 135 more. Tagged areas include Privacy, GRC, Compliance, Consent, and Third-Party Risk Management.
+overview: 'OneTrust publishes 37 API contracts, indexed on the [APIs.io](https://apis.io/) network as 138 APIs, including Activity Log API, Applications API, Assessment Actions API, and 135 more. Tagged areas include Privacy, GRC, Compliance, Consent, and Third-Party Risk Management.
 
 
   The OneTrust catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OneTrust''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 73 more developer resources.'
+  OneTrust''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 81 more developer resources.'
 plans:
-- name: Onetrust Plans Pricing
+- name: OneTrust Plans Pricing
   plan_count: 1
   slug: onetrust-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 12
-  name: Onetrust Rate Limits
+  name: OneTrust Rate Limits
   slug: onetrust-rate-limits
 rules:
 - authorship: generated
@@ -3147,42 +3197,59 @@ rules:
     warn: 29
   slug: onetrust-rules
 scopes:
-- name: Onetrust Scopes
+- name: OneTrust Scopes
   scope_count: 51
   slug: onetrust-scopes
   summary_line: 51 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 77.1
+  composite: 78.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.07
+      facet: regulatory
+      mean: 15.1
+      score: 42.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 64.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.19
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 65.9
-    developer_ergonomics: 70.8
+    contract_quality: 66.2
+    developer_ergonomics: 69.2
     discoverability: 80.0
-    operational_transparency: 92.1
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.3
+  previous_composite: 78.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 63.0
+      callable: 50.0
       derived: 0
       marker_coverage: 0.0
-      total: 146
+      total: 138
     mcp: first-party
     skills: derived
   regulatory:
@@ -3190,9 +3257,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -3200,31 +3267,35 @@ score:
 screenshot: https://apis.io/screenshots/onetrust/onetrust-2026-06-20T190718.png
 security:
 - kind: authentication
-  name: Onetrust Authentication
+  name: OneTrust Authentication
   slug: onetrust-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Onetrust Domain Security
+  name: OneTrust Domain Security
   slug: onetrust-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Onetrust Vulnerability Disclosure
+  name: OneTrust Vulnerability Disclosure
   slug: onetrust-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Onetrust Trust Center
+  name: OneTrust Trust Center
   slug: onetrust-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 4
 skills:
 - name: onetrust-fulfill-dsr-request
   slug: onetrust-fulfill-dsr-request
+  url: https://artifacts.apis.io/onetrust/skills/onetrust-fulfill-dsr-request.md
 - name: onetrust-provision-users-scim
   slug: onetrust-provision-users-scim
+  url: https://artifacts.apis.io/onetrust/skills/onetrust-provision-users-scim.md
 - name: onetrust-record-consent
   slug: onetrust-record-consent
+  url: https://artifacts.apis.io/onetrust/skills/onetrust-record-consent.md
 - name: onetrust-scan-and-publish-cookie-consent
   slug: onetrust-scan-and-publish-cookie-consent
+  url: https://artifacts.apis.io/onetrust/skills/onetrust-scan-and-publish-cookie-consent.md
 slug: onetrust
 tags:
 - Privacy

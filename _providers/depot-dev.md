@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
-  name: Depot Dev Agentic Access
+  name: Depot Agentic Access
   operation_count: 14
   slug: depot-dev-agentic-access
   summary_line: 14 operations · 9 acting · 1 human-in-the-loop
@@ -89,7 +101,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/depot-dev/capabilities/depot-dev-capability-edges.yml
-  title: ''
+  title: Depot Business Capability Map
   type: CapabilityMap
   url: capabilities/depot-dev-capability-edges.yml
 - group: agent
@@ -142,12 +154,16 @@ common:
   title: ''
   type: Blog
   url: https://depot.dev/rss.xml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/depot/skills
 created: '2026-06-20'
 description: Depot is a fast container-image build and remote cache service. It runs Docker builds and GitHub Actions jobs on managed, single-tenant cloud compute with persistent BuildKit cache, and exposes Depot Cache as a remote cache backend for tools like Bazel, Go, Turborepo, Gradle, and sccache. Depot is programmable through a public API at api.depot.dev built on Connect (multiprotocol gRPC, gRPC-Web, and HTTP/JSON) for managing projects, tokens, and builds, plus the depot CLI.
 finops:
 - has_sources: true
   method: generated
-  name: Depot Dev Finops
+  name: Depot Finops
   primary_unit: ''
   service_category: Developer Tools and CI/CD
   slug: depot-dev-finops
@@ -158,21 +174,21 @@ modified: '2026-06-20'
 name: Depot
 nav: Providers
 network: true
-overview: 'Depot publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including BuildKitService API, BuildService API, ProjectService API, and 2 more. Tagged areas include Container Builds, Docker, BuildKit, Remote Cache, and CI/CD.
+overview: 'Depot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including BuildKitService API, BuildService API, ProjectService API, and 2 more. Tagged areas include Container Builds, Docker, Build Kit, Remote Cache, and CI/CD.
 
 
   The Depot catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Depot''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Depot''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Depot Dev Plans Pricing
+- name: Depot Plans Pricing
   plan_count: 4
   slug: depot-dev-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Depot Dev Rate Limits
+  name: Depot Rate Limits
   slug: depot-dev-rate-limits
 rules:
 - authorship: generated
@@ -189,7 +205,24 @@ rules:
   slug: depot-dev-rules
 score:
   band: thin
-  composite: 27.4
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.74
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -199,13 +232,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 44.1
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 27.4
+    contract_quality: 48.9
+    developer_ergonomics: 37.7
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 29.7
   provenance:
     agentic_access: derived
     contracts:
@@ -218,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -228,18 +261,18 @@ score:
 screenshot: https://apis.io/screenshots/depot-dev/depot-dev-2026-06-20T175928.png
 security:
 - kind: authentication
-  name: Depot Dev Authentication
+  name: Depot Authentication
   slug: depot-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Depot Dev Domain Security
+  name: Depot Domain Security
   slug: depot-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: depot-dev
 tags:
 - Container Builds
 - Docker
-- BuildKit
+- Build Kit
 - Remote Cache
 - CI/CD
 - GitHub Actions

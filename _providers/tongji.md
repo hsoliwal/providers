@@ -11,34 +11,53 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
-api_count: 7
+  score: 31.7
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 3
+  human_in_the_loop: 0
+  name: Tongji University Agentic Access
+  operation_count: 42
+  slug: tongji-agentic-access
+  summary_line: 42 operations · 3 acting
+api_count: 8
 apis:
 - description: Tongji University's own SAML 2.0 identity provider, registered into eduGAIN by CARSI, the CERNET Authentication and Resource Sharing Infrastructure — China's national research and education identity f
   name: Tongji University Shibboleth Identity Provider (CARSI / eduGAIN)
@@ -68,6 +87,7 @@ apis:
   slug: tongji-library-api
 - baseURL: https://api.tongji.edu.cn
   baseurl_source: declared
+  conformant_ops: 10
   description: Openly callable code tables (metadata dictionaries) that define the controlled vocabularies used across every other Open Platform interface.
   name: Tongji University Reference Metadata API
   slug: tongji-reference-metadata-api
@@ -76,8 +96,73 @@ apis:
   description: Patent, software-copyright, project, funding, award, publication and monograph records from the university research-management systems.
   name: Tongji University Research API
   slug: tongji-research-api
-artifact_total: 32
+artifact_total: 36
 common:
+- group: agent
+  href: https://artifacts.apis.io/tongji/agentic-access/tongji-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/tongji-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/rules/tongji-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tongji-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/rules/tongji-open-platform-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tongji-open-platform-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/vocabulary/tongji-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tongji-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tongji/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/data-model/tongji-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tongji-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/conventions/tongji-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/tongji-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/tongji/authentication/tongji-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/tongji-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/errors/tongji-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tongji-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/conformance/tongji-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tongji-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tongji/hosts/tongji-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/tongji-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tongji/integrations/tongji-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/tongji-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tongji/vendors/tongji-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/tongji-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -103,11 +188,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/tongji-open-platform-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/tongji/scopes/tongji-open-platform-scopes.yml
-  title: ''
-  type: Scopes
-  url: scopes/tongji-open-platform-scopes.yml
 - group: other
   href: https://artifacts.apis.io/tongji/identity-federation/tongji-identity-federation.yml
   title: ''
@@ -159,48 +239,48 @@ description: 'Tongji University (同济大学) is a public research university i
   anonymously callable, returning live JSON code tables; everything else is gated behind a faculty or student application-and-approval process. The university also runs its own Shibboleth SAML 2.0 identity provider, registered into eduGAIN through CARSI, China''s national research-and-education identity federation. What it does not have is a published contract: no OpenAPI, Swagger, Postman collection, sitemap, robots.txt, llms.txt or changelog is served anywhere on the platform, all documentation is Chinese-only, and there is no institutional repository, OAI-PMH endpoint, open-data portal, DataCite or Crossref membership. Every OpenAPI in this repo is API Evangelist''s derivation from Tongji''s published documentation, not a Tongji artifact.'
 examples:
 - key_count: 7
-  name: Tongji V1 Metadata Asset Campus Gate Example
+  name: Tongji University V1 Metadata Asset Campus Gate Example
   slug: tongji-v1-metadata-asset-campus-gate-example
 - key_count: 7
-  name: Tongji V1 Metadata Meeting Meeting Room Example
+  name: Tongji University V1 Metadata Meeting Meeting Room Example
   slug: tongji-v1-metadata-meeting-meeting-room-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Send User Types Example
+  name: Tongji University V1 Metadata Teacher Send User Types Example
   slug: tongji-v1-metadata-teacher-send-user-types-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Status Example
+  name: Tongji University V1 Metadata Teacher Status Example
   slug: tongji-v1-metadata-teacher-status-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Tech Job Code Example
+  name: Tongji University V1 Metadata Teacher Tech Job Code Example
   slug: tongji-v1-metadata-teacher-tech-job-code-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Tech Job Level Code Example
+  name: Tongji University V1 Metadata Teacher Tech Job Level Code Example
   slug: tongji-v1-metadata-teacher-tech-job-level-code-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Tech Level Of Workers Code Example
+  name: Tongji University V1 Metadata Teacher Tech Level Of Workers Code Example
   slug: tongji-v1-metadata-teacher-tech-level-of-workers-code-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Title Code Example
+  name: Tongji University V1 Metadata Teacher Title Code Example
   slug: tongji-v1-metadata-teacher-title-code-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Types Example
+  name: Tongji University V1 Metadata Teacher Types Example
   slug: tongji-v1-metadata-teacher-types-example
 - key_count: 7
-  name: Tongji V1 Metadata User Person Idcard Type Example
+  name: Tongji University V1 Metadata User Person Idcard Type Example
   slug: tongji-v1-metadata-user-person-idcard-type-example
 - key_count: 7
-  name: Tongji V1 Metadata User Sex Code Example
+  name: Tongji University V1 Metadata User Sex Code Example
   slug: tongji-v1-metadata-user-sex-code-example
 - key_count: 7
-  name: Tongji V2 Metadata Student Accom Building Code Example
+  name: Tongji University V2 Metadata Student Accom Building Code Example
   slug: tongji-v2-metadata-student-accom-building-code-example
 - key_count: 7
-  name: Tongji V2 Metadata Student Accom Region Code Example
+  name: Tongji University V2 Metadata Student Accom Region Code Example
   slug: tongji-v2-metadata-student-accom-region-code-example
 finops:
 - has_sources: true
   method: generated
-  name: Tongji Finops
+  name: Tongji University Finops
   primary_unit: ''
   service_category: Education
   slug: tongji-finops
@@ -226,21 +306,21 @@ modified: '2026-09-01'
 name: Tongji University
 nav: Providers
 network: true
-overview: 'Tongji University publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Services API, Assets and Procurement API, Education Data Verification API, and 5 more. Tagged areas include University, Higher Education, Education, China, and Shanghai.
+overview: 'Tongji University is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including AI Services API, Assets and Procurement API, Education Data Verification API, and 5 more. Tagged areas include University, Higher Education, Education, China, and Shanghai.
 
 
-  The Tongji University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Tongji University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tongji University''s developer surface includes documentation, API reference, authentication, support, and 13 more developer resources.'
+  Tongji University''s developer surface includes authentication, documentation, API reference, support, and 25 more developer resources.'
 plans:
-- name: Tongji Plans Pricing
+- name: Tongji University Plans Pricing
   plan_count: 2
   slug: tongji-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 3
-  name: Tongji Rate Limits
+  name: Tongji University Rate Limits
   slug: tongji-rate-limits
 rules:
 - authorship: derived
@@ -254,29 +334,53 @@ rules:
     info: 0
     warn: 0
   slug: tongji-open-platform-rules
-scopes:
-- name: Tongji Open Platform Scopes
-  scope_count: 0
-  slug: tongji-open-platform-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+- authorship: generated
+  effective_rule_count: 116
+  extends:
+  - spectral:oas
+  name: Tongji University API Rules
+  rule_count: 75
+  severity_counts:
+    error: 67
+    hint: 0
+    info: 1
+    warn: 7
+  slug: tongji-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 18.4
+      score: 13.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.46
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 75.5
+    artifact_dirs: 30
+    catalog_earned: 80.0
     catalog_earned_first_party: 25.0
-    catalog_gap: 39.5
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
-    access_clarity: 21.1
-    contract_governance: 15.2
-    contract_quality: 27.7
-    developer_ergonomics: 42.9
+    access_clarity: 17.0
+    contract_governance: 33.3
+    contract_quality: 32.0
+    developer_ergonomics: 43.6
     discoverability: 71.4
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -284,22 +388,25 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 33.3
+  previous_composite: 30.7
   provenance:
-    conformance: first-party
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
-      derived: 6
+      derived: 13
       marker_coverage: 100.0
-      total: 6
+      total: 13
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -307,13 +414,25 @@ score:
 screenshot: https://apis.io/screenshots/tongji/tongji-2026-06-20T195456.png
 security:
 - kind: authentication
-  name: Tongji Open Platform Authentication
+  name: Tongji University Authentication
+  slug: tongji-authentication
+  summary_line: 2 schemes
+- kind: authentication
+  name: Tongji University Open Platform Authentication
   slug: tongji-open-platform-authentication
   summary_line: none/oauth2/openid-connect/bearer · 4 schemes
 - kind: domain-security
-  name: Tongji Domain Security
+  name: Tongji University Domain Security
   slug: tongji-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
+skill_count: 2
+skills:
+- name: tongji-education-data-verification
+  slug: tongji-education-data-verification
+  url: https://artifacts.apis.io/tongji/skills/tongji-education-data-verification.md
+- name: tongji-submit-and-fetch-ai-task
+  slug: tongji-submit-and-fetch-ai-task
+  url: https://artifacts.apis.io/tongji/skills/tongji-submit-and-fetch-ai-task.md
 slug: tongji
 tags:
 - University

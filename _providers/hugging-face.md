@@ -8,38 +8,52 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
   - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: three_quarters
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
-    operation_distinctiveness: mostly
+    model_metadata: na
+    onboarding_descriptor: true
+    openapi_examples: partial
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 52.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -47,26 +61,13 @@ agentic_access:
   operation_count: 68
   slug: hugging-face-agentic-access
   summary_line: 68 operations · 35 acting
-api_count: 6
+api_count: 8
 apis:
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
-  description: Speech recognition, audio classification, and text-to-speech tasks
-  name: Hugging Face Audio API
-  phrasing_intents:
-  - id: automaticSpeechRecognition
-    intent: Transcribe audio with a specific Hub model
-    question: Can I send an audio clip straight to a particular speech recognition model on the Hub and get text back?
-  - id: createTranscription
-    intent: Transcribe an uploaded audio file
-    question: Is there an audio transcriptions endpoint where I upload a file and pick the model?
-  - id: createSpeech
-    intent: Turn text into spoken audio
-    question: Can I convert a paragraph of text into a spoken audio file with Hugging Face?
-  phrasing_ops: 3
-  slug: hugging-face-audio-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- description: Remote Model Context Protocol server at huggingface.co/mcp that lets MCP-compatible assistants search and explore models, datasets, Spaces and papers on the Hub and call MCP-enabled Gradio Spaces, wit
+  name: Hugging Face MCP Server
+  slug: hugging-face-mcp-server
+- baseURL: https://router.huggingface.co
+  baseurl_source: contract
   description: OpenAI-compatible chat completion endpoints
   name: Hugging Face Chat Completions API
   phrasing_intents:
@@ -88,8 +89,9 @@ apis:
     question: Can a Hugging Face model find every object in a photo and tell me where each one is?
   phrasing_ops: 2
   slug: hugging-face-computer-vision-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://datasets-server.huggingface.co
+  baseurl_source: contract
+  conformant_ops: 2
   description: Row-level data access and preview endpoints
   name: Hugging Face Data Access API
   phrasing_intents:
@@ -101,8 +103,9 @@ apis:
     question: Can I fetch rows from the middle of a dataset split by offset instead of only the beginning?
   phrasing_ops: 2
   slug: hugging-face-data-access-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://datasets-server.huggingface.co
+  baseurl_source: contract
+  conformant_ops: 2
   description: Dataset validity and structure endpoints
   name: Hugging Face Dataset Info API
   phrasing_intents:
@@ -114,27 +117,8 @@ apis:
     question: What subsets and train/test/validation splits does a dataset have?
   phrasing_ops: 2
   slug: hugging-face-dataset-info-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
-  description: Operations for managing and querying datasets on the Hub
-  name: Hugging Face Datasets API
-  phrasing_intents:
-  - id: listDatasets
-    intent: Search datasets on the Hub
-    question: Can I search the Hugging Face Hub for datasets by keyword, author or tag?
-  - id: getDataset
-    intent: Get details about one dataset
-    question: What does the Hub know about a specific dataset repository, like its card, tags and files?
-  - id: getDatasetParquet
-    intent: List a dataset's auto-converted Parquet files
-    question: Where are the Parquet conversions of a Hub dataset repository stored?
-  - id: listDatasetTags
-    intent: List dataset tags grouped by type
-    question: What task categories, languages and size categories can datasets be tagged with?
-  phrasing_ops: 4
-  slug: hugging-face-datasets-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://router.huggingface.co
+  baseurl_source: contract
   description: Text embedding endpoints
   name: Hugging Face Embeddings API
   phrasing_intents:
@@ -143,39 +127,9 @@ apis:
     question: Can I turn sentences into dense vectors for semantic search with a Hugging Face embedding model?
   phrasing_ops: 1
   slug: hugging-face-embeddings-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
-  description: Manage dedicated inference endpoints
-  name: Hugging Face Endpoints API
-  phrasing_intents:
-  - id: listEndpoints
-    intent: List Inference Endpoints in a namespace
-    question: Which Inference Endpoints are running under my account or organization?
-  - id: createEndpoint
-    intent: Deploy a new Inference Endpoint
-    question: How do I deploy a model as a dedicated Inference Endpoint on Hugging Face?
-  - id: getEndpoint
-    intent: Get an Inference Endpoint's details
-    question: What is the current status and URL of one of my Inference Endpoints?
-  - id: updateEndpoint
-    intent: Change an endpoint's model, hardware or scaling
-    question: Can I swap the model on an existing endpoint without recreating it?
-  - id: deleteEndpoint
-    intent: Permanently delete an Inference Endpoint
-    question: Can I permanently remove an endpoint and everything attached to it?
-  - id: pauseEndpoint
-    intent: Pause an endpoint to stop compute costs
-    question: Can I stop paying for an endpoint's compute but keep its configuration for later?
-  - id: resumeEndpoint
-    intent: Resume a paused endpoint
-    question: How do I bring a paused Inference Endpoint back online?
-  - id: scaleToZero
-    intent: Scale an endpoint down to zero replicas
-    question: Can I scale an endpoint to zero replicas so it wakes up again when traffic arrives?
-  phrasing_ops: 10
-  slug: hugging-face-endpoints-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://datasets-server.huggingface.co
+  baseurl_source: contract
+  conformant_ops: 2
   description: Parquet files, size, statistics, and metadata
   name: Hugging Face Files & Metadata API
   phrasing_intents:
@@ -193,8 +147,8 @@ apis:
     question: Can I get schema.org-compatible Croissant metadata describing an ML dataset?
   phrasing_ops: 4
   slug: hugging-face-files-metadata-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://router.huggingface.co
+  baseurl_source: contract
   description: Text-to-image generation
   name: Hugging Face Image Generation API
   phrasing_intents:
@@ -225,34 +179,6 @@ apis:
     question: How many tokens does a piece of text become with the model loaded on TGI?
   phrasing_ops: 5
   slug: hugging-face-info-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
-  description: Operations for managing and querying models on the Hub
-  name: Hugging Face Models API
-  phrasing_intents:
-  - id: listModels
-    intent: Search models on the Hub
-    question: Can I search the Hugging Face Hub for models by keyword, task or library?
-  - id: getModel
-    intent: Get Hub details for one model repo
-    question: What does the Hub know about a model repository, like its tags, files and downloads?
-  - id: getModelRevision
-    intent: Get a model's info at a specific revision
-    question: Can I see what a model repo looked like at a particular branch, tag or commit?
-  - id: listMetrics
-    intent: List evaluation metrics on the Hub
-    question: Which evaluation metrics are available on the Hub?
-  - id: listModelTags
-    intent: List model tags grouped by type
-    question: What pipeline tags, libraries, languages and licenses can models be tagged with?
-  - id: getV1Models
-    intent: List models offered by inference providers
-    question: Which models can I call through Hugging Face inference providers right now?
-  - id: getV1ModelsByModelId
-    intent: Get an inference provider model's info
-    question: Is a particular model available for inference through the providers router?
-  phrasing_ops: 7
-  slug: hugging-face-models-api
 - baseURL: https://api-inference.huggingface.co
   baseurl_source: declared
   description: Tasks involving multiple modalities
@@ -294,8 +220,285 @@ apis:
     question: Can a model guess the missing word where I put a [MASK] token?
   phrasing_ops: 11
   slug: hugging-face-natural-language-processing-api
+- baseURL: https://datasets-server.huggingface.co
+  baseurl_source: contract
+  conformant_ops: 2
+  description: Search and filter dataset contents
+  name: Hugging Face Search & Filter API
+  phrasing_intents:
+  - id: searchRows
+    intent: Full-text search rows in a dataset split
+    question: Can I search the text columns of a dataset split for a word or phrase?
+  - id: filterRows
+    intent: Filter split rows with a WHERE clause
+    question: Can I filter a dataset split with SQL-like conditions such as label = 1?
+  phrasing_ops: 2
+  slug: hugging-face-search-filter-api
 - baseURL: https://api-inference.huggingface.co
   baseurl_source: declared
+  description: Endpoint audit logs (PRO feature)
+  name: Hugging Face Audit Logs API
+  slug: hugging-face-audit-logs-api
+- baseURL: https://api-inference.huggingface.co
+  baseurl_source: declared
+  description: Manage IP allowlists for endpoint access control
+  name: Hugging Face CIDR Lists API
+  slug: hugging-face-cidr-lists-api
+- baseURL: https://api-inference.huggingface.co
+  baseurl_source: declared
+  description: List compute options and the geo regions they can be placed in
+  name: Hugging Face Compute API
+  slug: hugging-face-compute-api
+- baseURL: https://api-inference.huggingface.co
+  baseurl_source: declared
+  description: Manage custom domains for endpoints
+  name: Hugging Face Custom Domains API
+  slug: hugging-face-custom-domains-api
+- baseURL: https://api-inference.huggingface.co
+  baseurl_source: declared
+  description: Endpoint performance and usage metrics
+  name: Hugging Face Metrics API
+  slug: hugging-face-metrics-api
+- baseURL: https://api-inference.huggingface.co
+  baseurl_source: declared
+  description: Manage AWS PrivateLink services for private endpoint access
+  name: Hugging Face Private Services API
+  slug: hugging-face-private-services-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The following endpoints provide information about AI agents using the Hub.
+  name: Hugging Face Agents API
+  slug: hugging-face-agents-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The following endpoints get information about your currently used user based on the passed token.
+  name: Hugging Face Auth API
+  slug: hugging-face-auth-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The blogs API from Hugging Face, for blogs.
+  name: Hugging Face Blogs API
+  slug: hugging-face-blogs-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Git-free storage buckets for files, powered by Xet. Buckets provide simple file storage without git versioning.
+  name: Hugging Face Buckets API
+  slug: hugging-face-buckets-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Use Collections to group repositories from the Hub (Models, Datasets, Spaces and Papers) on a dedicated page. You can learn more about it in the Collections [guide](https://huggingface.co/docs/hub/col
+  name: Hugging Face Collections API
+  slug: hugging-face-collections-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 0
+  description: 'Container image repositories, usable with the Hugging Face container registry (`docker push` / `docker pull`). Backed by bucket storage: the file endpoints mirror the bucket ones. Also includes the re'
+  name: Hugging Face Containers API
+  slug: hugging-face-containers-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The following endpoints manage discussions.
+  name: Hugging Face Discussions API
+  slug: hugging-face-discussions-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The following endpoints are for interacting with the Hub's documentation.
+  name: Hugging Face Docs API
+  slug: hugging-face-docs-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  description: Manage inference endpoints.
+  name: Hugging Face Inference Endpoints API
+  slug: hugging-face-inference-endpoints-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  description: Run inference from one of our inference providers.
+  name: Hugging Face Inference Providers API
+  slug: hugging-face-inference-providers-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The following endpoints manage jobs.
+  name: Hugging Face Jobs API
+  slug: hugging-face-jobs-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Get information from all kernels on the Hub.
+  name: Hugging Face Kernels API
+  slug: hugging-face-kernels-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The following endpoints fetch Hub notifications.
+  name: Hugging Face Notifications API
+  slug: hugging-face-notifications-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  description: The following endpoints are for use with OAuth.
+  name: Hugging Face OAuth API
+  slug: hugging-face-oauth-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 2
+  description: The following endpoints let you interact with Hub Organizations and their members.
+  name: Hugging Face Orgs API
+  slug: hugging-face-orgs-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 2
+  description: The following endpoint gets information about papers.
+  name: Hugging Face Papers API
+  slug: hugging-face-papers-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The following endpoints help get information about models, datasets, and Spaces stored on the Hub.
+  name: Hugging Face Repo Search API
+  slug: hugging-face-repo-search-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The following endpoints manage resource groups. Resource groups are a Team or Enterprise feature.
+  name: Hugging Face Resource Groups API
+  slug: hugging-face-resource-groups-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  description: 'Use the SCIM API to control and manage your hub Enterprise organization manage members'' access. ## Authentication - Must be organization owner - Use Access token with write permission on organization '
+  name: Hugging Face SCIM API
+  slug: hugging-face-scim-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  description: The following endpoints manage service accounts and their tokens.
+  name: Hugging Face Service Accounts API
+  slug: hugging-face-service-accounts-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  description: Get information from SQL Console embeds from a dataset.
+  name: Hugging Face Sql Console API
+  slug: hugging-face-sql-console-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  description: The tokens API from Hugging Face, for tokens.
+  name: Hugging Face Tokens API
+  slug: hugging-face-tokens-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  description: 'The following endpoints manage VPS: long-lived instances owned by a user or an organization.'
+  name: Hugging Face Vps API
+  slug: hugging-face-vps-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The following endpoints are for use with webhooks.
+  name: Hugging Face Webhooks API
+  slug: hugging-face-webhooks-api
+- baseURL: https://api-inference.huggingface.co
+  baseurl_source: declared
+  description: Speech recognition, audio classification, and text-to-speech tasks
+  name: Hugging Face Audio API
+  phrasing_intents:
+  - id: automaticSpeechRecognition
+    intent: Transcribe audio with a specific Hub model
+    question: Can I send an audio clip straight to a particular speech recognition model on the Hub and get text back?
+  - id: createTranscription
+    intent: Transcribe an uploaded audio file
+    question: Is there an audio transcriptions endpoint where I upload a file and pick the model?
+  - id: createSpeech
+    intent: Turn text into spoken audio
+    question: Can I convert a paragraph of text into a spoken audio file with Hugging Face?
+  phrasing_ops: 3
+  slug: hugging-face-audio-api
+- baseURL: https://huggingface.co/api
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Operations for managing and querying datasets on the Hub
+  name: Hugging Face Datasets API
+  phrasing_intents:
+  - id: listDatasets
+    intent: Search datasets on the Hub
+    question: Can I search the Hugging Face Hub for datasets by keyword, author or tag?
+  - id: getDataset
+    intent: Get details about one dataset
+    question: What does the Hub know about a specific dataset repository, like its card, tags and files?
+  - id: getDatasetParquet
+    intent: List a dataset's auto-converted Parquet files
+    question: Where are the Parquet conversions of a Hub dataset repository stored?
+  - id: listDatasetTags
+    intent: List dataset tags grouped by type
+    question: What task categories, languages and size categories can datasets be tagged with?
+  phrasing_ops: 4
+  slug: hugging-face-datasets-api
+- baseURL: https://huggingface.co/mcp
+  baseurl_source: declared
+  description: Manage dedicated inference endpoints
+  name: Hugging Face Endpoints API
+  phrasing_intents:
+  - id: listEndpoints
+    intent: List Inference Endpoints in a namespace
+    question: Which Inference Endpoints are running under my account or organization?
+  - id: createEndpoint
+    intent: Deploy a new Inference Endpoint
+    question: How do I deploy a model as a dedicated Inference Endpoint on Hugging Face?
+  - id: getEndpoint
+    intent: Get an Inference Endpoint's details
+    question: What is the current status and URL of one of my Inference Endpoints?
+  - id: updateEndpoint
+    intent: Change an endpoint's model, hardware or scaling
+    question: Can I swap the model on an existing endpoint without recreating it?
+  - id: deleteEndpoint
+    intent: Permanently delete an Inference Endpoint
+    question: Can I permanently remove an endpoint and everything attached to it?
+  - id: pauseEndpoint
+    intent: Pause an endpoint to stop compute costs
+    question: Can I stop paying for an endpoint's compute but keep its configuration for later?
+  - id: resumeEndpoint
+    intent: Resume a paused endpoint
+    question: How do I bring a paused Inference Endpoint back online?
+  - id: scaleToZero
+    intent: Scale an endpoint down to zero replicas
+    question: Can I scale an endpoint to zero replicas so it wakes up again when traffic arrives?
+  phrasing_ops: 10
+  slug: hugging-face-endpoints-api
+- baseURL: https://huggingface.co
+  baseurl_source: declared
+  conformant_ops: 3
+  description: Operations for managing and querying models on the Hub
+  name: Hugging Face Models API
+  phrasing_intents:
+  - id: listModels
+    intent: Search models on the Hub
+    question: Can I search the Hugging Face Hub for models by keyword, task or library?
+  - id: getModel
+    intent: Get Hub details for one model repo
+    question: What does the Hub know about a model repository, like its tags, files and downloads?
+  - id: getModelRevision
+    intent: Get a model's info at a specific revision
+    question: Can I see what a model repo looked like at a particular branch, tag or commit?
+  - id: listMetrics
+    intent: List evaluation metrics on the Hub
+    question: Which evaluation metrics are available on the Hub?
+  - id: listModelTags
+    intent: List model tags grouped by type
+    question: What pipeline tags, libraries, languages and licenses can models be tagged with?
+  - id: listModels
+    intent: List models offered by inference providers
+    question: Which models can I call through Hugging Face inference providers right now?
+  - id: getModel
+    intent: Get an inference provider model's info
+    question: Is a particular model available for inference through the providers router?
+  phrasing_ops: 7
+  slug: hugging-face-models-api
+- baseURL: https://huggingface.co/mcp
+  baseurl_source: declared
+  conformant_ops: 1
   description: Available cloud providers and hardware
   name: Hugging Face Providers API
   phrasing_intents:
@@ -304,7 +507,7 @@ apis:
     question: Which cloud providers and regions can I deploy Inference Endpoints to?
   phrasing_ops: 1
   slug: hugging-face-providers-api
-- baseURL: https://api-inference.huggingface.co
+- baseURL: https://huggingface.co
   baseurl_source: declared
   description: General repository management operations
   name: Hugging Face Repos API
@@ -320,21 +523,9 @@ apis:
     question: Can I switch an existing repository from public to private?
   phrasing_ops: 3
   slug: hugging-face-repos-api
-- baseURL: https://api-inference.huggingface.co
+- baseURL: https://huggingface.co
   baseurl_source: declared
-  description: Search and filter dataset contents
-  name: Hugging Face Search & Filter API
-  phrasing_intents:
-  - id: searchRows
-    intent: Full-text search rows in a dataset split
-    question: Can I search the text columns of a dataset split for a word or phrase?
-  - id: filterRows
-    intent: Filter split rows with a WHERE clause
-    question: Can I filter a dataset split with SQL-like conditions such as label = 1?
-  phrasing_ops: 2
-  slug: hugging-face-search-filter-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+  conformant_ops: 7
   description: Operations for managing and querying Spaces on the Hub
   name: Hugging Face Spaces API
   phrasing_intents:
@@ -346,7 +537,7 @@ apis:
     question: What SDK, hardware and files does a specific Space use?
   phrasing_ops: 2
   slug: hugging-face-spaces-api
-- baseURL: https://api-inference.huggingface.co
+- baseURL: https://router.huggingface.co
   baseurl_source: declared
   description: Text generation endpoints
   name: Hugging Face Text Generation API
@@ -362,8 +553,9 @@ apis:
     question: Can I receive tokens incrementally over server-sent events while TGI generates?
   phrasing_ops: 3
   slug: hugging-face-text-generation-api
-- baseURL: https://api-inference.huggingface.co
+- baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 4
   description: User account and organization management
   name: Hugging Face Users API
   phrasing_intents:
@@ -372,6 +564,15 @@ apis:
     question: Which Hugging Face account and organizations does my access token belong to?
   phrasing_ops: 1
   slug: hugging-face-users-api
+- description: Open-source Python library that provides pretrained models, tokenizers, and pipelines for inference and fine-tuning across NLP, vision, audio, and multimodal tasks. The high-level pipeline API gives d
+  name: Hugging Face Transformers Library
+  slug: transformers-library
+- description: API for deploying and managing machine learning applications and demos using Gradio, Streamlit, or Docker on Hugging Face Spaces.
+  name: Hugging Face Spaces API
+  slug: spaces-api
+- description: High-performance inference server for large language models with continuous batching, token streaming, tensor parallelism, and OpenAI-compatible chat completions endpoints.
+  name: Text Generation Inference (TGI)
+  slug: text-generation-inference
 arazzos:
 - description: Discover an available router model, confirm it exists, then run an OpenAI-compatible chat completion.
   name: Hugging Face Chat Completion with Model Discovery
@@ -415,7 +616,7 @@ arazzos:
 - description: Read an endpoint's current state, then pause it if running or resume it if paused.
   name: Hugging Face Toggle Inference Endpoint State
   slug: hugging-face-toggle-endpoint-state-workflow
-artifact_total: 456
+artifact_total: 557
 collections:
 - collection_type: postman
   name: Hugging Face Dataset Viewer API
@@ -517,6 +718,131 @@ collections:
   name: Hugging Face Dataset Viewer Audio Users API
   slug: open-hugging-face-users-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/hugging-face/llms/hugging-face-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hugging-face-llms.txt
+- group: build
+  href: https://artifacts.apis.io/hugging-face/cli/hugging-face-cli.yml
+  title: ''
+  type: CLI
+  url: cli/hugging-face-cli.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face/conventions/hugging-face-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/hugging-face-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/hugging-face/scopes/hugging-face-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/hugging-face-scopes.yml
+- group: operate
+  href: https://artifacts.apis.io/hugging-face/lifecycle/hugging-face-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/hugging-face-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face/lifecycle/hugging-face-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/hugging-face-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face/rules/hugging-face-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hugging-face-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face/rules/hugging-face-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hugging-face-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face/rules/hugging-face-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hugging-face-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face/json-ld/hugging-face-text-generation-inference-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hugging-face-text-generation-inference-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hugging-face/json-ld/hugging-face-inference-providers-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hugging-face-inference-providers-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hugging-face/json-ld/hugging-face-inference-endpoints-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hugging-face-inference-endpoints-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hugging-face/json-ld/hugging-face-inference-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hugging-face-inference-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hugging-face/json-ld/hugging-face-hub-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hugging-face-hub-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hugging-face/json-ld/hugging-face-dataset-viewer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hugging-face-dataset-viewer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hugging-face/vocabulary/hugging-face-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hugging-face-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/hugging-face/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face/data-model/hugging-face-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hugging-face-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face/errors/hugging-face-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hugging-face-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face/conformance/hugging-face-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hugging-face-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/hugging-face/overlays/hugging-face-audio-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/hugging-face-audio-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/hugging-face/hosts/hugging-face-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hugging-face-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hugging-face/integrations/hugging-face-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hugging-face-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hugging-face/vendors/hugging-face-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hugging-face-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/hugging-face/packages/hugging-face-packages.yml
+  title: ''
+  type: Packages
+  url: packages/hugging-face-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/hugging-face/finops/hugging-face-finops.yml
   title: ''
@@ -537,8 +863,24 @@ common:
   type: Website
   url: https://huggingface.co
 - group: other
-  href: https://artifacts.apis.io/hugging-face/capabilities/hugging-face-capability-edges.yml
   title: ''
+  type: DataSubjectRequest
+  url: https://huggingface.co/privacy
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://huggingface.co/docs/hub/storage-regions
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://huggingface.co/privacy
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://huggingface.co/content-policy
+- group: other
+  href: https://artifacts.apis.io/hugging-face/capabilities/hugging-face-capability-edges.yml
+  title: Hugging Face Business Capability Map
   type: CapabilityMap
   url: capabilities/hugging-face-capability-edges.yml
 - group: operate
@@ -562,7 +904,7 @@ common:
   type: ContributionGuide
   url: https://github.com/huggingface/dataset-viewer/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/huggingface/dataset-viewer/blob/main/LICENSE
 - group: agent
@@ -591,72 +933,72 @@ common:
   url: https://www.postman.com/kinlaneapi/hugging-face/overview
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-chat-completion-with-model-discovery-workflow.yml
-  title: ''
+  title: Hugging Face Chat Completion with Model Discovery
   type: Arazzo
   url: arazzo/hugging-face-chat-completion-with-model-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-create-repo-and-configure-workflow.yml
-  title: ''
+  title: Hugging Face Create Repository and Configure
   type: Arazzo
   url: arazzo/hugging-face-create-repo-and-configure-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-dataset-filter-rows-workflow.yml
-  title: ''
+  title: Hugging Face Dataset Filter Rows
   type: Arazzo
   url: arazzo/hugging-face-dataset-filter-rows-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-dataset-search-and-statistics-workflow.yml
-  title: ''
+  title: Hugging Face Dataset Search and Statistics
   type: Arazzo
   url: arazzo/hugging-face-dataset-search-and-statistics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-dataset-size-and-parquet-workflow.yml
-  title: ''
+  title: Hugging Face Dataset Size and Parquet Files
   type: Arazzo
   url: arazzo/hugging-face-dataset-size-and-parquet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-dataset-validate-and-preview-workflow.yml
-  title: ''
+  title: Hugging Face Dataset Validate and Preview
   type: Arazzo
   url: arazzo/hugging-face-dataset-validate-and-preview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-deploy-inference-endpoint-workflow.yml
-  title: ''
+  title: Hugging Face Deploy Inference Endpoint and Wait
   type: Arazzo
   url: arazzo/hugging-face-deploy-inference-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-discover-space-workflow.yml
-  title: ''
+  title: Hugging Face Discover a Space
   type: Arazzo
   url: arazzo/hugging-face-discover-space-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-embeddings-pair-workflow.yml
-  title: ''
+  title: Hugging Face Embeddings Pair
   type: Arazzo
   url: arazzo/hugging-face-embeddings-pair-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-grounded-text-generation-workflow.yml
-  title: ''
+  title: Hugging Face Grounded Text Generation
   type: Arazzo
   url: arazzo/hugging-face-grounded-text-generation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-search-and-inspect-model-workflow.yml
-  title: ''
+  title: Hugging Face Search and Inspect a Model
   type: Arazzo
   url: arazzo/hugging-face-search-and-inspect-model-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-summarize-then-translate-workflow.yml
-  title: ''
+  title: Hugging Face Summarize Then Translate
   type: Arazzo
   url: arazzo/hugging-face-summarize-then-translate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-tgi-inspect-and-generate-workflow.yml
-  title: ''
+  title: Hugging Face TGI Inspect and Generate
   type: Arazzo
   url: arazzo/hugging-face-tgi-inspect-and-generate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hugging-face/arazzo/hugging-face-toggle-endpoint-state-workflow.yml
-  title: ''
+  title: Hugging Face Toggle Inference Endpoint State
   type: Arazzo
   url: arazzo/hugging-face-toggle-endpoint-state-workflow.yml
 - group: start
@@ -675,6 +1017,10 @@ common:
   title: ''
   type: Pricing
   url: https://huggingface.co/pricing
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://huggingface.co/docs/hub/api
 - group: company
   title: ''
   type: Blog
@@ -773,12 +1119,20 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/hugging-face-context.jsonld
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://huggingface.co/integrations
+- group: agent
+  title: MCP Server
   type: MCPServer
+  url: https://huggingface.co/mcp
+- group: build
+  title: MCP Server Source
+  type: SourceCode
   url: https://github.com/huggingface/hf-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/huggingface/skills
 - group: other
@@ -786,8 +1140,146 @@ common:
   title: ''
   type: AICatalog
   url: ai-catalog/hugging-face-ai-catalog.yml
+- group: commercial
+  href: https://artifacts.apis.io/hugging-face/terms/hugging-face-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hugging-face-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hugging-face/privacy/hugging-face-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hugging-face-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hugging-face/eligibility/hugging-face-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hugging-face-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hugging-face/ai-preferences/hugging-face-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hugging-face-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hugging-face/data-license/hugging-face-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hugging-face-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/upskill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/physics-intern-v0
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/agentcap
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/research-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/physics-intern-claude-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/physics-intern-codex-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/peft
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/chat-ui
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/optimum-intel
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/paperswithcode
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/ai-deadlines
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/pwc-cli
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/context-course
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/physics-intern
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/s2-cli
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/dell-ai
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/mlclaw
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/swarmlab
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/huggingface/funes-integrations
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://huggingface.co/.well-known/agent-skills/index.json
+- group: other
+  title: API Catalog (RFC 9727, live 2026-12-21)
+  type: APICatalog
+  url: https://huggingface.co/.well-known/api-catalog
+- group: other
+  href: https://artifacts.apis.io/hugging-face/well-known/hugging-face-api-catalog.json
+  title: API Catalog (snapshot 2026-12-21)
+  type: APICatalog
+  url: well-known/hugging-face-api-catalog.json
+- group: design
+  href: https://artifacts.apis.io/hugging-face/well-known/hugging-face-oauth-authorization-server.json
+  title: OAuth Authorization Server Metadata (snapshot 2026-12-21)
+  type: OAuthAuthorizationServerMetadata
+  url: well-known/hugging-face-oauth-authorization-server.json
+- group: start
+  href: https://artifacts.apis.io/hugging-face/well-known/hugging-face-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-21)
+  type: APIOnboarding
+  url: well-known/hugging-face-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 35 operations, 2026-12-21)
+  type: Certification
+  url: https://artifacts.apis.io/hugging-face/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face/json-ld/hugging-face-agent-onboarding-howto.jsonld
+  title: 'HowTo: generate an image with Hugging Face as an AI agent'
+  type: JSONLD
+  url: json-ld/hugging-face-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/hugging-face/json-ld/hugging-face-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Hugging Face'
+  type: JSONLD
+  url: json-ld/hugging-face-agent-onboarding-faq.jsonld
 created: '2024'
-description: The AI community building the future with open-source machine learning models, datasets, and applications.
+description: Hugging Face operates a platform where the machine‑learning community can create, host, and collaborate on models, datasets, and applications. It offers free public hosting and paid compute, storage, and enterprise solutions—including inference endpoints, GPU resources, and access controls—for teams and organizations building AI.
 examples:
 - key_count: 6
   name: Hugging Face Automaticspeechrecognition Example
@@ -1218,7 +1710,33 @@ finops:
   slug: hugging-face-finops
   template: false
 image: https://huggingface.co/front/assets/huggingface_logo.svg
+integrations:
+- description: Deploy inference endpoints on AWS with SageMaker integration and GPU instances.
+  name: AWS
+- description: Route inference to Google Cloud TPUs and GPUs through the providers API.
+  name: Google Cloud
+- description: Deploy models on Azure infrastructure with managed endpoint support.
+  name: Azure
+- description: Use Hugging Face models as LangChain LLM and embedding providers.
+  name: LangChain
+- description: Build interactive ML demos with Gradio and deploy as Hugging Face Spaces.
+  name: Gradio
 json_schemas:
+- name: AllGraphs
+  property_count: 15
+  slug: hugging-face-all-graphs
+- name: AuditLogs
+  property_count: 3
+  slug: hugging-face-audit-logs
+- name: ChatCompletionRequest
+  property_count: 18
+  slug: hugging-face-chat-completion-request
+- name: ChatCompletionResponse
+  property_count: 7
+  slug: hugging-face-chat-completion-response
+- name: ChatCompletionStreamResponse
+  property_count: 7
+  slug: hugging-face-chat-completion-stream-response
 - name: ChatCompletionRequest
   property_count: 18
   slug: hugging-face-chatcompletionrequest
@@ -1228,9 +1746,27 @@ json_schemas:
 - name: ChatCompletionStreamResponse
   property_count: 7
   slug: hugging-face-chatcompletionstreamresponse
+- name: CidrListList
+  property_count: 1
+  slug: hugging-face-cidr-list-list
+- name: CidrListSpec
+  property_count: 3
+  slug: hugging-face-cidr-list-spec
+- name: ClassificationResult
+  property_count: 2
+  slug: hugging-face-classification-result
 - name: ClassificationResult
   property_count: 2
   slug: hugging-face-classificationresult
+- name: CompletionRequest
+  property_count: 8
+  slug: hugging-face-completion-request
+- name: CompletionResponse
+  property_count: 6
+  slug: hugging-face-completion-response
+- name: CompletionStreamResponse
+  property_count: 5
+  slug: hugging-face-completion-stream-response
 - name: CompletionRequest
   property_count: 8
   slug: hugging-face-completionrequest
@@ -1240,15 +1776,30 @@ json_schemas:
 - name: CompletionStreamResponse
   property_count: 5
   slug: hugging-face-completionstreamresponse
+- name: ComputeList
+  property_count: 2
+  slug: hugging-face-compute-list
+- name: CreateEndpointRequest
+  property_count: 5
+  slug: hugging-face-create-endpoint-request
+- name: CreateRepoRequest
+  property_count: 5
+  slug: hugging-face-create-repo-request
 - name: CreateEndpointRequest
   property_count: 5
   slug: hugging-face-createendpointrequest
 - name: CreateRepoRequest
   property_count: 5
   slug: hugging-face-createreporequest
+- name: DatasetInfo
+  property_count: 15
+  slug: hugging-face-dataset-info
 - name: Hugging Face Dataset
   property_count: 16
   slug: hugging-face-dataset
+- name: DatasetSummary
+  property_count: 13
+  slug: hugging-face-dataset-summary
 - name: Error
   property_count: 4
   slug: hugging-face-dataset-viewer-error
@@ -1279,12 +1830,33 @@ json_schemas:
 - name: DatasetSummary
   property_count: 13
   slug: hugging-face-datasetsummary
+- name: DomainSpec
+  property_count: 1
+  slug: hugging-face-domain-spec
+- name: DomainWithStatusList
+  property_count: 1
+  slug: hugging-face-domain-with-status-list
+- name: DomainWithStatus
+  property_count: 3
+  slug: hugging-face-domain-with-status
+- name: EmbeddingRequest
+  property_count: 3
+  slug: hugging-face-embedding-request
+- name: EmbeddingResponse
+  property_count: 4
+  slug: hugging-face-embedding-response
 - name: EmbeddingRequest
   property_count: 3
   slug: hugging-face-embeddingrequest
 - name: EmbeddingResponse
   property_count: 4
   slug: hugging-face-embeddingresponse
+- name: Empty
+  property_count: 0
+  slug: hugging-face-empty
+- name: EndpointMetrics
+  property_count: 4
+  slug: hugging-face-endpoint-metrics
 - name: Endpoint
   property_count: 8
   slug: hugging-face-endpoint
@@ -1300,6 +1872,9 @@ json_schemas:
 - name: FeatureExtractionRequest
   property_count: 1
   slug: hugging-face-featureextractionrequest
+- name: FillMaskResponse
+  property_count: 4
+  slug: hugging-face-fill-mask-response
 - name: FillMaskRequest
   property_count: 1
   slug: hugging-face-fillmaskrequest
@@ -1308,10 +1883,28 @@ json_schemas:
   slug: hugging-face-fillmaskresponse
 - name: GenerateRequest
   property_count: 2
+  slug: hugging-face-generate-request
+- name: GenerateResponse
+  property_count: 2
+  slug: hugging-face-generate-response
+- name: GenerateRequest
+  property_count: 2
   slug: hugging-face-generaterequest
 - name: GenerateResponse
   property_count: 2
   slug: hugging-face-generateresponse
+- name: GraphHardwareCpu
+  property_count: 5
+  slug: hugging-face-graph-hardware-cpu
+- name: GraphHardwareGpu
+  property_count: 5
+  slug: hugging-face-graph-hardware-gpu
+- name: GraphInferenceRequests
+  property_count: 5
+  slug: hugging-face-graph-inference-requests
+- name: GraphReplicasStatus
+  property_count: 5
+  slug: hugging-face-graph-replicas-status
 - name: CreateRepoRequest
   property_count: 5
   slug: hugging-face-hub-create-repo-request
@@ -1342,6 +1935,12 @@ json_schemas:
 - name: UserInfo
   property_count: 11
   slug: hugging-face-hub-user-info
+- name: ImageGenerationRequest
+  property_count: 8
+  slug: hugging-face-image-generation-request
+- name: ImageGenerationResponse
+  property_count: 2
+  slug: hugging-face-image-generation-response
 - name: ImageGenerationRequest
   property_count: 8
   slug: hugging-face-imagegenerationrequest
@@ -1438,6 +2037,9 @@ json_schemas:
 - name: QuestionAnsweringResponse
   property_count: 4
   slug: hugging-face-inference-question-answering-response
+- name: InferenceRequest
+  property_count: 3
+  slug: hugging-face-inference-request
 - name: SentenceSimilarityRequest
   property_count: 1
   slug: hugging-face-inference-sentence-similarity-request
@@ -1483,9 +2085,18 @@ json_schemas:
 - name: Info
   property_count: 18
   slug: hugging-face-info
+- name: MetricsParams
+  property_count: 3
+  slug: hugging-face-metrics-params
+- name: ModelInfo
+  property_count: 21
+  slug: hugging-face-model-info
 - name: Hugging Face Model
   property_count: 23
   slug: hugging-face-model
+- name: ModelSummary
+  property_count: 15
+  slug: hugging-face-model-summary
 - name: ModelInfo
   property_count: 6
   slug: hugging-face-modelinfo
@@ -1497,25 +2108,52 @@ json_schemas:
   slug: hugging-face-modelsummary
 - name: ObjectDetectionResult
   property_count: 3
+  slug: hugging-face-object-detection-result
+- name: ObjectDetectionResult
+  property_count: 3
   slug: hugging-face-objectdetectionresult
 - name: ParquetResponse
   property_count: 2
+  slug: hugging-face-parquet-response
+- name: ParquetResponse
+  property_count: 2
   slug: hugging-face-parquetresponse
+- name: PrivateServiceWithStatusList
+  property_count: 1
+  slug: hugging-face-private-service-with-status-list
 - name: Provider
   property_count: 4
   slug: hugging-face-provider
+- name: QuestionAnsweringRequest
+  property_count: 1
+  slug: hugging-face-question-answering-request
+- name: QuestionAnsweringResponse
+  property_count: 4
+  slug: hugging-face-question-answering-response
 - name: QuestionAnsweringRequest
   property_count: 1
   slug: hugging-face-questionansweringrequest
 - name: QuestionAnsweringResponse
   property_count: 4
   slug: hugging-face-questionansweringresponse
+- name: RepoId
+  property_count: 2
+  slug: hugging-face-repo-id
+- name: RepoUrl
+  property_count: 1
+  slug: hugging-face-repo-url
 - name: RepoUrl
   property_count: 1
   slug: hugging-face-repourl
 - name: RowsResponse
   property_count: 5
+  slug: hugging-face-rows-response
+- name: RowsResponse
+  property_count: 5
   slug: hugging-face-rowsresponse
+- name: SearchResponse
+  property_count: 5
+  slug: hugging-face-search-response
 - name: SearchResponse
   property_count: 5
   slug: hugging-face-searchresponse
@@ -1524,10 +2162,19 @@ json_schemas:
   slug: hugging-face-sentencesimilarityrequest
 - name: SizeResponse
   property_count: 2
+  slug: hugging-face-size-response
+- name: SizeResponse
+  property_count: 2
   slug: hugging-face-sizeresponse
+- name: SpaceInfo
+  property_count: 13
+  slug: hugging-face-space-info
 - name: Hugging Face Space
   property_count: 26
   slug: hugging-face-space
+- name: SpaceSummary
+  property_count: 11
+  slug: hugging-face-space-summary
 - name: SpaceInfo
   property_count: 2
   slug: hugging-face-spaceinfo
@@ -1536,13 +2183,25 @@ json_schemas:
   slug: hugging-face-spacesummary
 - name: SpeechRecognitionResponse
   property_count: 1
+  slug: hugging-face-speech-recognition-response
+- name: SpeechRecognitionResponse
+  property_count: 1
   slug: hugging-face-speechrecognitionresponse
+- name: SplitsResponse
+  property_count: 3
+  slug: hugging-face-splits-response
 - name: SplitsResponse
   property_count: 3
   slug: hugging-face-splitsresponse
 - name: StatisticsResponse
   property_count: 3
+  slug: hugging-face-statistics-response
+- name: StatisticsResponse
+  property_count: 3
   slug: hugging-face-statisticsresponse
+- name: StreamResponse
+  property_count: 3
+  slug: hugging-face-stream-response
 - name: StreamResponse
   property_count: 3
   slug: hugging-face-streamresponse
@@ -1588,6 +2247,12 @@ json_schemas:
 - name: Usage
   property_count: 3
   slug: hugging-face-text-generation-inference-usage
+- name: TextGenerationRequest
+  property_count: 3
+  slug: hugging-face-text-generation-request
+- name: TextToImageRequest
+  property_count: 2
+  slug: hugging-face-text-to-image-request
 - name: TextClassificationRequest
   property_count: 1
   slug: hugging-face-textclassificationrequest
@@ -1608,10 +2273,16 @@ json_schemas:
   slug: hugging-face-translationresponse
 - name: UpdateEndpointRequest
   property_count: 3
+  slug: hugging-face-update-endpoint-request
+- name: UpdateEndpointRequest
+  property_count: 3
   slug: hugging-face-updateendpointrequest
 - name: Usage
   property_count: 3
   slug: hugging-face-usage
+- name: UserInfo
+  property_count: 11
+  slug: hugging-face-user-info
 - name: Hugging Face User
   property_count: 12
   slug: hugging-face-user
@@ -1620,7 +2291,13 @@ json_schemas:
   slug: hugging-face-userinfo
 - name: ValidityResponse
   property_count: 5
+  slug: hugging-face-validity-response
+- name: ValidityResponse
+  property_count: 5
   slug: hugging-face-validityresponse
+- name: ZeroShotClassificationRequest
+  property_count: 2
+  slug: hugging-face-zero-shot-classification-request
 - name: ZeroShotClassificationRequest
   property_count: 2
   slug: hugging-face-zeroshotclassificationrequest
@@ -1845,6 +2522,14 @@ json_structures:
   property_count: 3
   slug: hugging-face-text-generation-inference-usage-structure
 jsonld:
+- class_count: 0
+  name: Hugging Face Agent Onboarding Faq Context
+  property_count: 0
+  slug: hugging-face-agent-onboarding-faq
+- class_count: 0
+  name: Hugging Face Agent Onboarding Howto Context
+  property_count: 0
+  slug: hugging-face-agent-onboarding-howto
 - class_count: 4
   name: Hugging Face Context
   property_count: 15
@@ -1882,21 +2567,21 @@ modified: '2026-09-16'
 name: Hugging Face
 nav: Providers
 network: true
-overview: 'Hugging Face publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Chat Completions API, Computer Vision API, and 17 more. Tagged areas include Computer Vision, Embeddings, Image Generation, LLM, and Hugging Face.
+overview: 'Hugging Face publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Chat Completions API, Computer Vision API, Data Access API, and 51 more. Tagged areas include Computer Vision, Embeddings, Image Generation, LLM, and Hugging Face.
 
 
-  The Hugging Face catalog on APIs.io includes 7 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Hugging Face catalog on APIs.io includes 9 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Hugging Face''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, changelog, and 53 more developer resources.'
+  Hugging Face''s developer surface includes CLI, authentication, developer portal, documentation, getting-started guide, pricing, API reference, and 117 more developer resources.'
 plans:
 - name: Hugging Face Plans Pricing
-  plan_count: 19
+  plan_count: 17
   slug: hugging-face-plans-pricing
 - name: Hugging Face Price Estimates
   plan_count: 0
   slug: hugging-face-price-estimates
-random_paper: 13
+random_paper: 29
 rate_limits:
 - limit_count: 19
   name: Hugging Face Rate Limits
@@ -1914,6 +2599,18 @@ rules:
     warn: 4
   slug: hugging-face-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Hugging Face API Rules
+  rule_count: 60
+  severity_counts:
+    error: 37
+    hint: 0
+    info: 7
+    warn: 16
+  slug: hugging-face-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -1925,52 +2622,88 @@ rules:
     info: 0
     warn: 9
   slug: hugging-face-spectral-rules
+scopes:
+- name: Hugging Face Scopes
+  scope_count: 19
+  slug: hugging-face-scopes
+  summary_line: 19 scopes
 score:
   band: exemplar
-  composite: 68.0
+  composite: 86.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.0
+      facet: regulatory
+      mean: 17.9
+      score: 51.2
+      weight: 0.15
+    - against: base
+      contribution: 2.67
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 73.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 86.33
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 74.5
+    artifact_dirs: 52
+    catalog_earned: 93.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 40.5
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
-    access_clarity: 77.6
-    contract_governance: 13.6
-    contract_quality: 57.6
-    developer_ergonomics: 81.4
-    discoverability: 68.3
-    operational_transparency: 68.4
+    access_clarity: 83.0
+    contract_governance: 31.8
+    contract_quality: 68.3
+    developer_ergonomics: 84.3
+    discoverability: 90.0
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 68.0
+  previous_composite: 85.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 70.0
+      callable: 74.0
       derived: 0
-      marker_coverage: 0.0
-      total: 20
+      marker_coverage: 12.0
+      total: 50
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 51.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 61.1
 screenshot: https://apis.io/screenshots/hugging-face/hugging-face-2026-06-20T182926.png
 security:
 - kind: authentication
@@ -1980,7 +2713,7 @@ security:
 - kind: domain-security
   name: Hugging Face Domain Security
   slug: hugging-face-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Hugging Face Vulnerability Disclosure
   slug: hugging-face-vulnerability-disclosure
@@ -2027,6 +2760,12 @@ tags:
 - LLM
 - Hugging Face
 - Inference
+- Artificial Intelligence
+- Deep Learning
+- Machine Learning
+- Natural Language Processing
+- Open Source
+- Transformers
 use_cases:
 - description: Rapidly prototype AI applications by running inference on pre-trained models without infrastructure setup.
   name: ML Model Prototyping

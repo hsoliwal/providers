@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -53,16 +65,46 @@ apis:
   baseurl_source: declared
   description: The Applications API from Findigs — 2 operation(s) for applications.
   name: Findigs Applications API
+  phrasing_intents:
+  - id: get_applications_applications__get
+    intent: List applications
+    question: Which applications belong to a given group?
+  - id: get_application_applications__application_id__get
+    intent: Get an application
+    question: How do I look up one application by id?
+  phrasing_ops: 2
   slug: findigs-applications-api
 - baseURL: https://api.client.findigs.com
   baseurl_source: declared
   description: The Groups API from Findigs — 2 operation(s) for groups.
   name: Findigs Groups API
+  phrasing_intents:
+  - id: get_groups_groups__get
+    intent: List client groups
+    question: Which client groups have applications with a particular status?
+  - id: get_group_groups__group_id__get
+    intent: Get a client group
+    question: What applications are in a specific client group?
+  phrasing_ops: 2
   slug: findigs-groups-api
 - baseURL: https://api.client.findigs.com
   baseurl_source: declared
   description: The Listings API from Findigs — 2 operation(s) for listings.
   name: Findigs Listings API
+  phrasing_intents:
+  - id: get_listings_listings__get
+    intent: List all listings
+    question: Which listings have been created or updated recently?
+  - id: post_listing_listings__post
+    intent: Create a listing
+    question: How do I add a new rental listing with its rent and move-in date?
+  - id: get_listing_listings__listing_id__get
+    intent: Get a listing
+    question: What rent and move-in date does a specific listing have?
+  - id: patch_listing_listings__listing_id__patch
+    intent: Update a listing
+    question: Can I raise the rent on an existing listing?
+  phrasing_ops: 4
   slug: findigs-listings-api
 artifact_total: 16
 asyncapis:
@@ -79,7 +121,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/findigs/capabilities/findigs-capability-edges.yml
-  title: ''
+  title: Findigs Business Capability Map
   type: CapabilityMap
   url: capabilities/findigs-capability-edges.yml
 - group: company
@@ -229,6 +271,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/findigs-client-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/findigs/terms/findigs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/findigs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/findigs/privacy/findigs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/findigs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/findigs/eligibility/findigs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/findigs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/findigs/ai-preferences/findigs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/findigs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/findigs/data-license/findigs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/findigs-data-license.yml
 created: '2026-08-12'
 description: Findigs is a New York City based residential real estate decisioning platform that screens rental applicants for identity, income, employment, credit, criminal history, eviction records, documents and pets, then applies automated underwriting against each operator's own written policy criteria to render a full yes/no decision on every rental application rather than handing back raw screening reports. The platform spans screening, underwriting, policy optimization and post-lease performance data, is backed by a contractual fraud guarantee, and reports a median decision time of 3.4 hours across 400K+ rental units. Findigs publishes a machine-readable Client API — an OpenAPI 3.1.0 contract served from api.client.findigs.com covering listings, applications and applicant groups, authenticated with a scoped X-API-KEY header and paired with a sandbox environment and a terse webhook event surface — though the company states the Client API is closed to new clients and existing integrators
   should contact integrations@findigs.com.
@@ -246,13 +313,13 @@ modified: '2026-09-16'
 name: Findigs
 nav: Providers
 network: true
-overview: 'Findigs publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Applications API, Groups API, and Listings API. Tagged areas include rental-screening, Tenant Screening, Resident Screening, rental-application, and Underwriting.
+overview: 'Findigs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Applications API, Groups API, and Listings API. Tagged areas include Rental Screening, Tenant Screening, Resident Screening, Rental Application, and Underwriting.
 
 
   The Findigs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Findigs'' developer surface includes documentation, API reference, engineering blog, support, pricing, authentication, sandbox, and 26 more developer resources.'
+  Findigs'' developer surface includes documentation, API reference, engineering blog, support, pricing, authentication, sandbox, and 31 more developer resources.'
 plans:
 - name: Findigs Plans Pricing
   plan_count: 0
@@ -277,9 +344,26 @@ rules:
   slug: findigs-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 16.6
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.03
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -287,13 +371,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 60.3
-    developer_ergonomics: 58.9
+    contract_quality: 62.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 48.3
+    operational_transparency: 21.4
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,9 +393,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -334,14 +418,16 @@ skill_count: 2
 skills:
 - name: Consume Findigs decision webhooks and reconcile state
   slug: findigs-consume-decision-webhooks
+  url: https://artifacts.apis.io/findigs/skills/findigs-consume-decision-webhooks.md
 - name: Publish a Findigs listing and track its applications
   slug: findigs-publish-and-track-listing
+  url: https://artifacts.apis.io/findigs/skills/findigs-publish-and-track-listing.md
 slug: findigs
 tags:
-- rental-screening
+- Rental Screening
 - Tenant Screening
 - Resident Screening
-- rental-application
+- Rental Application
 - Underwriting
 - Decisioning
 - Identity Verification

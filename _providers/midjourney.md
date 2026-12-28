@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.9
-  scored_at: '2026-11-06'
+  score: 52.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -176,7 +188,7 @@ modified: '2026-10-06'
 name: Midjourney
 nav: Providers
 network: true
-overview: 'Midjourney publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Image Analysis API, Image Generation API, Image Manipulation API, and 3 more. Tagged areas include Image Generation, Artificial Intelligence, Creative Tools, and Job.
+overview: 'Midjourney publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Image Analysis API, Image Generation API, Image Manipulation API, and 3 more. Tagged areas include Image Generation, Artificial Intelligence, Creative Tools, and Job.
 
 
   The Midjourney catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -218,7 +230,24 @@ rules:
   slug: midjourney-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 17.9
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.79
   coverage:
     artifact_dirs: 20
     catalog_earned: 47.9
@@ -228,13 +257,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 63.7
-    developer_ergonomics: 23.8
+    contract_quality: 65.5
+    developer_ergonomics: 23.3
     discoverability: 46.7
-    operational_transparency: 10.5
-  previous_composite: 30.4
+    operational_transparency: 11.9
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     contracts:
@@ -248,9 +277,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

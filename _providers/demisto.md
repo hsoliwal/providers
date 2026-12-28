@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 19.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 2
@@ -245,11 +257,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/demisto/capabilities/demisto-capability-edges.yml
-  title: ''
+  title: Demisto Business Capability Map
   type: CapabilityMap
   url: capabilities/demisto-capability-edges.yml
 - group: other
-  title: ''
+  title: Palo Alto Networks
   type: ParentCompany
   url: https://apis.io/providers/palo-alto-networks/
 - group: other
@@ -372,14 +384,14 @@ modified: '2026-07-18'
 name: Demisto
 nav: Providers
 network: true
-overview: 'Demisto publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automation API, Classifier API, Contentpacks API, and 21 more. Tagged areas include Company, Security, SOAR, Incident Response, and Threat Intelligence.
+overview: 'Demisto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Automation API, Classifier API, Contentpacks API, and 21 more. Tagged areas include Company, Security, SOAR, Incident Response, and Threat Intelligence.
 
 
   The Demisto catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Demisto''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, and 20 more developer resources.'
-random_paper: 13
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -395,9 +407,26 @@ rules:
   slug: demisto-rules
 score:
   band: thin
-  composite: 37.9
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 37.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.33
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -407,11 +436,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 41.3
-    developer_ergonomics: 54.2
+    contract_quality: 45.0
+    developer_ergonomics: 55.2
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 37.9
+    operational_transparency: 40.5
+  previous_composite: 38.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -427,9 +456,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -448,8 +477,10 @@ skill_count: 2
 skills:
 - name: Create an incident and add investigation entries
   slug: demisto-create-incident-and-investigate
+  url: https://artifacts.apis.io/demisto/skills/demisto-create-incident-and-investigate.md
 - name: Manage threat indicators
   slug: demisto-manage-threat-indicators
+  url: https://artifacts.apis.io/demisto/skills/demisto-manage-threat-indicators.md
 slug: demisto
 tags:
 - Company

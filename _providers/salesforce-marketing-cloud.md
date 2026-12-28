@@ -21,30 +21,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.8
-  scored_at: '2026-11-06'
+  score: 54.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -272,7 +284,7 @@ common:
   url: https://www.salesforce.com/
 - group: other
   href: https://artifacts.apis.io/salesforce-marketing-cloud/capabilities/salesforce-marketing-cloud-capability-edges.yml
-  title: ''
+  title: Salesforce Marketing Cloud Business Capability Map
   type: CapabilityMap
   url: capabilities/salesforce-marketing-cloud-capability-edges.yml
 - group: operate
@@ -490,6 +502,16 @@ common:
   title: ''
   type: GettingStarted
   url: https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/get-started-index.html
+- group: other
+  href: https://artifacts.apis.io/salesforce-marketing-cloud/privacy/salesforce-marketing-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/salesforce-marketing-cloud-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/salesforce-marketing-cloud/deprecation/salesforce-marketing-cloud-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/salesforce-marketing-cloud-deprecation-policy.yml
 created: '2024-01-15'
 description: 'Salesforce Marketing Cloud Engagement is an enterprise digital marketing platform for customer journeys, email marketing, mobile messaging (SMS/MMS and push), advertising, content management and marketing data. Its API surface is tenant-scoped: every REST call goes to https://{subdomain}.rest.marketingcloudapis.com and every SOAP call to https://{subdomain}.soap.marketingcloudapis.com, with OAuth 2.0 tokens issued per tenant from https://{subdomain}.auth.marketingcloudapis.com/v2/token and scopes granted to an Installed Package rather than requested at authorization time. Product areas are versioned independently at v1 behind route prefixes (/asset, /contacts, /interaction, /data, /messaging, /push, /sms, /automation, /hub, /platform). Salesforce also operates a first-party hosted MCP server for Marketing Cloud Engagement, generally available since June 2026, exposing 142 tools across eleven product areas, and an outbound webhook product, the Event Notification Service, with
   HMAC-SHA256 signed callbacks.'
@@ -882,13 +904,13 @@ modified: '2026-08-13'
 name: Salesforce Marketing Cloud
 nav: Providers
 network: true
-overview: 'Salesforce Marketing Cloud publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Contacts API, Journeys API, and 14 more. Tagged areas include Automation, Content Management, Customer Journey, Digital Marketing, and Email.
+overview: 'Salesforce Marketing Cloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Assets API, Contacts API, Journeys API, and 14 more. Tagged areas include Automation, Content Management, Customer Journey, Digital Marketing, and Email.
 
 
   The Salesforce Marketing Cloud catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Salesforce Marketing Cloud''s developer surface includes authentication, engineering blog, documentation, API reference, support, pricing, changelog, and 55 more developer resources.'
+  Salesforce Marketing Cloud''s developer surface includes authentication, engineering blog, documentation, API reference, support, pricing, changelog, and 57 more developer resources.'
 plans:
 - name: Salesforce Marketing Cloud Plans Pricing
   plan_count: 11
@@ -944,28 +966,45 @@ scopes:
   summary_line: 42 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 80.5
+  composite: 76.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 20.4
+      score: 39.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.76
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 46
     catalog_earned: 85.0
     catalog_earned_first_party: 24.0
     catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 45.5
-    contract_quality: 74.3
-    developer_ergonomics: 76.8
-    discoverability: 73.3
-    operational_transparency: 84.2
+    contract_quality: 77.9
+    developer_ergonomics: 75.0
+    discoverability: 68.3
+    operational_transparency: 83.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 80.7
+  previous_composite: 76.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -981,9 +1020,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -997,7 +1036,7 @@ security:
 - kind: domain-security
   name: Salesforce Marketing Cloud Domain Security
   slug: salesforce-marketing-cloud-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Salesforce Marketing Cloud Vulnerability Disclosure
   slug: salesforce-marketing-cloud-vulnerability-disclosure
@@ -1010,12 +1049,16 @@ skill_count: 4
 skills:
 - name: connect-mcp-server
   slug: salesforce-marketing-cloud-connect-mcp-server
+  url: https://artifacts.apis.io/salesforce-marketing-cloud/skills/salesforce-marketing-cloud-connect-mcp-server.md
 - name: create-and-publish-journey
   slug: salesforce-marketing-cloud-create-and-publish-journey
+  url: https://artifacts.apis.io/salesforce-marketing-cloud/skills/salesforce-marketing-cloud-create-and-publish-journey.md
 - name: enter-contact-into-journey
   slug: salesforce-marketing-cloud-enter-contact-into-journey
+  url: https://artifacts.apis.io/salesforce-marketing-cloud/skills/salesforce-marketing-cloud-enter-contact-into-journey.md
 - name: manage-content-assets
   slug: salesforce-marketing-cloud-manage-content-assets
+  url: https://artifacts.apis.io/salesforce-marketing-cloud/skills/salesforce-marketing-cloud-manage-content-assets.md
 slug: salesforce-marketing-cloud
 tags:
 - Automation

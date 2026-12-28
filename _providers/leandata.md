@@ -18,34 +18,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.3
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Leandata Agentic Access
+  name: LeanData Agentic Access
   operation_count: 16
   slug: leandata-agentic-access
   summary_line: 16 operations · 12 acting
@@ -55,26 +67,66 @@ apis:
   baseurl_source: declared
   description: <p>The availability endpoints return meeting configuration and open time slots used to render booking pages or refresh availability. Depending on the request context (routing, direct link, or reschedu
   name: LeanData 🗓️ Availability API
+  phrasing_intents:
+  - id: postV1SchedulingRouteAndFetchAvailability
+    intent: Route and fetch availability for a booking
+    question: How do I find the right host and their availability for a booking?
+  - id: postV1SchedulingFetchAvailability
+    intent: Refresh availability for a routing token
+    question: Can I refresh availability for a routing token without rerouting?
+  phrasing_ops: 2
   slug: leandata-availability-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
   description: <p>This section outlines the endpoints used to retrieve scheduling data for building a custom calendaring experience. Both endpoints return the same structure of <strong>read-only</strong> information
   name: LeanData Legacy (still supported) API
+  phrasing_intents:
+  - id: postV1SchedulingRoute
+    intent: Route a scheduling request to a person
+    question: How do I route a scheduling request to the right person without fetching availability?
+  - id: postV1SchedulingRetrieveInfo
+    intent: Book a new meeting
+    question: How do I book a new meeting through the legacy scheduling API?
+  - id: postV1SchedulingRetrieveModificationInfo
+    intent: Reschedule or cancel an existing meeting
+    question: How do I reschedule or cancel an existing meeting?
+  phrasing_ops: 3
   slug: leandata-legacy-still-supported-api
 - baseURL: https://yourinstance.my.salesforce.com
   baseurl_source: declared
   description: The Matching API from LeanData — 1 operation(s) for matching.
   name: LeanData Matching API
+  phrasing_intents:
+  - id: postServicesApexrestLeanDataLeanDataAPI
+    intent: Run one-time routing on records via a graph
+    question: How do I run one-time routing in LeanData for existing Salesforce records that match a SOQL condition?
+  phrasing_ops: 1
   slug: leandata-matching-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
   description: '<p>Use these endpoints to finalize and book meetings after a timeslot has been selected.</p> <p>⚠️ <strong>Important:</strong> You <strong>must</strong> support both <code>POST /v1/meeting</code> and '
   name: LeanData 📆 Meetings > Create API
+  phrasing_intents:
+  - id: postV1Meeting
+    intent: Book a meeting with a pre-assigned rep
+    question: How do I book a meeting with a rep my routing logic already picked?
+  - id: postV1RoundRobinMeeting
+    intent: Book a meeting with a round-robin rep
+    question: How do I book a meeting with the most appropriate available user from a round-robin pool?
+  phrasing_ops: 2
   slug: leandata-meetings-create-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
   description: The 📆 Meetings > Manage API from LeanData — 1 operation(s) for 📆 meetings > manage.
   name: LeanData 📆 Meetings > Manage API
+  phrasing_intents:
+  - id: patchV1Meeting:meetingId
+    intent: Reschedule an existing meeting
+    question: How do I move a booked meeting to a new start and end time?
+  - id: deleteV1Meeting:meetingId
+    intent: Cancel a scheduled meeting
+    question: How do I cancel a meeting that was already scheduled?
+  phrasing_ops: 2
   slug: leandata-meetings-manage-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
@@ -85,16 +137,34 @@ apis:
   baseurl_source: declared
   description: '<p>This section describes the endpoints used to trigger 1x Routing for creating a custom orchestration experience, as well as to retrieve the status of the resulting job. When invoked, the 1x Routing '
   name: LeanData One Time Routing API
+  phrasing_intents:
+  - id: postOrchestrationV1OneTimeRouting
+    intent: Trigger one-time routing
+    question: How do I kick off one-time routing for a batch of records?
+  - id: getOrchestrationV1OneTimeRouting:jobId
+    intent: Check the status of a One-Time Routing job
+    question: Has my One-Time Routing job finished running yet?
+  phrasing_ops: 2
   slug: leandata-one-time-routing-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
   description: <p>This section outlines the endpoints used to retrieve Routing Graphs information for building a custom orchestration experience. The endpoint returns information such as trigger node names, the edge
   name: LeanData Retrieve Routing Graphs Information API
+  phrasing_intents:
+  - id: getOrchestrationV1RoutingGraphs
+    intent: List configured routing graphs
+    question: Which routing graphs are configured for leads or contacts?
+  phrasing_ops: 1
   slug: leandata-retrieve-routing-graphs-information-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
   description: The 🧠 Scheduling Inputs API from LeanData — 1 operation(s) for 🧠 scheduling inputs.
   name: LeanData 🧠 Scheduling Inputs API
+  phrasing_intents:
+  - id: postV1SchedulingRetrieveInputs
+    intent: Get fields required before availability lookup
+    question: What fields does a scheduling link expect me to collect from a prospect?
+  phrasing_ops: 1
   slug: leandata-scheduling-inputs-api
 artifact_total: 37
 collections:
@@ -155,7 +225,7 @@ common:
   type: Website
   url: https://www.leandata.com
 - group: start
-  title: ''
+  title: LeanData API Documentation
   type: Portal
   url: https://docs.leandata.com
 - group: docs
@@ -163,15 +233,15 @@ common:
   type: Documentation
   url: https://docs.leandata.com
 - group: docs
-  title: ''
+  title: Legacy Matching API Documentation
   type: Documentation
   url: https://api.leandatainc.com
 - group: start
-  title: ''
+  title: LeanData Help Center
   type: SupportPortal
   url: https://leandatahelp.zendesk.com
 - group: start
-  title: ''
+  title: LeanData Support
   type: SupportPortal
   url: https://support.leandata.com
 - group: operate
@@ -198,31 +268,35 @@ common:
   type: FinOps
   url: finops/leandata-finops.yml
 - group: other
-  title: ''
+  title: LeanData Platform
   type: Product
   url: https://www.leandata.com/platform/
 - group: other
-  title: ''
+  title: Orchestration
   type: Product
   url: https://www.leandata.com/platform/orchestration/
 - group: other
-  title: ''
+  title: BookIt
   type: Product
   url: https://www.leandata.com/platform/bookit/
 - group: other
-  title: ''
+  title: Buying Groups
   type: Product
   url: https://www.leandata.com/platform/buying-groups/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.leandata.com/platform/integrations/
 - group: other
   title: ''
   type: Customers
   url: https://www.leandata.com/customers/
 - group: learn
-  title: ''
+  title: Learning Center
   type: Training
   url: https://www.leandata.com/learning-center/
 - group: learn
-  title: ''
+  title: LeanData Certification
   type: Training
   url: https://www.leandata.com/certification/
 - group: other
@@ -234,11 +308,11 @@ common:
   type: Blog
   url: https://www.leandata.com/blog/
 - group: operate
-  title: ''
+  title: OpsStars Community
   type: Forums
   url: https://www.opsstars.com/
 - group: other
-  title: ''
+  title: LeanData on Salesforce AppExchange
   type: AppExchange
   url: https://appexchange.salesforce.com/listingDetail?listingId=a0N3000000B4HCREA3
 - group: other
@@ -258,12 +332,12 @@ common:
   type: Newsroom
   url: https://www.leandata.com/press/
 - group: auth
-  title: ''
+  title: LeanData Trust Center (SafeBase)
   type: TrustCenter
   url: https://trust.leandata.com/
 - group: auth
   href: https://artifacts.apis.io/leandata/security/leandata-trust-center.yml
-  title: ''
+  title: Trust center profile
   type: TrustCenter
   url: security/leandata-trust-center.yml
 - group: commercial
@@ -292,40 +366,40 @@ common:
   url: https://github.com/leandata
 - group: auth
   href: https://artifacts.apis.io/leandata/authentication/leandata-authentication.yml
-  title: ''
+  title: X-Api-Key (BookIt, Graph); Salesforce OAuth 2.0 Connected App (Matching, Round Robin); OAuth 2.1 (BookIt MCP)
   type: Authentication
   url: authentication/leandata-authentication.yml
 - group: start
-  title: ''
+  title: LeanData API Documentation
   type: DeveloperPortal
   url: https://docs.leandata.com
 - group: docs
-  title: ''
+  title: LeanData API reference (Postman documenter)
   type: APIReference
   url: https://docs.leandata.com
 - group: start
-  title: ''
+  title: Get Started with the LeanData APIs
   type: GettingStarted
   url: https://docs.leandata.com
 - group: build
-  title: ''
+  title: LeanData's Public Workspace
   type: Postman
   url: https://www.postman.com/leandata/workspace/leandata-s-public-workspace
 - group: operate
-  title: ''
+  title: LeanData Support
   type: Support
   url: https://support.leandata.com
 - group: start
-  title: ''
+  title: LeanData application login
   type: Login
   url: https://login.leandata.com
 - group: start
-  title: ''
+  title: Request a demo (no self-service signup)
   type: SignUp
   url: https://www.leandata.com/demo-request/
 - group: agent
   href: https://artifacts.apis.io/leandata/mcp/leandata-mcp.yml
-  title: ''
+  title: LeanData BookIt MCP (remote, https://mcp.leandata.com/mcp)
   type: MCPServer
   url: mcp/leandata-mcp.yml
 - group: build
@@ -369,12 +443,12 @@ common:
   type: Lifecycle
   url: lifecycle/leandata-lifecycle.yml
 - group: operate
-  title: ''
+  title: LeanData Status
   type: StatusPage
   url: https://status.leandata.com
 - group: operate
   href: https://artifacts.apis.io/leandata/changelog/leandata-changelog.yml
-  title: ''
+  title: LeanData release history
   type: ChangeLog
   url: changelog/leandata-changelog.yml
 - group: design
@@ -383,7 +457,7 @@ common:
   type: Conformance
   url: conformance/leandata-conformance.yml
 - group: auth
-  title: ''
+  title: SOC 2 Type 2, GDPR, CCPA
   type: Compliance
   url: https://trust.leandata.com/
 - group: auth
@@ -392,7 +466,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/leandata-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Responsible Disclosure
   type: Security
   url: https://trust.leandata.com/?itemUid=64c9680b-ef79-4c92-baa0-13b541954bef
 - group: build
@@ -412,9 +486,24 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/leandata/overlays/leandata-availability-overlay.yaml
-  title: ''
+  title: API Evangelist overlays
   type: Overlay
   url: overlays/leandata-availability-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/leandata/terms/leandata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leandata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leandata/privacy/leandata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leandata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leandata/eligibility/leandata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leandata-eligibility.yml
 created: '2026-05-25'
 description: LeanData is a Sunnyvale, California revenue orchestration platform built on the Salesforce ecosystem. The company is best known for inventing lead-to- account matching and lead routing for B2B revenue teams; its managed package on the Salesforce AppExchange has been deployed by more than 1,000 B2B companies including Uber, Palo Alto Networks, Shopify, Zoom, New Relic, Snowflake, and DocuSign. The current platform spans four product lines — Orchestration (lead/contact/account routing, deduplication, SLAs, signal workflows), BookIt (forms, handoff, and links-based scheduling), Buying Groups (multi-stakeholder pipeline and engagement), and Revenue Insights (reporting and analytics). LeanData exposes four developer APIs that wrap the platform's core capabilities — the Matching API (real-time lead / contact / account identification from external systems), the Round Robin API (advanced weighted distribution, working hours, and vacation-aware assignment), the BookIt API (scheduling
   inputs, availability, and meeting CRUD for custom UIs), and the Graph API (one-time routing and routing-graph metadata for custom orchestration). The Matching and Round Robin APIs are Salesforce-native and dispatched through the managed package's Apex REST endpoint at /services/apexrest/LeanData/LeanDataAPI, authenticated with the customer's own Salesforce OAuth 2.0 Connected App; BookIt and Graph are hosted at api.leandata.com behind AWS API Gateway and authenticated with a server-side API key in an X-Api-Key header. Since the Q2 2026 release LeanData also runs a hosted BookIt MCP server at https://mcp.leandata.com/mcp — currently labelled beta — which exposes BookIt scheduling and operational data to MCP-compatible AI clients under OAuth 2.1 with PKCE and dynamic client registration, with admin, user and partner scopes and tool visibility filtered by the caller's BookIt permission set. Developer documentation is published as a public Postman collection at docs.leandata.com. Commercial
@@ -422,7 +511,7 @@ description: LeanData is a Sunnyvale, California revenue orchestration platform 
 finops:
 - has_sources: true
   method: derived
-  name: Leandata Finops
+  name: LeanData Finops
   primary_unit: ''
   service_category: ''
   slug: leandata-finops
@@ -437,21 +526,21 @@ modified: '2026-08-13'
 name: LeanData
 nav: Providers
 network: true
-overview: 'LeanData publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including 🗓️ Availability API, Legacy (still supported) API, Matching API, and 6 more. Tagged areas include Revenue Operations, Lead Routing, Lead to Account Matching, Salesforce, and Sales Engagement.
+overview: 'LeanData publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including 🗓️ Availability API, Legacy (still supported) API, Matching API, and 6 more. Tagged areas include Revenue Operations, Lead Routing, Lead to Account Matching, Salesforce, and Sales Engagement.
 
 
   The LeanData catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LeanData''s developer surface includes developer portal, documentation, changelog, pricing, training material, engineering blog, YouTube channel, and 57 more developer resources.'
+  LeanData''s developer surface includes developer portal, documentation, changelog, pricing, training material, engineering blog, YouTube channel, and 61 more developer resources.'
 plans:
-- name: Leandata Plans Pricing
+- name: LeanData Plans Pricing
   plan_count: 8
   slug: leandata-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 1
-  name: Leandata Rate Limits
+  name: LeanData Rate Limits
   slug: leandata-rate-limits
 rules:
 - authorship: generated
@@ -467,15 +556,32 @@ rules:
     warn: 1
   slug: leandata-rules
 scopes:
-- name: Leandata Scopes
+- name: LeanData Scopes
   scope_count: 4
   slug: leandata-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.8
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.82
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -483,13 +589,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 42.3
-    developer_ergonomics: 61.3
-    discoverability: 80.8
-    operational_transparency: 50.0
-  previous_composite: 61.8
+    contract_quality: 46.1
+    developer_ergonomics: 59.9
+    discoverability: 81.7
+    operational_transparency: 47.6
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -511,9 +617,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -521,33 +627,38 @@ score:
 screenshot: https://apis.io/screenshots/leandata/leandata-2026-06-20T184358.png
 security:
 - kind: authentication
-  name: Leandata Authentication
+  name: LeanData Authentication
   slug: leandata-authentication
   summary_line: apiKey/oauth2 · 4 schemes
 - kind: domain-security
-  name: Leandata Domain Security
+  name: LeanData Domain Security
   slug: leandata-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Leandata Vulnerability Disclosure
+  name: LeanData Vulnerability Disclosure
   slug: leandata-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Leandata Trust Center
+  name: LeanData Trust Center
   slug: leandata-trust-center
   summary_line: SOC 2 Type 2, GDPR, CCPA
 skill_count: 5
 skills:
 - name: Book a meeting with LeanData BookIt
   slug: leandata-book-a-meeting
+  url: https://artifacts.apis.io/leandata/skills/leandata-book-a-meeting.md
 - name: Connect an AI client to the LeanData BookIt MCP server
   slug: leandata-connect-bookit-mcp
+  url: https://artifacts.apis.io/leandata/skills/leandata-connect-bookit-mcp.md
 - name: Retrieve, reschedule and cancel a LeanData BookIt meeting
   slug: leandata-manage-a-meeting
+  url: https://artifacts.apis.io/leandata/skills/leandata-manage-a-meeting.md
 - name: Match a lead, contact or account with the LeanData Matching API
   slug: leandata-match-lead-to-account
+  url: https://artifacts.apis.io/leandata/skills/leandata-match-lead-to-account.md
 - name: Run LeanData one-time routing against a Salesforce object set
   slug: leandata-run-one-time-routing
+  url: https://artifacts.apis.io/leandata/skills/leandata-run-one-time-routing.md
 slug: leandata
 tags:
 - Revenue Operations
@@ -561,9 +672,9 @@ tags:
 - Meeting Booking
 - Account Based Marketing
 - Buying Groups
-- Signal Orchestration
+- Signal-Orchestration
 - Go-To-Market
 - CRM
-- AppExchange
+- App Exchange
 website: https://www.leandata.com
 ---

@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.fundingcircle.co.uk/v1
@@ -176,6 +188,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/funding-circle-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/funding-circle/terms/funding-circle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/funding-circle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/funding-circle/privacy/funding-circle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/funding-circle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/funding-circle/eligibility/funding-circle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/funding-circle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/funding-circle/ai-preferences/funding-circle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/funding-circle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/funding-circle/data-license/funding-circle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/funding-circle-data-license.yml
 created: '2026-07-17'
 description: 'Funding Circle is a UK small-business lending marketplace providing term business loans, the FlexiPay revolving line of credit, a cashback business credit card, government-backed Growth Guarantee Scheme loans, and asset finance. For partners and brokers it publishes the Funding Circle Introducer API, which lets platforms submit and manage business loan applications programmatically: create term or FlexiPay applications, poll application status, retrieve credit decisions, and upload supporting documents. The API uses OAuth 2.0 client-credentials authentication, RFC 7807 problem-detail errors, callback-URL webhooks, and a sandbox environment with documented test values.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/funding-circle.png
@@ -184,14 +221,14 @@ modified: '2026-07-19'
 name: Funding Circle
 nav: Providers
 network: true
-overview: 'Funding Circle publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Decisions API, Documents API, and Loan Applications API. Tagged areas include Company, Consumer, Lending, Small Business, and Fintech.
+overview: 'Funding Circle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Decisions API, Documents API, and Loan Applications API. Tagged areas include Company, Consumer, Lending, Small Business, and Fintech.
 
 
   The Funding Circle catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Funding Circle''s developer surface includes documentation, API reference, support, authentication, sandbox, and 17 more developer resources.'
-random_paper: 2
+  Funding Circle''s developer surface includes documentation, API reference, support, authentication, sandbox, and 22 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -207,9 +244,26 @@ rules:
   slug: funding-circle-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 19.5
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.3
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -217,13 +271,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 21.6
-    developer_ergonomics: 51.8
+    contract_quality: 22.1
+    developer_ergonomics: 50.6
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 31.9
+    operational_transparency: 11.9
+  previous_composite: 34.3
   provenance:
     conformance: derived
     contracts:
@@ -238,9 +292,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -259,6 +313,7 @@ skill_count: 1
 skills:
 - name: Submit and track a Funding Circle loan application
   slug: funding-circle-submit-loan-application
+  url: https://artifacts.apis.io/funding-circle/skills/funding-circle-submit-loan-application.md
 slug: funding-circle
 tags:
 - Company

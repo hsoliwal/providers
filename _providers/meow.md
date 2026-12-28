@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.4
-  scored_at: '2026-11-06'
+  score: 64.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 1
@@ -179,7 +191,7 @@ apis:
   description: Manage webhook subscriptions and inspect delivery history.
   name: Meow Webhooks API
   slug: meow-webhooks-api
-artifact_total: 64
+artifact_total: 63
 asyncapis:
 - description: ''
   name: Meow Webhooks
@@ -264,6 +276,11 @@ collections:
   name: Meow Accounts Webhooks API
   slug: open-meow-webhooks-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/meow/security/meow-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/meow-domain-security.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -274,7 +291,7 @@ common:
   url: https://www.meow.com/blog
 - group: other
   href: https://artifacts.apis.io/meow/capabilities/meow-capability-edges.yml
-  title: ''
+  title: Meow Business Capability Map
   type: CapabilityMap
   url: capabilities/meow-capability-edges.yml
 - group: agent
@@ -294,13 +311,21 @@ common:
   url: overlays/meow-openapi-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/meow/a2a/meow-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/meow-a2a.yml
 - group: company
   title: ''
   type: Website
   url: http://www.meow.com
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.meow.com/.well-known/skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://meow.com/.well-known/skills/index.json
 created: '2026-07-17'
 description: 'Meow is a company surfaced as a portfolio company of qed-investors and added to the API Evangelist network as a stub for enrichment. Sector: banking. This profile is a lead awaiting the enrichment pipeline.'
 layout: provider
@@ -312,14 +337,14 @@ modified: '2026-10-06'
 name: Meow
 nav: Providers
 network: true
-overview: 'Meow publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API Keys API, Approvals API, and 23 more. Tagged areas include Company, Banking, and A2A.
+overview: 'Meow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Accounts API, API Keys API, Approvals API, and 23 more. Tagged areas include Company, Banking, and A2A.
 
 
   The Meow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Meow''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 8
+  Meow''s developer surface includes engineering blog and 10 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 115
@@ -333,16 +358,28 @@ rules:
     info: 2
     warn: 11
   slug: meow-rules
-scopes:
-- name: Meow Scopes
-  scope_count: 0
-  slug: meow-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 26.3
+  band: emerging
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 24.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.23
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 24.5
     catalog_earned_first_party: 0.0
     catalog_gap: 90.5
@@ -352,11 +389,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 62.9
-    developer_ergonomics: 5.4
+    contract_quality: 65.5
+    developer_ergonomics: 5.2
     discoverability: 46.7
     operational_transparency: 0.0
-  previous_composite: 26.3
+  previous_composite: 24.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,9 +409,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 24.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -393,14 +430,19 @@ skill_count: 5
 skills:
 - name: Create and send an invoice
   slug: meow-create-and-send-invoice
+  url: https://artifacts.apis.io/meow/skills/meow-create-and-send-invoice.md
 - name: Draft an ACH transfer for approval
   slug: meow-draft-ach-transfer
+  url: https://artifacts.apis.io/meow/skills/meow-draft-ach-transfer.md
 - name: Issue and manage a virtual card
   slug: meow-issue-virtual-card
+  url: https://artifacts.apis.io/meow/skills/meow-issue-virtual-card.md
 - name: Onboard a business entity (KYB)
   slug: meow-onboard-business-entity
+  url: https://artifacts.apis.io/meow/skills/meow-onboard-business-entity.md
 - name: Subscribe to and verify webhooks
   slug: meow-subscribe-webhooks
+  url: https://artifacts.apis.io/meow/skills/meow-subscribe-webhooks.md
 slug: meow
 tags:
 - Company

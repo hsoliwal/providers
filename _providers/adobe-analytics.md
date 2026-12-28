@@ -20,37 +20,49 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.6
-  scored_at: '2026-11-06'
+  score: 60.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 49
-  human_in_the_loop: 1
+- acting_count: 48
+  human_in_the_loop: 0
   name: Adobe Analytics Agentic Access
   operation_count: 103
   slug: adobe-analytics-agentic-access
-  summary_line: 103 operations · 49 acting · 1 human-in-the-loop
+  summary_line: 103 operations · 48 acting
 api_count: 11
 apis:
 - description: The Livestream API is a reporting feature in Adobe Analytics that allows clients to receive traffic data processed by Adobe Analytics in real time. Hits are streamed to the client on a hit-by-hit basi
@@ -662,7 +674,7 @@ common:
   url: https://www.adobe.com/
 - group: other
   href: https://artifacts.apis.io/adobe-analytics/capabilities/adobe-analytics-capability-edges.yml
-  title: ''
+  title: Adobe Analytics Business Capability Map
   type: CapabilityMap
   url: capabilities/adobe-analytics-capability-edges.yml
 - group: operate
@@ -678,7 +690,7 @@ common:
   type: ContributionGuide
   url: https://github.com/AdobeDocs/analytics-1.4-apis/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/AdobeDocs/analytics-1.4-apis/blob/main/LICENSE
 - group: build
@@ -772,62 +784,62 @@ common:
   url: https://www.postman.com/kinlaneapi/adobe-analytics/overview
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-annotate-and-run-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Annotate a Date Range and Run a Report
   type: Arazzo
   url: arazzo/adobe-analytics-annotate-and-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-clone-calculated-metric-workflow.yml
-  title: ''
+  title: Adobe Analytics Clone a Calculated Metric
   type: Arazzo
   url: arazzo/adobe-analytics-clone-calculated-metric-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-clone-segment-workflow.yml
-  title: ''
+  title: Adobe Analytics Clone a Segment
   type: Arazzo
   url: arazzo/adobe-analytics-clone-segment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-create-calculated-metric-and-run-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Create a Calculated Metric and Run a Report
   type: Arazzo
   url: arazzo/adobe-analytics-create-calculated-metric-and-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-create-segment-and-run-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Create a Segment and Run a Segmented Report
   type: Arazzo
   url: arazzo/adobe-analytics-create-segment-and-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-discover-components-and-run-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Discover Components and Run a Report
   type: Arazzo
   url: arazzo/adobe-analytics-discover-components-and-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-estimate-and-run-data-repair-workflow.yml
-  title: ''
+  title: Adobe Analytics Estimate and Run a Data Repair Job
   type: Arazzo
   url: arazzo/adobe-analytics-estimate-and-run-data-repair-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-full-component-inventory-and-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Full Component Inventory and Report
   type: Arazzo
   url: arazzo/adobe-analytics-full-component-inventory-and-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-report-on-existing-segment-workflow.yml
-  title: ''
+  title: Adobe Analytics Report on an Existing Segment
   type: Arazzo
   url: arazzo/adobe-analytics-report-on-existing-segment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-select-report-suite-and-run-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Select a Report Suite and Run a Report
   type: Arazzo
   url: arazzo/adobe-analytics-select-report-suite-and-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-upsert-segment-workflow.yml
-  title: ''
+  title: Adobe Analytics Upsert a Segment
   type: Arazzo
   url: arazzo/adobe-analytics-upsert-segment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-validate-then-upload-events-workflow.yml
-  title: ''
+  title: Adobe Analytics Validate then Upload a Batch Events File
   type: Arazzo
   url: arazzo/adobe-analytics-validate-then-upload-events-workflow.yml
 - group: start
@@ -1028,6 +1040,10 @@ common:
   title: Adobe Developer Console — create the project and OAuth credentials
   type: SignUp
   url: https://developer.adobe.com/console/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/adobedocs/analytics-mcp
 created: 2024-01-01 00:00:00+00:00
 description: Adobe Analytics provides real-time analytics and detailed segmentation capabilities across all marketing channels, enabling organizations to discover high-value audiences and power customer intelligence.
 examples:
@@ -1393,18 +1409,18 @@ modified: '2026-09-16'
 name: Adobe Analytics
 nav: Providers
 network: true
-overview: 'Adobe Analytics publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Livestream API, Annotations API, Calculated Metrics API, and 28 more. Tagged areas include Adobe, Analytics, Business Intelligence, Customer Intelligence, and Digital Marketing.
+overview: 'Adobe Analytics publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Livestream API, Annotations API, Calculated Metrics API, and 28 more. Tagged areas include Adobe, Analytics, Business Intelligence, Customer Intelligence, and Digital Marketing.
 
 
   The Adobe Analytics catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Adobe Analytics'' developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, developer console, support, and 73 more developer resources.'
+  Adobe Analytics'' developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, developer console, support, and 74 more developer resources.'
 plans:
 - name: Adobe Analytics Plans Pricing
   plan_count: 3
   slug: adobe-analytics-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Adobe Analytics Rate Limits
@@ -1450,10 +1466,32 @@ scopes:
   slug: adobe-analytics-scopes
   summary_line: 3 scopes
 score:
-  band: exemplar
-  composite: 67.6
+  band: strong
+  composite: 63.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: base
+      contribution: -1.69
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 56.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.95
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 63.0
     catalog_earned_first_party: 8.0
     catalog_gap: 52.0
@@ -1461,12 +1499,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 61.7
-    developer_ergonomics: 66.7
+    contract_quality: 61.9
+    developer_ergonomics: 65.1
     discoverability: 71.7
-    operational_transparency: 65.8
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1475,7 +1513,7 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 67.6
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1491,9 +1529,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1507,7 +1545,7 @@ security:
 - kind: domain-security
   name: Adobe Analytics Domain Security
   slug: adobe-analytics-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Adobe Analytics Vulnerability Disclosure
   slug: adobe-analytics-vulnerability-disclosure
@@ -1520,14 +1558,19 @@ skill_count: 5
 skills:
 - name: aa-conversion-funnel-analysis
   slug: adobe-analytics-aa-conversion-funnel-analysis
+  url: https://artifacts.apis.io/adobe-analytics/skills/adobe-analytics-aa-conversion-funnel-analysis.md
 - name: aa-executive-briefing
   slug: adobe-analytics-aa-executive-briefing
+  url: https://artifacts.apis.io/adobe-analytics/skills/adobe-analytics-aa-executive-briefing.md
 - name: aa-kpi-pulse
   slug: adobe-analytics-aa-kpi-pulse
+  url: https://artifacts.apis.io/adobe-analytics/skills/adobe-analytics-aa-kpi-pulse.md
 - name: aa-segment-performance-comparator
   slug: adobe-analytics-aa-segment-performance-comparator
+  url: https://artifacts.apis.io/adobe-analytics/skills/adobe-analytics-aa-segment-performance-comparator.md
 - name: aa-top-movers-watchlist
   slug: adobe-analytics-aa-top-movers-watchlist
+  url: https://artifacts.apis.io/adobe-analytics/skills/adobe-analytics-aa-top-movers-watchlist.md
 slug: adobe-analytics
 tags:
 - Adobe

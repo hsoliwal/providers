@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://apurata.com
@@ -236,6 +248,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/apurata/terms/apurata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apurata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apurata/privacy/apurata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apurata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apurata/eligibility/apurata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apurata-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/apurata/data-license/apurata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apurata-data-license.yml
 created: '2026-07-17'
 description: Apurata (legal name Tecno Creditos S.A.C.) is a Peruvian financial-technology company, authorized by Peru's banking regulator (SBS), that provides fast fully online personal loans and the aCuotaz "buy now, pay later" installment-financing product for e-commerce merchants. Consumers borrow from S/100 to S/1,000 with funding in as little as 29 minutes, repaid across 1-8 installments. For merchants, aCuotaz adds installment checkout with 0% interest options, pays the merchant upfront, and integrates via a REST API, webhooks, and prebuilt payment-gateway plugins for WooCommerce, Magento 2, Shopify, VTEX, Salesforce, OpenCart, and PrestaShop. Apurata also operates aPagos and a Samsung Finance+ financing API.
 image: https://apurata.com/app/logo512.png
@@ -244,14 +276,14 @@ modified: '2026-07-18'
 name: Apurata
 nav: Providers
 network: true
-overview: 'Apurata publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Config API, Orders API, Refunds API, and 1 more. Tagged areas include Company, Financial Services, Fintech, Lending, and Buy Now Pay Later.
+overview: 'Apurata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Config API, Orders API, Refunds API, and 1 more. Tagged areas include Company, Financial Services, Fintech, Lending, and Buy Now Pay Later.
 
 
   The Apurata catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Apurata''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 26 more developer resources.'
-random_paper: 6
+  Apurata''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -266,10 +298,27 @@ rules:
     warn: 2
   slug: apurata-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.17
+      facet: regulatory
+      mean: 19.5
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.67
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -277,12 +326,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 21.7
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 64.3
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -290,7 +339,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 38.8
+  previous_composite: 39.7
   provenance:
     conformance: derived
     contracts:
@@ -305,9 +354,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -330,8 +379,10 @@ skill_count: 2
 skills:
 - name: Create and confirm an aCuotaz installment order
   slug: apurata-create-and-confirm-order
+  url: https://artifacts.apis.io/apurata/skills/apurata-create-and-confirm-order.md
 - name: Refund an aCuotaz order
   slug: apurata-refund-order
+  url: https://artifacts.apis.io/apurata/skills/apurata-refund-order.md
 slug: apurata
 tags:
 - Company

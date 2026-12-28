@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Self-service patient check-in and registration - kiosk, tablet, and mobile intake that captures demographics, consent forms, and identity, then writes the completed registration back to the practice's
@@ -101,10 +113,21 @@ overview: 'Clearwave is listed with 5 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Clearwave''s developer surface includes engineering blog, documentation, and 4 more developer resources.'
-random_paper: 3
+random_paper: 35
 score:
   band: minimal
-  composite: 7.5
+  composite: 7.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.28
+      facet: regulatory
+      mean: 12.1
+      score: 3.6
+      weight: 0.15
+    base: 8.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.3
   coverage:
     artifact_dirs: 5
     catalog_earned: 35.0
@@ -117,18 +140,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 7.5
+  previous_composite: 7.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -137,7 +161,7 @@ score:
 screenshot: https://apis.io/screenshots/clearwave-intake/clearwave-intake-2026-07-25T205556.png
 security:
 - kind: domain-security
-  name: Clearwave Intake Domain Security
+  name: Clearwave Domain Security
   slug: clearwave-intake-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: clearwave-intake

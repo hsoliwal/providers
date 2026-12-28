@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   gated: none
   gated_source:
   - onboarding
@@ -10,37 +10,57 @@ access_model:
   public: true
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: FCC (Federal Communications Commission) Agentic Access
+  operation_count: 17
+  slug: fcc-agentic-access
+  summary_line: 17 operations
 api_count: 6
 apis:
 - description: Provides information about FCC-issued licenses for use of the nation's airwaves, including snapshots of license counts across different radio services such as 700 MHz, 800 MHz Cellular, AWS, PCS, BRS,
@@ -126,6 +146,7 @@ apis:
   slug: fcc-projection-api
 - baseURL: https://data.fcc.gov/api/license-view
   baseurl_source: declared
+  conformant_ops: 1
   description: Dataset catalog and resources
   name: FCC (Federal Communications Commission) Datasets API
   slug: fcc-datasets-api
@@ -144,7 +165,7 @@ apis:
   description: The Proceedings API from FCC (Federal Communications Commission) — 1 operation(s) for proceedings.
   name: FCC (Federal Communications Commission) Proceedings API
   slug: fcc-proceedings-api
-artifact_total: 40
+artifact_total: 48
 collections:
 - collection_type: open
   name: FCC Contours Am Pattern API
@@ -183,9 +204,69 @@ collections:
   name: FCC Contours Projection API
   slug: open-fcc-projection-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/fcc/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/fcc/agentic-access/fcc-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/fcc-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/fcc/rules/fcc-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fcc-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fcc/json-ld/fcc-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/fcc-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/fcc/vocabulary/fcc-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fcc-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/fcc/data-model/fcc-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fcc-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/fcc/conformance/fcc-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fcc-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/fcc/well-known/fcc-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/fcc-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/fcc/hosts/fcc-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fcc-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fcc/integrations/fcc-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fcc-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fcc/vendors/fcc-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fcc-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/fcc/authentication/fcc-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/fcc-authentication.yml
 - group: other
   href: https://artifacts.apis.io/fcc/capabilities/fcc-capability-edges.yml
-  title: ''
+  title: FCC (Federal Communications Commission) Business Capability Map
   type: CapabilityMap
   url: capabilities/fcc-capability-edges.yml
 - group: operate
@@ -252,37 +333,63 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/fcc
+coverage:
+  checked: '2026-12-09'
+  detail: The FCC developer portal pages render only via JavaScript, preventing machine‑readable extraction of API contracts.
+  evidence:
+  - status: 200
+    url: https://developers.fcc.gov/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
 description: The Federal Communications Commission provides free public REST APIs for radio station license lookup, broadband coverage maps, spectrum auction data, broadcast contours, census block conversions, consumer complaint databases, electronic comment filings, and regulatory data. All APIs are free with no authentication required for most endpoints.
 finops:
 - has_sources: false
   method: generated
-  name: Fcc Finops
+  name: FCC (Federal Communications Commission) Finops
   primary_unit: ''
   service_category: ''
   slug: fcc-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fcc.png
+json_schemas:
+- name: AreaResponse
+  property_count: 3
+  slug: fcc-area-response
+- name: BlockResponse
+  property_count: 5
+  slug: fcc-block-response
+- name: Filing
+  property_count: 12
+  slug: fcc-filing
+- name: View
+  property_count: 6
+  slug: fcc-view
+jsonld:
+- class_count: 4
+  name: Fcc Context
+  property_count: 24
+  slug: fcc-context
 layout: provider
 modified: '2026-06-13'
 name: FCC (Federal Communications Commission)
 nav: Providers
 network: true
-overview: 'FCC (Federal Communications Commission) publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Am Pattern API, Antenna API, Area API, and 20 more. Tagged areas include Federal Government, Telecommunications, Radio, Broadband, and Spectrum.
+overview: 'FCC (Federal Communications Commission) publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Am Pattern API, Antenna API, Area API, and 20 more. Tagged areas include Federal Government, Telecommunications, Radio, Broadband, and Spectrum.
 
 
-  The FCC (Federal Communications Commission) catalog on APIs.io includes 1 Spectral governance ruleset.
+  The FCC (Federal Communications Commission) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FCC (Federal Communications Commission)''s developer surface includes documentation, engineering blog, pricing, and 13 more developer resources.'
+  FCC (Federal Communications Commission)''s developer surface includes authentication, documentation, engineering blog, pricing, and 24 more developer resources.'
 plans:
-- name: Fcc Plans Pricing
+- name: FCC (Federal Communications Commission) Plans Pricing
   plan_count: 1
   slug: fcc-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
-- limit_count: 0
-  name: Fcc Rate Limits
+- limit_count: 1
+  name: FCC (Federal Communications Commission) Rate Limits
   slug: fcc-rate-limits
 rules:
 - authorship: generated
@@ -299,42 +406,57 @@ rules:
   slug: fcc-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.84
+      facet: regulatory
+      mean: 20.4
+      score: 14.8
+      weight: 0.15
+    base: 38.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.44
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 46.5
+    artifact_dirs: 28
+    catalog_earned: 63.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 26.3
-    contract_governance: 13.6
-    contract_quality: 46.8
-    developer_ergonomics: 11.9
+    access_clarity: 21.3
+    contract_governance: 22.0
+    contract_quality: 64.6
+    developer_ergonomics: 25.0
     discoverability: 71.4
-    operational_transparency: 18.4
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.0
+  previous_composite: 37.4
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 8.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -342,10 +464,19 @@ score:
     reason: read_only
 screenshot: https://apis.io/screenshots/fcc/fcc-2026-06-20T181103.png
 security:
+- kind: authentication
+  name: FCC (Federal Communications Commission) Authentication
+  slug: fcc-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Fcc Domain Security
+  name: FCC (Federal Communications Commission) Domain Security
   slug: fcc-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: get-am-pattern
+  slug: fcc-get-am-pattern
+  url: https://artifacts.apis.io/fcc/skills/fcc-get-am-pattern.md
 slug: fcc
 tags:
 - Federal Government

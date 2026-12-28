@@ -13,32 +13,45 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -46,49 +59,85 @@ agentic_access:
   operation_count: 9
   slug: zamp-agentic-access
   summary_line: 9 operations · 4 acting
-api_count: 8
+api_count: 7
 apis:
-- baseURL: https://api.zamp.com
-  baseurl_source: spec
-  description: Zamp provides a developer API documented at the API Reference page.
-  name: Zamp API
-  slug: zamp-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Addresses API from Zamp — 1 operation(s) for addresses.
   name: Zamp Addresses API
+  phrasing_intents:
+  - id: post_addresses
+    intent: Add a new address
+    question: How do I add a new address to a customer's profile?
+  phrasing_ops: 1
   slug: zamp-addresses-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Calculations API from Zamp — 1 operation(s) for calculations.
   name: Zamp Calculations API
+  phrasing_intents:
+  - id: post_calculations
+    intent: Calculate tax and totals for an order
+    question: How do I calculate tax and totals for an order from a shopping cart?
+  phrasing_ops: 1
   slug: zamp-calculations-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Companies API from Zamp — 1 operation(s) for companies.
   name: Zamp Companies API
+  phrasing_intents:
+  - id: get_companies
+    intent: List companies
+    question: Which companies are in my Zamp account?
+  phrasing_ops: 1
   slug: zamp-companies-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Filings API from Zamp — 1 operation(s) for filings.
   name: Zamp Filings API
+  phrasing_intents:
+  - id: get_filings
+    intent: List my filings
+    question: What filings have I submitted?
+  phrasing_ops: 1
   slug: zamp-filings-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Registrations API from Zamp — 1 operation(s) for registrations.
   name: Zamp Registrations API
+  phrasing_intents:
+  - id: get_registrations
+    intent: List registration records
+    question: What registration records exist in Zamp?
+  phrasing_ops: 1
   slug: zamp-registrations-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Tax Codes API from Zamp — 1 operation(s) for tax codes.
   name: Zamp Tax Codes API
+  phrasing_intents:
+  - id: get_tax_codes
+    intent: List tax codes
+    question: What tax codes are available for my account?
+  phrasing_ops: 1
   slug: zamp-tax-codes-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Transactions API from Zamp — 1 operation(s) for transactions.
   name: Zamp Transactions API
+  phrasing_intents:
+  - id: delete_transactions
+    intent: Delete a transaction
+    question: How do I delete a transaction I recorded by mistake?
+  - id: get_transactions
+    intent: List transactions
+    question: What transactions have I recorded?
+  - id: post_transactions
+    intent: Record a transaction
+    question: How do I record a sale as a transaction?
+  phrasing_ops: 3
   slug: zamp-transactions-api
-artifact_total: 23
+artifact_total: 26
 common:
 - group: agent
   href: https://artifacts.apis.io/zamp/agentic-access/zamp-agentic-access.yml
@@ -251,6 +300,26 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/zamp/workspace
+- group: commercial
+  href: https://artifacts.apis.io/zamp/terms/zamp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zamp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zamp/compliance/zamp-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zamp-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zamp/eligibility/zamp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zamp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zamp/data-license/zamp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zamp-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -272,12 +341,24 @@ finops:
   template: true
 image: https://cdn.prod.website-files.com/69f3731843be4ce24ae7dea2/6a038f9f6176eacfdaa7dbe4_last-sales-n-scaled.jpg
 json_schemas:
+- name: GetCompaniesResponse
+  property_count: 3
+  slug: zamp-get-companies-response
 - name: GetFilingsResponse
   property_count: 3
   slug: zamp-get-filings-response
 - name: GetRegistrationsResponse
   property_count: 4
   slug: zamp-get-registrations-response
+- name: GetTaxCodesResponse
+  property_count: 3
+  slug: zamp-get-tax-codes-response
+- name: PostAddressesRequest
+  property_count: 5
+  slug: zamp-post-addresses-request
+- name: PostAddressesResponse
+  property_count: 2
+  slug: zamp-post-addresses-response
 - name: PostCalculationsRequest
   property_count: 10
   slug: zamp-post-calculations-request
@@ -304,18 +385,18 @@ modified: '2026-10-14'
 name: Zamp
 nav: Providers
 network: true
-overview: 'Zamp is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Addresses API, Calculations API, and 6 more. Tagged areas include Company, Sales Tax, Automation, and Compliance.
+overview: 'Zamp is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Addresses API, Calculations API, Companies API, and 4 more. Tagged areas include Company, Sales Tax, Automation, and Compliance.
 
 
   The Zamp catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zamp''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
+  Zamp''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
 plans:
 - name: Zamp Plans Pricing
   plan_count: 3
   slug: zamp-plans-pricing
-random_paper: 8
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -331,23 +412,40 @@ rules:
   slug: zamp-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.52
+      facet: regulatory
+      mean: 15.1
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.42
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 67.8
+    artifact_dirs: 36
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 47.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 26.2
-    developer_ergonomics: 36.9
-    discoverability: 64.2
-    operational_transparency: 34.2
-  previous_composite: 50.7
+    contract_quality: 29.3
+    developer_ergonomics: 58.1
+    discoverability: 83.3
+    operational_transparency: 38.1
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,10 +460,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

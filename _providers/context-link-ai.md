@@ -11,32 +11,45 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Complete reference for the Context Link API.
@@ -49,6 +62,11 @@ apis:
   slug: context-link-ai-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/context-link-ai/capabilities/context-link-ai-capability-edges.yml
+  title: Context Link Business Capability Map
+  type: CapabilityMap
+  url: capabilities/context-link-ai-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/context-link-ai/rules/context-link-ai-rules.yml
   title: ''
@@ -139,6 +157,18 @@ common:
   title: ''
   type: About
   url: https://www.context-link.ai/about
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/context-link/claude-cowork-plugins-for-marketing
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/context-link/context-link-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/context-link/email-triage-plugin
 coverage:
   checked: '2026-11-04'
   detail: The API reference provides only markdown documentation with base URL but no OpenAPI or other machine‑readable contract.
@@ -189,8 +219,8 @@ overview: 'Context Link is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The Context Link catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Context Link''s developer surface includes getting-started guide, documentation, API reference, engineering blog, pricing, and 15 more developer resources.'
-random_paper: 7
+  Context Link''s developer surface includes getting-started guide, documentation, API reference, engineering blog, pricing, and 19 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -206,21 +236,40 @@ rules:
   slug: context-link-ai-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    base: 29.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.52
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 21.3
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 31.0
-    discoverability: 65.0
-    operational_transparency: 5.3
+    contract_quality: 30.1
+    developer_ergonomics: 36.5
+    discoverability: 68.3
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.5
   provenance:
     conformance: derived
     contracts:
@@ -234,16 +283,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Context Link Ai Domain Security
+  name: Context Link Domain Security
   slug: context-link-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: context-link-ai

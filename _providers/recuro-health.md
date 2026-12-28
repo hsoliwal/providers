@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Recuro Health's member and provider identity surface, an Auth0-hosted OpenID Connect / OAuth 2.0 authorization server. The OIDC discovery document, the RFC 8414 authorization-server metadata and the J
@@ -131,9 +143,34 @@ common:
   type: LLMsTxt
   url: llms/recuro-health-llms.txt
 - group: other
-  title: ''
+  title: Forge Global secondary-market listing
   type: Profile
   url: https://forgeglobal.com/recuro-health_stock/
+- group: commercial
+  href: https://artifacts.apis.io/recuro-health/terms/recuro-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/recuro-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/recuro-health/privacy/recuro-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/recuro-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/recuro-health/compliance/recuro-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/recuro-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/recuro-health/eligibility/recuro-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/recuro-health-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/recuro-health/data-license/recuro-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/recuro-health-data-license.yml
 coverage:
   checked: '2026-08-05'
   detail: Recuro Health runs a real but entirely private developer surface — docs.recurohealth.com is a GitHub Pages site that 302s to a GitHub login, developer.recurohealth.com is CNAMEd to a ReadMe hub that returns 404, and api.recurohealth.com answers every path with a zero-length 404 — so the only machine-readable contract reachable without credentials is the Auth0 OpenID Connect discovery document at auth.recurohealth.com.
@@ -160,7 +197,7 @@ network: true
 overview: 'Recuro Health is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Telehealth, and Virtual Care.
 
 
-  Recuro Health''s developer surface includes engineering blog, support, signup flow, authentication, and 16 more developer resources.'
+  Recuro Health''s developer surface includes engineering blog, support, signup flow, authentication, and 21 more developer resources.'
 random_paper: 11
 scopes:
 - name: Recuro Health Scopes
@@ -169,9 +206,20 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: emerging
-  composite: 24.0
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 12.1
+      score: 27.2
+      weight: 0.15
+    base: 22.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.76
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -179,13 +227,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 24.0
+    operational_transparency: 4.8
+  previous_composite: 24.8
   provenance:
     conformance: first-party
   regulatory:
@@ -199,9 +247,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

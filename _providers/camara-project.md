@@ -12,39 +12,52 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 43.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 23
+- acting_count: 21
   human_in_the_loop: 1
-  name: Camara Project Agentic Access
+  name: CAMARA Project Agentic Access
   operation_count: 37
   slug: camara-project-agentic-access
-  summary_line: 37 operations · 23 acting · 1 human-in-the-loop
+  summary_line: 37 operations · 21 acting · 1 human-in-the-loop
 api_count: 24
 apis:
 - baseURL_template: '{apiRoot}/call-forwarding-signal/vwip'
@@ -152,7 +165,11 @@ apis:
   description: Provides information on Unconditional Call Forwarding settings for the provided phone number (PhoneNumber)
   name: CAMARA Project Unconditional Call Forwarding information retrieval API
   slug: camara-project-unconditional-call-forwarding-information-retrieval-api
-artifact_total: 89
+artifact_total: 142
+asyncapis:
+- description: ''
+  name: Camara Project Webhooks
+  slug: camara-project-webhooks
 collections:
 - collection_type: open
   name: Call Forwarding Signal
@@ -317,6 +334,90 @@ collections:
   name: SMS API
   slug: open-sms
 common:
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://camaraproject.org/category/news/
+- group: design
+  href: https://artifacts.apis.io/camara-project/rules/camara-project-tooling-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/camara-project-tooling-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/camara-project/rules/camara-project-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/camara-project-rules.yml
+- group: design
+  href: https://artifacts.apis.io/camara-project/json-ld/camara-project-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/camara-project-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/camara-project/vocabulary/camara-project-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/camara-project-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/camara-project/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/camara-project/asyncapi/camara-project-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/camara-project-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/camara-project/data-model/camara-project-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/camara-project-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/camara-project/errors/camara-project-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/camara-project-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/camara-project/conformance/camara-project-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/camara-project-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/camara-project/llms/camara-project-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/camara-project-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/camara-project/well-known/camara-project-lf-camaraproject-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/camara-project-lf-camaraproject-security.txt
+- group: auth
+  href: https://artifacts.apis.io/camara-project/well-known/camara-project-api-atlassian-net-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/camara-project-api-atlassian-net-security.txt
+- group: agent
+  href: https://artifacts.apis.io/camara-project/well-known/camara-project-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/camara-project-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/camara-project/hosts/camara-project-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/camara-project-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/camara-project/vendors/camara-project-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/camara-project-vendors.yml
+- group: other
+  href: https://artifacts.apis.io/camara-project/capabilities/camara-project-capability-edges.yml
+  title: CAMARA Project Business Capability Map
+  type: CapabilityMap
+  url: capabilities/camara-project-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/camara-project/agentic-access/camara-project-agentic-access.yml
   title: ''
@@ -345,35 +446,35 @@ common:
   type: GitHubOrganization
   url: https://github.com/camaraproject
 - group: docs
-  title: ''
+  title: Governance
   type: Documentation
   url: https://github.com/camaraproject/Governance
 - group: docs
-  title: ''
+  title: Project Charter
   type: Documentation
   url: https://github.com/camaraproject/Governance/blob/main/ProjectCharter.md
 - group: docs
-  title: ''
+  title: Commonalities (API Design Guidelines)
   type: Documentation
   url: https://github.com/camaraproject/Commonalities
 - group: docs
-  title: ''
+  title: Identity And Consent Management
   type: Documentation
   url: https://github.com/camaraproject/IdentityAndConsentManagement
 - group: docs
-  title: ''
+  title: Release Management
   type: Documentation
   url: https://github.com/camaraproject/ReleaseManagement
 - group: docs
-  title: ''
+  title: API Backlog
   type: Documentation
   url: https://github.com/camaraproject/APIBacklog
 - group: docs
-  title: ''
+  title: CAMARA Wiki
   type: Documentation
   url: https://wiki.camaraproject.org/
 - group: docs
-  title: ''
+  title: API Swagger UI
   type: Documentation
   url: https://camaraproject.github.io/
 - group: operate
@@ -389,11 +490,11 @@ common:
   type: Documentation
   url: https://github.com/camaraproject/Governance/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache 2.0 License
   type: License
   url: https://github.com/camaraproject/Governance/blob/main/documentation/LICENSE.APACHE2.0
 - group: operate
-  title: ''
+  title: CAMARA Mailing Lists
   type: Forums
   url: https://lists.camaraproject.org/g/all
 - group: company
@@ -405,11 +506,11 @@ common:
   type: Events
   url: https://camaraproject.org/events/
 - group: operate
-  title: ''
+  title: Linux Foundation Announcement
   type: PressRelease
   url: https://www.linuxfoundation.org/press/announcing-camara-the-telco-global-api-alliance
 - group: company
-  title: ''
+  title: GSMA Open Gateway
   type: Partner
   url: https://www.gsma.com/solutions-and-impact/connectivity-for-good/external-affairs/wp-content/uploads/2024/02/Open-Gateway-Joint-Statement.pdf
 - group: company
@@ -466,10 +567,6 @@ common:
   url: https://github.com/camaraproject/APIBacklog
 - group: other
   title: ''
-  type: WorkingGroups
-  url: https://camaraproject.org/working-groups/
-- group: other
-  title: ''
   type: Membership
   url: https://camaraproject.org/join/
 - group: other
@@ -492,12 +589,8 @@ common:
   title: ''
   type: History
   url: https://camaraproject.org/history/
-- group: company
-  title: ''
-  type: News
-  url: https://camaraproject.org/camara-in-the-news/
 - group: docs
-  title: ''
+  title: Swagger UI for CAMARA API definitions
   type: ReferenceImplementation
   url: https://github.com/camaraproject/camaraproject.github.io
 - group: design
@@ -518,20 +611,176 @@ features:
 - 'Organizations already in the API Evangelist network: 130'
 - 'Governance bodies: Governing Board, Technical Steering Committee, End User Council'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/camara-project.png
+json_schemas:
+- name: AssignmentInfo
+  property_count: 8
+  slug: camara-project-assignment-info
+- name: BodyAmountReservationTransactionForReserveInput
+  property_count: 3
+  slug: camara-project-body-amount-reservation-transaction-for-reserve-input
+- name: BodyAmountReservationTransactionForReserve
+  property_count: 6
+  slug: camara-project-body-amount-reservation-transaction-for-reserve
+- name: CallForwardingSignal
+  property_count: 0
+  slug: camara-project-call-forwarding-signal
+- name: CheckDeviceSwapInfo
+  property_count: 1
+  slug: camara-project-check-device-swap-info
+- name: CreateAssignment
+  property_count: 4
+  slug: camara-project-create-assignment
+- name: CreateCallForwardingSignal
+  property_count: 1
+  slug: camara-project-create-call-forwarding-signal
+- name: CreateCheckDeviceSwap
+  property_count: 2
+  slug: camara-project-create-check-device-swap
+- name: CreateDeviceSwapDate
+  property_count: 1
+  slug: camara-project-create-device-swap-date
+- name: CreatePayment
+  property_count: 3
+  slug: camara-project-create-payment
+- name: CreateSession
+  property_count: 8
+  slug: camara-project-create-session
+- name: DeviceResponseBody
+  property_count: 1
+  slug: camara-project-device-response-body
+- name: DeviceSwapInfo
+  property_count: 2
+  slug: camara-project-device-swap-info
+- name: ExtendSessionDuration
+  property_count: 1
+  slug: camara-project-extend-session-duration
+- name: KYC_FillinRequest
+  property_count: 1
+  slug: camara-project-kyc-fillin-request
+- name: KYC_FillinResponse
+  property_count: 20
+  slug: camara-project-kyc-fillin-response
+- name: KYC_MatchRequestBody
+  property_count: 20
+  slug: camara-project-kyc-match-request-body
+- name: KYC_MatchResponse
+  property_count: 32
+  slug: camara-project-kyc-match-response
+- name: Location
+  property_count: 3
+  slug: camara-project-location
+- name: MessageRequest
+  property_count: 4
+  slug: camara-project-message-request
+- name: NetworkQualityInsightRequest
+  property_count: 5
+  slug: camara-project-network-quality-insight-request
+- name: NetworkQualityInsightResponse
+  property_count: 6
+  slug: camara-project-network-quality-insight-response
+- name: NumberVerificationMatchResponse
+  property_count: 1
+  slug: camara-project-number-verification-match-response
+- name: NumberVerificationRequestBody
+  property_count: 2
+  slug: camara-project-number-verification-request-body
+- name: NumberVerificationShareResponse
+  property_count: 1
+  slug: camara-project-number-verification-share-response
+- name: PaymentArray
+  property_count: 0
+  slug: camara-project-payment-array
+- name: PaymentCreated
+  property_count: 6
+  slug: camara-project-payment-created
+- name: Payment
+  property_count: 6
+  slug: camara-project-payment
+- name: PhoneNumber
+  property_count: 1
+  slug: camara-project-phone-number
+- name: QosOnDemandUpdate
+  property_count: 2
+  slug: camara-project-qos-on-demand-update
+- name: QosProfileDeviceRequest
+  property_count: 3
+  slug: camara-project-qos-profile-device-request
+- name: QosProfile
+  property_count: 18
+  slug: camara-project-qos-profile
+- name: RequestBody
+  property_count: 1
+  slug: camara-project-request-body
+- name: RetrievalLocationRequest
+  property_count: 3
+  slug: camara-project-retrieval-location-request
+- name: RetrieveAssignmentByDevice
+  property_count: 1
+  slug: camara-project-retrieve-assignment-by-device
+- name: RetrieveSessionsInput
+  property_count: 1
+  slug: camara-project-retrieve-sessions-input
+- name: RetrieveSessionsOutput
+  property_count: 0
+  slug: camara-project-retrieve-sessions-output
+- name: SendCodeBody
+  property_count: 2
+  slug: camara-project-send-code-body
+- name: SendCodeResponse
+  property_count: 1
+  slug: camara-project-send-code-response
+- name: SessionInfo
+  property_count: 13
+  slug: camara-project-session-info
+- name: SubscriptionAsync
+  property_count: 1
+  slug: camara-project-subscription-async
+- name: SubscriptionRequest
+  property_count: 5
+  slug: camara-project-subscription-request
+- name: Subscription
+  property_count: 8
+  slug: camara-project-subscription
+- name: UnconditionalCallForwardingSignal
+  property_count: 1
+  slug: camara-project-unconditional-call-forwarding-signal
+- name: ValidateCodeBody
+  property_count: 2
+  slug: camara-project-validate-code-body
+- name: ValidatePayment
+  property_count: 2
+  slug: camara-project-validate-payment
+jsonld:
+- class_count: 79
+  name: Camara Project Context
+  property_count: 160
+  slug: camara-project-context
 layout: provider
 modified: '2026-07-30'
 name: CAMARA Project
 nav: Providers
 network: true
-overview: 'CAMARA Project publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Call Forwarding information retrieval API, Check Device Swap API, Discovery API, and 18 more. Tagged areas include API Standards, CAMARA, GSMA, GSMA Open Gateway, and Linux Foundation.
+overview: 'CAMARA Project publishes 24 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Call Forwarding information retrieval API, Check Device Swap API, Discovery API, and 18 more. Tagged areas include API Standards, CAMARA, GSMA, GSMA Open Gateway, and Linux Foundation.
 
 
-  The CAMARA Project catalog on APIs.io includes 1 Spectral governance ruleset.
+  The CAMARA Project catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  CAMARA Project''s developer surface includes authentication, developer portal, documentation, engineering blog, product news, and 41 more developer resources.'
-random_paper: 1
+  CAMARA Project''s developer surface includes authentication, developer portal, documentation, engineering blog, and 57 more developer resources.'
+random_paper: 17
 rules:
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: CAMARA Project API Rules
+  rule_count: 68
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 2
+    warn: 15
+  slug: camara-project-rules
 - authorship: provider
   effective_rule_count: 59
   extends:
@@ -539,45 +788,65 @@ rules:
   name: CAMARA Project — tooling rules
   rule_count: 18
   severity_counts:
-    error: 5
+    error: 9
     hint: 3
     info: 0
     warn: 10
   slug: camara-project-tooling-spectral-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.03
+      facet: regulatory
+      mean: 20.4
+      score: 20.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.75
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 50.0
-    catalog_earned_first_party: 15.0
-    catalog_gap: 65.0
+    artifact_dirs: 37
+    catalog_earned: 60.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
     access_clarity: 0.0
-    contract_governance: 45.5
-    contract_quality: 47.7
-    developer_ergonomics: 38.1
-    discoverability: 63.4
-    operational_transparency: 10.5
-  previous_composite: 30.4
+    contract_governance: 22.0
+    contract_quality: 69.7
+    developer_ergonomics: 39.0
+    discoverability: 82.1
+    operational_transparency: 26.2
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 21
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -585,13 +854,27 @@ score:
 screenshot: https://apis.io/screenshots/camara-project/camara-project-2026-06-20T173902.png
 security:
 - kind: authentication
-  name: Camara Project Authentication
+  name: CAMARA Project Authentication
   slug: camara-project-authentication
   summary_line: http/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Camara Project Domain Security
+  name: CAMARA Project Domain Security
   slug: camara-project-domain-security
   summary_line: TLSv1.3 · HSTS
+skill_count: 4
+skills:
+- name: camara-project-manage-qos-session
+  slug: camara-project-manage-qos-session
+  url: https://artifacts.apis.io/camara-project/skills/camara-project-manage-qos-session.md
+- name: camara-project-otp-management
+  slug: camara-project-otp-management
+  url: https://artifacts.apis.io/camara-project/skills/camara-project-otp-management.md
+- name: camara-project-qos-assignment-provision
+  slug: camara-project-qos-assignment-provision
+  url: https://artifacts.apis.io/camara-project/skills/camara-project-qos-assignment-provision.md
+- name: camara-project-two-step-payment
+  slug: camara-project-two-step-payment
+  url: https://artifacts.apis.io/camara-project/skills/camara-project-two-step-payment.md
 slug: camara-project
 tags:
 - API Standards

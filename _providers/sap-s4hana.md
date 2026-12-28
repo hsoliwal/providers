@@ -12,37 +12,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Sap S4Hana Agentic Access
+  name: SAP S/4HANA Agentic Access
   operation_count: 15
   slug: sap-s4hana-agentic-access
   summary_line: 15 operations · 6 acting
@@ -52,33 +65,90 @@ apis:
   baseurl_source: spec
   description: Operations on header and item partner functions
   name: SAP S/4HANA Partners API
+  phrasing_intents:
+  - id: listSalesOrderPartners
+    intent: List partner functions on a sales order
+    question: Who are the sold-to, ship-to, bill-to and payer partners on a sales order?
+  phrasing_ops: 1
   slug: sap-s4hana-partners-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: spec
   description: Operations on header and item pricing elements
   name: SAP S/4HANA Pricing Elements API
+  phrasing_intents:
+  - id: listSalesOrderPricingElements
+    intent: List header pricing conditions for a sales order
+    question: What prices, discounts and freight charges are on a sales order header?
+  - id: listSalesOrderItemPricingElements
+    intent: List item pricing conditions for a sales order item
+    question: What price and discount does one item on a sales order carry?
+  phrasing_ops: 2
   slug: sap-s4hana-pricing-elements-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: spec
   description: Operations on sales order line items
   name: SAP S/4HANA Sales Order Items API
+  phrasing_intents:
+  - id: listSalesOrderItems
+    intent: List the items of a sales order
+    question: What line items are on a particular sales order?
+  - id: createSalesOrderItem
+    intent: Add a line item to a sales order
+    question: How do I add a new product line to an existing sales order?
+  - id: getSalesOrderItem
+    intent: Get one item on a sales order
+    question: What quantity and pricing does a specific order item have?
+  - id: updateSalesOrderItem
+    intent: Change an existing order item
+    question: How do I change the quantity on an order item?
+  - id: deleteSalesOrderItem
+    intent: Delete a line item from a sales order
+    question: How do I remove an item from a sales order?
+  phrasing_ops: 5
   slug: sap-s4hana-sales-order-items-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: spec
   description: Operations on sales order header records
   name: SAP S/4HANA Sales Orders API
+  phrasing_intents:
+  - id: listSalesOrders
+    intent: List sales orders
+    question: Which sales orders exist in S/4HANA?
+  - id: createSalesOrder
+    intent: Create a sales order
+    question: How do I create a new sales order in S/4HANA?
+  - id: getSalesOrder
+    intent: Get a sales order
+    question: How do I view one sales order?
+  - id: updateSalesOrder
+    intent: Update a sales order header
+    question: How do I change the delivery date on an existing sales order?
+  - id: deleteSalesOrder
+    intent: Delete a sales order
+    question: How do I delete a sales order?
+  phrasing_ops: 5
   slug: sap-s4hana-sales-orders-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: spec
   description: Operations on item schedule lines for delivery scheduling
   name: SAP S/4HANA Schedule Lines API
+  phrasing_intents:
+  - id: listSalesOrderItemScheduleLines
+    intent: List schedule lines for a sales order item
+    question: What quantities and delivery dates are confirmed for a sales order item?
+  phrasing_ops: 1
   slug: sap-s4hana-schedule-lines-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: spec
   description: Operations on header and item text records
   name: SAP S/4HANA Text API
+  phrasing_intents:
+  - id: listSalesOrderTexts
+    intent: Get the text records on a sales order
+    question: What notes and comments are on a sales order?
+  phrasing_ops: 1
   slug: sap-s4hana-text-api
-artifact_total: 95
+artifact_total: 97
 collections:
 - collection_type: open
   name: SAP S/4HANA Sales Order Partners API
@@ -102,6 +172,125 @@ collections:
   name: SAP S/4HANA Sales Order Partners Text API
   slug: open-sap-s4hana-text-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/sap-s4hana/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/rules/sap-s4hana-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-s4hana-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/rules/sap-s4hana-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-s4hana-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/rules/sap-s4hana-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-s4hana-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/json-ld/sap-s4hana-sales-order-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sap-s4hana-sales-order-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/vocabulary/sap-s4hana-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sap-s4hana-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/data-model/sap-s4hana-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sap-s4hana-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/security/sap-s4hana-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/sap-s4hana-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/errors/sap-s4hana-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sap-s4hana-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sap-s4hana/conformance/sap-s4hana-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sap-s4hana-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sap-s4hana/llms/sap-s4hana-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sap-s4hana-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sap-s4hana/a2a/sap-s4hana-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/sap-s4hana-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-sap-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-sap-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-partners-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-partners-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-partner-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-partner-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-help-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-developers-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-s4hana-developer-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sap-s4hana/well-known/sap-s4hana-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sap-s4hana-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sap-s4hana/hosts/sap-s4hana-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sap-s4hana-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sap-s4hana/vendors/sap-s4hana-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sap-s4hana-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.sap.com/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -127,7 +316,7 @@ common:
   url: https://sap.com
 - group: other
   href: https://artifacts.apis.io/sap-s4hana/capabilities/sap-s4hana-capability-edges.yml
-  title: ''
+  title: SAP S/4HANA Business Capability Map
   type: CapabilityMap
   url: capabilities/sap-s4hana-capability-edges.yml
 - group: agent
@@ -227,50 +416,55 @@ common:
   title: ''
   type: StatusPage
   url: https://www.sap.com/about/cloud-trust-center/cloud-service-status.html
+- group: other
+  href: https://artifacts.apis.io/sap-s4hana/privacy/sap-s4hana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sap-s4hana-privacy-policy.yml
 created: '2024-01-15'
 description: Collection of SAP S/4HANA Cloud and On-Premise APIs for enterprise resource planning.
 examples:
 - key_count: 1
-  name: Sap S4Hana Sales Order O Data Error Example
+  name: SAP S/4HANA Sales Order O Data Error Example
   slug: sap-s4hana-sales-order-o-data-error-example
 - key_count: 20
-  name: Sap S4Hana Sales Order Sales Order Create Example
+  name: SAP S/4HANA Sales Order Sales Order Create Example
   slug: sap-s4hana-sales-order-sales-order-create-example
 - key_count: 59
-  name: Sap S4Hana Sales Order Sales Order Example
+  name: SAP S/4HANA Sales Order Sales Order Example
   slug: sap-s4hana-sales-order-sales-order-example
 - key_count: 6
-  name: Sap S4Hana Sales Order Sales Order Header Partner Example
+  name: SAP S/4HANA Sales Order Sales Order Header Partner Example
   slug: sap-s4hana-sales-order-sales-order-header-partner-example
 - key_count: 29
-  name: Sap S4Hana Sales Order Sales Order Header Prcg Elmnt Example
+  name: SAP S/4HANA Sales Order Sales Order Header Prcg Elmnt Example
   slug: sap-s4hana-sales-order-sales-order-header-prcg-elmnt-example
 - key_count: 20
-  name: Sap S4Hana Sales Order Sales Order Item Create Example
+  name: SAP S/4HANA Sales Order Sales Order Item Create Example
   slug: sap-s4hana-sales-order-sales-order-item-create-example
 - key_count: 55
-  name: Sap S4Hana Sales Order Sales Order Item Example
+  name: SAP S/4HANA Sales Order Sales Order Item Example
   slug: sap-s4hana-sales-order-sales-order-item-example
 - key_count: 5
-  name: Sap S4Hana Sales Order Sales Order Item Partner Example
+  name: SAP S/4HANA Sales Order Sales Order Item Partner Example
   slug: sap-s4hana-sales-order-sales-order-item-partner-example
 - key_count: 19
-  name: Sap S4Hana Sales Order Sales Order Item Prcg Elmnt Example
+  name: SAP S/4HANA Sales Order Sales Order Item Prcg Elmnt Example
   slug: sap-s4hana-sales-order-sales-order-item-prcg-elmnt-example
 - key_count: 5
-  name: Sap S4Hana Sales Order Sales Order Item Text Example
+  name: SAP S/4HANA Sales Order Sales Order Item Text Example
   slug: sap-s4hana-sales-order-sales-order-item-text-example
 - key_count: 11
-  name: Sap S4Hana Sales Order Sales Order Item Update Example
+  name: SAP S/4HANA Sales Order Sales Order Item Update Example
   slug: sap-s4hana-sales-order-sales-order-item-update-example
 - key_count: 13
-  name: Sap S4Hana Sales Order Sales Order Schedule Line Example
+  name: SAP S/4HANA Sales Order Sales Order Schedule Line Example
   slug: sap-s4hana-sales-order-sales-order-schedule-line-example
 - key_count: 4
-  name: Sap S4Hana Sales Order Sales Order Text Example
+  name: SAP S/4HANA Sales Order Sales Order Text Example
   slug: sap-s4hana-sales-order-sales-order-text-example
 - key_count: 11
-  name: Sap S4Hana Sales Order Sales Order Update Example
+  name: SAP S/4HANA Sales Order Sales Order Update Example
   slug: sap-s4hana-sales-order-sales-order-update-example
 features:
 - description: RESTful APIs following OData protocol for standardized CRUD operations and query capabilities.
@@ -286,7 +480,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Sap S4Hana Finops
+  name: SAP S/4HANA Finops
   primary_unit: ''
   service_category: ERP
   slug: sap-s4hana-finops
@@ -387,49 +581,49 @@ json_schemas:
   property_count: 11
   slug: sap-s4hana-salesorderupdate
 json_structures:
-- name: Sap S4Hana Sales Order O Data Error Structure
+- name: SAP S/4HANA Sales Order O Data Error Structure
   property_count: 1
   slug: sap-s4hana-sales-order-o-data-error-structure
-- name: Sap S4Hana Sales Order Sales Order Create Structure
+- name: SAP S/4HANA Sales Order Sales Order Create Structure
   property_count: 20
   slug: sap-s4hana-sales-order-sales-order-create-structure
-- name: Sap S4Hana Sales Order Sales Order Header Partner Structure
+- name: SAP S/4HANA Sales Order Sales Order Header Partner Structure
   property_count: 6
   slug: sap-s4hana-sales-order-sales-order-header-partner-structure
-- name: Sap S4Hana Sales Order Sales Order Header Prcg Elmnt Structure
+- name: SAP S/4HANA Sales Order Sales Order Header Prcg Elmnt Structure
   property_count: 29
   slug: sap-s4hana-sales-order-sales-order-header-prcg-elmnt-structure
-- name: Sap S4Hana Sales Order Sales Order Item Create Structure
+- name: SAP S/4HANA Sales Order Sales Order Item Create Structure
   property_count: 20
   slug: sap-s4hana-sales-order-sales-order-item-create-structure
-- name: Sap S4Hana Sales Order Sales Order Item Partner Structure
+- name: SAP S/4HANA Sales Order Sales Order Item Partner Structure
   property_count: 5
   slug: sap-s4hana-sales-order-sales-order-item-partner-structure
-- name: Sap S4Hana Sales Order Sales Order Item Prcg Elmnt Structure
+- name: SAP S/4HANA Sales Order Sales Order Item Prcg Elmnt Structure
   property_count: 19
   slug: sap-s4hana-sales-order-sales-order-item-prcg-elmnt-structure
-- name: Sap S4Hana Sales Order Sales Order Item Structure
+- name: SAP S/4HANA Sales Order Sales Order Item Structure
   property_count: 55
   slug: sap-s4hana-sales-order-sales-order-item-structure
-- name: Sap S4Hana Sales Order Sales Order Item Text Structure
+- name: SAP S/4HANA Sales Order Sales Order Item Text Structure
   property_count: 5
   slug: sap-s4hana-sales-order-sales-order-item-text-structure
-- name: Sap S4Hana Sales Order Sales Order Item Update Structure
+- name: SAP S/4HANA Sales Order Sales Order Item Update Structure
   property_count: 11
   slug: sap-s4hana-sales-order-sales-order-item-update-structure
-- name: Sap S4Hana Sales Order Sales Order Schedule Line Structure
+- name: SAP S/4HANA Sales Order Sales Order Schedule Line Structure
   property_count: 13
   slug: sap-s4hana-sales-order-sales-order-schedule-line-structure
-- name: Sap S4Hana Sales Order Sales Order Structure
+- name: SAP S/4HANA Sales Order Sales Order Structure
   property_count: 59
   slug: sap-s4hana-sales-order-sales-order-structure
-- name: Sap S4Hana Sales Order Sales Order Text Structure
+- name: SAP S/4HANA Sales Order Sales Order Text Structure
   property_count: 4
   slug: sap-s4hana-sales-order-sales-order-text-structure
-- name: Sap S4Hana Sales Order Sales Order Update Structure
+- name: SAP S/4HANA Sales Order Sales Order Update Structure
   property_count: 11
   slug: sap-s4hana-sales-order-sales-order-update-structure
-- name: Sap S4Hana Structure
+- name: SAP S/4HANA Structure
   property_count: 0
   slug: sap-s4hana-structure
 jsonld:
@@ -446,21 +640,21 @@ modified: '2026-09-16'
 name: SAP S/4HANA
 nav: Providers
 network: true
-overview: 'SAP S/4HANA publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Partners API, Pricing Elements API, Sales Order Items API, and 3 more. Tagged areas include Business Applications, Cloud, ERP, Finance, and Human Resources.
+overview: 'SAP S/4HANA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Partners API, Pricing Elements API, Sales Order Items API, and 3 more. Tagged areas include Business Applications, Cloud, ERP, Finance, and Human Resources.
 
 
-  The SAP S/4HANA catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The SAP S/4HANA catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  SAP S/4HANA''s developer surface includes authentication, developer portal, getting-started guide, changelog, support, and 24 more developer resources.'
+  SAP S/4HANA''s developer surface includes documentation, authentication, developer portal, getting-started guide, changelog, support, and 48 more developer resources.'
 plans:
-- name: Sap S4Hana Plans Pricing
+- name: SAP S/4HANA Plans Pricing
   plan_count: 1
   slug: sap-s4hana-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Sap S4Hana Rate Limits
+  name: SAP S/4HANA Rate Limits
   slug: sap-s4hana-rate-limits
 rules:
 - authorship: generated
@@ -475,6 +669,18 @@ rules:
     warn: 5
   slug: sap-s4hana-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: SAP S/4HANA API Rules
+  rule_count: 66
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 1
+  slug: sap-s4hana-rules
+- authorship: generated
   effective_rule_count: 58
   extends:
   - spectral:oas
@@ -487,44 +693,64 @@ rules:
     warn: 9
   slug: sap-s4hana-spectral-rules
 scopes:
-- name: Sap S4Hana Scopes
+- name: SAP S/4HANA Scopes
   scope_count: 1
   slug: sap-s4hana-scopes
   summary_line: 1 scope · clientCredentials
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.29
+      facet: regulatory
+      mean: 18.8
+      score: 40.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.59
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 48.5
+    artifact_dirs: 33
+    catalog_earned: 53.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.5
+    catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 26.3
-    contract_governance: 13.6
-    contract_quality: 65.6
-    developer_ergonomics: 15.5
-    discoverability: 42.9
-    operational_transparency: 34.2
-  previous_composite: 37.6
+    access_clarity: 25.5
+    contract_governance: 31.8
+    contract_quality: 76.1
+    developer_ergonomics: 16.9
+    discoverability: 53.6
+    operational_transparency: 33.3
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -532,17 +758,22 @@ score:
 screenshot: https://apis.io/screenshots/sap-s4hana/sap-s4hana-2026-06-20T193430.png
 security:
 - kind: authentication
-  name: Sap S4Hana Authentication
+  name: SAP S/4HANA Authentication
   slug: sap-s4hana-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Sap S4Hana Domain Security
+  name: SAP S/4HANA Domain Security
   slug: sap-s4hana-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Sap S4Hana Vulnerability Disclosure
+  name: SAP S/4HANA Vulnerability Disclosure
   slug: sap-s4hana-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: sap-s4hana-create-sales-order
+  slug: sap-s4hana-create-sales-order
+  url: https://artifacts.apis.io/sap-s4hana/skills/sap-s4hana-create-sales-order.md
 slug: sap-s4hana
 tags:
 - Business Applications

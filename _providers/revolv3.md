@@ -15,36 +15,48 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: API for Revolv3 payment processing platform
   name: Revolv3 API
   slug: revolv3-api
-artifact_total: 6
+artifact_total: 7
 asyncapis:
 - description: ''
   name: Revolv3 Webhooks
@@ -162,8 +174,39 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.revolv3.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/revolv3/terms/revolv3-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/revolv3-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/revolv3/privacy/revolv3-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/revolv3-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/revolv3/eligibility/revolv3-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/revolv3-eligibility.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.revolv3.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.revolv3.com/.well-known/skills/index.json
 created: '2026-10-26'
 description: Revolv3 provides an enterprise payment processing platform focused on maximizing first‑pass approval rates. It offers SaaS subscription billing, payment optimization, orchestration, and a next‑gen payment gateway for platforms and marketplaces. The solution supports high‑risk payments, scaling for businesses, and integrates with various ERP and CRM systems. Revolv3 aims to reduce friction, improve transaction success, and deliver flexible pricing models for enterprises.
+finops:
+- has_sources: true
+  method: derived
+  name: Revolv3 Finops
+  primary_unit: ''
+  service_category: ''
+  slug: revolv3-finops
+  template: true
 image: https://cdn.prod.website-files.com/63acb178f030e116ab0b6874/63b74e8a6f6d0179663c8997_Revolv3%20SEO.jpg
 layout: provider
 modified: '2026-10-26'
@@ -176,7 +219,7 @@ overview: 'Revolv3 is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Revolv3 catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Revolv3''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 18 more developer resources.'
+  Revolv3''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
 plans:
 - name: Revolv3 Plans Pricing
   plan_count: 1
@@ -184,29 +227,40 @@ plans:
 random_paper: 1
 score:
   band: developing
-  composite: 41.0
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.76
+      facet: regulatory
+      mean: 19.5
+      score: 31.2
+      weight: 0.15
+    base: 47.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.32
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 29.8
+    developer_ergonomics: 52.8
     discoverability: 66.1
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.3
+  previous_composite: 49.3
   provenance:
     conformance: first-party
     mcp: unknown
@@ -219,10 +273,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

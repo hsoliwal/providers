@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.9
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,6 +64,11 @@ apis:
   slug: lendis-io-website-wordpress-rest
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/lendis/capabilities/lendis-capability-edges.yml
+  title: Lendis Business Capability Map
+  type: CapabilityMap
+  url: capabilities/lendis-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lendis/skills/lendis-harvest-catalog.md
   title: ''
@@ -166,6 +183,21 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/lendis-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/lendis/terms/lendis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lendis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lendis/privacy/lendis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lendis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lendis/eligibility/lendis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lendis-eligibility.yml
 created: '2026-07-17'
 description: Lendis GmbH is a Berlin-based B2B technology company, founded in 2018, that rents IT hardware to German small and mid-sized businesses under a Device-as-a-Service (DaaS) model. Lendis bundles hardware procurement, configuration and staging, delivery logistics, financing, IT support, lifecycle management and device offboarding into a single monthly rental rate, and manages the whole estate through LendisOS, a web platform covering a self-service shop, order tracking, asset inventory and contract management. The company targets organisations of roughly 50 to 500 employees that want to avoid tying up capital in laptops, smartphones, monitors and accessories. Lendis publishes no public developer program; its commercial platform runs on a private AWS API Gateway at api.lendis.io. Its marketing site does expose a public read-only WordPress REST content API, and Lendis publishes a machine-readable llms.txt for AI agents.
 image: https://res.cloudinary.com/lendis-gmbh/images/f_svg,q_auto/fl_sanitize/v1774942862/www.lendis.io/lendis-logo-it/lendis-logo-it.svg
@@ -177,26 +209,37 @@ network: true
 overview: 'Lendis is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Enterprise Software, Device As A Service, IT Hardware, and Leasing.
 
 
-  Lendis'' developer surface includes engineering blog, support, YouTube channel, authentication, and 21 more developer resources.'
-random_paper: 15
+  Lendis'' developer surface includes engineering blog, support, YouTube channel, authentication, and 25 more developer resources.'
+random_paper: 39
 score:
   band: emerging
-  composite: 19.8
+  composite: 22.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 21.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.4
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
+    contract_quality: 2.0
+    developer_ergonomics: 29.7
     discoverability: 64.3
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -205,7 +248,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 20.7
+  previous_composite: 22.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -221,9 +264,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -238,13 +281,15 @@ security:
 - kind: domain-security
   name: Lendis Domain Security
   slug: lendis-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
 - name: Harvest the Lendis site catalog
   slug: lendis-harvest-catalog
+  url: https://artifacts.apis.io/lendis/skills/lendis-harvest-catalog.md
 - name: Research Lendis content
   slug: lendis-research-content
+  url: https://artifacts.apis.io/lendis/skills/lendis-research-content.md
 slug: lendis
 tags:
 - Company

@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -20,30 +20,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: 'ONC Certified FHIR R4 (v4.0.1) API implementing US Core 6.1.0, SMART App Launch 2.0.0, and Bulk Data Access 1.0.1. Provides read and search access across 47 FHIR resource types (Patient, Observation, '
@@ -235,6 +247,36 @@ common:
   title: ''
   type: Support
   url: https://help.practicefusion.com/s/article/using-fhir-in-practice-fusion
+- group: commercial
+  href: https://artifacts.apis.io/practice-fusion/terms/practice-fusion-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/practice-fusion-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/practice-fusion/privacy/practice-fusion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/practice-fusion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/practice-fusion/compliance/practice-fusion-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/practice-fusion-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/practice-fusion/eligibility/practice-fusion-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/practice-fusion-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/practice-fusion/ai-preferences/practice-fusion-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/practice-fusion-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/practice-fusion/data-license/practice-fusion-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/practice-fusion-data-license.yml
 created: '2026-07-17'
 description: Practice Fusion is a cloud-based electronic health record (EHR) platform for independent ambulatory medical practices, serving roughly 6.4% of U.S. ambulatory practices with more than 43 million clinical records and around 5 million patient visits per month. Its developer surface centers on an ONC Certified Health IT FHIR R4 (Patient Data Sharing / PDS) API implementing US Core 6.1.0, SMART App Launch 2.0.0, and Bulk Data Access 1.0.1 over SMART-on-FHIR OAuth2, alongside proprietary bi-directional Labs and Imaging APIs and a partner marketplace of 600+ integrated companies.
 finops:
@@ -254,12 +296,12 @@ network: true
 overview: 'Practice Fusion is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Electronic Health Records, FHIR, and Interoperability.
 
 
-  Practice Fusion''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, engineering blog, and 32 more developer resources.'
+  Practice Fusion''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, engineering blog, and 38 more developer resources.'
 plans:
 - name: Practice Fusion Plans Pricing
   plan_count: 2
   slug: practice-fusion-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Practice Fusion Rate Limits
@@ -271,9 +313,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.9
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.04
+      facet: regulatory
+      mean: 12.1
+      score: 45.7
+      weight: 0.15
+    base: 55.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.04
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 51.0
     catalog_earned_first_party: 8.0
     catalog_gap: 64.0
@@ -281,18 +334,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 86.2
     contract_governance: 18.2
-    contract_quality: 32.3
-    developer_ergonomics: 56.5
+    contract_quality: 44.4
+    developer_ergonomics: 55.2
     discoverability: 78.6
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.9
+  previous_composite: 60.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -302,13 +355,15 @@ score:
     jurisdictions:
     - jurisdiction: US
       standard: hipaa
+    - jurisdiction: US
+      standard: us-core
     jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 46.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -336,12 +391,16 @@ skill_count: 4
 skills:
 - name: Run a Practice Fusion FHIR Bulk Data group export
   slug: practice-fusion-bulk-export
+  url: https://artifacts.apis.io/practice-fusion/skills/practice-fusion-bulk-export.md
 - name: Retrieve clinical documents and provenance from Practice Fusion
   slug: practice-fusion-clinical-documents
+  url: https://artifacts.apis.io/practice-fusion/skills/practice-fusion-clinical-documents.md
 - name: Connect to a Practice Fusion FHIR endpoint with SMART on FHIR
   slug: practice-fusion-connect-smart
+  url: https://artifacts.apis.io/practice-fusion/skills/practice-fusion-connect-smart.md
 - name: Assemble a patient chart summary from Practice Fusion
   slug: practice-fusion-patient-chart-summary
+  url: https://artifacts.apis.io/practice-fusion/skills/practice-fusion-patient-chart-summary.md
 slug: practice-fusion
 tags:
 - Company

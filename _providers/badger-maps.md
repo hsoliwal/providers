@@ -14,33 +14,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -54,26 +66,75 @@ apis:
   baseurl_source: declared
   description: Accounts (customers) - the businesses and contacts a rep maps and visits.
   name: Badger Maps Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List accounts (customers)
+    question: Which customers are in my account?
+  - id: createAccount
+    intent: Create an account (customer)
+    question: How do I add a new customer to my account?
+  - id: getAccount
+    intent: Get an account and its locations
+    question: What locations and custom fields does a customer have?
+  - id: updateAccount
+    intent: Update an account
+    question: Can I change the owner of an existing customer account?
+  - id: deleteAccount
+    intent: Delete an account
+    question: How do I remove a customer from my account?
+  phrasing_ops: 5
   slug: badger-maps-accounts-api
 - baseURL: https://badgerapis.badgermapping.com/api/2
   baseurl_source: declared
   description: Timestamped activity logs recorded against an account (the /appointments/ resource).
   name: Badger Maps Check-Ins API
+  phrasing_intents:
+  - id: listCheckIns
+    intent: List check-ins for an account
+    question: Which check-ins have been recorded against a customer?
+  - id: createCheckIn
+    intent: Record a check-in for an account
+    question: How do I record a visit to a customer's site?
+  phrasing_ops: 2
   slug: badger-maps-check-ins-api
 - baseURL: https://badgerapis.badgermapping.com/api/2
   baseurl_source: declared
   description: Physical, geocoded locations attached to an account.
   name: Badger Maps Locations API
+  phrasing_intents:
+  - id: updateLocation
+    intent: Update an account location
+    question: How do I change the address of a location on my account?
+  phrasing_ops: 1
   slug: badger-maps-locations-api
 - baseURL: https://badgerapis.badgermapping.com/api/2
   baseurl_source: declared
   description: Optimized driving routes and their ordered waypoints.
   name: Badger Maps Routes API
+  phrasing_intents:
+  - id: listRoutes
+    intent: List my routes
+    question: Which routes have I planned for today?
+  - id: getRoute
+    intent: Get a route with its waypoints
+    question: What stops are on a specific route and in what order?
+  phrasing_ops: 2
   slug: badger-maps-routes-api
 - baseURL: https://badgerapis.badgermapping.com/api/2
   baseurl_source: declared
   description: Authentication, the authenticated user profile, and user search.
   name: Badger Maps Users API
+  phrasing_intents:
+  - id: login
+    intent: Get an API token
+    question: How do I get an API token to call the Badger Maps API?
+  - id: getProfile
+    intent: Get the authenticated user's profile
+    question: What company and profile settings does the logged-in user have?
+  - id: searchUsers
+    intent: Search managed users
+    question: How do I find a user by email or user ID?
+  phrasing_ops: 3
   slug: badger-maps-users-api
 artifact_total: 24
 asyncapis:
@@ -102,7 +163,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/badger-maps/capabilities/badger-maps-capability-edges.yml
-  title: ''
+  title: Badger Maps Business Capability Map
   type: CapabilityMap
   url: capabilities/badger-maps-capability-edges.yml
 - group: agent
@@ -255,6 +316,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.badgermapping.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/badger-maps/terms/badger-maps-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/badger-maps-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/badger-maps/privacy/badger-maps-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/badger-maps-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/badger-maps/eligibility/badger-maps-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/badger-maps-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/badger-maps/ai-preferences/badger-maps-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/badger-maps-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/badger-maps/data-license/badger-maps-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/badger-maps-data-license.yml
 created: '2026-07-04'
 description: Badger Maps is field sales route planning, mapping, and CRM software for outside sales and field teams - it optimizes daily driving routes, maps and filters accounts on a territory, captures check-ins, and reports on rep activity. Badger Maps also exposes a token-authenticated REST API (base https://badgerapis.badgermapping.com/api/2) that lets teams programmatically manage accounts (customers), account locations, routes, check-ins, and users, and sync data with CRMs and other systems. API/Developer Key access is included with paid plans (max 25k requests per day, per team); the key must be enabled by contacting Badger Maps support.
 finops:
@@ -271,13 +357,13 @@ modified: '2026-08-13'
 name: Badger Maps
 nav: Providers
 network: true
-overview: 'Badger Maps publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Check-Ins API, Locations API, and 2 more. Tagged areas include Field Sales, Route Planning, Mapping, CRM, and Sales Enablement.
+overview: 'Badger Maps publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accounts API, Check-Ins API, Locations API, and 2 more. Tagged areas include Field Sales, Route Planning, Mapping, CRM, and Sales Enablement.
 
 
   The Badger Maps catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Badger Maps'' developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 27 more developer resources.'
+  Badger Maps'' developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 32 more developer resources.'
 plans:
 - name: Badger Maps Plans Pricing
   plan_count: 8
@@ -305,9 +391,26 @@ rules:
   slug: badger-maps-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.43
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -315,13 +418,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 61.3
-    developer_ergonomics: 48.2
+    developer_ergonomics: 47.1
     discoverability: 66.1
-    operational_transparency: 57.9
-  previous_composite: 58.8
+    operational_transparency: 54.8
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -337,9 +440,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -353,17 +456,21 @@ security:
 - kind: domain-security
   name: Badger Maps Domain Security
   slug: badger-maps-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: Authenticate to Badger Maps and resolve custom field mappings
   slug: badger-maps-authenticate-and-map-fields
+  url: https://artifacts.apis.io/badger-maps/skills/badger-maps-authenticate-and-map-fields.md
 - name: Log and review Badger Maps check-ins
   slug: badger-maps-log-and-review-check-ins
+  url: https://artifacts.apis.io/badger-maps/skills/badger-maps-log-and-review-check-ins.md
 - name: Read Badger Maps routes and correct account locations
   slug: badger-maps-read-routes-and-fix-locations
+  url: https://artifacts.apis.io/badger-maps/skills/badger-maps-read-routes-and-fix-locations.md
 - name: Sync accounts into Badger Maps from a CRM or list
   slug: badger-maps-sync-accounts-from-crm
+  url: https://artifacts.apis.io/badger-maps/skills/badger-maps-sync-accounts-from-crm.md
 slug: badger-maps
 tags:
 - Field Sales

@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: The IATA Open API Hub aggregates airline-published APIs covering flight status, customer flight info, destinations, port lists, ticket validation, baggage claims, pet travel, and verifiable credential
@@ -109,7 +121,7 @@ description: The International Air Transport Association (IATA) is the global tr
 finops:
 - has_sources: false
   method: generated
-  name: Iata Finops
+  name: IATA Finops
   primary_unit: request
   service_category: API
   slug: iata-finops
@@ -125,17 +137,28 @@ overview: 'IATA is listed with 3 APIs on the [APIs.io](https://apis.io/) network
 
   IATA''s developer surface includes developer portal, support, code examples, engineering blog, and 8 more developer resources.'
 plans:
-- name: Iata Plans Pricing
+- name: IATA Plans Pricing
   plan_count: 3
   slug: iata-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Iata Rate Limits
+  name: IATA Rate Limits
   slug: iata-rate-limits
 score:
   band: emerging
-  composite: 15.6
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 15.1
+      score: 14.4
+      weight: 0.15
+    base: 15.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.73
   coverage:
     artifact_dirs: 9
     catalog_earned: 41.0
@@ -145,21 +168,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
-    contract_quality: 6.5
-    developer_ergonomics: 21.4
+    contract_quality: 7.8
+    developer_ergonomics: 20.9
     discoverability: 62.5
-    operational_transparency: 18.4
-  previous_composite: 15.6
+    operational_transparency: 16.7
+  previous_composite: 15.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -168,11 +192,11 @@ score:
 screenshot: https://apis.io/screenshots/iata/iata-2026-06-20T183109.png
 security:
 - kind: domain-security
-  name: Iata Domain Security
+  name: IATA Domain Security
   slug: iata-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Iata Vulnerability Disclosure
+  name: IATA Vulnerability Disclosure
   slug: iata-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: iata

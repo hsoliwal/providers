@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: npm-compatible package registry API implemented by vsr, vlt's serverless registry. Exposes package publish/install endpoints (packuments, tarballs, dist-tags), user and token management, granular acce
@@ -192,12 +204,32 @@ common:
   title: ''
   type: Benchmarks
   url: https://benchmarks.vlt.sh/
+- group: commercial
+  href: https://artifacts.apis.io/vlt/terms/vlt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vlt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vlt/privacy/vlt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vlt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vlt/compliance/vlt-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vlt-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vlt/eligibility/vlt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vlt-eligibility.yml
 created: '2026-07-17'
 description: vlt (pronounced "volt") is a JavaScript package management company started by the creator of npm and former members of the npm core team, and backed by Accel. It ships the open source vlt package manager CLI, the npm-compatible vlt serverless registry (vsr) that runs on Cloudflare's edge network, and a hosted registry platform at vlt.io with user, token, and access management exposed through an npm-compatible registry API at registry.vlt.io.
 finops:
 - has_sources: true
   method: derived
-  name: Vlt Finops
+  name: vlt Finops
   primary_unit: user / month
   service_category: ''
   slug: vlt-finops
@@ -211,17 +243,28 @@ network: true
 overview: 'vlt is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, JavaScript, Package Management, Package Registry, and Developer Tools.
 
 
-  vlt''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, engineering blog, pricing, and 26 more developer resources.'
+  vlt''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, engineering blog, pricing, and 30 more developer resources.'
 plans:
-- name: Vlt Plans
+- name: vlt Plans
   plan_count: 4
   slug: vlt-plans
-random_paper: 6
+random_paper: 22
 score:
   band: developing
-  composite: 49.7
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    base: 42.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.67
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 23
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -229,13 +272,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 64.3
-    discoverability: 67.0
-    operational_transparency: 50.0
-  previous_composite: 49.7
+    developer_ergonomics: 44.2
+    discoverability: 75.0
+    operational_transparency: 47.6
+  previous_composite: 45.7
   provenance:
     conformance: first-party
   regulatory:
@@ -243,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -254,15 +297,15 @@ score:
 screenshot: https://apis.io/screenshots/vlt/vlt-2026-08-17T082814.png
 security:
 - kind: authentication
-  name: Vlt Authentication
+  name: vlt Authentication
   slug: vlt-authentication
   summary_line: http-bearer/oidc-exchange · 4 schemes
 - kind: domain-security
-  name: Vlt Domain Security
+  name: vlt Domain Security
   slug: vlt-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Vlt Vulnerability Disclosure
+  name: vlt Vulnerability Disclosure
   slug: vlt-vulnerability-disclosure
   summary_line: no policy recorded
 slug: vlt

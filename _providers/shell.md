@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -54,11 +66,6 @@ apis:
 - description: The Shell Aviation Fuel Reseller API enables aviation fuel resellers and operators to manage fuel procurement, pricing queries, order placement, and delivery logistics for Shell Aviation fuel products
   name: Shell Aviation Fuel Reseller API
   slug: aviation-fuel-reseller
-- baseURL: https://api.shell.com/loyalty/v1
-  baseurl_source: spec
-  description: Manage loyalty accounts
-  name: Shell Accounts API
-  slug: shell-accounts-api
 - baseURL: https://api.shell.com/mobility/v2
   baseurl_source: spec
   description: Manage B2B fuel cards
@@ -104,12 +111,17 @@ apis:
   description: Query Shell fuel and EV charging sites
   name: Shell Sites API
   slug: shell-sites-api
+- baseURL: https://api.shell.com/loyalty/v1
+  baseurl_source: declared
+  description: Manage loyalty accounts
+  name: Shell Accounts API
+  slug: shell-accounts-api
 - baseURL: https://api.shell.com/mobility/v2
-  baseurl_source: spec
+  baseurl_source: declared
   description: Retrieve fuel card transaction data
   name: Shell Transactions API
   slug: shell-transactions-api
-artifact_total: 81
+artifact_total: 89
 collections:
 - collection_type: postman
   name: Shell B2B Mobility Accounts API
@@ -187,6 +199,62 @@ collections:
   name: Shell B2B Mobility Accounts Transactions API
   slug: open-shell-transactions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/shell/rules/shell-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shell-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shell/rules/shell-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shell-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/shell/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/shell/data-model/shell-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/shell-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/shell/conformance/shell-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/shell-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/shell/hosts/shell-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/shell-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/shell/integrations/shell-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/shell-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/shell/vendors/shell-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/shell-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://account.shell.com/register?response_type=code&client_id=we4xtd5v4tm3axxgpte4d38wcqfzqam9&redirect_uri=https%3A//developer.shell.com/hybridauth-connect/authenticate/hybridauth_connect_external_sso&scope=openid&state=HA-ZLSU06YPN4VO2RWG1J5D8FTHMBKQ9ECAI3X7
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.shell.com/news-and-insights/newsroom/email-alerts.html
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.shell.com/who-we-are/leadership/board-of-directors.html
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.shell.com/
 - group: commercial
   href: https://artifacts.apis.io/shell/plans/shell-plans-pricing.yml
   title: ''
@@ -204,7 +272,7 @@ common:
   url: finops/shell-finops.yml
 - group: other
   href: https://artifacts.apis.io/shell/capabilities/shell-capability-edges.yml
-  title: ''
+  title: Shell Business Capability Map
   type: CapabilityMap
   url: capabilities/shell-capability-edges.yml
 - group: build
@@ -293,6 +361,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/shell-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/shell/privacy/shell-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shell-privacy-policy.yml
 created: '2025-03-01'
 description: Royal Dutch Shell plc is a global energy company operating across oil, gas, renewable energy, lubricants, aviation fuel, and mobility sectors. The Shell Developer Portal provides APIs for B2B mobility card management, loyalty programs, lubricants ordering, aviation fuel reselling, and fleet management. SDKs are available in Java, .NET, TypeScript, PHP, Python, and Ruby.
 examples:
@@ -309,6 +382,12 @@ finops:
   template: false
 image: https://www.shell.com/etc/designs/shell/clientlib-main/img/shell-logo.png
 json_schemas:
+- name: AccountEnrollRequest
+  property_count: 8
+  slug: shell-account-enroll-request
+- name: AccountUpdateRequest
+  property_count: 5
+  slug: shell-account-update-request
 - name: AccountEnrollRequest
   property_count: 8
   slug: shell-accountenrollrequest
@@ -350,10 +429,16 @@ json_schemas:
   slug: shell-invoicelistresponse
 - name: LoyaltyAccount
   property_count: 11
+  slug: shell-loyalty-account
+- name: LoyaltyAccount
+  property_count: 11
   slug: shell-loyaltyaccount
 - name: LoyaltyTransaction
   property_count: 8
   slug: shell-loyaltytransaction
+- name: LubricantsAccount
+  property_count: 8
+  slug: shell-lubricants-account
 - name: LubricantsAccount
   property_count: 8
   slug: shell-lubricantsaccount
@@ -396,6 +481,9 @@ json_schemas:
 - name: SiteListResponse
   property_count: 4
   slug: shell-sitelistresponse
+- name: TransactionListResponse
+  property_count: 4
+  slug: shell-transaction-list-response
 - name: Shell Fuel Card Transaction
   property_count: 19
   slug: shell-transaction
@@ -419,18 +507,18 @@ modified: '2026-05-19'
 name: Shell
 nav: Providers
 network: true
-overview: 'Shell publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Cards API, Catalogue API, and 9 more. Tagged areas include Aviation, EV Charging, Energy, Fleet Management, and Fuel.
+overview: 'Shell publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Cards API, Catalogue API, Invoices API, and 9 more. Tagged areas include Aviation, EV Charging, Energy, Fleet Management, and Fuel.
 
 
   The Shell catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Shell''s developer surface includes authentication, getting-started guide, support, engineering blog, and 20 more developer resources.'
+  Shell''s developer surface includes signup flow, documentation, authentication, getting-started guide, support, engineering blog, and 31 more developer resources.'
 plans:
 - name: Shell Plans Pricing
   plan_count: 1
   slug: shell-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Shell Rate Limits
@@ -466,9 +554,26 @@ scopes:
   summary_line: 9 scopes · clientCredentials
 score:
   band: developing
-  composite: 49.4
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 13.2
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.9
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 37
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
@@ -476,32 +581,35 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
-    contract_governance: 27.3
-    contract_quality: 62.8
-    developer_ergonomics: 51.2
-    discoverability: 62.5
-    operational_transparency: 26.3
-  previous_composite: 49.4
+    access_clarity: 36.2
+    contract_governance: 31.8
+    contract_quality: 70.1
+    developer_ergonomics: 51.7
+    discoverability: 66.1
+    operational_transparency: 23.8
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/shell/shell-2026-06-20T193753.png
 security:
 - kind: authentication
@@ -512,6 +620,17 @@ security:
   name: Shell Domain Security
   slug: shell-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: shell-card-management
+  slug: shell-card-management
+  url: https://artifacts.apis.io/shell/skills/shell-card-management.md
+- name: shell-enroll-and-retrieve-account
+  slug: shell-enroll-and-retrieve-account
+  url: https://artifacts.apis.io/shell/skills/shell-enroll-and-retrieve-account.md
+- name: shell-offer-assignment
+  slug: shell-offer-assignment
+  url: https://artifacts.apis.io/shell/skills/shell-offer-assignment.md
 slug: shell
 tags:
 - Aviation

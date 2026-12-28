@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: High-performance proto3 gRPC API (with gRPC-Web for browsers) for the Thru blockchain. QueryService exposes 24 read operations over accounts, blocks, transactions, events, state proofs, and node statu
@@ -185,10 +197,21 @@ overview: 'Unto Labs is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Unto Labs'' developer surface includes documentation, getting-started guide, support, changelog, CLI, authentication, sandbox, and 19 more developer resources.'
-random_paper: 5
+random_paper: 37
 score:
   band: thin
-  composite: 31.2
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    base: 33.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.41
   coverage:
     artifact_dirs: 21
     catalog_earned: 37.0
@@ -200,11 +223,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
-    contract_quality: 24.0
-    developer_ergonomics: 62.5
+    contract_quality: 28.6
+    developer_ergonomics: 69.2
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 31.2
+    operational_transparency: 38.1
+  previous_composite: 33.4
   provenance:
     conformance: derived
     mcp: first-party
@@ -214,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -236,8 +259,10 @@ skill_count: 2
 skills:
 - name: Set up the Thru CLI, create an account, and fund it from the faucet
   slug: unto-labs-fund-and-create-account
+  url: https://artifacts.apis.io/unto-labs/skills/unto-labs-fund-and-create-account.md
 - name: Inspect Thru chain state with the Explorer MCP
   slug: unto-labs-inspect-chain-state
+  url: https://artifacts.apis.io/unto-labs/skills/unto-labs-inspect-chain-state.md
 slug: unto-labs
 tags:
 - Company

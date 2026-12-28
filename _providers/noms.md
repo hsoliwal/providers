@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Open access
-  onboarding: open
+  label: Free · Self-serve signup
+  onboarding: self-serve
   pricing: free
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -59,37 +71,82 @@ apis:
   baseurl_source: declared
   description: The brand catalog — the names foods are sold under, and the `/v1/brands/{id}` handle each `brand_id` points at.
   name: Noms Brands API
+  phrasing_intents:
+  - id: brandsListBrands
+    intent: List food brands
+    question: Which food brands are in the Noms database?
+  - id: brandsGetBrand
+    intent: Get a food brand
+    question: What does a single food brand record contain?
+  phrasing_ops: 2
   slug: noms-brands-api
 - baseURL: https://api.noms.sh/v1
   baseurl_source: declared
   description: The canonical food-group catalog.
   name: Noms Food Groups API
+  phrasing_intents:
+  - id: foodGroupsListFoodGroups
+    intent: List food groups
+    question: What food groups are in the Noms catalog?
+  - id: foodGroupsGetFoodGroup
+    intent: Get a food group
+    question: What does a particular food group code mean?
+  phrasing_ops: 2
   slug: noms-foodgroups-api
 - baseURL: https://api.noms.sh/v1
   baseurl_source: declared
   description: The food catalog. Search, filter, sort, and embed related brand / food-group / nutrient detail via `include=`.
   name: Noms Foods API
+  phrasing_intents:
+  - id: foodsListFoods
+    intent: Browse the food catalog
+    question: What foods are in the Noms catalog?
+  - id: foodsGetFood
+    intent: Get a food by id
+    question: How do I look up one food by its short-id?
+  phrasing_ops: 2
   slug: noms-foods-api
 - baseURL: https://api.noms.sh/v1
   baseurl_source: declared
   description: Read and set your account's market. Free-tier accounts serve one chosen market, shared by every key they own; set it before querying foods (paid plans serve all markets).
   name: Noms Market API
+  phrasing_intents:
+  - id: marketGetMarket
+    intent: Get the account's market selection
+    question: Which market is my account currently set to?
+  - id: marketSetMarket
+    intent: Set the account's market
+    question: How do I change my account's market?
+  phrasing_ops: 2
   slug: noms-market-api
 - baseURL: https://api.noms.sh/v1
   baseurl_source: declared
   description: The canonical nutrient catalog (codes, units, hierarchy).
   name: Noms Nutrients API
+  phrasing_intents:
+  - id: nutrientsListNutrients
+    intent: List nutrients
+    question: Which nutrients are in the food database?
+  - id: nutrientsGetNutrient
+    intent: Get a nutrient
+    question: How do I look up one nutrient by code?
+  phrasing_ops: 2
   slug: noms-nutrients-api
 - baseURL: https://api.noms.sh/v1
   baseurl_source: declared
   description: Your **account's** usage against its quota for the current window — the total across every key you hold, which is what enforcement compares against. Poll it to see where you stand before hitting the l
   name: Noms Usage API
+  phrasing_intents:
+  - id: usageUsage
+    intent: Check current API usage and quota
+    question: How many API requests have I used this window against my quota?
+  phrasing_ops: 1
   slug: noms-usage-api
 artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/noms/capabilities/noms-capability-edges.yml
-  title: ''
+  title: Noms Business Capability Map
   type: CapabilityMap
   url: capabilities/noms-capability-edges.yml
 - group: agent
@@ -256,7 +313,7 @@ modified: '2026-09-28'
 name: Noms
 nav: Providers
 network: true
-overview: 'Noms publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brands API, Food Groups API, Foods API, and 4 more. Tagged areas include Company, Nutrition, Food, Data, and Health.
+overview: 'Noms publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Brands API, Food Groups API, Foods API, and 4 more. Tagged areas include Company, Nutrition, Food, Data, and Health.
 
 
   The Noms catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -267,7 +324,7 @@ plans:
 - name: Noms Plans Pricing
   plan_count: 4
   slug: noms-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Noms Rate Limits
@@ -287,23 +344,40 @@ rules:
   slug: noms-rules
 score:
   band: developing
-  composite: 49.3
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.34
+      facet: regulatory
+      mean: 12.1
+      score: 21.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.81
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 77.0
     catalog_earned_first_party: 24.0
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 48.9
     contract_governance: 19.7
-    contract_quality: 69.0
-    developer_ergonomics: 27.4
-    discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 57.3
+    contract_quality: 77.4
+    developer_ergonomics: 26.7
+    discoverability: 83.9
+    operational_transparency: 38.1
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,10 +392,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -334,7 +408,7 @@ security:
 - kind: domain-security
   name: Noms Domain Security
   slug: noms-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Noms Vulnerability Disclosure
   slug: noms-vulnerability-disclosure

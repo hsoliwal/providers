@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -52,18 +64,60 @@ apis:
   baseurl_source: declared
   description: The ProjectAdmins API from Amazon Monitron — 2 operation(s) for projectadmins.
   name: Amazon Monitron ProjectAdmins API
+  phrasing_intents:
+  - id: ListProjectAdminUsers
+    intent: List admins of a Monitron project
+    question: Who are the administrators of my Monitron project?
+  - id: AssociateProjectAdminUser
+    intent: Add an admin to a Monitron project
+    question: How do I make a user an administrator of a Monitron project?
+  - id: DisassociateProjectAdminUser
+    intent: Remove an admin from a Monitron project
+    question: How do I remove an administrator from a Monitron project?
+  - id: GetProjectAdminUser
+    intent: Get a Monitron project admin
+    question: What are the details of one admin on a Monitron project?
+  phrasing_ops: 4
   slug: amazon-monitron-projectadmins-api
 - baseURL: https://monitron.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Projects API from Amazon Monitron — 2 operation(s) for projects.
   name: Amazon Monitron Projects API
+  phrasing_intents:
+  - id: ListProjects
+    intent: List Monitron projects
+    question: Which Monitron projects exist in my AWS account?
+  - id: CreateProject
+    intent: Create a Monitron project
+    question: How do I create a new Monitron project?
+  - id: DeleteProject
+    intent: Delete a Monitron project
+    question: How do I delete a Monitron project?
+  - id: GetProject
+    intent: Get a Monitron project
+    question: What are the details of one Monitron project?
+  - id: UpdateProject
+    intent: Update a Monitron project's KMS key
+    question: Can I change the KMS key used to encrypt an existing project?
+  phrasing_ops: 5
   slug: amazon-monitron-projects-api
 - baseURL: https://monitron.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Monitron — 1 operation(s) for tags.
   name: Amazon Monitron Tags API
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from a Monitron resource
+    question: How do I remove a tag from a Monitron device?
+  - id: ListTagsForResource
+    intent: List tags on a Monitron resource
+    question: Which tags are attached to my Monitron device?
+  - id: TagResource
+    intent: Add tags to a Monitron resource
+    question: How do I tag a Monitron device with a name and environment?
+  phrasing_ops: 3
   slug: amazon-monitron-tags-api
-artifact_total: 45
+artifact_total: 50
 collections:
 - collection_type: postman
   name: Amazon Monitron ProjectAdmins API
@@ -84,6 +138,106 @@ collections:
   name: Amazon Monitron ProjectAdmins Tags API
   slug: open-amazon-monitron-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-monitron/rules/amazon-monitron-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-monitron-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-monitron/rules/amazon-monitron-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-monitron-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-monitron/rules/amazon-monitron-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-monitron-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-monitron/json-ld/amazon-monitron-monitron-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-monitron-monitron-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-monitron/json-ld/amazon-monitron-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-monitron-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-monitron/vocabulary/amazon-monitron-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-monitron-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-monitron/data-model/amazon-monitron-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-monitron-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  href: https://artifacts.apis.io/amazon-monitron/lifecycle/amazon-monitron-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/amazon-monitron-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-monitron/lifecycle/amazon-monitron-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-monitron-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-monitron/errors/amazon-monitron-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-monitron-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-monitron/conformance/amazon-monitron-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-monitron-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-monitron/llms/amazon-monitron-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-monitron-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-monitron/well-known/amazon-monitron-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-monitron-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-monitron/well-known/amazon-monitron-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-monitron-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-monitron/hosts/amazon-monitron-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-monitron-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-monitron/vendors/amazon-monitron-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-monitron-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   title: ''
   type: Pricing
@@ -190,6 +344,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-monitron-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-monitron/terms/amazon-monitron-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-monitron-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-monitron/privacy/amazon-monitron-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-monitron-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-monitron/ai-preferences/amazon-monitron-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-monitron-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon Monitron is an end-to-end system that uses machine learning to detect abnormal behavior in industrial machinery. It includes sensors, a gateway, and the Monitron mobile app to enable predictive maintenance and reduce unplanned downtime.
 examples:
@@ -237,6 +406,15 @@ integrations:
 json_schemas:
 - name: CreateProjectRequest
   property_count: 4
+  slug: amazon-monitron-create-project-request
+- name: ListProjectsResponse
+  property_count: 2
+  slug: amazon-monitron-list-projects-response
+- name: Project
+  property_count: 5
+  slug: amazon-monitron-project
+- name: CreateProjectRequest
+  property_count: 4
   slug: monitron-api-create-project-request
 - name: ListProjectsResponse
   property_count: 2
@@ -261,6 +439,10 @@ json_structures:
   property_count: 2
   slug: monitron-api-tag-structure
 jsonld:
+- class_count: 3
+  name: Amazon Monitron Context
+  property_count: 10
+  slug: amazon-monitron-context
 - class_count: 6
   name: Amazon Monitron Monitron Api Context
   property_count: 10
@@ -273,10 +455,10 @@ network: true
 overview: 'Amazon Monitron is listed with 3 APIs on the [APIs.io](https://apis.io/) network: ProjectAdmins API, Projects API, and Tags API. Tagged areas include Amazon Web Services, Industrial IoT, Predictive Maintenance, Monitoring, and Machine Learning.
 
 
-  The Amazon Monitron catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Monitron catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Monitron''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 17 more developer resources.'
+  Amazon Monitron''s developer surface includes signup flow, getting-started guide, pricing, authentication, developer portal, documentation, support, and 41 more developer resources.'
 plans:
 - name: Amazon Monitron Plans Pricing
   plan_count: 6
@@ -299,6 +481,18 @@ rules:
     warn: 3
   slug: amazon-monitron-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Amazon Monitron API Rules
+  rule_count: 55
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-monitron-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -311,39 +505,58 @@ rules:
     warn: 12
   slug: amazon-monitron-spectral-rules
 score:
-  band: developing
-  composite: 51.4
+  band: strong
+  composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.85
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 78.0
+    artifact_dirs: 38
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 24.3
-    developer_ergonomics: 48.8
-    discoverability: 71.4
-    operational_transparency: 36.8
-  previous_composite: 50.5
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 34.6
+    developer_ergonomics: 57.0
+    discoverability: 91.1
+    operational_transparency: 42.9
+  previous_composite: 58.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 4
       marker_coverage: 100.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -21,30 +21,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Dad Jokes Agentic Access
+  name: Dad Jokes (icanhazdadjoke) Agentic Access
   operation_count: 6
   slug: dad-jokes-agentic-access
   summary_line: 6 operations · 1 acting
@@ -52,11 +64,13 @@ api_count: 1
 apis:
 - baseURL: https://icanhazdadjoke.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Slack and Discord integration endpoints
   name: Dad Jokes (icanhazdadjoke) Integrations API
   slug: dad-jokes-integrations-api
 - baseURL: https://icanhazdadjoke.com
   baseurl_source: spec
+  conformant_ops: 3
   description: Dad joke retrieval and search
   name: Dad Jokes (icanhazdadjoke) Jokes API
   slug: dad-jokes-jokes-api
@@ -131,7 +145,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Dad Jokes Finops
+  name: Dad Jokes (icanhazdadjoke) Finops
   primary_unit: ''
   service_category: ''
   slug: dad-jokes-finops
@@ -157,7 +171,7 @@ modified: '2026-06-13'
 name: Dad Jokes (icanhazdadjoke)
 nav: Providers
 network: true
-overview: 'Dad Jokes (icanhazdadjoke) publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Integrations API and Jokes API. Tagged areas include Dad Jokes, Humor, Comedy, Random, and Jokes.
+overview: 'Dad Jokes (icanhazdadjoke) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Integrations API and Jokes API. Tagged areas include Dad Jokes, Humor, Comedy, Random, and Jokes.
 
 
   The Dad Jokes (icanhazdadjoke) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -165,13 +179,13 @@ overview: 'Dad Jokes (icanhazdadjoke) publishes 2 API contracts indexed on the [
 
   Dad Jokes (icanhazdadjoke)''s developer surface includes documentation and 8 more developer resources.'
 plans:
-- name: Dad Jokes Plans Pricing
+- name: Dad Jokes (icanhazdadjoke) Plans Pricing
   plan_count: 1
   slug: dad-jokes-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Dad Jokes Rate Limits
+  name: Dad Jokes (icanhazdadjoke) Rate Limits
   slug: dad-jokes-rate-limits
 rules:
 - authorship: generated
@@ -187,7 +201,24 @@ rules:
   slug: dad-jokes-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 22.0
+  composite: 22.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 15.1
+      score: 8.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.43
   coverage:
     artifact_dirs: 17
     catalog_earned: 45.3
@@ -197,13 +228,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 51.4
-    developer_ergonomics: 9.5
+    contract_quality: 55.9
+    developer_ergonomics: 9.3
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 22.0
+    operational_transparency: 4.8
+  previous_composite: 22.4
   provenance:
     agentic_access: derived
     contracts:
@@ -216,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -226,7 +257,7 @@ score:
 screenshot: https://apis.io/screenshots/dad-jokes/dad-jokes-2026-06-20T175419.png
 security:
 - kind: domain-security
-  name: Dad Jokes Domain Security
+  name: Dad Jokes (icanhazdadjoke) Domain Security
   slug: dad-jokes-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: dad-jokes

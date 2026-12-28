@@ -19,37 +19,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-06'
+  score: 49.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 21
+- acting_count: 18
   human_in_the_loop: 0
-  name: Open Financial Agentic Access
-  operation_count: 39
+  name: Open (open.money) Agentic Access
+  operation_count: 36
   slug: open-financial-agentic-access
-  summary_line: 39 operations · 21 acting
+  summary_line: 36 operations · 18 acting
 api_count: 12
 apis:
 - description: Programmatic creation and management of virtual accounts used as transfer wallets, collection wallets, and collection tools on top of partner-bank infrastructure. Virtual accounts give platforms a uni
@@ -86,54 +98,175 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Open (open.money) — 8 operation(s) for accounts.
   name: Open (open.money) Accounts API
+  phrasing_intents:
+  - id: accounts-get-all
+    intent: List all my accounts
+    question: Which accounts have I created?
+  - id: accounts-virtual-transfer-wallet-create
+    intent: Create a virtual account as a wallet
+    question: How do I create a virtual account to hold funds for transfers?
+  - id: beneficiaries-get-by-id
+    intent: Get a beneficiary's details
+    question: What are the details of a beneficiary I added?
+  - id: beneficiaries-update
+    intent: Update a beneficiary
+    question: How do I correct a beneficiary's email or phone number?
+  - id: beneficiaries-delete
+    intent: Delete a beneficiary
+    question: How do I remove a beneficiary from my account?
+  - id: accounts-get-by-id
+    intent: Get an account's details
+    question: What are the details of a specific account?
+  - id: accounts-get-balance
+    intent: Get an account's balance
+    question: How much money is in an account?
+  - id: beneficiaries-bank-account-create
+    intent: Add a bank account beneficiary
+    question: How do I add a bank account as a beneficiary?
+  phrasing_ops: 12
   slug: open-financial-accounts-api
 - baseURL: https://api.zwitch.io/v1
   baseurl_source: declared
   description: The Constants API from Open (open.money) — 4 operation(s) for constants.
   name: Open (open.money) Constants API
+  phrasing_intents:
+  - id: constants-business-categories
+    intent: List business categories
+    question: What business categories can I use for a ZWITCH account?
+  - id: constants-business-types
+    intent: List business types
+    question: Which business types does ZWITCH accept?
+  - id: constants-ifsc
+    intent: Look up bank IFSC codes
+    question: What IFSC code does a bank branch need for ZWITCH?
+  - id: constants-state-codes
+    intent: List Indian state codes
+    question: Which state codes can I use for Indian addresses?
+  phrasing_ops: 4
   slug: open-financial-constants-api
 - baseURL: https://api.zwitch.io/v1
   baseurl_source: declared
   description: The Events API from Open (open.money) — 1 operation(s) for events.
   name: Open (open.money) Events API
+  phrasing_intents:
+  - id: webhooks-get-all-events
+    intent: List webhook events
+    question: Which of my webhook events failed to deliver?
+  phrasing_ops: 1
   slug: open-financial-events-api
 - baseURL: https://api.zwitch.io/v1
   baseurl_source: declared
   description: The Icp API from Open (open.money) — 1 operation(s) for icp.
   name: Open (open.money) Icp API
+  phrasing_intents:
+  - id: upi-qr-intent-string
+    intent: Generate a UPI intent link or QR string
+    question: How do I generate a UPI intent link for a customer's payment?
+  phrasing_ops: 1
   slug: open-financial-icp-api
 - baseURL: https://api.zwitch.io/v1
   baseurl_source: declared
   description: The Kycs API from Open (open.money) — 4 operation(s) for kycs.
   name: Open (open.money) Kycs API
+  phrasing_intents:
+  - id: verifications-name-create
+    intent: Compare an Aadhaar name against a PAN name
+    question: Can I check whether the name on a person's Aadhaar matches their PAN?
+  - id: verifications-pan-create
+    intent: Verify an individual's PAN details
+    question: How do I verify a person's PAN details?
+  - id: bank-account-verification-copy-1
+    intent: Verify a bank account without a penny test
+    question: Can I verify a bank account without sending a penny?
+  - id: verifications-vpa-create
+    intent: Verify a UPI ID handle
+    question: How do I check that a UPI ID belongs to the right person?
+  phrasing_ops: 4
   slug: open-financial-kycs-api
 - baseURL: https://api.zwitch.io/v1
   baseurl_source: declared
   description: The Pg API from Open (open.money) — 2 operation(s) for pg.
   name: Open (open.money) Pg API
+  phrasing_intents:
+  - id: create-payment-token
+    intent: Create a payment token for a customer
+    question: How do I generate a token to collect a customer's card details?
+  - id: status-check-api-with-payment_token
+    intent: Check the status of a payment by token
+    question: Has the payment been completed for a given token?
+  phrasing_ops: 2
   slug: open-financial-pg-api
 - baseURL: https://api.zwitch.io/v1
   baseurl_source: declared
   description: The Pg Settlements API from Open (open.money) — 2 operation(s) for pg settlements.
   name: Open (open.money) Pg Settlements API
+  phrasing_intents:
+  - id: update-sub-account
+    intent: Update a sub-account's payout details
+    question: How do I change the bank account a sub-account gets paid into?
+  - id: get-all-sub-accounts
+    intent: List sub-accounts
+    question: Which sub-accounts have I onboarded for payouts?
+  - id: sub-account-onboarding-api
+    intent: Onboard a sub-account
+    question: How do I onboard a new sub-merchant for payouts?
+  - id: get-sub-account-by-id
+    intent: Get a sub-account
+    question: What bank details are on file for one sub-account?
+  phrasing_ops: 4
   slug: open-financial-pg-settlements-api
 - baseURL: https://api.zwitch.io/v1
   baseurl_source: declared
   description: The Refund API from Open (open.money) — 2 operation(s) for refund.
   name: Open (open.money) Refund API
+  phrasing_intents:
+  - id: batch-refund-api
+    intent: Refund several payments in one batch
+    question: How do I refund a whole batch of payments at once?
+  - id: requery-batch-refund
+    intent: Look up refunds in a batch
+    question: What happened to each refund in a batch I submitted?
+  phrasing_ops: 2
   slug: open-financial-refund-api
 - baseURL: https://api.zwitch.io/v1
   baseurl_source: declared
   description: The Transfers API from Open (open.money) — 4 operation(s) for transfers.
   name: Open (open.money) Transfers API
+  phrasing_intents:
+  - id: transfers-virtual-accounts-create-to-account-beneficiary
+    intent: Transfer money from a virtual account to an account number
+    question: How do I send money from my virtual account to a beneficiary's bank account?
+  - id: transfers-bulk-get-all
+    intent: Get all transfers in a bulk request
+    question: How do I see every individual transfer that was part of one bulk request?
+  - id: transfers-bulk-by-id
+    intent: Get a bulk transfer request
+    question: What are the details of a bulk transfer I created earlier?
+  - id: transfers-get-by-id
+    intent: Get one transfer
+    question: How do I check the status of a single transfer?
+  - id: transfers-bulk-create
+    intent: Create a bulk transfer
+    question: How do I send many transfers in one request?
+  phrasing_ops: 5
   slug: open-financial-transfers-api
 - baseURL: https://api.zwitch.io/v1
   baseurl_source: declared
   description: The Verifications API from Open (open.money) — 1 operation(s) for verifications.
   name: Open (open.money) Verifications API
+  phrasing_intents:
+  - id: verifications-bank-account-create
+    intent: Verify a bank account
+    question: How do I confirm a customer owns a bank account?
+  phrasing_ops: 1
   slug: open-financial-verifications-api
 artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/open-financial/capabilities/open-financial-capability-edges.yml
+  title: Open (open.money) Business Capability Map
+  type: CapabilityMap
+  url: capabilities/open-financial-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/open-financial/plans/open-financial-plans-pricing.yml
   title: ''
@@ -265,13 +398,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://open.money/privacy
+- group: other
+  href: https://artifacts.apis.io/open-financial/privacy/open-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/open-financial-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bankopen/finance-skills
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://open.money/.well-known/agent-skills/index.json
 created: '2026-05-24'
 description: Open is one of India's leading SMB neobanks, pioneering "connected banking" - a unified business finance platform that layers payments, automated reconciliation, accounting, payroll, expense management, vendor payouts, and GST-compliant invoicing on top of partner-bank current accounts (ICICI, SBI, Axis Bank, Yes Bank and 20+ others). Beyond its SMB application, Open also ships an embedded-finance / Banking-as-a-Service stack branded as Zwitch (zwitch.io), which exposes the same connected-banking primitives - virtual accounts, payouts via NEFT/IMPS/RTGS, UPI collect and intent flows, the Layer hosted payment gateway, beneficiary management, PAN/bank/VPA verification, webhooks, and split settlements - as REST APIs for fintechs and platforms that want to embed account-to-account payments and Indian payment rails into their own products. Open's broader portfolio also includes BankingStack (white-label connected banking for partner banks), the Open Capital lending product, and a
   suite of e-commerce plugins (WooCommerce, Magento, OpenCart, PrestaShop, CS-Cart, WHMCS) plus PHP, Java, Node.js, iOS, and Android SDKs for the Layer payment gateway.
 finops:
 - has_sources: true
   method: derived
-  name: Open Financial Finops
+  name: Open (open.money) Finops
   primary_unit: connected bank account
   service_category: ''
   slug: open-financial-finops
@@ -282,18 +428,18 @@ modified: '2026-05-24'
 name: Open (open.money)
 nav: Providers
 network: true
-overview: 'Open (open.money) publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Constants API, Events API, and 17 more. Tagged areas include Connected Banking, Neobank, Small Business, Embedded Finance, and Banking as a Service.
+overview: 'Open (open.money) publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, Constants API, Events API, and 17 more. Tagged areas include Connected Banking, Neobank, Small Business, Embedded Finance, and Banking as a Service.
 
 
   The Open (open.money) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Open (open.money)''s developer surface includes support, authentication, documentation, getting-started guide, developer console, signup flow, GitHub presence, and 23 more developer resources.'
+  Open (open.money)''s developer surface includes support, authentication, documentation, getting-started guide, developer console, signup flow, GitHub presence, and 27 more developer resources.'
 plans:
-- name: Open Financial Plans Pricing
+- name: Open (open.money) Plans Pricing
   plan_count: 5
   slug: open-financial-plans-pricing
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -309,22 +455,39 @@ rules:
   slug: open-financial-rules
 score:
   band: developing
-  composite: 52.0
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.96
+      facet: regulatory
+      mean: 20.4
+      score: 14.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.23
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 56.3
-    developer_ergonomics: 64.3
-    discoverability: 75.0
-    operational_transparency: 5.3
+    contract_quality: 63.6
+    developer_ergonomics: 78.4
+    discoverability: 87.5
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -332,7 +495,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 50.2
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,9 +510,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -357,11 +520,11 @@ score:
 screenshot: https://apis.io/screenshots/open-financial/open-financial-2026-06-20T190743.png
 security:
 - kind: authentication
-  name: Open Financial Authentication
+  name: Open (open.money) Authentication
   slug: open-financial-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Open Financial Domain Security
+  name: Open (open.money) Domain Security
   slug: open-financial-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: open-financial

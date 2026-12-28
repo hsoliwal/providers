@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -102,7 +114,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/incubator-livy/blob/master/LICENSE
 - group: agent
@@ -154,6 +166,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-livy-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-livy/data-license/apache-livy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-livy-data-license.yml
 created: '2026-03-16'
 description: Apache Livy is a service that enables easy interaction with a Spark cluster over a REST interface. It allows submitting Spark jobs or snippets of Spark code, retrieving results synchronously or asynchronously, and managing Spark contexts across multiple users. Licensed under Apache 2.0.
 examples:
@@ -312,18 +329,18 @@ modified: '2026-05-19'
 name: Apache Livy
 nav: Providers
 network: true
-overview: 'Apache Livy publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Batches API, Sessions API, and Statements API. Tagged areas include Big Data, Interactive Computing, Open Source, REST, and Spark.
+overview: 'Apache Livy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Batches API, Sessions API, and Statements API. Tagged areas include Big Data, Interactive Computing, Open Source, REST, and Spark.
 
 
   The Apache Livy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache Livy''s developer surface includes documentation, getting-started guide, and 16 more developer resources.'
+  Apache Livy''s developer surface includes documentation, getting-started guide, and 17 more developer resources.'
 plans:
 - name: Apache Livy Plans Pricing
   plan_count: 3
   slug: apache-livy-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Apache Livy Rate Limits
@@ -354,9 +371,31 @@ rules:
   slug: apache-livy-spectral-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 15.1
+      score: 23.9
+      weight: 0.15
+    - against: base
+      contribution: -1.97
+      facet: open_source
+      score: 15.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.37
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
@@ -364,16 +403,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 49.7
-    developer_ergonomics: 21.4
+    contract_quality: 54.1
+    developer_ergonomics: 20.9
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 15.0
-  previous_composite: 32.4
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     contracts:
@@ -386,9 +425,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

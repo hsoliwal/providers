@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Lists of filters for adblockers and firewalls
@@ -76,7 +88,18 @@ overview: 'FilterLists is listed with 1 API on the [APIs.io](https://apis.io/) n
 random_paper: 5
 score:
   band: minimal
-  composite: 3.7
+  composite: 2.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.6
+      facet: regulatory
+      mean: 15.1
+      score: 4.4
+      weight: 0.15
+    base: 4.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.79
   coverage:
     artifact_dirs: 4
     catalog_earned: 22.0
@@ -89,18 +112,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 46.4
+    developer_ergonomics: 2.3
+    discoverability: 39.3
     operational_transparency: 0.0
-  previous_composite: 3.7
+  previous_composite: 2.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -109,7 +133,7 @@ score:
 screenshot: https://apis.io/screenshots/filterlists/filterlists-2026-06-20T181208.png
 security:
 - kind: domain-security
-  name: Filterlists Domain Security
+  name: FilterLists Domain Security
   slug: filterlists-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: filterlists

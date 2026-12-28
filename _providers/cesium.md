@@ -12,32 +12,45 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 44.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Cesium ion REST API for tiling and streaming capabilities
@@ -88,8 +101,13 @@ apis:
   description: Routes related to the currently authenticated account.
   name: Cesium User API
   slug: cesium-user-api
-artifact_total: 22
+artifact_total: 29
 common:
+- group: other
+  href: https://artifacts.apis.io/cesium/capabilities/cesium-capability-edges.yml
+  title: Cesium Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cesium-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/cesium/rules/cesium-rules.yml
   title: ''
@@ -197,6 +215,22 @@ common:
   title: ''
   type: Website
   url: https://cesium.com/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cesiumgs/cesiumjs-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cesiumgs/cesium-ai-integrations
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cesiumgs/cesium-unreal
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cesiumgs/cesiumjs-ai-starter-app
 created: '2026-10-13'
 description: Cesium provides an open platform for 3D geospatial applications, offering tools like CesiumJS, Cesium ion, and integrations for Unity, Unreal, and Omniverse. It serves developers, enterprises, and government agencies with streaming 3D Tiles, curated global content, and AI‑enabled workflows, enabling visualization, analysis, and design of complex spatial data.
 finops:
@@ -212,15 +246,36 @@ json_schemas:
 - name: Archive Metadata
   property_count: 7
   slug: cesium-archive-metadata2
+- name: Asset Element
+  property_count: 3
+  slug: cesium-asset-element-metadata
 - name: Asset Endpoint
   property_count: 4
   slug: cesium-asset-endpoint
 - name: Asset Metadata
   property_count: 16
   slug: cesium-asset-metadata
+- name: AssetToInlineCredentials
+  property_count: 1
+  slug: cesium-asset-to-inline-credentials
+- name: Export Metadata
+  property_count: 6
+  slug: cesium-export-metadata
 - name: External Asset Endpoint
   property_count: 3
   slug: cesium-external-asset-endpoint
+- name: LabelColor
+  property_count: 0
+  slug: cesium-label-color
+- name: LabelListItem
+  property_count: 5
+  slug: cesium-label-list-item
+- name: LabelMetadata
+  property_count: 3
+  slug: cesium-label-metadata
+- name: LabelName
+  property_count: 0
+  slug: cesium-label-name
 - name: Token Metadata
   property_count: 9
   slug: cesium-token-metadata-default-token
@@ -237,13 +292,13 @@ modified: '2026-10-13'
 name: Cesium
 nav: Providers
 network: true
-overview: 'Cesium publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Archives API, Asset Elements API, Assets API, and 7 more. Tagged areas include Company, Geospatial, 3D, Platform, and Open Source.
+overview: 'Cesium publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Archives API, Asset Elements API, Assets API, and 7 more. Tagged areas include Company, Geospatial, 3D, Platform, and Open Source.
 
 
   The Cesium catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cesium''s developer surface includes signup flow, pricing, engineering blog, and 20 more developer resources.'
+  Cesium''s developer surface includes signup flow, pricing, engineering blog, and 25 more developer resources.'
 plans:
 - name: Cesium Plans Pricing
   plan_count: 6
@@ -251,7 +306,7 @@ plans:
 - name: Cesium Price Estimates
   plan_count: 0
   slug: cesium-price-estimates
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -267,23 +322,40 @@ rules:
   slug: cesium-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.44
+      facet: regulatory
+      mean: 15.1
+      score: 18.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.68
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 67.6
-    developer_ergonomics: 8.3
-    discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 45.4
+    contract_quality: 74.0
+    developer_ergonomics: 15.6
+    discoverability: 87.5
+    operational_transparency: 28.6
+  previous_composite: 46.7
   provenance:
     conformance: derived
     contracts:
@@ -297,9 +369,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -309,7 +381,7 @@ security:
 - kind: domain-security
   name: Cesium Domain Security
   slug: cesium-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: cesium
 tags:
 - Company

@@ -14,33 +14,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: Core REST API for managing users, groups, modules, learner details, and reporting within the Mindtickle revenue productivity platform. Supports SCIM-based user provisioning and returns JSON responses.
@@ -53,23 +64,61 @@ apis:
   baseurl_source: declared
   description: The Assethub API from Mindtickle — 4 operation(s) for assethub.
   name: Mindtickle Assethub API
+  phrasing_intents:
+  - id: post_api_assethub_v2_assets_async
+    intent: Create assets in Asset Hub asynchronously
+    question: How do I bulk-create assets in Asset Hub from files in Content Center?
+  - id: get_api_assethub_v2_assets_async_executionId
+    intent: Check an asynchronous asset creation job
+    question: Has my bulk asset creation job finished?
+  - id: post_api_assethub_v2_hub
+    intent: Create an Asset Hub hub
+    question: How do I create a new hub in Asset Hub?
+  - id: post_api_assethub_v2_hub_hubId_users_manage
+    intent: Share or revoke access to a restricted hub
+    question: How do I give a specific user access to a restricted hub?
+  phrasing_ops: 4
   slug: mindtickle-assethub-api
 - baseURL: https://api.mindtickle.com
   baseurl_source: declared
   description: The Public API from Mindtickle — 1 operation(s) for public.
   name: Mindtickle Public API
+  phrasing_intents:
+  - id: post_public_graphapi
+    intent: Run a GraphQL query against the public API
+    question: Can I run a GraphQL query against the public API?
+  phrasing_ops: 1
   slug: mindtickle-public-api
 - baseURL: https://api.mindtickle.com
   baseurl_source: declared
   description: The Reports API from Mindtickle — 1 operation(s) for reports.
   name: Mindtickle Reports API
+  phrasing_intents:
+  - id: put_reports_reportid_annual_pdf
+    intent: Generate an annual PDF report
+    question: How do I generate a PDF of my annual report?
+  phrasing_ops: 1
   slug: mindtickle-reports-api
 - baseURL: https://api.mindtickle.com
   baseurl_source: declared
   description: The Services API from Mindtickle — 4 operation(s) for services.
   name: Mindtickle Services API
+  phrasing_intents:
+  - id: post_services_data_auth_token
+    intent: Get a bearer token for the data service
+    question: How do I exchange my credentials for a bearer token to use the data service?
+  - id: get_services_data_v1_0_content_management_executionId
+    intent: Check a content management job
+    question: Has my content management job finished?
+  - id: get_services_data_v1_0_content_upload_url
+    intent: Get a URL to upload content
+    question: How do I get a signed upload URL for a file?
+  - id: post_services_data_v1_0_content_contentid
+    intent: Upload content to the data service
+    question: How do I upload content to the data service?
+  phrasing_ops: 4
   slug: mindtickle-services-api
-artifact_total: 23
+artifact_total: 26
 common:
 - group: design
   href: https://artifacts.apis.io/mindtickle/rules/mindtickle-rules.yml
@@ -262,6 +311,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/MindTickle
+- group: commercial
+  href: https://artifacts.apis.io/mindtickle/terms/mindtickle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mindtickle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mindtickle/privacy/mindtickle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mindtickle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mindtickle/compliance/mindtickle-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mindtickle-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mindtickle/eligibility/mindtickle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mindtickle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mindtickle/ai-preferences/mindtickle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mindtickle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mindtickle/data-license/mindtickle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mindtickle-data-license.yml
 coverage:
   detail: No OpenAPI, GraphQL schema, or other machine-readable contract found on the API host despite probing known endpoints.
   evidence:
@@ -307,6 +386,15 @@ json_schemas:
 - name: PostApiAssethubV2HubRequest
   property_count: 4
   slug: mindtickle-post-api-assethub-v2-hub-request
+- name: PostPublicGraphapiRequest
+  property_count: 2
+  slug: mindtickle-post-public-graphapi-request
+- name: PostPublicGraphapiResponse
+  property_count: 2
+  slug: mindtickle-post-public-graphapi-response
+- name: PutReportsReportidAnnualPdfResponse
+  property_count: 2
+  slug: mindtickle-put-reports-reportid-annual-pdf-response
 jsonld:
 - class_count: 13
   name: Mindtickle Context
@@ -323,12 +411,12 @@ overview: 'Mindtickle is listed with 6 APIs on the [APIs.io](https://apis.io/) n
   The Mindtickle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mindtickle''s developer surface includes getting-started guide, pricing, documentation, engineering blog, product news, status page, support, and 35 more developer resources.'
+  Mindtickle''s developer surface includes getting-started guide, pricing, documentation, engineering blog, product news, status page, support, and 41 more developer resources.'
 plans:
 - name: Mindtickle Plans Pricing
   plan_count: 0
   slug: mindtickle-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Mindtickle Rate Limits
@@ -352,24 +440,41 @@ scopes:
   slug: mindtickle-scopes
   summary_line: 7 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 51.2
+  band: strong
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.07
+      facet: regulatory
+      mean: 18.4
+      score: 52.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.8
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 42
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.5
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 34.5
-    developer_ergonomics: 48.8
-    discoverability: 79.5
-    operational_transparency: 57.9
-  previous_composite: 43.7
+    contract_quality: 38.1
+    developer_ergonomics: 51.2
+    discoverability: 80.4
+    operational_transparency: 59.5
+  previous_composite: 57.8
   provenance:
     conformance: first-party
     contracts:
@@ -383,10 +488,10 @@ score:
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 52.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -86,7 +98,7 @@ common:
   url: finops/tyson-foods-finops.yml
 - group: other
   href: https://artifacts.apis.io/tyson-foods/capabilities/tyson-foods-capability-edges.yml
-  title: ''
+  title: Tyson Foods Business Capability Map
   type: CapabilityMap
   url: capabilities/tyson-foods-capability-edges.yml
 - group: agent
@@ -161,6 +173,11 @@ common:
   title: ''
   type: Blog
   url: https://www.tysonfoods.com/news
+- group: other
+  href: https://artifacts.apis.io/tyson-foods/privacy/tyson-foods-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tyson-foods-privacy-policy.yml
 created: '2026-05-03'
 description: Tyson Foods is one of the world's largest food companies and a Fortune 100 company, producing chicken, beef, pork, and prepared foods. Tyson Foods provides B2B integration capabilities for trading partners including EDI (Electronic Data Interchange) and API integrations for supply chain management, order processing, and logistics operations.
 examples:
@@ -200,13 +217,13 @@ modified: '2026-05-19'
 name: Tyson Foods
 nav: Providers
 network: true
-overview: 'Tyson Foods publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Orders API and Shipments API. Tagged areas include B2B Integration, EDI, Food, Fortune 100, and Supply Chain.
+overview: 'Tyson Foods publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Orders API and Shipments API. Tagged areas include B2B Integration, EDI, Food, Fortune 100, and Supply Chain.
 
 
   The Tyson Foods catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tyson Foods'' developer surface includes engineering blog and 19 more developer resources.'
+  Tyson Foods'' developer surface includes engineering blog and 20 more developer resources.'
 plans:
 - name: Tyson Foods Plans Pricing
   plan_count: 1
@@ -227,7 +244,7 @@ press:
 - date: ''
   title: Tyson Demo Day Showcases AI Innovations in Food ...
   url: https://www.tysonfoods.com/news/news-releases/2025/7/tyson-demo-day-showcases-ai-innovations-food-technology
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 1
   name: Tyson Foods Rate Limits
@@ -258,9 +275,20 @@ rules:
   slug: tyson-foods-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.68
+      facet: regulatory
+      mean: 15.1
+      score: 10.6
+      weight: 0.15
+    base: 28.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.57
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -268,13 +296,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 49.1
-    developer_ergonomics: 2.4
-    discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 27.1
+    contract_quality: 55.5
+    developer_ergonomics: 2.3
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
     contracts:
@@ -287,9 +315,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -300,7 +328,7 @@ security:
 - kind: domain-security
   name: Tyson Foods Domain Security
   slug: tyson-foods-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: tyson-foods
 tags:
 - B2B Integration

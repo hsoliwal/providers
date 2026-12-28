@@ -17,34 +17,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Mintpdf Dev Agentic Access
+  name: mintpdf-dev Agentic Access
   operation_count: 4
   slug: mintpdf-dev-agentic-access
   summary_line: 4 operations · 2 acting
@@ -131,6 +143,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://mintpdf.dev/markdown-to-pdf
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://mintpdf.dev/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: MintPDF provides a simple HTTP API that converts HTML or Markdown documents into PDF files. It is designed for developers and AI agents, offering a single POST endpoint that returns PDF bytes or a temporary download URL. The service runs headless Chromium under the hood, supports custom page sizes, headers, footers, and styling, and enforces automatic deletion of rendered files after one hour. No account or credit card is required for the free tier, which allows up to three renders per day. Paid plans increase limits and add features such as higher monthly render quotas. The API is open-source, MIT‑licensed, and can be self‑hosted via a Docker container.
 image: https://mintpdf.dev/og.png
@@ -149,8 +165,8 @@ overview: 'mintpdf-dev is listed with 1 API on the [APIs.io](https://apis.io/) n
   The mintpdf-dev catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  mintpdf-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, and 12 more developer resources.'
-random_paper: 14
+  mintpdf-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, and 13 more developer resources.'
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -166,7 +182,18 @@ rules:
   slug: mintpdf-dev-rules
 score:
   band: emerging
-  composite: 14.6
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    base: 19.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.44
   coverage:
     artifact_dirs: 15
     catalog_earned: 36.5
@@ -174,15 +201,15 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 32.6
-    discoverability: 56.7
+    developer_ergonomics: 45.8
+    discoverability: 76.7
     operational_transparency: 0.0
-  previous_composite: 18.3
+  previous_composite: 18.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -193,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -204,17 +231,18 @@ score:
 screenshot: https://apis.io/screenshots/mintpdf-dev/mintpdf-dev-2026-11-03T135640.png
 security:
 - kind: authentication
-  name: Mintpdf Dev Authentication
+  name: mintpdf-dev Authentication
   slug: mintpdf-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Mintpdf Dev Domain Security
+  name: mintpdf-dev Domain Security
   slug: mintpdf-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1
 skills:
 - name: generate-pdf
   slug: mintpdf-dev-generate-pdf
+  url: https://artifacts.apis.io/mintpdf-dev/skills/mintpdf-dev-generate-pdf.md
 slug: mintpdf-dev
 tags:
 - Company

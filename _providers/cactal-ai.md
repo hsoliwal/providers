@@ -15,37 +15,49 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.1
-  scored_at: '2026-11-06'
+  score: 58.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 87
+- acting_count: 83
   human_in_the_loop: 2
-  name: Cactal Ai Agentic Access
+  name: Cactal Agentic Access
   operation_count: 134
   slug: cactal-ai-agentic-access
-  summary_line: 134 operations · 87 acting · 2 human-in-the-loop
+  summary_line: 134 operations · 83 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: Public API for Cactal platform
@@ -161,8 +173,13 @@ apis:
   description: Create and manage websites — the top-level resource that owns source code, content, assets, domains, and analytics.
   name: Cactal Websites API
   slug: cactal-ai-websites-api
-artifact_total: 34
+artifact_total: 35
 common:
+- group: other
+  href: https://artifacts.apis.io/cactal-ai/capabilities/cactal-ai-capability-edges.yml
+  title: Cactal Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cactal-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cactal-ai/agentic-access/cactal-ai-agentic-access.yml
   title: ''
@@ -305,8 +322,41 @@ common:
   title: ''
   type: Website
   url: https://cactal.ai/
+- group: commercial
+  href: https://artifacts.apis.io/cactal-ai/terms/cactal-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cactal-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cactal-ai/privacy/cactal-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cactal-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cactal-ai/eligibility/cactal-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cactal-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cactal-ai/ai-preferences/cactal-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cactal-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cactal-ai/data-license/cactal-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cactal-ai-data-license.yml
 created: '2026-11-03'
 description: Cactal is the agent‑native website platform for building, publishing, hosting, and operating production websites. It offers AI‑driven site creation, a CMS, forms, SEO, analytics, and free starter plans, with paid options for custom domains and advanced features. The company is based in Austin, Texas, and focuses on empowering agencies and developers to deliver high‑quality web experiences quickly.
+finops:
+- has_sources: true
+  method: derived
+  name: Cactal Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: cactal-ai-finops
+  template: false
 image: https://cdn.cactal.app/website-assets/-wwVLhayoYvbr-MwKOQRt.jpg
 jsonld:
 - class_count: 1
@@ -318,15 +368,15 @@ modified: '2026-11-03'
 name: Cactal
 nav: Providers
 network: true
-overview: 'Cactal publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, API keys API, Assets API, and 20 more. Tagged areas include Artificial Intelligence, Website Builder, CMS, SEO, and Analytics.
+overview: 'Cactal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Analytics API, API keys API, Assets API, and 20 more. Tagged areas include Artificial Intelligence, Website Builder, CMS, SEO, and Analytics.
 
 
   The Cactal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cactal''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, API reference, and 25 more developer resources.'
+  Cactal''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, API reference, and 31 more developer resources.'
 plans:
-- name: Cactal Ai Plans Pricing
+- name: Cactal Plans Pricing
   plan_count: 3
   slug: cactal-ai-plans-pricing
 random_paper: 23
@@ -344,22 +394,54 @@ rules:
     warn: 7
   slug: cactal-ai-rules
 score:
-  band: developing
-  composite: 41.7
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.13
+      facet: regulatory
+      mean: 15.1
+      score: 22.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.03
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 59.8
+    artifact_dirs: 36
+    catalog_earned: 62.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.3
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 52.7
-    developer_ergonomics: 33.9
-    discoverability: 67.0
-    operational_transparency: 7.9
+    contract_quality: 60.3
+    developer_ergonomics: 43.6
+    discoverability: 75.0
+    operational_transparency: 14.3
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - united-states
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -375,34 +457,39 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: authentication
-  name: Cactal Ai Authentication
+  name: Cactal Authentication
   slug: cactal-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cactal Ai Domain Security
+  name: Cactal Domain Security
   slug: cactal-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 5
 skills:
 - name: cactal-ai-billing-change-plan
   slug: cactal-ai-billing-change-plan
+  url: https://artifacts.apis.io/cactal-ai/skills/cactal-ai-billing-change-plan.md
 - name: cactal-ai-invoke-and-monitor-function
   slug: cactal-ai-invoke-and-monitor-function
+  url: https://artifacts.apis.io/cactal-ai/skills/cactal-ai-invoke-and-monitor-function.md
 - name: cactal-ai-list-organizations
   slug: cactal-ai-list-organizations
+  url: https://artifacts.apis.io/cactal-ai/skills/cactal-ai-list-organizations.md
 - name: cactal-ai-project-context-list-and-get
   slug: cactal-ai-project-context-list-and-get
+  url: https://artifacts.apis.io/cactal-ai/skills/cactal-ai-project-context-list-and-get.md
 - name: cactal-ai-upload-asset
   slug: cactal-ai-upload-asset
+  url: https://artifacts.apis.io/cactal-ai/skills/cactal-ai-upload-asset.md
 slug: cactal-ai
 tags:
 - Artificial Intelligence

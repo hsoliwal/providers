@@ -20,30 +20,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 936
   human_in_the_loop: 3
@@ -53,8 +65,8 @@ agentic_access:
   summary_line: 1467 operations · 936 acting · 3 human-in-the-loop
 api_count: 2
 apis:
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: 'Account related resources of the *Lytics API*. The Account resource describes an account. An account can be a *Master* account, which means that it is a billing account. Master accounts have children '
   name: Lytics Account API
   phrasing_intents:
@@ -84,8 +96,8 @@ apis:
     question: Can I add tags or change settings on an existing account?
   phrasing_ops: 9
   slug: lytics-account-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: Account Settings describe features/settings for a Lytics account.
   name: Lytics Account Settings API
   phrasing_intents:
@@ -103,8 +115,8 @@ apis:
     question: Which account settings exist and what are they set to?
   phrasing_ops: 4
   slug: lytics-account-settings-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: API for creation or storage of auth tokens. Most of these tokens are created from the Integrations/Imports setup for Lytics integrations. Additionally, api tokens can be created/managed from this endp
   name: Lytics Auth API
   phrasing_intents:
@@ -156,8 +168,8 @@ apis:
     question: How do I give Lytics my Algolia API key?
   phrasing_ops: 379
   slug: lytics-auths-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: Catalog exposes info about the schema of the data in Lytics. * **Entities** are Object Types, the primary one being a *User* although most accounts also have *Content* and *Campaign* as well. Custom o
   name: Lytics Catalog API
   phrasing_intents:
@@ -212,8 +224,8 @@ apis:
     question: What columns does a particular table in my warehouse have?
   phrasing_ops: 8
   slug: lytics-connections-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: Content APIs for Lytics Content Affinity Engine, allow for adding content into lytics, getting lists of content, and understanding the content and content-topics. **Content Classification** Content cl
   name: Lytics Content API
   phrasing_intents:
@@ -243,8 +255,8 @@ apis:
     question: Can I fetch a single topic rollup by its id?
   phrasing_ops: 30
   slug: lytics-content-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: API for creating and managing Experiences as well as all related and/or dependent models such as but not limited to Groups, Templates, Candidates, etc.
   name: Lytics Experience API
   phrasing_intents:
@@ -336,8 +348,8 @@ apis:
     question: Can I edit the config of my AdWords mobile device ID matching job?
   phrasing_ops: 831
   slug: lytics-jobs-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: 'The Metric API provides access to a variety of metrics that are recorded in the Lytics platform. With this API, you can access segment-size metrics, events received per-hour, as well as many workflow '
   name: Lytics Metric API
   phrasing_intents:
@@ -387,8 +399,8 @@ apis:
     question: How accurate is my ML model, according to its summary?
   phrasing_ops: 6
   slug: lytics-ml-models-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: 'Entity API, ie Personalization or Profile API. Retrieve attributes and segments an entity (most likely a user) is a member of. The *Entity* is a *User* most likely, but since Lytics is organized as a '
   name: Lytics Personalization API
   phrasing_intents:
@@ -440,8 +452,8 @@ apis:
     question: How do I honor a right-to-be-forgotten request for a single customer?
   phrasing_ops: 9
   slug: lytics-profiles-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: Provider is a 3rd party Lytics Integrates with (Mailchimp, Optimizely, Mixpanel, Facebook etc)
   name: Lytics Provider API
   phrasing_intents:
@@ -456,8 +468,8 @@ apis:
     question: Can I remove a provider by its id or slug?
   phrasing_ops: 3
   slug: lytics-provider-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: Schema management api to add/edit queries and user-fields. Lytics Query Language ============================= The Lytics Query Language is used to define the transformation of uploaded records, and e
   name: Lytics Query API
   phrasing_intents:
@@ -543,8 +555,8 @@ apis:
     question: Will my published schema map test events the way I expect?
   phrasing_ops: 28
   slug: lytics-schema-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: Segments are named, logical expressions of users. These segments may logically be built using other segments as well. The segment api provides a list of segments built by both the admin, pre-defined s
   name: Lytics Segment API
   phrasing_intents:
@@ -574,8 +586,8 @@ apis:
     question: How many users are in each of several saved segments?
   phrasing_ops: 13
   slug: lytics-segment-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: Segment Collections are grouped/named lists of segments. Segments that participate in a collection such as **Goals** are related. The Lytics App ui has one predefined collection called **Goals** which
   name: Lytics Segment Collection API
   phrasing_intents:
@@ -596,8 +608,8 @@ apis:
     question: Can I delete a segment collection?
   phrasing_ops: 5
   slug: lytics-segmentcollection-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: SegmentML provides a framework for building custom machine learning models directly in Lytics. Lytics SegmentML models are self-training, continuously-updating and real-time. SegmentML models are buil
   name: Lytics Segment ML API
   phrasing_intents:
@@ -643,8 +655,8 @@ apis:
     question: Can I change the rules that define an existing audience?
   phrasing_ops: 7
   slug: lytics-segments-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: 'API for creating stream models. A stream is the same as a [data stream](https://learn.lytics.com/product-docs/data-management/using-data-streams#what-are-data-streams? ) and is consumed for ingestion '
   name: Lytics Stream API
   phrasing_intents:
@@ -696,8 +708,8 @@ apis:
     question: What do I know about the default stream?
   phrasing_ops: 10
   slug: lytics-streams-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: '**BETA API** Subscriptions are queries into real-time events in Lytics, most commonly listening to a list of users entering/leaving segments ie _triggers_. **Common Use Cases** * Upon Entering/Leaving'
   name: Lytics Subscription API
   phrasing_intents:
@@ -728,8 +740,8 @@ apis:
     question: Can I open the full details of a single system event?
   phrasing_ops: 2
   slug: lytics-system-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: Get internal Lytics system events. These events are generally related to internal changes to state of an account. Common changes are CRUD Operations (Create, Update, Delete) of *Account*, *Admin User*
   name: Lytics System Events API
   phrasing_intents:
@@ -772,8 +784,8 @@ apis:
     question: Does a saved template render correctly for a sample entity?
   phrasing_ops: 8
   slug: lytics-templates-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: Info about Administrative Lytics account users * Lytics users are unique across accounts * They get *invited* to have access to your account
   name: Lytics User API
   phrasing_intents:
@@ -803,8 +815,8 @@ apis:
     question: How do I revoke someone's access to my account?
   phrasing_ops: 10
   slug: lytics-user-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: 'Work is an *integration* unit, typically for imports and exports. Most run continually, while some run to completion. You generally would only use it through the Webadmin Integrations. * *Workflow* A '
   name: Lytics Work API
   phrasing_intents:
@@ -831,8 +843,8 @@ apis:
     question: Can I restart every job on the account at once?
   phrasing_ops: 7
   slug: lytics-work-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: Workflow is a specification for a work unit
   name: Lytics Workflow API
   phrasing_intents:
@@ -872,8 +884,8 @@ apis:
     question: Can I change the SQL behind an existing data model?
   phrasing_ops: 10
   slug: lytics-data-models-api
-- baseURL: https://api.lytics.io/v2
-  baseurl_source: declared
+- baseURL: https://api.lytics.io
+  baseurl_source: contract
   description: APIs for collecting or uploading data.
   name: Lytics Data Upload API
   phrasing_intents:
@@ -903,7 +915,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lytics/capabilities/lytics-capability-edges.yml
-  title: ''
+  title: Lytics Business Capability Map
   type: CapabilityMap
   url: capabilities/lytics-capability-edges.yml
 - group: other
@@ -1158,6 +1170,10 @@ common:
   title: ''
   type: Compliance
   url: https://docs.lytics.com/docs/compliance
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lytics/agent-skills
 created: '2026-06-13'
 description: Lytics is a customer data platform (CDP) that provides two concurrent REST APIs for managing unified user profiles, behavioral audiences, content affinity scoring, campaign flows, and real-time personalization. The v2 API (886 paths / 1,331 operations) covers accounts, authorizations, connections, schema and identity configuration, data models, streams, jobs and ML models; the v1 API still owns data collection, personalization, entity lookup and content classification. Lytics ingests data from 100+ sources, builds predictive audiences, and activates them across advertising networks, email providers, data warehouses and on-site personalization. Lytics joined Contentstack in January 2025.
 examples:
@@ -1202,18 +1218,18 @@ modified: '2026-08-13'
 name: Lytics
 nav: Providers
 network: true
-overview: 'Lytics publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Settings API, Auth API, and 31 more. Tagged areas include Customer Data Platform, CDP, Personalization, Segmentation, and User Profiles.
+overview: 'Lytics publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Account API, Account Settings API, Auth API, and 31 more. Tagged areas include Customer Data Platform, CDP, Personalization, Segmentation, and User Profiles.
 
 
   The Lytics catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Lytics'' developer surface includes authentication, documentation, engineering blog, pricing, changelog, support, CLI, and 49 more developer resources.'
+  Lytics'' developer surface includes authentication, documentation, engineering blog, pricing, changelog, support, CLI, and 50 more developer resources.'
 plans:
 - name: Lytics Plans Pricing
   plan_count: 3
   slug: lytics-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Lytics Rate Limits
@@ -1231,24 +1247,47 @@ rules:
     warn: 4
   slug: lytics-jsonschema-spectral-rules
 score:
-  band: exemplar
-  composite: 68.7
+  band: developing
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.63
+      facet: regulatory
+      mean: 15.1
+      score: 19.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 48.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.08
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 42
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 38.3
     contract_governance: 28.0
-    contract_quality: 65.4
-    developer_ergonomics: 77.4
+    contract_quality: 65.5
+    developer_ergonomics: 53.5
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 65.8
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1270,9 +1309,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1295,50 +1334,73 @@ skill_count: 23
 skills:
 - name: account-sync
   slug: lytics-account-sync
+  url: https://artifacts.apis.io/lytics/skills/lytics-account-sync.md
 - name: audience-advisor
   slug: lytics-audience-advisor
+  url: https://artifacts.apis.io/lytics/skills/lytics-audience-advisor.md
 - name: audience-builder
   slug: lytics-audience-builder
+  url: https://artifacts.apis.io/lytics/skills/lytics-audience-builder.md
 - name: audience-snapshot
   slug: lytics-audience-snapshot
+  url: https://artifacts.apis.io/lytics/skills/lytics-audience-snapshot.md
 - name: campaign-flow-builder
   slug: lytics-campaign-flow-builder
+  url: https://artifacts.apis.io/lytics/skills/lytics-campaign-flow-builder.md
 - name: connection-manager
   slug: lytics-connection-manager
+  url: https://artifacts.apis.io/lytics/skills/lytics-connection-manager.md
 - name: data-health-monitor
   slug: lytics-data-health-monitor
+  url: https://artifacts.apis.io/lytics/skills/lytics-data-health-monitor.md
 - name: entity-lookup
   slug: lytics-entity-lookup
+  url: https://artifacts.apis.io/lytics/skills/lytics-entity-lookup.md
 - name: export-debugger
   slug: lytics-export-debugger
+  url: https://artifacts.apis.io/lytics/skills/lytics-export-debugger.md
 - name: filterql-builder
   slug: lytics-filterql-builder
+  url: https://artifacts.apis.io/lytics/skills/lytics-filterql-builder.md
 - name: flow-manager
   slug: lytics-flow-manager
+  url: https://artifacts.apis.io/lytics/skills/lytics-flow-manager.md
 - name: integration-advisor
   slug: lytics-integration-advisor
+  url: https://artifacts.apis.io/lytics/skills/lytics-integration-advisor.md
 - name: integration-setup
   slug: lytics-integration-setup
+  url: https://artifacts.apis.io/lytics/skills/lytics-integration-setup.md
 - name: job-manager
   slug: lytics-job-manager
+  url: https://artifacts.apis.io/lytics/skills/lytics-job-manager.md
 - name: lytics-agent
   slug: lytics-lytics-agent
+  url: https://artifacts.apis.io/lytics/skills/lytics-lytics-agent.md
 - name: profile-explorer
   slug: lytics-profile-explorer
+  url: https://artifacts.apis.io/lytics/skills/lytics-profile-explorer.md
 - name: profile-investigator
   slug: lytics-profile-investigator
+  url: https://artifacts.apis.io/lytics/skills/lytics-profile-investigator.md
 - name: schema-discovery
   slug: lytics-schema-discovery
+  url: https://artifacts.apis.io/lytics/skills/lytics-schema-discovery.md
 - name: schema-manager
   slug: lytics-schema-manager
+  url: https://artifacts.apis.io/lytics/skills/lytics-schema-manager.md
 - name: schema-optimizer
   slug: lytics-schema-optimizer
+  url: https://artifacts.apis.io/lytics/skills/lytics-schema-optimizer.md
 - name: segment-manager
   slug: lytics-segment-manager
+  url: https://artifacts.apis.io/lytics/skills/lytics-segment-manager.md
 - name: stream-inspector
   slug: lytics-stream-inspector
+  url: https://artifacts.apis.io/lytics/skills/lytics-stream-inspector.md
 - name: webhook-template-builder
   slug: lytics-webhook-template-builder
+  url: https://artifacts.apis.io/lytics/skills/lytics-webhook-template-builder.md
 slug: lytics
 tags:
 - Customer Data Platform

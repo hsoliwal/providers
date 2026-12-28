@@ -13,36 +13,53 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/meistertask/mcp/meistertask-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/meistertask-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/meistertask/rate-limits/meistertask-rate-limits.yml
   title: ''
@@ -149,6 +166,16 @@ common:
   title: ''
   type: Website
   url: https://www.meistertask.com
+- group: other
+  href: https://artifacts.apis.io/meistertask/privacy/meistertask-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/meistertask-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/meistertask/compliance/meistertask-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/meistertask-compliance.yml
 coverage:
   checked: '2026-10-14'
   detail: Documentation pages exist but no OpenAPI, GraphQL, AsyncAPI, or other machine‑readable contract was found.
@@ -168,47 +195,58 @@ network: true
 overview: 'MeisterTask is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Project Management, Collaboration, and Productivity.
 
 
-  MeisterTask''s developer surface includes authentication, support, engineering blog, documentation, and 19 more developer resources.'
+  MeisterTask''s developer surface includes authentication, support, engineering blog, documentation, and 22 more developer resources.'
 plans:
-- name: Meistertask Plans Pricing
+- name: MeisterTask Plans Pricing
   plan_count: 4
   slug: meistertask-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 1
-  name: Meistertask Rate Limits
+  name: MeisterTask Rate Limits
   slug: meistertask-rate-limits
 score:
   band: thin
-  composite: 29.1
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 15.1
+      score: 37.8
+      weight: 0.15
+    base: 32.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.42
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 47.0
     catalog_earned_first_party: 20.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 20.2
-    discoverability: 55.4
-    operational_transparency: 34.2
-  previous_composite: 36.3
+    developer_ergonomics: 23.3
+    discoverability: 68.3
+    operational_transparency: 42.9
+  previous_composite: 35.4
   provenance:
     conformance: first-party
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -216,19 +254,19 @@ score:
 screenshot: https://apis.io/screenshots/meistertask/meistertask-2026-11-03T135443.png
 security:
 - kind: authentication
-  name: Meistertask Authentication
+  name: MeisterTask Authentication
   slug: meistertask-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Meistertask Domain Security
+  name: MeisterTask Domain Security
   slug: meistertask-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Meistertask Vulnerability Disclosure
+  name: MeisterTask Vulnerability Disclosure
   slug: meistertask-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Meistertask Trust Center
+  name: MeisterTask Trust Center
   slug: meistertask-trust-center
   summary_line: ISO 27001, GDPR
 slug: meistertask

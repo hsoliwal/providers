@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bound
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -150,7 +162,7 @@ common:
   url: https://blog.spinnaker.io/feed
 - group: other
   href: https://artifacts.apis.io/spinnaker/capabilities/spinnaker-capability-edges.yml
-  title: ''
+  title: Spinnaker Business Capability Map
   type: CapabilityMap
   url: capabilities/spinnaker-capability-edges.yml
 - group: operate
@@ -170,7 +182,7 @@ common:
   type: ContributionGuide
   url: https://github.com/spinnaker/.github/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/spinnaker/gate/blob/master/LICENSE
 - group: agent
@@ -284,7 +296,7 @@ modified: '2026-10-06'
 name: Spinnaker
 nav: Providers
 network: true
-overview: 'Spinnaker publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Build Services API, Clusters API, and 6 more. Tagged areas include Continuous Delivery, Containers, DevOps, Multi-Cloud, and Pipelines.
+overview: 'Spinnaker publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Applications API, Build Services API, Clusters API, and 6 more. Tagged areas include Continuous Delivery, Containers, DevOps, Multi-Cloud, and Pipelines.
 
 
   The Spinnaker catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -331,7 +343,29 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 36.0
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    - against: base
+      contribution: 3.28
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 32.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.07
   coverage:
     artifact_dirs: 22
     catalog_earned: 58.0
@@ -341,16 +375,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 52.1
-    developer_ergonomics: 23.8
+    contract_quality: 58.7
+    developer_ergonomics: 25.6
     discoverability: 57.1
-    operational_transparency: 15.8
+    operational_transparency: 16.7
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 36.0
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     contracts:
@@ -363,9 +397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -379,7 +413,7 @@ security:
 - kind: domain-security
   name: Spinnaker Domain Security
   slug: spinnaker-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: spinnaker
 tags:
 - Continuous Delivery

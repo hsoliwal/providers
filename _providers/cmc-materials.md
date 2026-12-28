@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: 'Chemical mechanical planarization (CMP) slurries for semiconductor wafer polishing. CMC slurries cover tungsten, copper, dielectric, barrier metal, and STI applications across leading-edge and legacy '
@@ -53,6 +65,16 @@ apis:
   slug: pipeline-performance
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/cmc-materials/hosts/cmc-materials-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/cmc-materials-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cmc-materials/vendors/cmc-materials-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/cmc-materials-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/cmc-materials/security/cmc-materials-domain-security.yml
   title: ''
@@ -95,12 +117,23 @@ name: CMC Materials
 nav: Providers
 network: true
 overview: CMC Materials is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Semiconductors, Materials, Manufacturing, CMP, and Specialty Chemicals.
-random_paper: 18
+random_paper: 34
 score:
   band: minimal
-  composite: 6.8
+  composite: 6.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 8.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.34
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -111,18 +144,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 6.8
+  previous_composite: 6.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -130,7 +164,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Cmc Materials Domain Security
+  name: CMC Materials Domain Security
   slug: cmc-materials-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cmc-materials

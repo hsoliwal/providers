@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.4
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -62,26 +74,31 @@ apis:
   slug: ansible-automation-hub-roles-api
 - baseURL: https://galaxy.ansible.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ansible Galaxy Roles & Collections API API from Ansible Roles — 2 operation(s) for ansible galaxy roles & collections api.
   name: Ansible Roles Ansible Galaxy Roles & Collections API
   slug: ansible-roles-ansible-galaxy-roles-collections-api-api
 - baseURL: https://galaxy.ansible.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: Modern v3 collections (Galaxy NG / Pulp).
   name: Ansible Roles Collections API
   slug: ansible-roles-collections-api
 - baseURL: https://galaxy.ansible.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: Track role import job status.
   name: Ansible Roles Imports API
   slug: ansible-roles-imports-api
 - baseURL: https://galaxy.ansible.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: Legacy v1 namespaces (mapped from GitHub orgs/users).
   name: Ansible Roles Namespaces API
   slug: ansible-roles-namespaces-api
 - baseURL: https://galaxy.ansible.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: Legacy v1 community roles API.
   name: Ansible Roles API
   slug: ansible-roles-roles-api
@@ -92,6 +109,7 @@ apis:
   slug: ansible-roles-sync-api
 - baseURL: https://galaxy.ansible.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: Legacy v1 users API.
   name: Ansible Roles Users API
   slug: ansible-roles-users-api
@@ -124,7 +142,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/ansible-roles/capabilities/ansible-roles-capability-edges.yml
-  title: ''
+  title: Ansible Roles Business Capability Map
   type: CapabilityMap
   url: capabilities/ansible-roles-capability-edges.yml
 - group: commercial
@@ -159,7 +177,7 @@ common:
   type: ContributionGuide
   url: https://github.com/ansible/galaxy/blob/devel/CONTRIBUTING.rst
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/ansible/galaxy/blob/devel/LICENSE
 - group: agent
@@ -213,6 +231,26 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/ansible-roles/refs/heads/main/vocabulary/ansible-roles-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ansible-roles/terms/ansible-roles-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ansible-roles-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ansible-roles/eligibility/ansible-roles-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ansible-roles-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ansible-roles/ai-preferences/ansible-roles-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ansible-roles-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ansible-roles/data-license/ansible-roles-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ansible-roles-data-license.yml
 created: '2024-01-01'
 description: A curated collection of APIs and resources for discovering, managing, and consuming Ansible roles — the primary unit of reusable automation content in the Ansible ecosystem. Covers the Galaxy and Automation Hub APIs for role discovery, download, and publishing, as well as the Ansible Collections framework that has extended the role model into full-featured content packages.
 examples:
@@ -273,13 +311,13 @@ modified: '2026-09-16'
 name: Ansible Roles
 nav: Providers
 network: true
-overview: 'Ansible Roles publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ansible Galaxy Roles & Collections API, Collections API, Imports API, and 7 more. Tagged areas include Ansible, Automation, Collection, Configuration Management, and DevOps.
+overview: 'Ansible Roles publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Ansible Galaxy Roles & Collections API, Collections API, Imports API, and 7 more. Tagged areas include Ansible, Automation, Collection, Configuration Management, and DevOps.
 
 
   The Ansible Roles catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ansible Roles'' developer surface includes authentication, getting-started guide, and 19 more developer resources.'
+  Ansible Roles'' developer surface includes authentication, getting-started guide, and 23 more developer resources.'
 plans:
 - name: Ansible Roles Plans Pricing
   plan_count: 3
@@ -303,26 +341,48 @@ rules:
   slug: ansible-roles-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: base
+      contribution: 2.63
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.15
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 58.8
+    artifact_dirs: 26
+    catalog_earned: 54.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.3
+    catalog_gap: 60.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 23.5
-    contract_quality: 49.4
-    developer_ergonomics: 34.5
+    access_clarity: 34.0
+    contract_governance: 9.8
+    contract_quality: 55.8
+    developer_ergonomics: 33.7
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 41.3
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     contracts:
@@ -335,9 +395,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -21,30 +21,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.8
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: The Grafana Loki HTTP API — 40 documented endpoints for pushing logs (native and OTLP), querying with LogQL over instants and ranges, discovering labels, series, patterns and detected fields, streamin
@@ -63,7 +75,7 @@ common:
   type: BlogRSS
   url: https://grafana.com/blog/index.xml
 - group: commercial
-  title: ''
+  title: AGPL-3.0
   type: License
   url: https://github.com/grafana/loki/blob/main/LICENSE
 - group: company
@@ -119,11 +131,11 @@ common:
   type: PrivacyPolicy
   url: https://grafana.com/legal/privacy-policy/
 - group: auth
-  title: ''
+  title: Grafana Labs security advisories and vulnerability disclosure
   type: Security
   url: https://grafana.com/security/
 - group: auth
-  title: ''
+  title: 'Grafana Labs security compliance: ISO 27001, SOC 2 Type 2, PCI DSS, GDPR, CSA STAR, FedRAMP High'
   type: Compliance
   url: https://grafana.com/legal/security-compliance/
 - group: auth
@@ -132,12 +144,12 @@ common:
   type: TrustCenter
   url: security/grafana-loki-trust-center.yml
 - group: operate
-  title: ''
+  title: Grafana Cloud Status
   type: StatusPage
   url: https://status.grafana.com/
 - group: operate
   href: https://artifacts.apis.io/grafana-loki/lifecycle/grafana-loki-lifecycle.yml
-  title: ''
+  title: Loki deprecated endpoints and upgrade guide
   type: Deprecation
   url: lifecycle/grafana-loki-lifecycle.yml
 - group: design
@@ -172,7 +184,7 @@ common:
   url: conventions/grafana-loki-conventions.yml
 - group: design
   href: https://artifacts.apis.io/grafana-loki/conventions/grafana-loki-conventions.yml
-  title: ''
+  title: Retry, idempotency and reversibility semantics
   type: Idempotency
   url: conventions/grafana-loki-conventions.yml
 - group: design
@@ -197,12 +209,12 @@ common:
   url: packages/grafana-loki-packages.yml
 - group: build
   href: https://artifacts.apis.io/grafana-loki/packages/grafana-loki-packages.yml
-  title: ''
+  title: First-party libraries and distributions (Go push contract module, Helm charts, images)
   type: SDKs
   url: packages/grafana-loki-packages.yml
 - group: build
   href: https://artifacts.apis.io/grafana-loki/cli/grafana-loki-cli.yml
-  title: ''
+  title: LogCLI
   type: CLI
   url: cli/grafana-loki-cli.yml
 - group: start
@@ -237,34 +249,63 @@ common:
   url: well-known/grafana-loki-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/llms/grafana-loki-llms.txt
-  title: ''
+  title: grafana.com/llms.txt (Grafana Labs site-wide, saved verbatim)
   type: LLMsTxt
   url: llms/grafana-loki-llms.txt
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/skills/_index.yml
-  title: ''
+  title: Grafana Loki agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-query-logs.md
-  title: ''
+  title: Query logs from Grafana Loki
   type: AgentSkill
   url: skills/grafana-loki-query-logs.md
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-push-logs.md
-  title: ''
+  title: Push logs into Grafana Loki
   type: AgentSkill
   url: skills/grafana-loki-push-logs.md
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-delete-logs.md
-  title: ''
+  title: Delete logs from Grafana Loki and cancel within the window
   type: AgentSkill
   url: skills/grafana-loki-delete-logs.md
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-manage-alerting-rules.md
-  title: ''
+  title: Manage Loki alerting and recording rules
   type: AgentSkill
   url: skills/grafana-loki-manage-alerting-rules.md
+- group: commercial
+  href: https://artifacts.apis.io/grafana-loki/terms/grafana-loki-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/grafana-loki-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/grafana-loki/compliance/grafana-loki-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/grafana-loki-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/grafana-loki/eligibility/grafana-loki-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/grafana-loki-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/grafana-loki/ai-preferences/grafana-loki-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/grafana-loki-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/grafana-loki/data-license/grafana-loki-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/grafana-loki-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/grafana/grafana-loki-datasource
 created: '2026-08-27'
 description: Grafana Loki is Grafana Labs' open source log aggregation system — "like Prometheus, but for logs." Rather than full-text indexing log contents, Loki indexes only a small set of labels per log stream and stores the compressed lines in object storage, which is what makes it cheap to run at scale. It is queried with LogQL, a Prometheus-inspired query language, over an HTTP API that covers ingestion, querying, label and pattern discovery, live tailing over WebSocket, a Prometheus-compatible ruler for alerting and recording rules, and a cancellable log deletion API. Loki accepts native pushes and OpenTelemetry OTLP/HTTP logs, publishes proto3 gRPC service definitions for its push and query paths, and ships a first-party CLI (LogCLI), Helm charts, a Kubernetes operator, and Docker images. It is licensed AGPL-3.0 and self-hosted; the same engine is sold as the managed Grafana Cloud Logs service and as the self-managed Grafana Enterprise Logs distribution.
 finops:
@@ -288,7 +329,7 @@ network: true
 overview: 'Grafana Loki is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Logs, Logging, Log Aggregation, and Observability.
 
 
-  Grafana Loki''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
+  Grafana Loki''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
 plans:
 - name: Grafana Loki Plans Pricing
   plan_count: 3
@@ -296,7 +337,7 @@ plans:
 - name: Grafana Loki Price Estimates
   plan_count: 0
   slug: grafana-loki-price-estimates
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 14
   name: Grafana Loki Rate Limits
@@ -308,9 +349,20 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 66.1
+  composite: 66.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    base: 61.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.05
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -318,13 +370,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 80.4
+    contract_quality: 28.6
+    developer_ergonomics: 80.8
     discoverability: 80.0
-    operational_transparency: 84.2
-  previous_composite: 66.1
+    operational_transparency: 78.6
+  previous_composite: 66.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -334,9 +386,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -364,14 +416,19 @@ skill_count: 5
 skills:
 - name: go
   slug: grafana-loki-cursor-go-SKILL
+  url: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-cursor-go-SKILL.md
 - name: grafana-loki-delete-logs
   slug: grafana-loki-delete-logs
+  url: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-delete-logs.md
 - name: grafana-loki-manage-alerting-rules
   slug: grafana-loki-manage-alerting-rules
+  url: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-manage-alerting-rules.md
 - name: grafana-loki-push-logs
   slug: grafana-loki-push-logs
+  url: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-push-logs.md
 - name: grafana-loki-query-logs
   slug: grafana-loki-query-logs
+  url: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-query-logs.md
 slug: grafana-loki
 tags:
 - Company

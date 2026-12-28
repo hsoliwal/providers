@@ -12,38 +12,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: quarter
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 48.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Rsperformance Online Agentic Access
+  name: RS Performance Agentic Access
   operation_count: 3
   slug: rsperformance-online-agentic-access
   summary_line: 3 operations
@@ -132,7 +143,7 @@ common:
   type: LLMsTxt
   url: llms/rsperformance-online-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://rsperformance.online/llms.txt
 - group: other
@@ -220,7 +231,7 @@ common:
   type: ChangeLog
   url: changelog/rsperformance-online-changelog.yml
 - group: operate
-  title: ''
+  title: Changes feed (JSON Feed 1.1, provider-hosted)
   type: ChangeLog
   url: https://rsperformance.online/feeds/changes.json
 - group: build
@@ -255,7 +266,7 @@ description: 'RS Performance Sp. z o.o. is a single-location automotive diagnost
 finops:
 - has_sources: true
   method: derived
-  name: Rsperformance Online Finops
+  name: RS Performance Finops
   primary_unit: ''
   service_category: ''
   slug: rsperformance-online-finops
@@ -270,7 +281,7 @@ modified: '2026-09-19'
 name: RS Performance
 nav: Providers
 network: true
-overview: 'RS Performance publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Search API, .well Known API, and 2 more. Tagged areas include Automotive, Auto Repair, Vehicle Diagnostics, OBD-II, and Fault Codes.
+overview: 'RS Performance publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Search API, .well Known API, and 2 more. Tagged areas include Automotive, Auto Repair, Vehicle Diagnostics, OBD-II, and Fault Codes.
 
 
   The RS Performance catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -278,13 +289,13 @@ overview: 'RS Performance publishes 4 API contracts indexed on the [APIs.io](htt
 
   RS Performance''s developer surface includes documentation, getting-started guide, API reference, engineering blog, support, FAQ, authentication, and 33 more developer resources.'
 plans:
-- name: Rsperformance Online Plans Pricing
+- name: RS Performance Plans Pricing
   plan_count: 0
   slug: rsperformance-online-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Rsperformance Online Rate Limits
+  name: RS Performance Rate Limits
   slug: rsperformance-online-rate-limits
 rules:
 - authorship: generated
@@ -301,22 +312,33 @@ rules:
   slug: rsperformance-online-rules
 score:
   band: thin
-  composite: 38.9
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    base: 35.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.43
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 49.7
-    developer_ergonomics: 31.5
-    discoverability: 66.7
-    operational_transparency: 42.1
+    contract_quality: 56.3
+    developer_ergonomics: 29.7
+    discoverability: 76.7
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -325,7 +347,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 43.3
+  previous_composite: 38.4
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -341,9 +363,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -352,23 +374,25 @@ score:
 screenshot: https://apis.io/screenshots/rsperformance-online/rsperformance-online-2026-10-11T125440.png
 security:
 - kind: authentication
-  name: Rsperformance Online Authentication
+  name: RS Performance Authentication
   slug: rsperformance-online-authentication
   summary_line: none · 1 scheme
 - kind: domain-security
-  name: Rsperformance Online Domain Security
+  name: RS Performance Domain Security
   slug: rsperformance-online-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: DMARC
 - kind: vulnerability-disclosure
-  name: Rsperformance Online Vulnerability Disclosure
+  name: RS Performance Vulnerability Disclosure
   slug: rsperformance-online-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
 skills:
 - name: Answer a vehicle fault-code question from RS Performance knowledge
   slug: rsperformance-online-answer-a-fault-code-question
+  url: https://artifacts.apis.io/rsperformance-online/skills/rsperformance-online-answer-a-fault-code-question.md
 - name: Route a driver's intent to the right RS Performance page
   slug: rsperformance-online-route-an-intent-to-a-canonical-page
+  url: https://artifacts.apis.io/rsperformance-online/skills/rsperformance-online-route-an-intent-to-a-canonical-page.md
 slug: rsperformance-online
 tags:
 - Automotive

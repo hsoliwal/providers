@@ -16,37 +16,49 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-06'
+  score: 45.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Tenderapi Eu Agentic Access
+  name: tenderapi-eu Agentic Access
   operation_count: 5
   slug: tenderapi-eu-agentic-access
   summary_line: 5 operations
@@ -56,14 +68,38 @@ apis:
   baseurl_source: declared
   description: The Organisations API from tenderapi-eu — 3 operation(s) for organisations.
   name: tenderapi-eu Organisations API
+  phrasing_intents:
+  - id: searchOrganisations
+    intent: Find buyers and suppliers by name
+    question: How do I find a company that bought a tender in a given country?
+  - id: getOrganisation
+    intent: Get an organisation by id
+    question: What happens if I look up an organisation with an old id?
+  - id: getOrganisationTenders
+    intent: List tenders an organisation is involved in
+    question: Which tenders has a company been a buyer or winner of?
+  phrasing_ops: 3
   slug: tenderapi-eu-organisations-api
 - baseURL: https://api.tenderapi.eu/api/v1
   baseurl_source: declared
   description: The Tenders API from tenderapi-eu — 2 operation(s) for tenders.
   name: tenderapi-eu Tenders API
+  phrasing_intents:
+  - id: searchTenders
+    intent: Search public tenders across Europe
+    question: Which public tenders are published in France or Germany?
+  - id: getTender
+    intent: Get a single tender and its awardees
+    question: Who was awarded a specific public tender?
+  phrasing_ops: 2
   slug: tenderapi-eu-tenders-api
 artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/tenderapi-eu/capabilities/tenderapi-eu-capability-edges.yml
+  title: tenderapi-eu Business Capability Map
+  type: CapabilityMap
+  url: capabilities/tenderapi-eu-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tenderapi-eu/agentic-access/tenderapi-eu-agentic-access.yml
   title: ''
@@ -198,8 +234,31 @@ common:
   title: ''
   type: Imprint
   url: https://tenderapi.eu/imprint/
+- group: commercial
+  href: https://artifacts.apis.io/tenderapi-eu/terms/tenderapi-eu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tenderapi-eu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tenderapi-eu/privacy/tenderapi-eu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tenderapi-eu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tenderapi-eu/eligibility/tenderapi-eu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tenderapi-eu-eligibility.yml
 created: '2026-10-31'
 description: EU procurement data API for TED and national portals. Query public tender notices from all 27 EU member states with one REST endpoint. Updated daily. The service provides normalized tender data across Europe, accessible via a simple REST API, with free and paid plans, and includes MCP server support for AI assistants.
+finops:
+- has_sources: true
+  method: derived
+  name: tenderapi-eu Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: tenderapi-eu-finops
+  template: false
 image: https://tenderapi.eu/favicon.svg
 json_schemas:
 - name: OrganisationList
@@ -234,21 +293,21 @@ modified: '2026-10-31'
 name: tenderapi-eu
 nav: Providers
 network: true
-overview: 'tenderapi-eu publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Organisations API and Tenders API. Tagged areas include EU, Procurement, Tenders, and Data.
+overview: 'tenderapi-eu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Organisations API and Tenders API. Tagged areas include EU, Procurement, Tenders, and Data.
 
 
   The tenderapi-eu catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tenderapi-eu''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  tenderapi-eu''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Tenderapi Eu Plans Pricing
+- name: tenderapi-eu Plans Pricing
   plan_count: 3
   slug: tenderapi-eu-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 6
-  name: Tenderapi Eu Rate Limits
+  name: tenderapi-eu Rate Limits
   slug: tenderapi-eu-rate-limits
 rules:
 - authorship: generated
@@ -263,35 +322,47 @@ rules:
     info: 1
     warn: 1
   slug: tenderapi-eu-rules
-scopes:
-- name: Tenderapi Eu Scopes
-  scope_count: 0
-  slug: tenderapi-eu-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.9
+  band: strong
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.79
+      facet: regulatory
+      mean: 15.1
+      score: 20.4
+      weight: 0.15
+    base: 54.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.59
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 81.8
+    artifact_dirs: 40
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 33.3
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 66.7
-    developer_ergonomics: 38.6
-    discoverability: 56.7
-    operational_transparency: 31.6
+    contract_quality: 74.1
+    developer_ergonomics: 48.1
+    discoverability: 66.7
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 59.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,36 +378,41 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/tenderapi-eu/tenderapi-eu-2026-11-03T144441.png
 security:
 - kind: authentication
-  name: Tenderapi Eu Authentication
+  name: tenderapi-eu Authentication
   slug: tenderapi-eu-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Tenderapi Eu Domain Security
+  name: tenderapi-eu Domain Security
   slug: tenderapi-eu-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5
 skills:
 - name: get-organisation-tenders
   slug: tenderapi-eu-get-organisation-tenders
+  url: https://artifacts.apis.io/tenderapi-eu/skills/tenderapi-eu-get-organisation-tenders.md
 - name: get-organisation
   slug: tenderapi-eu-get-organisation
+  url: https://artifacts.apis.io/tenderapi-eu/skills/tenderapi-eu-get-organisation.md
 - name: get-tender
   slug: tenderapi-eu-get-tender
+  url: https://artifacts.apis.io/tenderapi-eu/skills/tenderapi-eu-get-tender.md
 - name: search-organisations
   slug: tenderapi-eu-search-organisations
+  url: https://artifacts.apis.io/tenderapi-eu/skills/tenderapi-eu-search-organisations.md
 - name: search-tenders
   slug: tenderapi-eu-search-tenders
+  url: https://artifacts.apis.io/tenderapi-eu/skills/tenderapi-eu-search-tenders.md
 slug: tenderapi-eu
 tags:
 - EU

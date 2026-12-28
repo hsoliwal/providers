@@ -17,30 +17,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.5
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fakerapi Agentic Access
+  name: FakerAPI Agentic Access
   operation_count: 10
   slug: fakerapi-agentic-access
   summary_line: 10 operations
@@ -48,51 +60,61 @@ api_count: 1
 apis:
 - baseURL: https://fakerapi.it/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Generate fake postal addresses with geo coordinates.
   name: FakerAPI Addresses API
   slug: fakerapi-addresses-api
 - baseURL: https://fakerapi.it/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Generate fake book records.
   name: FakerAPI Books API
   slug: fakerapi-books-api
 - baseURL: https://fakerapi.it/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Generate fake business records.
   name: FakerAPI Companies API
   slug: fakerapi-companies-api
 - baseURL: https://fakerapi.it/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Generate fake records with a caller-defined field schema.
   name: FakerAPI Custom API
   slug: fakerapi-custom-api
 - baseURL: https://fakerapi.it/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Generate fake image references (titles, descriptions, URLs).
   name: FakerAPI Images API
   slug: fakerapi-images-api
 - baseURL: https://fakerapi.it/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Generate fake person profiles with nested addresses.
   name: FakerAPI Persons API
   slug: fakerapi-persons-api
 - baseURL: https://fakerapi.it/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Generate fake geographic coordinates.
   name: FakerAPI Places API
   slug: fakerapi-places-api
 - baseURL: https://fakerapi.it/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Generate fake product records with images.
   name: FakerAPI Products API
   slug: fakerapi-products-api
 - baseURL: https://fakerapi.it/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Generate fake titled text blocks.
   name: FakerAPI Texts API
   slug: fakerapi-texts-api
 - baseURL: https://fakerapi.it/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Generate fake application user accounts.
   name: FakerAPI Users API
   slug: fakerapi-users-api
@@ -177,34 +199,34 @@ created: '2026-05-28'
 description: FakerAPI is a free, no-authentication REST API that returns realistic fake data for developers, designers, and QA engineers. Built on top of the PHP Faker library by Alessandro Pietrantonio, it exposes a uniform set of GET endpoints for addresses, books, companies, images, persons, places, products, texts, users, and a fully custom resource builder. Every endpoint accepts the same three control parameters (_quantity, _locale, _seed) and returns the same envelope, making it trivial to use for prototypes, mock servers, workshop fixtures, and integration tests.
 examples:
 - key_count: 6
-  name: Fakerapi List Addresses Example
+  name: FakerAPI List Addresses Example
   slug: fakerapi-list-addresses-example
 - key_count: 6
-  name: Fakerapi List Books Example
+  name: FakerAPI List Books Example
   slug: fakerapi-list-books-example
 - key_count: 6
-  name: Fakerapi List Companies Example
+  name: FakerAPI List Companies Example
   slug: fakerapi-list-companies-example
 - key_count: 6
-  name: Fakerapi List Custom Example
+  name: FakerAPI List Custom Example
   slug: fakerapi-list-custom-example
 - key_count: 6
-  name: Fakerapi List Images Example
+  name: FakerAPI List Images Example
   slug: fakerapi-list-images-example
 - key_count: 6
-  name: Fakerapi List Persons Example
+  name: FakerAPI List Persons Example
   slug: fakerapi-list-persons-example
 - key_count: 6
-  name: Fakerapi List Places Example
+  name: FakerAPI List Places Example
   slug: fakerapi-list-places-example
 - key_count: 6
-  name: Fakerapi List Products Example
+  name: FakerAPI List Products Example
   slug: fakerapi-list-products-example
 - key_count: 6
-  name: Fakerapi List Texts Example
+  name: FakerAPI List Texts Example
   slug: fakerapi-list-texts-example
 - key_count: 6
-  name: Fakerapi List Users Example
+  name: FakerAPI List Users Example
   slug: fakerapi-list-users-example
 features:
 - description: Addresses, books, companies, images, persons, places, products, texts, users, and a custom resource builder.
@@ -265,34 +287,34 @@ json_schemas:
   property_count: 11
   slug: fakerapi-user
 json_structures:
-- name: Fakerapi Address Structure
+- name: FakerAPI Address Structure
   property_count: 10
   slug: fakerapi-address-structure
-- name: Fakerapi Book Structure
+- name: FakerAPI Book Structure
   property_count: 9
   slug: fakerapi-book-structure
-- name: Fakerapi Company Structure
+- name: FakerAPI Company Structure
   property_count: 9
   slug: fakerapi-company-structure
-- name: Fakerapi Envelope Structure
+- name: FakerAPI Envelope Structure
   property_count: 6
   slug: fakerapi-envelope-structure
-- name: Fakerapi Image Structure
+- name: FakerAPI Image Structure
   property_count: 3
   slug: fakerapi-image-structure
-- name: Fakerapi Person Structure
+- name: FakerAPI Person Structure
   property_count: 10
   slug: fakerapi-person-structure
-- name: Fakerapi Place Structure
+- name: FakerAPI Place Structure
   property_count: 2
   slug: fakerapi-place-structure
-- name: Fakerapi Product Structure
+- name: FakerAPI Product Structure
   property_count: 11
   slug: fakerapi-product-structure
-- name: Fakerapi Text Structure
+- name: FakerAPI Text Structure
   property_count: 4
   slug: fakerapi-text-structure
-- name: Fakerapi User Structure
+- name: FakerAPI User Structure
   property_count: 11
   slug: fakerapi-user-structure
 jsonld:
@@ -305,11 +327,11 @@ modified: '2026-05-30'
 name: FakerAPI
 nav: Providers
 network: true
-overview: 'FakerAPI publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Books API, Companies API, and 7 more. Tagged areas include Test Data, Fake Data, Mocking, Developer Tools, and Open Source.
+overview: 'FakerAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Addresses API, Books API, Companies API, and 7 more. Tagged areas include Test Data, Fake Data, Mocking, Developer Tools, and Open Source.
 
 
   The FakerAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
-random_paper: 19
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -335,10 +357,21 @@ rules:
     warn: 14
   slug: fakerapi-rules
 score:
-  band: emerging
-  composite: 25.5
+  band: thin
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    base: 28.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.36
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 37.0
@@ -348,11 +381,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 58.4
-    developer_ergonomics: 4.8
+    contract_quality: 65.6
+    developer_ergonomics: 9.3
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 25.5
+    operational_transparency: 4.8
+  previous_composite: 27.4
   provenance:
     agentic_access: derived
     contracts:
@@ -365,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -376,9 +409,9 @@ score:
 screenshot: https://apis.io/screenshots/fakerapi/fakerapi-2026-06-20T181022.png
 security:
 - kind: domain-security
-  name: Fakerapi Domain Security
+  name: FakerAPI Domain Security
   slug: fakerapi-domain-security
-  summary_line: DNSSEC
+  summary_line: TLSv1.2
 slug: fakerapi
 tags:
 - Test Data

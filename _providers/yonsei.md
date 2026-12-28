@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: Yonsei University operates its own SAML 2.0 Identity Provider for KAFE, the Korean Access FEderation, on its own registrable domain. The entity is registered by kafe.kreonet.net and exported to eduGAI
@@ -59,31 +71,31 @@ common:
   type: Website
   url: https://www.yonsei.ac.kr/
 - group: company
-  title: ''
+  title: Yonsei University (English)
   type: Website
   url: https://www.yonsei.ac.kr/en_sc/index.do
 - group: other
-  title: ''
+  title: Yonsei KAFE Identity Provider
   type: IdentityFederation
   url: https://kafe.yonsei.ac.kr/
 - group: other
-  title: ''
+  title: YUHSpace (DSpace 5.5, Yonsei Medical Library)
   type: ResearchRepository
   url: https://ir.ymlib.yonsei.ac.kr/
 - group: build
-  title: ''
+  title: Yonsei University Library
   type: LibraryCatalog
   url: https://library.yonsei.ac.kr/
 - group: other
-  title: ''
+  title: Yonsei Data Portal (members only)
   type: OpenData
   url: https://data.yonsei.ac.kr/
 - group: other
-  title: ''
+  title: 생성형 AI 활용 가이드라인 (Generative AI Usage Guideline, Research Ethics Office)
   type: AIPolicy
   url: https://yure.yonsei.ac.kr/admin/info/adminBookDetail.do?book_seq=65
 - group: build
-  title: ''
+  title: GDGoC Yonsei University (student developer group, not an institutional org)
   type: GitHubOrganization
   url: https://github.com/gdg-yonsei
 - group: company
@@ -164,7 +176,7 @@ description: 'Yonsei University (연세대학교) is a private research universi
 finops:
 - has_sources: true
   method: generated
-  name: Yonsei Finops
+  name: Yonsei University Finops
   primary_unit: ''
   service_category: Education
   slug: yonsei-finops
@@ -177,17 +189,28 @@ nav: Providers
 network: true
 overview: Yonsei University is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, Private Research University, and South Korea.
 plans:
-- name: Yonsei Plans Pricing
+- name: Yonsei University Plans Pricing
   plan_count: 2
   slug: yonsei-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Yonsei Rate Limits
+  name: Yonsei University Rate Limits
   slug: yonsei-rate-limits
 score:
   band: minimal
-  composite: 10.5
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.9
+      facet: regulatory
+      mean: 18.4
+      score: 5.7
+      weight: 0.15
+    base: 11.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.6
   coverage:
     artifact_dirs: 11
     catalog_earned: 39.0
@@ -197,12 +220,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 4.4
-    developer_ergonomics: 9.5
+    contract_quality: 5.2
+    developer_ergonomics: 9.3
     discoverability: 62.5
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -210,7 +233,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 10.5
+  previous_composite: 9.6
   provenance:
     conformance: first-party
   regulatory:
@@ -218,9 +241,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -229,7 +252,7 @@ score:
 screenshot: https://apis.io/screenshots/yonsei/yonsei-2026-06-20T201758.png
 security:
 - kind: domain-security
-  name: Yonsei Domain Security
+  name: Yonsei University Domain Security
   slug: yonsei-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: yonsei

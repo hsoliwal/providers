@@ -14,33 +14,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://router-gateway-v3-production.up.railway.app
@@ -70,6 +82,11 @@ collections:
   name: Rift Router Orders Status API
   slug: open-rift-status-api
 common:
+- group: other
+  href: https://artifacts.apis.io/rift/capabilities/rift-capability-edges.yml
+  title: Rift Business Capability Map
+  type: CapabilityMap
+  url: capabilities/rift-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -171,14 +188,14 @@ modified: '2026-10-06'
 name: Rift
 nav: Providers
 network: true
-overview: 'Rift publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Orders API, Quotes API, and Status API. Tagged areas include Company, Crypto Defi, DEX Aggregator, Cross-Chain, and Trading.
+overview: 'Rift publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Orders API, Quotes API, and Status API. Tagged areas include Company, Crypto Defi, DEX Aggregator, Cross-Chain, and Trading.
 
 
   The Rift catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rift''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, and 15 more developer resources.'
-random_paper: 5
+  Rift''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, and 16 more developer resources.'
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -193,10 +210,27 @@ rules:
     warn: 1
   slug: rift-rules
 score:
-  band: thin
-  composite: 30.5
+  band: emerging
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.32
+      facet: regulatory
+      mean: 20.6
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.17
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -206,11 +240,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 46.3
-    developer_ergonomics: 54.2
+    contract_quality: 54.2
+    developer_ergonomics: 15.7
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 30.5
+  previous_composite: 24.2
   provenance:
     conformance: derived
     contracts:
@@ -225,9 +259,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -241,11 +275,12 @@ security:
 - kind: domain-security
   name: Rift Domain Security
   slug: rift-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: Swap assets with Rift
   slug: rift-swap
+  url: https://artifacts.apis.io/rift/skills/rift-swap.md
 slug: rift
 tags:
 - Company

@@ -17,40 +17,51 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 14
-  human_in_the_loop: 1
-  name: Flowhomes Eu Agentic Access
-  operation_count: 34
+- acting_count: 21
+  human_in_the_loop: 2
+  name: Qorevia Agentic Access
+  operation_count: 47
   slug: flowhomes-eu-agentic-access
-  summary_line: 34 operations · 14 acting · 1 human-in-the-loop
+  summary_line: 47 operations · 21 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: 'The free discovery and routing layer in front of the paid tools, served from the same origin. MCP: https://api.flowhomes.eu/mcp is POST-only Streamable HTTP (GET 404), answers initialize with protocol'
@@ -189,7 +200,7 @@ common:
   type: DomainSecurity
   url: security/flowhomes-eu-domain-security.yml
 - group: company
-  title: ''
+  title: api.flowhomes.eu — the provider's declared URL (agent card provider.url, MCP Registry websiteUrl); the apex flowhomes.eu does not serve a site
   type: Website
   url: https://api.flowhomes.eu/
 - group: docs
@@ -201,11 +212,11 @@ common:
   type: APIReference
   url: https://api.flowhomes.eu/
 - group: start
-  title: ''
+  title: Free capability preview (JSON) — finder, catalog, router feed, MCP and A2A entry points
   type: GettingStarted
   url: https://api.flowhomes.eu/api/try
 - group: commercial
-  title: ''
+  title: Per-call USDC prices are listed on the landing page and in the x402 manifest
   type: Pricing
   url: https://api.flowhomes.eu/
 - group: agent
@@ -214,7 +225,7 @@ common:
   type: LLMsTxt
   url: llms/flowhomes-eu-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://api.flowhomes.eu/llms.txt
 - group: agent
@@ -243,7 +254,7 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: skill.md (provider-hosted)
   type: AgentSkill
   url: https://api.flowhomes.eu/skill.md
 - group: auth
@@ -318,7 +329,7 @@ modified: '2026-09-19'
 name: Qorevia
 nav: Providers
 network: true
-overview: 'Qorevia publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Amplifier API, Backtest API, and 21 more. Tagged areas include Market Data, Gold, XAUUSD, Trading, and Finance.
+overview: 'Qorevia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including A2a API, Amplifier API, Backtest API, and 21 more. Tagged areas include Market Data, Gold, XAUUSD, Trading, and Finance.
 
 
   The Qorevia catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -326,13 +337,13 @@ overview: 'Qorevia publishes 24 API contracts indexed on the [APIs.io](https://a
 
   Qorevia''s developer surface includes documentation, API reference, getting-started guide, pricing, authentication, changelog, and 22 more developer resources.'
 plans:
-- name: Flowhomes Eu Plans Pricing
+- name: Qorevia Plans Pricing
   plan_count: 2
   slug: flowhomes-eu-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Flowhomes Eu Rate Limits
+  name: Qorevia Rate Limits
   slug: flowhomes-eu-rate-limits
 rules:
 - authorship: generated
@@ -349,7 +360,24 @@ rules:
   slug: flowhomes-eu-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.86
+      facet: regulatory
+      mean: 20.6
+      score: 14.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.92
   coverage:
     artifact_dirs: 25
     catalog_earned: 42.5
@@ -357,15 +385,15 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 41.1
-    developer_ergonomics: 39.3
+    contract_quality: 46.8
+    developer_ergonomics: 38.4
     discoverability: 63.3
-    operational_transparency: 15.8
-  previous_composite: 37.7
+    operational_transparency: 14.3
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -381,28 +409,30 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
 - kind: authentication
-  name: Flowhomes Eu Authentication
+  name: Qorevia Authentication
   slug: flowhomes-eu-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Flowhomes Eu Domain Security
+  name: Qorevia Domain Security
   slug: flowhomes-eu-domain-security
   summary_line: TLSv1.3
 skill_count: 2
 skills:
 - name: flowhomes-eu-discover-then-pay
   slug: flowhomes-eu-discover-then-pay
+  url: https://artifacts.apis.io/flowhomes-eu/skills/flowhomes-eu-discover-then-pay.md
 - name: flowhomes-eu-xauusd-snapshot
   slug: flowhomes-eu-xauusd-snapshot
+  url: https://artifacts.apis.io/flowhomes-eu/skills/flowhomes-eu-xauusd-snapshot.md
 slug: flowhomes-eu
 tags:
 - Market Data

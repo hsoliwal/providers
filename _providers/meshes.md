@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Meshes API provides endpoints for managing integrations, workspaces, and webhook deliveries.
@@ -49,7 +61,7 @@ apis:
   description: 'Meshes API as documented publicly: 13 operations. Contract generated from the documentation by API Evangelist (2026-10-18); not the provider''s own document.'
   name: Meshes API
   slug: meshes-api
-artifact_total: 14
+artifact_total: 15
 common:
 - group: auth
   href: https://artifacts.apis.io/meshes/well-known/meshes-meshes-security.txt
@@ -204,6 +216,30 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://meshes.io/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/meshes/terms/meshes-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/meshes-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/meshes/privacy/meshes-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/meshes-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/meshes/eligibility/meshes-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/meshes-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/meshes/data-license/meshes-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/meshes-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://meshes.io/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-18'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec found on api.meshes.io or meshes.io.
@@ -220,6 +256,14 @@ coverage:
   state: unreadable
 created: '2026-10-18'
 description: Meshes provides an embedded integration platform as a service (iPaaS) enabling SaaS applications to easily connect, route, and manage outbound integrations. The platform offers features such as multi‑tenant workspaces, fan‑out routing, retry handling, webhook support, and detailed delivery history. Meshes targets product teams building customer‑facing SaaS solutions that need to integrate with services like CRM, Slack, payment processors, and more, reducing the complexity of building and maintaining custom integration code. The service includes a developer portal, comprehensive documentation, API reference, pricing details, and support resources, positioning Meshes as a modern alternative to traditional integration tools.
+finops:
+- has_sources: true
+  method: derived
+  name: Meshes Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: meshes-finops
+  template: false
 image: https://meshes.io/images/meshes-social-image.png
 json_schemas:
 - name: GetApiV1SessionsResponse
@@ -253,12 +297,12 @@ overview: 'Meshes is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Meshes catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Meshes'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+  Meshes'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
 plans:
 - name: Meshes Plans Pricing
   plan_count: 5
   slug: meshes-plans-pricing
-random_paper: 21
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -273,24 +317,35 @@ rules:
     warn: 2
   slug: meshes-rules
 score:
-  band: developing
-  composite: 41.9
+  band: strong
+  composite: 59.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    base: 55.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.97
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.8
+    artifact_dirs: 32
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.4
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 22.0
-    contract_quality: 25.7
-    developer_ergonomics: 41.7
-    discoverability: 64.3
-    operational_transparency: 27.6
-  previous_composite: 56.3
+    contract_quality: 26.2
+    developer_ergonomics: 69.1
+    discoverability: 75.0
+    operational_transparency: 50.0
+  previous_composite: 59.0
   provenance:
     conformance: derived
     contracts:
@@ -304,13 +359,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/meshes/meshes-2026-11-03T135507.png
 security:
 - kind: authentication
@@ -328,7 +384,7 @@ security:
 - kind: trust-center
   name: Meshes Trust Center
   slug: meshes-trust-center
-  summary_line: SOC 2, GDPR
+  summary_line: GDPR
 slug: meshes
 tags:
 - Company

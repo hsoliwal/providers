@@ -19,34 +19,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-11-06'
+  score: 54.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Datahub Agentic Access
+  name: DataHub Agentic Access
   operation_count: 7
   slug: datahub-agentic-access
   summary_line: 7 operations · 4 acting
@@ -76,26 +88,57 @@ apis:
   baseurl_source: declared
   description: Batch operations for fetching multiple entities and their aspects in a single request. Supports version-specific retrieval and conditional writes.
   name: DataHub Batch API
+  phrasing_intents:
+  - id: batchGetEntities
+    intent: Fetch many entities of one type
+    question: How do I fetch several datasets or users in one request?
+  phrasing_ops: 1
   slug: datahub-batch-api
 - baseURL: http://localhost:8080/api/graphql
   baseurl_source: declared
   description: 'Read, write, and delete metadata entities in the DataHub metadata graph. The entities endpoints support upserting entity-aspect pairs, retrieving the latest aspects for a given entity, and performing '
   name: DataHub Entities API
+  phrasing_intents:
+  - id: upsertEntities
+    intent: Create or update entity aspects
+    question: How do I create or update aspects of a metadata entity?
+  - id: deleteEntities
+    intent: Delete entities
+    question: How do I delete an entity from the metadata graph?
+  - id: getEntityLatestAspects
+    intent: Get the latest aspects of entities
+    question: What aspects does an entity have right now?
+  phrasing_ops: 3
   slug: datahub-entities-api
 - baseURL: http://localhost:8080/api/graphql
   baseurl_source: declared
   description: Write metadata events using the standard platform format. Provides an alternative ingestion path for emitting metadata change proposals to the DataHub metadata graph.
   name: DataHub Platform API
+  phrasing_intents:
+  - id: emitPlatformEvents
+    intent: Emit platform metadata events
+    question: How do I send metadata change proposals to the DataHub graph?
+  phrasing_ops: 1
   slug: datahub-platform-api
 - baseURL: http://localhost:8080/api/graphql
   baseurl_source: declared
   description: Query the relationship graph to navigate connections between entities. Supports filtering by relationship type and traversal direction (incoming or outgoing) from a given entity URN.
   name: DataHub Relationships API
+  phrasing_intents:
+  - id: getRelationships
+    intent: Query relationships between entities
+    question: How do I find the owners of a dataset in DataHub?
+  phrasing_ops: 1
   slug: datahub-relationships-api
 - baseURL: http://localhost:8080/api/graphql
   baseurl_source: declared
   description: Query the versioned history of entity aspects over time. Useful for tracking schema changes, documentation updates, and other temporal metadata modifications for a given entity.
   name: DataHub Timeline API
+  phrasing_intents:
+  - id: getTimeline
+    intent: Query an entity's aspect history over time
+    question: How do I see the change history of a dataset's schema or documentation?
+  phrasing_ops: 1
   slug: datahub-timeline-api
 arazzos:
 - description: Confirm a dataset, attach glossary terms via its glossaryTerms aspect, then review the change in the entity timeline.
@@ -164,7 +207,7 @@ common:
   url: finops/datahub-finops.yml
 - group: other
   href: https://artifacts.apis.io/datahub/capabilities/datahub-capability-edges.yml
-  title: ''
+  title: DataHub Business Capability Map
   type: CapabilityMap
   url: capabilities/datahub-capability-edges.yml
 - group: operate
@@ -184,7 +227,7 @@ common:
   type: ContributionGuide
   url: https://github.com/datahub-project/datahub/blob/master/docs/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/datahub-project/datahub/blob/master/LICENSE
 - group: agent
@@ -208,37 +251,37 @@ common:
   url: https://www.postman.com/kinlaneapi/datahub/overview
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-add-glossary-terms-workflow.yml
-  title: ''
+  title: DataHub Add Glossary Terms to a Dataset
   type: Arazzo
   url: arazzo/datahub-add-glossary-terms-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-assign-ownership-workflow.yml
-  title: ''
+  title: DataHub Assign Dataset Ownership
   type: Arazzo
   url: arazzo/datahub-assign-ownership-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-decommission-dataset-workflow.yml
-  title: ''
+  title: DataHub Decommission a Dataset
   type: Arazzo
   url: arazzo/datahub-decommission-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-emit-and-audit-workflow.yml
-  title: ''
+  title: DataHub Emit Platform Event and Audit
   type: Arazzo
   url: arazzo/datahub-emit-and-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-tag-dataset-workflow.yml
-  title: ''
+  title: DataHub Tag a Dataset
   type: Arazzo
   url: arazzo/datahub-tag-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-trace-lineage-workflow.yml
-  title: ''
+  title: DataHub Trace Dataset Lineage
   type: Arazzo
   url: arazzo/datahub-trace-lineage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-upsert-dataset-workflow.yml
-  title: ''
+  title: DataHub Upsert Dataset and Verify
   type: Arazzo
   url: arazzo/datahub-upsert-dataset-workflow.yml
 - group: company
@@ -320,12 +363,43 @@ common:
   title: ''
   type: Rules
   url: rules/datahub-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/datahub/terms/datahub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/datahub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/datahub/privacy/datahub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datahub-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/datahub/data-license/datahub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datahub-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/datahub-project/datahub-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/datahub-project/analytics-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/datahub-project/datahub-cloud-ai-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/datahub-project/datahub-context
 created: '2024-01-15'
 description: DataHub is LinkedIn's generalized metadata search and discovery platform, providing a unified data catalog, lineage graph, governance tooling, and event-driven Actions Framework. It exposes GraphQL, OpenAPI, and Rest.li APIs along with Python and Java SDKs and a CLI for metadata ingestion.
 finops:
 - has_sources: true
   method: generated
-  name: Datahub Finops
+  name: DataHub Finops
   primary_unit: ''
   service_category: Data Catalog
   slug: datahub-finops
@@ -379,7 +453,7 @@ json_schemas:
   property_count: 1
   slug: datahub-timelineresponse
 json_structures:
-- name: Datahub Structure
+- name: DataHub Structure
   property_count: 0
   slug: datahub-structure
 jsonld:
@@ -396,21 +470,21 @@ modified: '2026-05-19'
 name: DataHub
 nav: Providers
 network: true
-overview: 'DataHub publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions Framework, Batch API, Entities API, and 8 more. Tagged areas include Data Catalog, Data Discovery, Data Governance, Data Lineage, and Metadata.
+overview: 'DataHub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Actions Framework, Batch API, Entities API, and 8 more. Tagged areas include Data Catalog, Data Discovery, Data Governance, Data Lineage, and Metadata.
 
 
   The DataHub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  DataHub''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, YouTube channel, and 32 more developer resources.'
+  DataHub''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, YouTube channel, and 39 more developer resources.'
 plans:
-- name: Datahub Plans Pricing
+- name: DataHub Plans Pricing
   plan_count: 2
   slug: datahub-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Datahub Rate Limits
+  name: DataHub Rate Limits
   slug: datahub-rate-limits
 rules:
 - authorship: generated
@@ -450,9 +524,31 @@ rules:
   slug: datahub-rules
 score:
   band: strong
-  composite: 55.6
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    - against: base
+      contribution: 4.57
+      facet: open_source
+      score: 98.4
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.73
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 55.4
     catalog_earned_first_party: 0.0
     catalog_gap: 59.6
@@ -460,16 +556,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 61.8
-    developer_ergonomics: 66.7
-    discoverability: 60.0
-    operational_transparency: 52.6
+    contract_quality: 65.6
+    developer_ergonomics: 77.2
+    discoverability: 66.7
+    operational_transparency: 47.6
   open_source:
     applies: true
-    score: 100.0
-  previous_composite: 55.6
+    score: 98.4
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     contracts:
@@ -483,9 +579,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -493,11 +589,11 @@ score:
 screenshot: https://apis.io/screenshots/datahub/datahub-2026-06-20T175643.png
 security:
 - kind: authentication
-  name: Datahub Authentication
+  name: DataHub Authentication
   slug: datahub-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Datahub Domain Security
+  name: DataHub Domain Security
   slug: datahub-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: datahub

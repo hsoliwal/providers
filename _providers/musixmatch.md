@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: na
+    ratelimit_headers_declared: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,7 +61,7 @@ agentic_access:
   operation_count: 16
   slug: musixmatch-agentic-access
   summary_line: 16 operations
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.musixmatch.com/ws/1.1/
   baseurl_source: declared
@@ -81,7 +93,22 @@ apis:
   description: The Track API from Musixmatch — 5 operation(s) for track.
   name: Musixmatch Track API
   slug: musixmatch-track-api
-artifact_total: 19
+- baseURL: https://api.musixmatch.com
+  baseurl_source: declared
+  description: Retrieve top-ranking tracks and artists, typically based on country, as well as lists of available music genres.
+  name: Musixmatch Charts API
+  slug: musixmatch-charts-api
+- baseURL: https://api.musixmatch.com
+  baseurl_source: declared
+  description: '**For more details on the Enterprise integration refer to the** [official documentation.](https://docs.musixmatch.com/enterprise-integration/introduction)'
+  name: Musixmatch Enterprise API
+  slug: musixmatch-enterprise-api
+- baseURL: https://api.musixmatch.com
+  baseurl_source: declared
+  description: Match an external piece of information (like a title and artist) to a track in the Musixmatch catalog to retrieve its track ID, lyrics, or syncs.
+  name: Musixmatch Matcher API
+  slug: musixmatch-matcher-api
+artifact_total: 30
 collections:
 - collection_type: open
   name: Musixmatch Album API
@@ -102,6 +129,101 @@ collections:
   name: Musixmatch Album Track API
   slug: open-musixmatch-track-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/musixmatch/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/musixmatch/rules/musixmatch-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/musixmatch-rules.yml
+- group: design
+  href: https://artifacts.apis.io/musixmatch/json-ld/musixmatch-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/musixmatch-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/musixmatch/vocabulary/musixmatch-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/musixmatch-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/musixmatch/data-model/musixmatch-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/musixmatch-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/musixmatch/conformance/musixmatch-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/musixmatch-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/musixmatch/llms/musixmatch-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/musixmatch-llms.txt
+- group: other
+  href: https://artifacts.apis.io/musixmatch/a2a/musixmatch-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/musixmatch-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/musixmatch/well-known/musixmatch-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/musixmatch-support-security.txt
+- group: agent
+  href: https://artifacts.apis.io/musixmatch/well-known/musixmatch-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/musixmatch-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/musixmatch/hosts/musixmatch-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/musixmatch-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/musixmatch/integrations/musixmatch-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/musixmatch-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/musixmatch/vendors/musixmatch-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/musixmatch-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/musixmatch/packages/musixmatch-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/musixmatch-packages.yml
+- group: build
+  href: https://artifacts.apis.io/musixmatch/packages/musixmatch-packages.yml
+  title: ''
+  type: Packages
+  url: packages/musixmatch-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.musixmatch.com/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.musixmatch.com/status/main
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://developer.musixmatch.com/plans
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.musixmatch.com/getting-started
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.musixmatch.com/llms.txt
 - group: commercial
   href: https://artifacts.apis.io/musixmatch/plans/musixmatch-plans-pricing.yml
   title: ''
@@ -148,6 +270,10 @@ common:
   title: ''
   type: Portal
   url: https://developer.musixmatch.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.musixmatch.com/documentation
 - group: start
   title: ''
   type: Login
@@ -160,8 +286,13 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://about.musixmatch.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/musixmatch/privacy/musixmatch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/musixmatch-privacy-policy.yml
 created: '2024-06-07'
-description: Musixmatch is an Italian music data company and platform for users to search and share song lyrics with translations. Musixmatch has 80 million users, 8 million songs with their respective lyrics, and 115+ employees.
+description: Musixmatch is a global music data, technology and services company that provides music intelligence, rights administration, and tools to ensure accurate attribution, discovery, and monetisation of music worldwide. It serves publishers, songwriters, platforms, and distributors, offering a large verified lyrics catalog, royalty management, and data solutions across 250+ languages, trusted by hundreds of thousands of music publishers and millions of songwriters.
 finops:
 - has_sources: false
   method: generated
@@ -171,18 +302,42 @@ finops:
   slug: musixmatch-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/musixmatch.png
+json_schemas:
+- name: a Album object
+  property_count: 22
+  slug: musixmatch-album
+- name: a Artist object
+  property_count: 18
+  slug: musixmatch-artist
+- name: a Lyrics object
+  property_count: 18
+  slug: musixmatch-lyrics
+- name: a Snippet object
+  property_count: 9
+  slug: musixmatch-snippet
+- name: a Subtitle object
+  property_count: 13
+  slug: musixmatch-subtitle
+- name: a Track object
+  property_count: 35
+  slug: musixmatch-track
+jsonld:
+- class_count: 6
+  name: Musixmatch Context
+  property_count: 76
+  slug: musixmatch-context
 layout: provider
 modified: '2026-05-19'
 name: Musixmatch
 nav: Providers
 network: true
-overview: 'Musixmatch publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Album API, Artist API, Lyrics API, and 3 more. Tagged areas include Lyrics, Music, and Translation.
+overview: 'Musixmatch publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Album API, Artist API, Lyrics API, and 6 more. Tagged areas include Lyrics, Music, Translation, Data, and Royalties.
 
 
-  The Musixmatch catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Musixmatch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Musixmatch''s developer surface includes authentication, developer portal, engineering blog, and 10 more developer resources.'
+  Musixmatch''s developer surface includes support, pricing, getting-started guide, API reference, authentication, developer portal, documentation, and 28 more developer resources.'
 plans:
 - name: Musixmatch Plans Pricing
   plan_count: 3
@@ -194,61 +349,75 @@ rate_limits:
   slug: musixmatch-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Musixmatch API Rules
-  rule_count: 65
+  rule_count: 66
   severity_counts:
-    error: 63
+    error: 55
     hint: 0
-    info: 1
-    warn: 1
+    info: 6
+    warn: 5
   slug: musixmatch-rules
 score:
-  band: thin
-  composite: 34.2
+  band: developing
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.42
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 42.5
+    artifact_dirs: 31
+    catalog_earned: 68.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 31.6
-    contract_governance: 13.6
-    contract_quality: 46.9
-    developer_ergonomics: 33.3
-    discoverability: 64.3
-    operational_transparency: 10.5
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - italy
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 33.0
+    access_clarity: 38.3
+    contract_governance: 22.0
+    contract_quality: 60.8
+    developer_ergonomics: 64.5
+    discoverability: 89.3
+    operational_transparency: 35.7
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 6
+      marker_coverage: 33.3
+      total: 9
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/musixmatch/musixmatch-2026-06-20T185906.png
 security:
 - kind: authentication
@@ -259,10 +428,19 @@ security:
   name: Musixmatch Domain Security
   slug: musixmatch-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: musixmatch-track-get-lyrics
+  slug: musixmatch-track-get-lyrics
+  url: https://artifacts.apis.io/musixmatch/skills/musixmatch-track-get-lyrics.md
 slug: musixmatch
 tags:
 - Lyrics
 - Music
 - Translation
+- Data
+- Royalties
+- Catalog
+- Music Tech
 website: https://www.musixmatch.com/
 ---

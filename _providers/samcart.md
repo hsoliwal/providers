@@ -23,30 +23,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-11-06'
+  score: 51.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Samcart Agentic Access
+  name: SamCart Agentic Access
   operation_count: 16
   slug: samcart-agentic-access
   summary_line: 16 operations · 4 acting
@@ -108,7 +120,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/samcart/capabilities/samcart-capability-edges.yml
-  title: ''
+  title: SamCart Business Capability Map
   type: CapabilityMap
   url: capabilities/samcart-capability-edges.yml
 - group: agent
@@ -162,7 +174,7 @@ description: SamCart is a checkout and e-commerce platform for selling digital p
 finops:
 - has_sources: true
   method: generated
-  name: Samcart Finops
+  name: SamCart Finops
   primary_unit: ''
   service_category: E-Commerce and Checkout
   slug: samcart-finops
@@ -177,7 +189,7 @@ modified: '2026-07-05'
 name: SamCart
 nav: Providers
 network: true
-overview: 'SamCart publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Charges API, Customers API, Orders API, and 3 more. Tagged areas include E-Commerce, Checkout, Payments, Subscription, and Digital Products.
+overview: 'SamCart publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Charges API, Customers API, Orders API, and 3 more. Tagged areas include E-Commerce, Checkout, Payments, Subscription, and Digital Products.
 
 
   The SamCart catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -185,13 +197,13 @@ overview: 'SamCart publishes 6 API contracts indexed on the [APIs.io](https://ap
 
   SamCart''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Samcart Plans Pricing
+- name: SamCart Plans Pricing
   plan_count: 6
   slug: samcart-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 2
-  name: Samcart Rate Limits
+  name: SamCart Rate Limits
   slug: samcart-rate-limits
 rules:
 - authorship: generated
@@ -208,7 +220,24 @@ rules:
   slug: samcart-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.43
   coverage:
     artifact_dirs: 19
     catalog_earned: 46.5
@@ -218,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 50.2
-    developer_ergonomics: 29.8
-    discoverability: 68.3
-    operational_transparency: 5.3
-  previous_composite: 27.2
+    contract_quality: 54.7
+    developer_ergonomics: 31.4
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 28.4
   provenance:
     agentic_access: derived
     contracts:
@@ -238,9 +267,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -248,11 +277,11 @@ score:
 screenshot: https://apis.io/screenshots/samcart/samcart-2026-09-02T154341.png
 security:
 - kind: authentication
-  name: Samcart Authentication
+  name: SamCart Authentication
   slug: samcart-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Samcart Domain Security
+  name: SamCart Domain Security
   slug: samcart-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: samcart

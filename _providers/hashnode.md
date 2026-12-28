@@ -15,30 +15,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-11-06'
+  score: 53.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Hashnode Public API is a GraphQL API that queries publication data, manages posts and drafts, and creates content via mutations. All requests are POSTed to a single endpoint at https://gql-beta.ha
@@ -222,6 +234,39 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hashnode-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/hashnode/terms/hashnode-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hashnode-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hashnode/privacy/hashnode-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hashnode-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hashnode/eligibility/hashnode-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hashnode-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hashnode/ai-preferences/hashnode-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hashnode-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hashnode/data-license/hashnode-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hashnode-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/hashnode/gql-skill
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://hashnode.com/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: Hashnode is a blogging platform for developers and engineering teams, offering publications on a custom domain, a headless CMS mode, and a public GraphQL API covering posts, drafts, publications, users, tags, series, comments and documentation projects. The API is a single GraphQL endpoint with anonymous introspection; authentication is a Personal Access Token in the Authorization header, with no OAuth and no scopes. Since 13 May 2026 the API has been a paid feature - anonymous public reads still work, but every publication-scoped read and every write mutation requires the target publication to hold an active Hashnode Pro plan. Hashnode publishes no OpenAPI and no MCP server, shipping an official Agent Skill instead.
 finops:
@@ -252,7 +297,7 @@ overview: 'Hashnode is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Hashnode catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Hashnode''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 31 more developer resources.'
+  Hashnode''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Hashnode Plans Pricing
   plan_count: 2
@@ -267,9 +312,20 @@ rate_limits:
   slug: hashnode-rate-limits
 score:
   band: strong
-  composite: 56.5
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 56.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.95
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 56.0
     catalog_earned_first_party: 16.0
     catalog_gap: 59.0
@@ -277,13 +333,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 4.5
     contract_quality: 46.9
-    developer_ergonomics: 78.6
-    discoverability: 68.3
-    operational_transparency: 63.2
-  previous_composite: 56.5
+    developer_ergonomics: 79.1
+    discoverability: 75.0
+    operational_transparency: 59.5
+  previous_composite: 57.0
   provenance:
     conformance: derived
     mcp: first-party
@@ -293,9 +349,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -319,6 +375,7 @@ skill_count: 1
 skills:
 - name: gql-api
   slug: hashnode-gql-api
+  url: https://artifacts.apis.io/hashnode/skills/hashnode-gql-api.md
 slug: hashnode
 tags:
 - Blogging

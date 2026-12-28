@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: three_quarters
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: API Spyder is a SaaS-based, agentless external discovery service that provides an attacker's view into an organization's public-facing API hosts, hosting providers, and API-specific exposures includin
@@ -90,6 +102,10 @@ common:
   title: ''
   type: Website
   url: https://www.cequence.ai/
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.cequence.ai/products/
 - group: operate
   title: ''
   type: HelpCenter
@@ -187,12 +203,37 @@ common:
   title: ''
   type: Login
   url: https://aigateway.cequence.ai/login
+- group: commercial
+  href: https://artifacts.apis.io/cequence/terms/cequence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cequence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cequence/privacy/cequence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cequence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cequence/compliance/cequence-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cequence-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cequence/eligibility/cequence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cequence-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cequence/data-license/cequence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cequence-data-license.yml
 created: '2025-01-08'
 description: Cequence Security delivers the Unified API Protection (UAP) platform, combining external API attack-surface discovery, posture and compliance analysis, inline runtime protection, and testing into a single solution for defending web applications, APIs, and AI endpoints against business logic abuse, bot attacks, and fraud. The Cequence product family is organized into API Spyder (agentless external discovery), API Sentinel (API inventory, posture, and compliance), API Spartan (runtime bot and abuse defense), API Security Testing (shift-left OpenAPI conformance and vulnerability testing), and Cequence Defender (inline reverse-proxy enforcement of API policy).
 finops:
 - has_sources: true
   method: derived
-  name: Cequence Finops
+  name: Cequence Security Finops
   primary_unit: ''
   service_category: ''
   slug: cequence-finops
@@ -210,26 +251,37 @@ network: true
 overview: 'Cequence Security is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI Protection, API Discovery, API Security, Application Security, and Attack Surface.
 
 
-  Cequence Security''s developer surface includes engineering blog, documentation, API reference, and 25 more developer resources.'
+  Cequence Security''s developer surface includes engineering blog, documentation, API reference, and 31 more developer resources.'
 plans:
-- name: Cequence Plans Pricing
+- name: Cequence Security Plans Pricing
   plan_count: 0
   slug: cequence-plans-pricing
 random_paper: 1
 rate_limits:
 - limit_count: 3
-  name: Cequence Rate Limits
+  name: Cequence Security Rate Limits
   slug: cequence-rate-limits
 scopes:
-- name: Cequence Scopes
+- name: Cequence Security Scopes
   scope_count: 5
   slug: cequence-scopes
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.2
+  composite: 44.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.78
+      facet: regulatory
+      mean: 15.1
+      score: 47.0
+      weight: 0.15
+    base: 39.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.26
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
@@ -237,13 +289,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 63.7
-    discoverability: 72.5
-    operational_transparency: 44.7
-  previous_composite: 41.2
+    developer_ergonomics: 64.5
+    discoverability: 73.3
+    operational_transparency: 42.9
+  previous_composite: 44.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -253,9 +305,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -264,29 +316,32 @@ score:
 screenshot: https://apis.io/screenshots/cequence/cequence-2026-06-20T174136.png
 security:
 - kind: authentication
-  name: Cequence Authentication
+  name: Cequence Security Authentication
   slug: cequence-authentication
   summary_line: oauth2/openIdConnect/apiKey/http · 12 schemes
 - kind: domain-security
-  name: Cequence Domain Security
+  name: Cequence Security Domain Security
   slug: cequence-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cequence Vulnerability Disclosure
+  name: Cequence Security Vulnerability Disclosure
   slug: cequence-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Cequence Trust Center
+  name: Cequence Security Trust Center
   slug: cequence-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 skill_count: 3
 skills:
 - name: Audit and right-size agent activity on Cequence AI Gateway
   slug: cequence-audit-agent-activity
+  url: https://artifacts.apis.io/cequence/skills/cequence-audit-agent-activity.md
 - name: Onboard a least-privilege agent on Cequence AI Gateway
   slug: cequence-onboard-governed-agent
+  url: https://artifacts.apis.io/cequence/skills/cequence-onboard-governed-agent.md
 - name: Register a private-network MCP server with Cequence AI Gateway
   slug: cequence-register-private-mcp-server
+  url: https://artifacts.apis.io/cequence/skills/cequence-register-private-mcp-server.md
 slug: cequence
 tags:
 - AI Protection

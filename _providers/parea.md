@@ -15,37 +15,49 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Parea Agentic Access
+  name: Parea AI Agentic Access
   operation_count: 20
   slug: parea-agentic-access
   summary_line: 20 operations · 12 acting
@@ -64,7 +76,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/parea/capabilities/parea-capability-edges.yml
-  title: ''
+  title: Parea AI Business Capability Map
   type: CapabilityMap
   url: capabilities/parea-capability-edges.yml
 - group: agent
@@ -145,7 +157,7 @@ description: Parea AI is an LLM evaluation, testing, and observability platform 
 finops:
 - has_sources: false
   method: generated
-  name: Parea Finops
+  name: Parea AI Finops
   primary_unit: ''
   service_category: ''
   slug: parea-finops
@@ -188,7 +200,7 @@ jsonld:
   property_count: 25
   slug: parea-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: Parea AI
 nav: Providers
 network: true
@@ -200,13 +212,13 @@ overview: 'Parea AI publishes 1 API contract indexed on the [APIs.io](https://ap
 
   Parea AI''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Parea Plans Pricing
+- name: Parea AI Plans Pricing
   plan_count: 4
   slug: parea-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Parea Rate Limits
+  name: Parea AI Rate Limits
   slug: parea-rate-limits
 rules:
 - authorship: generated
@@ -221,13 +233,30 @@ rules:
     warn: 4
   slug: parea-jsonschema-spectral-rules
 scopes:
-- name: Parea Scopes
+- name: Parea AI Scopes
   scope_count: 0
   slug: parea-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.3
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 15.1
+      score: 20.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 33.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.73
   coverage:
     artifact_dirs: 19
     catalog_earned: 61.8
@@ -235,15 +264,15 @@ score:
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 23.5
-    contract_quality: 56.5
-    developer_ergonomics: 23.8
+    contract_quality: 64.1
+    developer_ergonomics: 23.3
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 36.0
+    operational_transparency: 11.9
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     contracts:
@@ -256,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -266,11 +295,11 @@ score:
 screenshot: https://apis.io/screenshots/parea/parea-2026-06-20T191406.png
 security:
 - kind: authentication
-  name: Parea Authentication
+  name: Parea AI Authentication
   slug: parea-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Parea Domain Security
+  name: Parea AI Domain Security
   slug: parea-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: parea

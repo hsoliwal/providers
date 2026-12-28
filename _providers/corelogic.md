@@ -15,37 +15,49 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Corelogic Agentic Access
+  name: CoreLogic (Cotality) Agentic Access
   operation_count: 43
   slug: corelogic-agentic-access
   summary_line: 43 operations · 11 acting
@@ -161,22 +173,22 @@ apis:
   description: Per-user preference key/value store.
   name: CoreLogic (Cotality) UserRegistry API
   slug: corelogic-userregistry-api
-- baseURL: https://api.cotality.com/trestle/rets
+- baseURL: https://api.cotality.com/trestle/odata
   baseurl_source: declared
   description: MLS-specific extensions to the RESO Property resource.
   name: CoreLogic (Cotality) Custom Property API
   slug: corelogic-custom-property-api
-- baseURL: https://api.cotality.com/trestle/rets
+- baseURL: https://api.cotality.com/trestle/odata
   baseurl_source: declared
   description: Saved listing search criteria with auto-email schedules.
   name: CoreLogic (Cotality) Saved Searches API
   slug: corelogic-saved-searches-api
-- baseURL: https://api.cotality.com/trestle/rets
+- baseURL: https://api.cotality.com/trestle/odata
   baseurl_source: declared
   description: Membership relationships between teams and members.
   name: CoreLogic (Cotality) Team Members API
   slug: corelogic-team-members-api
-artifact_total: 74
+artifact_total: 86
 collections:
 - collection_type: open
   name: CoreLogic Trestle Direct Web API — CRM Contacts API
@@ -251,13 +263,82 @@ collections:
   name: CoreLogic Trestle Direct Web API — CRM Contacts UserRegistry API
   slug: open-corelogic-userregistry-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.cotality.com/legal/terms-of-use
+- group: design
+  href: https://artifacts.apis.io/corelogic/rules/corelogic-trestle-reso-web-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/corelogic-trestle-reso-web-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/corelogic/rules/corelogic-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/corelogic-rules.yml
+- group: design
+  href: https://artifacts.apis.io/corelogic/rules/corelogic-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/corelogic-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/corelogic/rules/corelogic-direct-webapi-crm-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/corelogic-direct-webapi-crm-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/corelogic/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/corelogic/data-model/corelogic-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/corelogic-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/corelogic/errors/corelogic-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/corelogic-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/corelogic/conformance/corelogic-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/corelogic-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/corelogic/llms/corelogic-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/corelogic-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/corelogic/well-known/corelogic-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/corelogic-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/corelogic/hosts/corelogic-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/corelogic-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/corelogic/integrations/corelogic-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/corelogic-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/corelogic/vendors/corelogic-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/corelogic-vendors.yml
 - group: company
   title: ''
   type: Blog
   url: https://www.cotality.com/insights
 - group: other
   href: https://artifacts.apis.io/corelogic/capabilities/corelogic-capability-edges.yml
-  title: ''
+  title: CoreLogic (Cotality) Business Capability Map
   type: CapabilityMap
   url: capabilities/corelogic-capability-edges.yml
 - group: agent
@@ -304,10 +385,6 @@ common:
   title: ''
   type: Documentation
   url: https://trestle-documentation.corelogic.com/
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://trestle-documentation.corelogic.com/webapi-reference.html
 - group: start
   title: ''
   type: GettingStarted
@@ -324,14 +401,6 @@ common:
   title: ''
   type: BaseURL
   url: https://api.cotality.com/trestle/odata
-- group: operate
-  title: ''
-  type: FAQ
-  url: https://trestle-documentation.corelogic.com/faq.html
-- group: build
-  title: ''
-  type: ClientLibraries
-  url: https://trestle-documentation.corelogic.com/webapi-libraries.html
 - group: operate
   title: ''
   type: SupportEmail
@@ -377,10 +446,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.cotality.com/privacy-policy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.cotality.com/terms-of-use
 - group: company
   title: ''
   type: LinkedIn
@@ -393,29 +458,46 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.corelogic.asia/llms.txt
+- group: other
+  href: https://artifacts.apis.io/corelogic/privacy/corelogic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/corelogic-privacy-policy.yml
+- group: docs
+  title: Trestle WebAPI Reference (OData conventions + Trestle extensions)
+  type: APIReference
+  url: https://trestle-documentation.corelogic.com/webapi-reference.html
+coverage:
+  checked: '2026-12-08'
+  detail: Documentation is served as HTML with JavaScript rendering and no machine‑readable OpenAPI/AsyncAPI/GraphQL spec was found.
+  evidence:
+  - status: 200
+    url: https://docs.cotality.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: CoreLogic — rebranded as Cotality in 2025 — is a property data and analytics company providing real estate, mortgage, tax, hazard, and climate-risk information across approximately 99% of U.S. residential properties plus operations in Australia, New Zealand, the United Kingdom, Canada, Germany, and India. The company was taken private by Stone Point Capital and Insight Partners in June 2021 in a $6B transaction. The primary public developer surface is Trestle (trestle-documentation.corelogic.com / api.cotality.com), which delivers MLS listing, member, office, media, and team data via a RESO Web API 2.0 / OData 4.0 endpoint, a RETS 1.8 endpoint, and a Direct Web API for Matrix CRM and MLO (member loan officer) integrations. Most other Cotality data products — 360 Property Data, Climate Risk Analytics, Discovery Platform — are delivered through cloud data shares (AWS, Databricks, Google Cloud, Azure, Snowflake) and SFTP rather than self-service REST APIs and are gated behind enterprise
   sales.
 examples:
 - key_count: 9
-  name: Corelogic Climate Risk Score Example
+  name: CoreLogic (Cotality) Climate Risk Score Example
   slug: corelogic-climate-risk-score-example
 - key_count: 2
-  name: Corelogic Direct Webapi Create Contact Example
+  name: CoreLogic (Cotality) Direct Webapi Create Contact Example
   slug: corelogic-direct-webapi-create-contact-example
 - key_count: 2
-  name: Corelogic Trestle Oauth Token Example
+  name: CoreLogic (Cotality) Trestle Oauth Token Example
   slug: corelogic-trestle-oauth-token-example
 - key_count: 2
-  name: Corelogic Trestle Query Media Example
+  name: CoreLogic (Cotality) Trestle Query Media Example
   slug: corelogic-trestle-query-media-example
 - key_count: 2
-  name: Corelogic Trestle Query Property Example
+  name: CoreLogic (Cotality) Trestle Query Property Example
   slug: corelogic-trestle-query-property-example
 finops:
 - has_sources: true
   method: generated
-  name: Corelogic Finops
+  name: CoreLogic (Cotality) Finops
   primary_unit: ''
   service_category: Property & Climate Risk Data
   slug: corelogic-finops
@@ -428,20 +510,44 @@ json_schemas:
 - name: Direct Web API CRM Contact
   property_count: 10
   slug: corelogic-contact
+- name: EmailHistory
+  property_count: 5
+  slug: corelogic-email-history
+- name: List
+  property_count: 5
+  slug: corelogic-list
+- name: MediaCollection
+  property_count: 4
+  slug: corelogic-media-collection
 - name: RESO Media
   property_count: 9
   slug: corelogic-media
+- name: MemberCollection
+  property_count: 4
+  slug: corelogic-member-collection
 - name: RESO Member
   property_count: 11
   slug: corelogic-member
+- name: OfficeCollection
+  property_count: 4
+  slug: corelogic-office-collection
 - name: RESO Office
   property_count: 10
   slug: corelogic-office
+- name: PortalContent
+  property_count: 7
+  slug: corelogic-portal-content
+- name: PropertyCollection
+  property_count: 4
+  slug: corelogic-property-collection
 - name: RESO Property
   property_count: 27
   slug: corelogic-property
+- name: SavedSearch
+  property_count: 6
+  slug: corelogic-saved-search
 json_structures:
-- name: Corelogic Property Structure
+- name: CoreLogic (Cotality) Property Structure
   property_count: 0
   slug: corelogic-property-structure
 jsonld:
@@ -454,21 +560,21 @@ modified: '2026-10-06'
 name: CoreLogic (Cotality)
 nav: Providers
 network: true
-overview: 'CoreLogic (Cotality) publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contacts API, DashboardAPI API, DataSystem API, and 24 more. Tagged areas include Climate Risk, CoreLogic, Cotality, Direct Web API, and Hazard Data.
+overview: 'CoreLogic (Cotality) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Contacts API, DashboardAPI API, DataSystem API, and 24 more. Tagged areas include Climate Risk, CoreLogic, Cotality, Direct Web API, and Hazard Data.
 
 
-  The CoreLogic (Cotality) catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The CoreLogic (Cotality) catalog on APIs.io includes 1 JSON-LD context and 4 Spectral governance rulesets.
 
 
-  CoreLogic (Cotality)''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, FAQ, signup flow, and 26 more developer resources.'
+  CoreLogic (Cotality)''s developer surface includes engineering blog, authentication, documentation, getting-started guide, signup flow, product news, API reference, and 38 more developer resources.'
 plans:
-- name: Corelogic Plans Pricing
+- name: CoreLogic (Cotality) Plans Pricing
   plan_count: 4
   slug: corelogic-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 8
-  name: Corelogic Rate Limits
+  name: CoreLogic (Cotality) Rate Limits
   slug: corelogic-rate-limits
 rules:
 - authorship: unmarked
@@ -494,6 +600,18 @@ rules:
     info: 2
     warn: 3
   slug: corelogic-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: CoreLogic (Cotality) API Rules
+  rule_count: 68
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 2
+    warn: 5
+  slug: corelogic-rules
 - authorship: unmarked
   effective_rule_count: 51
   extends:
@@ -507,44 +625,71 @@ rules:
     warn: 4
   slug: corelogic-trestle-reso-web-api-rules
 scopes:
-- name: Corelogic Scopes
+- name: CoreLogic (Cotality) Scopes
   scope_count: 1
   slug: corelogic-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 42.5
+  composite: 44.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 16.6
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.29
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 55.0
+    artifact_dirs: 37
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
-    contract_governance: 27.3
-    contract_quality: 56.1
-    developer_ergonomics: 52.4
-    discoverability: 65.2
-    operational_transparency: 10.5
-  previous_composite: 42.5
+    access_clarity: 29.8
+    contract_governance: 31.8
+    contract_quality: 67.8
+    developer_ergonomics: 45.9
+    discoverability: 66.1
+    operational_transparency: 11.9
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - united-states
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 22
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -552,13 +697,24 @@ score:
 screenshot: https://apis.io/screenshots/corelogic/corelogic-2026-06-20T175025.png
 security:
 - kind: authentication
-  name: Corelogic Authentication
+  name: CoreLogic (Cotality) Authentication
   slug: corelogic-authentication
   summary_line: http/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Corelogic Domain Security
+  name: CoreLogic (Cotality) Domain Security
   slug: corelogic-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 3
+skills:
+- name: corelogic-create-and-fetch-saved-search-listings
+  slug: corelogic-create-and-fetch-saved-search-listings
+  url: https://artifacts.apis.io/corelogic/skills/corelogic-create-and-fetch-saved-search-listings.md
+- name: corelogic-create-and-query-lists
+  slug: corelogic-create-and-query-lists
+  url: https://artifacts.apis.io/corelogic/skills/corelogic-create-and-query-lists.md
+- name: corelogic-create-user-registry-entry
+  slug: corelogic-create-user-registry-entry
+  url: https://artifacts.apis.io/corelogic/skills/corelogic-create-user-registry-entry.md
 slug: corelogic
 tags:
 - Climate Risk
@@ -572,7 +728,7 @@ tags:
 - Mortgage Data
 - MLS
 - OData
-- OneHome
+- One Home
 - Participant Reporting
 - Property Data
 - Real Estate
@@ -581,5 +737,12 @@ tags:
 - RETS
 - Tax Data
 - Trestle
+- United States
+- RESO
+- Property Listings
+- IDX
+- PropTech
+- Data Distribution
+- Listing Syndication
 website: https://www.cotality.com
 ---

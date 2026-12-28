@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 15.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Vector ships with a local gRPC API that lets you interact with a running Vector instance — inspect component topology, read internal metrics and health, and tap live events flowing through the pipelin
@@ -92,12 +104,12 @@ common:
   url: https://vector.dev/download/
 - group: other
   href: https://artifacts.apis.io/timber/grpc/timber-observability.proto
-  title: ''
+  title: Vector Observability API (gRPC)
   type: Protobuf
   url: grpc/timber-observability.proto
 - group: build
   href: https://artifacts.apis.io/timber/cli/timber-cli.yml
-  title: ''
+  title: vector CLI
   type: CLI
   url: cli/timber-cli.yml
 - group: auth
@@ -175,10 +187,21 @@ overview: 'Timber is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Timber''s developer surface includes documentation, getting-started guide, API reference, engineering blog, support, CLI, authentication, and 19 more developer resources.'
-random_paper: 19
+random_paper: 3
 score:
   band: thin
-  composite: 31.7
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 15.1
+      score: 21.3
+      weight: 0.15
+    base: 31.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.71
   coverage:
     artifact_dirs: 17
     catalog_earned: 32.0
@@ -190,11 +213,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
-    contract_quality: 24.0
-    developer_ergonomics: 64.3
+    contract_quality: 28.6
+    developer_ergonomics: 65.1
     discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 31.7
+    operational_transparency: 35.7
+  previous_composite: 32.7
   provenance:
     conformance: derived
     mcp: derived
@@ -203,9 +226,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

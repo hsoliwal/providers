@@ -18,34 +18,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.3
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 133
   human_in_the_loop: 1
-  name: Runapi Agentic Access
+  name: RunAPI Agentic Access
   operation_count: 253
   slug: runapi-agentic-access
   summary_line: 253 operations · 133 acting · 1 human-in-the-loop
@@ -288,6 +300,11 @@ apis:
   slug: runapi-z-image-api
 artifact_total: 56
 common:
+- group: other
+  href: https://artifacts.apis.io/runapi/capabilities/runapi-capability-edges.yml
+  title: RunAPI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/runapi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/runapi/agentic-access/runapi-agentic-access.yml
   title: ''
@@ -413,6 +430,35 @@ common:
   title: ''
   type: APIReference
   url: https://runapi.ai/docs/guides
+- group: commercial
+  href: https://artifacts.apis.io/runapi/terms/runapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/runapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/runapi/privacy/runapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/runapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/runapi/eligibility/runapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/runapi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/runapi/ai-preferences/runapi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/runapi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/runapi/data-license/runapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/runapi-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://runapi.ai/.well-known/agent-skills/index.json
 created: '2026-10-18'
 description: RunAPI provides a unified AI API platform offering video, image, music, audio, and large language model generation. Users can access a wide range of generative AI models through a single API key, with detailed documentation, pricing, and SDKs. The service targets developers building multimedia and AI applications, emphasizing ease of integration and multi‑model support.
 image: https://runapi.ai/assets/opengraph-bfaaa0f0.png
@@ -425,14 +471,14 @@ modified: '2026-10-18'
 name: RunAPI
 nav: Providers
 network: true
-overview: 'RunAPI publishes 47 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anthropic API, Eleven Labs API, Fish Audio API, and 44 more. Tagged areas include Company, Artificial Intelligence, Generative, and Multimedia.
+overview: 'RunAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Anthropic API, Eleven Labs API, Fish Audio API, and 44 more. Tagged areas include Company, Artificial Intelligence, Generative, and Multimedia.
 
 
   The RunAPI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RunAPI''s developer surface includes CLI, authentication, sandbox, documentation, pricing, getting-started guide, API reference, and 20 more developer resources.'
-random_paper: 7
+  RunAPI''s developer surface includes CLI, authentication, sandbox, documentation, pricing, getting-started guide, API reference, and 27 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -447,24 +493,41 @@ rules:
     warn: 1
   slug: runapi-rules
 score:
-  band: thin
-  composite: 34.2
+  band: developing
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 15.1
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.47
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 32.8
     catalog_earned_first_party: 0.0
     catalog_gap: 82.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 48.8
-    developer_ergonomics: 45.8
-    discoverability: 58.3
+    contract_quality: 55.1
+    developer_ergonomics: 64.5
+    discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 42.8
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -480,33 +543,37 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/runapi/runapi-2026-11-03T142529.png
 security:
 - kind: authentication
-  name: Runapi Authentication
+  name: RunAPI Authentication
   slug: runapi-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Runapi Domain Security
+  name: RunAPI Domain Security
   slug: runapi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
 skills:
 - name: runapi-flux-create-and-retrieve-image
   slug: runapi-flux-create-and-retrieve-image
+  url: https://artifacts.apis.io/runapi/skills/runapi-flux-create-and-retrieve-image.md
 - name: runapi-gemini-generate-and-stream
   slug: runapi-gemini-generate-and-stream
+  url: https://artifacts.apis.io/runapi/skills/runapi-gemini-generate-and-stream.md
 - name: runapi-producer-text-to-music
   slug: runapi-producer-text-to-music
+  url: https://artifacts.apis.io/runapi/skills/runapi-producer-text-to-music.md
 - name: runapi-runway-extend-video
   slug: runapi-runway-extend-video
+  url: https://artifacts.apis.io/runapi/skills/runapi-runway-extend-video.md
 slug: runapi
 tags:
 - Company

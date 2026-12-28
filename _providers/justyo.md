@@ -15,30 +15,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.justyo.co
@@ -148,17 +160,17 @@ modified: '2026-09-16'
 name: justyo
 nav: Providers
 network: true
-overview: 'justyo publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Account API and Yo API. Tagged areas include Company, Notification, Push Notifications, Messaging, and Mobile.
+overview: 'justyo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Account API and Yo API. Tagged areas include Company, Notification, Push Notifications, Messaging, and Mobile.
 
 
   The justyo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   justyo''s developer surface includes documentation, signup flow, authentication, and 14 more developer resources.'
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Justyo Rate Limits
+  name: justyo Rate Limits
   slug: justyo-rate-limits
 rules:
 - authorship: generated
@@ -177,7 +189,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -206,26 +218,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/justyo/justyo-2026-12-08T222243.png
 security:
 - kind: authentication
-  name: Justyo Authentication
+  name: justyo Authentication
   slug: justyo-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Justyo Domain Security
+  name: justyo Domain Security
   slug: justyo-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.3
 skill_count: 1
 skills:
 - name: Send a Yo notification
   slug: justyo-send-yo
+  url: https://artifacts.apis.io/justyo/skills/justyo-send-yo.md
 slug: justyo
 tags:
 - Company

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -22,26 +23,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
@@ -49,34 +62,101 @@ agentic_access:
   operation_count: 19
   slug: amazon-signer-agentic-access
   summary_line: 19 operations · 10 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 5
 apis:
 - baseURL: https://signer.amazonaws.com
   baseurl_source: declared
   description: The Signing Jobs API from Amazon Signer — 4 operation(s) for signing jobs.
   name: Amazon Signer Signing Jobs API
+  phrasing_intents:
+  - id: DescribeSigningJob
+    intent: Get a code signing job
+    question: What platform and status does a specific code signing job have?
+  - id: ListSigningJobs
+    intent: List code signing jobs
+    question: Which code signing jobs have I started?
+  - id: StartSigningJob
+    intent: Start a code signing job
+    question: How do I sign a code image so it can be verified?
+  - id: SignPayload
+    intent: Sign a binary payload
+    question: Can I sign a hash of a payload without a full signing job?
+  - id: RevokeSignature
+    intent: Revoke a signing job's signature
+    question: How do I invalidate a code signature I already issued?
+  phrasing_ops: 5
   slug: amazon-signer-signing-jobs-api
 - baseURL: https://signer.amazonaws.com
   baseurl_source: declared
   description: The Signing Platforms API from Amazon Signer — 2 operation(s) for signing platforms.
   name: Amazon Signer Signing Platforms API
+  phrasing_intents:
+  - id: GetSigningPlatform
+    intent: Get a signing platform
+    question: What does a specific signing platform support?
+  - id: ListSigningPlatforms
+    intent: List signing platforms
+    question: Which signing platforms are available in Signer?
+  phrasing_ops: 2
   slug: amazon-signer-signing-platforms-api
 - baseURL: https://signer.amazonaws.com
   baseurl_source: declared
   description: The Signing Profiles API from Amazon Signer — 5 operation(s) for signing profiles.
   name: Amazon Signer Signing Profiles API
+  phrasing_intents:
+  - id: CancelSigningProfile
+    intent: Cancel an active signing profile
+    question: Can I cancel a signing profile so it can't start new jobs?
+  - id: GetSigningProfile
+    intent: Get a code-signing profile
+    question: What platform and validity period does a signing profile use?
+  - id: PutSigningProfile
+    intent: Create a code-signing profile
+    question: How do I create a signing profile for a code-signing platform?
+  - id: ListSigningProfiles
+    intent: List signing profiles
+    question: Which signing profiles exist in my account?
+  - id: AddProfilePermission
+    intent: Grant cross-account permission to a profile
+    question: How do I let another AWS account sign code with my signing profile?
+  - id: ListProfilePermissions
+    intent: List cross-account permissions on a profile
+    question: Which other accounts have permission to use a signing profile?
+  - id: RemoveProfilePermission
+    intent: Revoke cross-account permission from a profile
+    question: Can I revoke a cross-account permission from a signing profile?
+  - id: RevokeSigningProfile
+    intent: Revoke a signing profile
+    question: How do I stop signatures from a profile being trusted after a certain time?
+  phrasing_ops: 8
   slug: amazon-signer-signing-profiles-api
 - baseURL: https://signer.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Signer — 2 operation(s) for tags.
   name: Amazon Signer Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a signing profile
+    question: Which tags are attached to my signing profile?
+  - id: TagResource
+    intent: Tag a signing profile
+    question: How do I add tags to a signing profile?
+  - id: UntagResource
+    intent: Remove tags from a signing profile
+    question: How do I remove tags from a signing profile?
+  phrasing_ops: 3
   slug: amazon-signer-tags-api
 - baseURL: https://signer.amazonaws.com
   baseurl_source: declared
   description: The Revocations API from Amazon Signer — 1 operation(s) for revocations.
   name: Amazon Signer Revocations API
+  phrasing_intents:
+  - id: GetRevocationStatus
+    intent: Check revocation status of a signing job
+    question: Has the signing job I just ran been revoked?
+  phrasing_ops: 1
   slug: amazon-signer-revocations-api
-artifact_total: 224
+artifact_total: 232
 collections:
 - collection_type: postman
   name: AWS Signer Revocations#signatureTimestamp&platformId&profileVersionArn&jobArn&certificateHashes API
@@ -109,6 +189,112 @@ collections:
   name: AWS Signer Revocations#signatureTimestamp&platformId&profileVersionArn&jobArn&certificateHashes Tags API
   slug: open-amazon-signer-tags-api
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: design
+  href: https://artifacts.apis.io/amazon-signer/rules/amazon-signer-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-signer-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-signer/rules/amazon-signer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-signer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-signer/rules/amazon-signer-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-signer-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-signer/json-ld/amazon-signer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-signer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-signer/vocabulary/amazon-signer-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-signer-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-signer/data-model/amazon-signer-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-signer-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-signer/changelog/amazon-signer-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-signer-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-signer/conventions/amazon-signer-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-signer-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-signer/conventions/amazon-signer-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-signer-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: auth
+  title: ''
+  type: Security
+  url: https://hackerone.com/amazonvrp
+- group: design
+  href: https://artifacts.apis.io/amazon-signer/errors/amazon-signer-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-signer-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-signer/conformance/amazon-signer-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-signer-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-signer/llms/amazon-signer-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-signer-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-signer/well-known/amazon-signer-aws-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-signer-aws-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-signer/well-known/amazon-signer-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-signer-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-signer/hosts/amazon-signer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-signer-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-signer/vendors/amazon-signer-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-signer-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-signer/packages/amazon-signer-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-signer-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-signer/packages/amazon-signer-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-signer-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-signer/plans/amazon-signer-plans-pricing.yml
   title: ''
@@ -157,10 +343,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/amazon-signer-authentication.yml
-- group: start
-  title: ''
-  type: Portal
-  url: https://aws.amazon.com/signer/
 - group: docs
   title: ''
   type: Documentation
@@ -177,10 +359,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/compute/tag/aws-signer/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -215,6 +393,35 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-signer-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-signer/terms/amazon-signer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-signer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-signer/privacy/amazon-signer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-signer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-signer/compliance/amazon-signer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-signer-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-signer/eligibility/amazon-signer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-signer-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-signer/ai-preferences/amazon-signer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-signer-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Signer is a fully managed code-signing service to ensure the trust and integrity of your code. It manages the code-signing certificate public and private keys and enables central management and deployment of code signing certificates for Lambda functions and IoT devices.
 examples:
@@ -414,6 +621,21 @@ finops:
   slug: amazon-signer-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-signer.png
+integrations:
+- description: Sign Lambda deployment packages; Lambda verifies signatures at deployment.
+  name: AWS Lambda
+- description: Sign firmware images for IoT microcontrollers and OTA updates.
+  name: Amazon FreeRTOS
+- description: Sign container images using Notation CLI stored in ECR registry.
+  name: Amazon ECR
+- description: Verify image ownership and integrity at Kubernetes deployment time.
+  name: Amazon EKS
+- description: Create or import SSL/TLS certificates used for code signing.
+  name: AWS Certificate Manager
+- description: Record and audit all API calls to AWS Signer for compliance.
+  name: AWS CloudTrail
+- description: Sign code for IoT devices managed by AWS IoT Device Management.
+  name: AWS IoT Device Management
 json_schemas:
 - name: AddProfilePermissionRequest
   property_count: 5
@@ -816,20 +1038,20 @@ modified: '2026-09-16'
 name: Amazon Signer
 nav: Providers
 network: true
-overview: 'Amazon Signer publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Signing Jobs API, Signing Platforms API, Signing Profiles API, and 2 more. Tagged areas include Amazon Web Services, Code Signing, IoT, Lambda, and Security.
+overview: 'Amazon Signer is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Signing Jobs API, Signing Platforms API, Signing Profiles API, and 2 more. Tagged areas include Amazon Web Services, Code Signing, IoT, Lambda, and Security.
 
 
-  The Amazon Signer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Signer catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Signer''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon Signer''s developer surface includes changelog, getting-started guide, authentication, documentation, support, developer console, signup flow, and 43 more developer resources.'
 plans:
 - name: Amazon Signer Plans Pricing
   plan_count: 3
   slug: amazon-signer-plans-pricing
 random_paper: 19
 rate_limits:
-- limit_count: 5
+- limit_count: 19
   name: Amazon Signer Rate Limits
   slug: amazon-signer-rate-limits
 rules:
@@ -845,6 +1067,18 @@ rules:
     warn: 3
   slug: amazon-signer-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon Signer API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-signer-rules
+- authorship: generated
   effective_rule_count: 71
   extends:
   - spectral:oas
@@ -857,39 +1091,58 @@ rules:
     warn: 14
   slug: amazon-signer-spectral-rules
 score:
-  band: developing
-  composite: 50.0
+  band: exemplar
+  composite: 70.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.02
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 63.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    artifact_dirs: 43
+    catalog_earned: 84.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 43.4
-    contract_governance: 27.3
-    contract_quality: 62.0
-    developer_ergonomics: 44.0
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 49.1
+    access_clarity: 63.8
+    contract_governance: 31.8
+    contract_quality: 81.5
+    developer_ergonomics: 61.6
+    discoverability: 89.3
+    operational_transparency: 71.4
+  previous_composite: 70.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -907,7 +1160,7 @@ security:
 - kind: vulnerability-disclosure
   name: Amazon Signer Vulnerability Disclosure
   slug: amazon-signer-vulnerability-disclosure
-  summary_line: security.txt · contact published
+  summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
   name: Amazon Signer Trust Center
   slug: amazon-signer-trust-center

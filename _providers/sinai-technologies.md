@@ -16,33 +16,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.sinai.com/v1
@@ -74,7 +86,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sinai-technologies/capabilities/sinai-technologies-capability-edges.yml
-  title: ''
+  title: Sinai Technologies Business Capability Map
   type: CapabilityMap
   url: capabilities/sinai-technologies-capability-edges.yml
 - group: auth
@@ -185,6 +197,31 @@ common:
   title: ''
   type: Website
   url: https://sinaitechnologies.com
+- group: commercial
+  href: https://artifacts.apis.io/sinai-technologies/terms/sinai-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sinai-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sinai-technologies/privacy/sinai-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sinai-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sinai-technologies/compliance/sinai-technologies-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sinai-technologies-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sinai-technologies/eligibility/sinai-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sinai-technologies-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sinai-technologies/data-license/sinai-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sinai-technologies-data-license.yml
 created: '2026-07-17'
 description: SINAI (Sinai Technologies, Inc.) is an AI-powered enterprise carbon management and sustainability platform for measuring, reducing, and reporting greenhouse-gas emissions. Its HTTP API uses OAuth 2.0 and exposes carbon accounting, the organization / business-entity hierarchy, emissions sources and models, industry taxonomy, activity periods, and baseline forecasts for decarbonization planning. SINAI supports audit-ready reporting for frameworks including CSRD, CBAM, California SB 253/261, and Brazil CVM/SBCE.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sinai-technologies.png
@@ -193,14 +230,14 @@ modified: '2026-07-21'
 name: Sinai Technologies
 nav: Providers
 network: true
-overview: 'Sinai Technologies publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Baseline forecasts API, Carbon accounting API, and Organization management API. Tagged areas include Company, Carbon Management, Carbon Accounting, Emissions, and Sustainability.
+overview: 'Sinai Technologies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Baseline forecasts API, Carbon accounting API, and Organization management API. Tagged areas include Company, Carbon Management, Carbon Accounting, Emissions, and Sustainability.
 
 
   The Sinai Technologies catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sinai Technologies'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 19 more developer resources.'
-random_paper: 13
+  Sinai Technologies'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -221,23 +258,40 @@ scopes:
   summary_line: 6 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 46.9
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.19
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 57.2
-    developer_ergonomics: 49.4
+    contract_quality: 67.3
+    developer_ergonomics: 48.3
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 44.4
+  previous_composite: 51.2
   provenance:
     conformance: first-party
     contracts:
@@ -252,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -277,10 +331,13 @@ skill_count: 3
 skills:
 - name: Configure emissions sources and read monthly emissions
   slug: sinai-technologies-manage-emissions-sources
+  url: https://artifacts.apis.io/sinai-technologies/skills/sinai-technologies-manage-emissions-sources.md
 - name: Map an organization's carbon-accounting hierarchy
   slug: sinai-technologies-map-organization
+  url: https://artifacts.apis.io/sinai-technologies/skills/sinai-technologies-map-organization.md
 - name: Read baseline forecasts and decarbonization projections
   slug: sinai-technologies-read-baseline-forecasts
+  url: https://artifacts.apis.io/sinai-technologies/skills/sinai-technologies-read-baseline-forecasts.md
 slug: sinai-technologies
 tags:
 - Company

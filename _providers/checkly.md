@@ -21,30 +21,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 59.5
-  scored_at: '2026-11-06'
+  score: 67.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 116
   human_in_the_loop: 0
@@ -499,6 +511,7 @@ apis:
   slug: checkly-incident-updates-api
 - baseURL: https://api.checklyhq.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Location API from Checkly — 1 operation(s) for location.
   name: Checkly Location API
   phrasing_intents:
@@ -563,6 +576,7 @@ apis:
   slug: checkly-rocky-ai-api
 - baseURL: https://api.checklyhq.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Runtimes API from Checkly — 2 operation(s) for runtimes.
   name: Checkly Runtimes API
   phrasing_intents:
@@ -608,6 +622,7 @@ apis:
   slug: checkly-snippets-api
 - baseURL: https://api.checklyhq.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Static IPs API from Checkly — 6 operation(s) for static ips.
   name: Checkly Static IPs API
   phrasing_intents:
@@ -1007,11 +1022,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/checkly/capabilities/checkly-capability-edges.yml
-  title: ''
+  title: Checkly Business Capability Map
   type: CapabilityMap
   url: capabilities/checkly-capability-edges.yml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/checkly/checkly-cli/blob/main/LICENSE
 - group: agent
@@ -1035,7 +1050,7 @@ common:
   type: Authentication
   url: authentication/checkly-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/checkly/checkly-cli
 - group: company
@@ -1235,6 +1250,52 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/checkly/checkly-cli
+- group: commercial
+  href: https://artifacts.apis.io/checkly/terms/checkly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/checkly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/checkly/privacy/checkly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/checkly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/checkly/compliance/checkly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/checkly-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/checkly/eligibility/checkly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/checkly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/checkly/ai-preferences/checkly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/checkly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/checkly/data-license/checkly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/checkly-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/checkly/checkly-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/checkly/docs
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.checklyhq.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://checklyhq.com/.well-known/agent-skills/index.json
 created: '2026-03-25'
 description: 'Checkly is a code-first reliability platform for synthetic monitoring, uptime monitoring, alerting and AI-assisted incident investigation. Engineering teams define monitors as versioned code with the Checkly CLI, Terraform or Pulumi, reuse existing Playwright suites as production browser checks, and run them from 22 global locations or from private locations inside their own network. The platform spans three modules: Detect (uptime, API and browser monitoring), Communicate (alerting, status pages and dashboards) and Resolve (OpenTelemetry tracing and Rocky AI root cause analysis). Checkly exposes a 225-operation public REST API, a hosted MCP server, four published Agent Skills and machine-readable llms.txt, docs and pricing.'
 finops:
@@ -1255,13 +1316,13 @@ modified: '2026-08-29'
 name: Checkly
 nav: Providers
 network: true
-overview: 'Checkly publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Alert Channels API, Analytics API, and 39 more. Tagged areas include Monitoring, Testing, Synthetic Monitoring, Observability, and Uptime.
+overview: 'Checkly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Accounts API, Alert Channels API, Analytics API, and 39 more. Tagged areas include Monitoring, Testing, Synthetic Monitoring, Observability, and Uptime.
 
 
   The Checkly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Checkly''s developer surface includes authentication, documentation, engineering blog, CLI, changelog, API reference, getting-started guide, and 43 more developer resources.'
+  Checkly''s developer surface includes authentication, documentation, engineering blog, CLI, changelog, API reference, getting-started guide, and 53 more developer resources.'
 plans:
 - name: Checkly Plans Pricing
   plan_count: 9
@@ -1295,22 +1356,39 @@ scopes:
 score:
   band: exemplar
   composite: 77.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.78
+      facet: regulatory
+      mean: 15.1
+      score: 47.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.11
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 44
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 65.2
-    developer_ergonomics: 78.6
+    contract_quality: 67.5
+    developer_ergonomics: 79.1
     discoverability: 75.0
-    operational_transparency: 86.8
-  previous_composite: 75.7
+    operational_transparency: 85.7
+  previous_composite: 77.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1326,9 +1404,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

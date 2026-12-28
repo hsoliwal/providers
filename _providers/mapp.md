@@ -18,30 +18,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.1
-  scored_at: '2026-11-06'
+  score: 52.3
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - baseURL: https://{engage-host}/api/rest/v19
@@ -894,7 +906,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/mapp/capabilities/mapp-capability-edges.yml
-  title: ''
+  title: Mapp Marketing Cloud Business Capability Map
   type: CapabilityMap
   url: capabilities/mapp-capability-edges.yml
 - group: other
@@ -1098,12 +1110,22 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/mapp-llms.txt
+- group: other
+  href: https://artifacts.apis.io/mapp/privacy/mapp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mapp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mapp/compliance/mapp-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mapp-compliance.yml
 created: '2026-08-12'
 description: 'Mapp is a German-headquartered marketing technology vendor whose Mapp Marketing Cloud combines cross-channel campaign execution (Mapp Engage), digital analytics and customer intelligence (Mapp Intelligence, formerly Webtrekk), product catalog management, and AI fashion/retail recommendations (Mapp Fashion, formerly Dressipi). The platform is API-addressable across four public surfaces: the Mapp Engage REST API (REST 2.0 / v19, HTTP Basic auth, ~196 documented operations covering contacts, memberships, groups, messages, mobile push, segmentation, whiteboards, attributes, e-commerce events and audit logs), the Mapp Intelligence Analytics API (OAuth2 client-credentials on api.mapp.com/api/analytics), the Product Catalog Public API, and the Mapp Fashion recommendation API. Mapp publishes machine-readable OpenAPI fragments for every endpoint on docs.mapp.com, an llms.txt documentation index, published list pricing, and an ISO 27001/27017/27018/27701/22301 trust center.'
 finops:
 - has_sources: true
   method: derived
-  name: Mapp Finops
+  name: Mapp Marketing Cloud Finops
   primary_unit: subscription
   service_category: ''
   slug: mapp-finops
@@ -1118,24 +1140,24 @@ modified: '2026-08-12'
 name: Mapp Marketing Cloud
 nav: Providers
 network: true
-overview: 'Mapp Marketing Cloud publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Attributes API, Analysis API, Async API, and 34 more. Tagged areas include Company, Marketing, Marketing Automation, Email, and Analytics.
+overview: 'Mapp Marketing Cloud publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Address Attributes API, Analysis API, Async API, and 34 more. Tagged areas include Company, Marketing, Marketing Automation, Email, and Analytics.
 
 
   The Mapp Marketing Cloud catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Mapp Marketing Cloud''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 38 more developer resources.'
+  Mapp Marketing Cloud''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 40 more developer resources.'
 plans:
-- name: Mapp Plans Pricing
+- name: Mapp Marketing Cloud Plans Pricing
   plan_count: 3
   slug: mapp-plans-pricing
-- name: Mapp Price Estimates
+- name: Mapp Marketing Cloud Price Estimates
   plan_count: 0
   slug: mapp-price-estimates
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 1
-  name: Mapp Rate Limits
+  name: Mapp Marketing Cloud Rate Limits
   slug: mapp-rate-limits
 rules:
 - authorship: generated
@@ -1151,34 +1173,51 @@ rules:
     warn: 9
   slug: mapp-rules
 scopes:
-- name: Mapp Scopes
+- name: Mapp Marketing Cloud Scopes
   scope_count: 2
   slug: mapp-scopes
   summary_line: 2 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 74.9
+  composite: 69.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 20.4
+      score: 28.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 65.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.75
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 58.4
-    developer_ergonomics: 70.8
+    contract_quality: 58.3
+    developer_ergonomics: 69.2
     discoverability: 80.0
-    operational_transparency: 63.2
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.6
+  previous_composite: 69.7
   provenance:
     conformance: first-party
     contracts:
@@ -1203,9 +1242,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 43.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1213,37 +1252,44 @@ score:
 screenshot: https://apis.io/screenshots/mapp/mapp-2026-08-17T080404.png
 security:
 - kind: authentication
-  name: Mapp Authentication
+  name: Mapp Marketing Cloud Authentication
   slug: mapp-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Mapp Domain Security
+  name: Mapp Marketing Cloud Domain Security
   slug: mapp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mapp Vulnerability Disclosure
+  name: Mapp Marketing Cloud Vulnerability Disclosure
   slug: mapp-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Mapp Trust Center
+  name: Mapp Marketing Cloud Trust Center
   slug: mapp-trust-center
   summary_line: ISO 27001, ISO 27017, ISO 27018, ISO 27701, ISO 22301, GDPR, CCPA, NIS-2, DORA, Certified Sender Alliance
 skill_count: 7
 skills:
 - name: Run a Mapp Intelligence analysis through the Analytics API
   slug: mapp-analytics-run-analysis
+  url: https://artifacts.apis.io/mapp/skills/mapp-analytics-run-analysis.md
 - name: Pull Mapp Engage audit events into a SIEM
   slug: mapp-audit-log-to-siem
+  url: https://artifacts.apis.io/mapp/skills/mapp-audit-log-to-siem.md
 - name: Build, preview and publish a Mapp Engage segment
   slug: mapp-build-and-publish-segment
+  url: https://artifacts.apis.io/mapp/skills/mapp-build-and-publish-segment.md
 - name: Feed e-commerce behaviour into Mapp Engage
   slug: mapp-ecommerce-events
+  url: https://artifacts.apis.io/mapp/skills/mapp-ecommerce-events.md
 - name: Schedule and control a Mapp Engage mobile push campaign
   slug: mapp-mobile-push-campaign
+  url: https://artifacts.apis.io/mapp/skills/mapp-mobile-push-campaign.md
 - name: Sync a product catalog into Mapp Cloud
   slug: mapp-product-catalog-sync
+  url: https://artifacts.apis.io/mapp/skills/mapp-product-catalog-sync.md
 - name: Subscribe a contact and send a transactional message
   slug: mapp-subscribe-and-send-transactional
+  url: https://artifacts.apis.io/mapp/skills/mapp-subscribe-and-send-transactional.md
 slug: mapp
 tags:
 - Company

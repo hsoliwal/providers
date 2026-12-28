@@ -17,31 +17,43 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
-  title: ''
+  title: Google
   type: ParentCompany
   url: https://apis.io/providers/google/
 - group: company
@@ -75,10 +87,21 @@ name: BrightBytes
 nav: Providers
 network: true
 overview: BrightBytes is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud, Education, Analytics, and Data.
-random_paper: 15
+random_paper: 31
 score:
   band: minimal
-  composite: 2.9
+  composite: 2.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.43
+      facet: regulatory
+      mean: 18.4
+      score: 2.2
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.39
   coverage:
     artifact_dirs: 4
     catalog_earned: 27.0
@@ -101,15 +124,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 2.9
+  previous_composite: 2.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -118,7 +142,7 @@ score:
 screenshot: https://apis.io/screenshots/brightbytes/brightbytes-2026-10-11T183629.png
 security:
 - kind: domain-security
-  name: Brightbytes Domain Security
+  name: BrightBytes Domain Security
   slug: brightbytes-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: brightbytes

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 4
 common:
@@ -105,6 +117,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/datapad
+- group: build
+  title: ''
+  type: Integrations
+  url: https://datapad.io/integrations
 - group: auth
   title: ''
   type: Compliance
@@ -119,6 +135,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/datapad-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/datapad/terms/datapad-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/datapad-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/datapad/privacy/datapad-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datapad-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datapad/compliance/datapad-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/datapad-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/datapad/eligibility/datapad-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/datapad-eligibility.yml
 created: '2026-07-17'
 description: Datapad is an autonomous AI data analyst platform that lets business teams analyze their data by asking questions in natural language. It connects to 50+ data sources — SQL databases, BigQuery, Snowflake, Google Ads, Facebook Ads, Shopify, HubSpot and more — and uses Text2SQL and Python code generation (powered by models such as Claude and ChatGPT) to turn questions into queries, dashboards, and insights, with a Slack bot for conversational analytics. Datapad is a San Francisco company backed by a16z. It is an end-user SaaS product and does not currently publish a public developer REST/GraphQL API, SDKs, or webhook surface; this profile captures its identity, security, and compliance posture.
 image: https://datapad.io/images/og-image.png
@@ -130,17 +166,28 @@ network: true
 overview: 'Datapad is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Artificial Intelligence, Data, and Business Intelligence.
 
 
-  Datapad''s developer surface includes documentation, engineering blog, pricing, signup flow, support, and 13 more developer resources.'
+  Datapad''s developer surface includes documentation, engineering blog, pricing, signup flow, support, and 18 more developer resources.'
 plans:
 - name: Datapad Plans Pricing
   plan_count: 4
   slug: datapad-plans-pricing
-random_paper: 23
+random_paper: 39
 score:
   band: thin
-  composite: 33.0
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.92
+      facet: regulatory
+      mean: 15.1
+      score: 27.9
+      weight: 0.15
+    base: 30.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.64
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -148,13 +195,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 33.0
+    operational_transparency: 14.3
+  previous_composite: 32.6
   provenance:
     conformance: first-party
   regulatory:
@@ -162,9 +209,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

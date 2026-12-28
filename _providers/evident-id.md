@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Evident Id Agentic Access
+  name: Evident Agentic Access
   operation_count: 3
   slug: evident-id-agentic-access
   summary_line: 3 operations · 2 acting
@@ -78,6 +90,11 @@ collections:
   name: Evident VerifyAPI and SubmitAPI
   slug: open-evident-id
 common:
+- group: other
+  href: https://artifacts.apis.io/evident-id/capabilities/evident-id-capability-edges.yml
+  title: Evident Business Capability Map
+  type: CapabilityMap
+  url: capabilities/evident-id-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/evident-id/agentic-access/evident-id-agentic-access.yml
   title: ''
@@ -129,7 +146,7 @@ description: Evident (Evident ID) is an identity and credential verification pla
 finops:
 - has_sources: true
   method: generated
-  name: Evident Id Finops
+  name: Evident Finops
   primary_unit: ''
   service_category: Identity and Verification
   slug: evident-id-finops
@@ -140,21 +157,21 @@ modified: '2026-06-25'
 name: Evident
 nav: Providers
 network: true
-overview: 'Evident publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Results API, Submission API, and Verification Requests API. Tagged areas include Identity Verification, Credential Verification, Background Checks, Insurance Verification, and COI.
+overview: 'Evident publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Results API, Submission API, and Verification Requests API. Tagged areas include Identity Verification, Credential Verification, Background Checks, Insurance Verification, and COI.
 
 
   The Evident catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Evident''s developer surface includes authentication, documentation, and 8 more developer resources.'
+  Evident''s developer surface includes authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Evident Id Plans Pricing
+- name: Evident Plans Pricing
   plan_count: 4
   slug: evident-id-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 3
-  name: Evident Id Rate Limits
+  name: Evident Rate Limits
   slug: evident-id-rate-limits
 rules:
 - authorship: generated
@@ -171,9 +188,26 @@ rules:
   slug: evident-id-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.21
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -181,13 +215,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.8
-    developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 27.2
+    contract_quality: 52.0
+    developer_ergonomics: 27.9
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 28.2
   provenance:
     agentic_access: derived
     contracts:
@@ -200,9 +234,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 10.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -210,13 +244,13 @@ score:
 screenshot: https://apis.io/screenshots/evident-id/evident-id-2026-07-25T213758.png
 security:
 - kind: authentication
-  name: Evident Id Authentication
+  name: Evident Authentication
   slug: evident-id-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Evident Id Domain Security
+  name: Evident Domain Security
   slug: evident-id-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: evident-id
 tags:
 - Identity Verification

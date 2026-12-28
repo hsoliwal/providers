@@ -21,30 +21,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fueleconomy Agentic Access
+  name: FuelEconomy.gov Agentic Access
   operation_count: 12
   slug: fueleconomy-agentic-access
   summary_line: 12 operations
@@ -57,11 +69,13 @@ apis:
   slug: fueleconomy-emissions-api
 - baseURL: https://www.fueleconomy.gov/ws/rest
   baseurl_source: declared
+  conformant_ops: 0
   description: Current US fuel prices used by the FuelEconomy.gov platform
   name: FuelEconomy.gov Fuel Prices API
   slug: fueleconomy-fuel-prices-api
 - baseURL: https://www.fueleconomy.gov/ws/rest
   baseurl_source: declared
+  conformant_ops: 0
   description: Navigation menus for year/make/model vehicle lookup
   name: FuelEconomy.gov Menus API
   slug: fueleconomy-menus-api
@@ -72,6 +86,7 @@ apis:
   slug: fueleconomy-user-mpg-api
 - baseURL: https://www.fueleconomy.gov/ws/rest
   baseurl_source: declared
+  conformant_ops: 0
   description: Navigation menus for community MPG data lookup
   name: FuelEconomy.gov User MPG Menus API
   slug: fueleconomy-user-mpg-menus-api
@@ -103,7 +118,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/fueleconomy/capabilities/fueleconomy-capability-edges.yml
-  title: ''
+  title: FuelEconomy.gov Business Capability Map
   type: CapabilityMap
   url: capabilities/fueleconomy-capability-edges.yml
 - group: agent
@@ -156,7 +171,7 @@ description: US Department of Energy REST API providing official EPA fuel econom
 finops:
 - has_sources: false
   method: generated
-  name: Fueleconomy Finops
+  name: FuelEconomy.gov Finops
   primary_unit: ''
   service_category: ''
   slug: fueleconomy-finops
@@ -185,7 +200,7 @@ modified: '2026-06-13'
 name: FuelEconomy.gov
 nav: Providers
 network: true
-overview: 'FuelEconomy.gov publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Emissions API, Fuel Prices API, Menus API, and 3 more. Tagged areas include Fuel Economy, EPA, DOE, Energy, and Vehicles.
+overview: 'FuelEconomy.gov publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Emissions API, Fuel Prices API, Menus API, and 3 more. Tagged areas include Fuel Economy, EPA, DOE, Energy, and Vehicles.
 
 
   The FuelEconomy.gov catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -193,13 +208,13 @@ overview: 'FuelEconomy.gov publishes 6 API contracts indexed on the [APIs.io](ht
 
   FuelEconomy.gov''s developer surface includes documentation and 10 more developer resources.'
 plans:
-- name: Fueleconomy Plans Pricing
+- name: FuelEconomy.gov Plans Pricing
   plan_count: 1
   slug: fueleconomy-plans-pricing
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 0
-  name: Fueleconomy Rate Limits
+  name: FuelEconomy.gov Rate Limits
   slug: fueleconomy-rate-limits
 rules:
 - authorship: generated
@@ -215,7 +230,18 @@ rules:
   slug: fueleconomy-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 23.9
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.8
+      facet: regulatory
+      mean: 13.3
+      score: 8.0
+      weight: 0.15
+    base: 25.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.51
   coverage:
     artifact_dirs: 16
     catalog_earned: 53.3
@@ -225,13 +251,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 54.1
-    developer_ergonomics: 9.5
+    contract_quality: 59.2
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 23.9
+  previous_composite: 24.5
   provenance:
     agentic_access: derived
     contracts:
@@ -244,9 +270,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -255,9 +281,9 @@ score:
 screenshot: https://apis.io/screenshots/fueleconomy/fueleconomy-2026-06-20T181604.png
 security:
 - kind: domain-security
-  name: Fueleconomy Domain Security
+  name: FuelEconomy.gov Domain Security
   slug: fueleconomy-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: fueleconomy
 tags:
 - Fuel Economy

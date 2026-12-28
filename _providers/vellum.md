@@ -16,36 +16,49 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 40.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
-  name: Vellum Agentic Access
+  name: Vellum AI Agentic Access
   operation_count: 59
   slug: vellum-agentic-access
   summary_line: 59 operations · 30 acting
@@ -232,7 +245,7 @@ common:
   url: finops/vellum-finops.yml
 - group: other
   href: https://artifacts.apis.io/vellum/capabilities/vellum-capability-edges.yml
-  title: ''
+  title: Vellum AI Business Capability Map
   type: CapabilityMap
   url: capabilities/vellum-capability-edges.yml
 - group: agent
@@ -298,12 +311,136 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.vellum.ai/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/vellum-assistant
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/threadkeeper
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/admin-copilot
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/runway-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/agent-hq
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/agent-wrapped
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/originkit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/llm-cost-optimizer
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/vellum-board-game-rules
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/pr-manager
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/cofounder
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/meet-join
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/fitness-companion
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/reading-pal
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/writing-coach
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/SMS
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/natural
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/meeting-bot
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/octolens
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/tariff-estimator
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/battleship
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/vellum-client-qa
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/brex
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/kitchen-companion
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/tennis-companion
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/motion-design
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/mahjong-scorer
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/qbo-operating
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/qbo-connector
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/plant-doctor
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vellum-ai/marketing-expert
 created: '2026-05-23'
 description: 'Vellum AI is an LLM development platform that helps product and engineering teams build, evaluate, deploy, and monitor LLM-powered applications. The platform centers on prompt engineering, a visual Workflows builder for agentic and multi-step pipelines, evaluation suites with dataset management, retrieval-augmented generation, and production observability with logs, traces, and metrics. Target customers are AI product teams at startups and enterprises that need version control, collaboration, and vendor-neutral access across OpenAI, Anthropic, Google, Mistral, and open models. Vellum exposes a REST API plus Python and TypeScript SDKs, runs in cloud and self-hosted deployments, and offers tiered pricing for Pro/Business/Enterprise. Note: as of 2026 the vellum.ai marketing surface has been refocused on a personal AI assistant product; the developer platform documented here remains the LLM application stack.'
 finops:
 - has_sources: false
   method: generated
-  name: Vellum Finops
+  name: Vellum AI Finops
   primary_unit: ''
   service_category: API
   slug: vellum-finops
@@ -318,21 +455,21 @@ modified: '2026-05-23'
 name: Vellum AI
 nav: Providers
 network: true
-overview: 'Vellum AI publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Subpackage Deployments API, Subpackage Document Indexes API, Subpackage Documents API, and 20 more. Tagged areas include LLM Platform, Prompt Engineering, Workflows, Evaluation, and LLMOps.
+overview: 'Vellum AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Subpackage Deployments API, Subpackage Document Indexes API, Subpackage Documents API, and 20 more. Tagged areas include LLM Platform, Prompt Engineering, Workflows, Evaluation, and LLMOps.
 
 
   The Vellum AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Vellum AI''s developer surface includes authentication, documentation, engineering blog, pricing, signup flow, and 14 more developer resources.'
+  Vellum AI''s developer surface includes authentication, documentation, engineering blog, pricing, signup flow, and 45 more developer resources.'
 plans:
-- name: Vellum Plans Pricing
+- name: Vellum AI Plans Pricing
   plan_count: 1
   slug: vellum-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Vellum Rate Limits
+  name: Vellum AI Rate Limits
   slug: vellum-rate-limits
 rules:
 - authorship: generated
@@ -348,8 +485,25 @@ rules:
     warn: 8
   slug: vellum-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 15.1
+      score: 6.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 37.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.28
   coverage:
     artifact_dirs: 20
     catalog_earned: 45.5
@@ -357,15 +511,15 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 52.7
-    developer_ergonomics: 31.0
+    contract_quality: 59.6
+    developer_ergonomics: 36.5
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 36.5
+    operational_transparency: 9.5
+  previous_composite: 40.3
   provenance:
     agentic_access: derived
     contracts:
@@ -379,9 +533,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -389,11 +543,11 @@ score:
 screenshot: https://apis.io/screenshots/vellum/vellum-2026-06-20T200908.png
 security:
 - kind: authentication
-  name: Vellum Authentication
+  name: Vellum AI Authentication
   slug: vellum-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Vellum Domain Security
+  name: Vellum AI Domain Security
   slug: vellum-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: vellum

@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -56,81 +68,293 @@ apis:
   baseurl_source: declared
   description: The AI Lists API from Nex — 2 operation(s) for ai lists.
   name: Nex AI Lists API
+  phrasing_intents:
+  - id: createAIListJob
+    intent: Generate a list with the AI
+    question: Can the AI search my workspace and make a list of records from a natural language query?
+  - id: getAIListJob
+    intent: Get an AI list job's results
+    question: Has my AI list finished generating?
+  phrasing_ops: 2
   slug: nex-ai-lists-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Compounding API from Nex — 2 operation(s) for compounding.
   name: Nex Compounding API
+  phrasing_intents:
+  - id: triggerCompoundingJob
+    intent: Run a compounding intelligence job
+    question: How do I run compounding intelligence pipelines right after onboarding?
+  - id: getCompoundingJobStatus
+    intent: Check a compounding job's status
+    question: Has my compounding job finished yet?
+  phrasing_ops: 2
   slug: nex-compounding-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Context API from Nex — 3 operation(s) for context.
   name: Nex Context API
+  phrasing_intents:
+  - id: addContext
+    intent: Add unstructured context text to a workspace
+    question: How do I add context about a person or company to my Nex workspace?
+  - id: queryContext
+    intent: Ask the AI a question about workspace context
+    question: Can I ask the AI about a specific company in my workspace?
+  - id: getArtifact
+    intent: Check the status of a context processing artifact
+    question: How do I see the results of context text I submitted earlier?
+  phrasing_ops: 3
   slug: nex-context-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Graph API from Nex — 1 operation(s) for graph.
   name: Nex Graph API
+  phrasing_intents:
+  - id: getGraph
+    intent: Get the knowledge graph
+    question: What does my workspace's knowledge graph contain?
+  phrasing_ops: 1
   slug: nex-graph-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Insights API from Nex — 2 operation(s) for insights.
   name: Nex Insights API
+  phrasing_intents:
+  - id: getInsights
+    intent: Get workspace insights
+    question: What insights are available for my workspace right now?
+  - id: streamInsights
+    intent: Stream real-time insights
+    question: How do I get live insights as they arrive?
+  phrasing_ops: 2
   slug: nex-insights-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Integrations API from Nex — 4 operation(s) for integrations.
   name: Nex Integrations API
+  phrasing_intents:
+  - id: listIntegrations
+    intent: List connected integrations
+    question: Which third-party integrations are connected to my workspace?
+  - id: startIntegrationConnect
+    intent: Start connecting an integration
+    question: How do I connect a new integration to my workspace?
+  - id: getConnectStatus
+    intent: Poll the status of an in-progress OAuth connection
+    question: Has my OAuth connection finished yet?
+  - id: disconnectIntegration
+    intent: Disconnect an active integration connection
+    question: How do I disconnect a connected integration?
+  phrasing_ops: 4
   slug: nex-integrations-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Lists API from Nex — 4 operation(s) for lists.
   name: Nex Lists API
+  phrasing_intents:
+  - id: upsertListMember
+    intent: Add or update a record on a list
+    question: How do I add a record to a list, creating it if it doesn't exist?
+  - id: addListMember
+    intent: Add a record to a list
+    question: How do I add an existing record to a list?
+  - id: getList
+    intent: Get a list definition
+    question: How do I look up a list's definition by its ID?
+  - id: deleteList
+    intent: Delete a list definition
+    question: How do I permanently delete a list definition?
+  - id: getListRecords
+    intent: List records in a list
+    question: Which records belong to a specific list?
+  - id: updateListRecord
+    intent: Update a record's list-specific attributes
+    question: How do I change the list-specific attributes of a record already on a list?
+  - id: removeRecordFromList
+    intent: Remove a record from a list
+    question: How do I take a record off a list without deleting the record?
+  - id: listObjectLists
+    intent: List lists for an object type
+    question: Which lists exist for a given object type?
+  phrasing_ops: 9
   slug: nex-lists-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Notes API from Nex — 2 operation(s) for notes.
   name: Nex Notes API
+  phrasing_intents:
+  - id: createNote
+    intent: Add a note
+    question: How do I add a note to a record?
+  - id: listNotes
+    intent: List notes
+    question: Which notes have been added to a record?
+  - id: getNote
+    intent: Get a note
+    question: What does a specific note say?
+  - id: updateNote
+    intent: Edit a note
+    question: Can I change the title or content of an existing note?
+  - id: deleteNote
+    intent: Archive a note
+    question: How do I archive a note?
+  phrasing_ops: 5
   slug: nex-notes-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Notifications API from Nex — 4 operation(s) for notifications.
   name: Nex Notifications API
+  phrasing_intents:
+  - id: getNotificationFeed
+    intent: Read recent context alerts
+    question: What context alerts has the server generated recently?
+  - id: getNotificationPreferences
+    intent: Get notification preferences
+    question: What polling frequency and digest settings do my notifications use?
+  - id: updateNotificationPreferences
+    intent: Update notification preferences
+    question: How do I change how often notifications are polled?
+  - id: listCustomNotificationRules
+    intent: List custom AI notification rules
+    question: What custom AI notification rules have I set up?
+  - id: createCustomNotificationRule
+    intent: Create a custom AI notification rule
+    question: How do I get an AI rule that notifies me about a specific event?
+  - id: getCustomNotificationRule
+    intent: Get a custom notification rule
+    question: What does a specific custom notification rule do?
+  - id: deleteCustomNotificationRule
+    intent: Delete a custom notification rule
+    question: How do I remove a custom AI notification rule?
+  phrasing_ops: 7
   slug: nex-notifications-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Objects API from Nex — 1 operation(s) for objects.
   name: Nex Objects API
+  phrasing_intents:
+  - id: listObjects
+    intent: List the objects in the workspace
+    question: What entity definitions exist in my workspace?
+  phrasing_ops: 1
   slug: nex-objects-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Records API from Nex — 3 operation(s) for records.
   name: Nex Records API
+  phrasing_intents:
+  - id: upsertRecord
+    intent: Create or update a record by matching attribute
+    question: How do I create a person record or update an existing one by email?
+  - id: createRecord
+    intent: Create a record for an object type
+    question: How do I add a new company record to Nex?
+  - id: listRecords
+    intent: List records of an object type
+    question: How do I list all the people records?
+  - id: getRecord
+    intent: Get a record by ID
+    question: How do I fetch a single record by its ID?
+  - id: updateRecord
+    intent: Update an existing record
+    question: How do I change the email on an existing record?
+  - id: deleteRecord
+    intent: Delete a record permanently
+    question: How do I permanently delete a record and all its data?
+  phrasing_ops: 6
   slug: nex-records-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Relationships API from Nex — 4 operation(s) for relationships.
   name: Nex Relationships API
+  phrasing_intents:
+  - id: createRelationshipDefinition
+    intent: Define a relationship between two entity types
+    question: How do I define a relationship between two object types?
+  - id: listRelationshipDefinitions
+    intent: List relationship definitions
+    question: What relationship types are defined in my workspace?
+  - id: deleteRelationshipDefinition
+    intent: Delete a relationship definition
+    question: How do I remove a relationship type I no longer need?
+  - id: createRelationshipInstance
+    intent: Link two records with a relationship
+    question: How do I link two records together with a relationship?
+  - id: deleteRelationshipInstance
+    intent: Unlink two records
+    question: How do I unlink two records that are related?
+  phrasing_ops: 5
   slug: nex-relationships-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Schema API from Nex — 4 operation(s) for schema.
   name: Nex Schema API
+  phrasing_intents:
+  - id: createObjectDefinition
+    intent: Create an object definition
+    question: How do I define a new entity type in my Nex workspace?
+  - id: getObjectDefinition
+    intent: Get an object definition
+    question: What attributes does a given object definition have?
+  - id: updateObjectDefinition
+    intent: Update an object definition
+    question: Can I rename an existing object definition?
+  - id: deleteObjectDefinition
+    intent: Delete an object definition
+    question: How do I remove an entity type and all its data?
+  - id: createAttributeDefinition
+    intent: Add an attribute to an object definition
+    question: How do I add a new field to an existing entity type?
+  - id: updateAttributeDefinition
+    intent: Update an attribute definition
+    question: Can I change the label or options of an existing attribute?
+  - id: deleteAttributeDefinition
+    intent: Delete an attribute from an object definition
+    question: How do I remove a field from an entity type?
+  phrasing_ops: 7
   slug: nex-schema-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Search API from Nex — 1 operation(s) for search.
   name: Nex Search API
+  phrasing_intents:
+  - id: searchRecords
+    intent: Search all records in the workspace
+    question: How do I find people, companies and other records across my whole workspace?
+  phrasing_ops: 1
   slug: nex-search-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Tasks API from Nex — 2 operation(s) for tasks.
   name: Nex Tasks API
+  phrasing_intents:
+  - id: createTask
+    intent: Create a task
+    question: How do I create a new task?
+  - id: listTasks
+    intent: List tasks
+    question: How do I list all my tasks?
+  - id: getTask
+    intent: Get a task
+    question: How do I view one task's details?
+  - id: updateTask
+    intent: Update a task
+    question: How do I mark a task complete?
+  - id: deleteTask
+    intent: Archive a task
+    question: How do I archive a task?
+  phrasing_ops: 5
   slug: nex-tasks-api
 - baseURL: https://app.nex.ai/api/developers
   baseurl_source: declared
   description: The Timeline API from Nex — 1 operation(s) for timeline.
   name: Nex Timeline API
+  phrasing_intents:
+  - id: getRecordTimeline
+    intent: Get a record's activity timeline
+    question: What tasks, notes and attribute changes happened on a record?
+  phrasing_ops: 1
   slug: nex-timeline-api
 artifact_total: 44
 collections:
@@ -190,7 +414,7 @@ common:
   url: plans/nex-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/nex/capabilities/nex-capability-edges.yml
-  title: ''
+  title: Nex Business Capability Map
   type: CapabilityMap
   url: capabilities/nex-capability-edges.yml
 - group: other
@@ -316,6 +540,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/nex-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/nex/terms/nex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nex/privacy/nex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nex/eligibility/nex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nex-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nex/data-license/nex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nex-data-license.yml
 created: '2026-07-17'
 description: 'Nex is the workflow execution and context layer for AI-native business operations — where AI workflows become reliable business software. It builds a unified context graph from a company''s connected tools (email, calendar, Slack, and CRMs like HubSpot, Salesforce, and Attio) plus ingested unstructured context, then grounds AI agents in that shared organizational memory. The Nex Developer API is a REST API over the context graph: define object types and attributes, create records and typed relationships, group them into lists, attach tasks and notes, read record timelines, ingest context, ask grounded natural-language questions, stream AI-derived insights over SSE, run full-text search, and trigger compounding intelligence jobs. Authentication is via scoped API keys, and organizational context is also exposed to agents through a first-party Model Context Protocol (MCP) server shipped as the nex CLI.'
 finops:
@@ -336,13 +580,13 @@ modified: '2026-07-20'
 name: Nex
 nav: Providers
 network: true
-overview: 'Nex publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Lists API, Compounding API, Context API, and 13 more. Tagged areas include Company, AI Agents, Knowledge Graph, Context, and Memory.
+overview: 'Nex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including AI Lists API, Compounding API, Context API, and 13 more. Tagged areas include Company, AI Agents, Knowledge Graph, Context, and Memory.
 
 
   The Nex catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nex''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 22 more developer resources.'
+  Nex''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Nex Plans Pricing
   plan_count: 2
@@ -350,7 +594,7 @@ plans:
 - name: Nex Price Estimates
   plan_count: 0
   slug: nex-price-estimates
-random_paper: 19
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -371,9 +615,26 @@ scopes:
   summary_line: 18 scopes
 score:
   band: strong
-  composite: 55.1
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 15.1
+      score: 31.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.44
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -381,13 +642,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 52.2
-    developer_ergonomics: 66.1
+    contract_quality: 58.7
+    developer_ergonomics: 66.9
     discoverability: 71.7
-    operational_transparency: 2.6
-  previous_composite: 55.1
+    operational_transparency: 4.8
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -403,9 +664,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -424,10 +685,13 @@ skill_count: 3
 skills:
 - name: Ingest context and ask grounded questions
   slug: nex-ingest-and-ask
+  url: https://artifacts.apis.io/nex/skills/nex-ingest-and-ask.md
 - name: Model an object type, create records, and connect them
   slug: nex-model-the-graph
+  url: https://artifacts.apis.io/nex/skills/nex-model-the-graph.md
 - name: Group records into lists and attach tasks and notes
   slug: nex-organize-with-lists-and-tasks
+  url: https://artifacts.apis.io/nex/skills/nex-organize-with-lists-and-tasks.md
 slug: nex
 tags:
 - Company

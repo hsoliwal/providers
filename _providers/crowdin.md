@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -179,6 +191,15 @@ common:
   title: ''
   type: Blog
   url: https://blog.crowdin.com/feed.xml
+- group: other
+  href: https://artifacts.apis.io/crowdin/compliance/crowdin-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/crowdin-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/crowdin/skills
 created: '2026-05-23'
 description: Crowdin is a localization management platform for software, mobile, games, and documentation. It offers a REST API v2 covering projects, files, strings, translations, screenshots, glossaries, MT engines, and webhooks, plus a single GraphQL endpoint. Authentication uses Personal Access Tokens or OAuth 2. Official client libraries are published for JavaScript/TypeScript, Python, PHP, .NET, Java, and Ruby. Crowdin Enterprise customers get a per-tenant domain (e.g. https://{domain}.api.crowdin.com).
 finops:
@@ -199,18 +220,18 @@ modified: '2026-05-23'
 name: Crowdin
 nav: Providers
 network: true
-overview: 'Crowdin publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Files API, Glossaries API, Projects API, and 6 more. Tagged areas include Localization, Translation, TMS, REST, and GraphQL.
+overview: 'Crowdin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Files API, Glossaries API, Projects API, and 6 more. Tagged areas include Localization, Translation, TMS, REST, and GraphQL.
 
 
   The Crowdin catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Crowdin''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 9 more developer resources.'
+  Crowdin''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 11 more developer resources.'
 plans:
 - name: Crowdin Plans Pricing
   plan_count: 1
   slug: crowdin-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: Crowdin Rate Limits
@@ -230,9 +251,26 @@ rules:
   slug: crowdin-rules
 score:
   band: thin
-  composite: 36.2
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 15.1
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.18
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -240,13 +278,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 48.7
-    developer_ergonomics: 50.0
+    contract_quality: 55.0
+    developer_ergonomics: 55.1
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 36.2
+    operational_transparency: 19.0
+  previous_composite: 39.2
   provenance:
     agentic_access: derived
     contracts:
@@ -259,9 +297,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

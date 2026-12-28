@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.novicap.com/v1
@@ -50,7 +62,7 @@ apis:
   description: Dynamic discounting suppliers, invoices, payment instructions and adjustments.
   name: Novicap Dynamic Discounting API
   slug: novicap-dynamic-discounting-api
-artifact_total: 9
+artifact_total: 10
 collections:
 - collection_type: open
   name: Novicap Confirming Standard API
@@ -59,6 +71,11 @@ collections:
   name: Novicap Confirming Standard Dynamic Discounting API
   slug: open-novicap-dynamic-discounting-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/novicap/security/novicap-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/novicap-domain-security.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -156,6 +173,21 @@ common:
   title: ''
   type: Security
   url: https://novicap.com/.well-known/security.txt
+- group: commercial
+  href: https://artifacts.apis.io/novicap/terms/novicap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/novicap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/novicap/eligibility/novicap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/novicap-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/novicap/data-license/novicap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/novicap-data-license.yml
 created: '2026-07-17'
 description: 'Novicap is a Spanish working-capital and supply-chain-finance fintech that helps companies optimize their circulating capital. Its REST API (base URL https://api.novicap.com/v1) lets partners programmatically register suppliers, submit and manage invoices, and create payment instructions and adjustments across two products: Dynamic Discounting and Confirming Standard (reverse factoring). The API uses Bearer API-key authentication with a required product_id scope, JSON payloads, and URI-path versioning, and is documented in a public developer reference. Novicap is backed by Partech and Techstars.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/novicap.png
@@ -164,14 +196,14 @@ modified: '2026-10-06'
 name: Novicap
 nav: Providers
 network: true
-overview: 'Novicap publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Confirming Standard API and Dynamic Discounting API. Tagged areas include Company, Financial Services, Fintech, Working Capital, and Invoice Finance.
+overview: 'Novicap publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Confirming Standard API and Dynamic Discounting API. Tagged areas include Company, Financial Services, Fintech, Working Capital, and Invoice Finance.
 
 
   The Novicap catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Novicap''s developer surface includes engineering blog, support, authentication, and 18 more developer resources.'
-random_paper: 8
+  Novicap''s developer surface includes engineering blog, support, authentication, and 22 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -187,9 +219,26 @@ rules:
   slug: novicap-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.65
+      facet: regulatory
+      mean: 15.1
+      score: 26.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.32
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -197,12 +246,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 12.9
-    developer_ergonomics: 47.0
+    contract_quality: 14.1
+    developer_ergonomics: 45.9
     discoverability: 73.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -211,7 +260,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 27.2
+  previous_composite: 29.3
   provenance:
     conformance: derived
     contracts:
@@ -226,9 +275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -239,6 +288,10 @@ security:
   name: Novicap Authentication
   slug: novicap-authentication
   summary_line: http/oauth2 · 2 schemes
+- kind: domain-security
+  name: Novicap Domain Security
+  slug: novicap-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Novicap Vulnerability Disclosure
   slug: novicap-vulnerability-disclosure
@@ -247,8 +300,10 @@ skill_count: 2
 skills:
 - name: Submit and reconcile confirming (reverse factoring) invoices
   slug: novicap-confirming-invoices
+  url: https://artifacts.apis.io/novicap/skills/novicap-confirming-invoices.md
 - name: Submit dynamic-discounting invoices and create a payment instruction
   slug: novicap-submit-and-fund-invoices
+  url: https://artifacts.apis.io/novicap/skills/novicap-submit-and-fund-invoices.md
 slug: novicap
 tags:
 - Company

@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -63,21 +75,45 @@ apis:
   baseurl_source: declared
   description: Canton oracle pricing endpoints.
   name: Kaiko Canton Oracle API
+  phrasing_intents:
+  - id: getCantonOracleBtcUsdPrice
+    intent: Get the BTC-USD oracle price
+    question: What is the current BTC-USD price according to the Canton oracle?
+  - id: getCantonOracleBtcUsdBrr
+    intent: Get the BTC-USD benchmark reference rate
+    question: What is the benchmark reference rate for BTC-USD?
+  phrasing_ops: 2
   slug: kaiko-canton-oracle-api
 - baseURL: https://us.market-api.kaiko.io/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Reference-rate data for Kaiko indices.
   name: Kaiko Index Reference Data API
+  phrasing_intents:
+  - id: getIndexReferenceRates
+    intent: Get reference rates for indices
+    question: What reference rates are published for Kaiko indices?
+  phrasing_ops: 1
   slug: kaiko-index-reference-data-api
 - baseURL: https://us.market-api.kaiko.io/v2
   baseurl_source: declared
   description: Index composition and replication data.
   name: Kaiko Indices API
+  phrasing_intents:
+  - id: getIndexDigitalAssetRatesComposition
+    intent: Get digital asset index composition
+    question: What does each digital asset rate index hold?
+  phrasing_ops: 1
   slug: kaiko-indices-api
 - baseURL: https://us.market-api.kaiko.io/v2
   baseurl_source: declared
   description: Asset supply and market-capitalization rankings.
   name: Kaiko Supply API
+  phrasing_intents:
+  - id: getTopSupplyAssets
+    intent: Get top market-cap rankings
+    question: Which assets rank highest by market cap?
+  phrasing_ops: 1
   slug: kaiko-supply-api
 artifact_total: 27
 collections:
@@ -109,6 +145,49 @@ collections:
   name: Kaiko Market Data REST API
   slug: open-kaiko
 common:
+- group: build
+  href: https://artifacts.apis.io/kaiko/packages/kaiko-packages.yml
+  title: ''
+  type: Packages
+  url: packages/kaiko-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://app.kaiko.com/login
+- group: design
+  href: https://artifacts.apis.io/kaiko/rules/kaiko-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kaiko-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kaiko/vocabulary/kaiko-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kaiko-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/kaiko/well-known/kaiko-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kaiko-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kaiko/hosts/kaiko-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kaiko-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kaiko/integrations/kaiko-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kaiko-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kaiko/vendors/kaiko-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kaiko-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.kaiko.com/news
 - group: company
   title: ''
   type: Website
@@ -172,16 +251,6 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.kaiko.com/llms.txt
-- group: build
-  href: https://artifacts.apis.io/kaiko/packages/kaiko-packages.yml
-  title: ''
-  type: Packages
-  url: packages/kaiko-packages.yml
-- group: build
-  href: https://artifacts.apis.io/kaiko/packages/kaiko-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/kaiko-packages.yml
 - group: other
   href: https://artifacts.apis.io/kaiko/grpc/kaiko-equities.proto
   title: ''
@@ -273,6 +342,39 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/kaiko/terms/kaiko-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kaiko-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kaiko/privacy/kaiko-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kaiko-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kaiko/compliance/kaiko-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kaiko-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kaiko/eligibility/kaiko-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kaiko-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kaiko/data-license/kaiko-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kaiko-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: API spec endpoints return 403 Unauthenticated, requiring API key authentication.
+  evidence:
+  - status: 403
+    url: https://us.market-api.kaiko.io/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-05-08'
 description: Kaiko is an institutional-grade crypto market data provider. Its product line spans Kaiko REST (historical and reference data), Kaiko Stream (real-time WebSocket and gRPC), Cloud Delivery (S3 and Snowflake direct shares), Kaiko On-chain, and Kaiko Indices (regulated benchmark indices). Authentication uses API keys; access is sales-led.
 finops:
@@ -289,18 +391,18 @@ modified: '2026-07-22'
 name: Kaiko
 nav: Providers
 network: true
-overview: 'Kaiko publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Canton Oracle API, Index Reference Data API, Indices API, and 5 more. Tagged areas include Web3, Cryptocurrency, Market Data, Institutional, and Foreign Exchange.
+overview: 'Kaiko publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Canton Oracle API, Index Reference Data API, Indices API, and 5 more. Tagged areas include Web3, Cryptocurrency, Market Data, Institutional, and Foreign Exchange.
 
 
   The Kaiko catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kaiko''s developer surface includes authentication, developer portal, documentation, changelog, pricing, engineering blog, support, and 29 more developer resources.'
+  Kaiko''s developer surface includes authentication, developer portal, documentation, changelog, pricing, engineering blog, support, and 41 more developer resources.'
 plans:
 - name: Kaiko Plans Pricing
   plan_count: 0
   slug: kaiko-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Kaiko Rate Limits
@@ -319,24 +421,35 @@ rules:
     warn: 1
   slug: kaiko-rules
 score:
-  band: developing
-  composite: 51.4
+  band: strong
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.17
+      facet: regulatory
+      mean: 20.6
+      score: 28.4
+      weight: 0.15
+    base: 55.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.25
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 38.5
+    artifact_dirs: 43
+    catalog_earned: 39.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 76.5
+    catalog_gap: 75.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
-    contract_governance: 31.8
-    contract_quality: 49.0
-    developer_ergonomics: 67.3
-    discoverability: 64.3
-    operational_transparency: 31.6
-  previous_composite: 51.4
+    access_clarity: 66.0
+    contract_governance: 35.6
+    contract_quality: 55.3
+    developer_ergonomics: 65.7
+    discoverability: 66.1
+    operational_transparency: 31.0
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -352,9 +465,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -376,10 +489,12 @@ security:
   summary_line: SOC 2 Type II
 skill_count: 2
 skills:
-- name: Read Canton oracle BTC-USD pricing
+- name: read-canton-oracle-btc-usd-pricing
   slug: kaiko-canton-oracle-pricing
-- name: Pull Kaiko index rates, composition, and supply rankings
+  url: https://artifacts.apis.io/kaiko/skills/kaiko-canton-oracle-pricing.md
+- name: pull-kaiko-index-rates-composition-and-supply-rankings
   slug: kaiko-index-rates-and-supply
+  url: https://artifacts.apis.io/kaiko/skills/kaiko-index-rates-and-supply.md
 slug: kaiko
 tags:
 - Web3

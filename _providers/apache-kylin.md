@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -126,7 +138,7 @@ common:
   url: finops/apache-kylin-finops.yml
 - group: other
   href: https://artifacts.apis.io/apache-kylin/capabilities/apache-kylin-capability-edges.yml
-  title: ''
+  title: Apache Kylin Business Capability Map
   type: CapabilityMap
   url: capabilities/apache-kylin-capability-edges.yml
 - group: company
@@ -142,7 +154,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/kylin/blob/kylin5/LICENSE
 - group: agent
@@ -199,6 +211,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-kylin-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-kylin/terms/apache-kylin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-kylin-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-kylin/data-license/apache-kylin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-kylin-data-license.yml
 created: '2026-03-16'
 description: Apache Kylin is an open-source distributed analytics engine designed to provide a SQL interface and multi-dimensional analysis (OLAP) on large-scale datasets. It provides sub-second query latency on trillion-record datasets via pre-computed cubes and works on top of Hadoop, Spark, and cloud storage.
 examples:
@@ -325,13 +347,13 @@ modified: '2026-05-19'
 name: Apache Kylin
 nav: Providers
 network: true
-overview: 'Apache Kylin publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Jobs API, Models API, and 4 more. Tagged areas include Analytics, Big Data, cube, OLAP, and Open Source.
+overview: 'Apache Kylin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authentication API, Jobs API, Models API, and 4 more. Tagged areas include Analytics, Big Data, cube, OLAP, and Open Source.
 
 
   The Apache Kylin catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache Kylin''s developer surface includes authentication, documentation, getting-started guide, and 18 more developer resources.'
+  Apache Kylin''s developer surface includes authentication, documentation, getting-started guide, and 20 more developer resources.'
 plans:
 - name: Apache Kylin Plans Pricing
   plan_count: 3
@@ -367,41 +389,63 @@ rules:
   slug: apache-kylin-spectral-rules
 score:
   band: thin
-  composite: 36.8
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: base
+      contribution: 0.31
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.66
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 53.6
-    developer_ergonomics: 22.6
+    contract_quality: 58.4
+    developer_ergonomics: 22.1
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 37.4
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 13
+      total: 6
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

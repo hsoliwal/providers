@@ -25,26 +25,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-06'
+  score: 43.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -59,93 +71,168 @@ apis:
   slug: word-automation-services-sharepoint
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Operations on the document body content
-  name: Microsoft Word Body API
-  slug: microsoft-word-body-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
   description: Operations for checking in and out files
   name: Microsoft Word Checkout API
+  phrasing_intents:
+  - id: checkinDriveItem
+    intent: Check in a checked-out Word document
+    question: How do I check a Word document back in so others can edit it?
+  - id: checkoutDriveItem
+    intent: Check out a Word document for editing
+    question: How do I check out a Word document so I can edit it and others can't?
+  phrasing_ops: 2
   slug: microsoft-word-checkout-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing comments and replies
   name: Microsoft Word Comments API
+  phrasing_intents:
+  - id: listComments
+    intent: List comments in a Word document
+    question: What comments have been left on a Word document?
+  phrasing_ops: 1
   slug: microsoft-word-comments-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for uploading and downloading file content
   name: Microsoft Word Content API
+  phrasing_intents:
+  - id: downloadContent
+    intent: Download the content of a Word document
+    question: How do I download the actual file contents of a Word document in OneDrive?
+  - id: uploadContent
+    intent: Replace a Word document's content
+    question: How do I overwrite the contents of a Word document in OneDrive?
+  - id: createUploadSession
+    intent: Start a resumable upload session for a Word document
+    question: How do I upload a large Word document in chunks?
+  phrasing_ops: 3
   slug: microsoft-word-content-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing content controls
   name: Microsoft Word Content Controls API
+  phrasing_intents:
+  - id: listContentControls
+    intent: List content controls in a Word document
+    question: Which content controls are in a Word document?
+  - id: getContentControl
+    intent: Get one content control in a Word document
+    question: How do I read a single content control in a Word document?
+  phrasing_ops: 2
   slug: microsoft-word-content-controls-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for creating, opening, and managing Word documents
-  name: Microsoft Word Documents API
-  slug: microsoft-word-documents-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing files and folders in OneDrive and SharePoint
   name: Microsoft Word Drive Items API
+  phrasing_intents:
+  - id: getDriveItem
+    intent: Get a Word document's metadata
+    question: How do I look up the metadata of a Word document in OneDrive?
+  - id: updateDriveItem
+    intent: Rename or move a Word document
+    question: How do I rename a Word document in OneDrive?
+  - id: deleteDriveItem
+    intent: Delete a Word document
+    question: How do I delete a Word document from OneDrive?
+  - id: listChildren
+    intent: List the contents of a folder
+    question: What files and folders are inside a OneDrive folder?
+  - id: createFolder
+    intent: Create a folder in a folder
+    question: How do I create a new folder inside a OneDrive folder?
+  - id: copyDriveItem
+    intent: Copy a Word document to a new folder
+    question: How do I copy a Word document into another folder?
+  - id: moveDriveItem
+    intent: Move a Word document to a new folder
+    question: How do I move a Word document to a different folder?
+  - id: previewDriveItem
+    intent: Preview a Word document
+    question: How do I get a temporary preview link for a Word document?
+  phrasing_ops: 9
   slug: microsoft-word-drive-items-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing headers and footers
   name: Microsoft Word Headers And Footers API
+  phrasing_intents:
+  - id: listHeaders
+    intent: List header parts in a document
+    question: Which header parts are in my Word document?
+  - id: listFooters
+    intent: List footer parts in a document
+    question: Which footer parts are in my Word document?
+  phrasing_ops: 2
   slug: microsoft-word-headers-and-footers-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing images in documents
   name: Microsoft Word Images API
+  phrasing_intents:
+  - id: listImages
+    intent: List images embedded in a document
+    question: Which images are embedded in my Word document?
+  - id: addImage
+    intent: Add an image to a document
+    question: How do I insert an image into a Word document programmatically?
+  phrasing_ops: 2
   slug: microsoft-word-images-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing paragraphs in documents
-  name: Microsoft Word Paragraphs API
-  slug: microsoft-word-paragraphs-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing sharing and permissions on drive items
   name: Microsoft Word Permissions API
+  phrasing_intents:
+  - id: listPermissions
+    intent: List sharing permissions on a Word document
+    question: Who currently has access to this Word document and what can they do?
+  - id: addPermissions
+    intent: Share a Word document with people
+    question: How do I give a colleague read or write access to a Word document?
+  - id: createSharingLink
+    intent: Create a sharing link for a Word document
+    question: Can I generate a link so anyone can view a Word document?
+  phrasing_ops: 3
   slug: microsoft-word-permissions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing document properties
-  name: Microsoft Word Properties API
-  slug: microsoft-word-properties-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for searching files and folders
   name: Microsoft Word Search API
+  phrasing_intents:
+  - id: searchDriveItems
+    intent: Search Word documents in OneDrive
+    question: How do I find Word documents in my OneDrive by keyword?
+  phrasing_ops: 1
   slug: microsoft-word-search-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing document sections
   name: Microsoft Word Sections API
+  phrasing_intents:
+  - id: listSections
+    intent: List the sections of a Word document
+    question: How do I get the section breaks in a Word document?
+  phrasing_ops: 1
   slug: microsoft-word-sections-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing document styles
-  name: Microsoft Word Styles API
-  slug: microsoft-word-styles-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for creating and managing tables
-  name: Microsoft Word Tables API
-  slug: microsoft-word-tables-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for retrieving file thumbnails
   name: Microsoft Word Thumbnails API
+  phrasing_intents:
+  - id: listThumbnails
+    intent: Get thumbnail previews of a Word document
+    question: Can I get thumbnail previews of a Word document in OneDrive?
+  phrasing_ops: 1
   slug: microsoft-word-thumbnails-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing file version history
   name: Microsoft Word Versions API
+  phrasing_intents:
+  - id: listVersions
+    intent: List previous versions of a file
+    question: How do I see the older versions of a Word document?
+  phrasing_ops: 1
   slug: microsoft-word-versions-api
 - description: JavaScript API for building Word add-ins and interacting with Word document content.
   name: Word JavaScript API
@@ -153,6 +240,102 @@ apis:
 - description: .NET SDK for programmatically creating and manipulating Word documents using Open XML format.
   name: Office Open XML SDK
   slug: office-open-xml-sdk
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations on the document body content
+  name: Microsoft Word Body API
+  phrasing_intents:
+  - id: getBody
+    intent: Get the main body of a Word document
+    question: How do I read the main content of a Word document in an add-in?
+  - id: insertText
+    intent: Insert plain text into a Word document
+    question: How do I insert plain text at the start, end or around a range in a Word document?
+  - id: insertHtml
+    intent: Insert HTML into a Word document
+    question: How do I put raw HTML into a Word document from an add-in?
+  - id: searchDocument
+    intent: Search text in a Word document
+    question: How do I find text in a Word document matching a search string?
+  phrasing_ops: 4
+  slug: microsoft-word-body-api
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations for creating, opening, and managing Word documents
+  name: Microsoft Word Documents API
+  phrasing_intents:
+  - id: createDocument
+    intent: Create a blank Word document
+    question: How do I create a new blank Word document for an add-in?
+  - id: getDocument
+    intent: Get a Word document's properties
+    question: What are the properties and metadata of a Word document?
+  - id: deleteWordDocument
+    intent: Delete a Word document
+    question: How do I delete a Word document from the processing store?
+  - id: saveDocument
+    intent: Save a Word document
+    question: How do I save a Word document so it persists in the file format?
+  - id: convertDocument
+    intent: Convert a Word document to another format
+    question: How do I convert a Word document to PDF or HTML?
+  phrasing_ops: 5
+  slug: microsoft-word-documents-api
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations for managing paragraphs in documents
+  name: Microsoft Word Paragraphs API
+  phrasing_intents:
+  - id: listParagraphs
+    intent: List paragraphs in a Word document
+    question: What paragraphs are in my Word document?
+  - id: addParagraph
+    intent: Add a paragraph to a Word document
+    question: How do I add a new paragraph to a Word document?
+  - id: getParagraph
+    intent: Get a paragraph in a Word document
+    question: How do I read one paragraph from a Word document?
+  - id: deleteParagraph
+    intent: Delete a paragraph from a Word document
+    question: How do I remove a paragraph from a Word document?
+  phrasing_ops: 4
+  slug: microsoft-word-paragraphs-api
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations for managing document properties
+  name: Microsoft Word Properties API
+  phrasing_intents:
+  - id: getDocumentProperties
+    intent: Get a Word document's properties
+    question: Who is the author of a Word document?
+  - id: updateDocumentProperties
+    intent: Update a Word document's properties
+    question: How do I change the author name on a Word document?
+  phrasing_ops: 2
+  slug: microsoft-word-properties-api
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations for managing document styles
+  name: Microsoft Word Styles API
+  phrasing_intents:
+  - id: listStyles
+    intent: List the styles in a Word document
+    question: What styles are defined in my Word document?
+  phrasing_ops: 1
+  slug: microsoft-word-styles-api
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations for creating and managing tables
+  name: Microsoft Word Tables API
+  phrasing_intents:
+  - id: listTables
+    intent: List tables in a Word document
+    question: Which tables are in my Word document?
+  - id: insertTable
+    intent: Insert a table into a Word document
+    question: How do I insert a table into a Word document?
+  phrasing_ops: 2
+  slug: microsoft-word-tables-api
 arazzos:
 - description: Create a blank Word document, insert HTML content into its body, and save it.
   name: Microsoft Word Author Document from HTML
@@ -351,7 +534,7 @@ common:
   type: ContributionGuide
   url: https://github.com/dotnet/Open-XML-SDK/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/OfficeDev/Open-XML-SDK/blob/main/LICENSE
 - group: agent
@@ -465,62 +648,62 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-word/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-author-document-workflow.yml
-  title: ''
+  title: Microsoft Word Author Document from HTML
   type: Arazzo
   url: arazzo/microsoft-word-author-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-browse-and-copy-workflow.yml
-  title: ''
+  title: Microsoft Word Browse Folder and Copy Document
   type: Arazzo
   url: arazzo/microsoft-word-browse-and-copy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-build-report-body-workflow.yml
-  title: ''
+  title: Microsoft Word Build Report Body
   type: Arazzo
   url: arazzo/microsoft-word-build-report-body-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-checkout-edit-checkin-workflow.yml
-  title: ''
+  title: Microsoft Word Checkout Edit and Check In Document
   type: Arazzo
   url: arazzo/microsoft-word-checkout-edit-checkin-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-generate-and-convert-pdf-workflow.yml
-  title: ''
+  title: Microsoft Word Generate Document and Convert to PDF
   type: Arazzo
   url: arazzo/microsoft-word-generate-and-convert-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-inspect-and-export-html-workflow.yml
-  title: ''
+  title: Microsoft Word Inspect Document and Export HTML
   type: Arazzo
   url: arazzo/microsoft-word-inspect-and-export-html-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-organize-and-invite-workflow.yml
-  title: ''
+  title: Microsoft Word Organize Folder and Invite Reviewers
   type: Arazzo
   url: arazzo/microsoft-word-organize-and-invite-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-rename-move-and-audit-workflow.yml
-  title: ''
+  title: Microsoft Word Rename Move and Audit Document
   type: Arazzo
   url: arazzo/microsoft-word-rename-move-and-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-resumable-upload-session-workflow.yml
-  title: ''
+  title: Microsoft Word Resumable Upload Session
   type: Arazzo
   url: arazzo/microsoft-word-resumable-upload-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-search-and-download-workflow.yml
-  title: ''
+  title: Microsoft Word Search and Download Document
   type: Arazzo
   url: arazzo/microsoft-word-search-and-download-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-search-and-tag-workflow.yml
-  title: ''
+  title: Microsoft Word Search Body and Tag Document
   type: Arazzo
   url: arazzo/microsoft-word-search-and-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-word/arazzo/microsoft-word-upload-and-share-workflow.yml
-  title: ''
+  title: Microsoft Word Upload and Share Document
   type: Arazzo
   url: arazzo/microsoft-word-upload-and-share-workflow.yml
 - group: company
@@ -601,6 +784,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/microsoft-word-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-word/terms/microsoft-word-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-word-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-word/privacy/microsoft-word-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-word-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-word/eligibility/microsoft-word-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-word-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-word/ai-preferences/microsoft-word-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-word-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-word/data-license/microsoft-word-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-word-data-license.yml
 created: '2024'
 description: APIs for Microsoft Word document creation, manipulation, and automation across Microsoft 365 cloud services, Office Add-ins, SharePoint, and Open XML document processing.
 examples:
@@ -734,18 +942,18 @@ modified: '2026-06-20'
 name: Microsoft Word
 nav: Providers
 network: true
-overview: 'Microsoft Word is listed with 21 APIs on the [APIs.io](https://apis.io/) network, including Body API, Checkout API, Comments API, and 18 more. Tagged areas include Documents, Microsoft 365, Office, Productivity, and Word Processing.
+overview: 'Microsoft Word is listed with 21 APIs on the [APIs.io](https://apis.io/) network, including Checkout API, Comments API, Content API, and 18 more. Tagged areas include Documents, Microsoft 365, Office, Productivity, and Word Processing.
 
 
   The Microsoft Word catalog on APIs.io includes 4 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Word''s developer surface includes getting-started guide, documentation, authentication, sandbox, changelog, CLI, developer portal, and 68 more developer resources.'
+  Microsoft Word''s developer surface includes getting-started guide, documentation, authentication, sandbox, changelog, CLI, developer portal, and 73 more developer resources.'
 plans:
 - name: Microsoft Word Plans Pricing
   plan_count: 7
   slug: microsoft-word-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 4
   name: Microsoft Word Rate Limits
@@ -793,26 +1001,54 @@ scopes:
   summary_line: 8 scopes · authorizationCode
 score:
   band: strong
-  composite: 65.7
+  composite: 65.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    - against: base
+      contribution: 4.33
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 56.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.37
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 45
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 33.2
-    developer_ergonomics: 89.3
+    contract_quality: 38.6
+    developer_ergonomics: 89.5
     discoverability: 65.0
-    operational_transparency: 52.6
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 63.2
+  previous_composite: 65.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -827,9 +1063,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

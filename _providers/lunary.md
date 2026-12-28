@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -166,7 +178,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lunary/capabilities/lunary-capability-edges.yml
-  title: ''
+  title: Lunary Business Capability Map
   type: CapabilityMap
   url: capabilities/lunary-capability-edges.yml
 - group: agent
@@ -215,6 +227,10 @@ common:
   title: ''
   type: FinOps
   url: finops/lunary-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://lunary.ai/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -243,18 +259,18 @@ modified: '2026-05-08'
 name: Lunary
 nav: Providers
 network: true
-overview: 'Lunary publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Checklists API, Datasets API, and 11 more. Tagged areas include AI Evaluation, Observability, Open Source, LLM, and Tracing.
+overview: 'Lunary publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Analytics API, Checklists API, Datasets API, and 11 more. Tagged areas include AI Evaluation, Observability, Open Source, LLM, and Tracing.
 
 
   The Lunary catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lunary''s developer surface includes authentication, engineering blog, and 11 more developer resources.'
+  Lunary''s developer surface includes authentication, engineering blog, and 12 more developer resources.'
 plans:
 - name: Lunary Plans Pricing
   plan_count: 4
   slug: lunary-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Lunary Rate Limits
@@ -274,7 +290,24 @@ rules:
   slug: lunary-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.48
+      facet: regulatory
+      mean: 15.1
+      score: 5.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.73
   coverage:
     artifact_dirs: 18
     catalog_earned: 46.5
@@ -284,13 +317,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 48.7
-    developer_ergonomics: 33.3
+    contract_quality: 55.0
+    developer_ergonomics: 32.6
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 29.6
+    operational_transparency: 9.5
+  previous_composite: 29.7
   provenance:
     agentic_access: derived
     contracts:
@@ -304,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

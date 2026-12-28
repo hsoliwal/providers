@@ -17,38 +17,49 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: three_quarters
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
-    idempotency: false
+    event_surface_described: verified
+    idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: partial
+    onboarding_descriptor: true
+    openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: partial
+    oss_agent_tooling: true
+    oss_license_coverage: most
+    pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-11-06'
+  score: 71.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 270
   human_in_the_loop: 4
-  name: Elevenlabs Agentic Access
+  name: ElevenLabs Agentic Access
   operation_count: 452
   slug: elevenlabs-agentic-access
   summary_line: 452 operations · 270 acting · 4 human-in-the-loop
@@ -56,6 +67,7 @@ api_count: 12
 apis:
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for creating, managing, and configuring conversational AI agents with voice capabilities.
   name: elevenlabs Agents API
   phrasing_intents:
@@ -119,6 +131,7 @@ apis:
   slug: elevenlabs-audio-native-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for retrieving and managing conversation sessions and their associated data.
   name: elevenlabs Conversations API
   phrasing_intents:
@@ -138,6 +151,7 @@ apis:
   slug: elevenlabs-conversations-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for creating, managing, and retrieving dubbed audio and video content across languages.
   name: elevenlabs Dubbing API
   phrasing_intents:
@@ -201,6 +215,7 @@ apis:
   slug: elevenlabs-instant-voice-cloning-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for managing knowledge base documents that agents use to answer questions.
   name: elevenlabs Knowledge Base API
   phrasing_intents:
@@ -261,10 +276,10 @@ apis:
   description: Endpoints for converting speech from one voice to another while preserving the original speech characteristics.
   name: elevenlabs Speech to Speech API
   phrasing_intents:
-  - id: speech_to_speech_full
+  - id: convertVoice
     intent: Change the voice in an audio recording
     question: Can I make my recording sound like a different voice while keeping the delivery?
-  - id: speech_to_speech_stream
+  - id: streamConvertedVoice
     intent: Stream voice-changed audio
     question: Can the voice changer stream its output for real-time playback?
   phrasing_ops: 2
@@ -274,18 +289,18 @@ apis:
   description: Endpoints for converting audio into text transcriptions with support for multiple languages and audio formats.
   name: elevenlabs Speech to Text API
   phrasing_intents:
-  - id: speech_to_text
+  - id: convertSpeechToText
     intent: Transcribe an audio file to text
     question: Can ElevenLabs transcribe an MP3 and give me word-level timestamps?
+  - id: convertSpeechToTextAsync
+    intent: Transcribe audio in the background
+    question: How do I transcribe a long recording without waiting on the request?
   - id: get_transcript_by_id
     intent: Get a transcript by ID
     question: Where do I fetch the result of a transcription I submitted earlier?
   - id: delete_transcript_by_id
     intent: Delete a transcript
     question: How do I delete a stored transcript?
-  - id: convertSpeechToTextAsync
-    intent: Transcribe audio in the background
-    question: How do I transcribe a long recording without waiting on the request?
   phrasing_ops: 4
   slug: elevenlabs-speech-to-text-api
 - baseURL: https://api.elevenlabs.io
@@ -337,6 +352,7 @@ apis:
   slug: elevenlabs-text-to-speech-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for managing external tools and webhook integrations that agents can invoke during conversations.
   name: elevenlabs Tools API
   phrasing_intents:
@@ -366,6 +382,7 @@ apis:
   slug: elevenlabs-voice-library-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 2
   description: Endpoints for managing voice-specific settings such as stability, similarity boost, and style parameters.
   name: elevenlabs Voice Settings API
   phrasing_intents:
@@ -382,6 +399,7 @@ apis:
   slug: elevenlabs-voice-settings-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 7
   description: Endpoints for managing voices including listing, creating, editing, and deleting voices in the library.
   name: elevenlabs Voices API
   phrasing_intents:
@@ -436,6 +454,7 @@ apis:
   slug: elevenlabs-agents-insights-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 5
   description: Build, configure and manage Conversational AI agents, knowledge bases, tools, and conversations.
   name: ElevenLabs Agents Platform API
   phrasing_intents:
@@ -512,6 +531,7 @@ apis:
   slug: elevenlabs-assets-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 3
   description: The Convai API from ElevenLabs — 14 operation(s) for convai.
   name: ElevenLabs Convai API
   phrasing_intents:
@@ -543,6 +563,7 @@ apis:
   slug: elevenlabs-convai-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Build and manage conversational AI agents (legacy tag — see also Agents Platform).
   name: ElevenLabs Conversational AI API
   phrasing_intents:
@@ -669,6 +690,7 @@ apis:
   slug: elevenlabs-image-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Access the different models of the platform.
   name: ElevenLabs Models API
   phrasing_intents:
@@ -679,6 +701,7 @@ apis:
   slug: elevenlabs-models-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 2
   description: Create and manage music finetunes.
   name: ElevenLabs Music Finetunes API
   phrasing_intents:
@@ -732,6 +755,7 @@ apis:
   slug: elevenlabs-productions-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage pronunciation dictionaries that override how specific words are pronounced.
   name: ElevenLabs Pronunciation Dictionary API
   phrasing_intents:
@@ -889,6 +913,7 @@ apis:
   slug: elevenlabs-sound-generation-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Low-latency, real-time speech generation endpoints.
   name: ElevenLabs Speech Engine API
   phrasing_intents:
@@ -911,6 +936,7 @@ apis:
   slug: elevenlabs-speech-engine-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Accesses your speech history. Your speech history is a list of all your created audio including its metadata using our text-to-speech and speech-to-speech models.
   name: ElevenLabs Speech History API
   phrasing_intents:
@@ -996,6 +1022,7 @@ apis:
   slug: elevenlabs-usage-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 2
   description: The User API from ElevenLabs — 2 operation(s) for user.
   name: ElevenLabs User API
   phrasing_intents:
@@ -1035,6 +1062,7 @@ apis:
   slug: elevenlabs-video-to-music-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 2
   description: Access to workspace related endpoints.
   name: ElevenLabs Workspace API
   phrasing_intents:
@@ -1064,7 +1092,53 @@ apis:
     question: How do I add a new OAuth2 auth connection to my workspace?
   phrasing_ops: 29
   slug: elevenlabs-workspace-api
-artifact_total: 192
+- baseURL: https://api.elevenlabs.io
+  baseurl_source: declared
+  description: 'Run the ElevenLabs Reception product for small businesses: configure the AI receptionist, its business profile, services, staff, bookings and call handling.'
+  name: ElevenLabs Reception API
+  slug: elevenlabs-reception-api
+- baseURL: https://api.elevenlabs.io
+  baseurl_source: declared
+  description: Manage ElevenLabs customer support agent deployments, tickets and support-channel configuration for the Agents Platform.
+  name: ElevenLabs Customer Support API
+  slug: elevenlabs-customer-support-api
+- baseURL: https://api.elevenlabs.io
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Create and manage realtime voice sessions and their configuration on the ElevenLabs platform.
+  name: ElevenLabs Realtime API
+  slug: elevenlabs-realtime-api
+- baseURL: https://api.elevenlabs.io
+  baseurl_source: declared
+  description: Transform recorded speech into a different voice while keeping delivery and emotion.
+  name: ElevenLabs Voice Changer API
+  slug: elevenlabs-voice-changer-api
+- baseURL: https://api.elevenlabs.io
+  baseurl_source: declared
+  description: Apply audio effects processing to audio with the ElevenLabs audio effects endpoint.
+  name: ElevenLabs Audio Effects API
+  slug: elevenlabs-audio-effects-api
+- baseURL: https://api.elevenlabs.io
+  baseurl_source: declared
+  description: Check whether audio content was generated with ElevenLabs, supporting AI content provenance and detection.
+  name: ElevenLabs Content Provenance API
+  slug: elevenlabs-content-provenance-api
+- baseURL: https://api.elevenlabs.io
+  baseurl_source: declared
+  description: The SMB API from ElevenLabs, for smb.
+  name: ElevenLabs SMB API
+  slug: elevenlabs-smb-api
+- baseURL: https://api.elevenlabs.io
+  baseurl_source: declared
+  description: The Templates API from ElevenLabs, for templates.
+  name: ElevenLabs Templates API
+  slug: elevenlabs-templates-api
+- baseURL: https://api.elevenlabs.io
+  baseurl_source: declared
+  description: The Lip Sync API from ElevenLabs, for lip sync.
+  name: ElevenLabs Lip Sync API
+  slug: elevenlabs-lip-sync-api
+artifact_total: 396
 asyncapis:
 - description: The ElevenLabs Conversational AI WebSocket API enables real-time, interactive voice conversations with AI agents. It supports bidirectional audio streaming, text events, and conversation lifecycle man
   name: ElevenLabs Conversational AI Events
@@ -1176,15 +1250,74 @@ collections:
   name: ElevenLabs Voices API
   slug: open-elevenlabs-voices
 common:
+- group: design
+  href: https://artifacts.apis.io/elevenlabs/rules/elevenlabs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/elevenlabs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/elevenlabs/conventions/elevenlabs-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/elevenlabs-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/elevenlabs/rules/elevenlabs-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/elevenlabs-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/elevenlabs/rules/elevenlabs-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/elevenlabs-asyncapi-spectral-rules.yml
+- group: other
+  href: https://artifacts.apis.io/elevenlabs/hosts/elevenlabs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/elevenlabs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/elevenlabs/integrations/elevenlabs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/elevenlabs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/elevenlabs/vendors/elevenlabs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/elevenlabs-vendors.yml
 - group: company
   title: ''
   type: BlogRSS
   url: https://elevenlabs.io/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/elevenlabs/capabilities/elevenlabs-capability-edges.yml
-  title: ''
+  title: ElevenLabs Business Capability Map
   type: CapabilityMap
   url: capabilities/elevenlabs-capability-edges.yml
+- group: other
+  title: ''
+  type: AITransparency
+  url: https://elevenlabs.io/safety
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://elevenlabs.io/privacy-policy
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://elevenlabs.io/privacy-policy
+- group: operate
+  title: ''
+  type: IncidentNotification
+  url: https://elevenlabs.io/dpa
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://elevenlabs.io/safety
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://elevenlabs.io/llms.txt
 - group: company
   title: ''
   type: Website
@@ -1439,6 +1572,83 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/elevenlabs-webhooks-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/elevenlabs/terms/elevenlabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elevenlabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elevenlabs/privacy/elevenlabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elevenlabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elevenlabs/compliance/elevenlabs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elevenlabs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/elevenlabs/eligibility/elevenlabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elevenlabs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elevenlabs/ai-preferences/elevenlabs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elevenlabs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/elevenlabs/data-license/elevenlabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elevenlabs-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/elevenlabs/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/elevenlabs/plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/elevenlabs/packages
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/elevenlabs/cli
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/elevenlabs/elevenlabs-swift-sdk
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.elevenlabs.io/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://elevenlabs.io/.well-known/agent-skills/index.json
+- group: start
+  href: https://artifacts.apis.io/elevenlabs/well-known/elevenlabs-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-19)
+  type: APIOnboarding
+  url: well-known/elevenlabs-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 25 operations, 2026-12-19)
+  type: Certification
+  url: https://artifacts.apis.io/elevenlabs/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/elevenlabs/json-ld/elevenlabs-agent-onboarding-howto.jsonld
+  title: 'HowTo: transcribe a recording with an AI agent and ElevenLabs'
+  type: JSONLD
+  url: json-ld/elevenlabs-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/elevenlabs/json-ld/elevenlabs-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with ElevenLabs'
+  type: JSONLD
+  url: json-ld/elevenlabs-agent-onboarding-faq.jsonld
 created: '2026-05-04'
 description: 'ElevenLabs is an AI research and product company building voice and audio models, founded in 2022 and launched publicly in January 2023 with the first human-like AI voice model. It sells across three platforms: ElevenCreative (text to speech, speech to text, voice cloning and design, music, sound effects, dubbing, Studio, image and video across 70+ languages), ElevenAgents (an enterprise platform for voice and chat agents with telephony, testing, evaluation and analytics), and ElevenAPI (direct developer access to the audio foundation models over HTTP and WebSocket). It publishes a single first-party OpenAPI 3.1.0 covering 390 operations, official SDKs for Python, JavaScript, React, React Native, Swift, Kotlin and Flutter, a Rust CLI, a hosted remote MCP server with four data-residency endpoints, and ten Agent Skills of its own.'
 features:
@@ -1461,13 +1671,25 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Elevenlabs Finops
+  name: ElevenLabs Finops
   primary_unit: subscription
   service_category: ''
   slug: elevenlabs-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/elevenlabs.png
 json_schemas:
+- name: AddKnowledgeBaseRequest
+  property_count: 3
+  slug: elevenlabs-add-knowledge-base-request
+- name: AddKnowledgeBaseResponseModel
+  property_count: 3
+  slug: elevenlabs-add-knowledge-base-response-model
+- name: AddPronunciationDictionaryResponseModel
+  property_count: 8
+  slug: elevenlabs-add-pronunciation-dictionary-response-model
+- name: AddVoiceResponse
+  property_count: 1
+  slug: elevenlabs-add-voice-response
 - name: AddKnowledgeBaseRequest
   property_count: 3
   slug: elevenlabs-addknowledgebaserequest
@@ -1477,9 +1699,18 @@ json_schemas:
 - name: AddVoiceResponse
   property_count: 1
   slug: elevenlabs-addvoiceresponse
+- name: AgentIssueResponseModel
+  property_count: 27
+  slug: elevenlabs-agent-issue-response-model
+- name: AgentListResponse
+  property_count: 3
+  slug: elevenlabs-agent-list-response
 - name: ElevenLabs Conversational AI Agent
   property_count: 7
   slug: elevenlabs-agent
+- name: AgentSummary
+  property_count: 3
+  slug: elevenlabs-agent-summary
 - name: AgentListResponse
   property_count: 3
   slug: elevenlabs-agentlistresponse
@@ -1489,9 +1720,33 @@ json_schemas:
 - name: AgentSummary
   property_count: 3
   slug: elevenlabs-agentsummary
+- name: AssetListResponse
+  property_count: 3
+  slug: elevenlabs-asset-list-response
+- name: AssetResponse
+  property_count: 5
+  slug: elevenlabs-asset-response
+- name: AsyncTranscriptionResponse
+  property_count: 2
+  slug: elevenlabs-async-transcription-response
 - name: AsyncTranscriptionResponse
   property_count: 2
   slug: elevenlabs-asynctranscriptionresponse
+- name: AudioEffectsCatalogResponseModel
+  property_count: 3
+  slug: elevenlabs-audio-effects-catalog-response-model
+- name: AudioNativeCreateProjectResponseModel
+  property_count: 3
+  slug: elevenlabs-audio-native-create-project-response-model
+- name: AudioNativeEditContentResponseModel
+  property_count: 4
+  slug: elevenlabs-audio-native-edit-content-response-model
+- name: AudioWithTimestampsAndVoiceSegmentsResponseModel
+  property_count: 4
+  slug: elevenlabs-audio-with-timestamps-and-voice-segments-response-model
+- name: AudioWithTimestampsResponseModel
+  property_count: 3
+  slug: elevenlabs-audio-with-timestamps-response-model
 - name: AudioEvent
   property_count: 3
   slug: elevenlabs-audioevent
@@ -1501,15 +1756,198 @@ json_schemas:
 - name: AudioNativeResponse
   property_count: 2
   slug: elevenlabs-audionativeresponse
+- name: Body_Add_a_pronunciation_dictionary_v1_pronunciation_dictionaries_add_from_file_post
+  property_count: 4
+  slug: elevenlabs-body-add-a-pronunciation-dictionary-v1-pronunciation-dictionaries-add-from-file-post
+- name: Body_Add_a_pronunciation_dictionary_v1_pronunciation_dictionaries_add_from_rules_post
+  property_count: 4
+  slug: elevenlabs-body-add-a-pronunciation-dictionary-v1-pronunciation-dictionaries-add-from-rules-post
+- name: Body_Add_voice_v1_voices_add_post
+  property_count: 5
+  slug: elevenlabs-body-add-voice-v1-voices-add-post
+- name: Body_Audio_Isolation_Stream_v1_audio_isolation_stream_post
+  property_count: 2
+  slug: elevenlabs-body-audio-isolation-stream-v1-audio-isolation-stream-post
+- name: Body_Audio_Isolation_v1_audio_isolation_post
+  property_count: 3
+  slug: elevenlabs-body-audio-isolation-v1-audio-isolation-post
+- name: Body_Bulk_move_entities_to_folder_v1_convai_knowledge_base_bulk_move_post
+  property_count: 2
+  slug: elevenlabs-body-bulk-move-entities-to-folder-v1-convai-knowledge-base-bulk-move-post
+- name: Body_Check_watermark_v1_content_provenance_watermark_post
+  property_count: 2
+  slug: elevenlabs-body-check-watermark-v1-content-provenance-watermark-post
+- name: Body_Compose_music_v1_music_post
+  property_count: 15
+  slug: elevenlabs-body-compose-music-v1-music-post
+- name: Body_Compose_Music_with_a_detailed_response_v1_music_detailed_post
+  property_count: 18
+  slug: elevenlabs-body-compose-music-with-a-detailed-response-v1-music-detailed-post
+- name: Body_Create_a_new_speaker_v1_dubbing_resource__dubbing_id__speaker_post
+  property_count: 5
+  slug: elevenlabs-body-create-a-new-speaker-v1-dubbing-resource-dubbing-id-speaker-post
+- name: Body_Create_a_new_voice_from_voice_preview_v1_text_to_voice_post
+  property_count: 5
+  slug: elevenlabs-body-create-a-new-voice-from-voice-preview-v1-text-to-voice-post
+- name: Body_Create_crawl_job_v1_convai_knowledge_base_crawl_post
+  property_count: 9
+  slug: elevenlabs-body-create-crawl-job-v1-convai-knowledge-base-crawl-post
+- name: Body_Create_Dubbing_Language_Target_v1_dubbing_project__project_id__language_post
+  property_count: 3
+  slug: elevenlabs-body-create-dubbing-language-target-v1-dubbing-project-project-id-language-post
+- name: Body_Create_Dubbing_Project_v1_dubbing_project_post
+  property_count: 9
+  slug: elevenlabs-body-create-dubbing-project-v1-dubbing-project-post
+- name: Body_Create_folder_v1_convai_knowledge_base_folder_post
+  property_count: 5
+  slug: elevenlabs-body-create-folder-v1-convai-knowledge-base-folder-post
+- name: Body_Create_forced_alignment_v1_forced_alignment_post
+  property_count: 2
+  slug: elevenlabs-body-create-forced-alignment-v1-forced-alignment-post
+- name: Body_Create_Lipsync_Job_v1_lipsync_post
+  property_count: 6
+  slug: elevenlabs-body-create-lipsync-job-v1-lipsync-post
+- name: Body_Create_podcast_v1_studio_podcasts_post
+  property_count: 12
+  slug: elevenlabs-body-create-podcast-v1-studio-podcasts-post
+- name: Body_Create_PVC_voice_v1_voices_pvc_post
+  property_count: 4
+  slug: elevenlabs-body-create-pvc-voice-v1-voices-pvc-post
+- name: Body_create_service_account_api_key_v1_service_accounts__service_account_user_id__api_keys_post
+  property_count: 9
+  slug: elevenlabs-body-create-service-account-api-key-v1-service-accounts-service-account-user-id-api-keys-post
+- name: Body_Create_Studio_project_v1_studio_projects_post
+  property_count: 29
+  slug: elevenlabs-body-create-studio-project-v1-studio-projects-post
+- name: Body_Creates_Audio_Native_enabled_project__v1_audio_native_post
+  property_count: 14
+  slug: elevenlabs-body-creates-audio-native-enabled-project-v1-audio-native-post
+- name: Body_Download_history_items_v1_history_download_post
+  property_count: 2
+  slug: elevenlabs-body-download-history-items-v1-history-download-post
+- name: Body_Dubs_all_or_some_segments_and_languages_v1_dubbing_resource__dubbing_id__dub_post
+  property_count: 2
+  slug: elevenlabs-body-dubs-all-or-some-segments-and-languages-v1-dubbing-resource-dubbing-id-dub-post
+- name: Body_Edit_PVC_voice_v1_voices_pvc__voice_id__post
+  property_count: 4
+  slug: elevenlabs-body-edit-pvc-voice-v1-voices-pvc-voice-id-post
+- name: Body_edit_service_account_api_key_v1_service_accounts__service_account_user_id__api_keys__api_key_id__patch
+  property_count: 10
+  slug: elevenlabs-body-edit-service-account-api-key-v1-service-accounts-service-account-user-id-api-keys-api-key-id-patch
+- name: Body_Edit_voice_v1_voices__voice_id__edit_post
+  property_count: 6
+  slug: elevenlabs-body-edit-voice-v1-voices-voice-id-edit-post
+- name: Body_Get_Workspace_Cost_Usage_v1_workspace_analytics_usage_post
+  property_count: 5
+  slug: elevenlabs-body-get-workspace-cost-usage-v1-workspace-analytics-usage-post
+- name: Body_Get_Workspace_Usage_v1_workspace_analytics_query_usage_by_product_over_time_post
+  property_count: 6
+  slug: elevenlabs-body-get-workspace-usage-v1-workspace-analytics-query-usage-by-product-over-time-post
+- name: Body_List_API_requests_v1_workspace_analytics_requests_post
+  property_count: 6
+  slug: elevenlabs-body-list-api-requests-v1-workspace-analytics-requests-post
+- name: Body_Register_media_v1_productions_orders__order_id__media_post
+  property_count: 5
+  slug: elevenlabs-body-register-media-v1-productions-orders-order-id-media-post
+- name: Body_Render_audio_or_video_for_the_given_language_v1_dubbing_resource__dubbing_id__render__language__post
+  property_count: 2
+  slug: elevenlabs-body-render-audio-or-video-for-the-given-language-v1-dubbing-resource-dubbing-id-render-language-post
+- name: Body_Set_workspace_Third_Party_Disabling_policy_v1_workspaces_api_keys_third_party_disabling_post
+  property_count: 1
+  slug: elevenlabs-body-set-workspace-third-party-disabling-policy-v1-workspaces-api-keys-third-party-disabling-post
+- name: Body_Sound_Generation_v1_sound_generation_post
+  property_count: 5
+  slug: elevenlabs-body-sound-generation-v1-sound-generation-post
+- name: Body_Speech_to_Speech_Streaming_v1_speech_to_speech__voice_id__stream_post
+  property_count: 6
+  slug: elevenlabs-body-speech-to-speech-streaming-v1-speech-to-speech-voice-id-stream-post
+- name: Body_Speech_to_Speech_v1_speech_to_speech__voice_id__post
+  property_count: 6
+  slug: elevenlabs-body-speech-to-speech-v1-speech-to-speech-voice-id-post
+- name: Body_Speech_to_Text_v1_speech_to_text_post
+  property_count: 26
+  slug: elevenlabs-body-speech-to-text-v1-speech-to-text-post
+- name: Body_Stream_composed_music_v1_music_stream_post
+  property_count: 13
+  slug: elevenlabs-body-stream-composed-music-v1-music-stream-post
+- name: Body_Stream_composed_music_with_a_detailed_response_v1_music_detailed_stream_post
+  property_count: 15
+  slug: elevenlabs-body-stream-composed-music-with-a-detailed-response-v1-music-detailed-stream-post
+- name: Body_text_to_dialogue_full_with_timestamps
+  property_count: 7
+  slug: elevenlabs-body-text-to-dialogue-full-with-timestamps
+- name: Body_Text_to_dialogue__multi_voice__streaming_v1_text_to_dialogue_stream_post
+  property_count: 7
+  slug: elevenlabs-body-text-to-dialogue-multi-voice-streaming-v1-text-to-dialogue-stream-post
+- name: Body_Text_to_dialogue__multi_voice__v1_text_to_dialogue_post
+  property_count: 7
+  slug: elevenlabs-body-text-to-dialogue-multi-voice-v1-text-to-dialogue-post
+- name: Body_text_to_dialogue_stream_with_timestamps
+  property_count: 7
+  slug: elevenlabs-body-text-to-dialogue-stream-with-timestamps
+- name: Body_text_to_speech_full
+  property_count: 13
+  slug: elevenlabs-body-text-to-speech-full
+- name: Body_text_to_speech_full_with_timestamps
+  property_count: 13
+  slug: elevenlabs-body-text-to-speech-full-with-timestamps
+- name: Body_text_to_speech_stream
+  property_count: 13
+  slug: elevenlabs-body-text-to-speech-stream
+- name: Body_text_to_speech_stream_with_timestamps
+  property_count: 13
+  slug: elevenlabs-body-text-to-speech-stream-with-timestamps
+- name: Body_Translates_all_or_some_segments_and_languages_v1_dubbing_resource__dubbing_id__translate_post
+  property_count: 2
+  slug: elevenlabs-body-translates-all-or-some-segments-and-languages-v1-dubbing-resource-dubbing-id-translate-post
+- name: Body_Update_audio_native_content_from_URL_v1_audio_native_content_post
+  property_count: 3
+  slug: elevenlabs-body-update-audio-native-content-from-url-v1-audio-native-content-post
+- name: Body_Update_audio_native_Project_content_v1_audio_native__project_id__content_post
+  property_count: 3
+  slug: elevenlabs-body-update-audio-native-project-content-v1-audio-native-project-id-content-post
+- name: Body_Update_metadata_for_a_speaker_v1_dubbing_resource__dubbing_id__speaker__speaker_id__patch
+  property_count: 6
+  slug: elevenlabs-body-update-metadata-for-a-speaker-v1-dubbing-resource-dubbing-id-speaker-speaker-id-patch
+- name: Body_Update_PVC_voice_sample_v1_voices_pvc__voice_id__samples__sample_id__post
+  property_count: 5
+  slug: elevenlabs-body-update-pvc-voice-sample-v1-voices-pvc-voice-id-samples-sample-id-post
+- name: Body_Update_Studio_project_content_v1_studio_projects__project_id__content_post
+  property_count: 4
+  slug: elevenlabs-body-update-studio-project-content-v1-studio-projects-project-id-content-post
+- name: Body_Update_Studio_project_v1_studio_projects__project_id__post
+  property_count: 7
+  slug: elevenlabs-body-update-studio-project-v1-studio-projects-project-id-post
+- name: Body_Upload_asset_v1_assets_post
+  property_count: 2
+  slug: elevenlabs-body-upload-asset-v1-assets-post
+- name: Body_Video_to_Music_v1_music_video_to_music_post
+  property_count: 10
+  slug: elevenlabs-body-video-to-music-v1-music-video-to-music-post
+- name: Body_Voice_Changer_Streaming_v1_voice_changer__voice_id__stream_post
+  property_count: 12
+  slug: elevenlabs-body-voice-changer-streaming-v1-voice-changer-voice-id-stream-post
+- name: Body_Voice_Changer_v1_voice_changer__voice_id__post
+  property_count: 12
+  slug: elevenlabs-body-voice-changer-v1-voice-changer-voice-id-post
 - name: Chapter
   property_count: 5
   slug: elevenlabs-chapter
+- name: ChapterWithContentResponseModel
+  property_count: 12
+  slug: elevenlabs-chapter-with-content-response-model
 - name: ChapterListResponse
   property_count: 1
   slug: elevenlabs-chapterlistresponse
 - name: ChapterSummary
   property_count: 3
   slug: elevenlabs-chaptersummary
+- name: ClientSecretResponse
+  property_count: 3
+  slug: elevenlabs-client-secret-response
+- name: ConversationListResponse
+  property_count: 3
+  slug: elevenlabs-conversation-list-response
 - name: Conversation
   property_count: 6
   slug: elevenlabs-conversation
@@ -1522,6 +1960,36 @@ json_schemas:
 - name: ConversationSummary
   property_count: 5
   slug: elevenlabs-conversationsummary
+- name: CreateAgentRequest
+  property_count: 3
+  slug: elevenlabs-create-agent-request
+- name: CreateCrawlJobResponseModel
+  property_count: 6
+  slug: elevenlabs-create-crawl-job-response-model
+- name: CreateOAuth2JWTRequest
+  property_count: 16
+  slug: elevenlabs-create-oauth2-jwtrequest
+- name: CreateRealtimeConversationGroupRequestModel
+  property_count: 2
+  slug: elevenlabs-create-realtime-conversation-group-request-model
+- name: CreateResponseUnitTestRequest
+  property_count: 11
+  slug: elevenlabs-create-response-unit-test-request
+- name: CreateSimulationTestRequest
+  property_count: 17
+  slug: elevenlabs-create-simulation-test-request
+- name: CreateSpeechEngineRequest
+  property_count: 14
+  slug: elevenlabs-create-speech-engine-request
+- name: CreateTicketMessageRequest
+  property_count: 4
+  slug: elevenlabs-create-ticket-message-request
+- name: CreateTicketRequest
+  property_count: 10
+  slug: elevenlabs-create-ticket-request
+- name: CreateToolRequest
+  property_count: 5
+  slug: elevenlabs-create-tool-request
 - name: CreateAgentRequest
   property_count: 3
   slug: elevenlabs-createagentrequest
@@ -1537,9 +2005,33 @@ json_schemas:
 - name: CreateToolRequest
   property_count: 5
   slug: elevenlabs-createtoolrequest
+- name: DeleteHistoryItemResponse
+  property_count: 1
+  slug: elevenlabs-delete-history-item-response
+- name: DeleteSampleResponseModel
+  property_count: 1
+  slug: elevenlabs-delete-sample-response-model
 - name: DialogueSegment
   property_count: 3
   slug: elevenlabs-dialoguesegment
+- name: DubSegmentRequest
+  property_count: 2
+  slug: elevenlabs-dub-segment-request
+- name: DubbingLanguageResponse
+  property_count: 13
+  slug: elevenlabs-dubbing-language-response
+- name: DubbingProjectResponse
+  property_count: 13
+  slug: elevenlabs-dubbing-project-response
+- name: DubbingRegenerateResponse
+  property_count: 4
+  slug: elevenlabs-dubbing-regenerate-response
+- name: DubbingResource
+  property_count: 3
+  slug: elevenlabs-dubbing-resource
+- name: DubbingTranscript
+  property_count: 1
+  slug: elevenlabs-dubbing-transcript
 - name: DubbingMetadata
   property_count: 6
   slug: elevenlabs-dubbingmetadata
@@ -1555,24 +2047,153 @@ json_schemas:
 - name: DubSegmentRequest
   property_count: 2
   slug: elevenlabs-dubsegmentrequest
+- name: DuplicateSpeechEngineRequest
+  property_count: 1
+  slug: elevenlabs-duplicate-speech-engine-request
 - name: EditVoiceRequest
   property_count: 4
   slug: elevenlabs-editvoicerequest
+- name: ExtendedSubscriptionResponseModel
+  property_count: 31
+  slug: elevenlabs-extended-subscription-response-model
+- name: ForcedAlignmentResponseModel
+  property_count: 3
+  slug: elevenlabs-forced-alignment-response-model
+- name: GetAgentResponseModel
+  property_count: 15
+  slug: elevenlabs-get-agent-response-model
+- name: GetAgentTopicsResponseModel
+  property_count: 6
+  slug: elevenlabs-get-agent-topics-response-model
+- name: GetAudioIsolationHistoryResponseModel
+  property_count: 2
+  slug: elevenlabs-get-audio-isolation-history-response-model
+- name: GetAudioNativeProjectSettingsResponseModel
+  property_count: 3
+  slug: elevenlabs-get-audio-native-project-settings-response-model
+- name: GetConversationResponseModel
+  property_count: 20
+  slug: elevenlabs-get-conversation-response-model
+- name: GetCrawlJobResponseModel
+  property_count: 14
+  slug: elevenlabs-get-crawl-job-response-model
+- name: GetLibraryVoicesResponseModel
+  property_count: 4
+  slug: elevenlabs-get-library-voices-response-model
+- name: GetPronunciationDictionariesMetadataResponseModel
+  property_count: 3
+  slug: elevenlabs-get-pronunciation-dictionaries-metadata-response-model
+- name: GetPronunciationDictionaryMetadataResponseModel
+  property_count: 9
+  slug: elevenlabs-get-pronunciation-dictionary-metadata-response-model
+- name: GetPronunciationDictionaryWithRulesResponseModel
+  property_count: 10
+  slug: elevenlabs-get-pronunciation-dictionary-with-rules-response-model
+- name: GetResponseUnitTestResponseModel
+  property_count: 11
+  slug: elevenlabs-get-response-unit-test-response-model
+- name: GetSimulationTestResponseModel
+  property_count: 17
+  slug: elevenlabs-get-simulation-test-response-model
+- name: GetSpeechHistoryResponseModel
+  property_count: 4
+  slug: elevenlabs-get-speech-history-response-model
+- name: GetTicketResponse
+  property_count: 15
+  slug: elevenlabs-get-ticket-response
+- name: GetVoicesResponseModel
+  property_count: 1
+  slug: elevenlabs-get-voices-response-model
+- name: ImageGenerationRequest
+  property_count: 0
+  slug: elevenlabs-image-generation-request
+- name: InstantVoiceCloneRequest
+  property_count: 4
+  slug: elevenlabs-instant-voice-clone-request
 - name: InstantVoiceCloneRequest
   property_count: 4
   slug: elevenlabs-instantvoiceclonerequest
+- name: KnowledgeBaseDocument
+  property_count: 4
+  slug: elevenlabs-knowledge-base-document
+- name: KnowledgeBaseListResponse
+  property_count: 1
+  slug: elevenlabs-knowledge-base-list-response
 - name: KnowledgeBaseDocument
   property_count: 4
   slug: elevenlabs-knowledgebasedocument
 - name: KnowledgeBaseListResponse
   property_count: 1
   slug: elevenlabs-knowledgebaselistresponse
+- name: LipsyncResponse
+  property_count: 10
+  slug: elevenlabs-lipsync-response
+- name: ListOrdersResponse
+  property_count: 1
+  slug: elevenlabs-list-orders-response
+- name: ListSpeechEnginesResponse
+  property_count: 3
+  slug: elevenlabs-list-speech-engines-response
+- name: MCPServerConfigUpdateRequestModel
+  property_count: 14
+  slug: elevenlabs-mcpserver-config-update-request-model
+- name: MCPToolConfigOverrideCreateRequestModel
+  property_count: 12
+  slug: elevenlabs-mcptool-config-override-create-request-model
+- name: MCPToolConfigOverride
+  property_count: 12
+  slug: elevenlabs-mcptool-config-override-output
+- name: MediaGenerationCreateResponse
+  property_count: 2
+  slug: elevenlabs-media-generation-create-response
+- name: MediaGenerationListResponse
+  property_count: 3
+  slug: elevenlabs-media-generation-list-response
+- name: MediaGenerationResponse
+  property_count: 0
+  slug: elevenlabs-media-generation-response
+- name: MergePreviewResponseModel
+  property_count: 18
+  slug: elevenlabs-merge-preview-response-model
+- name: ModelResponseModel
+  property_count: 17
+  slug: elevenlabs-model-response-model
+- name: MultichannelSpeechToTextResponseModel
+  property_count: 3
+  slug: elevenlabs-multichannel-speech-to-text-response-model
+- name: MusicFinetuneResponseModel
+  property_count: 11
+  slug: elevenlabs-music-finetune-response-model
+- name: MusicPrompt
+  property_count: 3
+  slug: elevenlabs-music-prompt
+- name: MusicUploadResponse
+  property_count: 4
+  slug: elevenlabs-music-upload-response
 - name: MusicGenerationRequest
   property_count: 4
   slug: elevenlabs-musicgenerationrequest
+- name: OAuth2JWTResponse
+  property_count: 20
+  slug: elevenlabs-oauth2-jwtresponse
+- name: OrderDeliverablesResponse
+  property_count: 1
+  slug: elevenlabs-order-deliverables-response
+- name: OrderMediaResponse
+  property_count: 5
+  slug: elevenlabs-order-media-response
+- name: OrderResponse
+  property_count: 12
+  slug: elevenlabs-order-response
+- name: ProfessionalVoiceCloneRequest
+  property_count: 2
+  slug: elevenlabs-professional-voice-clone-request
 - name: ProfessionalVoiceCloneRequest
   property_count: 2
   slug: elevenlabs-professionalvoiceclonerequest
+- name: ProjectExtendedResponseModel
+  property_count: 47
+  slug: elevenlabs-project-extended-response-model
 - name: Project
   property_count: 8
   slug: elevenlabs-project
@@ -1588,15 +2209,60 @@ json_schemas:
 - name: PronunciationDictionaryLocator
   property_count: 2
   slug: elevenlabs-pronunciationdictionarylocator
+- name: RealtimeConversationGroupResponseModel
+  property_count: 6
+  slug: elevenlabs-realtime-conversation-group-response-model
+- name: RealtimeConversationGroupsResponseModel
+  property_count: 3
+  slug: elevenlabs-realtime-conversation-groups-response-model
+- name: ReceptionConfirmServiceUpdateRequest
+  property_count: 26
+  slug: elevenlabs-reception-confirm-service-update-request
+- name: ReceptionCreateServiceRequest
+  property_count: 24
+  slug: elevenlabs-reception-create-service-request
+- name: ReceptionProduct
+  property_count: 15
+  slug: elevenlabs-reception-product
+- name: ReceptionProvisionResellerWorkspaceRequest
+  property_count: 12
+  slug: elevenlabs-reception-provision-reseller-workspace-request
+- name: ReceptionService
+  property_count: 29
+  slug: elevenlabs-reception-service
+- name: ReceptionUpdateServiceRequestPatch
+  property_count: 26
+  slug: elevenlabs-reception-update-service-request-patch
+- name: RunConversationEvaluationsRequest
+  property_count: 2
+  slug: elevenlabs-run-conversation-evaluations-request
+- name: SampleResponseModel
+  property_count: 12
+  slug: elevenlabs-sample-response-model
+- name: SetConversationGroupRequestModel
+  property_count: 1
+  slug: elevenlabs-set-conversation-group-request-model
+- name: SharedVoiceListResponse
+  property_count: 3
+  slug: elevenlabs-shared-voice-list-response
 - name: SharedVoiceListResponse
   property_count: 3
   slug: elevenlabs-sharedvoicelistresponse
 - name: SimulateConversationRequest
   property_count: 2
+  slug: elevenlabs-simulate-conversation-request
+- name: SimulateConversationRequest
+  property_count: 2
   slug: elevenlabs-simulateconversationrequest
 - name: SimulationResult
   property_count: 2
+  slug: elevenlabs-simulation-result
+- name: SimulationResult
+  property_count: 2
   slug: elevenlabs-simulationresult
+- name: SingleUseTokenResponseModel
+  property_count: 1
+  slug: elevenlabs-single-use-token-response-model
 - name: Snapshot
   property_count: 3
   slug: elevenlabs-snapshot
@@ -1606,6 +2272,24 @@ json_schemas:
 - name: SoundEffectRequest
   property_count: 3
   slug: elevenlabs-soundeffectrequest
+- name: SpeakerSeparationResponseModel
+  property_count: 5
+  slug: elevenlabs-speaker-separation-response-model
+- name: SpeechEngineResponse
+  property_count: 18
+  slug: elevenlabs-speech-engine-response
+- name: SpeechHistoryItemResponseModel
+  property_count: 18
+  slug: elevenlabs-speech-history-item-response-model
+- name: SpeechToTextAsyncRequest
+  property_count: 4
+  slug: elevenlabs-speech-to-text-async-request
+- name: SpeechToTextChunkResponseModel
+  property_count: 9
+  slug: elevenlabs-speech-to-text-chunk-response-model
+- name: SpeechToTextWebhookResponseModel
+  property_count: 3
+  slug: elevenlabs-speech-to-text-webhook-response-model
 - name: SpeechToSpeechRequest
   property_count: 4
   slug: elevenlabs-speechtospeechrequest
@@ -1615,15 +2299,42 @@ json_schemas:
 - name: SpeechToTextRequest
   property_count: 5
   slug: elevenlabs-speechtotextrequest
+- name: StreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel
+  property_count: 4
+  slug: elevenlabs-streaming-audio-chunk-with-timestamps-and-voice-segments-response-model
+- name: SubmitOrderResponse
+  property_count: 3
+  slug: elevenlabs-submit-order-response
+- name: TemplateListResponse
+  property_count: 3
+  slug: elevenlabs-template-list-response
+- name: TemplateRunCreateRequest
+  property_count: 3
+  slug: elevenlabs-template-run-create-request
+- name: TemplateRunListResponse
+  property_count: 3
+  slug: elevenlabs-template-run-list-response
+- name: TemplateRunResponse
+  property_count: 5
+  slug: elevenlabs-template-run-response
+- name: TemplateSummary
+  property_count: 5
+  slug: elevenlabs-template-summary
 - name: TextToDialogueRequest
   property_count: 2
   slug: elevenlabs-texttodialoguerequest
 - name: TextToSpeechRequest
   property_count: 8
   slug: elevenlabs-texttospeechrequest
+- name: TicketSLAPolicyResponse
+  property_count: 7
+  slug: elevenlabs-ticket-slapolicy-response
 - name: TimestampedAudioResponse
   property_count: 2
   slug: elevenlabs-timestampedaudioresponse
+- name: ToolListResponse
+  property_count: 1
+  slug: elevenlabs-tool-list-response
 - name: Tool
   property_count: 7
   slug: elevenlabs-tool
@@ -1641,13 +2352,73 @@ json_schemas:
   slug: elevenlabs-transcriptsegment
 - name: TranslateSegmentRequest
   property_count: 2
+  slug: elevenlabs-translate-segment-request
+- name: TranslateSegmentRequest
+  property_count: 2
   slug: elevenlabs-translatesegmentrequest
 - name: UpdateAgentRequest
   property_count: 3
+  slug: elevenlabs-update-agent-request
+- name: UpdateRealtimeConversationGroupRequestModel
+  property_count: 2
+  slug: elevenlabs-update-realtime-conversation-group-request-model
+- name: UpdateResponseUnitTestRequest
+  property_count: 11
+  slug: elevenlabs-update-response-unit-test-request
+- name: UpdateSimulationTestRequest
+  property_count: 17
+  slug: elevenlabs-update-simulation-test-request
+- name: UpdateSpeechEngineRequest
+  property_count: 14
+  slug: elevenlabs-update-speech-engine-request
+- name: UpdateTicketRequest
+  property_count: 9
+  slug: elevenlabs-update-ticket-request
+- name: UpdateTicketSLAPolicyRequest
+  property_count: 4
+  slug: elevenlabs-update-ticket-slapolicy-request
+- name: UpdateAgentRequest
+  property_count: 3
   slug: elevenlabs-updateagentrequest
+- name: UsageCharactersResponseModel
+  property_count: 2
+  slug: elevenlabs-usage-characters-response-model
+- name: UserResponseModel
+  property_count: 17
+  slug: elevenlabs-user-response-model
+- name: VideoGenerationRequest
+  property_count: 0
+  slug: elevenlabs-video-generation-request
+- name: VoiceCloneResponse
+  property_count: 1
+  slug: elevenlabs-voice-clone-response
+- name: VoiceDesignRequestModel
+  property_count: 14
+  slug: elevenlabs-voice-design-request-model
+- name: VoicePreviewsRequestModel
+  property_count: 8
+  slug: elevenlabs-voice-previews-request-model
+- name: VoicePreviewsResponseModel
+  property_count: 2
+  slug: elevenlabs-voice-previews-response-model
+- name: VoiceRemixRequestModel
+  property_count: 11
+  slug: elevenlabs-voice-remix-request-model
+- name: VoiceResponseModel
+  property_count: 26
+  slug: elevenlabs-voice-response-model
+- name: VoiceSamplePreviewResponseModel
+  property_count: 5
+  slug: elevenlabs-voice-sample-preview-response-model
 - name: ElevenLabs Voice
   property_count: 10
   slug: elevenlabs-voice
+- name: VoiceSettingsResponseModel
+  property_count: 5
+  slug: elevenlabs-voice-settings-response-model
+- name: VoiceSettings
+  property_count: 4
+  slug: elevenlabs-voice-settings
 - name: VoiceCloneResponse
   property_count: 1
   slug: elevenlabs-voicecloneresponse
@@ -1660,14 +2431,28 @@ json_schemas:
 - name: VoiceSettings
   property_count: 4
   slug: elevenlabs-voicesettings
+- name: WatermarkCheck
+  property_count: 2
+  slug: elevenlabs-watermark-check
 - name: ElevenLabs Webhook Event
   property_count: 2
   slug: elevenlabs-webhook-event
+- name: WorkspaceAnalyticsQueryResponseModel
+  property_count: 4
+  slug: elevenlabs-workspace-analytics-query-response-model
 json_structures:
-- name: Elevenlabs Structure
+- name: ElevenLabs Structure
   property_count: 0
   slug: elevenlabs-structure
 jsonld:
+- class_count: 0
+  name: Elevenlabs Agent Onboarding Faq Context
+  property_count: 0
+  slug: elevenlabs-agent-onboarding-faq
+- class_count: 0
+  name: Elevenlabs Agent Onboarding Howto Context
+  property_count: 0
+  slug: elevenlabs-agent-onboarding-howto
 - class_count: 0
   name: Elevenlabs Context
   property_count: 11
@@ -1681,24 +2466,24 @@ modified: '2026-10-06'
 name: ElevenLabs
 nav: Providers
 network: true
-overview: 'ElevenLabs publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Audio Isolation API, Audio Native API, and 47 more. Tagged areas include Artificial Intelligence, Text-to-Speech, Speech-to-Text, Voice, and Audio.
+overview: 'ElevenLabs publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 59 APIs, including Agents API, Audio Isolation API, Audio Native API, and 56 more. Tagged areas include Artificial Intelligence, Text-to-Speech, Speech-to-Text, Voice, and Audio.
 
 
-  The ElevenLabs catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The ElevenLabs catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  ElevenLabs'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 49 more developer resources.'
+  ElevenLabs'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 79 more developer resources.'
 plans:
-- name: Elevenlabs Plans Pricing
+- name: ElevenLabs Plans Pricing
   plan_count: 7
   slug: elevenlabs-plans-pricing
-- name: Elevenlabs Price Estimates
+- name: ElevenLabs Price Estimates
   plan_count: 0
   slug: elevenlabs-price-estimates
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 35
-  name: Elevenlabs Rate Limits
+  name: ElevenLabs Rate Limits
   slug: elevenlabs-rate-limits
 rules:
 - authorship: generated
@@ -1724,38 +2509,67 @@ rules:
     info: 1
     warn: 5
   slug: elevenlabs-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: ElevenLabs API Rules
+  rule_count: 68
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 3
+    warn: 23
+  slug: elevenlabs-rules
 scopes:
-- name: Elevenlabs Scopes
+- name: ElevenLabs Scopes
   scope_count: 7
   slug: elevenlabs-scopes
   summary_line: 7 scopes · authorization_code
 score:
   band: exemplar
-  composite: 83.0
+  composite: 90.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.83
+      facet: regulatory
+      mean: 17.9
+      score: 63.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 77.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 90.6
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 84.0
+    artifact_dirs: 52
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 31.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: -1.5
   facets:
     access_clarity: 100.0
-    contract_governance: 45.5
-    contract_quality: 62.7
-    developer_ergonomics: 78.6
-    discoverability: 80.0
-    operational_transparency: 92.1
-  previous_composite: 82.0
+    contract_governance: 35.6
+    contract_quality: 68.1
+    developer_ergonomics: 79.1
+    discoverability: 90.0
+    operational_transparency: 85.7
+  previous_composite: 92.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 24.0
+      callable: 20.3
       derived: 0
-      marker_coverage: 88.0
-      total: 50
+      marker_coverage: 0.0
+      total: 59
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1763,53 +2577,63 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 63.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 33.3
+    score: 72.2
 screenshot: https://apis.io/screenshots/elevenlabs/elevenlabs-2026-10-11T104115.png
 security:
 - kind: authentication
-  name: Elevenlabs Authentication
+  name: ElevenLabs Authentication
   slug: elevenlabs-authentication
   summary_line: apiKey/oauth2/bearer · 3 schemes
 - kind: domain-security
-  name: Elevenlabs Domain Security
+  name: ElevenLabs Domain Security
   slug: elevenlabs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Elevenlabs Vulnerability Disclosure
+  name: ElevenLabs Vulnerability Disclosure
   slug: elevenlabs-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
 - kind: trust-center
-  name: Elevenlabs Trust Center
+  name: ElevenLabs Trust Center
   slug: elevenlabs-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA
+  summary_line: SOC 2, HIPAA
 skill_count: 10
 skills:
 - name: agents
   slug: elevenlabs-agents
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-agents.md
 - name: dubbing
   slug: elevenlabs-dubbing
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-dubbing.md
 - name: music
   slug: elevenlabs-music
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-music.md
 - name: setup-api-key
   slug: elevenlabs-setup-api-key
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-setup-api-key.md
 - name: sound-effects
   slug: elevenlabs-sound-effects
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-sound-effects.md
 - name: speech-engine
   slug: elevenlabs-speech-engine
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-speech-engine.md
 - name: speech-to-text
   slug: elevenlabs-speech-to-text
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-speech-to-text.md
 - name: text-to-speech
   slug: elevenlabs-text-to-speech
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-text-to-speech.md
 - name: voice-changer
   slug: elevenlabs-voice-changer
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-voice-changer.md
 - name: voice-isolator
   slug: elevenlabs-voice-isolator
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-voice-isolator.md
 slug: elevenlabs
 tags:
 - Artificial Intelligence
@@ -1825,5 +2649,12 @@ tags:
 - Real-Time
 - Voice AI
 - Voice Agents
+use_cases:
+- description: Turn meetings, voice memos and calls into text with language detection, speaker diarization and word-level timing.
+  name: Transcribe recordings with word timestamps
+- description: Generate lifelike speech in many voices and languages for agents, apps and narration.
+  name: Give an agent a voice
+- description: Create, test and deploy voice agents with tools, knowledge bases and telephony through ElevenAgents.
+  name: Build conversational voice agents
 website: https://www.elevenlabs.io/
 ---

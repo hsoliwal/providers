@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.w.ai/v1
@@ -47,6 +59,7 @@ apis:
   slug: wombo-images-api
 - baseURL: https://api.w.ai/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Model discovery
   name: Wombo Models API
   slug: wombo-models-api
@@ -192,14 +205,14 @@ modified: '2026-07-21'
 name: Wombo
 nav: Providers
 network: true
-overview: 'Wombo publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Images API, Models API, Predictions API, and 1 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and LLM.
+overview: 'Wombo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Images API, Models API, Predictions API, and 1 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and LLM.
 
 
   The Wombo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Wombo''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, CLI, and 17 more developer resources.'
-random_paper: 20
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -214,10 +227,27 @@ rules:
     warn: 1
   slug: wombo-rules
 score:
-  band: thin
-  composite: 30.4
+  band: emerging
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.75
+      facet: regulatory
+      mean: 17.9
+      score: 12.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.99
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -225,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 14.3
-    developer_ergonomics: 63.7
+    contract_quality: 16.7
+    developer_ergonomics: 36.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 30.4
+    operational_transparency: 4.8
+  previous_composite: 24.0
   provenance:
     conformance: derived
     contracts:
@@ -246,9 +276,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -267,10 +297,13 @@ skill_count: 3
 skills:
 - name: Generate a chat completion on w.ai
   slug: wombo-chat-completion
+  url: https://artifacts.apis.io/wombo/skills/wombo-chat-completion.md
 - name: Detect and segment objects on w.ai
   slug: wombo-detect-and-segment
+  url: https://artifacts.apis.io/wombo/skills/wombo-detect-and-segment.md
 - name: Generate and edit images on w.ai
   slug: wombo-image-generation
+  url: https://artifacts.apis.io/wombo/skills/wombo-image-generation.md
 slug: wombo
 tags:
 - Company

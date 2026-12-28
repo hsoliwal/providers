@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Free
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,26 +21,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -51,21 +66,55 @@ apis:
   baseurl_source: spec
   description: Community discussion comments on stories
   name: Lobsters Comments API
+  phrasing_intents:
+  - id: getComment
+    intent: Get a comment by short ID
+    question: How do I fetch a single comment when I only have its short ID?
+  phrasing_ops: 1
   slug: lobsters-comments-api
 - baseURL: https://lobste.rs
   baseurl_source: spec
+  conformant_ops: 4
   description: Technology link aggregation stories submitted by the community
   name: Lobsters Stories API
+  phrasing_intents:
+  - id: getHottestStories
+    intent: List hottest stories
+    question: What's trending on Lobsters right now?
+  - id: getNewestStories
+    intent: List newest stories
+    question: What's the newest story on Lobsters?
+  - id: getActiveStories
+    intent: List stories with recent discussion
+    question: Which stories are getting the most discussion?
+  - id: getStoriesByTag
+    intent: List stories tagged with a keyword
+    question: What stories are tagged with a particular keyword?
+  - id: getStory
+    intent: Get a story and its comments
+    question: How do I read a story and its comment thread?
+  phrasing_ops: 5
   slug: lobsters-stories-api
 - baseURL: https://lobste.rs
   baseurl_source: spec
+  conformant_ops: 0
   description: Community-maintained taxonomy tags for categorizing stories
   name: Lobsters Tags API
+  phrasing_intents:
+  - id: getTags
+    intent: List all tags
+    question: What tags are used on Lobsters?
+  phrasing_ops: 1
   slug: lobsters-tags-api
 - baseURL: https://lobste.rs
   baseurl_source: spec
   description: Lobsters user profiles
   name: Lobsters Users API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a user's profile
+    question: What karma and avatar does a user have?
+  phrasing_ops: 1
   slug: lobsters-users-api
 artifact_total: 24
 collections:
@@ -82,6 +131,11 @@ collections:
   name: Lobsters Comments Users API
   slug: open-lobsters-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/lobsters/capabilities/lobsters-capability-edges.yml
+  title: Lobsters Business Capability Map
+  type: CapabilityMap
+  url: capabilities/lobsters-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/lobsters/plans/plans.yml
   title: ''
@@ -191,18 +245,18 @@ modified: '2026-06-13'
 name: Lobsters
 nav: Providers
 network: true
-overview: 'Lobsters publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Stories API, Tags API, and 1 more. Tagged areas include Link Aggregation, Community, Technology, News, and Stories.
+overview: 'Lobsters publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Comments API, Stories API, Tags API, and 1 more. Tagged areas include Link Aggregation, Community, Technology, News, and Stories.
 
 
   The Lobsters catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lobsters'' developer surface includes GitHub presence and 13 more developer resources.'
+  Lobsters'' developer surface includes GitHub presence and 14 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -220,10 +274,21 @@ rules:
     warn: 4
   slug: lobsters-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 26.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.04
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 45.3
     catalog_earned_first_party: 0.0
     catalog_gap: 69.8
@@ -231,13 +296,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 51.4
-    developer_ergonomics: 9.5
+    contract_quality: 59.9
+    developer_ergonomics: 9.3
     discoverability: 57.1
-    operational_transparency: 15.8
-  previous_composite: 25.0
+    operational_transparency: 14.3
+  previous_composite: 27.0
   provenance:
     agentic_access: derived
     contracts:
@@ -250,9 +315,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

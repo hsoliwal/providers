@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.2
-  scored_at: '2026-11-06'
+  score: 6.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: RESTful JSON API for accepting crypto, stock, and card donations on behalf of nonprofits in The Giving Block network. Provides organization management, currency and exchange-rate lookups, crypto depos
@@ -150,7 +162,18 @@ overview: 'The Giving Block is listed with 1 API on the [APIs.io](https://apis.i
 random_paper: 18
 score:
   band: emerging
-  composite: 18.1
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 19.5
+      score: 12.4
+      weight: 0.15
+    base: 18.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.38
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -163,10 +186,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 18.1
+    operational_transparency: 7.1
+  previous_composite: 17.4
   provenance:
     conformance: derived
     mcp: derived
@@ -176,9 +199,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -198,8 +221,10 @@ skill_count: 2
 skills:
 - name: the-giving-block-accept-crypto-donation
   slug: the-giving-block-accept-crypto-donation
+  url: https://artifacts.apis.io/the-giving-block/skills/the-giving-block-accept-crypto-donation.md
 - name: the-giving-block-accept-stock-donation
   slug: the-giving-block-accept-stock-donation
+  url: https://artifacts.apis.io/the-giving-block/skills/the-giving-block-accept-stock-donation.md
 slug: the-giving-block
 tags:
 - Company

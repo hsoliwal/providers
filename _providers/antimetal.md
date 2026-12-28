@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-11-06'
+  score: 58.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -59,16 +71,49 @@ apis:
   baseurl_source: declared
   description: The Artifacts API from Antimetal — 1 operation(s) for artifacts.
   name: Antimetal Artifacts API
+  phrasing_intents:
+  - id: batchGetArtifacts
+    intent: Get evidential artifacts by ID
+    question: How do I fetch several evidential artifacts at once?
+  phrasing_ops: 1
   slug: antimetal-artifacts-api
 - baseURL: https://bff.antimetal.com/api/v2
   baseurl_source: declared
   description: The Issues API from Antimetal — 4 operation(s) for issues.
   name: Antimetal Issues API
+  phrasing_intents:
+  - id: createIssue
+    intent: Create an issue and start an investigation
+    question: How do I report a new issue and kick off an automated investigation?
+  - id: listIssues
+    intent: List issues for an organization
+    question: Which issues does my organization have open?
+  - id: getIssueByNumber
+    intent: Look up an issue by number
+    question: What's the status of the issue with a given number?
+  - id: getIssue
+    intent: Get an issue's details by UUID
+    question: What are the full details of a specific issue?
+  - id: updateIssueStatus
+    intent: Change an issue's status
+    question: How do I close or reopen an issue?
+  - id: deleteIssue
+    intent: Delete an issue and its data
+    question: How do I permanently delete an issue?
+  - id: getIssueResults
+    intent: Get an issue's investigation results
+    question: What did the investigation find for a given issue?
+  phrasing_ops: 7
   slug: antimetal-issues-api
 - baseURL: https://bff.antimetal.com/api/v2
   baseurl_source: declared
   description: The Query API from Antimetal — 1 operation(s) for query.
   name: Antimetal Query API
+  phrasing_intents:
+  - id: query
+    intent: Ask Antimetal's AI agent a question
+    question: How do I ask Antimetal's AI agent a question and get a natural language answer?
+  phrasing_ops: 1
   slug: antimetal-query-api
 artifact_total: 20
 collections:
@@ -84,7 +129,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/antimetal/capabilities/antimetal-capability-edges.yml
-  title: ''
+  title: Antimetal Business Capability Map
   type: CapabilityMap
   url: capabilities/antimetal-capability-edges.yml
 - group: other
@@ -251,6 +296,36 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/antimetal
+- group: commercial
+  href: https://artifacts.apis.io/antimetal/terms/antimetal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/antimetal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/antimetal/privacy/antimetal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/antimetal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/antimetal/compliance/antimetal-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/antimetal-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/antimetal/eligibility/antimetal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/antimetal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/antimetal/ai-preferences/antimetal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/antimetal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/antimetal/data-license/antimetal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/antimetal-data-license.yml
 created: '2026-08-06'
 description: Antimetal is a New York based software company building an autonomous production-management platform for engineering teams — "everything that happens after you deploy". It maintains a continuously updated world model of a customer's production stack and runs specialized AI agents that patrol for risk and drift, triage noisy signals into structured issues, investigate incidents down to a root cause, and generate production-ready fixes tied back to the underlying evidence. It connects to more than ninety cloud, observability, CI/CD, incident and code tools — AWS, Google Cloud, Azure, Kubernetes, Datadog, Grafana, Prometheus, Sentry, Splunk, New Relic, Honeycomb, PagerDuty, incident.io, GitHub, Vercel and Slack among them. Antimetal publishes a public REST API (the Antimetal External API, at bff.antimetal.com/api/v2) covering issues, investigation results, evidential artifacts and a natural-language query endpoint, a remote MCP server at mcp.antimetal.com with OAuth 2.1 and API-key
   auth, an official TypeScript SDK, published Agent Skills for Claude Code and Cursor, open protobuf definitions for its infrastructure agent, and a Terraform provider and Helm charts.
@@ -264,14 +339,14 @@ modified: '2026-08-06'
 name: Antimetal
 nav: Providers
 network: true
-overview: 'Antimetal publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Issues API, Query API, and 2 more. Tagged areas include Company, Observability, Incident Management, Site Reliability Engineering, and Artificial Intelligence.
+overview: 'Antimetal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Artifacts API, Issues API, Query API, and 2 more. Tagged areas include Company, Observability, Incident Management, Site Reliability Engineering, and Artificial Intelligence.
 
 
   The Antimetal catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Antimetal''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 30 more developer resources.'
-random_paper: 23
+  Antimetal''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 36 more developer resources.'
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -292,28 +367,45 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode/refreshToken
 score:
   band: strong
-  composite: 55.5
+  composite: 59.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.62
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 57.8
-    developer_ergonomics: 71.4
+    contract_quality: 62.2
+    developer_ergonomics: 69.8
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 54.1
+    operational_transparency: 40.5
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 100.0
       total: 3
@@ -324,9 +416,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -353,12 +445,16 @@ skill_count: 4
 skills:
 - name: fix
   slug: antimetal-fix
+  url: https://artifacts.apis.io/antimetal/skills/antimetal-fix.md
 - name: investigate
   slug: antimetal-investigate
+  url: https://artifacts.apis.io/antimetal/skills/antimetal-investigate.md
 - name: antimetal-mcp-setup
   slug: antimetal-mcp-setup
+  url: https://artifacts.apis.io/antimetal/skills/antimetal-mcp-setup.md
 - name: Antimetal
   slug: antimetal-published-skill
+  url: https://artifacts.apis.io/antimetal/skills/antimetal-published-skill.md
 slug: antimetal
 tags:
 - Company

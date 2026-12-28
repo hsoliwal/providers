@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-11-06'
+  score: 53.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST API for generating code documentation, tests, comments, UML diagrams, Swagger/OpenAPI specs, and managing DocuWriter.ai Spaces.
@@ -50,7 +62,7 @@ apis:
   description: REST API for generating code documentation, tests, comments, UML diagrams, Swagger/OpenAPI specs, and managing DocuWriter.ai Spaces.
   name: DocuWriter.ai REST API .well-known API
   slug: docuwriter-ai-rest-api-well-known-api
-artifact_total: 10
+artifact_total: 11
 asyncapis:
 - description: ''
   name: Docuwriter Ai Webhooks
@@ -168,6 +180,14 @@ common:
   title: ''
   type: Website
   url: https://docuwriter.ai/
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docuwriter.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.docuwriter.ai/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -183,6 +203,14 @@ coverage:
   state: gated
 created: '2026-11-05'
 description: DocuWriter.ai provides an AI‑powered code documentation platform that generates, manages, and maintains documentation for any codebase. It connects to repositories such as GitHub, GitLab, Bitbucket, and Azure DevOps, creates architecture, API, and diagram docs, and keeps them up to date with an Autopilot feature that detects code changes. The service is aimed at engineering teams, developers, and organizations that need searchable, centralized code knowledge, including use cases in fintech, insurance, and managed‑service providers.
+finops:
+- has_sources: true
+  method: derived
+  name: DocuWriter.ai Finops
+  primary_unit: seat
+  service_category: ''
+  slug: docuwriter-ai-finops
+  template: false
 image: https://www.docuwriter.ai/assets/og-image.png
 json_schemas:
 - name: GenerationRequest
@@ -200,15 +228,15 @@ modified: '2026-11-05'
 name: DocuWriter.ai
 nav: Providers
 network: true
-overview: 'DocuWriter.ai publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API .well-known API, and 1 more. Tagged areas include Documentation, Fintech, Insurance, and MSP.
+overview: 'DocuWriter.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including REST API .well-known API, and 1 more. Tagged areas include Documentation, Fintech, Insurance, and MSP.
 
 
   The DocuWriter.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  DocuWriter.ai''s developer surface includes CLI, authentication, pricing, API reference, getting-started guide, documentation, and 18 more developer resources.'
+  DocuWriter.ai''s developer surface includes CLI, authentication, pricing, API reference, getting-started guide, documentation, and 20 more developer resources.'
 plans:
-- name: Docuwriter Ai Plans Pricing
+- name: DocuWriter.ai Plans Pricing
   plan_count: 4
   slug: docuwriter-ai-plans-pricing
 random_paper: 23
@@ -227,21 +255,40 @@ rules:
   slug: docuwriter-ai-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 16.6
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.79
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 57.5
+    artifact_dirs: 23
+    catalog_earned: 60.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 57.5
+    catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 50.9
-    developer_ergonomics: 54.8
-    discoverability: 56.7
-    operational_transparency: 7.9
+    contract_quality: 52.8
+    developer_ergonomics: 62.1
+    discoverability: 76.7
+    operational_transparency: 7.1
+  previous_composite: 49.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -250,20 +297,20 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Docuwriter Ai Authentication
+  name: DocuWriter.ai Authentication
   slug: docuwriter-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Docuwriter Ai Domain Security
+  name: DocuWriter.ai Domain Security
   slug: docuwriter-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: docuwriter-ai

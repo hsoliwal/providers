@@ -16,26 +16,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
 common:
@@ -59,10 +71,21 @@ overview: 'Meta4 is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   Meta4''s developer surface includes documentation and 1 more developer resources.'
-random_paper: 19
+random_paper: 35
 score:
   band: minimal
-  composite: 5.8
+  composite: 5.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.82
+      facet: regulatory
+      mean: 18.8
+      score: 0.0
+      weight: 0.15
+    base: 8.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.72
   coverage:
     artifact_dirs: 1
     catalog_earned: 27.0
@@ -75,7 +98,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 48.2
     operational_transparency: 0.0
   needs_work:
@@ -84,15 +107,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 5.8
+  previous_composite: 5.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -15,34 +15,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 60.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Useagentbank Agentic Access
+  name: AgentBank Agentic Access
   operation_count: 3
   slug: useagentbank-agentic-access
   summary_line: 3 operations · 1 acting
@@ -59,6 +71,16 @@ asyncapis:
   name: Useagentbank Webhooks
   slug: useagentbank-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/useagentbank/capabilities/useagentbank-capability-edges.yml
+  title: AgentBank Business Capability Map
+  type: CapabilityMap
+  url: capabilities/useagentbank-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/useagentbank/mcp/useagentbank-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/useagentbank-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/useagentbank/agentic-access/useagentbank-agentic-access.yml
   title: ''
@@ -196,6 +218,34 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.useagentbank.com/getting-started/quickstart.md
+- group: commercial
+  href: https://artifacts.apis.io/useagentbank/terms/useagentbank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/useagentbank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/useagentbank/privacy/useagentbank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/useagentbank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/useagentbank/eligibility/useagentbank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/useagentbank-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/useagentbank/ai-preferences/useagentbank-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/useagentbank-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.useagentbank.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.useagentbank.com/.well-known/skills/index.json
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -231,8 +281,8 @@ overview: 'AgentBank publishes 1 API contract indexed on the [APIs.io](https://a
   The AgentBank catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AgentBank''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, and 24 more developer resources.'
-random_paper: 0
+  AgentBank''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, and 32 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -247,30 +297,47 @@ rules:
     warn: 1
   slug: useagentbank-rules
 score:
-  band: thin
-  composite: 36.8
+  band: developing
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 20.4
+      score: 19.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.03
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 65.8
-    developer_ergonomics: 35.1
-    discoverability: 73.2
-    operational_transparency: 21.1
+    contract_quality: 68.4
+    developer_ergonomics: 48.3
+    discoverability: 75.0
+    operational_transparency: 31.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.0
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -279,34 +346,35 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 1
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/useagentbank/useagentbank-2026-11-03T145520.png
 security:
 - kind: authentication
-  name: Useagentbank Authentication
+  name: AgentBank Authentication
   slug: useagentbank-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Useagentbank Domain Security
+  name: AgentBank Domain Security
   slug: useagentbank-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: useagentbank-payout-flow
   slug: useagentbank-payout-flow
+  url: https://artifacts.apis.io/useagentbank/skills/useagentbank-payout-flow.md
 slug: useagentbank
 tags:
 - Company

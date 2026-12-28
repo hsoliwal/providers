@@ -1,43 +1,55 @@
 ---
 access_model:
   confidence: low
-  label: Enterprise · Requires approval
+  label: Enterprise (free trial) · Requires approval
   onboarding: approval
   pricing: enterprise
   public: false
   source:
   - plans
   - security
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST API for managing customer information and usage records within the PriceOps pricing infrastructure platform. Supports retrieval of subscribed customers and their active plans, posting usage recor
@@ -102,7 +114,7 @@ description: PriceOps is a pricing and packaging infrastructure platform for Saa
 finops:
 - has_sources: false
   method: generated
-  name: Priceops Finops
+  name: PriceOps Finops
   primary_unit: ''
   service_category: ''
   slug: priceops-finops
@@ -118,17 +130,28 @@ overview: 'PriceOps is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
   PriceOps'' developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Priceops Plans Pricing
+- name: PriceOps Plans Pricing
   plan_count: 1
   slug: priceops-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 0
-  name: Priceops Rate Limits
+  name: PriceOps Rate Limits
   slug: priceops-rate-limits
 score:
   band: emerging
-  composite: 19.5
+  composite: 19.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 21.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.72
   coverage:
     artifact_dirs: 9
     catalog_earned: 39.0
@@ -138,21 +161,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 24.0
-    developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 19.5
+    contract_quality: 28.6
+    developer_ergonomics: 11.6
+    discoverability: 73.2
+    operational_transparency: 19.0
+  previous_composite: 19.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -161,7 +185,7 @@ score:
 screenshot: https://apis.io/screenshots/priceops/priceops-2026-06-20T192101.png
 security:
 - kind: domain-security
-  name: Priceops Domain Security
+  name: PriceOps Domain Security
   slug: priceops-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: priceops

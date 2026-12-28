@@ -17,30 +17,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.0
-  scored_at: '2026-11-06'
+  score: 58.6
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.datadoghq.com
@@ -199,7 +211,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/datadog-apm/capabilities/datadog-apm-capability-edges.yml
-  title: ''
+  title: Datadog APM Business Capability Map
   type: CapabilityMap
   url: capabilities/datadog-apm-capability-edges.yml
 - group: other
@@ -288,6 +300,10 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/datadog-api/datadog-api/overview
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.datadoghq.com/product/platform/integrations/
 - group: auth
   href: https://artifacts.apis.io/datadog-apm/authentication/datadog-apm-authentication.yml
   title: ''
@@ -464,12 +480,32 @@ common:
   title: ''
   type: Rules
   url: rules/datadog-apm-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/datadog-apm/terms/datadog-apm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/datadog-apm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/datadog-apm/privacy/datadog-apm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datadog-apm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datadog-apm/eligibility/datadog-apm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/datadog-apm-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/datadog-apm/data-license/datadog-apm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datadog-apm-data-license.yml
 created: '2026-03-26'
 description: Datadog APM provides end-to-end distributed tracing, continuous profiling, and real-time performance monitoring for applications and microservices. It automatically instruments applications to provide deep visibility into request traces, latency, and error rates across distributed systems.
 finops:
 - has_sources: true
   method: derived
-  name: Datadog Apm Finops
+  name: Datadog APM Finops
   primary_unit: host
   service_category: ''
   slug: datadog-apm-finops
@@ -489,24 +525,24 @@ modified: '2026-09-16'
 name: Datadog APM
 nav: Providers
 network: true
-overview: 'Datadog APM publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Spans API, Spans Metrics API, and 6 more. Tagged areas include APM, Distributed Tracing, Microservices, Observability, and Performance Monitoring.
+overview: 'Datadog APM publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Spans API, Spans Metrics API, and 6 more. Tagged areas include APM, Distributed Tracing, Microservices, Observability, and Performance Monitoring.
 
 
   The Datadog APM catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Datadog APM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 50 more developer resources.'
+  Datadog APM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 55 more developer resources.'
 plans:
-- name: Datadog Apm Plans Pricing
+- name: Datadog APM Plans Pricing
   plan_count: 15
   slug: datadog-apm-plans-pricing
-- name: Datadog Apm Price Estimates
+- name: Datadog APM Price Estimates
   plan_count: 0
   slug: datadog-apm-price-estimates
 random_paper: 7
 rate_limits:
 - limit_count: 3
-  name: Datadog Apm Rate Limits
+  name: Datadog APM Rate Limits
   slug: datadog-apm-rate-limits
 rules:
 - authorship: generated
@@ -533,15 +569,32 @@ rules:
     warn: 4
   slug: datadog-apm-rules
 scopes:
-- name: Datadog Apm Scopes
+- name: Datadog APM Scopes
   scope_count: 96
   slug: datadog-apm-scopes
   summary_line: 96 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 82.0
+  composite: 80.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 74.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 80.95
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 78.0
     catalog_earned_first_party: 24.0
     catalog_gap: 37.0
@@ -549,22 +602,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 45.5
-    contract_quality: 64.2
-    developer_ergonomics: 80.2
-    discoverability: 75.0
-    operational_transparency: 84.2
+    contract_quality: 67.5
+    developer_ergonomics: 80.7
+    discoverability: 85.0
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 82.0
+  previous_composite: 80.9
   provenance:
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
@@ -575,9 +628,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -585,37 +638,44 @@ score:
 screenshot: https://apis.io/screenshots/datadog-apm/datadog-apm-2026-06-20T175636.png
 security:
 - kind: authentication
-  name: Datadog Apm Authentication
+  name: Datadog APM Authentication
   slug: datadog-apm-authentication
   summary_line: apiKey/http/oauth2 · 6 schemes
 - kind: domain-security
-  name: Datadog Apm Domain Security
+  name: Datadog APM Domain Security
   slug: datadog-apm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Datadog Apm Vulnerability Disclosure
+  name: Datadog APM Vulnerability Disclosure
   slug: datadog-apm-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Datadog Apm Trust Center
+  name: Datadog APM Trust Center
   slug: datadog-apm-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 skill_count: 7
 skills:
 - name: datadog-app
   slug: datadog-apm-datadog-app
+  url: https://artifacts.apis.io/datadog-apm/skills/datadog-apm-datadog-app.md
 - name: ddconfig
   slug: datadog-apm-ddconfig
+  url: https://artifacts.apis.io/datadog-apm/skills/datadog-apm-ddconfig.md
 - name: ddsetup
   slug: datadog-apm-ddsetup
+  url: https://artifacts.apis.io/datadog-apm/skills/datadog-apm-ddsetup.md
 - name: ddtoolsets
   slug: datadog-apm-ddtoolsets
+  url: https://artifacts.apis.io/datadog-apm/skills/datadog-apm-ddtoolsets.md
 - name: ddviz
   slug: datadog-apm-ddviz
+  url: https://artifacts.apis.io/datadog-apm/skills/datadog-apm-ddviz.md
 - name: datadog-apm-manage-slos
   slug: datadog-apm-manage-slos
+  url: https://artifacts.apis.io/datadog-apm/skills/datadog-apm-manage-slos.md
 - name: datadog-apm-search-spans
   slug: datadog-apm-search-spans
+  url: https://artifacts.apis.io/datadog-apm/skills/datadog-apm-search-spans.md
 slug: datadog-apm
 tags:
 - APM

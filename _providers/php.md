@@ -13,30 +13,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 3.2
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -78,6 +90,10 @@ common:
   title: ''
   type: Support
   url: https://www.php.net/support.php
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/php/tamis
 created: '2025-01-01'
 description: PHP is a widely-used server-side scripting language especially suited for web development and embedded in HTML. It powers a large portion of the web including platforms like WordPress and Drupal, and provides extensive database support, framework options, and a mature ecosystem. PHP itself is a language and runtime, not a hosted API service.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/php.png
@@ -89,11 +105,22 @@ network: true
 overview: 'PHP is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include PHP, Programming Language, Web Development, Open Source, and Server-Side Scripting.
 
 
-  PHP''s developer surface includes documentation, GitHub presence, support, and 6 more developer resources.'
-random_paper: 16
+  PHP''s developer surface includes documentation, GitHub presence, support, and 7 more developer resources.'
+random_paper: 8
 score:
   band: minimal
-  composite: 9.2
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    base: 10.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.45
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -106,18 +133,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 20.2
     discoverability: 48.2
-    operational_transparency: 15.8
-  previous_composite: 9.2
+    operational_transparency: 14.3
+  previous_composite: 10.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -126,11 +154,11 @@ score:
 screenshot: https://apis.io/screenshots/php/php-2026-06-20T191653.png
 security:
 - kind: domain-security
-  name: Php Domain Security
+  name: PHP Domain Security
   slug: php-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Php Vulnerability Disclosure
+  name: PHP Vulnerability Disclosure
   slug: php-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: php

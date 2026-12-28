@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Partner API for programmable multi-asset banking: Accounts, Address, Balance, Crypto, Documents, FX, Return, RFI, Sandbox, Statement, Transactions, and Transfer resources, plus real-time signed webhoo'
@@ -150,6 +162,11 @@ common:
   title: ''
   type: Login
   url: https://app.pavebank.com
+- group: other
+  href: https://artifacts.apis.io/pave-bank/privacy/pave-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pave-bank-privacy-policy.yml
 created: '2026-07-17'
 description: Pave Bank is a licensed, regulated digital bank (National Bank of Georgia, License 305) delivering multi-asset, programmable banking. Its Partner API lets developers open and manage accounts, initiate domestic and cross-border transfers, execute FX, hold and move 29 fiat currencies plus digital assets (USDT, USDC, BTC, ETH), read real-time balances and transaction history, generate bank statements, and receive signed real-time webhooks. Pave positions itself as an "operating system for money" with an app-and-API programmability model built on a first-party Go Application Development Kit (PDK). Authentication is OAuth 2.0 client credentials with role-based access; requests support idempotency keys and optional JWT payload signing.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pave-bank.png
@@ -164,13 +181,24 @@ overview: 'Pave Bank is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Pave Bank catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Pave Bank''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, and 16 more developer resources.'
-random_paper: 21
+  Pave Bank''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, and 17 more developer resources.'
+random_paper: 5
 score:
   band: thin
-  composite: 38.5
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.67
+      facet: regulatory
+      mean: 20.4
+      score: 15.9
+      weight: 0.15
+    base: 39.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.65
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -178,13 +206,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 38.5
+    operational_transparency: 11.9
+  previous_composite: 38.6
   provenance:
     conformance: first-party
   regulatory:
@@ -192,9 +220,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

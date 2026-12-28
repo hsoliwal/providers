@@ -14,33 +14,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,13 +67,64 @@ apis:
   slug: northern-powergrid-open-data-search-api-v1
 - baseURL: https://northernpowergrid.opendatasoft.com/api/explore/v2.1
   baseurl_source: declared
+  conformant_ops: 0
   description: API to enumerate datasets
   name: Northern Powergrid Catalog API
+  phrasing_intents:
+  - id: getDatasets
+    intent: Search the data catalog
+    question: What datasets are available in the Northern Power Grid data catalog?
+  - id: listExportFormats
+    intent: List catalog export formats
+    question: Which export formats can I download the catalog in?
+  - id: exportDatasets
+    intent: Export the catalog in a format
+    question: How do I export the whole catalog as CSV or JSON?
+  - id: exportCatalogCSV
+    intent: Export the catalog as CSV
+    question: Can I export the catalog as a CSV file?
+  - id: exportCatalogDCAT
+    intent: Export the catalog as DCAT RDF/XML
+    question: How do I export the catalog as a DCAT-compliant RDF/XML file?
+  - id: getDatasetsFacets
+    intent: List facet values for the catalog
+    question: Which values can I filter the catalog datasets by?
+  - id: getDataset
+    intent: Get a catalog dataset's endpoints
+    question: What endpoints does a specific dataset expose?
+  phrasing_ops: 7
   slug: northern-powergrid-catalog-api
 - baseURL: https://northernpowergrid.opendatasoft.com/api/explore/v2.1
   baseurl_source: declared
+  conformant_ops: 1
   description: API to work on records
   name: Northern Powergrid Dataset API
+  phrasing_intents:
+  - id: getRecords
+    intent: Query records in a dataset
+    question: How do I query a large dataset by a WHERE condition?
+  - id: listDatasetExportFormats
+    intent: List export formats for a dataset
+    question: Which export formats are available for a dataset?
+  - id: exportRecords
+    intent: Export a dataset in a given format
+    question: How do I export a whole dataset to CSV or Excel?
+  - id: exportRecordsCSV
+    intent: Export a dataset as CSV
+    question: How do I export a dataset as a CSV file?
+  - id: exportRecordsParquet
+    intent: Export a dataset as Parquet
+    question: How do I export a dataset as a Parquet file?
+  - id: exportRecordsGPX
+    intent: Export a dataset as GPX
+    question: How do I export a dataset as a GPX file for GPS tracks?
+  - id: getRecordsFacets
+    intent: List facet values for a dataset
+    question: What values exist for a field in a dataset, like city or year?
+  - id: getDatasetAttachments
+    intent: List attachments on a dataset
+    question: What attachments are available on a dataset?
+  phrasing_ops: 9
   slug: northern-powergrid-dataset-api
 artifact_total: 15
 collections:
@@ -74,7 +137,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/northern-powergrid/capabilities/northern-powergrid-capability-edges.yml
-  title: ''
+  title: Northern Powergrid Business Capability Map
   type: CapabilityMap
   url: capabilities/northern-powergrid-capability-edges.yml
 - group: other
@@ -114,7 +177,7 @@ common:
   url: conventions/northern-powergrid-conventions.yml
 - group: design
   href: https://artifacts.apis.io/northern-powergrid/conventions/northern-powergrid-conventions.yml
-  title: ''
+  title: All operations idempotent (read-only, GET-only API)
   type: Idempotency
   url: conventions/northern-powergrid-conventions.yml
 - group: design
@@ -133,7 +196,7 @@ common:
   type: Lifecycle
   url: lifecycle/northern-powergrid-lifecycle.yml
 - group: operate
-  title: ''
+  title: Versioning and deprecation policy (ODS-Explore-API-Deprecation header)
   type: Deprecation
   url: https://help.huwise.com/apis/ods-explore-v2/#section/Versioning
 - group: operate
@@ -158,7 +221,7 @@ common:
   url: examples/northern-powergrid-examples.yml
 - group: start
   href: https://artifacts.apis.io/northern-powergrid/sandbox/northern-powergrid-sandbox.yml
-  title: ''
+  title: Interactive API console and public example portal
   type: Sandbox
   url: sandbox/northern-powergrid-sandbox.yml
 - group: build
@@ -168,7 +231,7 @@ common:
   url: packages/northern-powergrid-packages.yml
 - group: build
   href: https://artifacts.apis.io/northern-powergrid/packages/northern-powergrid-packages.yml
-  title: ''
+  title: '@opendatasoft/api-client — platform client for the Explore API v2.1'
   type: SDKs
   url: packages/northern-powergrid-packages.yml
 - group: design
@@ -178,7 +241,7 @@ common:
   url: components/northern-powergrid-components.yml
 - group: agent
   href: https://artifacts.apis.io/northern-powergrid/mcp/northern-powergrid-mcp.yml
-  title: ''
+  title: Candidate MCP tool set derived from the OpenAPI (no server published)
   type: X-MCPServerCandidate
   url: mcp/northern-powergrid-mcp.yml
 - group: build
@@ -212,7 +275,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/northern-powergrid-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: security.txt (RFC 9116) on the open data portal host
   type: Security
   url: https://northernpowergrid.opendatasoft.com/.well-known/security.txt
 - group: docs
@@ -236,7 +299,7 @@ common:
   type: Login
   url: https://northernpowergrid.opendatasoft.com/account/login/
 - group: operate
-  title: ''
+  title: Open data portal Data Roadmap
   type: Roadmap
   url: https://northernpowergrid.opendatasoft.com/explore/dataset/data-roadmap/information/
 - group: commercial
@@ -300,14 +363,14 @@ modified: '2026-07-27'
 name: Northern Powergrid
 nav: Providers
 network: true
-overview: 'Northern Powergrid publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Dataset API, and 1 more. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Grid.
+overview: 'Northern Powergrid publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Catalog API, Dataset API, and 1 more. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Grid.
 
 
   The Northern Powergrid catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Northern Powergrid''s developer surface includes authentication, changelog, code examples, sandbox, API reference, getting-started guide, support, and 41 more developer resources.'
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Northern Powergrid Rate Limits
@@ -332,22 +395,33 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 57.9
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.39
+      facet: regulatory
+      mean: 13.2
+      score: 35.8
+      weight: 0.15
+    base: 52.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.97
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 59.9
-    developer_ergonomics: 70.8
+    contract_quality: 66.7
+    developer_ergonomics: 69.2
     discoverability: 66.1
-    operational_transparency: 63.2
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -356,7 +430,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 56.5
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,9 +446,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 45.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -398,10 +472,13 @@ skill_count: 3
 skills:
 - name: Bulk export Northern Powergrid datasets and federate the catalogue
   slug: northern-powergrid-bulk-export-and-federate
+  url: https://artifacts.apis.io/northern-powergrid/skills/northern-powergrid-bulk-export-and-federate.md
 - name: Discover and query the Northern Powergrid open data catalogue
   slug: northern-powergrid-discover-and-query-datasets
+  url: https://artifacts.apis.io/northern-powergrid/skills/northern-powergrid-discover-and-query-datasets.md
 - name: Track live power cuts on the Northern Powergrid network
   slug: northern-powergrid-track-live-power-cuts
+  url: https://artifacts.apis.io/northern-powergrid/skills/northern-powergrid-track-live-power-cuts.md
 slug: northern-powergrid
 tags:
 - Energy

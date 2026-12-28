@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -135,6 +147,31 @@ common:
   title: ''
   type: Login
   url: https://www.bugscreen.app/login
+- group: commercial
+  href: https://artifacts.apis.io/bugscreen-app/terms/bugscreen-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bugscreen-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bugscreen-app/privacy/bugscreen-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bugscreen-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bugscreen-app/eligibility/bugscreen-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bugscreen-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bugscreen-app/ai-preferences/bugscreen-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bugscreen-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bugscreen-app/data-license/bugscreen-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bugscreen-app-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: Documentation pages exist but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found.
@@ -154,29 +191,42 @@ network: true
 overview: 'BugScreen is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Bug Reporting, QA, Mobile, SDK, and Integration.
 
 
-  BugScreen''s developer surface includes support, changelog, authentication, engineering blog, getting-started guide, documentation, pricing, and 14 more developer resources.'
+  BugScreen''s developer surface includes support, changelog, authentication, engineering blog, getting-started guide, documentation, pricing, and 19 more developer resources.'
 plans:
-- name: Bugscreen App Plans Pricing
+- name: BugScreen Plans Pricing
   plan_count: 4
   slug: bugscreen-app-plans-pricing
 random_paper: 4
 score:
-  band: emerging
-  composite: 23.4
+  band: thin
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.2
+      weight: 0.15
+    base: 32.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.03
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 33.3
-    discoverability: 48.2
-    operational_transparency: 7.9
+    developer_ergonomics: 46.5
+    discoverability: 55.4
+    operational_transparency: 14.3
+  previous_composite: 32.0
   provenance:
     mcp: unknown
   regulatory:
@@ -184,20 +234,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Bugscreen App Authentication
+  name: BugScreen Authentication
   slug: bugscreen-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bugscreen App Domain Security
+  name: BugScreen Domain Security
   slug: bugscreen-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bugscreen-app

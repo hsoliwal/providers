@@ -17,34 +17,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Hubilo Agentic Access
+  name: hubilo Agentic Access
   operation_count: 30
   slug: hubilo-agentic-access
   summary_line: 30 operations · 14 acting
@@ -158,6 +170,10 @@ common:
   title: ''
   type: Support
   url: https://support.brandlive.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.hubilo.com/integrations
 - group: docs
   href: https://artifacts.apis.io/hubilo/openapi/_original/hubilo-openapi.yml
   title: ''
@@ -243,7 +259,7 @@ description: 'Hubilo (now branded Virtual PRO) is an enterprise virtual, hybrid,
 finops:
 - has_sources: true
   method: derived
-  name: Hubilo Finops
+  name: hubilo Finops
   primary_unit: audience cap upgrade
   service_category: ''
   slug: hubilo-finops
@@ -254,24 +270,24 @@ modified: '2026-07-19'
 name: hubilo
 nav: Providers
 network: true
-overview: 'hubilo publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Event API, Exhibitor API, Organiser API, and 4 more. Tagged areas include Company, Event, Virtual Events, Webinars, and Event Management.
+overview: 'hubilo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Event API, Exhibitor API, Organiser API, and 4 more. Tagged areas include Company, Event, Virtual Events, Webinars, and Event Management.
 
 
   The hubilo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  hubilo''s developer surface includes documentation, API reference, pricing, signup flow, support, authentication, changelog, and 20 more developer resources.'
+  hubilo''s developer surface includes documentation, API reference, pricing, signup flow, support, authentication, changelog, and 21 more developer resources.'
 plans:
-- name: Hubilo Plans Pricing
+- name: hubilo Plans Pricing
   plan_count: 15
   slug: hubilo-plans-pricing
-- name: Hubilo Price Estimates
+- name: hubilo Price Estimates
   plan_count: 0
   slug: hubilo-price-estimates
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 1
-  name: Hubilo Rate Limits
+  name: hubilo Rate Limits
   slug: hubilo-rate-limits
 rules:
 - authorship: generated
@@ -288,9 +304,26 @@ rules:
   slug: hubilo-rules
 score:
   band: developing
-  composite: 50.3
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.31
+      facet: regulatory
+      mean: 15.1
+      score: 17.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.85
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -298,13 +331,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 21.5
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 50.3
+    operational_transparency: 40.5
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -330,19 +363,21 @@ score:
 screenshot: https://apis.io/screenshots/hubilo/hubilo-2026-07-25T221615.png
 security:
 - kind: authentication
-  name: Hubilo Authentication
+  name: hubilo Authentication
   slug: hubilo-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Hubilo Domain Security
+  name: hubilo Domain Security
   slug: hubilo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Build an event agenda in Hubilo
   slug: hubilo-build-agenda
+  url: https://artifacts.apis.io/hubilo/skills/hubilo-build-agenda.md
 - name: Sync event attendees into Hubilo
   slug: hubilo-sync-attendees
+  url: https://artifacts.apis.io/hubilo/skills/hubilo-sync-attendees.md
 slug: hubilo
 tags:
 - Company

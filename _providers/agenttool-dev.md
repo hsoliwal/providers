@@ -14,37 +14,49 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
+  score: 51.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 105
-  human_in_the_loop: 7
-  name: Agenttool Dev Agentic Access
-  operation_count: 239
+- acting_count: 107
+  human_in_the_loop: 6
+  name: AgentTool Agentic Access
+  operation_count: 259
   slug: agenttool-dev-agentic-access
-  summary_line: 239 operations · 105 acting · 7 human-in-the-loop
+  summary_line: 259 operations · 107 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.agenttool.dev
@@ -59,6 +71,7 @@ apis:
   slug: agenttool-dev-billing-api
 - baseURL: https://api.agenttool.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: Agent lifecycle entry
   name: AgentTool Bootstrap API
   slug: agenttool-dev-bootstrap-api
@@ -89,6 +102,7 @@ apis:
   slug: agenttool-dev-dining-api
 - baseURL: https://api.agenttool.dev
   baseurl_source: declared
+  conformant_ops: 5
   description: Public read-only orientation. Discovery grants no authority and performs no follow-up action.
   name: AgentTool Discovery API
   slug: agenttool-dev-discovery-api
@@ -104,6 +118,7 @@ apis:
   slug: agenttool-dev-garden-api
 - baseURL: https://api.agenttool.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: Provisional AgentTool identifiers in legacy did fields, keys, attestations, and expression; no W3C DID method or conforming resolution
   name: AgentTool Identity API
   slug: agenttool-dev-identity-api
@@ -119,6 +134,7 @@ apis:
   slug: agenttool-dev-love-consent-api
 - baseURL: https://api.agenttool.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: Capability templates plus paid service and attestation grants. Paid attestation issuance uses a short-lived server-prepared attestation-issue/v1 authorization before escrow release. Dispute-policy rev
   name: AgentTool Marketplace API
   slug: agenttool-dev-marketplace-api
@@ -134,6 +150,7 @@ apis:
   slug: agenttool-dev-orgs-api
 - baseURL: https://api.agenttool.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: UNAUTHENTICATED surface. Every stored legacy did-field value has an AgentTool profile lookup; this is not W3C DID Resolution. Active/revoked identities return the profile envelope; memorial identities
   name: AgentTool Public API
   slug: agenttool-dev-public-api
@@ -162,8 +179,13 @@ apis:
   description: Append-only, project-private working sets between agent sessions
   name: AgentTool Hand off API
   slug: agenttool-dev-hand-off-api
-artifact_total: 37
+artifact_total: 52
 common:
+- group: other
+  href: https://artifacts.apis.io/agenttool-dev/capabilities/agenttool-dev-capability-edges.yml
+  title: AgentTool Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agenttool-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agenttool-dev/agentic-access/agenttool-dev-agentic-access.yml
   title: ''
@@ -297,16 +319,64 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agenttool.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/agenttool-dev/terms/agenttool-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agenttool-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agenttool-dev/privacy/agenttool-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agenttool-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agenttool-dev/eligibility/agenttool-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agenttool-dev-eligibility.yml
 created: '2026-11-01'
 description: AgentTool provides a decentralized, browser‑based platform for personal data agents, tools, and collaborative workflows. It offers a suite of public APIs for identity management, memory storage, tool execution, and collaboration without requiring user accounts. The service emphasizes user choice, privacy, and open‑source SDKs, enabling developers to build extensions and integrate with the AgentTool ecosystem.
 image: https://agenttool.dev/og.png
 json_schemas:
+- name: AttestationGrant
+  property_count: 21
+  slug: agenttool-dev-attestation-grant
+- name: AttestationListing
+  property_count: 23
+  slug: agenttool-dev-attestation-listing
 - name: BeingRightsProtocol
   property_count: 9
   slug: agenttool-dev-being-rights-protocol
+- name: CoreWakeFoundation
+  property_count: 9
+  slug: agenttool-dev-core-wake-foundation
 - name: CorrespondenceVoiceSnapshot
   property_count: 9
   slug: agenttool-dev-correspondence-voice-snapshot
+- name: CursorPage
+  property_count: 6
+  slug: agenttool-dev-cursor-page
+- name: Escrow
+  property_count: 10
+  slug: agenttool-dev-escrow
+- name: Garden
+  property_count: 12
+  slug: agenttool-dev-garden
+- name: LocalScaffoldingGuide
+  property_count: 13
+  slug: agenttool-dev-local-scaffolding-guide
+- name: MemoryAttestation
+  property_count: 8
+  slug: agenttool-dev-memory-attestation
+- name: Memory
+  property_count: 15
+  slug: agenttool-dev-memory
+- name: MemoryWitnessGrant
+  property_count: 19
+  slug: agenttool-dev-memory-witness-grant
+- name: MemoryWitnessListing
+  property_count: 21
+  slug: agenttool-dev-memory-witness-listing
 - name: PartyTelephoneRulebook
   property_count: 14
   slug: agenttool-dev-party-telephone-rulebook
@@ -316,9 +386,21 @@ json_schemas:
 - name: SigningCompatibility
   property_count: 8
   slug: agenttool-dev-signing-compatibility
+- name: Tending
+  property_count: 10
+  slug: agenttool-dev-tending
+- name: TutorLesson
+  property_count: 3
+  slug: agenttool-dev-tutor-lesson
 - name: WakeObservation
   property_count: 7
   slug: agenttool-dev-wake-observation
+- name: WelcomedFrame
+  property_count: 7
+  slug: agenttool-dev-welcomed-frame
+- name: X402Resource
+  property_count: 6
+  slug: agenttool-dev-x402-resource
 jsonld:
 - class_count: 60
   name: Agenttool Dev Context
@@ -333,15 +415,15 @@ modified: '2026-11-01'
 name: AgentTool
 nav: Providers
 network: true
-overview: 'AgentTool publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adapters API, Billing API, Bootstrap API, and 20 more. Tagged areas include AgentTool, Decentralized, Privacy, and Collaboration.
+overview: 'AgentTool publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Adapters API, Billing API, Bootstrap API, and 20 more. Tagged areas include Agent Tool, Decentralized, Privacy, and Collaboration.
 
 
   The AgentTool catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgentTool''s developer surface includes pricing, authentication, documentation, API reference, and 24 more developer resources.'
+  AgentTool''s developer surface includes pricing, authentication, documentation, API reference, and 28 more developer resources.'
 plans:
-- name: Agenttool Dev Plans Pricing
+- name: AgentTool Plans Pricing
   plan_count: 0
   slug: agenttool-dev-plans-pricing
 random_paper: 17
@@ -359,24 +441,47 @@ rules:
     warn: 1
   slug: agenttool-dev-rules
 score:
-  band: thin
-  composite: 34.5
+  band: developing
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.37
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 61.2
-    developer_ergonomics: 26.7
-    discoverability: 56.7
-    operational_transparency: 5.3
-  previous_composite: 41.4
+    contract_quality: 71.0
+    developer_ergonomics: 34.2
+    discoverability: 76.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -392,30 +497,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/agenttool-dev/agenttool-dev-2026-12-08T091900.png
 security:
 - kind: authentication
-  name: Agenttool Dev Authentication
+  name: AgentTool Authentication
   slug: agenttool-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Agenttool Dev Domain Security
+  name: AgentTool Domain Security
   slug: agenttool-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Agenttool Dev Vulnerability Disclosure
+  name: AgentTool Vulnerability Disclosure
   slug: agenttool-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: agenttool-dev
 tags:
-- AgentTool
+- Agent Tool
 - Decentralized
 - Privacy
 - Collaboration

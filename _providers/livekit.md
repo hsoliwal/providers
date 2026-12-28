@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: half
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: Server-side Twirp API for managing rooms, participants, tracks, mute/unmute, and metadata.
@@ -132,12 +144,39 @@ common:
   title: ''
   type: Blog
   url: https://livekit.io/blog
+- group: commercial
+  href: https://artifacts.apis.io/livekit/terms/livekit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/livekit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/livekit/compliance/livekit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/livekit-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/livekit/data-license/livekit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/livekit-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/livekit/agent-skills
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://livekit.io/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://livekit.io/.well-known/skills/index.json
 created: '2026-05-08'
 description: LiveKit is an open-source WebRTC platform with a managed Cloud offering. APIs cover Rooms, Participants, Tracks, Egress (recording, RTMP), Ingress (RTMP/SRT), SIP (telephony), and Agents (LLM voice agents). The server APIs use Twirp (HTTP+Protobuf); SDKs are available for major languages and frameworks. Authentication via JWT room tokens.
 finops:
 - has_sources: true
   method: generated
-  name: Livekit Finops
+  name: LiveKit Finops
   primary_unit: ''
   service_category: Realtime Infrastructure
   slug: livekit-finops
@@ -158,15 +197,15 @@ overview: 'LiveKit is listed with 6 APIs on the [APIs.io](https://apis.io/) netw
   The LiveKit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LiveKit''s developer surface includes developer portal, documentation, pricing, GitHub presence, engineering blog, and 10 more developer resources.'
+  LiveKit''s developer surface includes developer portal, documentation, pricing, GitHub presence, engineering blog, and 16 more developer resources.'
 plans:
-- name: Livekit Plans Pricing
+- name: LiveKit Plans Pricing
   plan_count: 4
   slug: livekit-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 3
-  name: Livekit Rate Limits
+  name: LiveKit Rate Limits
   slug: livekit-rate-limits
 rules:
 - authorship: generated
@@ -183,23 +222,34 @@ rules:
   slug: livekit-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 35.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.78
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 13.6
     contract_quality: 43.8
-    developer_ergonomics: 21.4
+    developer_ergonomics: 27.2
     discoverability: 80.0
-    operational_transparency: 23.7
-  previous_composite: 31.5
+    operational_transparency: 21.4
+  previous_composite: 35.8
   provenance:
     mcp: first-party
   regulatory:
@@ -207,9 +257,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -218,17 +268,17 @@ score:
 screenshot: https://apis.io/screenshots/livekit/livekit-2026-06-20T184644.png
 security:
 - kind: domain-security
-  name: Livekit Domain Security
+  name: LiveKit Domain Security
   slug: livekit-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Livekit Vulnerability Disclosure
+  name: LiveKit Vulnerability Disclosure
   slug: livekit-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Livekit Trust Center
+  name: LiveKit Trust Center
   slug: livekit-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27018, PCI DSS, HIPAA, GDPR
+  summary_line: SOC 2, ISO 27018, HIPAA, GDPR
 slug: livekit
 tags:
 - Real-Time

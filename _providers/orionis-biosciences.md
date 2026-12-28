@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.9
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -52,6 +64,11 @@ apis:
   slug: orionisbio-com-website-wordpress-rest
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/orionis-biosciences/capabilities/orionis-biosciences-capability-edges.yml
+  title: Orionis Biosciences Business Capability Map
+  type: CapabilityMap
+  url: capabilities/orionis-biosciences-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/orionis-biosciences/mcp/orionis-biosciences-mcp.yml
   title: ''
@@ -182,6 +199,21 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/orionis-biosciences-problem-types.yml
+- group: commercial
+  href: https://artifacts.apis.io/orionis-biosciences/terms/orionis-biosciences-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/orionis-biosciences-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/orionis-biosciences/eligibility/orionis-biosciences-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/orionis-biosciences-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/orionis-biosciences/data-license/orionis-biosciences-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/orionis-biosciences-data-license.yml
 created: '2026-08-04'
 description: Orionis Biosciences is a privately held biotechnology company headquartered at 950 Winter Street in Waltham, Massachusetts, with a research site in Ghent, Belgium, co-founded by Niko Kley and Jan Tavernier. It develops precision medicines across three modalities — small molecule molecular glues built on its Allo-Glue platform, conditional and cis-targeted cytokines built on its A-Kine platform, and multi-specific cell engagers built on its MCE platform — combining disease biology, immunology, chemistry, protein engineering, computational science and machine learning at genome scale. Its lead A-Kine program ORB-011, an attenuated cis-targeted interferon immunotherapy, has entered Phase 1. Orionis has run multi-year molecular-glue discovery collaborations with Genentech (2023, and a 2025 expansion with $105M upfront and more than $2B in potential milestones) and Novartis (from 2020, expanded in 2026 with $40M upfront and up to $1.4B in milestones). Orionis Biosciences publishes
   no developer program, no product API and no OpenAPI of its own; the only machine-readable surface on orionisbio.com is the WordPress REST API (wp/v2) that serves the company newsroom, corporate and platform pages, leadership and scientific-team profiles and the media library as anonymously readable JSON, alongside a WordPress Abilities API (wp-abilities/v1) registry that is present but authentication-gated.
@@ -194,27 +226,38 @@ network: true
 overview: 'Orionis Biosciences publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Life Sciences, Drug Discovery, and Pharmaceuticals.
 
 
-  Orionis Biosciences'' developer surface includes engineering blog, product news, support, authentication, and 25 more developer resources.'
-random_paper: 7
+  Orionis Biosciences'' developer surface includes engineering blog, product news, support, authentication, and 29 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 17.1
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 12.1
+      score: 15.1
+      weight: 0.15
+    base: 17.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.42
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
+    contract_quality: 2.0
+    developer_ergonomics: 29.7
     discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 18.1
+  previous_composite: 18.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -230,9 +273,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -252,10 +295,13 @@ skill_count: 3
 skills:
 - name: Retrieve Orionis Biosciences leadership profiles and platform pages
   slug: orionis-biosciences-leadership-and-platforms
+  url: https://artifacts.apis.io/orionis-biosciences/skills/orionis-biosciences-leadership-and-platforms.md
 - name: Read the Orionis Biosciences newsroom
   slug: orionis-biosciences-read-newsroom
+  url: https://artifacts.apis.io/orionis-biosciences/skills/orionis-biosciences-read-newsroom.md
 - name: Search Orionis Biosciences site content
   slug: orionis-biosciences-search-site-content
+  url: https://artifacts.apis.io/orionis-biosciences/skills/orionis-biosciences-search-site-content.md
 slug: orionis-biosciences
 tags:
 - Company

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -62,7 +74,7 @@ apis:
   description: Anonymous user creation, email-code login, token refresh, and avatar access tokens used by the Ready Player Me Avatar Creator and SDKs. Authentication runs through each application's per-studio subdom
   name: Ready Player Me Auth API
   slug: ready-player-me-auth-api
-artifact_total: 19
+artifact_total: 26
 collections:
 - collection_type: open
   name: Ready Player Me Assets API
@@ -78,6 +90,31 @@ common:
   title: ''
   type: Website
   url: https://readyplayer.me
+- group: design
+  href: https://artifacts.apis.io/ready-player-me/rules/ready-player-me-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ready-player-me-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ready-player-me/rules/ready-player-me-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ready-player-me-jsonschema-spectral-rules.yml
+- group: operate
+  href: https://artifacts.apis.io/ready-player-me/lifecycle/ready-player-me-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/ready-player-me-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/ready-player-me/hosts/ready-player-me-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ready-player-me-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ready-player-me/integrations/ready-player-me-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ready-player-me-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ready-player-me/agentic-access/ready-player-me-agentic-access.yml
   title: ''
@@ -89,63 +126,63 @@ common:
   type: Authentication
   url: authentication/ready-player-me-authentication.yml
 - group: build
-  title: ''
+  title: Ready Player Me GitHub
   type: GitHubOrganization
   url: https://github.com/readyplayerme
 - group: company
-  title: ''
+  title: Ready Player Me LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/ready-player-me/
 - group: company
-  title: ''
+  title: Ready Player Me Twitter
   type: Twitter
   url: https://twitter.com/readyplayerme
 - group: learn
-  title: ''
+  title: Ready Player Me YouTube
   type: YouTube
   url: https://www.youtube.com/@readyplayerme
 - group: operate
-  title: ''
+  title: Ready Player Me Discord
   type: Discord
   url: https://discord.com/invite/readyplayerme
 - group: operate
-  title: ''
+  title: Ready Player Me Support
   type: Support
   url: mailto:support@readyplayer.me
 - group: build
-  title: ''
+  title: Unity SDK Core
   type: SDKs
   url: https://github.com/readyplayerme/rpm-unity-sdk-core
 - group: build
-  title: ''
+  title: Unreal SDK
   type: SDKs
   url: https://github.com/readyplayerme/rpm-unreal-sdk
 - group: build
-  title: ''
+  title: Visage Web SDK
   type: SDKs
   url: https://github.com/readyplayerme/visage
 - group: build
-  title: ''
+  title: React Avatar Creator
   type: SDKs
   url: https://github.com/readyplayerme/rpm-react-avatar-creator
 - group: build
-  title: ''
+  title: iOS Swift Example
   type: SDKs
   url: https://github.com/readyplayerme/Example-iOS-Swift
 - group: build
-  title: ''
+  title: Android Kotlin Example
   type: SDKs
   url: https://github.com/readyplayerme/Example-Android-Kotlin
 - group: build
-  title: ''
+  title: React Native Example
   type: SDKs
   url: https://github.com/readyplayerme/Example-React-Native
 - group: docs
-  title: ''
+  title: Content Validation Schemas
   type: JSONSchema
   url: https://github.com/readyplayerme/content-validation-schemas
 - group: build
-  title: ''
+  title: Animation Library
   type: Tools
   url: https://github.com/readyplayerme/animation-library
 - group: commercial
@@ -175,58 +212,52 @@ common:
   url: json-ld/ready-player-me-context.jsonld
 - group: build
   href: https://artifacts.apis.io/ready-player-me/packages/ready-player-me-packages.yml
-  title: ''
+  title: Ready Player Me Packages + SDK currency
   type: Packages
   url: packages/ready-player-me-packages.yml
 - group: build
   href: https://artifacts.apis.io/ready-player-me/packages/ready-player-me-packages.yml
-  title: ''
+  title: Ready Player Me SDK inventory
   type: SDKs
   url: packages/ready-player-me-packages.yml
 - group: design
   href: https://artifacts.apis.io/ready-player-me/components/ready-player-me-components.yml
-  title: ''
+  title: Embeddable Avatar Creator + web renderer
   type: Components
   url: components/ready-player-me-components.yml
 - group: design
   href: https://artifacts.apis.io/ready-player-me/lifecycle/ready-player-me-lifecycle.yml
-  title: ''
+  title: Platform retirement, acquisition + versioning
   type: Lifecycle
   url: lifecycle/ready-player-me-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/ready-player-me/conventions/ready-player-me-conventions.yml
-  title: ''
+  title: Runtime semantics + reversibility
   type: Conventions
   url: conventions/ready-player-me-conventions.yml
 - group: design
   href: https://artifacts.apis.io/ready-player-me/data-model/ready-player-me-data-model.yml
-  title: ''
+  title: Entity graph
   type: DataModel
   url: data-model/ready-player-me-data-model.yml
 - group: design
   href: https://artifacts.apis.io/ready-player-me/conformance/ready-player-me-conformance.yml
-  title: ''
+  title: Generated llms.txt
   type: Conformance
   url: conformance/ready-player-me-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/ready-player-me/llms/ready-player-me-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/ready-player-me-llms.txt
 coverage:
-  checked: '2026-08-26'
-  detail: Netflix acquired Ready Player Me in December 2025 and shut the public platform down on 2026-01-31; the retirement is now complete at the DNS layer, so readyplayer.me, api.readyplayer.me, docs.readyplayer.me and studio.readyplayer.me all fail to resolve and there is no first-party surface left to read.
+  checked: '2026-12-12'
+  detail: Ready Player Me shut down its avatar platform and developer services after Netflix acquired the company; readyplayer.me, docs.readyplayer.me and api.readyplayer.me no longer resolve in DNS.
   evidence:
-  - status: 0
+  - note: DNS does not resolve
+    status: 0
+    url: https://readyplayer.me
+  - note: DNS does not resolve
+    status: 0
+    url: https://docs.readyplayer.me
+  - note: DNS does not resolve
+    status: 0
     url: https://api.readyplayer.me/openapi.json
-  - status: 0
-    url: https://docs.readyplayer.me/
-  - status: 0
-    url: https://readyplayer.me/developers
-  - status: 0
-    url: https://api.readyplayer.me/.well-known/agent-card.json
-  - status: 200
-    url: https://api.github.com/orgs/readyplayerme
   reason: defunct
   state: none
 created: '2026-05-25'
@@ -249,12 +280,33 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ready-player-me.png
 json_schemas:
+- name: AssetList
+  property_count: 2
+  slug: ready-player-me-asset-list
 - name: Ready Player Me Asset
   property_count: 8
   slug: ready-player-me-asset
+- name: AuthTokens
+  property_count: 2
+  slug: ready-player-me-auth-tokens
+- name: AvatarCreateRequest
+  property_count: 1
+  slug: ready-player-me-avatar-create-request
 - name: Ready Player Me Avatar
   property_count: 8
   slug: ready-player-me-avatar
+- name: AvatarTemplate
+  property_count: 3
+  slug: ready-player-me-avatar-template
+- name: AvatarUpdateRequest
+  property_count: 1
+  slug: ready-player-me-avatar-update-request
+- name: ColorPalette
+  property_count: 1
+  slug: ready-player-me-color-palette
+- name: User
+  property_count: 4
+  slug: ready-player-me-user
 json_structures:
 - name: Ready Player Me Avatar Structure
   property_count: 0
@@ -275,12 +327,12 @@ overview: 'Ready Player Me is listed with 3 APIs on the [APIs.io](https://apis.i
   The Ready Player Me catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ready Player Me''s developer surface includes authentication, YouTube channel, support, tooling, and 27 more developer resources.'
+  Ready Player Me''s developer surface includes authentication, YouTube channel, support, tooling, and 31 more developer resources.'
 plans:
 - name: Ready Player Me Plans Pricing
   plan_count: 3
   slug: ready-player-me-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Ready Player Me Rate Limits
@@ -313,10 +365,10 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 60.0
+    artifact_dirs: 33
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
@@ -337,14 +389,15 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -12,40 +12,52 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 208
+- acting_count: 209
   human_in_the_loop: 1
-  name: Amcs Group Agentic Access
-  operation_count: 741
+  name: AMCS Group Agentic Access
+  operation_count: 744
   slug: amcs-group-agentic-access
-  summary_line: 741 operations · 208 acting · 1 human-in-the-loop
+  summary_line: 744 operations · 209 acting · 1 human-in-the-loop
 api_count: 7
 apis:
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
@@ -155,11 +167,6 @@ apis:
   slug: amcs-group-appliedcost-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
-  description: The AreaOfOrigin API from AMCS Group — 3 operation(s) for areaoforigin.
-  name: AMCS Group AreaOfOrigin API
-  slug: amcs-group-areaoforigin-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
   description: The Asset API from AMCS Group — 1 operation(s) for asset.
   name: AMCS Group Asset API
   slug: amcs-group-asset-api
@@ -168,16 +175,6 @@ apis:
   description: The AssignedUdfs API from AMCS Group — 5 operation(s) for assignedudfs.
   name: AMCS Group AssignedUdfs API
   slug: amcs-group-assignedudfs-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
-  description: The Auth API from AMCS Group — 2 operation(s) for auth.
-  name: AMCS Group Auth API
-  slug: amcs-group-auth-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
-  description: The Authentication API from AMCS Group — 3 operation(s) for authentication.
-  name: AMCS Group Authentication API
-  slug: amcs-group-authentication-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The AuthStatus API from AMCS Group — 1 operation(s) for authstatus.
@@ -605,11 +602,6 @@ apis:
   slug: amcs-group-invoicefrequency-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
-  description: The Job API from AMCS Group — 8 operation(s) for job.
-  name: AMCS Group Job API
-  slug: amcs-group-job-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
   description: The JobCancel API from AMCS Group — 5 operation(s) for jobcancel.
   name: AMCS Group JobCancel API
   slug: amcs-group-jobcancel-api
@@ -783,11 +775,6 @@ apis:
   description: The OrderCombinationGrouping API from AMCS Group — 3 operation(s) for ordercombinationgrouping.
   name: AMCS Group OrderCombinationGrouping API
   slug: amcs-group-ordercombinationgrouping-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
-  description: The Outlet API from AMCS Group — 5 operation(s) for outlet.
-  name: AMCS Group Outlet API
-  slug: amcs-group-outlet-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The OutletType API from AMCS Group — 2 operation(s) for outlettype.
@@ -1130,11 +1117,6 @@ apis:
   slug: amcs-group-udfworkflowactivity-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
-  description: The User API from AMCS Group — 3 operation(s) for user.
-  name: AMCS Group User API
-  slug: amcs-group-user-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
   description: The UserPreference API from AMCS Group — 1 operation(s) for userpreference.
   name: AMCS Group UserPreference API
   slug: amcs-group-userpreference-api
@@ -1200,11 +1182,6 @@ apis:
   slug: amcs-group-weighing-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
-  description: The WeighingType API from AMCS Group — 4 operation(s) for weighingtype.
-  name: AMCS Group WeighingType API
-  slug: amcs-group-weighingtype-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
   description: The WeightBlob API from AMCS Group — 1 operation(s) for weightblob.
   name: AMCS Group WeightBlob API
   slug: amcs-group-weightblob-api
@@ -1268,11 +1245,26 @@ apis:
   description: The API Documentation API from AMCS Group — 1 operation(s) for api documentation.
   name: AMCS Group API Documentation API
   slug: amcs-group-api-documentation-api
+- baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The AreaOfOrigin API from AMCS Group — 3 operation(s) for areaoforigin.
+  name: AMCS Group Area Of Origin API
+  slug: amcs-group-areaoforigin-api
+- baseURL: https://eu1-pay-dev.amcsplatform.com/
+  baseurl_source: declared
+  description: The Auth API from AMCS Group — 2 operation(s) for auth.
+  name: AMCS Group Auth API
+  slug: amcs-group-auth-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The Auth - Token API from AMCS Group — 3 operation(s) for auth - token.
   name: AMCS Group Auth - Token API
   slug: amcs-group-auth-token-api
+- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The Authentication API from AMCS Group — 4 operation(s) for authentication.
+  name: AMCS Group Authentication API
+  slug: amcs-group-authentication-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The Check Balance API from AMCS Group — 1 operation(s) for check balance.
@@ -1293,6 +1285,11 @@ apis:
   description: The Customer Group API from AMCS Group — 2 operation(s) for customer group.
   name: AMCS Group Customer Group API
   slug: amcs-group-customer-group-api
+- baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The Job API from AMCS Group — 8 operation(s) for job.
+  name: AMCS Group Job API
+  slug: amcs-group-job-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The Job Log API from AMCS Group — 5 operation(s) for job log.
@@ -1308,6 +1305,11 @@ apis:
   description: The Master Account API from AMCS Group — 3 operation(s) for master account.
   name: AMCS Group Master Account API
   slug: amcs-group-master-account-api
+- baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The Outlet API from AMCS Group — 6 operation(s) for outlet.
+  name: AMCS Group Outlet API
+  slug: amcs-group-outlet-api
 - baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The Payment Term API from AMCS Group — 2 operation(s) for payment term.
@@ -1348,7 +1350,17 @@ apis:
   description: The Unit of Measure API from AMCS Group — 2 operation(s) for unit of measure.
   name: AMCS Group Unit of Measure API
   slug: amcs-group-unit-of-measure-api
-artifact_total: 526
+- baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The User API from AMCS Group — 3 operation(s) for user.
+  name: AMCS Group User API
+  slug: amcs-group-user-api
+- baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The WeighingType API from AMCS Group — 4 operation(s) for weighingtype.
+  name: AMCS Group Weighing Type API
+  slug: amcs-group-weighingtype-api
+artifact_total: 819
 collections:
 - collection_type: open
   name: Core AccessGroup API
@@ -2123,6 +2135,55 @@ collections:
   slug: open-amcs-group-zone-api
 common:
 - group: commercial
+  href: https://artifacts.apis.io/amcs-group/finops/amcs-group-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amcs-group-finops.yml
+- group: design
+  href: https://artifacts.apis.io/amcs-group/rules/amcs-group-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amcs-group-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amcs-group/json-ld/amcs-group-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amcs-group-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amcs-group/vocabulary/amcs-group-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amcs-group-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/amcs-group/lifecycle/amcs-group-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/amcs-group-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/amcs-group/well-known/amcs-group-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amcs-group-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amcs-group/hosts/amcs-group-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amcs-group-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amcs-group/integrations/amcs-group-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amcs-group-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amcs-group/vendors/amcs-group-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amcs-group-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.amcsgroup.com/resources/news/
+- group: commercial
   title: ''
   type: Pricing
   url: https://www.amcsgroup.com/solutions/fleet-maintenance/
@@ -2133,7 +2194,7 @@ common:
   url: plans/amcs-group-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amcs-group/capabilities/amcs-group-capability-edges.yml
-  title: ''
+  title: AMCS Group Business Capability Map
   type: CapabilityMap
   url: capabilities/amcs-group-capability-edges.yml
 - group: other
@@ -2144,7 +2205,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: http://www.amcsgroup.com/
+  url: https://www.amcsgroup.com/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -2260,34 +2321,931 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/amcs-group/terms/amcs-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amcs-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amcs-group/privacy/amcs-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amcs-group-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/amcs-group/data-license/amcs-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amcs-group-data-license.yml
 created: '2026-07-17'
 description: AMCS Group is an enterprise cloud software provider for the waste, recycling, resource and transport industries, headquartered in Ireland and backed by Insight Partners. Its flagship AMCS Platform exposes a REST API spanning Core, ERP Platform, Pay, Scale, TLV and Vision AI services, covering directory, accounting, transport, fleet, municipal and weighbridge operations. The API authenticates with a Personal Access Token exchanged for a session cookie, ships Swagger documentation, a hosted sandbox, a Node.js reference client, a Terraform provider, and an API Accelerator Program with pre-coded, MIT-licensed integration templates covering most of a typical integration project.
 finops:
 - has_sources: true
   method: derived
-  name: Amcs Group Finops
+  name: AMCS Group Finops
   primary_unit: ''
   service_category: ''
   slug: amcs-group-finops
   template: true
 image: https://raw.githubusercontent.com/amcsplatform/amcsrestapi/master/logo.png
+json_schemas:
+- name: AMCS.ApiService.Configuration.DynamicAppConfig.ApiConfigurationResponse
+  property_count: 1
+  slug: amcs-group-amcs-api-service-configuration-dynamic-app-config-api-configuration-response
+- name: AMCS.ApiService.Workflow.ApiWorkflowDefinitionDeleteResponse
+  property_count: 0
+  slug: amcs-group-amcs-api-service-workflow-api-workflow-definition-delete-response
+- name: AMCS.ApiService.Workflow.ApiWorkflowGetInstanceStateResponse
+  property_count: 3
+  slug: amcs-group-amcs-api-service-workflow-api-workflow-get-instance-state-response
+- name: AMCS.ApiService.Workflow.ApiWorkflowInstanceCancelResponse
+  property_count: 0
+  slug: amcs-group-amcs-api-service-workflow-api-workflow-instance-cancel-response
+- name: AMCS.ApiService.Workflow.ApiWorkflowInstanceDeleteResponse
+  property_count: 0
+  slug: amcs-group-amcs-api-service-workflow-api-workflow-instance-delete-response
+- name: AMCS.ApiService.Workflow.ApiWorkflowSetInstanceStateResponse
+  property_count: 0
+  slug: amcs-group-amcs-api-service-workflow-api-workflow-set-instance-state-response
+- name: AMCS.Core.Entity.Api.SignalR.SignalRAddToGroupResponse
+  property_count: 0
+  slug: amcs-group-amcs-core-entity-api-signal-r-signal-radd-to-group-response
+- name: AMCS.IoT.Contamination.Api.Integrator.Asset.ApiAsset
+  property_count: 6
+  slug: amcs-group-amcs-io-t-contamination-api-integrator-asset-api-asset
+- name: AMCS.IoT.Contamination.Api.Integrator.CameraEvent.ApiCameraEvent
+  property_count: 14
+  slug: amcs-group-amcs-io-t-contamination-api-integrator-camera-event-api-camera-event
+- name: AMCS.IoT.Contamination.Api.Integrator.CustomerSite.ApiCustomerAddress
+  property_count: 15
+  slug: amcs-group-amcs-io-t-contamination-api-integrator-customer-site-api-customer-address
+- name: AMCS.MapBasedAlerting.Server.Api.Integrator.ApiGpsTrailExportService.ApiGpsTrailExportResponse
+  property_count: 2
+  slug: amcs-group-amcs-map-based-alerting-server-api-integrator-api-gps-trail-export-service-api-gps-trail-export-response
+- name: AMCSAptPayGetIdentityResponse
+  property_count: 3
+  slug: amcs-group-amcsapt-pay-get-identity-response
+- name: AMCSAptPayGetTranStatusResponse
+  property_count: 3
+  slug: amcs-group-amcsapt-pay-get-tran-status-response
+- name: AMCSPayCheckAccountRequest
+  property_count: 6
+  slug: amcs-group-amcspay-check-account-request
+- name: AMCSPayCheckAccountResponse
+  property_count: 3
+  slug: amcs-group-amcspay-check-account-response
+- name: AMCSPayDeleteProfileRequest
+  property_count: 8
+  slug: amcs-group-amcspay-delete-profile-request
+- name: AMCSPayDeleteProfileResponse
+  property_count: 8
+  slug: amcs-group-amcspay-delete-profile-response
+- name: AMCSPayDisbursementAddSupplierRequest
+  property_count: 2
+  slug: amcs-group-amcspay-disbursement-add-supplier-request
+- name: AMCSPayDisbursementGetSupplierRequest
+  property_count: 2
+  slug: amcs-group-amcspay-disbursement-get-supplier-request
+- name: AMCSPayPollGetAllPaymentResponse
+  property_count: 24
+  slug: amcs-group-amcspay-poll-get-all-payment-response
+- name: AMCSPayPollPaymentResponse
+  property_count: 17
+  slug: amcs-group-amcspay-poll-payment-response
+- name: AMCSPayVaultRequest
+  property_count: 11
+  slug: amcs-group-amcspay-vault-request
+- name: AMCSPayVaultResponse
+  property_count: 10
+  slug: amcs-group-amcspay-vault-response
+- name: ApiAssetResource
+  property_count: 13
+  slug: amcs-group-api-asset-resource
+- name: ApiCameraEventResource
+  property_count: 9
+  slug: amcs-group-api-camera-event-resource
+- name: ApiCustomerAddressResource
+  property_count: 18
+  slug: amcs-group-api-customer-address-resource
+- name: ApiIntegratorAccessPassesHistoryResource
+  property_count: 2
+  slug: amcs-group-api-integrator-access-passes-history-resource
+- name: ApiIntegratorAccountCustomerResource
+  property_count: 54
+  slug: amcs-group-api-integrator-account-customer-resource
+- name: ApiIntegratorAccountingPeriodInventoryBatchResource
+  property_count: 3
+  slug: amcs-group-api-integrator-accounting-period-inventory-batch-resource
+- name: ApiIntegratorAccountingPeriodLockResource
+  property_count: 7
+  slug: amcs-group-api-integrator-accounting-period-lock-resource
+- name: ApiIntegratorAppliedCostResource
+  property_count: 40
+  slug: amcs-group-api-integrator-applied-cost-resource
+- name: ApiIntegratorBulkyWasteJobResource
+  property_count: 9
+  slug: amcs-group-api-integrator-bulky-waste-job-resource
+- name: ApiIntegratorChargeResource
+  property_count: 25
+  slug: amcs-group-api-integrator-charge-resource
+- name: ApiIntegratorContactResource
+  property_count: 17
+  slug: amcs-group-api-integrator-contact-resource
+- name: ApiIntegratorContainerResource
+  property_count: 14
+  slug: amcs-group-api-integrator-container-resource
+- name: ApiIntegratorContractResource
+  property_count: 14
+  slug: amcs-group-api-integrator-contract-resource
+- name: ApiIntegratorCostAgreementResource
+  property_count: 22
+  slug: amcs-group-api-integrator-cost-agreement-resource
+- name: ApiIntegratorCustomerExternalDocumentResource
+  property_count: 7
+  slug: amcs-group-api-integrator-customer-external-document-resource
+- name: ApiIntegratorCustomerReportResource
+  property_count: 6
+  slug: amcs-group-api-integrator-customer-report-resource
+- name: ApiIntegratorCustomerResource
+  property_count: 24
+  slug: amcs-group-api-integrator-customer-resource
+- name: ApiIntegratorDeleteJobResource
+  property_count: 3
+  slug: amcs-group-api-integrator-delete-job-resource
+- name: ApiIntegratorDriverResource
+  property_count: 15
+  slug: amcs-group-api-integrator-driver-resource
+- name: ApiIntegratorExternalVehicleResource
+  property_count: 12
+  slug: amcs-group-api-integrator-external-vehicle-resource
+- name: ApiIntegratorGLBatchResource
+  property_count: 17
+  slug: amcs-group-api-integrator-glbatch-resource
+- name: ApiIntegratorGLExportResource
+  property_count: 3
+  slug: amcs-group-api-integrator-glexport-resource
+- name: ApiIntegratorGLJournalResource
+  property_count: 19
+  slug: amcs-group-api-integrator-gljournal-resource
+- name: ApiIntegratorHealthAndSafetyBlobHashesResource
+  property_count: 10
+  slug: amcs-group-api-integrator-health-and-safety-blob-hashes-resource
+- name: ApiIntegratorInventoryProductionShiftMaterialInResource
+  property_count: 10
+  slug: amcs-group-api-integrator-inventory-production-shift-material-in-resource
+- name: ApiIntegratorInventoryProductionShiftMaterialOutResource
+  property_count: 12
+  slug: amcs-group-api-integrator-inventory-production-shift-material-out-resource
+- name: ApiIntegratorInventoryProductionShiftResource
+  property_count: 13
+  slug: amcs-group-api-integrator-inventory-production-shift-resource
+- name: ApiIntegratorLiftEventResource
+  property_count: 57
+  slug: amcs-group-api-integrator-lift-event-resource
+- name: ApiIntegratorLocationResource
+  property_count: 10
+  slug: amcs-group-api-integrator-location-resource
+- name: ApiResourceChanges_ApiAllContaminationEventExternalResource_2
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-all-contamination-event-external-resource-2
+- name: ApiResourceChanges_ApiAllContaminationEventExternalResource
+  property_count: 5
+  slug: amcs-group-api-resource-changes-api-all-contamination-event-external-resource
+- name: ApiResourceChanges_ApiAllOverfilledContainerEventExternalResource_2
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-all-overfilled-container-event-external-resource-2
+- name: ApiResourceChanges_ApiAllOverfilledContainerEventExternalResource
+  property_count: 5
+  slug: amcs-group-api-resource-changes-api-all-overfilled-container-event-external-resource
+- name: ApiResourceChanges_ApiAssetResource
+  property_count: 5
+  slug: amcs-group-api-resource-changes-api-asset-resource
+- name: ApiResourceChanges_ApiAssignedUdfsResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-assigned-udfs-resource
+- name: ApiResourceChanges_ApiContaminationEventExternalResource_2
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-contamination-event-external-resource-2
+- name: ApiResourceChanges_ApiContaminationEventExternalResource
+  property_count: 5
+  slug: amcs-group-api-resource-changes-api-contamination-event-external-resource
+- name: ApiResourceChanges_ApiGlossaryBrowserResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-glossary-browser-resource
+- name: ApiResourceChanges_ApiGlossaryLanguageResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-glossary-language-resource
+- name: ApiResourceChanges_ApiGlossaryResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-glossary-resource
+- name: ApiResourceChanges_ApiIntegratorAccountCustomerResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-account-customer-resource
+- name: ApiResourceChanges_ApiIntegratorAccountingPeriodResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-accounting-period-resource
+- name: ApiResourceChanges_ApiIntegratorAppliedCostResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-applied-cost-resource
+- name: ApiResourceChanges_ApiIntegratorCommunicationResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-communication-resource
+- name: ApiResourceChanges_ApiIntegratorCompanyResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-company-resource
+- name: ApiResourceChanges_ApiIntegratorContactResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-contact-resource
+- name: ApiResourceChanges_ApiIntegratorContainerResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-container-resource
+- name: ApiResourceChanges_ApiIntegratorCostAgreementResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-cost-agreement-resource
+- name: ApiResourceChanges_ApiIntegratorCurrencyRateResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-currency-rate-resource
+- name: ApiResourceChanges_ApiIntegratorCurrencyResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-currency-resource
+- name: ApiResourceChanges_ApiIntegratorCustomerHomeCacheResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-customer-home-cache-resource
+- name: ApiResourceChanges_ApiIntegratorCustomerResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-customer-resource
+- name: ApiResourceChanges_ApiIntegratorGLBatchResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-glbatch-resource
+- name: ApiResourceChanges_ApiIntegratorGLJournalResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-gljournal-resource
+- name: ApiResourceChanges_ApiIntegratorInvoiceResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-invoice-resource
+- name: ApiResourceChanges_ApiIntegratorLiftEventResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-lift-event-resource
+- name: ApiResourceChanges_ApiIntegratorLocationResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-location-resource
+- name: ApiResourceChanges_ApiIntegratorLodgementResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-lodgement-resource
+- name: ApiResourceChanges_ApiIntegratorMaterialClassGroupResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-material-class-group-resource
+- name: ApiResourceChanges_ApiIntegratorMaterialClassResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-integrator-material-class-resource
+- name: ApiResourceChanges_ApiJobCancelResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-job-cancel-resource
+- name: ApiResourceChanges_ApiJobHandlerResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-job-handler-resource
+- name: ApiResourceChanges_ApiJobPostResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-job-post-resource
+- name: ApiResourceChanges_ApiLanguageLookupResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-language-lookup-resource
+- name: ApiResourceChanges_ApiLanguageResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-language-resource
+- name: ApiResourceChanges_ApiUdfBusinessObjectLookupResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-udf-business-object-lookup-resource
+- name: ApiResourceChanges_ApiUdfLocationDataResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-udf-location-data-resource
+- name: ApiResourceChanges_ApiUdfLocationDataSaveResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-udf-location-data-save-resource
+- name: ApiResourceChanges_ApiWorkflowDefinitionAndProviderResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-workflow-definition-and-provider-resource
+- name: ApiResourceChanges_ApiWorkflowDefinitionBrowserResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-workflow-definition-browser-resource
+- name: ApiResourceChanges_ApiWorkflowDefinitionResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-workflow-definition-resource
+- name: ApiResourceChanges_ApiWorkflowDefinitionScheduleResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-workflow-definition-schedule-resource
+- name: ApiResourceChanges_ApiWorkflowInstanceBrowserResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-workflow-instance-browser-resource
+- name: ApiResourceChanges_ApiWorkflowInstanceResource
+  property_count: 4
+  slug: amcs-group-api-resource-changes-api-workflow-instance-resource
+- name: ApiResourceErrors
+  property_count: 1
+  slug: amcs-group-api-resource-errors
+- name: ApiResourceId_2
+  property_count: 3
+  slug: amcs-group-api-resource-id-2
+- name: ApiResourceId
+  property_count: 3
+  slug: amcs-group-api-resource-id
+- name: ApiResourceResult_ApiAssignedUdfsResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-assigned-udfs-resource
+- name: ApiResourceResult_ApiGlossaryBrowserResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-glossary-browser-resource
+- name: ApiResourceResult_ApiGlossaryLanguageResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-glossary-language-resource
+- name: ApiResourceResult_ApiGlossaryResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-glossary-resource
+- name: ApiResourceResult_ApiJobCancelResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-job-cancel-resource
+- name: ApiResourceResult_ApiJobHandlerResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-job-handler-resource
+- name: ApiResourceResult_ApiJobPostResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-job-post-resource
+- name: ApiResourceResult_ApiLanguageLookupResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-language-lookup-resource
+- name: ApiResourceResult_ApiLanguageResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-language-resource
+- name: ApiResourceResult_ApiUdfBusinessObjectLookupResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-udf-business-object-lookup-resource
+- name: ApiResourceResult_ApiUdfLocationDataResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-udf-location-data-resource
+- name: ApiResourceResult_ApiUdfLocationDataSaveResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-udf-location-data-save-resource
+- name: ApiResourceResult_ApiWorkflowDefinitionAndProviderResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-workflow-definition-and-provider-resource
+- name: ApiResourceResult_ApiWorkflowDefinitionBrowserResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-workflow-definition-browser-resource
+- name: ApiResourceResult_ApiWorkflowDefinitionResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-workflow-definition-resource
+- name: ApiResourceResult_ApiWorkflowDefinitionScheduleResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-workflow-definition-schedule-resource
+- name: ApiResourceResult_ApiWorkflowInstanceBrowserResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-workflow-instance-browser-resource
+- name: ApiResourceResult_ApiWorkflowInstanceResource
+  property_count: 3
+  slug: amcs-group-api-resource-result-api-workflow-instance-resource
+- name: ApiResourceResultCollection_ApiAssignedUdfsResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-assigned-udfs-resource
+- name: ApiResourceResultCollection_ApiGlossaryBrowserResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-glossary-browser-resource
+- name: ApiResourceResultCollection_ApiGlossaryLanguageResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-glossary-language-resource
+- name: ApiResourceResultCollection_ApiGlossaryResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-glossary-resource
+- name: ApiResourceResultCollection_ApiIntegratorAccountCustomerResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-account-customer-resource
+- name: ApiResourceResultCollection_ApiIntegratorAccountingPeriodLockResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-accounting-period-lock-resource
+- name: ApiResourceResultCollection_ApiIntegratorAccountingPeriodResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-accounting-period-resource
+- name: ApiResourceResultCollection_ApiIntegratorActionResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-action-resource
+- name: ApiResourceResultCollection_ApiIntegratorActionTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-action-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorAppliedCostResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-applied-cost-resource
+- name: ApiResourceResultCollection_ApiIntegratorBusinessTypeOptionResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-business-type-option-resource
+- name: ApiResourceResultCollection_ApiIntegratorBusinessTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-business-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorChargeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-charge-resource
+- name: ApiResourceResultCollection_ApiIntegratorCommunicationClassificationResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-communication-classification-resource
+- name: ApiResourceResultCollection_ApiIntegratorCommunicationOutcomeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-communication-outcome-resource
+- name: ApiResourceResultCollection_ApiIntegratorCommunicationResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-communication-resource
+- name: ApiResourceResultCollection_ApiIntegratorCommunicationTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-communication-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorCompanyResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-company-resource
+- name: ApiResourceResultCollection_ApiIntegratorContactRegistrationStatusResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-contact-registration-status-resource
+- name: ApiResourceResultCollection_ApiIntegratorContactResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-contact-resource
+- name: ApiResourceResultCollection_ApiIntegratorContainerCategoryResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-container-category-resource
+- name: ApiResourceResultCollection_ApiIntegratorContainerResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-container-resource
+- name: ApiResourceResultCollection_ApiIntegratorContainerStatusResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-container-status-resource
+- name: ApiResourceResultCollection_ApiIntegratorContainerTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-container-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorContractResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-contract-resource
+- name: ApiResourceResultCollection_ApiIntegratorContractStatusResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-contract-status-resource
+- name: ApiResourceResultCollection_ApiIntegratorCostAgreementResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-cost-agreement-resource
+- name: ApiResourceResultCollection_ApiIntegratorCostCentreResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-cost-centre-resource
+- name: ApiResourceResultCollection_ApiIntegratorCountryResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-country-resource
+- name: ApiResourceResultCollection_ApiIntegratorCurrencyRateResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-currency-rate-resource
+- name: ApiResourceResultCollection_ApiIntegratorCurrencyResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-currency-resource
+- name: ApiResourceResultCollection_ApiIntegratorCurrencyRoundingTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-currency-rounding-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorCustomerHomeCacheResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-customer-home-cache-resource
+- name: ApiResourceResultCollection_ApiIntegratorCustomerResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-customer-resource
+- name: ApiResourceResultCollection_ApiIntegratorCustomerSiteStateResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-customer-site-state-resource
+- name: ApiResourceResultCollection_ApiIntegratorCustomerStateResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-customer-state-resource
+- name: ApiResourceResultCollection_ApiIntegratorCustomerTemplateResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-customer-template-resource
+- name: ApiResourceResultCollection_ApiIntegratorCustomerTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-customer-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorDayOfOccurrenceInMonthResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-day-of-occurrence-in-month-resource
+- name: ApiResourceResultCollection_ApiIntegratorDayOfWeekResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-day-of-week-resource
+- name: ApiResourceResultCollection_ApiIntegratorDefaultActionResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-default-action-resource
+- name: ApiResourceResultCollection_ApiIntegratorDepartmentResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-department-resource
+- name: ApiResourceResultCollection_ApiIntegratorDirectDebitAccountTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-direct-debit-account-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorDirectDebitRunConfigurationResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-direct-debit-run-configuration-resource
+- name: ApiResourceResultCollection_ApiIntegratorDocumentDeliveryTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-document-delivery-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorDriverResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-driver-resource
+- name: ApiResourceResultCollection_ApiIntegratorExclusionTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-exclusion-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorExternalReferenceTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-external-reference-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorExternalVehicleResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-external-vehicle-resource
+- name: ApiResourceResultCollection_ApiIntegratorFacilityTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-facility-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorGLBatchResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-glbatch-resource
+- name: ApiResourceResultCollection_ApiIntegratorGLJournalResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-gljournal-resource
+- name: ApiResourceResultCollection_ApiIntegratorGpsMatchingSourceResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-gps-matching-source-resource
+- name: ApiResourceResultCollection_ApiIntegratorHealthAndSafetyDocumentTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-health-and-safety-document-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorInspectionTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-inspection-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorInvoiceCycleResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-invoice-cycle-resource
+- name: ApiResourceResultCollection_ApiIntegratorInvoiceResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-invoice-resource
+- name: ApiResourceResultCollection_ApiIntegratorLatePaymentFeeTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-late-payment-fee-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorLiftEventResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-lift-event-resource
+- name: ApiResourceResultCollection_ApiIntegratorLocalAuthorityResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-local-authority-resource
+- name: ApiResourceResultCollection_ApiIntegratorLocaleResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-locale-resource
+- name: ApiResourceResultCollection_ApiIntegratorLocationResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-location-resource
+- name: ApiResourceResultCollection_ApiIntegratorLodgementResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-lodgement-resource
+- name: ApiResourceResultCollection_ApiIntegratorLodgementTypeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-lodgement-type-resource
+- name: ApiResourceResultCollection_ApiIntegratorMarketResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-market-resource
+- name: ApiResourceResultCollection_ApiIntegratorMaterialClassGroupResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-material-class-group-resource
+- name: ApiResourceResultCollection_ApiIntegratorMaterialClassResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-material-class-resource
+- name: ApiResourceResultCollection_ApiIntegratorMaterialResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-material-resource
+- name: ApiResourceResultCollection_ApiIntegratorOutletAnalysisCodeResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-integrator-outlet-analysis-code-resource
+- name: ApiResourceResultCollection_ApiJobCancelResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-job-cancel-resource
+- name: ApiResourceResultCollection_ApiJobHandlerResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-job-handler-resource
+- name: ApiResourceResultCollection_ApiJobPostResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-job-post-resource
+- name: ApiResourceResultCollection_ApiLanguageLookupResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-language-lookup-resource
+- name: ApiResourceResultCollection_ApiLanguageResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-language-resource
+- name: ApiResourceResultCollection_ApiUdfBusinessObjectLookupResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-udf-business-object-lookup-resource
+- name: ApiResourceResultCollection_ApiUdfLocationDataResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-udf-location-data-resource
+- name: ApiResourceResultCollection_ApiUdfLocationDataSaveResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-udf-location-data-save-resource
+- name: ApiResourceResultCollection_ApiWorkflowDefinitionAndProviderResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-workflow-definition-and-provider-resource
+- name: ApiResourceResultCollection_ApiWorkflowDefinitionBrowserResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-workflow-definition-browser-resource
+- name: ApiResourceResultCollection_ApiWorkflowDefinitionResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-workflow-definition-resource
+- name: ApiResourceResultCollection_ApiWorkflowDefinitionScheduleResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-workflow-definition-schedule-resource
+- name: ApiResourceResultCollection_ApiWorkflowInstanceBrowserResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-workflow-instance-browser-resource
+- name: ApiResourceResultCollection_ApiWorkflowInstanceResource
+  property_count: 4
+  slug: amcs-group-api-resource-result-collection-api-workflow-instance-resource
+- name: ApiResourceResultEntity_ApiAssignedUdfsResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-assigned-udfs-resource
+- name: ApiResourceResultEntity_ApiGlossaryBrowserResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-glossary-browser-resource
+- name: ApiResourceResultEntity_ApiGlossaryLanguageResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-glossary-language-resource
+- name: ApiResourceResultEntity_ApiGlossaryResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-glossary-resource
+- name: ApiResourceResultEntity_ApiIntegratorAccountCustomerResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-account-customer-resource
+- name: ApiResourceResultEntity_ApiIntegratorAccountingPeriodLockResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-accounting-period-lock-resource
+- name: ApiResourceResultEntity_ApiIntegratorAccountingPeriodResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-accounting-period-resource
+- name: ApiResourceResultEntity_ApiIntegratorActionResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-action-resource
+- name: ApiResourceResultEntity_ApiIntegratorActionTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-action-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorAppliedCostResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-applied-cost-resource
+- name: ApiResourceResultEntity_ApiIntegratorBulkyWasteJobOrderDetailResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-bulky-waste-job-order-detail-resource
+- name: ApiResourceResultEntity_ApiIntegratorBusinessTypeOptionResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-business-type-option-resource
+- name: ApiResourceResultEntity_ApiIntegratorBusinessTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-business-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorChargeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-charge-resource
+- name: ApiResourceResultEntity_ApiIntegratorCommunicationClassificationResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-communication-classification-resource
+- name: ApiResourceResultEntity_ApiIntegratorCommunicationOutcomeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-communication-outcome-resource
+- name: ApiResourceResultEntity_ApiIntegratorCommunicationResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-communication-resource
+- name: ApiResourceResultEntity_ApiIntegratorCommunicationTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-communication-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorCompanyResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-company-resource
+- name: ApiResourceResultEntity_ApiIntegratorContactRegistrationStatusResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-contact-registration-status-resource
+- name: ApiResourceResultEntity_ApiIntegratorContactResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-contact-resource
+- name: ApiResourceResultEntity_ApiIntegratorContainerCategoryResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-container-category-resource
+- name: ApiResourceResultEntity_ApiIntegratorContainerResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-container-resource
+- name: ApiResourceResultEntity_ApiIntegratorContainerStatusResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-container-status-resource
+- name: ApiResourceResultEntity_ApiIntegratorContainerTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-container-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorContractResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-contract-resource
+- name: ApiResourceResultEntity_ApiIntegratorContractStatusResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-contract-status-resource
+- name: ApiResourceResultEntity_ApiIntegratorCostAgreementResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-cost-agreement-resource
+- name: ApiResourceResultEntity_ApiIntegratorCostCentreResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-cost-centre-resource
+- name: ApiResourceResultEntity_ApiIntegratorCountryResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-country-resource
+- name: ApiResourceResultEntity_ApiIntegratorCurrencyRateResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-currency-rate-resource
+- name: ApiResourceResultEntity_ApiIntegratorCurrencyResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-currency-resource
+- name: ApiResourceResultEntity_ApiIntegratorCurrencyRoundingTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-currency-rounding-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorCustomerCategoryResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-customer-category-resource
+- name: ApiResourceResultEntity_ApiIntegratorCustomerHomeCacheResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-customer-home-cache-resource
+- name: ApiResourceResultEntity_ApiIntegratorCustomerResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-customer-resource
+- name: ApiResourceResultEntity_ApiIntegratorCustomerSiteStateResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-customer-site-state-resource
+- name: ApiResourceResultEntity_ApiIntegratorCustomerStateResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-customer-state-resource
+- name: ApiResourceResultEntity_ApiIntegratorCustomerTemplateResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-customer-template-resource
+- name: ApiResourceResultEntity_ApiIntegratorCustomerTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-customer-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorDayOfOccurrenceInMonthResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-day-of-occurrence-in-month-resource
+- name: ApiResourceResultEntity_ApiIntegratorDayOfWeekResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-day-of-week-resource
+- name: ApiResourceResultEntity_ApiIntegratorDefaultActionResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-default-action-resource
+- name: ApiResourceResultEntity_ApiIntegratorDepartmentResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-department-resource
+- name: ApiResourceResultEntity_ApiIntegratorDirectDebitAccountTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-direct-debit-account-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorDirectDebitRunConfigurationResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-direct-debit-run-configuration-resource
+- name: ApiResourceResultEntity_ApiIntegratorDocumentDeliveryTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-document-delivery-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorDriverResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-driver-resource
+- name: ApiResourceResultEntity_ApiIntegratorEwcCodeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-ewc-code-resource
+- name: ApiResourceResultEntity_ApiIntegratorExclusionTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-exclusion-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorExternalVehicleResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-external-vehicle-resource
+- name: ApiResourceResultEntity_ApiIntegratorFacilityTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-facility-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorGLBatchResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-glbatch-resource
+- name: ApiResourceResultEntity_ApiIntegratorGLJournalResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-gljournal-resource
+- name: ApiResourceResultEntity_ApiIntegratorGpsMatchingSourceResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-gps-matching-source-resource
+- name: ApiResourceResultEntity_ApiIntegratorHealthAndSafetyDocumentTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-health-and-safety-document-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorInspectionTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-inspection-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorInvoiceCycleResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-invoice-cycle-resource
+- name: ApiResourceResultEntity_ApiIntegratorInvoiceFrequencyResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-invoice-frequency-resource
+- name: ApiResourceResultEntity_ApiIntegratorInvoiceResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-invoice-resource
+- name: ApiResourceResultEntity_ApiIntegratorLatePaymentFeeTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-late-payment-fee-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorLiftEventResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-lift-event-resource
+- name: ApiResourceResultEntity_ApiIntegratorLocalAuthorityResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-local-authority-resource
+- name: ApiResourceResultEntity_ApiIntegratorLocaleResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-locale-resource
+- name: ApiResourceResultEntity_ApiIntegratorLocationResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-location-resource
+- name: ApiResourceResultEntity_ApiIntegratorLodgementResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-lodgement-resource
+- name: ApiResourceResultEntity_ApiIntegratorLodgementTypeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-lodgement-type-resource
+- name: ApiResourceResultEntity_ApiIntegratorMarketResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-market-resource
+- name: ApiResourceResultEntity_ApiIntegratorMaterialClassGroupResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-material-class-group-resource
+- name: ApiResourceResultEntity_ApiIntegratorMaterialClassResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-material-class-resource
+- name: ApiResourceResultEntity_ApiIntegratorMaterialFinishedStateResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-material-finished-state-resource
+- name: ApiResourceResultEntity_ApiIntegratorMaterialResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-material-resource
+- name: ApiResourceResultEntity_ApiIntegratorOutletAnalysisCodeResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-integrator-outlet-analysis-code-resource
+- name: ApiResourceResultEntity_ApiJobCancelResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-job-cancel-resource
+- name: ApiResourceResultEntity_ApiJobHandlerResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-job-handler-resource
+- name: ApiResourceResultEntity_ApiJobPostResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-job-post-resource
+- name: ApiResourceResultEntity_ApiLanguageLookupResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-language-lookup-resource
+- name: ApiResourceResultEntity_ApiLanguageResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-language-resource
+- name: ApiResourceResultEntity_ApiUdfBusinessObjectLookupResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-udf-business-object-lookup-resource
+- name: ApiResourceResultEntity_ApiUdfLocationDataResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-udf-location-data-resource
+- name: ApiResourceResultEntity_ApiUdfLocationDataSaveResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-udf-location-data-save-resource
+- name: ApiResourceResultEntity_ApiWorkflowDefinitionAndProviderResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-workflow-definition-and-provider-resource
+- name: ApiResourceResultEntity_ApiWorkflowDefinitionBrowserResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-workflow-definition-browser-resource
+- name: ApiResourceResultEntity_ApiWorkflowDefinitionResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-workflow-definition-resource
+- name: ApiResourceResultEntity_ApiWorkflowDefinitionScheduleResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-workflow-definition-schedule-resource
+- name: ApiResourceResultEntity_ApiWorkflowInstanceBrowserResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-workflow-instance-browser-resource
+- name: ApiResourceResultEntity_ApiWorkflowInstanceResource
+  property_count: 5
+  slug: amcs-group-api-resource-result-entity-api-workflow-instance-resource
+- name: ApiResource
+  property_count: 2
+  slug: amcs-group-api-resource
+- name: ApiResourceStatus
+  property_count: 2
+  slug: amcs-group-api-resource-status
+- name: GpsDataPointChangesResponse
+  property_count: 3
+  slug: amcs-group-gps-data-point-changes-response
+- name: TripChangesResponse
+  property_count: 2
+  slug: amcs-group-trip-changes-response
+jsonld:
+- class_count: 120
+  name: Amcs Group Context
+  property_count: 436
+  slug: amcs-group-context
 layout: provider
 modified: '2026-07-17'
 name: AMCS Group
 nav: Providers
 network: true
-overview: 'AMCS Group publishes 260 API contracts indexed on the [APIs.io](https://apis.io/) network, including AccessPassHistory API, AccountCustomer API, AccountingPeriod API, and 257 more. Tagged areas include Company, Waste Management, Recycling, Transport, and Logistics.
+overview: 'AMCS Group publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 260 APIs, including AccessPassHistory API, AccountCustomer API, AccountingPeriod API, and 257 more. Tagged areas include Company, Waste Management, Recycling, Transport, and Logistics.
 
 
-  The AMCS Group catalog on APIs.io includes 1 Spectral governance ruleset.
+  The AMCS Group catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AMCS Group''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, authentication, and 23 more developer resources.'
+  AMCS Group''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, authentication, and 36 more developer resources.'
 plans:
-- name: Amcs Group Plans Pricing
+- name: AMCS Group Plans Pricing
   plan_count: 0
   slug: amcs-group-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -2296,43 +3254,66 @@ rules:
   name: AMCS Group API Rules
   rule_count: 47
   severity_counts:
-    error: 33
+    error: 30
     hint: 0
     info: 1
-    warn: 13
+    warn: 16
   slug: amcs-group-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 51.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.77
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 44.5
+    artifact_dirs: 42
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
-    contract_governance: 18.2
-    contract_quality: 43.7
-    developer_ergonomics: 78.0
-    discoverability: 78.6
-    operational_transparency: 18.4
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 59.8
+    developer_ergonomics: 76.2
+    discoverability: 80.4
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - ireland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 48.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 64.4
+      callable: 77.4
       derived: 0
-      marker_coverage: 0.0
-      total: 323
+      marker_coverage: 1.2
+      total: 260
     mcp: derived
     skills: derived
   regulatory:
@@ -2340,9 +3321,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2350,21 +3331,24 @@ score:
 screenshot: https://apis.io/screenshots/amcs-group/amcs-group-2026-07-25T200033.png
 security:
 - kind: authentication
-  name: Amcs Group Authentication
+  name: AMCS Group Authentication
   slug: amcs-group-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Amcs Group Domain Security
+  name: AMCS Group Domain Security
   slug: amcs-group-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Poll AMCS Vision AI events
+- name: poll-amcs-vision-ai-events
   slug: amcs-group-poll-visionai-events
-- name: Sync AMCS customers
+  url: https://artifacts.apis.io/amcs-group/skills/amcs-group-poll-visionai-events.md
+- name: sync-amcs-customers
   slug: amcs-group-sync-customers
-- name: Create or update an AMCS customer
+  url: https://artifacts.apis.io/amcs-group/skills/amcs-group-sync-customers.md
+- name: create-or-update-an-amcs-customer
   slug: amcs-group-upsert-customer
+  url: https://artifacts.apis.io/amcs-group/skills/amcs-group-upsert-customer.md
 slug: amcs-group
 tags:
 - Company
@@ -2377,5 +3361,5 @@ tags:
 - Payments
 - Artificial Intelligence
 - Software-as-a-Service
-website: http://www.amcsgroup.com/
+website: https://www.amcsgroup.com/
 ---

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -53,7 +65,7 @@ common:
   type: SecurityPolicy
   url: https://github.com/mithraiclabs/psyoptions/blob/master/SECURITY.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/mithraiclabs/psyoptions/blob/master/LICENSE
 - group: company
@@ -97,6 +109,16 @@ common:
   title: ''
   type: Security
   url: security/psyoptions-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/psyoptions/terms/psyoptions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/psyoptions-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/psyoptions/data-license/psyoptions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/psyoptions-data-license.yml
 created: '2026-07-17'
 description: 'PsyOptions is a decentralized options protocol built on Solana by Mithraic Labs, providing on-chain American-style options contracts originally designed for use with the Serum/OpenBook DEX. Rather than a hosted REST API, it exposes its functionality through open-source on-chain Anchor/BPF programs and first-party TypeScript client libraries (the @mithraic-labs npm scope: psy-american, psyoptions, market-meta, psy-token-registry, psy-metrics) plus a Rust crate. The project has since been sunset: its documentation and marketing sites are shut down, though the GitHub repositories and published packages remain available for reference. It was surfaced as a portfolio company of Pantera Capital. Sector: crypto / DeFi.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/psyoptions.png
@@ -108,13 +130,13 @@ network: true
 overview: 'PsyOptions is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, DeFi, Solana, and Options.
 
 
-  PsyOptions'' developer surface includes documentation and 12 more developer resources.'
-random_paper: 0
+  PsyOptions'' developer surface includes documentation and 14 more developer resources.'
+random_paper: 8
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -133,14 +155,15 @@ score:
     applies: true
     score: 0.0
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 11.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -148,7 +171,7 @@ score:
     reason: no_specs
 security:
 - kind: vulnerability-disclosure
-  name: Psyoptions Vulnerability Disclosure
+  name: PsyOptions Vulnerability Disclosure
   slug: psyoptions-vulnerability-disclosure
   summary_line: contact published
 slug: psyoptions

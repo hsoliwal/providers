@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Vllm Agentic Access
+  name: vLLM Agentic Access
   operation_count: 12
   slug: vllm-agentic-access
   summary_line: 12 operations · 12 acting
@@ -108,6 +120,11 @@ collections:
   name: vLLM OpenAI-Compatible Server
   slug: open-vllm
 common:
+- group: other
+  href: https://artifacts.apis.io/vllm/capabilities/vllm-capability-edges.yml
+  title: vLLM Business Capability Map
+  type: CapabilityMap
+  url: capabilities/vllm-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/vllm/agentic-access/vllm-agentic-access.yml
   title: ''
@@ -162,12 +179,76 @@ common:
   title: ''
   type: Blog
   url: https://vllm.ai/blog/rss.xml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/vllm-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/agentic-api
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/afd-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/vllm-omni
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/semantic-router
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/llm-compressor
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/vllm-ascend
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/guidellm
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/recipes
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/speculators
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/router
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/vime
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/vllm-gr
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/ci-infra
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/vllm-sail
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vllm-project/vmon
 created: '2026-05-08'
 description: vLLM is a high-throughput, memory-efficient open-source inference and serving engine for LLMs. It provides an OpenAI-compatible REST server (vllm serve) plus a Python API. vLLM is Apache 2.0 and run on your own GPU infrastructure; there is no hosted vLLM SaaS from the project itself.
 finops:
 - has_sources: true
   method: generated
-  name: Vllm Finops
+  name: vLLM Finops
   primary_unit: ''
   service_category: LLM Inference
   slug: vllm-finops
@@ -178,21 +259,21 @@ modified: '2026-05-08'
 name: vLLM
 nav: Providers
 network: true
-overview: 'vLLM publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Completions API, Embeddings API, and 4 more. Tagged areas include LLM, Inference, Open Source, GPU, and OpenAI-Compatible.
+overview: 'vLLM publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Audio API, Completions API, Embeddings API, and 4 more. Tagged areas include LLM, Inference, Open Source, GPU, and OpenAI-Compatible.
 
 
   The vLLM catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  vLLM''s developer surface includes authentication, engineering blog, and 10 more developer resources.'
+  vLLM''s developer surface includes authentication, engineering blog, and 27 more developer resources.'
 plans:
-- name: Vllm Plans Pricing
+- name: vLLM Plans Pricing
   plan_count: 1
   slug: vllm-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 2
-  name: Vllm Rate Limits
+  name: vLLM Rate Limits
   slug: vllm-rate-limits
 rules:
 - authorship: generated
@@ -209,9 +290,26 @@ rules:
   slug: vllm-rules
 score:
   band: thin
-  composite: 26.4
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.48
+      facet: regulatory
+      mean: 15.1
+      score: 5.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.73
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
@@ -219,13 +317,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 42.2
-    developer_ergonomics: 33.3
+    contract_quality: 48.0
+    developer_ergonomics: 38.8
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 26.4
+    operational_transparency: 9.5
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
     contracts:
@@ -238,9 +336,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -248,11 +346,11 @@ score:
 screenshot: https://apis.io/screenshots/vllm/vllm-2026-06-20T201117.png
 security:
 - kind: authentication
-  name: Vllm Authentication
+  name: vLLM Authentication
   slug: vllm-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Vllm Domain Security
+  name: vLLM Domain Security
   slug: vllm-domain-security
   summary_line: TLSv1.3
 slug: vllm

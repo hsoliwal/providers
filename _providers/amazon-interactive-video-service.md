@@ -22,181 +22,365 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 19
-  human_in_the_loop: 1
+- acting_count: 60
+  human_in_the_loop: 4
   name: Amazon Interactive Video Service Agentic Access
-  operation_count: 30
+  operation_count: 97
   slug: amazon-interactive-video-service-agentic-access
-  summary_line: 30 operations · 19 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 97 operations · 60 acting · 4 human-in-the-loop
+api_count: 29
 apis:
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The BatchGetChannel API from Amazon Interactive Video Service — 1 operation(s) for batchgetchannel.
   name: Amazon Interactive Video Service BatchGetChannel API
+  phrasing_intents:
+  - id: BatchGetChannel
+    intent: Get several channels at once
+    question: Can I fetch the details of multiple channels in one request?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-batchgetchannel-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The BatchGetStreamKey API from Amazon Interactive Video Service — 1 operation(s) for batchgetstreamkey.
   name: Amazon Interactive Video Service BatchGetStreamKey API
+  phrasing_intents:
+  - id: BatchGetStreamKey
+    intent: Get stream keys for several streams at once
+    question: Can I fetch the stream keys for several channels in one call?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-batchgetstreamkey-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The BatchStartViewerSessionRevocation API from Amazon Interactive Video Service — 1 operation(s) for batchstartviewersessionrevocation.
   name: Amazon Interactive Video Service BatchStartViewerSessionRevocation API
+  phrasing_intents:
+  - id: BatchStartViewerSessionRevocation
+    intent: Revoke viewer sessions in bulk
+    question: How do I revoke several viewer sessions across channels at once?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-batchstartviewersessionrevocation-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The CreateChannel API from Amazon Interactive Video Service — 1 operation(s) for createchannel.
   name: Amazon Interactive Video Service CreateChannel API
+  phrasing_intents:
+  - id: CreateChannel
+    intent: Create a live video channel with a stream key
+    question: How do I start streaming live video with a stream key?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-createchannel-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The CreateRecordingConfiguration API from Amazon Interactive Video Service — 1 operation(s) for createrecordingconfiguration.
   name: Amazon Interactive Video Service CreateRecordingConfiguration API
+  phrasing_intents:
+  - id: CreateRecordingConfiguration
+    intent: Create a recording configuration
+    question: How do I start recording a channel's stream to S3?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-createrecordingconfiguration-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The CreateStreamKey API from Amazon Interactive Video Service — 1 operation(s) for createstreamkey.
   name: Amazon Interactive Video Service CreateStreamKey API
+  phrasing_intents:
+  - id: CreateStreamKey
+    intent: Create a stream key for a channel
+    question: How do I get a stream key so a broadcaster can start streaming to a channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-createstreamkey-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The DeleteChannel API from Amazon Interactive Video Service — 1 operation(s) for deletechannel.
   name: Amazon Interactive Video Service DeleteChannel API
+  phrasing_intents:
+  - id: DeleteChannel
+    intent: Delete an IVS channel and its stream keys
+    question: How do I delete an IVS channel and its stream keys?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-deletechannel-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The DeletePlaybackKeyPair API from Amazon Interactive Video Service — 1 operation(s) for deleteplaybackkeypair.
   name: Amazon Interactive Video Service DeletePlaybackKeyPair API
+  phrasing_intents:
+  - id: DeletePlaybackKeyPair
+    intent: Delete a playback key pair
+    question: How do I revoke a playback key pair so viewers can no longer use its tokens?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-deleteplaybackkeypair-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The DeleteRecordingConfiguration API from Amazon Interactive Video Service — 1 operation(s) for deleterecordingconfiguration.
   name: Amazon Interactive Video Service DeleteRecordingConfiguration API
+  phrasing_intents:
+  - id: DeleteRecordingConfiguration
+    intent: Delete a recording configuration
+    question: How do I delete a recording configuration I no longer use?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-deleterecordingconfiguration-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The DeleteStreamKey API from Amazon Interactive Video Service — 1 operation(s) for deletestreamkey.
   name: Amazon Interactive Video Service DeleteStreamKey API
+  phrasing_intents:
+  - id: DeleteStreamKey
+    intent: Delete a stream key
+    question: How do I stop a stream key from being used to stream?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-deletestreamkey-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetChannel API from Amazon Interactive Video Service — 1 operation(s) for getchannel.
   name: Amazon Interactive Video Service GetChannel API
+  phrasing_intents:
+  - id: GetChannel
+    intent: Get an interactive video channel's configuration
+    question: How do I fetch the configuration of an IVS channel by its ARN?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getchannel-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetPlaybackKeyPair API from Amazon Interactive Video Service — 1 operation(s) for getplaybackkeypair.
   name: Amazon Interactive Video Service GetPlaybackKeyPair API
+  phrasing_intents:
+  - id: GetPlaybackKeyPair
+    intent: Get a playback key pair
+    question: How do I get the private key for a playback key pair?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getplaybackkeypair-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetRecordingConfiguration API from Amazon Interactive Video Service — 1 operation(s) for getrecordingconfiguration.
   name: Amazon Interactive Video Service GetRecordingConfiguration API
+  phrasing_intents:
+  - id: GetRecordingConfiguration
+    intent: Get a channel recording configuration
+    question: How do I get the recording configuration for an IVS channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getrecordingconfiguration-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetStream API from Amazon Interactive Video Service — 1 operation(s) for getstream.
   name: Amazon Interactive Video Service GetStream API
+  phrasing_intents:
+  - id: GetStream
+    intent: Get a channel's live stream
+    question: Is a channel currently live, and what is its stream URL?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getstream-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetStreamKey API from Amazon Interactive Video Service — 1 operation(s) for getstreamkey.
   name: Amazon Interactive Video Service GetStreamKey API
+  phrasing_intents:
+  - id: GetStreamKey
+    intent: Get a stream key for a channel
+    question: How do I get the stream key for an IVS channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getstreamkey-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetStreamSession API from Amazon Interactive Video Service — 1 operation(s) for getstreamsession.
   name: Amazon Interactive Video Service GetStreamSession API
+  phrasing_intents:
+  - id: GetStreamSession
+    intent: Get metadata for a live stream session
+    question: How do I get the playback URL and metadata for a live stream?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getstreamsession-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ImportPlaybackKeyPair API from Amazon Interactive Video Service — 1 operation(s) for importplaybackkeypair.
   name: Amazon Interactive Video Service ImportPlaybackKeyPair API
+  phrasing_intents:
+  - id: ImportPlaybackKeyPair
+    intent: Import a playback key pair
+    question: How do I import a public key so viewers can access private channels?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-importplaybackkeypair-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListChannels API from Amazon Interactive Video Service — 1 operation(s) for listchannels.
   name: Amazon Interactive Video Service ListChannels API
+  phrasing_intents:
+  - id: ListChannels
+    intent: List channels in my account
+    question: Which channels do I have in my account?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-listchannels-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListPlaybackKeyPairs API from Amazon Interactive Video Service — 1 operation(s) for listplaybackkeypairs.
   name: Amazon Interactive Video Service ListPlaybackKeyPairs API
+  phrasing_intents:
+  - id: ListPlaybackKeyPairs
+    intent: List playback key pairs
+    question: Which playback key pairs have I set up for private channels?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-listplaybackkeypairs-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListRecordingConfigurations API from Amazon Interactive Video Service — 1 operation(s) for listrecordingconfigurations.
   name: Amazon Interactive Video Service ListRecordingConfigurations API
+  phrasing_intents:
+  - id: ListRecordingConfigurations
+    intent: List recording configurations
+    question: Which recording configurations are set up in my account?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-listrecordingconfigurations-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListStreamKeys API from Amazon Interactive Video Service — 1 operation(s) for liststreamkeys.
   name: Amazon Interactive Video Service ListStreamKeys API
+  phrasing_intents:
+  - id: ListStreamKeys
+    intent: List stream keys for a channel
+    question: Which stream keys are set up for my channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-liststreamkeys-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListStreams API from Amazon Interactive Video Service — 1 operation(s) for liststreams.
   name: Amazon Interactive Video Service ListStreams API
+  phrasing_intents:
+  - id: ListStreams
+    intent: List live streams in my account
+    question: Which live streams are running in my account?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-liststreams-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListStreamSessions API from Amazon Interactive Video Service — 1 operation(s) for liststreamsessions.
   name: Amazon Interactive Video Service ListStreamSessions API
+  phrasing_intents:
+  - id: ListStreamSessions
+    intent: List a channel's stream sessions
+    question: What stream sessions have run on a channel in my account?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-liststreamsessions-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The PutMetadata API from Amazon Interactive Video Service — 1 operation(s) for putmetadata.
   name: Amazon Interactive Video Service PutMetadata API
+  phrasing_intents:
+  - id: PutMetadata
+    intent: Insert metadata into a live stream
+    question: How do I send metadata into the active stream of an IVS channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-putmetadata-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The StartViewerSessionRevocation API from Amazon Interactive Video Service — 1 operation(s) for startviewersessionrevocation.
   name: Amazon Interactive Video Service StartViewerSessionRevocation API
+  phrasing_intents:
+  - id: StartViewerSessionRevocation
+    intent: Revoke a viewer's session on a channel
+    question: How do I revoke a viewer's session on a channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-startviewersessionrevocation-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The StopStream API from Amazon Interactive Video Service — 1 operation(s) for stopstream.
   name: Amazon Interactive Video Service StopStream API
+  phrasing_intents:
+  - id: StopStream
+    intent: Stop an RTMPS stream
+    question: How do I disconnect the incoming RTMPS stream for a channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-stopstream-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Interactive Video Service — 2 operation(s) for tags.
   name: Amazon Interactive Video Service Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: Which tags are attached to an IVS channel or stream key?
+  - id: TagResource
+    intent: Add or update tags on a resource
+    question: How do I tag an IVS channel with a department and owner?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag key from an IVS resource?
+  phrasing_ops: 3
   slug: amazon-interactive-video-service-tags-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The UpdateChannel API from Amazon Interactive Video Service — 1 operation(s) for updatechannel.
   name: Amazon Interactive Video Service UpdateChannel API
+  phrasing_intents:
+  - id: UpdateChannel
+    intent: Update a channel's configuration
+    question: Can I change a channel's latency mode or type after it's created?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-updatechannel-api
-- baseURL: https://ivs.us-east-1.amazonaws.com
+- baseURL: https://ivsrealtime.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Interactive Video Service Operations API from Amazon Interactive Video Service — 67 operation(s) for interactive video service operations.
   name: Amazon Interactive Video Service Interactive Video Service Operations API
+  phrasing_intents:
+  - id: CreateAdConfiguration
+    intent: Create a server-side ad insertion configuration
+    question: How do I set up server-side ad insertion for my channel?
+  - id: CreateFailoverSlateConfiguration
+    intent: Create a failover slate configuration
+    question: How do I show a slate when live stream ingest drops?
+  - id: CreatePlaybackRestrictionPolicy
+    intent: Create a playback restriction policy
+    question: How do I block playback of a channel from certain countries?
+  - id: DeleteAdConfiguration
+    intent: Delete an ad configuration
+    question: How do I remove an ad configuration I no longer use?
+  - id: DeleteFailoverSlateConfiguration
+    intent: Delete a failover slate configuration
+    question: How do I delete a failover slate config?
+  - id: DeletePlaybackRestrictionPolicy
+    intent: Delete a playback restriction policy
+    question: How do I delete a playback restriction policy?
+  - id: GetAdConfiguration
+    intent: Get an ad configuration
+    question: What playback configurations does a given ad config use?
+  - id: GetFailoverSlateConfiguration
+    intent: Get a failover slate configuration
+    question: What activation and display settings does a failover slate config have?
+  phrasing_ops: 67
   slug: amazon-interactive-video-service-operations-api
-artifact_total: 419
+artifact_total: 483
 collections:
 - collection_type: postman
   name: Amazon Interactive Video Service BatchGetChannel API
@@ -367,6 +551,107 @@ collections:
   name: Amazon Interactive Video Service BatchGetChannel UpdateChannel API
   slug: open-amazon-interactive-video-service-updatechannel-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/rules/amazon-interactive-video-service-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-interactive-video-service-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/rules/amazon-interactive-video-service-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-interactive-video-service-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/rules/amazon-interactive-video-service-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-interactive-video-service-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/vocabulary/amazon-interactive-video-service-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-interactive-video-service-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/data-model/amazon-interactive-video-service-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-interactive-video-service-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-interactive-video-service/changelog/amazon-interactive-video-service-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-interactive-video-service-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/conventions/amazon-interactive-video-service-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-interactive-video-service-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/conventions/amazon-interactive-video-service-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-interactive-video-service-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/errors/amazon-interactive-video-service-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-interactive-video-service-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/conformance/amazon-interactive-video-service-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-interactive-video-service-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-interactive-video-service/llms/amazon-interactive-video-service-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-interactive-video-service-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-interactive-video-service/well-known/amazon-interactive-video-service-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-interactive-video-service-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-interactive-video-service/well-known/amazon-interactive-video-service-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-interactive-video-service-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-interactive-video-service/hosts/amazon-interactive-video-service-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-interactive-video-service-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-interactive-video-service/vendors/amazon-interactive-video-service-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-interactive-video-service-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-interactive-video-service/packages/amazon-interactive-video-service-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-interactive-video-service-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-interactive-video-service/packages/amazon-interactive-video-service-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-interactive-video-service-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-interactive-video-service/plans/amazon-interactive-video-service-plans-pricing.yml
   title: ''
@@ -384,7 +669,7 @@ common:
   url: finops/amazon-interactive-video-service-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-interactive-video-service/capabilities/amazon-interactive-video-service-capability-edges.yml
-  title: ''
+  title: Amazon Interactive Video Service Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-interactive-video-service-capability-edges.yml
 - group: build
@@ -483,6 +768,40 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-interactive-video-service-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-interactive-video-service/terms/amazon-interactive-video-service-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-interactive-video-service-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-interactive-video-service/privacy/amazon-interactive-video-service-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-interactive-video-service-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-interactive-video-service/compliance/amazon-interactive-video-service-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-interactive-video-service-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-interactive-video-service/eligibility/amazon-interactive-video-service-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-interactive-video-service-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-interactive-video-service/ai-preferences/amazon-interactive-video-service-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-interactive-video-service-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-interactive-video-service/data-license/amazon-interactive-video-service-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-interactive-video-service-data-license.yml
 created: '2026-03-16'
 description: Amazon Interactive Video Service (Amazon IVS) is a managed live streaming solution designed to provide interactive video experiences. It handles the operational complexity of live streaming so you can focus on building engaging applications.
 examples:
@@ -798,7 +1117,194 @@ finops:
   slug: amazon-interactive-video-service-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-interactive-video-service.png
+integrations:
+- description: Stores live stream recordings automatically for on-demand playback.
+  name: Amazon S3
+- description: Distributes live streams globally with low latency.
+  name: Amazon CloudFront
+- description: Triggers automation based on stream state changes and events.
+  name: AWS Lambda
 json_schemas:
+- name: BatchGetChannelRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-batch-get-channel-request
+- name: BatchGetChannelResponse
+  property_count: 9
+  slug: amazon-interactive-video-service-batch-get-channel-response
+- name: BatchGetStreamKeyRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-batch-get-stream-key-request
+- name: BatchGetStreamKeyResponse
+  property_count: 9
+  slug: amazon-interactive-video-service-batch-get-stream-key-response
+- name: BatchStartViewerSessionRevocationRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-batch-start-viewer-session-revocation-request
+- name: BatchStartViewerSessionRevocationResponse
+  property_count: 8
+  slug: amazon-interactive-video-service-batch-start-viewer-session-revocation-response
+- name: CreateChannelRequest
+  property_count: 13
+  slug: amazon-interactive-video-service-create-channel-request
+- name: CreateChannelResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-create-channel-response
+- name: CreateIngestConfigurationRequest
+  property_count: 8
+  slug: amazon-interactive-video-service-create-ingest-configuration-request
+- name: CreateRecordingConfigurationRequest
+  property_count: 6
+  slug: amazon-interactive-video-service-create-recording-configuration-request
+- name: CreateRecordingConfigurationResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-create-recording-configuration-response
+- name: CreateStreamKeyRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-create-stream-key-request
+- name: CreateStreamKeyResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-create-stream-key-response
+- name: DeleteChannelRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-delete-channel-request
+- name: DeletePlaybackKeyPairRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-delete-playback-key-pair-request
+- name: DeletePlaybackKeyPairResponse
+  property_count: 0
+  slug: amazon-interactive-video-service-delete-playback-key-pair-response
+- name: DeleteRecordingConfigurationRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-delete-recording-configuration-request
+- name: DeleteStreamKeyRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-delete-stream-key-request
+- name: GetChannelRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-get-channel-request
+- name: GetChannelResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-channel-response
+- name: GetPlaybackKeyPairRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-get-playback-key-pair-request
+- name: GetPlaybackKeyPairResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-playback-key-pair-response
+- name: GetRecordingConfigurationRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-get-recording-configuration-request
+- name: GetRecordingConfigurationResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-recording-configuration-response
+- name: GetRoomResponse
+  property_count: 10
+  slug: amazon-interactive-video-service-get-room-response
+- name: GetStreamKeyRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-get-stream-key-request
+- name: GetStreamKeyResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-stream-key-response
+- name: GetStreamRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-get-stream-request
+- name: GetStreamResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-stream-response
+- name: GetStreamSessionRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-get-stream-session-request
+- name: GetStreamSessionResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-stream-session-response
+- name: ImportPlaybackKeyPairRequest
+  property_count: 3
+  slug: amazon-interactive-video-service-import-playback-key-pair-request
+- name: ImportPlaybackKeyPairResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-import-playback-key-pair-response
+- name: ListChannelsRequest
+  property_count: 7
+  slug: amazon-interactive-video-service-list-channels-request
+- name: ListChannelsResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-channels-response
+- name: ListParticipantsRequest
+  property_count: 8
+  slug: amazon-interactive-video-service-list-participants-request
+- name: ListPlaybackKeyPairsRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-list-playback-key-pairs-request
+- name: ListPlaybackKeyPairsResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-playback-key-pairs-response
+- name: ListRecordingConfigurationsRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-list-recording-configurations-request
+- name: ListRecordingConfigurationsResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-recording-configurations-response
+- name: ListStreamKeysRequest
+  property_count: 3
+  slug: amazon-interactive-video-service-list-stream-keys-request
+- name: ListStreamKeysResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-stream-keys-response
+- name: ListStreamSessionsRequest
+  property_count: 3
+  slug: amazon-interactive-video-service-list-stream-sessions-request
+- name: ListStreamSessionsResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-stream-sessions-response
+- name: ListStreamsRequest
+  property_count: 3
+  slug: amazon-interactive-video-service-list-streams-request
+- name: ListStreamsResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-streams-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-list-tags-for-resource-response
+- name: PutMetadataRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-put-metadata-request
+- name: StartViewerSessionRevocationRequest
+  property_count: 3
+  slug: amazon-interactive-video-service-start-viewer-session-revocation-request
+- name: StartViewerSessionRevocationResponse
+  property_count: 0
+  slug: amazon-interactive-video-service-start-viewer-session-revocation-response
+- name: StopStreamRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-stop-stream-request
+- name: StopStreamResponse
+  property_count: 0
+  slug: amazon-interactive-video-service-stop-stream-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-interactive-video-service-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-interactive-video-service-untag-resource-response
+- name: UpdateChannelRequest
+  property_count: 13
+  slug: amazon-interactive-video-service-update-channel-request
+- name: UpdateChannelResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-update-channel-response
+- name: UpdateRoomResponse
+  property_count: 10
+  slug: amazon-interactive-video-service-update-room-response
 - name: AudioConfiguration
   property_count: 4
   slug: ivs-audio-configuration
@@ -1464,13 +1970,13 @@ modified: '2026-05-19'
 name: Amazon Interactive Video Service
 nav: Providers
 network: true
-overview: 'Amazon Interactive Video Service publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including BatchGetChannel API, BatchGetStreamKey API, BatchStartViewerSessionRevocation API, and 26 more. Tagged areas include Amazon Web Services, Live Streaming, Media, Video, and Real-Time.
+overview: 'Amazon Interactive Video Service is listed with 29 APIs on the [APIs.io](https://apis.io/) network, including BatchGetChannel API, BatchGetStreamKey API, BatchStartViewerSessionRevocation API, and 26 more. Tagged areas include Amazon Web Services, Live Streaming, Media, Video, and Real-Time.
 
 
-  The Amazon Interactive Video Service catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Interactive Video Service catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Interactive Video Service''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 19 more developer resources.'
+  Amazon Interactive Video Service''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 47 more developer resources.'
 plans:
 - name: Amazon Interactive Video Service Plans Pricing
   plan_count: 11
@@ -1493,6 +1999,18 @@ rules:
     warn: 3
   slug: amazon-interactive-video-service-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon Interactive Video Service API Rules
+  rule_count: 59
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-interactive-video-service-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -1505,39 +2023,58 @@ rules:
     warn: 10
   slug: amazon-interactive-video-service-spectral-rules
 score:
-  band: strong
-  composite: 60.6
+  band: exemplar
+  composite: 74.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.15
+      facet: regulatory
+      mean: 15.1
+      score: 36.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.95
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
+    artifact_dirs: 46
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 59.4
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 59.7
+    access_clarity: 100.0
+    contract_governance: 31.8
+    contract_quality: 81.1
+    developer_ergonomics: 64.0
+    discoverability: 91.1
+    operational_transparency: 50.0
+  previous_composite: 74.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 3.4
+      marker_coverage: 100.0
       total: 29
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

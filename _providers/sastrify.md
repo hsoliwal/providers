@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Sastrify platform provides SaaS management capabilities including software discovery, license optimization, vendor negotiations, and benchmark insights. It offers native integrations with accounti
@@ -93,6 +105,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://support.sastrify.com/support/solutions/folders/101000262118
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.sastrify.com/native-integrations
 - group: operate
   title: ''
   type: FAQ
@@ -168,12 +184,12 @@ overview: 'Sastrify is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Sastrify catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Sastrify''s developer surface includes pricing, engineering blog, support, getting-started guide, FAQ, GitHub presence, signup flow, and 13 more developer resources.'
+  Sastrify''s developer surface includes pricing, engineering blog, support, getting-started guide, FAQ, GitHub presence, signup flow, and 14 more developer resources.'
 plans:
 - name: Sastrify Plans Pricing
   plan_count: 3
   slug: sastrify-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Sastrify Rate Limits
@@ -192,7 +208,18 @@ rules:
   slug: sastrify-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    base: 23.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.79
   coverage:
     artifact_dirs: 15
     catalog_earned: 56.8
@@ -202,21 +229,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 17.0
     contract_governance: 23.5
-    contract_quality: 14.7
-    developer_ergonomics: 28.6
+    contract_quality: 17.5
+    developer_ergonomics: 25.6
     discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 24.7
+    operational_transparency: 11.9
+  previous_composite: 22.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

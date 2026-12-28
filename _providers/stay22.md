@@ -13,33 +13,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
-    idempotency: na
+    event_surface_described: verified
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    ratelimit_headers_declared: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Stay22 provides an affiliate link API, interactive maps, and a reporting API for transaction data.
@@ -50,12 +62,17 @@ apis:
   description: 'Stay22 API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: Stay22 API
   slug: stay22-api
-artifact_total: 14
+artifact_total: 13
 asyncapis:
 - description: ''
   name: Stay22 Webhooks
   slug: stay22-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/stay22/capabilities/stay22-capability-edges.yml
+  title: Stay22 Business Capability Map
+  type: CapabilityMap
+  url: capabilities/stay22-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/stay22/asyncapi/stay22-webhooks.yml
   title: ''
@@ -222,6 +239,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.stay22.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/stay22/terms/stay22-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stay22-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stay22/privacy/stay22-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stay22-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stay22/eligibility/stay22-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stay22-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/stay22/data-license/stay22-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stay22-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: The public documentation at dev.stay22.com/docs provides human‑readable API information, but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -253,18 +290,18 @@ modified: '2026-10-28'
 name: Stay22
 nav: Providers
 network: true
-overview: 'Stay22 is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include TravelTech, Affiliate Marketing, Software-as-a-Service, Event, and Maps.
+overview: 'Stay22 is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Travel Tech, Affiliate Marketing, Software-as-a-Service, Event, and Maps.
 
 
   The Stay22 catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Stay22''s developer surface includes sandbox, authentication, signup flow, documentation, API reference, getting-started guide, support, and 29 more developer resources.'
+  Stay22''s developer surface includes sandbox, authentication, signup flow, documentation, API reference, getting-started guide, support, and 34 more developer resources.'
 plans:
 - name: Stay22 Plans Pricing
   plan_count: 0
   slug: stay22-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 3
   name: Stay22 Rate Limits
@@ -282,30 +319,36 @@ rules:
     info: 1
     warn: 1
   slug: stay22-rules
-scopes:
-- name: Stay22 Scopes
-  scope_count: 0
-  slug: stay22-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.2
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    base: 48.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.83
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 31.9
-    developer_ergonomics: 41.7
-    discoverability: 74.1
-    operational_transparency: 55.3
-  previous_composite: 49.8
+    contract_quality: 31.7
+    developer_ergonomics: 62.8
+    discoverability: 85.7
+    operational_transparency: 64.3
+  previous_composite: 50.8
   provenance:
     conformance: derived
     contracts:
@@ -319,14 +362,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/stay22/stay22-2026-11-03T143758.png
 security:
 - kind: authentication
@@ -343,7 +386,7 @@ security:
   summary_line: security.txt · contact published
 slug: stay22
 tags:
-- TravelTech
+- Travel Tech
 - Affiliate Marketing
 - Software-as-a-Service
 - Event

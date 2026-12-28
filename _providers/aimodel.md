@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the AI model website at www.ai-model.jp: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs'
@@ -159,13 +171,13 @@ overview: 'AI model publishes 1 API contract indexed on the [APIs.io](https://ap
 
   AI model''s developer surface includes engineering blog, support, authentication, and 17 more developer resources.'
 plans:
-- name: Aimodel Plans Pricing
+- name: AI model Plans Pricing
   plan_count: 0
   slug: aimodel-plans-pricing
 random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Aimodel Rate Limits
+  name: AI model Rate Limits
   slug: aimodel-rate-limits
 rules:
 - authorship: generated
@@ -182,7 +194,18 @@ rules:
   slug: aimodel-rules
 score:
   band: emerging
-  composite: 21.0
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 17.9
+      score: 10.8
+      weight: 0.15
+    base: 23.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.27
   coverage:
     artifact_dirs: 22
     catalog_earned: 36.5
@@ -190,12 +213,12 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 24.0
-    developer_ergonomics: 25.6
+    contract_quality: 28.6
+    developer_ergonomics: 29.7
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -205,7 +228,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 22.0
+  previous_composite: 22.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -215,9 +238,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -226,19 +249,21 @@ score:
 screenshot: https://apis.io/screenshots/aimodel/aimodel-2026-10-11T093426.png
 security:
 - kind: authentication
-  name: Aimodel Authentication
+  name: AI model Authentication
   slug: aimodel-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aimodel Domain Security
+  name: AI model Domain Security
   slug: aimodel-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
 - name: aimodel-browse-ai-model-roster
   slug: aimodel-browse-ai-model-roster
+  url: https://artifacts.apis.io/aimodel/skills/aimodel-browse-ai-model-roster.md
 - name: aimodel-track-company-news
   slug: aimodel-track-company-news
+  url: https://artifacts.apis.io/aimodel/skills/aimodel-track-company-news.md
 slug: aimodel
 tags:
 - Artificial Intelligence

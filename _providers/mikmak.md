@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: MikMak Aura provides real-time intelligence, fueled by AI, to connect marketing spend across channels to actual sales performance at retailers.
@@ -53,56 +65,147 @@ apis:
   baseurl_source: declared
   description: The Authentication API from MikMak — 1 operation(s) for authentication.
   name: MikMak Authentication API
+  phrasing_intents:
+  - id: postReportingAuthenticate
+    intent: Get an access token for reporting
+    question: How do I get an access token to query reporting data?
+  phrasing_ops: 1
   slug: mikmak-authentication-api
 - baseURL: https://api.mikmak.ai
   baseurl_source: declared
   description: The Availabilities API from MikMak — 1 operation(s) for availabilities.
   name: MikMak Availabilities API
+  phrasing_intents:
+  - id: getCommerceV1AvailabilitiesById
+    intent: Get store availability for products
+    question: Which stores carry a product at a given location?
+  phrasing_ops: 1
   slug: mikmak-availabilities-api
 - baseURL: https://api.mikmak.ai
   baseurl_source: declared
   description: The Cart API from MikMak — 1 operation(s) for cart.
   name: MikMak Cart API
+  phrasing_intents:
+  - id: getCommerceV1AvailabilitiesCartById
+    intent: Check store availability for a cart
+    question: Which stores carry the products in my cart?
+  phrasing_ops: 1
   slug: mikmak-cart-api
 - baseURL: https://api.mikmak.ai
   baseurl_source: declared
   description: The Custom Reports API from MikMak — 6 operation(s) for custom reports.
   name: MikMak Custom Reports API
+  phrasing_intents:
+  - id: custom_report_fields_reporting_v1_custom_report_fields_post
+    intent: List dimensions and metrics for a report
+    question: Which dimensions and metrics can I use in a custom report?
+  - id: custom_report_filters_reporting_v1_custom_report_filters_post
+    intent: Get filter values for a report
+    question: What values can I filter a report by for each dimension?
+  - id: custom_report_advanced_filters_reporting_v1_custom_report_advanced_filters_post
+    intent: Get advanced filter metadata
+    question: What operators can I use on advanced filters?
+  - id: custom_report_single_filter_reporting_v1_custom_report_single_filter_post
+    intent: Get values for one filter dimension
+    question: What values exist for a single dimension across a date range?
+  - id: custom_report_reporting_v1_custom_report_post
+    intent: Run a paginated custom report
+    question: How do I run a custom report and page through it?
+  - id: custom_report_export_reporting_v1_custom_report_export_post
+    intent: Export a custom report
+    question: How do I export a custom report to a file?
+  phrasing_ops: 6
   slug: mikmak-custom-reports-api
 - baseURL: https://api.mikmak.ai
   baseurl_source: declared
   description: The Experiences API from MikMak — 2 operation(s) for experiences.
   name: MikMak Experiences API
+  phrasing_intents:
+  - id: getCommerceV1ExperiencesConfigById
+    intent: Get a commerce experience's config
+    question: Which retailers are pinned and in what order for a commerce experience?
+  - id: getCommerceV1Experiences
+    intent: List commerce experiences
+    question: What commerce experiences are available to my account?
+  phrasing_ops: 2
   slug: mikmak-experiences-api
 - baseURL: https://api.mikmak.ai
   baseurl_source: declared
   description: The Facet API from MikMak — 1 operation(s) for facet.
   name: MikMak Facet API
+  phrasing_intents:
+  - id: getCommerceV1ProductsFacet
+    intent: Get product facets for a commerce experience
+    question: How do I get the product facets for a commerce experience?
+  phrasing_ops: 1
   slug: mikmak-facet-api
 - baseURL: https://api.mikmak.ai
   baseurl_source: declared
   description: The Historical Pricing Reports API from MikMak — 4 operation(s) for historical pricing reports.
   name: MikMak Historical Pricing Reports API
+  phrasing_intents:
+  - id: pricing_intelligence_report_fields_reporting_v1_pricing_intelligence_report_fields_post
+    intent: List valid dimensions and metrics for a report
+    question: Which dimensions and metrics can I use in a pricing intelligence report?
+  - id: pricing_intelligence_filters_reporting_v1_pricing_intelligence_filters_post
+    intent: List valid filter values for a date range
+    question: What values can a filter take for a given date range?
+  - id: pricing_intelligence_reporting_v1_pricing_intelligence_post
+    intent: Retrieve a paginated pricing intelligence report
+    question: Can I pull a historical pricing report for a date range?
+  - id: pricing_intelligence_export_reporting_v1_pricing_intelligence_export_post
+    intent: Export a pricing intelligence report
+    question: Can I export a pricing intelligence report to a file?
+  phrasing_ops: 4
   slug: mikmak-historical-pricing-reports-api
 - baseURL: https://api.mikmak.ai
   baseurl_source: declared
   description: The Offers API from MikMak — 1 operation(s) for offers.
   name: MikMak Offers API
+  phrasing_intents:
+  - id: getCommerceV1ProductcatalogOffersModelsById
+    intent: Find offers for a product
+    question: Where can I buy a product at the best price?
+  phrasing_ops: 1
   slug: mikmak-offers-api
 - baseURL: https://api.mikmak.ai
   baseurl_source: declared
   description: The Product API from MikMak — 1 operation(s) for product.
   name: MikMak Product API
+  phrasing_intents:
+  - id: getCommerceV1ProductsById
+    intent: Get a product by GTIN or UPC
+    question: How do I look up a product by its GTIN or UPC?
+  phrasing_ops: 1
   slug: mikmak-product-api
 - baseURL: https://api.mikmak.ai
   baseurl_source: declared
   description: The Product Search API from MikMak — 1 operation(s) for product search.
   name: MikMak Product Search API
+  phrasing_intents:
+  - id: getCommerceV1SearchProducts
+    intent: Search products in a commerce experience
+    question: How do I search products in a commerce experience?
+  phrasing_ops: 1
   slug: mikmak-product-search-api
 - baseURL: https://api.mikmak.ai
   baseurl_source: declared
   description: The Shoppable Recipe Reports API from MikMak — 4 operation(s) for shoppable recipe reports.
   name: MikMak Shoppable Recipe Reports API
+  phrasing_intents:
+  - id: shoppable_recipe_report_fields_reporting_v1_shoppable_recipe_report_fields_post
+    intent: List valid report dimensions and metrics
+    question: Which dimensions and metrics can I use in a shoppable recipe report?
+  - id: shoppable_recipe_report_filters_reporting_v1_shoppable_recipe_report_filters_post
+    intent: List valid filter values for a date range
+    question: What values can a recipe report filter take for a given date range?
+  - id: shoppable_recipe_report_reporting_v1_shoppable_recipe_report_post
+    intent: Run a paginated recipe report
+    question: How do I pull a shoppable recipe report for a date range?
+  - id: shoppable_recipe_export_reporting_v1_shoppable_recipe_report_export_post
+    intent: Export a recipe report
+    question: Can I export a shoppable recipe report to a file?
+  phrasing_ops: 4
   slug: mikmak-shoppable-recipe-reports-api
 artifact_total: 28
 collections:
@@ -125,7 +228,7 @@ common:
   url: finops/mikmak-finops.yml
 - group: other
   href: https://artifacts.apis.io/mikmak/capabilities/mikmak-capability-edges.yml
-  title: ''
+  title: MikMak Business Capability Map
   type: CapabilityMap
   url: capabilities/mikmak-capability-edges.yml
 - group: start
@@ -310,12 +413,37 @@ common:
   title: ''
   type: OpenAPI
   url: openapi/_original/mikmak-insights-api-openapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/mikmak/terms/mikmak-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mikmak-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mikmak/privacy/mikmak-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mikmak-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mikmak/compliance/mikmak-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mikmak-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mikmak/eligibility/mikmak-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mikmak-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mikmak/data-license/mikmak-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mikmak-data-license.yml
 created: '2025-02-21'
 description: MikMak is an eCommerce enablement and analytics platform for multichannel brands, converting shoppers across social media, retail media, brand-owned websites, search, CTV, display and QR codes. The platform pairs a Headless Commerce API — product lookup, retailer availability, offers, carts and experience configuration across a global retailer network — with the MikMak Insights reporting API that pushes purchase-intent and attributable-sales data into data lakes and BI tools, and a hosted Model Context Protocol server that exposes the same commerce surface to AI agents. MikMak acquired the French shoppable-media company Swaven in 2021, whose where-to-buy tag technology still powers the brand.com widget and whose name persists in the platform's asset hosts.
 finops:
 - has_sources: true
   method: derived
-  name: Mikmak Finops
+  name: MikMak Finops
   primary_unit: ''
   service_category: ''
   slug: mikmak-finops
@@ -330,21 +458,21 @@ modified: '2026-09-16'
 name: MikMak
 nav: Providers
 network: true
-overview: 'MikMak publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Availabilities API, Cart API, and 11 more. Tagged areas include Analytics, Commerce, E-Commerce, Multi-Channel, and Retail Media.
+overview: 'MikMak publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Authentication API, Availabilities API, Cart API, and 11 more. Tagged areas include Analytics, Commerce, E-Commerce, Multi-Channel, and Retail Media.
 
 
   The MikMak catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MikMak''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 36 more developer resources.'
+  MikMak''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 41 more developer resources.'
 plans:
-- name: Mikmak Plans Pricing
+- name: MikMak Plans Pricing
   plan_count: 0
   slug: mikmak-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 3
-  name: Mikmak Rate Limits
+  name: MikMak Rate Limits
   slug: mikmak-rate-limits
 rules:
 - authorship: generated
@@ -360,33 +488,50 @@ rules:
     warn: 8
   slug: mikmak-rules
 scopes:
-- name: Mikmak Scopes
+- name: MikMak Scopes
   scope_count: 1
   slug: mikmak-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 50.4
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.81
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 49.5
-    developer_ergonomics: 51.8
+    contract_quality: 56.0
+    developer_ergonomics: 50.6
     discoverability: 68.3
-    operational_transparency: 50.0
-  previous_composite: 48.3
+    operational_transparency: 52.4
+  previous_composite: 51.8
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 63.6
       derived: 0
       marker_coverage: 0.0
       total: 11
@@ -394,12 +539,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -407,25 +556,28 @@ score:
 screenshot: https://apis.io/screenshots/mikmak/mikmak-2026-06-20T185553.png
 security:
 - kind: authentication
-  name: Mikmak Authentication
+  name: MikMak Authentication
   slug: mikmak-authentication
   summary_line: apiKey/http/oauth2 · 5 schemes
 - kind: domain-security
-  name: Mikmak Domain Security
+  name: MikMak Domain Security
   slug: mikmak-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Mikmak Trust Center
+  name: MikMak Trust Center
   slug: mikmak-trust-center
   summary_line: SOC 2, ISO 27001, GDPR, CSA STAR
 skill_count: 3
 skills:
 - name: mikmak-insights-report
   slug: mikmak-insights-report
+  url: https://artifacts.apis.io/mikmak/skills/mikmak-insights-report.md
 - name: mikmak-product-detail
   slug: mikmak-product-detail
+  url: https://artifacts.apis.io/mikmak/skills/mikmak-product-detail.md
 - name: mikmak-where-to-buy
   slug: mikmak-where-to-buy
+  url: https://artifacts.apis.io/mikmak/skills/mikmak-where-to-buy.md
 slug: mikmak
 tags:
 - Analytics

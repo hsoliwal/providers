@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.shopgo.me/v1/management
@@ -181,14 +193,14 @@ modified: '2026-07-21'
 name: ShopGo
 nav: Providers
 network: true
-overview: 'ShopGo publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Orders API, Store API, and 2 more. Tagged areas include Company, E-Commerce, Online Store, Payments, and Shipping.
+overview: 'ShopGo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, Orders API, Store API, and 2 more. Tagged areas include Company, E-Commerce, Online Store, Payments, and Shipping.
 
 
   The ShopGo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   ShopGo''s developer surface includes documentation, API reference, authentication, and 15 more developer resources.'
-random_paper: 8
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -205,8 +217,25 @@ rules:
 score:
   band: thin
   composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 19.5
+      score: 10.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.09
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -216,10 +245,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 54.6
-    developer_ergonomics: 39.9
+    contract_quality: 57.3
+    developer_ergonomics: 39.0
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -243,9 +272,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -253,19 +282,21 @@ score:
 screenshot: https://apis.io/screenshots/shopgo/shopgo-2026-09-02T155259.png
 security:
 - kind: authentication
-  name: Shopgo Authentication
+  name: ShopGo Authentication
   slug: shopgo-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Shopgo Domain Security
+  name: ShopGo Domain Security
   slug: shopgo-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 skill_count: 2
 skills:
 - name: Provide custom ShopGo shipping rates via webhook
   slug: shopgo-custom-shipping-rates
+  url: https://artifacts.apis.io/shopgo/skills/shopgo-custom-shipping-rates.md
 - name: Process a ShopGo order (payment, authorization, fulfillment)
   slug: shopgo-process-order
+  url: https://artifacts.apis.io/shopgo/skills/shopgo-process-order.md
 slug: shopgo
 tags:
 - Company

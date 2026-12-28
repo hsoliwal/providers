@@ -15,56 +15,111 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.6
-  scored_at: '2026-11-06'
+  score: 59.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://dashboard.starbridge.ai
   baseurl_source: declared
   description: The Bridges API from Starbridge — 4 operation(s) for bridges.
   name: Starbridge Bridges API
+  phrasing_intents:
+  - id: listBridges
+    intent: List the organization's saved bridges
+    question: Which saved bridges watch for buyer activity in my organization?
+  - id: getBridge
+    intent: Get a saved bridge's configuration
+    question: What filter type and status does a particular bridge have?
+  - id: listBridgeRows
+    intent: List the rows a bridge has produced
+    question: What matches has a bridge produced, and which ones are still new?
+  - id: setBridgeRowStatus
+    intent: Set a bridge row's status
+    question: How do I mark a bridge row as actioned or saved?
+  phrasing_ops: 4
   slug: starbridge-bridges-api
 - baseURL: https://dashboard.starbridge.ai
   baseurl_source: declared
   description: The Buyer API from Starbridge — 4 operation(s) for buyer.
   name: Starbridge Buyer API
+  phrasing_intents:
+  - id: searchBuyers
+    intent: Find a public-sector buyer by name
+    question: How do I find a city or school district buyer by name?
+  - id: getBuyerAttribute
+    intent: Get one attribute of a buyer
+    question: What is a buyer's phone number or website?
+  - id: getBuyerSummary
+    intent: Get a strategy summary for a buyer
+    question: What is the buyer doing recently and what are its risks?
+  phrasing_ops: 3
   slug: starbridge-buyer-api
 - baseURL: https://dashboard.starbridge.ai
   baseurl_source: declared
   description: The Columns API from Starbridge — 1 operation(s) for columns.
   name: Starbridge Columns API
+  phrasing_intents:
+  - id: getBridgeColumnMetadata
+    intent: List a bridge's column settings
+    question: Which columns exist on my bridge and how are they configured?
+  phrasing_ops: 1
   slug: starbridge-columns-api
 - baseURL: https://dashboard.starbridge.ai
   baseurl_source: declared
   description: The External MCP API from Starbridge — 11 operation(s) for external mcp.
   name: Starbridge External MCP API
+  phrasing_intents:
+  - id: getBuyerAttributesBulk
+    intent: Get several attributes of a public-sector buyer
+    question: Can I fetch a city's phone number and website in one call?
+  phrasing_ops: 1
   slug: starbridge-external-mcp-api
 - baseURL: https://dashboard.starbridge.ai
   baseurl_source: declared
   description: The Signal API from Starbridge — 2 operation(s) for signal.
   name: Starbridge Signal API
+  phrasing_intents:
+  - id: listRecentBuyerSignals
+    intent: List recent signals for one buyer
+    question: What signals has a particular buyer triggered recently?
+  - id: listTopRecentSignals
+    intent: List top recent signals across the org
+    question: Which signals across the whole organization are the hottest right now?
+  phrasing_ops: 2
   slug: starbridge-signal-api
 artifact_total: 31
 asyncapis:
@@ -268,6 +323,31 @@ common:
   title: ''
   type: Support
   url: mailto:support@starbridge.ai
+- group: commercial
+  href: https://artifacts.apis.io/starbridge/terms/starbridge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/starbridge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/starbridge/privacy/starbridge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/starbridge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/starbridge/eligibility/starbridge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/starbridge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/starbridge/ai-preferences/starbridge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/starbridge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/starbridge/data-license/starbridge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/starbridge-data-license.yml
 created: '2026-07-17'
 description: Starbridge is an AI-powered go-to-market and sales-intelligence platform for vendors selling to the public sector and education — government agencies, K-12 school districts, and higher-education institutions. It surfaces early buying signals (RFPs, board meetings, purchases, conferences, contact and job changes), scores and enriches target accounts, and drafts personalized outbound and RFP responses. Starbridge exposes an external REST API (Bearer API keys), Ed25519-signed webhooks, and a hosted OAuth MCP server, plus published Agent Skills, so buyer intelligence can be pulled into CRMs (Salesforce, HubSpot), Slack, Zapier, and AI agents. Backed by Craft Ventures.
 finops:
@@ -288,18 +368,18 @@ modified: '2026-08-14'
 name: Starbridge
 nav: Providers
 network: true
-overview: 'Starbridge publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bridges API, Buyer API, Columns API, and 2 more. Tagged areas include Company, Artificial Intelligence, Sales Intelligence, Go-To-Market, and Public Sector.
+overview: 'Starbridge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Bridges API, Buyer API, Columns API, and 2 more. Tagged areas include Company, Artificial Intelligence, Sales Intelligence, Go-To-Market, and Public Sector.
 
 
   The Starbridge catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Starbridge''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, signup flow, and 31 more developer resources.'
+  Starbridge''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, signup flow, and 36 more developer resources.'
 plans:
 - name: Starbridge Plans Pricing
   plan_count: 0
   slug: starbridge-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Starbridge Rate Limits
@@ -324,23 +404,40 @@ scopes:
   summary_line: 1 scope · authorization_code/device_code
 score:
   band: strong
-  composite: 56.4
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.71
+      facet: regulatory
+      mean: 13.3
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.73
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 63.5
-    developer_ergonomics: 54.8
+    contract_quality: 65.5
+    developer_ergonomics: 53.5
     discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 55.0
+    operational_transparency: 40.5
+  previous_composite: 56.7
   provenance:
     conformance: first-party
     contracts:
@@ -355,9 +452,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -380,24 +477,34 @@ skill_count: 10
 skills:
 - name: bridges
   slug: starbridge-bridges
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-bridges.md
 - name: bulk-request-scoping
   slug: starbridge-bulk-request-scoping
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-bulk-request-scoping.md
 - name: buyer-attributes
   slug: starbridge-buyer-attributes
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-buyer-attributes.md
 - name: buyer-identification
   slug: starbridge-buyer-identification
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-buyer-identification.md
 - name: buyer-signals
   slug: starbridge-buyer-signals
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-buyer-signals.md
 - name: buyer-summary
   slug: starbridge-buyer-summary
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-buyer-summary.md
 - name: contact-search
   slug: starbridge-contact-search
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-contact-search.md
 - name: document-research
   slug: starbridge-document-research
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-document-research.md
 - name: general-outbound-email
   slug: starbridge-general-outbound-email
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-general-outbound-email.md
 - name: Starbridge
   slug: starbridge-published-skill
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-published-skill.md
 slug: starbridge
 tags:
 - Company

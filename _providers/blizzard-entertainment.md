@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -87,11 +99,6 @@ apis:
   slug: blizzard-entertainment-cards-api
 - baseURL: https://us.api.blizzard.com
   baseurl_source: declared
-  description: Retrieve character class and skill reference data.
-  name: Blizzard Entertainment Characters API
-  slug: blizzard-entertainment-characters-api
-- baseURL: https://us.api.blizzard.com
-  baseurl_source: declared
   description: Decode Hearthstone deck codes.
   name: Blizzard Entertainment Decks API
   slug: blizzard-entertainment-decks-api
@@ -122,11 +129,6 @@ apis:
   slug: blizzard-entertainment-mounts-api
 - baseURL: https://us.api.blizzard.com
   baseurl_source: declared
-  description: Retrieve player career and hero profile data.
-  name: Blizzard Entertainment Profiles API
-  slug: blizzard-entertainment-profiles-api
-- baseURL: https://us.api.blizzard.com
-  baseurl_source: declared
   description: Retrieve realm and connected-realm reference data.
   name: Blizzard Entertainment Realms API
   slug: blizzard-entertainment-realms-api
@@ -135,6 +137,16 @@ apis:
   description: Token issuance and inspection endpoints.
   name: Blizzard Entertainment Token API
   slug: blizzard-entertainment-token-api
+- baseURL: https://us.api.blizzard.com
+  baseurl_source: declared
+  description: Retrieve character class and skill reference data.
+  name: Blizzard Entertainment Characters API
+  slug: blizzard-entertainment-characters-api
+- baseURL: https://us.api.blizzard.com
+  baseurl_source: declared
+  description: Retrieve player career and hero profile data.
+  name: Blizzard Entertainment Profiles API
+  slug: blizzard-entertainment-profiles-api
 - baseURL: https://oauth.battle.net
   baseurl_source: declared
   description: OpenID Connect userinfo endpoint.
@@ -336,6 +348,11 @@ common:
   title: ''
   type: Compliance
   url: ''
+- group: other
+  href: https://artifacts.apis.io/blizzard-entertainment/privacy/blizzard-entertainment-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blizzard-entertainment-privacy-policy.yml
 created: '2026-05-05'
 description: Blizzard Entertainment is an American video game developer and publisher and a subsidiary of Activision Blizzard. Blizzard exposes a Battle.net Developer Portal that provides public OAuth 2.0 protected APIs returning game data and player profile data for its major franchises including World of Warcraft, Diablo III, StarCraft II, and Hearthstone.
 features:
@@ -377,18 +394,18 @@ modified: '2026-05-19'
 name: Blizzard Entertainment
 nav: Providers
 network: true
-overview: 'Blizzard Entertainment publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Achievements API, Acts API, Artisans API, and 15 more. Tagged areas include Games, Entertainment, Video Games, Game Data, and Battle.net.
+overview: 'Blizzard Entertainment publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Achievements API, Acts API, Artisans API, and 15 more. Tagged areas include Games, Entertainment, Video Games, Game Data, and Battle.net.
 
 
   The Blizzard Entertainment catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Blizzard Entertainment''s developer surface includes authentication, developer portal, documentation, getting-started guide, and 22 more developer resources.'
+  Blizzard Entertainment''s developer surface includes authentication, developer portal, documentation, getting-started guide, and 23 more developer resources.'
 plans:
 - name: Blizzard Entertainment Plans Pricing
   plan_count: 0
   slug: blizzard-entertainment-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 2
   name: Blizzard Entertainment Rate Limits
@@ -414,27 +431,44 @@ scopes:
 score:
   band: thin
   composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 15.1
+      score: 31.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.63
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 64.3
     catalog_earned_first_party: 8.0
     catalog_gap: 50.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 29.5
-    contract_quality: 54.0
-    developer_ergonomics: 16.1
-    discoverability: 78.6
-    operational_transparency: 23.7
+    contract_quality: 60.9
+    developer_ergonomics: 15.7
+    discoverability: 71.4
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 35.5
+  previous_composite: 38.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -450,9 +484,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -471,8 +505,10 @@ skill_count: 2
 skills:
 - name: blizzard-hearthstone-cards
   slug: blizzard-entertainment-hearthstone-cards
+  url: https://artifacts.apis.io/blizzard-entertainment/skills/blizzard-entertainment-hearthstone-cards.md
 - name: blizzard-wow-game-data
   slug: blizzard-entertainment-wow-game-data
+  url: https://artifacts.apis.io/blizzard-entertainment/skills/blizzard-entertainment-wow-game-data.md
 slug: blizzard-entertainment
 tags:
 - Games

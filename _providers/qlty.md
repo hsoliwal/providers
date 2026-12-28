@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://qlty.sh
@@ -110,6 +122,10 @@ common:
   title: ''
   type: Blog
   url: https://qlty.sh/blog
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/qltysh/qlty-skills
 created: '2026-06-21'
 description: Qlty is a code quality and coverage platform from the team behind Code Climate. It pairs the free Qlty CLI - a polyglot Rust tool for universal linting, auto-formatting, security scanning, and maintainability analysis - with Qlty Cloud, a hosted service for automated pull request review, code coverage upload, quality gates, and dashboards.
 finops:
@@ -126,24 +142,35 @@ modified: '2026-06-21'
 name: Qlty
 nav: Providers
 network: true
-overview: 'Qlty publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: CLI, Coverage Upload, and Cloud API. Tagged areas include Code Quality, Code Coverage, Static Analysis, Linting, and Developer Tools.
+overview: 'Qlty publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: CLI, Coverage Upload, and Cloud API. Tagged areas include Code Quality, Code Coverage, Static Analysis, Linting, and Developer Tools.
 
 
-  Qlty''s developer surface includes authentication, documentation, engineering blog, and 7 more developer resources.'
+  Qlty''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
 - name: Qlty Plans Pricing
   plan_count: 4
   slug: qlty-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 6
   name: Qlty Rate Limits
   slug: qlty-rate-limits
 score:
   band: emerging
-  composite: 21.7
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 24.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.17
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -151,21 +178,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
-    contract_quality: 35.2
-    developer_ergonomics: 23.8
+    contract_quality: 39.3
+    developer_ergonomics: 29.5
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 21.7
+    operational_transparency: 11.9
+  previous_composite: 23.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

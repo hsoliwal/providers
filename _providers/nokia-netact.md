@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Nokia Netact Agentic Access
+  name: Nokia NetAct Agentic Access
   operation_count: 9
   slug: nokia-netact-agentic-access
   summary_line: 9 operations · 2 acting
@@ -106,7 +118,7 @@ common:
   url: finops/nokia-netact-finops.yml
 - group: other
   href: https://artifacts.apis.io/nokia-netact/capabilities/nokia-netact-capability-edges.yml
-  title: ''
+  title: Nokia NetAct Business Capability Map
   type: CapabilityMap
   url: capabilities/nokia-netact-capability-edges.yml
 - group: agent
@@ -158,7 +170,7 @@ description: Nokia NetAct is a network management system that enables operators 
 finops:
 - has_sources: false
   method: generated
-  name: Nokia Netact Finops
+  name: Nokia NetAct Finops
   primary_unit: request
   service_category: API
   slug: nokia-netact-finops
@@ -178,7 +190,7 @@ modified: '2026-05-19'
 name: Nokia NetAct
 nav: Providers
 network: true
-overview: 'Nokia NetAct publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Configuration Management API, Fault Management API, Performance Management API, and 1 more. Tagged areas include Network Management, OSS, SNMP, and Telecommunications.
+overview: 'Nokia NetAct publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Configuration Management API, Fault Management API, Performance Management API, and 1 more. Tagged areas include Network Management, OSS, SNMP, and Telecommunications.
 
 
   The Nokia NetAct catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -186,13 +198,13 @@ overview: 'Nokia NetAct publishes 4 API contracts indexed on the [APIs.io](https
 
   Nokia NetAct''s developer surface includes authentication, developer portal, documentation, and 11 more developer resources.'
 plans:
-- name: Nokia Netact Plans Pricing
+- name: Nokia NetAct Plans Pricing
   plan_count: 3
   slug: nokia-netact-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Nokia Netact Rate Limits
+  name: Nokia NetAct Rate Limits
   slug: nokia-netact-rate-limits
 rules:
 - authorship: generated
@@ -208,7 +220,24 @@ rules:
   slug: nokia-netact-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.8
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 20.4
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.34
   coverage:
     artifact_dirs: 15
     catalog_earned: 57.7
@@ -218,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 58.5
-    developer_ergonomics: 31.0
+    contract_quality: 65.7
+    developer_ergonomics: 20.9
     discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 30.8
+    operational_transparency: 16.7
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     contracts:
@@ -237,9 +266,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 19.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -247,15 +276,15 @@ score:
 screenshot: https://apis.io/screenshots/nokia-netact/nokia-netact-2026-06-20T190353.png
 security:
 - kind: authentication
-  name: Nokia Netact Authentication
+  name: Nokia NetAct Authentication
   slug: nokia-netact-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Nokia Netact Domain Security
+  name: Nokia NetAct Domain Security
   slug: nokia-netact-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Nokia Netact Vulnerability Disclosure
+  name: Nokia NetAct Vulnerability Disclosure
   slug: nokia-netact-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: nokia-netact

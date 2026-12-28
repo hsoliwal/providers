@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -55,33 +67,99 @@ apis:
   baseurl_source: declared
   description: Manage automation workflows
   name: Albato Automations API
+  phrasing_intents:
+  - id: listAutomations
+    intent: List automation workflows
+    question: Which automations are in my account?
+  - id: createAutomation
+    intent: Create an automation workflow
+    question: How do I create a new automation workflow?
+  - id: getAutomation
+    intent: Get an automation workflow
+    question: What steps does a particular automation contain?
+  - id: updateAutomation
+    intent: Update an automation workflow
+    question: How do I change the steps of an existing automation?
+  - id: deleteAutomation
+    intent: Delete an automation workflow
+    question: How do I delete an automation I no longer need?
+  - id: enableAutomation
+    intent: Activate an automation
+    question: How do I start an automation processing triggers?
+  - id: disableAutomation
+    intent: Pause an automation
+    question: How do I pause an automation without deleting it?
+  phrasing_ops: 7
   slug: albato-automations-api
 - baseURL: https://albato.com/api/v1
   baseurl_source: declared
   description: Manage app connectors
   name: Albato Connectors API
+  phrasing_intents:
+  - id: listConnectors
+    intent: List app connectors for embedded use
+    question: Which app connectors can I embed in my product?
+  phrasing_ops: 1
   slug: albato-connectors-api
 - baseURL: https://albato.com/api/v1
   baseurl_source: declared
   description: Monitor automation execution history
   name: Albato Executions API
+  phrasing_intents:
+  - id: listExecutions
+    intent: List an automation's execution history
+    question: What runs of an automation have failed recently?
+  phrasing_ops: 1
   slug: albato-executions-api
 - baseURL: https://albato.com/api/v1
   baseurl_source: declared
   description: Manage embedded teams (customer accounts)
   name: Albato Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List embedded customer teams
+    question: Which embedded teams exist in my embedded iPaaS?
+  - id: createTeam
+    intent: Create an embedded customer team
+    question: How do I create a new customer account for embedded iPaaS?
+  - id: getTeam
+    intent: Get an embedded team
+    question: What are the details of one embedded team?
+  - id: updateTeam
+    intent: Update an embedded team
+    question: Can I rename an existing customer account?
+  - id: deleteTeam
+    intent: Delete an embedded team
+    question: Can I delete a customer account and everything in it?
+  phrasing_ops: 5
   slug: albato-teams-api
 - baseURL: https://albato.com/api/v1
   baseurl_source: declared
   description: Manage automation templates
   name: Albato Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List embedded automation templates
+    question: Which automation templates can embedded users choose from?
+  - id: createTemplate
+    intent: Create an embedded automation template
+    question: How do I make a new automation template available to embedded users?
+  phrasing_ops: 2
   slug: albato-templates-api
 - baseURL: https://albato.com/api/v1
   baseurl_source: declared
   description: Manage team users
   name: Albato Users API
+  phrasing_intents:
+  - id: listTeamUsers
+    intent: List the users on a team
+    question: Who are the members of a particular team?
+  - id: createTeamUser
+    intent: Add a user to a team
+    question: How do I invite a new person to a team?
+  phrasing_ops: 2
   slug: albato-users-api
-artifact_total: 72
+artifact_total: 77
 collections:
 - collection_type: postman
   name: Albato Automations API
@@ -120,6 +198,80 @@ collections:
   name: Albato Automations Users API
   slug: open-albato-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/albato/vendors/albato-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/albato-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/albato/rules/albato-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/albato-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/albato/rules/albato-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/albato-rules.yml
+- group: design
+  href: https://artifacts.apis.io/albato/rules/albato-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/albato-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/albato/json-ld/albato-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/albato-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/albato/vocabulary/albato-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/albato-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/albato/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/albato/data-model/albato-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/albato-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://albato.com/security
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.albato.com/
+- group: agent
+  href: https://artifacts.apis.io/albato/llms/albato-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/albato-llms.txt
+- group: other
+  href: https://artifacts.apis.io/albato/hosts/albato-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/albato-hosts.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.albato.com/en/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://albato.com/app/user/signup
+- group: auth
+  title: ''
+  type: Security
+  url: https://albato.com/security
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.albato.com/reference
 - group: commercial
   href: https://artifacts.apis.io/albato/plans/albato-plans-pricing.yml
   title: ''
@@ -140,11 +292,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/albato-automations-overlay.yaml
-- group: build
-  href: https://artifacts.apis.io/albato/packages/albato-packages.yml
-  title: ''
-  type: Packages
-  url: packages/albato-packages.yml
 - group: agent
   href: https://artifacts.apis.io/albato/well-known/albato-well-known.yml
   title: ''
@@ -218,6 +365,10 @@ common:
   title: Albato Embedded Pricing
   type: Pricing
   url: https://albato.com/embedded/pricing
+- group: build
+  title: 1,000+ App Integrations
+  type: Integrations
+  url: https://albato.com/apps/all-integrations
 - group: company
   title: ''
   type: Blog
@@ -265,6 +416,26 @@ common:
   title: ''
   type: LlmsText
   url: https://albato.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/albato/terms/albato-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/albato-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/albato/privacy/albato-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/albato-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/albato/compliance/albato-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/albato-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/albato/data-license/albato-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/albato-data-license.yml
 created: '2025-06-06'
 description: Albato is a no-code automation platform and embedded iPaaS that enables businesses to automate workflows by connecting 1,000+ apps without writing code. Supports multi-step automations with triggers, actions, conditions, and delays. Albato Embedded allows SaaS companies to offer white-label native integrations to their customers.
 examples:
@@ -381,6 +552,10 @@ jsonld:
   name: Albato Albato Context
   property_count: 36
   slug: albato-albato-context
+- class_count: 13
+  name: Albato Context
+  property_count: 24
+  slug: albato-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server over HTTP; 16 tools listed. A candidate, not confirmed as published by the provider.
@@ -390,13 +565,13 @@ modified: '2026-05-19'
 name: Albato
 nav: Providers
 network: true
-overview: 'Albato publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automations API, Connectors API, Executions API, and 3 more. Tagged areas include No-Code Automation, Workflow Automation, Embedded iPaaS, App Integration, and Integration.
+overview: 'Albato publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Automations API, Connectors API, Executions API, and 3 more. Tagged areas include No-Code Automation, Workflow Automation, Embedded iPaaS, App Integration, and Integration.
 
 
-  The Albato catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Albato catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Albato''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, FAQ, and 26 more developer resources.'
+  Albato''s developer surface includes support, signup flow, API reference, authentication, documentation, getting-started guide, pricing, and 45 more developer resources.'
 plans:
 - name: Albato Plans Pricing
   plan_count: 6
@@ -404,7 +579,7 @@ plans:
 - name: Albato Price Estimates
   plan_count: 0
   slug: albato-price-estimates
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Albato Rate Limits
@@ -422,6 +597,18 @@ rules:
     warn: 4
   slug: albato-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Albato API Rules
+  rule_count: 60
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 1
+  slug: albato-rules
+- authorship: generated
   effective_rule_count: 72
   extends:
   - spectral:oas
@@ -434,45 +621,63 @@ rules:
     warn: 15
   slug: albato-spectral-rules
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 65.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 15.1
+      score: 26.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.16
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 81.0
+    artifact_dirs: 42
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
-    contract_governance: 31.8
-    contract_quality: 66.1
-    developer_ergonomics: 36.9
+    access_clarity: 87.2
+    contract_governance: 45.5
+    contract_quality: 74.1
+    developer_ergonomics: 54.0
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 54.1
+    operational_transparency: 35.7
+  previous_composite: 65.2
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/albato/albato-2026-06-20T171504.png
 security:
 - kind: authentication
@@ -482,11 +687,22 @@ security:
 - kind: domain-security
   name: Albato Domain Security
   slug: albato-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Albato Trust Center
   slug: albato-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 3
+skills:
+- name: albato-create-and-enable-automation
+  slug: albato-create-and-enable-automation
+  url: https://artifacts.apis.io/albato/skills/albato-create-and-enable-automation.md
+- name: albato-manage-team-users
+  slug: albato-manage-team-users
+  url: https://artifacts.apis.io/albato/skills/albato-manage-team-users.md
+- name: albato-teams-manage
+  slug: albato-teams-manage
+  url: https://artifacts.apis.io/albato/skills/albato-teams-manage.md
 slug: albato
 tags:
 - No-Code Automation

@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Free
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,30 +21,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Olympusdao Agentic Access
+  name: OlympusDAO Agentic Access
   operation_count: 22
   slug: olympusdao-agentic-access
   summary_line: 22 operations
@@ -55,16 +70,19 @@ apis:
   slug: olympus-ohm-total-supply-api
 - baseURL: https://treasury-subgraph-api.olympusdao.finance
   baseurl_source: declared
+  conformant_ops: 1
   description: API health and readiness endpoints.
   name: OlympusDAO Health API
   slug: olympusdao-health-api
 - baseURL: https://treasury-subgraph-api.olympusdao.finance
   baseurl_source: declared
+  conformant_ops: 0
   description: Deprecated WunderGraph-compatible /operations routes.
   name: OlympusDAO Legacy API
   slug: olympusdao-legacy-api
 - baseURL: https://treasury-subgraph-api.olympusdao.finance
   baseurl_source: declared
+  conformant_ops: 1
   description: Date bounds and indexer metadata.
   name: OlympusDAO Metadata API
   slug: olympusdao-metadata-api
@@ -185,7 +203,7 @@ modified: '2026-09-16'
 name: OlympusDAO
 nav: Providers
 network: true
-overview: 'OlympusDAO publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Legacy API, Metadata API, and 5 more. Tagged areas include DeFi, Protocol-Owned Liquidity, Reserve Currency, Treasury, and Staking.
+overview: 'OlympusDAO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Health API, Legacy API, Metadata API, and 5 more. Tagged areas include DeFi, Protocol-Owned Liquidity, Reserve Currency, Treasury, and Staking.
 
 
   The OlympusDAO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -215,7 +233,18 @@ rules:
   slug: olympusdao-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 24.1
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    base: 25.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.5
   coverage:
     artifact_dirs: 17
     catalog_earned: 44.3
@@ -223,15 +252,15 @@ score:
     catalog_gap: 70.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 50.7
-    developer_ergonomics: 11.9
-    discoverability: 67.9
-    operational_transparency: 5.3
-  previous_composite: 22.9
+    contract_quality: 57.4
+    developer_ergonomics: 11.6
+    discoverability: 60.7
+    operational_transparency: 4.8
+  previous_composite: 24.5
   provenance:
     agentic_access: derived
     contracts:
@@ -244,9 +273,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -255,7 +284,7 @@ score:
 screenshot: https://apis.io/screenshots/olympusdao/olympusdao-2026-06-20T190659.png
 security:
 - kind: domain-security
-  name: Olympusdao Domain Security
+  name: OlympusDAO Domain Security
   slug: olympusdao-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: olympusdao

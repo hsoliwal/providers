@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Provides digital reality capture services and data access for 3D scanning, aerial surveys, and virtual tours.
@@ -83,11 +95,22 @@ modified: '2026-10-23'
 name: DigiScript
 nav: Providers
 network: true
-overview: DigiScript is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Reality Capture, 3D Scanning, AerialSurvey, and Construction.
-random_paper: 18
+overview: DigiScript is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Reality Capture, 3D Scanning, Aerial Survey, and Construction.
+random_paper: 34
 score:
   band: minimal
-  composite: 4.7
+  composite: 4.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    base: 6.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.14
   coverage:
     artifact_dirs: 7
     catalog_earned: 30.0
@@ -103,15 +126,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 4.7
+  previous_composite: 4.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -120,7 +144,7 @@ score:
 screenshot: https://apis.io/screenshots/digiscript/digiscript-2026-11-03T130703.png
 security:
 - kind: domain-security
-  name: Digiscript Domain Security
+  name: DigiScript Domain Security
   slug: digiscript-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: digiscript
@@ -128,7 +152,7 @@ tags:
 - Company
 - Reality Capture
 - 3D Scanning
-- AerialSurvey
+- Aerial Survey
 - Construction
 website: https://www.digiscriptinc.com/
 ---

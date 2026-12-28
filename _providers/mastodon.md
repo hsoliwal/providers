@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 22.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: This is an OpenAPI for the Mastodon API.
@@ -81,27 +93,27 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/joinmastodon
 - group: start
-  title: ''
+  title: Getting started with the API - Mastodon documentation
   type: GettingStarted
   url: https://docs.joinmastodon.org/client/intro/
 - group: operate
-  title: ''
+  title: Rate limits - Mastodon documentation
   type: RateLimits
   url: https://docs.joinmastodon.org/api/rate-limits/
 - group: auth
-  title: ''
+  title: OAuth Tokens - Mastodon documentation
   type: Authentication
   url: https://docs.joinmastodon.org/api/oauth-tokens/
 - group: auth
-  title: ''
+  title: OAuth Scopes - Mastodon documentation
   type: OauthScopes
   url: https://docs.joinmastodon.org/api/oauth-scopes/
 - group: build
-  title: ''
+  title: Postman Workspace
   type: PostmanWorkspace
   url: https://www.postman.com/api-evangelist/mastodon/overview
 - group: company
-  title: ''
+  title: Mastodon Blog
   type: Blog
   url: https://blog.joinmastodon.org/index.xml
 created: '2024-11-16'
@@ -131,7 +143,7 @@ plans:
 - name: Mastodon Plans Pricing
   plan_count: 3
   slug: mastodon-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Mastodon Rate Limits
@@ -150,10 +162,21 @@ rules:
     warn: 8
   slug: mastodon-asyncapi-spectral-rules
 score:
-  band: thin
-  composite: 26.5
+  band: emerging
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 26.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.95
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 15
     catalog_earned: 36.8
     catalog_earned_first_party: 0.0
     catalog_gap: 78.3
@@ -161,13 +184,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 11.4
     contract_quality: 39.2
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 26.5
+    operational_transparency: 11.9
+  previous_composite: 26.0
   provenance:
     contracts:
       callable: 0.0
@@ -179,9 +202,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

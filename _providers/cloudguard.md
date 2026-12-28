@@ -15,37 +15,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: half
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 376
-  human_in_the_loop: 43
-  name: Cloudguard Agentic Access
+- acting_count: 372
+  human_in_the_loop: 23
+  name: CloudGuard Agentic Access
   operation_count: 823
   slug: cloudguard-agentic-access
-  summary_line: 823 operations · 376 acting · 43 human-in-the-loop
+  summary_line: 823 operations · 372 acting · 23 human-in-the-loop
 api_count: 23
 apis:
 - description: CloudGuard WAF (formerly CloudGuard AppSec) protects web applications and APIs with contextual machine-learning threat prevention. Its management API is GraphQL, reached through the Check Point Infini
@@ -1072,7 +1084,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/cloudguard/capabilities/cloudguard-capability-edges.yml
-  title: ''
+  title: CloudGuard Business Capability Map
   type: CapabilityMap
   url: capabilities/cloudguard-capability-edges.yml
 - group: other
@@ -1361,7 +1373,7 @@ description: 'Check Point CloudGuard is a Cloud Native Application Protection Pl
 finops:
 - has_sources: true
   method: derived
-  name: Cloudguard Finops
+  name: CloudGuard Finops
   primary_unit: ''
   service_category: ''
   slug: cloudguard-finops
@@ -1381,7 +1393,7 @@ modified: '2026-09-05'
 name: CloudGuard
 nav: Providers
 network: true
-overview: 'CloudGuard publishes 204 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Lease API, Access Lease Invitation API, Account Trust API, and 201 more. Tagged areas include Check Point, CNAPP, Cloud Security, Cloud Security Posture Management, and Compliance.
+overview: 'CloudGuard publishes 23 API contracts, indexed on the [APIs.io](https://apis.io/) network as 204 APIs, including Access Lease API, Access Lease Invitation API, Account Trust API, and 201 more. Tagged areas include Check Point, CNAPP, Cloud Security, Cloud Security Posture Management, and Compliance.
 
 
   The CloudGuard catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -1389,13 +1401,13 @@ overview: 'CloudGuard publishes 204 API contracts indexed on the [APIs.io](https
 
   CloudGuard''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, support, engineering blog, and 53 more developer resources.'
 plans:
-- name: Cloudguard Plans Pricing
+- name: CloudGuard Plans Pricing
   plan_count: 0
   slug: cloudguard-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 0
-  name: Cloudguard Rate Limits
+  name: CloudGuard Rate Limits
   slug: cloudguard-rate-limits
 rules:
 - authorship: unmarked
@@ -1412,23 +1424,40 @@ rules:
   slug: cloudguard-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 15.1
+      score: 18.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 45.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.72
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 43.8
     catalog_earned_first_party: 0.0
     catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 15.9
-    contract_quality: 57.6
-    developer_ergonomics: 73.2
+    contract_quality: 58.8
+    developer_ergonomics: 73.8
     discoverability: 68.3
-    operational_transparency: 42.1
-  previous_composite: 47.3
+    operational_transparency: 40.5
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1436,7 +1465,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 208
+      total: 202
     mcp: first-party
     skills: derived
   regulatory:
@@ -1444,9 +1473,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1454,25 +1483,30 @@ score:
 screenshot: https://apis.io/screenshots/cloudguard/cloudguard-2026-06-20T174606.png
 security:
 - kind: authentication
-  name: Cloudguard Authentication
+  name: CloudGuard Authentication
   slug: cloudguard-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cloudguard Domain Security
+  name: CloudGuard Domain Security
   slug: cloudguard-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5
 skills:
 - name: cloudguard-configure-compliance-notifications
   slug: cloudguard-configure-compliance-notifications
+  url: https://artifacts.apis.io/cloudguard/skills/cloudguard-configure-compliance-notifications.md
 - name: cloudguard-kubernetes-image-assurance
   slug: cloudguard-kubernetes-image-assurance
+  url: https://artifacts.apis.io/cloudguard/skills/cloudguard-kubernetes-image-assurance.md
 - name: cloudguard-onboard-aws-account
   slug: cloudguard-onboard-aws-account
+  url: https://artifacts.apis.io/cloudguard/skills/cloudguard-onboard-aws-account.md
 - name: cloudguard-run-posture-assessment
   slug: cloudguard-run-posture-assessment
+  url: https://artifacts.apis.io/cloudguard/skills/cloudguard-run-posture-assessment.md
 - name: cloudguard-triage-findings
   slug: cloudguard-triage-findings
+  url: https://artifacts.apis.io/cloudguard/skills/cloudguard-triage-findings.md
 slug: cloudguard
 tags:
 - Check Point

@@ -12,37 +12,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Robin Ai Agentic Access
+  name: Robin AI Agentic Access
   operation_count: 14
   slug: robin-ai-agentic-access
   summary_line: 14 operations · 6 acting
@@ -73,7 +85,7 @@ apis:
   description: Reusable prompt sets that drive Table extraction
   name: Robin AI Templates API
   slug: robin-ai-templates-api
-artifact_total: 57
+artifact_total: 59
 collections:
 - collection_type: open
   name: Robin Legal Intelligence Platform Documents API
@@ -94,13 +106,57 @@ collections:
   name: Robin Legal Intelligence Platform API
   slug: open-robin-ai
 common:
+- group: design
+  href: https://artifacts.apis.io/robin-ai/rules/robin-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/robin-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/robin-ai/rules/robin-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/robin-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/robin-ai/vocabulary/robin-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/robin-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/robin-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/robin-ai/data-model/robin-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/robin-ai-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://robinai.com/security
+- group: design
+  href: https://artifacts.apis.io/robin-ai/errors/robin-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/robin-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/robin-ai/conformance/robin-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/robin-ai-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/robin-ai/hosts/robin-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/robin-ai-hosts.yml
 - group: build
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/robin-ai/overview
 - group: other
   href: https://artifacts.apis.io/robin-ai/capabilities/robin-ai-capability-edges.yml
-  title: ''
+  title: Robin AI Business Capability Map
   type: CapabilityMap
   url: capabilities/robin-ai-capability-edges.yml
 - group: agent
@@ -128,35 +184,35 @@ common:
   type: Website
   url: https://robinai.com
 - group: start
-  title: ''
+  title: Robin API Portal
   type: Portal
   url: https://robinai.com/robin-api
 - group: docs
-  title: ''
+  title: Robin Legal Intelligence Platform API Documentation
   type: Documentation
   url: https://robinai.com/robin-api
 - group: docs
-  title: ''
+  title: Introducing Robin's Tables API
   type: Documentation
   url: https://robinai.com/news-and-resources/blog/introducing-robins-tables-api-unlock-structured-data-from-legal-documents
 - group: docs
-  title: ''
+  title: Legal Intelligence Platform Overview
   type: Documentation
   url: https://robinai.com/news-and-resources/robin-university/legal-intelligence-platform-an-ai-powered-hub-for-all-your-legal-data
 - group: docs
-  title: ''
+  title: How to Streamline Contract Review with Robin AI
   type: Documentation
   url: https://robinai.com/news-and-resources/robin-university/how-to-streamline-your-contract-review-with-robin-ai
 - group: docs
-  title: ''
+  title: Legal AI Buyer's Guide
   type: Documentation
   url: https://robinai.com/news-and-resources/guides-reports/legal-ai-buyers-guide
 - group: start
-  title: ''
+  title: Robin AI Web App
   type: Signup
   url: https://app.robinai.com
 - group: start
-  title: ''
+  title: Request a Demo
   type: Signup
   url: https://robinai.com/demo
 - group: commercial
@@ -168,11 +224,6 @@ common:
   title: ''
   type: Plans
   url: plans/robin-ai-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/robin-ai/rate-limits/robin-ai-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/robin-ai-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/robin-ai/finops/robin-ai-finops.yml
   title: ''
@@ -231,13 +282,17 @@ common:
   type: GitHubOrganization
   url: https://github.com/ai-robin
 - group: other
-  title: ''
+  title: AWS Marketplace
   type: Marketplace
   url: https://aws.amazon.com/marketplace/reviews/reviews-list/prodview-zvgmcfv4tqtma
 - group: other
-  title: ''
+  title: Microsoft AppSource (Word Add-In)
   type: Marketplace
   url: https://marketplace.microsoft.com/en-in/product/office/WA200006060
+- group: build
+  title: Microsoft Word Add-In
+  type: Integrations
+  url: https://robinai.com/robin-api
 - group: other
   title: ''
   type: Customers
@@ -258,18 +313,23 @@ common:
   title: ''
   type: CompanyStatus
   url: ''
+- group: other
+  href: https://artifacts.apis.io/robin-ai/compliance/robin-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/robin-ai-compliance.yml
 created: '2026-05-24'
 description: Robin AI is a London-headquartered legal intelligence platform founded in 2019 by former Clifford Chance disputes lawyer Richard Robinson and machine learning researcher James Clough. The platform automates contract review, drafting, search, obligation tracking, and structured extraction for enterprise legal teams via a Microsoft Word add-in, a web workspace, and a public REST API. Robin AI shipped on Anthropic's Claude models (Claude 3 entered the stack in March 2024) and processed 500k+ documents for customers including KPMG, PwC, Pfizer, GE, UBS, and PepsiCo, advertising 80% faster contract review and 3-second clause search. The company's public-facing Robin Legal Intelligence Platform API (openapi 3.1.0, version 0.2.0-dev, base URL https://api.robinai.com, X-API-Key auth) exposes Documents, Templates, Tables, Properties, and Groups — the Tables API is the flagship extraction surface that turns unstructured legal text into clean structured data tables for CLMs, CRMs, ERPs,
   BI dashboards, and risk engines. NOTE Robin AI collapsed in late 2025 after failing to close a $50M funding round; the managed services arm was acquired by Scissero in December 2025 and the engineering team was acqui-hired by Microsoft in January 2026 to strengthen Word's legal AI capabilities. This profile documents the API surface as it was published at robinai.com/robin-api.
 examples:
 - key_count: 2
-  name: Robin Ai Create Document Example
+  name: Robin AI Create Document Example
   slug: robin-ai-create-document-example
 - key_count: 2
-  name: Robin Ai Create Table Example
+  name: Robin AI Create Table Example
   slug: robin-ai-create-table-example
 - key_count: 2
-  name: Robin Ai List Table Results Example
+  name: Robin AI List Table Results Example
   slug: robin-ai-list-table-results-example
 features:
 - Tables API — bulk extraction of structured data points from contract portfolios using reusable Templates
@@ -289,7 +349,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Robin Ai Finops
+  name: Robin AI Finops
   primary_unit: ''
   service_category: ''
   slug: robin-ai-finops
@@ -315,7 +375,7 @@ json_schemas:
   property_count: 6
   slug: robin-ai-template
 json_structures:
-- name: Robin Ai Document Structure
+- name: Robin AI Document Structure
   property_count: 0
   slug: robin-ai-document-structure
 jsonld:
@@ -328,21 +388,21 @@ modified: '2026-05-24'
 name: Robin AI
 nav: Providers
 network: true
-overview: 'Robin AI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Groups API, Properties API, and 2 more. Tagged areas include Legal, Legal Tech, Contract Review, Contract Analysis, and Contract Lifecycle Management.
+overview: 'Robin AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Documents API, Groups API, Properties API, and 2 more. Tagged areas include Legal, Legal Tech, Contract Review, Contract Analysis, and Contract Lifecycle Management.
 
 
   The Robin AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Robin AI''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, support, and 27 more developer resources.'
+  Robin AI''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, support, and 37 more developer resources.'
 plans:
-- name: Robin Ai Plans Pricing
+- name: Robin AI Plans Pricing
   plan_count: 4
   slug: robin-ai-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Robin Ai Rate Limits
+  name: Robin AI Rate Limits
   slug: robin-ai-rate-limits
 rules:
 - authorship: generated
@@ -369,23 +429,40 @@ rules:
     warn: 2
   slug: robin-ai-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.26
+      facet: regulatory
+      mean: 15.1
+      score: 16.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.53
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 61.5
+    artifact_dirs: 32
+    catalog_earned: 66.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.5
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
-    contract_governance: 13.6
-    contract_quality: 55.0
-    developer_ergonomics: 39.3
-    discoverability: 67.0
-    operational_transparency: 2.6
+    access_clarity: 39.4
+    contract_governance: 31.8
+    contract_quality: 63.4
+    developer_ergonomics: 40.1
+    discoverability: 67.9
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -394,22 +471,25 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 37.6
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -417,17 +497,25 @@ score:
 screenshot: https://apis.io/screenshots/robin-ai/robin-ai-2026-06-20T193139.png
 security:
 - kind: authentication
-  name: Robin Ai Authentication
+  name: Robin AI Authentication
   slug: robin-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Robin Ai Domain Security
+  name: Robin AI Domain Security
   slug: robin-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: DNSSEC
 - kind: trust-center
-  name: Robin Ai Trust Center
+  name: Robin AI Trust Center
   slug: robin-ai-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 2
+skills:
+- name: robin-ai-create-and-build-table
+  slug: robin-ai-create-and-build-table
+  url: https://artifacts.apis.io/robin-ai/skills/robin-ai-create-and-build-table.md
+- name: robin-ai-create-document-with-properties
+  slug: robin-ai-create-document-with-properties
+  url: https://artifacts.apis.io/robin-ai/skills/robin-ai-create-document-with-properties.md
 slug: robin-ai
 tags:
 - Legal

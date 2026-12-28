@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'OAI-PMH 2.0 harvesting interface of the ZFDM Research Data Repository. Verified live 2026-09-01: repositoryName "ZFDM Repository", adminEmail repository.fdm@uni-hamburg.de, earliest datestamp 2019-04-'
@@ -74,6 +86,7 @@ apis:
   slug: open-access-portal
 - baseURL: https://www.fdr.uni-hamburg.de/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Curated collections within the repository.
   name: Universität Hamburg Communities API
   slug: universitat-hamburg-communities-api
@@ -84,11 +97,13 @@ apis:
   slug: universitat-hamburg-files-api
 - baseURL: https://www.fdr.uni-hamburg.de/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Controlled license vocabulary used by records.
   name: Universität Hamburg Licenses API
   slug: universitat-hamburg-licenses-api
 - baseURL: https://www.fdr.uni-hamburg.de/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Published research-data records and their metadata.
   name: Universität Hamburg Records API
   slug: universitat-hamburg-records-api
@@ -188,20 +203,30 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/universitat-hamburg/privacy/universitat-hamburg-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/universitat-hamburg-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/universitat-hamburg/data-license/universitat-hamburg-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/universitat-hamburg-data-license.yml
 created: '2026-06-03'
 description: 'Universität Hamburg is a public research university in Hamburg, Germany, and one of the largest in the country. It operates no central developer portal, publishes no OpenAPI of its own, and has no course, registrar, campus-life or open-data API — the STiNE campus-management system and the Katalogplus discovery service are both behind an authorization wall. What it does operate, on its own hosts and with its own engineering, is scholarly-communication and identity infrastructure: a research-data repository (ZFDM, www.fdr.uni-hamburg.de) whose read API returns unauthenticated JSON with CORS and rate-limit headers; five live OAI-PMH 2.0 repositories across dissertations, research data, the university press, its journal server and its digitized collections; and its own Shibboleth SAML 2.0 Identity Provider, whose metadata is published at login.uni-hamburg.de and registered in the DFN-AAI federation and thereby in eduGAIN. It is a DataCite registrant (prefix 10.25592) and its library
   is a Crossref member (prefix 10.15460). Almost all of this is library-and-computing-centre infrastructure rather than a product; none of it is documented for third-party developers.'
 examples:
 - key_count: 11
-  name: Universitat Hamburg Zfdm Community Uhh Example
+  name: Universität Hamburg Zfdm Community Uhh Example
   slug: universitat-hamburg-zfdm-community-uhh-example
 - key_count: 3
-  name: Universitat Hamburg Zfdm Licenses Example
+  name: Universität Hamburg Zfdm Licenses Example
   slug: universitat-hamburg-zfdm-licenses-example
 finops:
 - has_sources: true
   method: generated
-  name: Universitat Hamburg Finops
+  name: Universität Hamburg Finops
   primary_unit: ''
   service_category: Education
   slug: universitat-hamburg-finops
@@ -217,21 +242,21 @@ modified: '2026-09-01'
 name: Universität Hamburg
 nav: Providers
 network: true
-overview: 'Universität Hamburg publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Communities API, Files API, Licenses API, and 12 more. Tagged areas include Education, Higher Education, University, Germany, and Research Data.
+overview: 'Universität Hamburg publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Communities API, Files API, Licenses API, and 12 more. Tagged areas include Education, Higher Education, University, Germany, and Research Data.
 
 
   The Universität Hamburg catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Universität Hamburg''s developer surface includes engineering blog, support, authentication, and 19 more developer resources.'
+  Universität Hamburg''s developer surface includes engineering blog, support, authentication, and 21 more developer resources.'
 plans:
-- name: Universitat Hamburg Plans Pricing
+- name: Universität Hamburg Plans Pricing
   plan_count: 2
   slug: universitat-hamburg-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Universitat Hamburg Rate Limits
+  name: Universität Hamburg Rate Limits
   slug: universitat-hamburg-rate-limits
 rules:
 - authorship: generated
@@ -248,9 +273,20 @@ rules:
   slug: universitat-hamburg-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 18.4
+      score: 19.8
+      weight: 0.15
+    base: 27.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.73
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -258,12 +294,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 23.7
-    developer_ergonomics: 35.7
+    contract_quality: 25.7
+    developer_ergonomics: 34.9
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -272,7 +308,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 27.6
+  previous_composite: 27.7
   provenance:
     conformance: first-party
     contracts:
@@ -285,9 +321,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -296,11 +332,11 @@ score:
 screenshot: https://apis.io/screenshots/universitat-hamburg/universitat-hamburg-2026-06-20T200115.png
 security:
 - kind: authentication
-  name: Universitat Hamburg Authentication
+  name: Universität Hamburg Authentication
   slug: universitat-hamburg-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Universitat Hamburg Domain Security
+  name: Universität Hamburg Domain Security
   slug: universitat-hamburg-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: universitat-hamburg

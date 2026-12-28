@@ -14,30 +14,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 4.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Developer portal for Espressif APIs and SDKs.
@@ -127,6 +139,43 @@ common:
   title: ''
   type: Website
   url: https://www.espressif.com
+- group: commercial
+  href: https://artifacts.apis.io/espressif/terms/espressif-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/espressif-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/espressif/privacy/espressif-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/espressif-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/espressif/eligibility/espressif-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/espressif-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/espressif/ai-preferences/espressif-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/espressif-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/espressif/data-license/espressif-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/espressif-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/espressif/esp-claw-skills-lab
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/espressif/esp-claw
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/espressif/esp-vision
 coverage:
   checked: '2026-10-13'
   detail: Developer portal provides documentation but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts.
@@ -142,30 +191,41 @@ modified: '2026-10-13'
 name: Espressif Systems
 nav: Providers
 network: true
-overview: 'Espressif Systems is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include SoCs, Modules, Development Kits, IoT, and AIoT.
+overview: 'Espressif Systems is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include SO CS, Modules, Development Kits, IoT, and AIoT.
 
 
-  Espressif Systems'' developer surface includes authentication, support, signup flow, engineering blog, getting-started guide, documentation, API reference, and 12 more developer resources.'
+  Espressif Systems'' developer surface includes authentication, support, signup flow, engineering blog, getting-started guide, documentation, API reference, and 20 more developer resources.'
 random_paper: 20
 score:
-  band: emerging
-  composite: 20.6
+  band: thin
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 31.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.17
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 36.9
-    discoverability: 54.5
-    operational_transparency: 10.5
-  previous_composite: 29.7
+    developer_ergonomics: 59.8
+    discoverability: 55.4
+    operational_transparency: 23.8
+  previous_composite: 32.2
   provenance:
     conformance: first-party
     mcp: unknown
@@ -174,10 +234,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -185,16 +245,16 @@ score:
 screenshot: https://apis.io/screenshots/espressif/espressif-2026-11-03T131623.png
 security:
 - kind: authentication
-  name: Espressif Authentication
+  name: Espressif Systems Authentication
   slug: espressif-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Espressif Domain Security
+  name: Espressif Systems Domain Security
   slug: espressif-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: espressif
 tags:
-- SoCs
+- SO CS
 - Modules
 - Development Kits
 - IoT

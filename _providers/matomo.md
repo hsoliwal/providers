@@ -13,32 +13,45 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -1365,7 +1378,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/matomo/capabilities/matomo-capability-edges.yml
-  title: ''
+  title: Matomo Business Capability Map
   type: CapabilityMap
   url: capabilities/matomo-capability-edges.yml
 - group: other
@@ -1665,7 +1678,7 @@ common:
   url: overlays/matomo-visit-frequency-overlay.yaml
 - group: docs
   href: https://artifacts.apis.io/matomo/openapi/
-  title: ''
+  title: Matomo generated OpenAPI documents
   type: OpenAPI
   url: openapi/
 - group: agent
@@ -1889,6 +1902,34 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/matomo
+- group: build
+  title: ''
+  type: Integrations
+  url: https://matomo.org/guide/tracking-data/integrations/
+- group: commercial
+  href: https://artifacts.apis.io/matomo/terms/matomo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/matomo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/matomo/privacy/matomo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/matomo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/matomo/compliance/matomo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/matomo-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/matomo/data-license/matomo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/matomo-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/matomo-org/matomo-agent-skills
 created: '2026-03-26'
 description: 'Matomo is an open source web analytics platform — self-hosted (Matomo On-Premise) or vendor-hosted (Matomo Cloud) — that gives an organisation complete ownership of its analytics data. Formerly Piwik, it is the leading privacy-first alternative to Google Analytics, with GDPR tooling, data residency in Frankfurt for Cloud, and no data sampling. Its API surface is substantial and unusual: 556 documented operations across 59 plugin modules, every one dispatched through a single /index.php RPC entrypoint on the customer''s own deployment rather than a vendor host, plus a separate tracking entrypoint at /matomo.php. Matomo generates its own OpenAPI 3.1.0 documents through a first-party ApiReference plugin, and ships a first-party Model Context Protocol server exposing 19 agent tools over an authenticated HTTP endpoint.'
 finops:
@@ -1909,13 +1950,13 @@ modified: '2026-08-13'
 name: Matomo
 nav: Providers
 network: true
-overview: 'Matomo publishes 60 API contracts indexed on the [APIs.io](https://apis.io/) network, including Reporting API (index.php entrypoint), Tracking API (matomo.php entrypoint), Actions API, and 57 more. Tagged areas include Analytics, Web Analytics, Open Source, Privacy, and DataOwnership.
+overview: 'Matomo publishes 61 API contracts, indexed on the [APIs.io](https://apis.io/) network as 60 APIs, including Reporting API (index.php entrypoint), Tracking API (matomo.php entrypoint), Actions API, and 57 more. Tagged areas include Analytics, Web Analytics, Open Source, Privacy, and Data Ownership.
 
 
   The Matomo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Matomo''s developer surface includes authentication, changelog, CLI, sandbox, documentation, API reference, getting-started guide, and 103 more developer resources.'
+  Matomo''s developer surface includes authentication, changelog, CLI, sandbox, documentation, API reference, getting-started guide, and 109 more developer resources.'
 plans:
 - name: Matomo Plans Pricing
   plan_count: 10
@@ -1923,7 +1964,7 @@ plans:
 - name: Matomo Price Estimates
   plan_count: 0
   slug: matomo-price-estimates
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: Matomo Rate Limits
@@ -1948,9 +1989,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: exemplar
-  composite: 72.2
+  composite: 73.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.78
+      facet: regulatory
+      mean: 15.1
+      score: 47.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.27
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
@@ -1958,18 +2016,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
-    contract_quality: 49.0
-    developer_ergonomics: 80.4
+    contract_quality: 57.9
+    developer_ergonomics: 80.8
     discoverability: 73.3
-    operational_transparency: 81.6
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - new-zealand
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.2
+  previous_composite: 73.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1991,9 +2049,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2020,21 +2078,26 @@ skill_count: 5
 skills:
 - name: Connect an agent to Matomo over MCP
   slug: matomo-connect-an-agent-over-mcp
+  url: https://artifacts.apis.io/matomo/skills/matomo-connect-an-agent-over-mcp.md
 - name: Create a saved segment and report against it
   slug: matomo-create-and-apply-a-segment
+  url: https://artifacts.apis.io/matomo/skills/matomo-create-and-apply-a-segment.md
 - name: Discover a Matomo instance's actual API surface
   slug: matomo-discover-the-api-surface
+  url: https://artifacts.apis.io/matomo/skills/matomo-discover-the-api-surface.md
 - name: Onboard a new site and get its tracking code
   slug: matomo-onboard-a-new-site
+  url: https://artifacts.apis.io/matomo/skills/matomo-onboard-a-new-site.md
 - name: Pull a traffic report for a date range
   slug: matomo-pull-a-traffic-report
+  url: https://artifacts.apis.io/matomo/skills/matomo-pull-a-traffic-report.md
 slug: matomo
 tags:
 - Analytics
 - Web Analytics
 - Open Source
 - Privacy
-- DataOwnership
+- Data Ownership
 - Self-Hosted
 - GDPR
 - Tag Management

@@ -13,36 +13,49 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 52.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Signnow Agentic Access
+  name: SignNow Agentic Access
   operation_count: 22
   slug: signnow-agentic-access
   summary_line: 22 operations · 12 acting
@@ -52,36 +65,116 @@ apis:
   baseurl_source: declared
   description: OAuth2 token management
   name: SignNow Authentication API
+  phrasing_intents:
+  - id: createOAuthToken
+    intent: Get an OAuth access token
+    question: How do I get an access token for the SignNow API?
+  phrasing_ops: 1
   slug: signnow-authentication-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: Upload, manage, and retrieve documents
   name: SignNow Documents API
+  phrasing_intents:
+  - id: listDocuments
+    intent: List my documents
+    question: Which documents have I uploaded to SignNow?
+  - id: uploadDocument
+    intent: Upload a document for signing
+    question: How do I upload a PDF so it can be signed?
+  - id: getDocument
+    intent: Get a document's status and signers
+    question: Who are the signers on a document and what is its status?
+  - id: deleteDocument
+    intent: Delete a document
+    question: Can I permanently delete a document?
+  - id: downloadDocument
+    intent: Download a signed document
+    question: How do I download a document with signatures?
+  phrasing_ops: 5
   slug: signnow-documents-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: Document group envelope management
   name: SignNow Envelopes API
+  phrasing_intents:
+  - id: listEnvelopes
+    intent: List envelopes
+    question: Which envelopes have I sent out?
+  - id: createEnvelope
+    intent: Create an envelope with documents
+    question: How do I send several documents out for signature at once?
+  - id: getEnvelope
+    intent: Get an envelope
+    question: What are the details of one envelope?
+  phrasing_ops: 3
   slug: signnow-envelopes-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: Send signature invitations and manage signers
   name: SignNow Signing API
+  phrasing_intents:
+  - id: sendSignatureInvite
+    intent: Send signature invites to recipients
+    question: How do I invite a signer to sign a document?
+  - id: cancelSignatureInvite
+    intent: Cancel pending signature invites
+    question: How do I cancel signature invites that are still pending?
+  - id: sendBulkInvite
+    intent: Send bulk signature invites from a CSV
+    question: How do I send signature invites to many recipients at once using a CSV?
+  phrasing_ops: 3
   slug: signnow-signing-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: Create and manage document templates
   name: SignNow Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List my document templates
+    question: What reusable templates have I saved for signing?
+  - id: createTemplate
+    intent: Create a template from a document
+    question: How do I turn an uploaded document into a reusable template?
+  - id: getTemplate
+    intent: Get a document template
+    question: What fields and placeholders does a specific template have?
+  - id: deleteTemplate
+    intent: Delete a document template
+    question: How do I remove a template I no longer use?
+  phrasing_ops: 4
   slug: signnow-templates-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: User account management
   name: SignNow Users API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a new user account
+    question: How do I create a new SignNow user account?
+  - id: getCurrentUser
+    intent: Get my own user profile
+    question: What profile details are stored for the user I'm signed in as?
+  - id: getUser
+    intent: Get another user's profile
+    question: How do I look up a user's profile by ID?
+  phrasing_ops: 3
   slug: signnow-users-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: Event subscription and notification management
   name: SignNow Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List registered webhook subscriptions
+    question: Which webhook endpoints am I subscribed to?
+  - id: createWebhook
+    intent: Subscribe a webhook to an event
+    question: How do I get notified when a document is signed?
+  - id: deleteWebhook
+    intent: Remove a webhook subscription
+    question: How do I stop a webhook from receiving events?
+  phrasing_ops: 3
   slug: signnow-webhooks-api
 artifact_total: 38
 collections:
@@ -148,7 +241,7 @@ common:
   url: finops/signnow-finops.yml
 - group: other
   href: https://artifacts.apis.io/signnow/capabilities/signnow-capability-edges.yml
-  title: ''
+  title: SignNow Business Capability Map
   type: CapabilityMap
   url: capabilities/signnow-capability-edges.yml
 - group: company
@@ -210,27 +303,51 @@ common:
   title: ''
   type: Security
   url: https://www.signnow.com/security
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.signnow.com/integrations
 - group: company
   title: ''
   type: Blog
   url: https://www.signnow.com/blog/
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/signnow/sn-api-helper-mcp
+- group: commercial
+  href: https://artifacts.apis.io/signnow/terms/signnow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/signnow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/signnow/eligibility/signnow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/signnow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/signnow/ai-preferences/signnow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/signnow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/signnow/data-license/signnow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/signnow-data-license.yml
 created: '2026-05-02'
 description: SignNow is an e-signature platform by airSlate that enables businesses to send, sign, and manage legally binding documents electronically. It provides a REST API for embedding e-signature workflows, document creation, template management, and bulk signing operations into any application.
 examples:
 - key_count: 4
-  name: Signnow Send Signature Invite Example
+  name: SignNow Send Signature Invite Example
   slug: signnow-send-signature-invite-example
 - key_count: 4
-  name: Signnow Upload Document Example
+  name: SignNow Upload Document Example
   slug: signnow-upload-document-example
 finops:
 - has_sources: true
   method: derived
-  name: Signnow Finops
+  name: SignNow Finops
   primary_unit: month / billed annually
   service_category: ''
   slug: signnow-finops
@@ -241,7 +358,7 @@ json_schemas:
   property_count: 13
   slug: signnow-document
 json_structures:
-- name: Signnow Document Structure
+- name: SignNow Document Structure
   property_count: 0
   slug: signnow-document-structure
 jsonld:
@@ -261,24 +378,24 @@ modified: '2026-05-19'
 name: SignNow
 nav: Providers
 network: true
-overview: 'SignNow publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Documents API, Envelopes API, and 4 more. Tagged areas include E-Signature, Document Management, and Workflow Automation.
+overview: 'SignNow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authentication API, Documents API, Envelopes API, and 4 more. Tagged areas include E-Signature, Document Management, and Workflow Automation.
 
 
   The SignNow catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SignNow''s developer surface includes authentication, documentation, release notes, pricing, engineering blog, and 15 more developer resources.'
+  SignNow''s developer surface includes authentication, documentation, release notes, pricing, engineering blog, and 20 more developer resources.'
 plans:
-- name: Signnow Plans Pricing
+- name: SignNow Plans Pricing
   plan_count: 4
   slug: signnow-plans-pricing
-- name: Signnow Price Estimates
+- name: SignNow Price Estimates
   plan_count: 0
   slug: signnow-price-estimates
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Signnow Rate Limits
+  name: SignNow Rate Limits
   slug: signnow-rate-limits
 rules:
 - authorship: generated
@@ -306,9 +423,26 @@ rules:
   slug: signnow-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.94
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
@@ -316,13 +450,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 59.6
     contract_governance: 13.6
-    contract_quality: 54.6
-    developer_ergonomics: 45.2
-    discoverability: 60.0
-    operational_transparency: 36.8
-  previous_composite: 47.3
+    contract_quality: 59.8
+    developer_ergonomics: 44.2
+    discoverability: 66.7
+    operational_transparency: 35.7
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     contracts:
@@ -336,9 +470,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -346,11 +480,11 @@ score:
 screenshot: https://apis.io/screenshots/signnow/signnow-2026-06-20T193914.png
 security:
 - kind: authentication
-  name: Signnow Authentication
+  name: SignNow Authentication
   slug: signnow-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Signnow Domain Security
+  name: SignNow Domain Security
   slug: signnow-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: signnow

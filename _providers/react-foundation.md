@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -16,51 +17,68 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
+- group: auth
+  href: https://artifacts.apis.io/react-foundation/security/react-foundation-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/react-foundation-domain-security.yml
 - group: company
   title: ''
   type: Website
   url: https://www.react.dev/
 - group: docs
-  title: ''
+  title: React Documentation
   type: Documentation
   url: https://react.dev/
 - group: docs
-  title: ''
+  title: React Native Documentation
   type: Documentation
   url: https://reactnative.dev/
 - group: build
-  title: ''
+  title: React on GitHub
   type: GitHubOrg
   url: https://github.com/facebook/react
 - group: build
-  title: ''
+  title: React Native on GitHub
   type: GitHubOrg
   url: https://github.com/facebook/react-native
 - group: company
-  title: ''
+  title: React Blog
   type: Blog
   url: https://react.dev/blog
 - group: agent
@@ -78,13 +96,24 @@ network: true
 overview: 'React Foundation is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Frontend, JavaScript, Linux Foundation, Open Source, and React.
 
 
-  React Foundation''s developer surface includes documentation, engineering blog, and 5 more developer resources.'
-random_paper: 19
+  React Foundation''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
+random_paper: 11
 score:
   band: minimal
-  composite: 6.3
+  composite: 6.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 8.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.38
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 5
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,24 +124,30 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 55.4
-    operational_transparency: 5.3
-  previous_composite: 6.3
+    operational_transparency: 4.8
+  previous_composite: 6.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/react-foundation/react-foundation-2026-06-20T192630.png
+security:
+- kind: domain-security
+  name: React Foundation Domain Security
+  slug: react-foundation-domain-security
+  summary_line: TLSv1.3 · HSTS
 slug: react-foundation
 tags:
 - Frontend

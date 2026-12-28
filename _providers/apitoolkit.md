@@ -15,37 +15,49 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Apitoolkit Agentic Access
+  name: APIToolkit (Monoscope) Agentic Access
   operation_count: 3
   slug: apitoolkit-agentic-access
   summary_line: 3 operations
@@ -67,18 +79,33 @@ apis:
   baseurl_source: declared
   description: Query timeseries and aggregate metric data.
   name: APIToolkit (Monoscope) Metrics API
+  phrasing_intents:
+  - id: queryMetrics
+    intent: Query project metrics
+    question: How do I see how many requests my API has handled over the last day?
+  phrasing_ops: 1
   slug: apitoolkit-metrics-api
 - baseURL: https://api.monoscope.tech/api/v1
   baseurl_source: declared
   description: List monitors and their evaluation status.
   name: APIToolkit (Monoscope) Monitors API
+  phrasing_intents:
+  - id: listMonitors
+    intent: List monitors and their status
+    question: Which monitors are failing in my Monoscope project?
+  phrasing_ops: 1
   slug: apitoolkit-monitors-api
 - baseURL: https://api.monoscope.tech/api/v1
   baseurl_source: declared
   description: Retrieve telemetry field schema for a project.
   name: APIToolkit (Monoscope) Schema API
+  phrasing_intents:
+  - id: getTelemetrySchema
+    intent: Get the telemetry field schema
+    question: What telemetry fields are available for my project?
+  phrasing_ops: 1
   slug: apitoolkit-schema-api
-artifact_total: 92
+artifact_total: 96
 collections:
 - collection_type: postman
   name: Monoscope Platform Metrics API
@@ -102,9 +129,75 @@ collections:
   name: Monoscope Platform API
   slug: open-monoscope-platform
 common:
+- group: agent
+  href: https://artifacts.apis.io/apitoolkit/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/apitoolkit/rules/monoscope-platform-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/monoscope-platform-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apitoolkit/rules/apitoolkit-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apitoolkit-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apitoolkit/rules/apitoolkit-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apitoolkit-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apitoolkit/data-model/apitoolkit-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/apitoolkit-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/apitoolkit/errors/apitoolkit-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/apitoolkit-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/apitoolkit/conformance/apitoolkit-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/apitoolkit-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/apitoolkit/hosts/apitoolkit-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apitoolkit-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/apitoolkit/integrations/apitoolkit-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/apitoolkit-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/apitoolkit/vendors/apitoolkit-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apitoolkit-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://monoscopehq.com/terms-and-conditions/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://monoscopehq.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://monoscopehq.com/press/
+- group: start
+  title: ''
+  type: Login
+  url: https://api.monoscope.tech/login/start?redirect_to=%2F&connection=google-oauth2
 - group: other
   href: https://artifacts.apis.io/apitoolkit/capabilities/apitoolkit-capability-edges.yml
-  title: ''
+  title: APIToolkit (Monoscope) Business Capability Map
   type: CapabilityMap
   url: capabilities/apitoolkit-capability-edges.yml
 - group: company
@@ -190,10 +283,6 @@ common:
   title: ''
   type: X
   url: https://twitter.com/monoscope_tech
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://linkedin.com/company/monoscope
 - group: learn
   title: ''
   type: YouTube
@@ -211,7 +300,7 @@ common:
   type: SourceCode
   url: https://github.com/monoscope-tech/monoscope
 - group: commercial
-  title: ''
+  title: AGPL-3.0 (community edition); commercial license available
   type: License
   url: ''
 - group: commercial
@@ -241,6 +330,14 @@ common:
   title: ''
   type: Blog
   url: ''
+coverage:
+  checked: '2026-12-07'
+  detail: The apitoolkit.com domain redirects to a DotPros marketplace page with no API documentation.
+  evidence:
+  - status: 302
+    url: https://apitoolkit.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-08'
 description: APIToolkit (now Monoscope) is an open-source-friendly API observability and monitoring platform that helps teams find and fix production issues before customers notice. It unifies logs, traces, metrics, errors, monitors, and session replay across 17+ framework SDKs and 780+ OpenTelemetry integrations. The platform exposes a REST API (api.monoscope.tech/api/v1) for programmatic access to metrics, telemetry schema, and monitors, plus a hosted MCP server with ~50 auto-derived tools and workflow tools (analyze_issue, find_error_patterns, search_events_nl) and four Claude Code skills (investigate, triage, kql-reference, instrument) so agents can drive observability from the terminal or any LLM client. The apitoolkit.io domain now redirects to monoscope.tech.
 examples:
@@ -296,7 +393,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Apitoolkit Finops
+  name: APIToolkit (Monoscope) Finops
   primary_unit: events
   service_category: ''
   slug: apitoolkit-finops
@@ -372,6 +469,15 @@ integrations:
 - description: Drop-in Claude Code skills for investigate, triage, KQL reference, and instrument workflows.
   name: Claude Code
 json_schemas:
+- name: MetricsResponse
+  property_count: 2
+  slug: apitoolkit-metrics-response
+- name: MonitorsResponse
+  property_count: 1
+  slug: apitoolkit-monitors-response
+- name: SchemaResponse
+  property_count: 1
+  slug: apitoolkit-schema-response
 - name: MetricPoint
   property_count: 3
   slug: monoscope-platform-metric-point
@@ -398,24 +504,24 @@ modified: '2026-05-22'
 name: APIToolkit (Monoscope)
 nav: Providers
 network: true
-overview: 'APIToolkit (Monoscope) publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metrics API, Monitors API, Schema API, and 4 more. Tagged areas include AI Observability, API Analytics, API Catalog, API Management, and API Monitoring.
+overview: 'APIToolkit (Monoscope) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Metrics API, Monitors API, Schema API, and 4 more. Tagged areas include AI Observability, API Analytics, API Catalog, API Management, and API Monitoring.
 
 
-  The APIToolkit (Monoscope) catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The APIToolkit (Monoscope) catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  APIToolkit (Monoscope)''s developer surface includes authentication, documentation, getting-started guide, API reference, pricing, engineering blog, YouTube channel, and 22 more developer resources.'
+  APIToolkit (Monoscope)''s developer surface includes authentication, documentation, getting-started guide, API reference, pricing, engineering blog, YouTube channel, and 35 more developer resources.'
 plans:
-- name: Apitoolkit Plans Pricing
-  plan_count: 4
+- name: APIToolkit (Monoscope) Plans Pricing
+  plan_count: 3
   slug: apitoolkit-plans-pricing
-- name: Apitoolkit Price Estimates
+- name: APIToolkit (Monoscope) Price Estimates
   plan_count: 0
   slug: apitoolkit-price-estimates
 random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Apitoolkit Rate Limits
+  name: APIToolkit (Monoscope) Rate Limits
   slug: apitoolkit-rate-limits
 rules:
 - authorship: generated
@@ -429,6 +535,18 @@ rules:
     info: 1
     warn: 4
   slug: apitoolkit-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: APIToolkit (Monoscope) API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: apitoolkit-rules
 - authorship: unmarked
   effective_rule_count: 48
   extends:
@@ -442,39 +560,53 @@ rules:
     warn: 3
   slug: monoscope-platform-rules
 score:
-  band: developing
-  composite: 48.1
+  band: strong
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 55.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.43
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 67.0
+    artifact_dirs: 39
+    catalog_earned: 72.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.0
+    catalog_gap: 42.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 50.0
-    contract_governance: 27.3
-    contract_quality: 56.9
-    developer_ergonomics: 51.2
-    discoverability: 57.1
-    operational_transparency: 34.2
-  previous_composite: 47.7
+    access_clarity: 68.1
+    contract_governance: 31.8
+    contract_quality: 67.9
+    developer_ergonomics: 56.3
+    discoverability: 58.9
+    operational_transparency: 33.3
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -483,13 +615,13 @@ score:
 screenshot: https://apis.io/screenshots/apitoolkit/apitoolkit-2026-06-20T172258.png
 security:
 - kind: authentication
-  name: Apitoolkit Authentication
+  name: APIToolkit (Monoscope) Authentication
   slug: apitoolkit-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Apitoolkit Domain Security
+  name: APIToolkit (Monoscope) Domain Security
   slug: apitoolkit-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: apitoolkit
 tags:
 - AI Observability

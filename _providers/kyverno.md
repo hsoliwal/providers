@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -151,7 +163,7 @@ common:
   type: ContributionGuide
   url: https://github.com/kyverno/kyverno/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/kyverno/kyverno/blob/main/LICENSE
 - group: agent
@@ -202,18 +214,40 @@ common:
   url: https://kyverno.io/community/
 - group: docs
   href: https://artifacts.apis.io/kyverno/json-schema/kyverno-policy-schema.json
-  title: ''
+  title: Kyverno Policy JSON Schema
   type: JSONSchema
   url: json-schema/kyverno-policy-schema.json
 - group: design
   href: https://artifacts.apis.io/kyverno/json-ld/kyverno-context.jsonld
-  title: ''
+  title: Kyverno JSON-LD Context
   type: JSONLD
   url: json-ld/kyverno-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://kyverno.io/integrations
 - group: agent
   title: ''
   type: LlmsText
   url: https://kyverno.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kyverno/terms/kyverno-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kyverno-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/kyverno/data-license/kyverno-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kyverno-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kyverno/assistant
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kyverno/test-ai-assistants
 created: '2025-01-01'
 description: Kyverno is a Kubernetes native policy management engine for security, automation, and governance. It uses Kubernetes admission controllers to validate, mutate, and generate configurations using policies written as Kubernetes resources.
 finops:
@@ -239,18 +273,18 @@ modified: '2026-05-19'
 name: Kyverno
 nav: Providers
 network: true
-overview: 'Kyverno publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including ClusterPolicyReports API, Health API, Namespaces API, and 6 more. Tagged areas include Cloud-Native, Governance, Kubernetes, Policy Management, and Security.
+overview: 'Kyverno publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including ClusterPolicyReports API, Health API, Namespaces API, and 6 more. Tagged areas include Cloud-Native, Governance, Kubernetes, Policy Management, and Security.
 
 
   The Kyverno catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kyverno''s developer surface includes documentation, getting-started guide, changelog, engineering blog, and 19 more developer resources.'
+  Kyverno''s developer surface includes documentation, getting-started guide, changelog, engineering blog, and 24 more developer resources.'
 plans:
 - name: Kyverno Plans Pricing
   plan_count: 3
   slug: kyverno-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Kyverno Rate Limits
@@ -268,10 +302,26 @@ rules:
     warn: 4
   slug: kyverno-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: base
+      contribution: 6.28
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 37.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.95
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
@@ -279,16 +329,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 48.8
-    developer_ergonomics: 33.3
+    contract_quality: 56.8
+    developer_ergonomics: 41.2
     discoverability: 64.3
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 38.9
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     contracts:
@@ -301,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 1
-  name: Dreamfactory Agentic Access
+  name: DreamFactory Agentic Access
   operation_count: 51
   slug: dreamfactory-agentic-access
   summary_line: 51 operations · 27 acting · 1 human-in-the-loop
@@ -205,7 +217,7 @@ common:
   url: finops/dreamfactory-finops.yml
 - group: other
   href: https://artifacts.apis.io/dreamfactory/capabilities/dreamfactory-capability-edges.yml
-  title: ''
+  title: DreamFactory Business Capability Map
   type: CapabilityMap
   url: capabilities/dreamfactory-capability-edges.yml
 - group: agent
@@ -228,53 +240,73 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/dreamfactory-software
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/dreamfactorysoftware
 - group: company
-  title: ''
+  title: DreamFactory | Code Automation for Generating REST APIs
   type: Website
   url: https://www.dreamfactory.com/
 - group: docs
-  title: ''
+  title: DreamFactory Docs | DreamFactory Docs
   type: Documentation
   url: https://docs.dreamfactory.com/
 - group: other
-  title: ''
+  title: Customer Use Cases | DreamFactory
   type: CaseStudies
   url: https://www.dreamfactory.com/stories
 - group: other
-  title: ''
+  title: Whitepapers | DreamFactory
   type: WhitePapers
   url: https://www.dreamfactory.com/resources/whitepapers
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://blog.dreamfactory.com/
 - group: docs
-  title: ''
+  title: Getting Started With DreamFactory | DreamFactory
   type: Guide
   url: https://guide.dreamfactory.com/docs/
 - group: company
-  title: ''
+  title: Partners | DreamFactory
   type: Partners
   url: https://www.dreamfactory.com/partners
 - group: operate
-  title: ''
+  title: Support Center | DreamFactory
   type: Support
   url: https://www.dreamfactory.com/support
 - group: commercial
-  title: ''
+  title: Terms of Use | DreamFactory
   type: TermsOfService
   url: https://www.dreamfactory.com/terms-of-use
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.dreamfactory.com/privacy-policy
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.dreamfactory.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/dreamfactory/terms/dreamfactory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dreamfactory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dreamfactory/privacy/dreamfactory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dreamfactory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dreamfactory/eligibility/dreamfactory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dreamfactory-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dreamfactory/data-license/dreamfactory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dreamfactory-data-license.yml
 created: '2025-06-05'
 description: Automate the building, securing, and documenting of REST APIs for data products with built-in enterprise security on bare-metal, VMs, or containers.
 features:
@@ -298,7 +330,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Dreamfactory Finops
+  name: DreamFactory Finops
   primary_unit: request
   service_category: API
   slug: dreamfactory-finops
@@ -368,15 +400,15 @@ overview: 'DreamFactory is listed with 16 APIs on the [APIs.io](https://apis.io/
   The DreamFactory catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  DreamFactory''s developer surface includes authentication, documentation, engineering blog, support, and 17 more developer resources.'
+  DreamFactory''s developer surface includes authentication, documentation, engineering blog, support, and 21 more developer resources.'
 plans:
-- name: Dreamfactory Plans Pricing
+- name: DreamFactory Plans Pricing
   plan_count: 3
   slug: dreamfactory-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Dreamfactory Rate Limits
+  name: DreamFactory Rate Limits
   slug: dreamfactory-rate-limits
 rules:
 - authorship: generated
@@ -404,9 +436,26 @@ rules:
   slug: dreamfactory-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.66
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 59.5
     catalog_earned_first_party: 0.0
     catalog_gap: 55.5
@@ -414,17 +463,17 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 69.3
-    developer_ergonomics: 29.8
+    contract_quality: 77.2
+    developer_ergonomics: 29.1
     discoverability: 69.6
-    operational_transparency: 13.2
-  previous_composite: 40.1
+    operational_transparency: 11.9
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
@@ -433,9 +482,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -443,11 +492,11 @@ score:
 screenshot: https://apis.io/screenshots/dreamfactory/dreamfactory-2026-06-20T180322.png
 security:
 - kind: authentication
-  name: Dreamfactory Authentication
+  name: DreamFactory Authentication
   slug: dreamfactory-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Dreamfactory Domain Security
+  name: DreamFactory Domain Security
   slug: dreamfactory-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dreamfactory

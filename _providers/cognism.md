@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -52,31 +64,100 @@ apis:
   baseurl_source: declared
   description: Opt-out list lookups for GDPR/CCPA suppression.
   name: Cognism Compliance API
+  phrasing_intents:
+  - id: listOptOutContacts
+    intent: List contacts who opted out of data processing
+    question: Which contacts have opted out of Cognism data processing?
+  - id: getOptOutByEmail
+    intent: Check whether an email is on the opt-out list
+    question: Is a particular email address on the Cognism opt-out list?
+  - id: getOptOutById
+    intent: Check whether a contact is on the opt-out list
+    question: Is a particular contact on the Cognism opt-out list?
+  phrasing_ops: 3
   slug: cognism-compliance-api
 - baseURL: https://app.cognism.com
   baseurl_source: declared
   description: Match a record you already hold to a Cognism record.
   name: Cognism Enrich API
+  phrasing_intents:
+  - id: enrichContact
+    intent: Find a company contact record for a person
+    question: Can I match a person's email or phone to a company contact record?
+  - id: enrichAccount
+    intent: Find a company record for an account
+    question: Can I match a company name or domain to a company record?
+  phrasing_ops: 2
   slug: cognism-enrich-api
 - baseURL: https://app.cognism.com
   baseurl_source: declared
   description: Read which fields your organisation is licensed for.
   name: Cognism Entitlement API
+  phrasing_intents:
+  - id: getContactEntitlement
+    intent: See which contact fields I'm entitled to
+    question: Which contact fields can my organisation read through the Redeem API?
+  - id: getAccountEntitlement
+    intent: See which account fields I'm entitled to
+    question: Which account fields can my organisation read through the Redeem API?
+  phrasing_ops: 2
   slug: cognism-entitlement-api
 - baseURL: https://app.cognism.com
   baseurl_source: declared
   description: Reference lists of values the search filters accept.
   name: Cognism Filter API
+  phrasing_intents:
+  - id: listTechnologies
+    intent: List technologies for filtering
+    question: Which technology values can I use to filter people?
+  - id: listManagementLevels
+    intent: List management levels
+    question: What management levels can I filter people by?
+  - id: listCompanySizes
+    intent: List company size bands
+    question: What company size bands can I use to filter accounts?
+  - id: listIndustries
+    intent: List industries for filtering
+    question: Which industries can I filter company search results by?
+  - id: listJobFunctions
+    intent: List job functions for filtering
+    question: What job functions can I filter people by?
+  - id: listRegions
+    intent: List world regions for filtering
+    question: Which world regions can I filter company search results by?
+  - id: listCountries
+    intent: List countries for filtering
+    question: Which countries can I filter company search results by?
+  - id: listStates
+    intent: List states for filtering
+    question: Which states can I filter company search results by?
+  phrasing_ops: 14
   slug: cognism-filter-api
 - baseURL: https://app.cognism.com
   baseurl_source: declared
   description: Exchange a redeem ID for the full record.
   name: Cognism Redeem API
+  phrasing_intents:
+  - id: redeemContacts
+    intent: Redeem contact records by redeem ID
+    question: How do I get full contact records for the redeem IDs returned by a search?
+  - id: redeemAccounts
+    intent: Get full records for account IDs
+    question: How do I get complete company records for account IDs from search results?
+  phrasing_ops: 2
   slug: cognism-redeem-api
 - baseURL: https://app.cognism.com
   baseurl_source: declared
   description: Find contacts and companies matching a filter set.
   name: Cognism Search API
+  phrasing_intents:
+  - id: searchContacts
+    intent: Search the database for contacts
+    question: Can I search contacts by name, job title or location?
+  - id: searchAccounts
+    intent: Search the database for companies
+    question: Can I search companies by domain, industry or headcount?
+  phrasing_ops: 2
   slug: cognism-search-api
 artifact_total: 52
 common:
@@ -203,10 +284,34 @@ common:
   title: ''
   type: FinOps
   url: finops/cognism-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.cognism.com/integrations
 - group: company
   title: ''
   type: Blog
   url: https://www.cognism.com/blog/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/cognism/terms/cognism-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cognism-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cognism/privacy/cognism-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cognism-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cognism/compliance/cognism-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cognism-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cognism/eligibility/cognism-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cognism-eligibility.yml
 created: '2026-05-08'
 description: 'Cognism is a B2B sales intelligence platform selling verified emails, mobile numbers, direct dials, firmographic and technographic data, buying-intent signals and contact enrichment to sales, marketing and RevOps teams, with a compliance-first posture built around GDPR and CCPA. Its API is a three-service REST contract published as a Postman collection at developers.cognism.com — a Search API for finding contacts and companies by filter, an Enrich API for matching records you already hold, and a Redeem API for exchanging the resulting redeem ID for the full profile. Search and Enrich return preview records and cost nothing; credits are consumed only when a contact is redeemed for the first time. A Compliance API exposes the opt-out suppression list, and an Entitlement API reports which fields the account is licensed to receive. API access is sales-gated: it must be enabled on the subscription, field-level entitlements provisioned by Cognism, and a six-month bearer token generated
   in the application.'
@@ -333,12 +438,12 @@ overview: 'Cognism is listed with 6 APIs on the [APIs.io](https://apis.io/) netw
   The Cognism catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cognism''s developer surface includes authentication, support, pricing, signup flow, engineering blog, and 23 more developer resources.'
+  Cognism''s developer surface includes authentication, support, pricing, signup flow, engineering blog, and 28 more developer resources.'
 plans:
 - name: Cognism Plans Pricing
   plan_count: 4
   slug: cognism-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 3
   name: Cognism Rate Limits
@@ -358,9 +463,26 @@ rules:
   slug: cognism-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 15.1
+      score: 38.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.23
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -368,13 +490,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 17.4
-    developer_ergonomics: 63.7
+    contract_quality: 20.5
+    developer_ergonomics: 62.2
     discoverability: 78.6
-    operational_transparency: 44.7
-  previous_composite: 53.7
+    operational_transparency: 42.9
+  previous_composite: 52.2
   provenance:
     agentic_access: first-party
     conformance: derived
@@ -396,9 +518,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -425,10 +547,13 @@ skill_count: 3
 skills:
 - name: Build a prospect list with Cognism
   slug: cognism-build-a-prospect-list
+  url: https://artifacts.apis.io/cognism/skills/cognism-build-a-prospect-list.md
 - name: Enrich a CRM record with Cognism
   slug: cognism-enrich-a-crm-record
+  url: https://artifacts.apis.io/cognism/skills/cognism-enrich-a-crm-record.md
 - name: Honour Cognism opt-outs and entitlements
   slug: cognism-honor-opt-outs
+  url: https://artifacts.apis.io/cognism/skills/cognism-honor-opt-outs.md
 slug: cognism
 tags:
 - Sales Intelligence

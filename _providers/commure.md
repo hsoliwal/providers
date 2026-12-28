@@ -15,44 +15,101 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api-{tenant-id}.developer.commure.com
   baseurl_source: declared
   description: The auth API from Commure — 6 operation(s) for auth.
   name: Commure Auth API
+  phrasing_intents:
+  - id: authorizationEndpoint
+    intent: Start the SMART app launch login
+    question: How do I send a clinician to the EHR login page?
+  - id: tokenEndpoint
+    intent: Exchange an authorization code for tokens
+    question: How do I turn an authorization code into an access token?
+  - id: publicKeys
+    intent: Get the JWKS for ID token verification
+    question: Where do I get the public keys to verify ID tokens?
+  - id: openIDConnectProviderMetadata
+    intent: Get OpenID Connect discovery metadata
+    question: What OpenID Connect configuration does the auth server publish?
+  - id: userInfo
+    intent: Get claims about the logged-in user
+    question: What claims does the auth server return about the signed-in user?
+  - id: logout
+    intent: Log out the current user
+    question: How do I log a user out of the EHR?
+  phrasing_ops: 6
   slug: commure-auth-api
 - baseURL: https://api-{tenant-id}.developer.commure.com
   baseurl_source: declared
   description: The FHIR API from Commure — 49 operation(s) for fhir.
   name: Commure FHIR API
+  phrasing_intents:
+  - id: getVersionHistoryResource
+    intent: List all versions of a resource
+    question: How do I see every version of a patient or order resource?
+  - id: getSpecificVersionResource
+    intent: Get one version of a resource
+    question: Can I fetch a specific earlier version of a resource by its version id?
+  - id: getResource
+    intent: Get a resource
+    question: How do I read the current version of a patient or order resource?
+  - id: updateResource
+    intent: Update a resource
+    question: How do I update a patient's phone number or an order's status?
+  - id: deleteResource
+    intent: Delete a resource
+    question: How do I delete a patient record or an order?
+  - id: applyFHIRPatchSTU3Resources
+    intent: Apply a FHIR patch to a resource
+    question: How do I patch an STU3 resource with a FHIR patch?
+  - id: applyJSONPatchAsExtendedOperation
+    intent: Apply a JSON patch to a resource
+    question: How do I apply a JSON patch to an order or patient record?
+  - id: validateResource
+    intent: Validate a resource
+    question: How do I check that a patient record would be valid before saving it?
+  phrasing_ops: 53
   slug: commure-fhir-api
 artifact_total: 16
 collections:
@@ -62,7 +119,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/commure/capabilities/commure-capability-edges.yml
-  title: ''
+  title: Commure Business Capability Map
   type: CapabilityMap
   url: capabilities/commure-capability-edges.yml
 - group: company
@@ -291,7 +348,7 @@ modified: '2026-09-16'
 name: Commure
 nav: Providers
 network: true
-overview: 'Commure publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Auth API and FHIR API. Tagged areas include Healthcare, United States, Clinical AI, Ambient AI, and Revenue Cycle Management.
+overview: 'Commure publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Auth API and FHIR API. Tagged areas include Healthcare, United States, Clinical AI, Ambient AI, and Revenue Cycle Management.
 
 
   The Commure catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -302,7 +359,7 @@ plans:
 - name: Commure Plans Pricing
   plan_count: 0
   slug: commure-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Commure Rate Limits
@@ -327,9 +384,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 48.8
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.99
+      facet: regulatory
+      mean: 12.1
+      score: 45.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.03
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -337,12 +411,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 46.8
-    developer_ergonomics: 33.9
-    discoverability: 74.1
-    operational_transparency: 26.3
+    contract_quality: 53.0
+    developer_ergonomics: 33.1
+    discoverability: 75.0
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -350,7 +424,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 48.8
+  previous_composite: 47.0
   provenance:
     conformance: derived
     contracts:
@@ -365,9 +439,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 51.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -390,14 +464,19 @@ skill_count: 5
 skills:
 - name: Authenticate against the Commure FHIR API (SMART on FHIR / OIDC)
   slug: commure-authenticate-smart-on-fhir
+  url: https://artifacts.apis.io/commure/skills/commure-authenticate-smart-on-fhir.md
 - name: Build a patient chart from the Commure FHIR API
   slug: commure-build-a-patient-chart
+  url: https://artifacts.apis.io/commure/skills/commure-build-a-patient-chart.md
 - name: Run a FHIR bulk export and resolve codes with Commure terminology services
   slug: commure-bulk-export-and-terminology
+  url: https://artifacts.apis.io/commure/skills/commure-bulk-export-and-terminology.md
 - name: Track an inpatient medication order from prescription to administration
   slug: commure-inpatient-medication-workflow
+  url: https://artifacts.apis.io/commure/skills/commure-inpatient-medication-workflow.md
 - name: Schedule and run a telehealth visit on Commure
   slug: commure-schedule-a-telehealth-visit
+  url: https://artifacts.apis.io/commure/skills/commure-schedule-a-telehealth-visit.md
 slug: commure
 tags:
 - Healthcare

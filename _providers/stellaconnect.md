@@ -17,34 +17,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Stellaconnect Agentic Access
+  name: Stella Connect (Medallia Agent Connect) Agentic Access
   operation_count: 14
   slug: stellaconnect-agentic-access
   summary_line: 14 operations · 7 acting
@@ -54,31 +66,85 @@ apis:
   baseurl_source: declared
   description: The Coaching API from Stella Connect (Medallia Agent Connect) — 1 operation(s) for coaching.
   name: Stella Connect (Medallia Agent Connect) Coaching API
+  phrasing_intents:
+  - id: getV2CoachingSessions
+    intent: List 1:1 coaching sessions
+    question: Which 1:1 coaching sessions have I had?
+  phrasing_ops: 1
   slug: stellaconnect-coaching-api
 - baseURL: https://api.stellaconnect.net
   baseurl_source: declared
   description: The Data API from Stella Connect (Medallia Agent Connect) — 1 operation(s) for data.
   name: Stella Connect (Medallia Agent Connect) Data API
+  phrasing_intents:
+  - id: getV2Data
+    intent: List feedback interactions
+    question: How do I get feedback interactions from the v2 data endpoint?
+  phrasing_ops: 1
   slug: stellaconnect-data-api
 - baseURL: https://api.stellaconnect.net
   baseurl_source: declared
   description: The Employees API from Stella Connect (Medallia Agent Connect) — 5 operation(s) for employees.
   name: Stella Connect (Medallia Agent Connect) Employees API
+  phrasing_intents:
+  - id: putV2EmployeesByIdActivate
+    intent: Activate an employee
+    question: How do I activate an employee who was deactivated?
+  - id: getV2EmployeesById
+    intent: Get an employee
+    question: What role and team leader does a particular employee have?
+  - id: putV2EmployeesById
+    intent: Update an employee
+    question: How do I change an employee's role or team leader?
+  - id: getV2Employees
+    intent: List employees
+    question: Which employees are on a particular team leader?
+  - id: postV2Employees
+    intent: Create an employee
+    question: How do I add a new employee to the team?
+  - id: putV2EmployeesByIdDeactivate
+    intent: Deactivate an employee
+    question: How do I deactivate an employee?
+  - id: postV2EmployeesInvite
+    intent: Invite an employee
+    question: How do I invite a new employee by email?
+  phrasing_ops: 7
   slug: stellaconnect-employees-api
 - baseURL: https://api.stellaconnect.net
   baseurl_source: declared
   description: The Qa API from Stella Connect (Medallia Agent Connect) — 3 operation(s) for qa.
   name: Stella Connect (Medallia Agent Connect) Qa API
+  phrasing_intents:
+  - id: getV2Qa
+    intent: List QA reviews
+    question: What QA reviews have been completed this week?
+  - id: getV2QaAudits
+    intent: List QA audits
+    question: Which QA audits were completed last month?
+  - id: getV2QaCalibrations
+    intent: List QA calibrations
+    question: What QA calibrations have been completed?
+  phrasing_ops: 3
   slug: stellaconnect-qa-api
 - baseURL: https://api.stellaconnect.net
   baseurl_source: declared
   description: The Recoveries API from Stella Connect (Medallia Agent Connect) — 1 operation(s) for recoveries.
   name: Stella Connect (Medallia Agent Connect) Recoveries API
+  phrasing_intents:
+  - id: postV1Recoveries
+    intent: Request a service recovery for a customer interaction
+    question: How do I open a service recovery request for a customer interaction?
+  phrasing_ops: 1
   slug: stellaconnect-recoveries-api
 - baseURL: https://api.stellaconnect.net
   baseurl_source: declared
   description: The Requests API from Stella Connect (Medallia Agent Connect) — 1 operation(s) for requests.
   name: Stella Connect (Medallia Agent Connect) Requests API
+  phrasing_intents:
+  - id: createRequest
+    intent: Request feedback after an interaction
+    question: How do I ask a customer for feedback after a support call?
+  phrasing_ops: 1
   slug: stellaconnect-requests-api
 artifact_total: 19
 collections:
@@ -103,7 +169,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/stellaconnect/capabilities/stellaconnect-capability-edges.yml
-  title: ''
+  title: Stella Connect (Medallia Agent Connect) Business Capability Map
   type: CapabilityMap
   url: capabilities/stellaconnect-capability-edges.yml
 - group: agent
@@ -237,12 +303,12 @@ common:
   url: overlays/stellaconnect-user-management-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/stellaconnect/skills/stellaconnect-trigger-feedback-survey.md
-  title: ''
+  title: Trigger a customer feedback survey from any system
   type: AgentSkill
   url: skills/stellaconnect-trigger-feedback-survey.md
 - group: agent
   href: https://artifacts.apis.io/stellaconnect/skills/stellaconnect-export-feedback-and-qa-data.md
-  title: ''
+  title: Incrementally export feedback, coaching, and QA data
   type: AgentSkill
   url: skills/stellaconnect-export-feedback-and-qa-data.md
 created: '2026-07-17'
@@ -253,17 +319,17 @@ modified: '2026-07-21'
 name: Stella Connect (Medallia Agent Connect)
 nav: Providers
 network: true
-overview: 'Stella Connect (Medallia Agent Connect) publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Coaching API, Data API, Employees API, and 3 more. Tagged areas include Customer Service, Customer Feedback, Quality Assurance, Coaching, and Contact Center.
+overview: 'Stella Connect (Medallia Agent Connect) publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Coaching API, Data API, Employees API, and 3 more. Tagged areas include Customer Service, Customer Feedback, Quality Assurance, Coaching, and Contact Center.
 
 
   The Stella Connect (Medallia Agent Connect) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Stella Connect (Medallia Agent Connect)''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, sandbox, and 24 more developer resources.'
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 5
-  name: Stellaconnect Rate Limits
+  name: Stella Connect (Medallia Agent Connect) Rate Limits
   slug: stellaconnect-rate-limits
 rules:
 - authorship: generated
@@ -280,9 +346,26 @@ rules:
   slug: stellaconnect-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.19
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -290,13 +373,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 46.8
-    developer_ergonomics: 20.8
+    contract_quality: 51.0
+    developer_ergonomics: 20.3
     discoverability: 71.4
-    operational_transparency: 65.8
-  previous_composite: 41.6
+    operational_transparency: 61.9
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -318,9 +401,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -328,19 +411,21 @@ score:
 screenshot: https://apis.io/screenshots/stellaconnect/stellaconnect-2026-08-17T082119.png
 security:
 - kind: authentication
-  name: Stellaconnect Authentication
+  name: Stella Connect (Medallia Agent Connect) Authentication
   slug: stellaconnect-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Stellaconnect Domain Security
+  name: Stella Connect (Medallia Agent Connect) Domain Security
   slug: stellaconnect-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Incrementally export feedback, coaching, and QA data
   slug: stellaconnect-export-feedback-and-qa-data
+  url: https://artifacts.apis.io/stellaconnect/skills/stellaconnect-export-feedback-and-qa-data.md
 - name: Trigger a customer feedback survey from any system
   slug: stellaconnect-trigger-feedback-survey
+  url: https://artifacts.apis.io/stellaconnect/skills/stellaconnect-trigger-feedback-survey.md
 slug: stellaconnect
 tags:
 - Customer Service

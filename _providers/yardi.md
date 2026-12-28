@@ -1,44 +1,55 @@
 ---
 access_model:
-  confidence: medium
-  label: Enterprise
-  onboarding: unknown
+  confidence: high
+  label: Enterprise · Partner-gated (SIPP application, Data Exchange Agreement per interface, annual per-interface fee, 3+ active Voyager clients required)
+  onboarding: approval
   pricing: enterprise
   public: false
   source:
-  - plans
-  - authentication
-  - security
+  - https://www.yardi.com/company/become-an-interface-partner/
+  - https://www.yardi.com/company/find-an-interface-partner/
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -70,28 +81,77 @@ apis:
   baseurl_source: spec_template
   description: Operations for managing resident transactions, charges, payments, credits and billing data, accessed via the ItfResidentTransactions20 Voyager web service interface. Yardi publishes no specification f
   name: Yardi Billing and Payments Interface
+  phrasing_intents:
+  - id: getResidentTransactionsLogin
+    intent: Get resident billing and payment history
+    question: How do I pull a resident's billing and payment history for a date range?
+  - id: getResidentTransactionsByChargeDateLogin
+    intent: Get resident transactions by charge date
+    question: How do I see a resident's charges and payments for a charge date range?
+  - id: importResidentTransactionsLogin
+    intent: Import resident transactions
+    question: How do I import charges, payments and credits into Voyager for a property?
+  - id: getBudgetDataLogin
+    intent: Get a property's budget data
+    question: How do I get the approved budget and actual vs. budget variance for a property?
+  phrasing_ops: 4
   slug: yardi-billing-and-payments-api
 - baseURL_template: https://{server}.yardi.com/{clientUrl}/webservices
   baseurl_source: spec_template
   description: Operations for retrieving shared property management data including properties, units, tenants and chart of accounts, accessed via the ItfCommonData Voyager web service interface. Yardi publishes no s
   name: Yardi Common Data Interface
+  phrasing_intents:
+  - id: getPropertyConfigurationsLogin
+    intent: Get a property's configuration data
+    question: What property details, unit types and amenities does a property have?
+  - id: getUnitInformationLogin
+    intent: Get unit information for a property
+    question: What are the unit numbers, bedroom counts and market rents for a property?
+  - id: getTenantsLogin
+    intent: Get tenant records for a property
+    question: Who are the tenants at a property and when did they move in?
+  - id: getChartOfAccountsLogin
+    intent: Get a property's chart of accounts
+    question: What account numbers and types make up a property's chart of accounts?
+  phrasing_ops: 4
   slug: yardi-common-data-api
 - baseURL_template: https://{server}.yardi.com/{clientUrl}/webservices
   baseurl_source: spec_template
   description: Operations for job cost tracking, budgets and construction project financials, accessed via the ItfJobCost Voyager web service interface. Corresponds to the "Construction API" interface category on Ya
   name: Yardi Job Cost Interface
+  phrasing_intents:
+  - id: getJobCostDataLogin
+    intent: Get job cost tracking data for a project
+    question: How do I pull job cost tracking data for a construction project?
+  phrasing_ops: 1
   slug: yardi-job-cost-api
 - baseURL_template: https://{server}.yardi.com/{clientUrl}/webservices
   baseurl_source: spec_template
   description: Operations for creating and managing maintenance work orders and service requests, accessed via the ItfServiceRequests Voyager web service interface. Corresponds to the "Maintenance API" interface cat
   name: Yardi Service Requests Interface
+  phrasing_intents:
+  - id: getServiceRequestsLogin
+    intent: Get service requests for a property
+    question: How do I pull service requests and work orders for a property?
+  - id: importServiceRequestsLogin
+    intent: Import service requests into Voyager
+    question: How do I push maintenance requests from my system into Voyager?
+  phrasing_ops: 2
   slug: yardi-service-requests-api
 - baseURL_template: https://{server}.yardi.com/{clientUrl}/webservices
   baseurl_source: spec_template
   description: Operations for vendor invoices, purchase orders and accounts payable transactions, accessed via the ItfVendorInvoice Voyager web service interface. Corresponds to the "Payables API" interface category
   name: Yardi Vendor Invoicing Interface
+  phrasing_intents:
+  - id: getVendorInvoicesLogin
+    intent: Get vendor invoices for a property
+    question: How do I pull vendor invoices for a property into my procurement system?
+  - id: importVendorInvoicesLogin
+    intent: Import vendor invoices into accounts payable
+    question: How do I import vendor invoices from my procurement system into Voyager?
+  phrasing_ops: 2
   slug: yardi-vendor-invoicing-api
-artifact_total: 60
+artifact_total: 82
 collections:
 - collection_type: postman
   name: Yardi Voyager Billing and Payments API
@@ -127,6 +187,71 @@ collections:
   name: Yardi Voyager API
   slug: open-yardi-voyager-api
 common:
+- group: design
+  href: https://artifacts.apis.io/yardi/rules/yardi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/yardi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/yardi/rules/yardi-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/yardi-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/yardi/json-ld/yardi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/yardi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/yardi/vocabulary/yardi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/yardi-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/yardi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/yardi/data-model/yardi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/yardi-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/yardi/errors/yardi-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/yardi-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/yardi/conformance/yardi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/yardi-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/yardi/overlays/yardi-billing-and-payments-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/yardi-billing-and-payments-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/yardi/hosts/yardi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/yardi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/yardi/integrations/yardi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/yardi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/yardi/vendors/yardi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/yardi-vendors.yml
+- group: other
+  href: https://artifacts.apis.io/yardi/capabilities/yardi-capability-edges.yml
+  title: Yardi Business Capability Map
+  type: CapabilityMap
+  url: capabilities/yardi-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/yardi/plans/yardi-plans-pricing.yml
   title: ''
@@ -197,10 +322,6 @@ common:
   title: ''
   type: Compliance
   url: https://www.yardi.com/company/cloud-security/
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/yardi-systems
 - group: build
   title: ''
   type: GitHubOrganization
@@ -225,6 +346,10 @@ common:
   title: ''
   type: Training
   url: https://www.yardi.com/company/training/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.yardi.com/product/marketplace/
 - group: company
   title: ''
   type: Blog
@@ -233,6 +358,42 @@ common:
   title: ''
   type: News
   url: https://www.yardi.com/news/
+- group: commercial
+  href: https://artifacts.apis.io/yardi/terms/yardi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yardi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yardi/privacy/yardi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yardi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yardi/eligibility/yardi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yardi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/yardi/ai-preferences/yardi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/yardi-ai-preferences.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.yardi.com/services/interfaces/standard-interface-options/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.yardibreeze.ca/blog/
+coverage:
+  checked: '2026-12-12'
+  detail: The public "Become an Interface Partner" page returns a bot challenge, blocking access to API documentation and requiring sales contact.
+  evidence:
+  - status: 403
+    url: https://www.yardi.com/company/become-an-interface-partner/
+  reason: auth-required
+  state: gated
 created: '2025-01-01'
 description: 'Yardi Systems, Inc. (Goleta, California) builds the investment and property management software that residential, commercial, affordable housing, public housing, military housing, self-storage, coworking and senior living operators run as their system of record — Voyager, Breeze, RentCafe, Elevate, Investment Suite, Matrix, Kube and Virtuoso. It sits on the systems-of-record rung of the real estate value chain: the ledger and operating platform a landlord or asset manager runs on, not a listing portal and not a registry operator. Its API posture, stated honestly, is licensed-access-only and partner-gated. There is no public developer portal — developer., developers., api. and docs. hosts do not resolve on yardi.com, and the /platform/ and /platform/api/ paths previously catalogued here return HTTP 404. Real interfaces exist in volume, but only behind the Voyager Standard Interface Partnership Program (SIPP): an application, a signed Data Exchange Agreement per interface type,
   a company at least two years old with three or more active Voyager clients, and an annual license fee per interface that is in some cases charged per transaction. A development sandbox is provided only after acceptance. The public "find an interface partner" page is a directory of 450+ already-accepted vendors across twelve interface categories, not documentation — its only calls to action are "Talk to sales" and "Contact us". Three public, machine-readable or anonymously readable surfaces do exist, and none of them is the Voyager API. Yardi ships a first-party MCP server, the Virtuoso Connector, whose OAuth 2.1 authorization contract is published anonymously on mcp.virtuoso.ai even though its tool list is not. status.yardi.com runs a full Atlassian Statuspage with an unauthenticated JSON API across 134 components in 16 product groups. And centershiftdevx.com, the legacy CenterShift developer site carried forward into Yardi Store, still serves genuine SWS2 endpoint documentation to anonymous
@@ -256,7 +417,40 @@ json_schemas:
   slug: yardi-budgetdataresponse
 - name: ChartOfAccountsResponse
   property_count: 1
+  slug: yardi-chart-of-accounts-response
+- name: ChartOfAccountsResponse
+  property_count: 1
   slug: yardi-chartofaccountsresponse
+- name: GetBudgetDataRequest
+  property_count: 10
+  slug: yardi-get-budget-data-request
+- name: GetChartOfAccountsRequest
+  property_count: 8
+  slug: yardi-get-chart-of-accounts-request
+- name: GetJobCostDataRequest
+  property_count: 9
+  slug: yardi-get-job-cost-data-request
+- name: GetPropertyConfigurationsRequest
+  property_count: 8
+  slug: yardi-get-property-configurations-request
+- name: GetResidentTransactionsByChargeDateRequest
+  property_count: 10
+  slug: yardi-get-resident-transactions-by-charge-date-request
+- name: GetResidentTransactionsRequest
+  property_count: 10
+  slug: yardi-get-resident-transactions-request
+- name: GetServiceRequestsRequest
+  property_count: 10
+  slug: yardi-get-service-requests-request
+- name: GetTenantsRequest
+  property_count: 8
+  slug: yardi-get-tenants-request
+- name: GetUnitInformationRequest
+  property_count: 8
+  slug: yardi-get-unit-information-request
+- name: GetVendorInvoicesRequest
+  property_count: 10
+  slug: yardi-get-vendor-invoices-request
 - name: GetBudgetDataRequest
   property_count: 10
   slug: yardi-getbudgetdatarequest
@@ -289,6 +483,18 @@ json_schemas:
   slug: yardi-getvendorinvoicesrequest
 - name: ImportResidentTransactionsRequest
   property_count: 9
+  slug: yardi-import-resident-transactions-request
+- name: ImportResponse
+  property_count: 2
+  slug: yardi-import-response
+- name: ImportServiceRequestsRequest
+  property_count: 9
+  slug: yardi-import-service-requests-request
+- name: ImportVendorInvoicesRequest
+  property_count: 9
+  slug: yardi-import-vendor-invoices-request
+- name: ImportResidentTransactionsRequest
+  property_count: 9
   slug: yardi-importresidenttransactionsrequest
 - name: ImportResponse
   property_count: 2
@@ -301,10 +507,19 @@ json_schemas:
   slug: yardi-importvendorinvoicesrequest
 - name: JobCostDataResponse
   property_count: 1
+  slug: yardi-job-cost-data-response
+- name: JobCostDataResponse
+  property_count: 1
   slug: yardi-jobcostdataresponse
 - name: PropertyConfigurationsResponse
   property_count: 1
+  slug: yardi-property-configurations-response
+- name: PropertyConfigurationsResponse
+  property_count: 1
   slug: yardi-propertyconfigurationsresponse
+- name: ServiceRequestsResponse
+  property_count: 1
+  slug: yardi-service-requests-response
 - name: ServiceRequestsResponse
   property_count: 1
   slug: yardi-servicerequestsresponse
@@ -314,6 +529,9 @@ json_schemas:
 - name: TenantsResponse
   property_count: 1
   slug: yardi-tenantsresponse
+- name: TransactionResponse
+  property_count: 1
+  slug: yardi-transaction-response
 - name: Yardi Resident Transaction
   property_count: 12
   slug: yardi-transaction
@@ -323,6 +541,9 @@ json_schemas:
 - name: UnitInformationResponse
   property_count: 1
   slug: yardi-unitinformationresponse
+- name: VendorInvoicesResponse
+  property_count: 1
+  slug: yardi-vendor-invoices-response
 - name: VendorInvoicesResponse
   property_count: 1
   slug: yardi-vendorinvoicesresponse
@@ -347,18 +568,18 @@ modified: '2026-07-28'
 name: Yardi
 nav: Providers
 network: true
-overview: 'Yardi publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing and Payments Interface, Common Data Interface, Job Cost Interface, and 8 more. Tagged areas include Accounting, Commercial Real Estate, Co-Working, Investment Management, and MCP.
+overview: 'Yardi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Billing and Payments Interface, Common Data Interface, Job Cost Interface, and 8 more. Tagged areas include Accounting, Commercial Real Estate, Co-Working, Investment Management, and MCP.
 
 
   The Yardi catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Yardi''s developer surface includes documentation, getting-started guide, authentication, legal docs, support, training material, engineering blog, and 18 more developer resources.'
+  Yardi''s developer surface includes documentation, getting-started guide, authentication, legal docs, support, training material, engineering blog, and 37 more developer resources.'
 plans:
 - name: Yardi Plans Pricing
   plan_count: 1
   slug: yardi-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Yardi Rate Limits
@@ -387,39 +608,66 @@ rules:
     warn: 8
   slug: yardi-rules
 score:
-  band: thin
-  composite: 35.3
+  band: developing
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.96
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 47.3
+    artifact_dirs: 40
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.8
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 40.8
-    contract_governance: 9.8
-    contract_quality: 19.9
-    developer_ergonomics: 48.8
-    discoverability: 67.5
-    operational_transparency: 23.7
-  previous_composite: 35.3
+    access_clarity: 51.1
+    contract_governance: 28.0
+    contract_quality: 28.9
+    developer_ergonomics: 54.0
+    discoverability: 76.8
+    operational_transparency: 23.8
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - canada
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 5
       marker_coverage: 100.0
       total: 5
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    matched_via: tags
+    regime: Payments
+    regime_id: payments
+    score: 21.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -434,6 +682,14 @@ security:
   name: Yardi Domain Security
   slug: yardi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: yardi-fetch-complete-property-data
+  slug: yardi-fetch-complete-property-data
+  url: https://artifacts.apis.io/yardi/skills/yardi-fetch-complete-property-data.md
+- name: yardi-vendor-invoicing-retrieve-and-import
+  slug: yardi-vendor-invoicing-retrieve-and-import
+  url: https://artifacts.apis.io/yardi/skills/yardi-vendor-invoicing-retrieve-and-import.md
 slug: yardi
 tags:
 - Accounting
@@ -448,5 +704,11 @@ tags:
 - Residential
 - Self Storage
 - Senior Living
+- Canada
+- Rentals
+- Affordable Housing
+- Tenancy
+- Payments
+- Artificial Intelligence
 website: https://www.yardi.com
 ---

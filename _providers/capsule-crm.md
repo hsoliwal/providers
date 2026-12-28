@@ -18,33 +18,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 15
+- acting_count: 24
   human_in_the_loop: 0
-  name: Capsule Crm Agentic Access
-  operation_count: 27
+  name: Capsule CRM Agentic Access
+  operation_count: 48
   slug: capsule-crm-agentic-access
-  summary_line: 27 operations · 15 acting
+  summary_line: 48 operations · 24 acting
 api_count: 4
 apis:
 - description: REST API for managing Capsule parties (contacts and organisations), opportunities, projects (cases), tasks, users, tags, and custom fields. Each request must include an Authorization Bearer token obta
@@ -98,7 +110,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/capsule-crm/capabilities/capsule-crm-capability-edges.yml
-  title: ''
+  title: Capsule CRM Business Capability Map
   type: CapabilityMap
   url: capabilities/capsule-crm-capability-edges.yml
 - group: other
@@ -164,7 +176,7 @@ common:
   type: Blog
   url: https://capsulecrm.com/blog/
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://capsulecrm.com/blog/what-if-you-could-just-ask-your-crm-introducing-capsule-mcp/
 created: '2026-05-11'
@@ -179,14 +191,14 @@ modified: '2026-07-12'
 name: Capsule CRM
 nav: Providers
 network: true
-overview: 'Capsule CRM publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Entries API, Opportunities API, Parties API, and 3 more. Tagged areas include CRM, Sales, Contacts, Pipeline Management, and Task.
+overview: 'Capsule CRM publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Entries API, Opportunities API, Parties API, and 3 more. Tagged areas include CRM, Sales, Contacts, Pipeline Management, and Task.
 
 
   The Capsule CRM catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Capsule CRM''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 10 more developer resources.'
-random_paper: 12
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -202,9 +214,26 @@ rules:
   slug: capsule-crm-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.46
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -212,13 +241,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 50.3
-    developer_ergonomics: 38.1
+    contract_quality: 56.8
+    developer_ergonomics: 37.2
     discoverability: 70.0
     operational_transparency: 0.0
-  previous_composite: 32.4
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     contracts:
@@ -231,9 +260,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -241,11 +270,11 @@ score:
 screenshot: https://apis.io/screenshots/capsule-crm/capsule-crm-2026-06-20T173943.png
 security:
 - kind: authentication
-  name: Capsule Crm Authentication
+  name: Capsule CRM Authentication
   slug: capsule-crm-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Capsule Crm Domain Security
+  name: Capsule CRM Domain Security
   slug: capsule-crm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: capsule-crm

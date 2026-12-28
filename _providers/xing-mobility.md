@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -95,10 +107,21 @@ overview: 'XING Mobility is profiled on the [APIs.io](https://apis.io/) network.
 
 
   XING Mobility''s developer surface includes engineering blog, YouTube channel, and 8 more developer resources.'
-random_paper: 12
+random_paper: 36
 score:
   band: minimal
-  composite: 5.1
+  composite: 4.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.69
+      facet: regulatory
+      mean: 13.2
+      score: 1.9
+      weight: 0.15
+    base: 6.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.93
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -111,9 +134,9 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -121,15 +144,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 5.1
+  previous_composite: 4.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -138,9 +162,9 @@ score:
 screenshot: https://apis.io/screenshots/xing-mobility/xing-mobility-2026-09-02T171152.png
 security:
 - kind: domain-security
-  name: Xing Mobility Domain Security
+  name: XING Mobility Domain Security
   slug: xing-mobility-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: xing-mobility
 tags:
 - Company

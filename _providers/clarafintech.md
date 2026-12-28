@@ -20,30 +20,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bound
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-06'
+  score: 45.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -57,57 +69,173 @@ apis:
   baseurl_source: declared
   description: Create, cancel, and track Pix payments from the Clara digital account. Brazil only.
   name: Clarafintech Accounts Payable API
+  phrasing_intents:
+  - id: createPixPaymentV3
+    intent: Pay a vendor by Pix
+    question: How do I pay a Brazilian vendor with a Pix key?
+  - id: cancelPixPaymentV3
+    intent: Cancel a scheduled Pix payment
+    question: Can I stop a Pix payment that hasn't executed yet?
+  - id: getAccountsPayablePaymentV3
+    intent: Check a Pix payment's outcome
+    question: Has my Pix payment been paid, failed or been cancelled?
+  - id: listAccountsPayablePaymentsV3
+    intent: List Pix payments
+    question: Which Pix payments have I made this month?
+  phrasing_ops: 4
   slug: clarafintech-accounts-payable-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: OAuth token exchange. Requests also require mutual TLS.
   name: Clarafintech Authentication API
+  phrasing_intents:
+  - id: createOAuthToken
+    intent: Get a short-lived OAuth access token
+    question: How do I get a Bearer token to call the Clara API?
+  phrasing_ops: 1
   slug: clarafintech-authentication-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Retrieve billing statements and statement transactions for reconciliation.
   name: Clarafintech Billing Statements API
+  phrasing_intents:
+  - id: listBillingStatementsV3
+    intent: List billing statements
+    question: Which billing statements are available for reconciliation?
+  - id: listBillingStatementTransactionsV3
+    intent: List transactions on a billing statement
+    question: What transactions are on a specific billing statement?
+  phrasing_ops: 2
   slug: clarafintech-billing-statements-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Create, list, retrieve, lock, unlock, update, and cancel corporate cards.
   name: Clarafintech Cards API
+  phrasing_intents:
+  - id: listCardsV3
+    intent: List corporate cards
+    question: Which cards are issued to a particular employee?
+  - id: createCardV3
+    intent: Issue a new corporate card
+    question: How do I issue a virtual card to an employee?
+  - id: getCardV3
+    intent: Get a corporate card
+    question: What are the details of one card?
+  - id: deleteCardV3
+    intent: Cancel a corporate card
+    question: How do I permanently cancel a card?
+  - id: setCardLockV3
+    intent: Lock or unlock a card
+    question: How do I lock a card from the API?
+  - id: updateCardThresholdV3
+    intent: Change a card's spending limit
+    question: How do I raise a card's spending limit?
+  phrasing_ops: 6
   slug: clarafintech-cards-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Brazil-only digital account movement search.
   name: Clarafintech Digital Account API
+  phrasing_intents:
+  - id: listDigitalAccountTransactionsV3
+    intent: List digital account transactions
+    question: How do I see PIX, TED and bill movements in my digital account?
+  - id: getDigitalAccountBalanceV3
+    intent: Get digital account balance
+    question: What is the available balance of my digital account?
+  phrasing_ops: 2
   slug: clarafintech-digital-account-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Retrieve structured invoice, receipt, and other document data extracted from transactions.
   name: Clarafintech Extracted Documents API
+  phrasing_intents:
+  - id: listTransactionExtractedDocumentsV3
+    intent: List extracted documents for a transaction
+    question: Which receipts or documents were extracted from a transaction?
+  phrasing_ops: 1
   slug: clarafintech-extracted-documents-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Retrieve Mexico CFDI invoice metadata linked to transactions.
   name: Clarafintech Invoices API
+  phrasing_intents:
+  - id: listTransactionInvoicesV3
+    intent: List CFDI invoices for a transaction
+    question: Which Mexico CFDI invoices are attached to a transaction?
+  - id: listInvoicesV3
+    intent: List invoices
+    question: Can I find invoices by invoice number or issuer RFC?
+  phrasing_ops: 2
   slug: clarafintech-invoices-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Retrieve reimbursement data for out-of-pocket expenses.
   name: Clarafintech Reimbursements API
+  phrasing_intents:
+  - id: listReimbursementsV3
+    intent: List expense reimbursements
+    question: Which reimbursements have been paid out?
+  - id: getReimbursementV3
+    intent: Get one reimbursement
+    question: What are the details of a specific reimbursement?
+  phrasing_ops: 2
   slug: clarafintech-reimbursements-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Search card transactions and retrieve linked documents or fiscal data.
   name: Clarafintech Transactions API
+  phrasing_intents:
+  - id: listTransactionsV3
+    intent: Search transactions
+    question: How do I reconcile my company's spend against transactions?
+  - id: getTransactionV3
+    intent: Get a transaction
+    question: What are the details of one transaction?
+  - id: listTransactionDocumentsV3
+    intent: List documents attached to a transaction
+    question: Where can I download the receipts attached to a transaction?
+  - id: bulkBindTransactionLabelsV3
+    intent: Label many transactions at once
+    question: Can I tag several transactions with the same label in one request?
+  - id: listTransactionInvoicesV3
+    intent: List Mexico CFDI invoices for a transaction
+    question: Which CFDI invoice was issued for a transaction?
+  - id: listTransactionExtractedDocumentsV3
+    intent: List structured extracted documents for a transaction
+    question: What extracted documents, like receipts or invoices, are attached to a transaction?
+  - id: listBillingStatementTransactionsV3
+    intent: List transactions on a billing statement
+    question: Which transactions made up a particular billing statement?
+  phrasing_ops: 7
   slug: clarafintech-transactions-api
 - baseURL: https://public-api.mx.clara.com
   baseurl_source: declared
   description: Create, update, retrieve, delete, and filter users by identity, role, status, manager, or location.
   name: Clarafintech Users API
+  phrasing_intents:
+  - id: listUsersV3
+    intent: List company users
+    question: Who are the employees in our company account?
+  - id: createUserV3
+    intent: Add a new company user
+    question: How do I add a new employee to the company account?
+  - id: getUserV3
+    intent: Get a company user
+    question: What role and location does a particular employee hold?
+  - id: updateUserV3
+    intent: Update a company user
+    question: Can I change an employee's role or location?
+  - id: deleteUserV3
+    intent: Delete a company user
+    question: How do I remove an employee from the company account?
+  phrasing_ops: 5
   slug: clarafintech-users-api
-artifact_total: 28
+artifact_total: 34
 common:
 - group: other
   href: https://artifacts.apis.io/clarafintech/capabilities/clarafintech-capability-edges.yml
-  title: ''
+  title: Clarafintech Business Capability Map
   type: CapabilityMap
   url: capabilities/clarafintech-capability-edges.yml
 - group: agent
@@ -257,6 +385,26 @@ common:
   title: ''
   type: Pricing
   url: https://www.clara.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/clarafintech/terms/clarafintech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clarafintech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clarafintech/privacy/clarafintech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clarafintech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clarafintech/compliance/clarafintech-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clarafintech-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/clarafintech/eligibility/clarafintech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clarafintech-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -280,7 +428,7 @@ finops:
 - has_sources: true
   method: derived
   name: Clarafintech Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: clarafintech-finops
   template: false
@@ -292,12 +440,30 @@ json_schemas:
 - name: CreatePixPaymentRequestV3
   property_count: 5
   slug: clarafintech-create-pix-payment-request-v3
+- name: DigitalAccountBalanceV3
+  property_count: 2
+  slug: clarafintech-digital-account-balance-v3
+- name: DigitalAccountTransactionPageV3
+  property_count: 2
+  slug: clarafintech-digital-account-transaction-page-v3
+- name: ExtractedDocumentPageV3
+  property_count: 5
+  slug: clarafintech-extracted-document-page-v3
+- name: InvoicePageV3
+  property_count: 9
+  slug: clarafintech-invoice-page-v3
+- name: OAuthTokenResponse
+  property_count: 3
+  slug: clarafintech-oauth-token-response
 - name: PixPaymentV3
   property_count: 11
   slug: clarafintech-pix-payment-v3
 - name: ReimbursementV3
   property_count: 12
   slug: clarafintech-reimbursement-v3
+- name: TransactionInvoiceResponseV3
+  property_count: 7
+  slug: clarafintech-transaction-invoice-response-v3
 - name: TransactionV3
   property_count: 16
   slug: clarafintech-transaction-v3
@@ -318,18 +484,18 @@ modified: '2026-10-08'
 name: Clarafintech
 nav: Providers
 network: true
-overview: 'Clarafintech publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts Payable API, Authentication API, Billing Statements API, and 7 more. Tagged areas include Fintech, Spend Management, Latin America, Corporate Cards, and Financial Automation.
+overview: 'Clarafintech publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts Payable API, Authentication API, Billing Statements API, and 7 more. Tagged areas include Fintech, Spend Management, Latin America, Corporate Cards, and Financial Automation.
 
 
   The Clarafintech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clarafintech''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
+  Clarafintech''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, pricing, and 30 more developer resources.'
 plans:
 - name: Clarafintech Plans Pricing
   plan_count: 2
   slug: clarafintech-plans-pricing
-random_paper: 4
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -344,29 +510,46 @@ rules:
     warn: 1
   slug: clarafintech-rules
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 64.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 19.5
+      score: 34.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.09
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.9
+  delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 68.4
-    developer_ergonomics: 42.3
-    discoverability: 75.8
-    operational_transparency: 13.2
+    contract_quality: 76.7
+    developer_ergonomics: 62.2
+    discoverability: 76.7
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 64.7
+  previous_composite: 64.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -382,13 +565,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/clarafintech/clarafintech-2026-11-03T124259.png
 security:
 - kind: authentication
@@ -407,10 +590,13 @@ skill_count: 3
 skills:
 - name: clarafintech-accounts-payable-create-get-cancel
   slug: clarafintech-accounts-payable-create-get-cancel
+  url: https://artifacts.apis.io/clarafintech/skills/clarafintech-accounts-payable-create-get-cancel.md
 - name: clarafintech-create-and-lock-card
   slug: clarafintech-create-and-lock-card
+  url: https://artifacts.apis.io/clarafintech/skills/clarafintech-create-and-lock-card.md
 - name: clarafintech-transactions-retrieve
   slug: clarafintech-transactions-retrieve
+  url: https://artifacts.apis.io/clarafintech/skills/clarafintech-transactions-retrieve.md
 slug: clarafintech
 tags:
 - Fintech

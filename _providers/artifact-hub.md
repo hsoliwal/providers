@@ -13,33 +13,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 3
@@ -136,7 +148,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/artifact-hub/capabilities/artifact-hub-capability-edges.yml
-  title: ''
+  title: Artifact Hub Business Capability Map
   type: CapabilityMap
   url: capabilities/artifact-hub-capability-edges.yml
 - group: company
@@ -160,7 +172,7 @@ common:
   type: ContributionGuide
   url: https://github.com/artifacthub/hub/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/artifacthub/hub/blob/master/LICENSE
 - group: agent
@@ -351,7 +363,7 @@ modified: '2026-09-04'
 name: Artifact Hub
 nav: Providers
 network: true
-overview: 'Artifact Hub publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Organizations API, Packages API, Repositories API, and 7 more. Tagged areas include Cloud-Native, CNCF, Helm Charts, Package Registry, and Discovery.
+overview: 'Artifact Hub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Organizations API, Packages API, Repositories API, and 7 more. Tagged areas include Cloud-Native, CNCF, Helm Charts, Package Registry, and Discovery.
 
 
   The Artifact Hub catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -382,34 +394,56 @@ rules:
   slug: artifact-hub-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.68
+      facet: regulatory
+      mean: 15.1
+      score: 33.0
+      weight: 0.15
+    - against: base
+      contribution: 5.6
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.62
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 18.2
-    contract_quality: 57.0
-    developer_ergonomics: 56.5
+    contract_quality: 59.1
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 50.6
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 11.1
+      callable: 0.0
       derived: 0
-      marker_coverage: 90.0
-      total: 10
+      marker_coverage: 100.0
+      total: 9
     mcp: derived
     skills: derived
   regulatory:
@@ -417,9 +451,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -442,14 +476,19 @@ skill_count: 5
 skills:
 - name: artifact-hub-check-package-security
   slug: artifact-hub-check-package-security
+  url: https://artifacts.apis.io/artifact-hub/skills/artifact-hub-check-package-security.md
 - name: artifact-hub-find-a-package
   slug: artifact-hub-find-a-package
+  url: https://artifacts.apis.io/artifact-hub/skills/artifact-hub-find-a-package.md
 - name: artifact-hub-inspect-chart-config
   slug: artifact-hub-inspect-chart-config
+  url: https://artifacts.apis.io/artifact-hub/skills/artifact-hub-inspect-chart-config.md
 - name: artifact-hub-mirror-the-catalog
   slug: artifact-hub-mirror-the-catalog
+  url: https://artifacts.apis.io/artifact-hub/skills/artifact-hub-mirror-the-catalog.md
 - name: artifact-hub-watch-for-releases
   slug: artifact-hub-watch-for-releases
+  url: https://artifacts.apis.io/artifact-hub/skills/artifact-hub-watch-for-releases.md
 slug: artifact-hub
 tags:
 - Cloud-Native

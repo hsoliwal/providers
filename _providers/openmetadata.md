@@ -18,37 +18,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 844
-  human_in_the_loop: 12
-  name: Openmetadata Agentic Access
+- acting_count: 836
+  human_in_the_loop: 10
+  name: OpenMetadata Agentic Access
   operation_count: 1479
   slug: openmetadata-agentic-access
-  summary_line: 1479 operations · 844 acting · 12 human-in-the-loop
+  summary_line: 1479 operations · 836 acting · 10 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://{your-host}/api/v1
@@ -763,7 +775,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/openmetadata/capabilities/openmetadata-capability-edges.yml
-  title: ''
+  title: OpenMetadata Business Capability Map
   type: CapabilityMap
   url: capabilities/openmetadata-capability-edges.yml
 - group: agent
@@ -848,6 +860,10 @@ common:
   title: ''
   type: FinOps
   url: finops/openmetadata-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/open-metadata/ai-sdk
 created: 2026-06-13
 description: OpenMetadata is an open-source data catalog and metadata platform providing a comprehensive REST API for managing tables, dashboards, pipelines, data quality, lineage, and governance policies. It serves as an open context layer for data and AI, unifying technical metadata, business semantics, and organizational memory into a unified graph for both human and AI decision-making.
 examples:
@@ -887,7 +903,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Openmetadata Finops
+  name: OpenMetadata Finops
   primary_unit: ''
   service_category: ''
   slug: openmetadata-finops
@@ -967,21 +983,21 @@ modified: '2026-09-16'
 name: OpenMetadata
 nav: Providers
 network: true
-overview: 'OpenMetadata publishes 88 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Executions API, AI Applications API, AI Governance Policies API, and 85 more. Tagged areas include Data Catalog, Metadata, Data Governance, Data Lineage, and Data Quality.
+overview: 'OpenMetadata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 88 APIs, including Agent Executions API, AI Applications API, AI Governance Policies API, and 85 more. Tagged areas include Data Catalog, Metadata, Data Governance, Data Lineage, and Data Quality.
 
 
   The OpenMetadata catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenMetadata''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, YouTube channel, release notes, and 13 more developer resources.'
+  OpenMetadata''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, YouTube channel, release notes, and 14 more developer resources.'
 plans:
-- name: Openmetadata Plans Pricing
+- name: OpenMetadata Plans Pricing
   plan_count: 4
   slug: openmetadata-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 0
-  name: Openmetadata Rate Limits
+  name: OpenMetadata Rate Limits
   slug: openmetadata-rate-limits
 rules:
 - authorship: generated
@@ -997,9 +1013,26 @@ rules:
   slug: openmetadata-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 41.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.01
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 63.3
     catalog_earned_first_party: 12.0
     catalog_gap: 51.8
@@ -1007,13 +1040,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 9.8
-    contract_quality: 54.7
-    developer_ergonomics: 35.7
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 45.4
+    contract_quality: 60.0
+    developer_ergonomics: 41.2
+    discoverability: 73.2
+    operational_transparency: 19.0
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1026,9 +1059,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1036,11 +1069,11 @@ score:
 screenshot: https://apis.io/screenshots/openmetadata/openmetadata-2026-06-20T191017.png
 security:
 - kind: authentication
-  name: Openmetadata Authentication
+  name: OpenMetadata Authentication
   slug: openmetadata-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Openmetadata Domain Security
+  name: OpenMetadata Domain Security
   slug: openmetadata-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: openmetadata

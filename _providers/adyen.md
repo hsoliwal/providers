@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 294
   human_in_the_loop: 2
@@ -1628,21 +1640,62 @@ apis:
   baseurl_source: declared
   description: The Check Balance API from Adyen — 1 operation(s) for check balance.
   name: Adyen Check Balance API
+  phrasing_intents:
+  - id: post-checkBalance
+    intent: Check a stored value card balance
+    question: How do I check the balance of a stored value card?
+  phrasing_ops: 1
   slug: adyen-check-balance-api
 - baseURL: https://cal-test.adyen.com
   baseurl_source: declared
   description: The Legal Entities API from Adyen — 14 operation(s) for legal entities.
   name: Adyen Legal Entities API
+  phrasing_intents:
+  - id: post-legalEntities
+    intent: Create a legal entity
+    question: How do I onboard a new individual or organization as a legal entity?
+  - id: get-legalEntities-id
+    intent: Get a legal entity
+    question: What details are stored on a legal entity?
+  - id: patch-legalEntities-id
+    intent: Update a legal entity
+    question: Can I change the type of an existing legal entity?
+  - id: get-legalEntities-id-businessLines
+    intent: List business lines under a legal entity
+    question: Which business lines does a legal entity own?
+  - id: post-legalEntities-id-checkVerificationErrors
+    intent: Check verification errors on a legal entity
+    question: Why was a legal entity rejected during verification?
+  - id: post-legalEntities-id-confirmDataReview
+    intent: Confirm the user reviewed a legal entity's data
+    question: How do I tell Adyen the user reviewed a legal entity's data?
+  - id: post-legalEntities-id-onboardingLinks
+    intent: Get a hosted onboarding link for a legal entity
+    question: How do I send a user to Adyen's hosted onboarding page?
+  - id: get-legalEntities-id-pciQuestionnaires
+    intent: List signed PCI questionnaires
+    question: Which PCI questionnaires have been signed for a legal entity?
+  phrasing_ops: 15
   slug: adyen-legal-entities-api
 - baseURL: https://cal-test.adyen.com
   baseurl_source: declared
   description: The Transaction Status API from Adyen — 1 operation(s) for transaction status.
   name: Adyen Transaction Status API
+  phrasing_intents:
+  - id: postTransactionstatus
+    intent: Request the status of a terminal transaction
+    question: Has the payment terminal finished processing my transaction?
+  phrasing_ops: 1
   slug: adyen-transaction-status-api
 - baseURL: https://cal-test.adyen.com
   baseurl_source: declared
   description: The update Notification Configuration API from Adyen — 1 operation(s) for update notification configuration.
   name: Adyen update Notification Configuration API
+  phrasing_intents:
+  - id: post-updateNotificationConfiguration
+    intent: Update a notification subscription
+    question: How do I change the event types on a notification subscription?
+  phrasing_ops: 1
   slug: adyen-update-notification-configuration-api
 arazzos:
 - description: Authorise a card payment then adjust the authorised amount.
@@ -6808,7 +6861,7 @@ common:
   url: https://www.adyen.com/
 - group: other
   href: https://artifacts.apis.io/adyen/capabilities/adyen-capability-edges.yml
-  title: ''
+  title: Adyen Business Capability Map
   type: CapabilityMap
   url: capabilities/adyen-capability-edges.yml
 - group: agent
@@ -6872,87 +6925,87 @@ common:
   url: https://www.postman.com/kinlaneapi/adyen/overview
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-payment-and-amount-update-workflow.yml
-  title: ''
+  title: Adyen Checkout Payment and Amount Update
   type: Arazzo
   url: arazzo/adyen-checkout-payment-and-amount-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-payment-and-cancel-workflow.yml
-  title: ''
+  title: Adyen Checkout Payment and Cancel
   type: Arazzo
   url: arazzo/adyen-checkout-payment-and-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-payment-and-capture-workflow.yml
-  title: ''
+  title: Adyen Checkout Payment and Capture
   type: Arazzo
   url: arazzo/adyen-checkout-payment-and-capture-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-payment-and-refund-workflow.yml
-  title: ''
+  title: Adyen Checkout Payment and Refund
   type: Arazzo
   url: arazzo/adyen-checkout-payment-and-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-payment-and-reverse-workflow.yml
-  title: ''
+  title: Adyen Checkout Payment and Reverse
   type: Arazzo
   url: arazzo/adyen-checkout-payment-and-reverse-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-session-create-and-poll-workflow.yml
-  title: ''
+  title: Adyen Create Checkout Session and Poll Result
   type: Arazzo
   url: arazzo/adyen-checkout-session-create-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-classic-authorise-and-cancel-or-refund-workflow.yml
-  title: ''
+  title: Adyen Classic Authorise and Cancel or Refund
   type: Arazzo
   url: arazzo/adyen-classic-authorise-and-cancel-or-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-classic-authorise-and-cancel-workflow.yml
-  title: ''
+  title: Adyen Classic Authorise and Cancel
   type: Arazzo
   url: arazzo/adyen-classic-authorise-and-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-classic-authorise-and-capture-workflow.yml
-  title: ''
+  title: Adyen Classic Authorise and Capture
   type: Arazzo
   url: arazzo/adyen-classic-authorise-and-capture-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-classic-authorise-and-refund-workflow.yml
-  title: ''
+  title: Adyen Classic Authorise and Refund
   type: Arazzo
   url: arazzo/adyen-classic-authorise-and-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-management-merchant-create-and-activate-workflow.yml
-  title: ''
+  title: Adyen Management Create Merchant Account and Request Activation
   type: Arazzo
   url: arazzo/adyen-management-merchant-create-and-activate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-management-payment-method-add-and-get-workflow.yml
-  title: ''
+  title: Adyen Management Add Payment Method and Get Its Settings
   type: Arazzo
   url: arazzo/adyen-management-payment-method-add-and-get-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-management-webhook-create-hmac-and-test-workflow.yml
-  title: ''
+  title: Adyen Management Create Webhook, Generate HMAC and Test
   type: Arazzo
   url: arazzo/adyen-management-webhook-create-hmac-and-test-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-payment-link-create-and-expire-workflow.yml
-  title: ''
+  title: Adyen Create Payment Link and Expire It
   type: Arazzo
   url: arazzo/adyen-payment-link-create-and-expire-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-payment-link-create-and-get-workflow.yml
-  title: ''
+  title: Adyen Create Payment Link and Get Status
   type: Arazzo
   url: arazzo/adyen-payment-link-create-and-get-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-payout-store-submit-and-confirm-workflow.yml
-  title: ''
+  title: Adyen Third Party Payout Store, Submit and Confirm
   type: Arazzo
   url: arazzo/adyen-payout-store-submit-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-recurring-list-and-disable-workflow.yml
-  title: ''
+  title: Adyen List Recurring Details and Disable a Token
   type: Arazzo
   url: arazzo/adyen-recurring-list-and-disable-workflow.yml
 - group: company
@@ -7102,13 +7155,37 @@ common:
   type: Vocabulary
   url: vocabulary/adyen-vocabulary.yaml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/Adyen/adyen-mcp
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.adyen.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/adyen/terms/adyen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adyen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adyen/privacy/adyen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adyen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adyen/compliance/adyen-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/adyen-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/adyen/eligibility/adyen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adyen-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/adyen/agent-marketplace
 created: '2023-11-13'
 description: Adyen is a global payment company that provides businesses with a single platform to accept payments from customers worldwide. Their technology enables companies to accept a wide range of payment methods, including credit cards, digital wallets, and local payment methods, in multiple currencies and countries. Adyen also offers services such as fraud prevention, data analytics, and optimization tools to help businesses streamline their payment processes and improve their overall performance.
 examples:
@@ -28284,13 +28361,13 @@ modified: '2026-05-30'
 name: Adyen
 nav: Providers
 network: true
-overview: 'Adyen publishes 138 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accept Dispute API, Account API, Account Holder Balance API, and 135 more. Tagged areas include Payments, Financial Services, Fintech, Agentic Commerce, and Point-of-Sale.
+overview: 'Adyen publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 138 APIs, including Accept Dispute API, Account API, Account Holder Balance API, and 135 more. Tagged areas include Payments, Financial Services, Fintech, Agentic Commerce, and Point-of-Sale.
 
 
   The Adyen catalog on APIs.io includes 1 event-driven AsyncAPI specification, 855 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Adyen''s developer surface includes API reference, pricing, authentication, sandbox, changelog, documentation, getting-started guide, and 947 more developer resources.'
+  Adyen''s developer surface includes API reference, pricing, authentication, sandbox, changelog, documentation, getting-started guide, and 952 more developer resources.'
 plans:
 - name: Adyen Plans Pricing
   plan_count: 5
@@ -28298,7 +28375,7 @@ plans:
 - name: Adyen Price Estimates
   plan_count: 0
   slug: adyen-price-estimates
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Adyen Rate Limits
@@ -28352,23 +28429,40 @@ rules:
   slug: adyen-spectral-rules
 score:
   band: exemplar
-  composite: 68.8
+  composite: 73.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 19.5
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.2
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 50
     catalog_earned: 65.0
     catalog_earned_first_party: 12.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
-    access_clarity: 90.8
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 72.0
-    developer_ergonomics: 73.8
-    discoverability: 61.7
-    operational_transparency: 50.0
-  previous_composite: 72.7
+    contract_quality: 73.9
+    developer_ergonomics: 86.5
+    discoverability: 73.3
+    operational_transparency: 54.8
+  previous_composite: 73.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -28383,9 +28477,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

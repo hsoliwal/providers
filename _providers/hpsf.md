@@ -13,30 +13,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the High Performance Software Foundation website at hpsf.io: the route index of the site''s content management system, catalogued as one site surface rather t'
@@ -57,15 +69,15 @@ common:
   type: About
   url: https://hpsf.io/about/
 - group: docs
-  title: ''
+  title: High Performance Software Foundation Documentation
   type: Documentation
   url: https://hpsf.io/projects/
 - group: docs
-  title: ''
+  title: HPSF Events API reference (live OpenAPI)
   type: APIReference
   url: https://hpsf.io/wp-json/tribe/events/v1/doc
 - group: build
-  title: ''
+  title: High Performance Software Foundation GitHub
   type: GitHubOrganization
   url: https://github.com/hpsfoundation
 - group: company
@@ -89,7 +101,7 @@ common:
   type: Slack
   url: https://join.slack.com/t/hpsf/shared_invite/zt-3p95c8ety-_IW77jGKG35KgmFDGuDbsg
 - group: operate
-  title: ''
+  title: Linux Foundation Help Center
   type: Support
   url: https://helpcenter.linuxfoundation.org/en/
 - group: operate
@@ -97,11 +109,11 @@ common:
   type: Contact
   url: https://hpsf.io/contact/
 - group: start
-  title: ''
+  title: Become an HPSF member
   type: SignUp
   url: https://enrollment.lfx.linuxfoundation.org/?project=hpsf
 - group: commercial
-  title: ''
+  title: HPSF membership
   type: Pricing
   url: https://hpsf.io/join/
 - group: commercial
@@ -126,7 +138,7 @@ common:
   type: WellKnown
   url: well-known/hpsf-well-known.yml
 - group: other
-  title: ''
+  title: HPSF AI usage preference
   type: ContentSignal
   url: https://hpsf.io/robots.txt
 - group: agent
@@ -199,6 +211,14 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/hpsf-mcp.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.hpsf.io/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://hpsf.io/.well-known/agent-skills/index.json
 created: '2026-03-16'
 description: 'The High Performance Software Foundation (HPSF) is a Linux Foundation project and neutral hub for open source high performance computing software, founded in 2024 and governed by a Governing Board, a Technical Advisory Council (TAC) and an Outreach Committee. HPSF hosts and supports a portable core software stack for HPC - including Spack, Kokkos, Apptainer, E4S, HPX, Charliecloud, Chapel, Viskores, Flux Framework and Wi4MPI - across Core, Established and Emerging project stages, and runs HPSFcon alongside a presence at SC and CppCon. Organizations join at Premier, General or Associate tier; projects apply to the TAC. HPSF publishes no developer program and ships no SDKs, but hpsf.io is a machine-readable surface in its own right: it serves an RFC 9727 /.well-known/api-catalog linkset, an llms.txt, a Content-Signal AI usage preference in robots.txt, and two live OpenAPI documents describing a publicly callable events API covering HPSF conferences, venues, organizers and event
   taxonomies. The WordPress wp/v2 content routes are advertised in the namespace list but are disabled on this installation.'
@@ -208,41 +228,58 @@ modified: '2026-09-13'
 name: High Performance Software Foundation
 nav: Providers
 network: true
-overview: 'High Performance Software Foundation publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include HPC, Linux Foundation, Open Source, Scientific Computing, and Foundations.
+overview: 'High Performance Software Foundation publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include HPC, Linux Foundation, Open Source, Scientific Computing, and Foundations.
 
 
   The High Performance Software Foundation catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  High Performance Software Foundation''s developer surface includes documentation, API reference, engineering blog, support, signup flow, pricing, authentication, and 27 more developer resources.'
+  High Performance Software Foundation''s developer surface includes documentation, API reference, engineering blog, support, signup flow, pricing, authentication, and 29 more developer resources.'
 plans:
-- name: Hpsf Plans Pricing
+- name: High Performance Software Foundation Plans Pricing
   plan_count: 0
   slug: hpsf-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 0
-  name: Hpsf Rate Limits
+  name: High Performance Software Foundation Rate Limits
   slug: hpsf-rate-limits
 score:
   band: thin
-  composite: 36.8
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.29
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 45.3
-    developer_ergonomics: 32.7
+    developer_ergonomics: 36.6
     discoverability: 64.3
-    operational_transparency: 5.3
-  previous_composite: 37.8
+    operational_transparency: 4.8
+  previous_composite: 35.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -252,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -262,21 +299,24 @@ score:
 screenshot: https://apis.io/screenshots/hpsf/hpsf-2026-06-20T182854.png
 security:
 - kind: authentication
-  name: Hpsf Authentication
+  name: High Performance Software Foundation Authentication
   slug: hpsf-authentication
   summary_line: none/http · 2 schemes
 - kind: domain-security
-  name: Hpsf Domain Security
+  name: High Performance Software Foundation Domain Security
   slug: hpsf-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: hpsf-discover-surface
   slug: hpsf-discover-surface
+  url: https://artifacts.apis.io/hpsf/skills/hpsf-discover-surface.md
 - name: hpsf-map-venues
   slug: hpsf-map-venues
+  url: https://artifacts.apis.io/hpsf/skills/hpsf-map-venues.md
 - name: hpsf-track-conferences
   slug: hpsf-track-conferences
+  url: https://artifacts.apis.io/hpsf/skills/hpsf-track-conferences.md
 slug: hpsf
 tags:
 - HPC

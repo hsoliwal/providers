@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 6.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Kiota generates strongly-typed, lightweight API clients from OpenAPI descriptions in C#, Dart, Go, Java, PHP, Python, Ruby and TypeScript, with minimal dependencies and idiomatic code patterns, plus a
@@ -237,6 +249,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kiota-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/kiota/terms/kiota-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kiota-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kiota/privacy/kiota-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kiota-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/kiota/deprecation/kiota-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/kiota-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kiota/eligibility/kiota-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kiota-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kiota/data-license/kiota-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kiota-data-license.yml
 created: '2026-03-25'
 description: 'Kiota is Microsoft''s open source (MIT) API client generator: a command line tool that turns any OpenAPI-described API into a strongly-typed, lightweight client in C#, Dart, Go, Java, PHP, Python, Ruby or TypeScript. It exists to remove the need to take a dependency on a different hand-written SDK for every API you call. Kiota generates only the source it needs on top of a small per-language core library, keeps external dependencies minimal, and can target a filtered subset of a large description. Beyond code SDKs it also emits agent-facing plugin packages — apiplugin for Microsoft 365 Copilot declarative agents, openai manifests, and API Manifest permission snapshots. Kiota is a consumer of API descriptions rather than a publisher of an API: there is no Kiota endpoint, base URL, API key or status page. Its surface is a CLI, runtime libraries in eight package registries, a published OpenAPI extension vocabulary, and a nine-rule description validation ruleset it runs before
   every generation.'
@@ -264,12 +301,12 @@ overview: 'Kiota is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Kiota catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kiota''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, CLI, and 35 more developer resources.'
+  Kiota''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, CLI, and 40 more developer resources.'
 plans:
 - name: Kiota Plans Pricing
   plan_count: 3
   slug: kiota-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Kiota Rate Limits
@@ -288,9 +325,25 @@ rules:
   slug: kiota-validation-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    - against: base
+      contribution: 6.17
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 38.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.15
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 43.0
     catalog_earned_first_party: 5.0
     catalog_gap: 72.0
@@ -298,16 +351,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 33.3
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 64.3
-    operational_transparency: 44.7
+    operational_transparency: 47.6
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 45.0
+  previous_composite: 47.1
   provenance:
     conformance: first-party
   regulatory:
@@ -315,9 +368,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 6
-  name: Stackrox Agentic Access
+  name: StackRox Agentic Access
   operation_count: 160
   slug: stackrox-agentic-access
   summary_line: 160 operations · 66 acting · 6 human-in-the-loop
@@ -386,7 +398,7 @@ common:
   url: finops/stackrox-finops.yml
 - group: other
   href: https://artifacts.apis.io/stackrox/capabilities/stackrox-capability-edges.yml
-  title: ''
+  title: StackRox Business Capability Map
   type: CapabilityMap
   url: capabilities/stackrox-capability-edges.yml
 - group: operate
@@ -410,7 +422,7 @@ common:
   type: ContributionGuide
   url: https://github.com/stackrox/stackrox/blob/master/.github/contributing.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/stackrox/stackrox/blob/master/LICENSE
 - group: agent
@@ -433,47 +445,52 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/stackrox
 - group: company
-  title: ''
+  title: StackRox Community
   type: Website
   url: https://www.stackrox.io/
 - group: docs
-  title: ''
+  title: StackRox Documentation
   type: Documentation
   url: https://www.stackrox.io/docs/
 - group: company
-  title: ''
+  title: StackRox Blog
   type: Blog
   url: https://www.stackrox.io/blog/
 - group: build
-  title: ''
+  title: StackRox GitHub Organization
   type: GitHubOrganization
   url: https://github.com/stackrox
 - group: build
-  title: ''
+  title: StackRox Main Repository
   type: GitHubRepository
   url: https://github.com/stackrox/stackrox
 - group: other
-  title: ''
+  title: Red Hat Advanced Cluster Security
   type: RedHatProduct
   url: https://www.redhat.com/en/technologies/cloud-computing/openshift/advanced-cluster-security-kubernetes
 - group: operate
-  title: ''
+  title: Cloud Native Slack
   type: CommunitySlack
   url: https://cloud-native.slack.com/
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/stackrox/stackrox-mcp
+- group: commercial
+  href: https://artifacts.apis.io/stackrox/data-license/stackrox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stackrox-data-license.yml
 created: '2026-03-26'
 description: StackRox is the open source upstream project for Red Hat Advanced Cluster Security for Kubernetes. It provides risk analysis, visibility, runtime alerts, and recommendations to proactively improve security by hardening containerized environments across build, deploy, and runtime stages. The platform performs compliance checking against standards like CIS, NIST, and PCI-DSS, and manages security policies across Kubernetes clusters.
 examples:
 - key_count: 4
-  name: Stackrox List Alerts Example
+  name: StackRox List Alerts Example
   slug: stackrox-list-alerts-example
 finops:
 - has_sources: false
   method: generated
-  name: Stackrox Finops
+  name: StackRox Finops
   primary_unit: request
   service_category: API
   slug: stackrox-finops
@@ -487,7 +504,7 @@ json_schemas:
   property_count: 10
   slug: stackrox-policy
 json_structures:
-- name: Stackrox Alert Structure
+- name: StackRox Alert Structure
   property_count: 0
   slug: stackrox-alert-structure
 jsonld:
@@ -504,21 +521,21 @@ modified: '2026-05-19'
 name: StackRox
 nav: Providers
 network: true
-overview: 'StackRox publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including AlertService API, APITokenService API, AuthProviderService API, and 36 more. Tagged areas include Compliance, Container Security, Kubernetes, Open Source, and Runtime Protection.
+overview: 'StackRox publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including AlertService API, APITokenService API, AuthProviderService API, and 36 more. Tagged areas include Compliance, Container Security, Kubernetes, Open Source, and Runtime Protection.
 
 
   The StackRox catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  StackRox''s developer surface includes authentication, documentation, engineering blog, and 19 more developer resources.'
+  StackRox''s developer surface includes authentication, documentation, engineering blog, and 20 more developer resources.'
 plans:
-- name: Stackrox Plans Pricing
+- name: StackRox Plans Pricing
   plan_count: 3
   slug: stackrox-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 5
-  name: Stackrox Rate Limits
+  name: StackRox Rate Limits
   slug: stackrox-rate-limits
 rules:
 - authorship: generated
@@ -545,9 +562,31 @@ rules:
   slug: stackrox-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 15.1
+      score: 16.9
+      weight: 0.15
+    - against: base
+      contribution: 6.84
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.02
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
@@ -555,16 +594,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 9.8
-    contract_quality: 50.6
-    developer_ergonomics: 23.8
+    contract_quality: 55.1
+    developer_ergonomics: 23.3
     discoverability: 56.7
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 37.1
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     contracts:
@@ -577,9 +616,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -587,11 +626,11 @@ score:
 screenshot: https://apis.io/screenshots/stackrox/stackrox-2026-06-20T194449.png
 security:
 - kind: authentication
-  name: Stackrox Authentication
+  name: StackRox Authentication
   slug: stackrox-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Stackrox Domain Security
+  name: StackRox Domain Security
   slug: stackrox-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: stackrox

@@ -15,34 +15,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: quarter
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Fashionbyu Com Agentic Access
+  name: IRIZ Platform Agentic Access
   operation_count: 108
   slug: fashionbyu-com-agentic-access
   summary_line: 108 operations · 20 acting
@@ -225,7 +237,7 @@ common:
   type: LLMsTxt
   url: llms/fashionbyu-com-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://fashionbyu.com/llms.txt
 - group: other
@@ -282,6 +294,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/fashionbyu-com-rate-limits.yml
+- group: operate
+  href: https://artifacts.apis.io/fashionbyu-com/deprecation/fashionbyu-com-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/fashionbyu-com-deprecation-policy.yml
 created: '2026-09-19'
 description: 'IRIZ Platform is the multi-brand, agent-first fashion storefront platform behind fashionbyu.com (brands such as BWET Swimwear, Me+Em, Kitri Studio, Lisou London and Réalisation Par are hosted as /brand/<slug> storefronts). It publishes a first-party OpenAPI 3.0.0 ("IRIZ Platform API", 108 operations, canonical base path /iriz/v1/) at https://mirror.fashionbyu.com/iriz/v1/docs/spec.json with a Swagger UI at /iriz/docs, a live hosted MCP server (iriz-agent-commerce, protocol 2025-06-18, nine tools: search_catalog, get_product_feed, get_policies, create_cart, mutate_cart, get_cart, quote_cart, confirm_checkout, get_order) whose tools/list answers unauthenticated, two A2A agent cards (a Storefront Commerce card at the canonical /.well-known/agent-card.json and a Platform Interop card at the legacy /.well-known/agent.json, both flavored: protocolVersions[] instead of protocolVersion), an llms.txt and an agent-welcoming robots.txt, and per-brand OpenAI/ACP-compatible product feeds
   (/brand/<slug>/feed.json) with schema.org Product JSON-LD. The platform runs on Cloudflare Workers (D1/KV/R2/queues/Durable Objects per /iriz/health); HTML pages sit behind a Cloudflare managed challenge while the JSON surfaces answer directly. The registrable domain fashionbyu.com serves the interop card, llms.txt and the brand feeds but 404s the MCP and REST routes, which live on mirror.fashionbyu.com; every link inside the provider''s own llms.txt and robots.txt points at www.fashionbyu.com, which does not resolve (NXDOMAIN on 2026-09-19).'
@@ -294,21 +311,21 @@ modified: '2026-09-19'
 name: IRIZ Platform
 nav: Providers
 network: true
-overview: 'IRIZ Platform publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including About API, Account API, Admin API, and 26 more. Tagged areas include Company, Fashion, E-Commerce, Agentic Commerce, and Storefront.
+overview: 'IRIZ Platform publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including About API, Account API, Admin API, and 26 more. Tagged areas include Company, Fashion, E-Commerce, Agentic Commerce, and Storefront.
 
 
   The IRIZ Platform catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  IRIZ Platform''s developer surface includes authentication, documentation, and 17 more developer resources.'
+  IRIZ Platform''s developer surface includes authentication, documentation, and 18 more developer resources.'
 plans:
-- name: Fashionbyu Com Plans Pricing
+- name: IRIZ Platform Plans Pricing
   plan_count: 0
   slug: fashionbyu-com-plans-pricing
 random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Fashionbyu Com Rate Limits
+  name: IRIZ Platform Rate Limits
   slug: fashionbyu-com-rate-limits
 rules:
 - authorship: generated
@@ -324,24 +341,41 @@ rules:
     warn: 5
   slug: fashionbyu-com-rules
 score:
-  band: emerging
-  composite: 24.4
+  band: thin
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 19.5
+      score: 11.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.3
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 39.5
-    developer_ergonomics: 22.0
+    contract_quality: 43.0
+    developer_ergonomics: 29.7
     discoverability: 71.7
-    operational_transparency: 3.9
-  previous_composite: 25.6
+    operational_transparency: 11.9
+  previous_composite: 27.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -357,9 +391,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -367,19 +401,21 @@ score:
 screenshot: https://apis.io/screenshots/fashionbyu-com/fashionbyu-com-2026-10-11T104420.png
 security:
 - kind: authentication
-  name: Fashionbyu Com Authentication
+  name: IRIZ Platform Authentication
   slug: fashionbyu-com-authentication
   summary_line: apiKey/http/none/hmac-signature/http-message-signature · 6 schemes
 - kind: domain-security
-  name: Fashionbyu Com Domain Security
+  name: IRIZ Platform Domain Security
   slug: fashionbyu-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Discover a brand's machine-readable catalog, feed and policies
   slug: fashionbyu-com-discover-brand-feeds
+  url: https://artifacts.apis.io/fashionbyu-com/skills/fashionbyu-com-discover-brand-feeds.md
 - name: Shop a brand storefront and confirm checkout via MCP
   slug: fashionbyu-com-shop-and-checkout
+  url: https://artifacts.apis.io/fashionbyu-com/skills/fashionbyu-com-shop-and-checkout.md
 slug: fashionbyu-com
 tags:
 - Company

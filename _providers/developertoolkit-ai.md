@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Reference documentation for the AI Developer Toolkit APIs.
@@ -170,6 +182,35 @@ common:
   title: ''
   type: Documentation
   url: https://developertoolkit.ai/en/contents/
+- group: commercial
+  href: https://artifacts.apis.io/developertoolkit-ai/terms/developertoolkit-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/developertoolkit-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/developertoolkit-ai/privacy/developertoolkit-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/developertoolkit-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/developertoolkit-ai/eligibility/developertoolkit-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/developertoolkit-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/developertoolkit-ai/ai-preferences/developertoolkit-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/developertoolkit-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/developertoolkit-ai/data-license/developertoolkit-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/developertoolkit-ai-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://developertoolkit.ai/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-30'
   detail: Reference documentation is public but provides no machine‑readable OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL specifications.
@@ -220,15 +261,15 @@ overview: 'developertoolkit-ai is listed with 2 APIs on the [APIs.io](https://ap
   The developertoolkit-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  developertoolkit-ai''s developer surface includes changelog, sandbox, API reference, getting-started guide, pricing, documentation, and 20 more developer resources.'
+  developertoolkit-ai''s developer surface includes changelog, sandbox, API reference, getting-started guide, pricing, documentation, and 26 more developer resources.'
 plans:
-- name: Developertoolkit Ai Plans Pricing
+- name: developertoolkit-ai Plans Pricing
   plan_count: 2
   slug: developertoolkit-ai-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 0
-  name: Developertoolkit Ai Rate Limits
+  name: developertoolkit-ai Rate Limits
   slug: developertoolkit-ai-rate-limits
 rules:
 - authorship: generated
@@ -244,24 +285,41 @@ rules:
     warn: 1
   slug: developertoolkit-ai-rules
 score:
-  band: thin
-  composite: 30.1
+  band: developing
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    base: 43.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.24
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 26.2
-    discoverability: 57.5
-    operational_transparency: 13.2
-  previous_composite: 40.7
+    contract_quality: 28.9
+    developer_ergonomics: 50.5
+    discoverability: 68.3
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.2
   provenance:
     conformance: derived
     contracts:
@@ -275,10 +333,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -286,11 +344,11 @@ score:
 screenshot: https://apis.io/screenshots/developertoolkit-ai/developertoolkit-ai-2026-11-03T130605.png
 security:
 - kind: authentication
-  name: Developertoolkit Ai Authentication
+  name: developertoolkit-ai Authentication
   slug: developertoolkit-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Developertoolkit Ai Domain Security
+  name: developertoolkit-ai Domain Security
   slug: developertoolkit-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: developertoolkit-ai

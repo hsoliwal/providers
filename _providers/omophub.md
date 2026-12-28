@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.omophub.com
@@ -47,7 +59,7 @@ apis:
   description: 'OMOPHub API as documented publicly: 18 operations. Contract generated from the documentation by API Evangelist (2026-10-23); not the provider''s own document.'
   name: OMOPHub API
   slug: omophub-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: commercial
   title: ''
@@ -178,6 +190,23 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/omophub
+- group: other
+  href: https://artifacts.apis.io/omophub/privacy/omophub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/omophub-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/omophub/omophub-mcp
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.omophub.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.omophub.com/.well-known/skills/index.json
 coverage:
   checked: '2026-10-23'
   detail: Documentation site renders content via JavaScript, preventing retrieval of a machine‑readable OpenAPI spec.
@@ -188,6 +217,14 @@ coverage:
   state: unreadable
 created: '2026-10-23'
 description: OMOPHub provides a platform that enables the integration, transformation, and analysis of healthcare data using the OMOP Common Data Model. It offers APIs for data ingestion, cohort definition, and analytics, supporting researchers and clinicians in generating real‑world evidence. The service includes comprehensive documentation, authentication mechanisms, and compliance with healthcare data standards, facilitating secure and scalable access to standardized health datasets.
+finops:
+- has_sources: true
+  method: derived
+  name: OMOPHub Finops
+  primary_unit: ''
+  service_category: ''
+  slug: omophub-finops
+  template: true
 image: https://omophub.com/og-cover.png
 json_schemas:
 - name: GetV1DomainsResponse
@@ -224,15 +261,15 @@ overview: 'OMOPHub is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The OMOPHub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OMOPHub''s developer surface includes engineering blog, authentication, pricing, changelog, documentation, API reference, getting-started guide, and 21 more developer resources.'
+  OMOPHub''s developer surface includes engineering blog, authentication, pricing, changelog, documentation, API reference, getting-started guide, and 25 more developer resources.'
 plans:
-- name: Omophub Plans Pricing
+- name: OMOPHub Plans Pricing
   plan_count: 4
   slug: omophub-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 6
-  name: Omophub Rate Limits
+  name: OMOPHub Rate Limits
   slug: omophub-rate-limits
 rules:
 - authorship: generated
@@ -249,29 +286,40 @@ rules:
   slug: omophub-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 12.1
+      score: 16.9
+      weight: 0.15
+    base: 46.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.72
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 55.3
     contract_governance: 35.6
-    contract_quality: 25.9
-    developer_ergonomics: 36.9
+    contract_quality: 28.1
+    developer_ergonomics: 55.1
     discoverability: 64.3
-    operational_transparency: 42.1
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.9
+  previous_composite: 46.7
   provenance:
     conformance: first-party
     contracts:
@@ -289,21 +337,22 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/omophub/omophub-2026-11-03T140541.png
 security:
 - kind: authentication
-  name: Omophub Authentication
+  name: OMOPHub Authentication
   slug: omophub-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Omophub Domain Security
+  name: OMOPHub Domain Security
   slug: omophub-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: omophub

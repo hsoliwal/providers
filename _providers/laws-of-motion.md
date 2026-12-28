@@ -16,27 +16,39 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.7
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Provides access to the company's data via a GraphQL endpoint, though ownership could not be verified.
@@ -114,10 +126,21 @@ overview: 'Laws of Motion is listed with 1 API on the [APIs.io](https://apis.io/
 
 
   Laws of Motion''s developer surface includes FAQ, legal docs, and 10 more developer resources.'
-random_paper: 12
+random_paper: 4
 score:
   band: minimal
-  composite: 5.3
+  composite: 5.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.8
+      facet: regulatory
+      mean: 15.1
+      score: 3.1
+      weight: 0.15
+    base: 6.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.03
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -125,15 +148,15 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 67.5
+    discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 5.4
+  previous_composite: 5.0
   provenance:
     mcp: first-party
   regulatory:
@@ -141,9 +164,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -152,7 +175,7 @@ score:
 screenshot: https://apis.io/screenshots/laws-of-motion/laws-of-motion-2026-11-03T134727.png
 security:
 - kind: domain-security
-  name: Laws Of Motion Domain Security
+  name: Laws of Motion Domain Security
   slug: laws-of-motion-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: laws-of-motion

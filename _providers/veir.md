@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: true
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The single HTTP endpoint VEIR declares in its own RFC 9727 API catalog. It returns veir.com page content as text/markdown for agent consumption. Probed 2026-08-05: it returns HTTP 200 with content-typ'
@@ -55,7 +67,7 @@ common:
   type: Blog
   url: https://veir.com/news
 - group: operate
-  title: ''
+  title: Contact VEIR
   type: Support
   url: https://veir.com/contact-us
 - group: commercial
@@ -63,7 +75,7 @@ common:
   type: PrivacyPolicy
   url: https://veir.com/privacy-policy
 - group: commercial
-  title: ''
+  title: Supplier Terms & Conditions
   type: TermsOfService
   url: https://veir.com/suppliertermsandconditions
 - group: agent
@@ -78,7 +90,7 @@ common:
   url: well-known/veir-api-catalog.json
 - group: other
   href: https://artifacts.apis.io/veir/well-known/veir-robots.txt
-  title: ''
+  title: Content-Signal AI usage preference (robots.txt)
   type: ContentSignal
   url: well-known/veir-robots.txt
 - group: agent
@@ -116,6 +128,20 @@ common:
   title: ''
   type: DomainSecurity
   url: security/veir-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/veir/terms/veir-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/veir-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/veir/privacy/veir-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/veir-privacy-policy.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://veir.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-08-05'
   detail: VEIR sells superconducting cable hardware, not software — veir.com serves an agent content layer (markdown twins, /sitemap.md, an RFC 9727 api-catalog) but the only API it names, https://veir.com/api/markdown, is a content endpoint that ignores its parameters, and the OIDC discovery document it publishes advertises authorization, token and JWKS endpoints that all return 404.
@@ -146,18 +172,29 @@ network: true
 overview: 'VEIR is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Electricity, Data Center, and Infrastructure.
 
 
-  VEIR''s developer surface includes engineering blog, support, authentication, and 12 more developer resources.'
-random_paper: 6
+  VEIR''s developer surface includes engineering blog, support, authentication, and 15 more developer resources.'
+random_paper: 38
 scopes:
-- name: Veir Scopes
+- name: VEIR Scopes
   scope_count: 3
   slug: veir-scopes
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 21.0
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.7
+      facet: regulatory
+      mean: 13.2
+      score: 24.5
+      weight: 0.15
+    base: 19.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.5
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -165,10 +202,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -176,7 +213,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 21.0
+  previous_composite: 21.5
   provenance:
     conformance: derived
   regulatory:
@@ -184,9 +221,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -195,11 +232,11 @@ score:
 screenshot: https://apis.io/screenshots/veir/veir-2026-09-02T165605.png
 security:
 - kind: authentication
-  name: Veir Authentication
+  name: VEIR Authentication
   slug: veir-authentication
   summary_line: openIdConnect/oauth2 · 2 schemes
 - kind: domain-security
-  name: Veir Domain Security
+  name: VEIR Domain Security
   slug: veir-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: veir

@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.9
-  scored_at: '2026-11-06'
+  score: 3.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: TimeEngine (package name `mdtsdb`) is QOMPLX's multi-dimensional time-series database and analytics engine. It exposes an HTTP interface for event ingestion (`/api/v1/ingest`), query-language executio
@@ -143,14 +155,25 @@ plans:
 - name: Qomplx Plans Pricing
   plan_count: 0
   slug: qomplx-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: Qomplx Rate Limits
   slug: qomplx-rate-limits
 score:
-  band: emerging
-  composite: 11.0
+  band: minimal
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.96
+      facet: regulatory
+      mean: 16.6
+      score: 10.2
+      weight: 0.15
+    base: 11.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.53
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -163,10 +186,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 11.0
+    operational_transparency: 4.8
+  previous_composite: 10.5
   provenance:
     conformance: derived
     mcp: derived
@@ -175,9 +198,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -192,7 +215,7 @@ security:
 - kind: domain-security
   name: Qomplx Domain Security
   slug: qomplx-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DNSSEC
 slug: qomplx
 tags:
 - Company

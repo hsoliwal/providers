@@ -21,30 +21,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ucsc Genomic Data Agentic Access
+  name: UCSC Genomic Data Agentic Access
   operation_count: 12
   slug: ucsc-genomic-data-agentic-access
   summary_line: 12 operations
@@ -52,11 +64,13 @@ api_count: 1
 apis:
 - baseURL: https://api.genome.ucsc.edu
   baseurl_source: declared
+  conformant_ops: 1
   description: Genome assembly discovery and search
   name: UCSC Genomic Data Genomes API
   slug: ucsc-genomic-data-genomes-api
 - baseURL: https://api.genome.ucsc.edu
   baseurl_source: declared
+  conformant_ops: 1
   description: Track hub management
   name: UCSC Genomic Data Hubs API
   slug: ucsc-genomic-data-hubs-api
@@ -96,6 +110,66 @@ collections:
   name: UCSC Genome Browser REST API
   slug: open-ucsc-genomic-data
 common:
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/rules/ucsc-genomic-data-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ucsc-genomic-data-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/rules/ucsc-genomic-data-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ucsc-genomic-data-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/json-ld/ucsc-genomic-data-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ucsc-genomic-data-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/vocabulary/ucsc-genomic-data-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ucsc-genomic-data-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/data-model/ucsc-genomic-data-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ucsc-genomic-data-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/ucsc-genomic-data/security/ucsc-genomic-data-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/ucsc-genomic-data-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/errors/ucsc-genomic-data-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ucsc-genomic-data-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/conformance/ucsc-genomic-data-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ucsc-genomic-data-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/ucsc-genomic-data/well-known/ucsc-genomic-data-ucsc-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ucsc-genomic-data-ucsc-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ucsc-genomic-data/well-known/ucsc-genomic-data-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ucsc-genomic-data-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ucsc-genomic-data/hosts/ucsc-genomic-data-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/ucsc-genomic-data-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ucsc-genomic-data/capabilities/ucsc-genomic-data-capability-edges.yml
+  title: UCSC Genomic Data Business Capability Map
+  type: X-CapabilityMap
+  url: capabilities/ucsc-genomic-data-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/ucsc-genomic-data/plans/ucsc-genomic-data-plans-pricing.yml
   title: ''
@@ -114,7 +188,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://ucsc.edu
+  url: https://genome.ucsc.edu
 - group: agent
   href: https://artifacts.apis.io/ucsc-genomic-data/agentic-access/ucsc-genomic-data-agentic-access.yml
   title: ''
@@ -142,6 +216,13 @@ common:
   title: ''
   type: Blog
   url: https://genome-blog.soe.ucsc.edu/blog/feed
+coverage:
+  detail: Documentation page provides HTML API reference but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://genome.ucsc.edu/goldenPath/help/api.html
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-03-01'
 description: The UCSC Genome Browser is a widely-used bioinformatics tool providing access to genomic data, sequence information, and annotation tracks for hundreds of organisms. The REST API provides programmatic access to genome assemblies, DNA sequences, annotation tracks, and track hubs. No authentication is required; rate limiting of one request per second is recommended. Data is returned in JSON format.
 examples:
@@ -154,7 +235,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Ucsc Genomic Data Finops
+  name: UCSC Genomic Data Finops
   primary_unit: request
   service_category: API
   slug: ucsc-genomic-data-finops
@@ -168,7 +249,7 @@ json_schemas:
   property_count: 7
   slug: ucsc-genomic-data-track
 json_structures:
-- name: Ucsc Genomic Data Structure
+- name: UCSC Genomic Data Structure
   property_count: 0
   slug: ucsc-genomic-data-structure
 jsonld:
@@ -181,21 +262,21 @@ modified: '2026-09-16'
 name: UCSC Genomic Data
 nav: Providers
 network: true
-overview: 'UCSC Genomic Data publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Genomes API, Hubs API, Search API, and 2 more. Tagged areas include Genomics, Bioinformatics, DNA, Biology, and Research.
+overview: 'UCSC Genomic Data publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Genomes API, Hubs API, Search API, and 2 more. Tagged areas include Genomics, Bioinformatics, DNA, Biology, and Research.
 
 
   The UCSC Genomic Data catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  UCSC Genomic Data''s developer surface includes engineering blog and 9 more developer resources.'
+  UCSC Genomic Data''s developer surface includes engineering blog and 21 more developer resources.'
 plans:
-- name: Ucsc Genomic Data Plans Pricing
+- name: UCSC Genomic Data Plans Pricing
   plan_count: 3
   slug: ucsc-genomic-data-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 5
-  name: Ucsc Genomic Data Rate Limits
+  name: UCSC Genomic Data Rate Limits
   slug: ucsc-genomic-data-rate-limits
 rules:
 - authorship: generated
@@ -223,38 +304,51 @@ rules:
   slug: ucsc-genomic-data-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.44
+      facet: regulatory
+      mean: 15.1
+      score: 18.0
+      weight: 0.15
+    base: 34.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.89
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 67.5
+    artifact_dirs: 29
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 47.5
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.3
   facets:
-    access_clarity: 7.9
-    contract_governance: 13.6
-    contract_quality: 60.9
-    developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 30.4
+    access_clarity: 6.4
+    contract_governance: 31.8
+    contract_quality: 66.3
+    developer_ergonomics: 11.6
+    discoverability: 76.8
+    operational_transparency: 21.4
+  previous_composite: 31.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -263,11 +357,11 @@ score:
 screenshot: https://apis.io/screenshots/ucsc-genomic-data/ucsc-genomic-data-2026-06-20T195951.png
 security:
 - kind: domain-security
-  name: Ucsc Genomic Data Domain Security
+  name: UCSC Genomic Data Domain Security
   slug: ucsc-genomic-data-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Ucsc Genomic Data Vulnerability Disclosure
+  name: UCSC Genomic Data Vulnerability Disclosure
   slug: ucsc-genomic-data-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ucsc-genomic-data
@@ -278,5 +372,5 @@ tags:
 - Biology
 - Research
 - Open Science
-website: https://ucsc.edu
+website: https://genome.ucsc.edu
 ---

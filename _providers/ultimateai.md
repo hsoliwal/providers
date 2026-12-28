@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Successor API surface of the Ultimate.ai platform after the Zendesk acquisition - Chat, Ticket, and Widget Escalation APIs with matching webhooks, plus Data Export and Delete User Data. Requires the A
@@ -113,10 +125,21 @@ overview: 'Ultimate.ai is listed with 2 APIs on the [APIs.io](https://apis.io/) 
 
 
   Ultimate.ai''s developer surface includes engineering blog, documentation, API reference, authentication, and 6 more developer resources.'
-random_paper: 15
+random_paper: 31
 score:
   band: emerging
-  composite: 23.7
+  composite: 23.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 17.9
+      score: 8.9
+      weight: 0.15
+    base: 24.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.31
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -129,9 +152,9 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -140,15 +163,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 23.7
+  previous_composite: 23.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -157,11 +181,11 @@ score:
 screenshot: https://apis.io/screenshots/ultimateai/ultimateai-2026-09-02T164806.png
 security:
 - kind: authentication
-  name: Ultimateai Authentication
+  name: Ultimate.ai Authentication
   slug: ultimateai-authentication
   summary_line: http-basic/apiKey · 4 schemes
 - kind: domain-security
-  name: Ultimateai Domain Security
+  name: Ultimate.ai Domain Security
   slug: ultimateai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ultimateai

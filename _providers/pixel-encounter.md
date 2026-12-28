@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: SVG Icon Generator
@@ -74,7 +86,18 @@ overview: Pixel Encounter is listed with 1 API on the [APIs.io](https://apis.io/
 random_paper: 10
 score:
   band: minimal
-  composite: 6.1
+  composite: 5.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 17.9
+      score: 13.3
+      weight: 0.15
+    base: 6.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.42
   coverage:
     artifact_dirs: 3
     catalog_earned: 22.0
@@ -87,18 +110,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 46.4
-    operational_transparency: 10.5
-  previous_composite: 6.1
+    developer_ergonomics: 4.7
+    discoverability: 39.3
+    operational_transparency: 9.5
+  previous_composite: 5.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -109,7 +133,7 @@ security:
 - kind: domain-security
   name: Pixel Encounter Domain Security
   slug: pixel-encounter-domain-security
-  summary_line: TLSv1.3
+  summary_line: no transport/DNS hardening detected
 - kind: vulnerability-disclosure
   name: Pixel Encounter Vulnerability Disclosure
   slug: pixel-encounter-vulnerability-disclosure

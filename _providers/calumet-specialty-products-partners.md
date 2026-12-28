@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -113,6 +125,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/calumet-specialty-products-partners-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/calumet-specialty-products-partners/privacy/calumet-specialty-products-partners-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/calumet-specialty-products-partners-privacy-policy.yml
 coverage:
   checked: '2026-09-06'
   detail: 'Calumet manufactures and sells physical specialty hydrocarbons — base oils, solvents, waxes, esters, asphalt and fuels — so there is nothing to expose programmatically: api.calumet.com and developer.calumet.com are NXDOMAIN, the Customer Tools page offers a credit application and tax certificates rather than an integration, and the only machine-readable HTTP surface anywhere on calumet.com is the marketing site''s stock WordPress /wp-json/ CMS namespace.'
@@ -140,7 +157,7 @@ network: true
 overview: 'Calumet Specialty Products Partners is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Asphalt, Fuel, Hydrocarbons, Lubricants, and Manufacturing.
 
 
-  Calumet Specialty Products Partners'' developer surface includes engineering blog, support, and 15 more developer resources.'
+  Calumet Specialty Products Partners'' developer surface includes engineering blog, support, and 16 more developer resources.'
 plans:
 - name: Calumet Specialty Products Partners Plans Pricing
   plan_count: 0
@@ -177,9 +194,20 @@ rate_limits:
   slug: calumet-specialty-products-partners-rate-limits
 score:
   band: minimal
-  composite: 10.2
+  composite: 9.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.61
+      facet: regulatory
+      mean: 13.2
+      score: 9.1
+      weight: 0.15
+    base: 10.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.87
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -187,10 +215,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -200,15 +228,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.2
+  previous_composite: 9.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

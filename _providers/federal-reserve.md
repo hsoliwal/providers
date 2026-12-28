@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.7
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -122,6 +134,10 @@ collections:
   name: Federal Reserve FRED Category Tags API
   slug: open-federal-reserve-tags-api
 common:
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/federalreserve
 - group: design
   href: https://artifacts.apis.io/federal-reserve/rules/federal-reserve-rules.yml
   title: ''
@@ -150,12 +166,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/federal-reserve/hosts/federal-reserve-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/federal-reserve-hosts.yml
 - group: other
   href: https://artifacts.apis.io/federal-reserve/vendors/federal-reserve-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/federal-reserve-vendors.yml
 - group: commercial
   title: ''
@@ -211,8 +227,13 @@ common:
   title: ''
   type: Blog
   url: https://www.federalreserve.gov/feeds/press_all.xml
+- group: other
+  href: https://artifacts.apis.io/federal-reserve/privacy/federal-reserve-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/federal-reserve-privacy-policy.yml
 created: '2024-12-03'
-description: The FRED API is a web service that allows developers to write programs and build applications that retrieve economic data from the FRED and ALFRED websites hosted by the Economic Research Division of the Federal Reserve Bank of St. Louis.
+description: The Federal Reserve Economic Data (FRED) API provides programmatic access to a vast collection of U.S. economic time series data, metadata, and related research resources. Developers can retrieve historical and real‑time economic indicators, series observations, and supporting information such as release dates and source details. This service enables building analytical tools, dashboards, and applications that require reliable, authoritative economic data directly from the Federal Reserve Bank of St. Louis.
 finops:
 - has_sources: false
   method: generated
@@ -231,18 +252,18 @@ modified: '2026-05-19'
 name: Federal Reserve
 nav: Providers
 network: true
-overview: 'Federal Reserve publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Category API, Related Tags API, Release API, and 5 more. Tagged areas include Economics, Federal Government, and Finance.
+overview: 'Federal Reserve publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Category API, Related Tags API, Release API, and 5 more. Tagged areas include Economics, Federal Government, Finance, Data, and Economic Indicators.
 
 
   The Federal Reserve catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Federal Reserve''s developer surface includes changelog, authentication, documentation, engineering blog, and 15 more developer resources.'
+  Federal Reserve''s developer surface includes changelog, authentication, documentation, engineering blog, and 17 more developer resources.'
 plans:
 - name: Federal Reserve Plans Pricing
   plan_count: 3
   slug: federal-reserve-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Federal Reserve Rate Limits
@@ -262,28 +283,39 @@ rules:
   slug: federal-reserve-rules
 score:
   band: thin
-  composite: 31.8
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.58
+      facet: regulatory
+      mean: 13.3
+      score: 17.2
+      weight: 0.15
+    base: 32.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.44
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 43.8
+    artifact_dirs: 24
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 71.3
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.5
+  delta: 1.4
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 22.0
-    contract_quality: 42.2
-    developer_ergonomics: 23.8
-    discoverability: 60.0
-    operational_transparency: 23.7
+    contract_quality: 46.0
+    developer_ergonomics: 23.3
+    discoverability: 68.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.3
+  previous_composite: 32.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -298,10 +330,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 17.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -321,5 +353,7 @@ tags:
 - Economics
 - Federal Government
 - Finance
+- Data
+- Economic Indicators
 website: https://www.federalreserve.gov/
 ---

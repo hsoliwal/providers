@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -19,51 +20,126 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 59
+- acting_count: 73
   human_in_the_loop: 8
-  name: Amazon Workmail Agentic Access
-  operation_count: 80
+  name: Amazon WorkMail Agentic Access
+  operation_count: 95
   slug: amazon-workmail-agentic-access
-  summary_line: 80 operations · 59 acting · 8 human-in-the-loop
-api_count: 1
+  summary_line: 95 operations · 73 acting · 8 human-in-the-loop
+api_count: 3
 apis:
 - baseURL: https://workmail.amazonaws.com
   baseurl_source: declared
   description: The Amazon WorkMail API from Amazon WorkMail — 80 operation(s) for amazon workmail.
   name: Amazon WorkMail Amazon WorkMail API
+  phrasing_intents:
+  - id: AssociateDelegateToResource
+    intent: Add a delegate to a resource
+    question: How do I let a user or group book a room resource on my behalf?
+  - id: DisassociateDelegateFromResource
+    intent: Remove a delegate from a resource
+    question: How do I stop a delegate from booking a resource?
+  - id: AssociateMemberToGroup
+    intent: Add a member to a group
+    question: How do I add a user to a group?
+  - id: DisassociateMemberFromGroup
+    intent: Remove a member from a group
+    question: How do I take a user out of a group?
+  - id: AssumeImpersonationRole
+    intent: Assume an impersonation role
+    question: How do I get an authentication token to impersonate a user?
+  - id: DeregisterFromWorkMail
+    intent: Mark a user, group or resource as unused
+    question: How do I mark a user as no longer used in WorkMail?
+  - id: RegisterToWorkMail
+    intent: Re-enable a user, group or resource
+    question: How do I re-enable a user I disabled?
+  - id: CancelMailboxExportJob
+    intent: Cancel a mailbox export job
+    question: How do I stop a mailbox export that is still running?
+  phrasing_ops: 80
   slug: amazon-workmail-amazon-workmail-api
 - baseURL: https://workmail.amazonaws.com
   baseurl_source: declared
   description: The Workmail Identity Provider Configuration API from Amazon WorkMail — 3 operation(s) for workmail identity provider configuration.
   name: Amazon WorkMail Workmail Identity Provider Configuration API
+  phrasing_intents:
+  - id: DeleteIdentityProviderConfiguration
+    intent: Disable IdC integration for WorkMail
+    question: How do I turn off the IAM Identity Center integration for my WorkMail organization?
+  - id: DescribeIdentityProviderConfiguration
+    intent: Describe the IdC setup for WorkMail
+    question: What authentication mode and IdC configuration does my WorkMail organization use?
+  - id: PutIdentityProviderConfiguration
+    intent: Enable IdC integration for WorkMail
+    question: How do I connect my IAM Identity Center directory to WorkMail?
+  phrasing_ops: 3
   slug: amazon-workmail-identity-provider-configuration-api
 - baseURL: https://workmail.amazonaws.com
   baseurl_source: declared
   description: The Workmail Operations API from Amazon WorkMail — 9 operation(s) for workmail operations.
   name: Amazon WorkMail Workmail Operations API
+  phrasing_intents:
+  - id: AssumeImpersonationRole
+    intent: Assume an impersonation role
+    question: How do I impersonate a user in WorkMail?
+  - id: DeregisterFromWorkMail
+    intent: Deregister a user, group or resource
+    question: How do I mark a user or group as no longer used?
+  - id: RegisterToWorkMail
+    intent: Re-enable a disabled user, group or resource
+    question: How do I re-enable a disabled user for WorkMail?
+  - id: ListGroupsForEntity
+    intent: List groups an entity belongs to
+    question: Which groups is a user or group a member of?
+  - id: UpdateGroup
+    intent: Update a group's attributes
+    question: How do I hide a group from the global address list?
+  - id: CreateIdentityCenterApplication
+    intent: Create the WorkMail Identity Center app
+    question: How do I set up the WorkMail application in IAM Identity Center?
+  - id: DeleteIdentityCenterApplication
+    intent: Delete the WorkMail Identity Center app
+    question: How do I remove the WorkMail application from Identity Center?
+  - id: UpdateUser
+    intent: Update a user's profile
+    question: How do I change a user's display name or job title?
+  phrasing_ops: 12
   slug: amazon-workmail-operations-api
-artifact_total: 967
+artifact_total: 991
 collections:
 - collection_type: postman
   name: 'Amazon WorkMail #X Amz Target=WorkMailService.AssociateDelegateToResource #X Amz Target=WorkMailService.AssociateDelegateToResource #X Amz Target=WorkMailService.AssociateDelegateToResource API'
@@ -546,6 +622,107 @@ collections:
   name: 'Amazon WorkMail #X Amz Target=WorkMailService.AssociateDelegateToResource #X Amz Target=WorkMailService.AssociateDelegateToResource #X Amz Target=WorkMailService.UpdateResource API'
   slug: open-amazon-workmail-x-amz-target-workmailservice-updateresource-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-workmail/rules/amazon-workmail-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-workmail-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workmail/rules/amazon-workmail-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-workmail-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workmail/rules/amazon-workmail-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-workmail-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workmail/vocabulary/amazon-workmail-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-workmail-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workmail/data-model/amazon-workmail-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-workmail-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-workmail/cli/amazon-workmail-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-workmail-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/workmail/latest/adminguide/workmail-end-of-support.html
+- group: design
+  href: https://artifacts.apis.io/amazon-workmail/lifecycle/amazon-workmail-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-workmail-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workmail/errors/amazon-workmail-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-workmail-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workmail/errors/amazon-workmail-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-workmail-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workmail/conformance/amazon-workmail-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-workmail-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-workmail/llms/amazon-workmail-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-workmail-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-workmail/well-known/amazon-workmail-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-workmail-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-workmail/well-known/amazon-workmail-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-workmail-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-workmail/hosts/amazon-workmail-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-workmail-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-workmail/vendors/amazon-workmail-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-workmail-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-workmail/packages/amazon-workmail-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-workmail-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-workmail/packages/amazon-workmail-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-workmail-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: operate
   href: https://artifacts.apis.io/amazon-workmail/rate-limits/amazon-workmail-rate-limits.yml
   title: ''
@@ -567,7 +744,7 @@ common:
   url: plans/amazon-workmail-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-workmail/capabilities/amazon-workmail-capability-edges.yml
-  title: ''
+  title: Amazon WorkMail Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-workmail-capability-edges.yml
 - group: build
@@ -653,6 +830,25 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-workmail-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-workmail/terms/amazon-workmail-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-workmail-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-workmail/privacy/amazon-workmail-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-workmail-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-workmail/ai-preferences/amazon-workmail-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-workmail-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon WorkMail is a secure, managed business email and calendar service with support for existing desktop and mobile email client applications. It provides encrypted mailboxes, corporate calendaring, full Outlook compatibility, and enterprise-grade security controls for business communications. WorkMail integrates with Active Directory, supports IMAP and Exchange ActiveSync for mobile devices, and provides 80 API operations for programmatic management.
 examples:
@@ -1114,13 +1310,78 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Workmail Finops
+  name: Amazon WorkMail Finops
   primary_unit: ''
   service_category: ''
   slug: amazon-workmail-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-workmail.png
+integrations:
+- description: AD Connector and Simple AD for directory integration and single sign-on capabilities.
+  name: AWS Directory Service
+- description: Key Management Service for managing encryption keys for mailbox data at rest.
+  name: AWS KMS
+- description: Audit logging of all WorkMail API calls for compliance and security monitoring.
+  name: AWS CloudTrail
+- description: Lambda integration for email flow rules and custom email processing workflows.
+  name: AWS Lambda
+- description: Native Outlook MAPI support for Windows and Mac desktops.
+  name: Microsoft Outlook
 json_schemas:
+- name: CreateMobileDeviceAccessRuleRequest
+  property_count: 13
+  slug: amazon-workmail-create-mobile-device-access-rule-request
+- name: DeleteIdentityProviderConfigurationRequest
+  property_count: 1
+  slug: amazon-workmail-delete-identity-provider-configuration-request
+- name: DeleteIdentityProviderConfigurationResponse
+  property_count: 0
+  slug: amazon-workmail-delete-identity-provider-configuration-response
+- name: DeregisterFromWorkMailRequest
+  property_count: 2
+  slug: amazon-workmail-deregister-from-work-mail-request
+- name: DescribeIdentityProviderConfigurationRequest
+  property_count: 1
+  slug: amazon-workmail-describe-identity-provider-configuration-request
+- name: DescribeIdentityProviderConfigurationResponse
+  property_count: 3
+  slug: amazon-workmail-describe-identity-provider-configuration-response
+- name: DescribeMailboxExportJobResponse
+  property_count: 12
+  slug: amazon-workmail-describe-mailbox-export-job-response
+- name: DescribeUserResponse
+  property_count: 25
+  slug: amazon-workmail-describe-user-response
+- name: GetPersonalAccessTokenMetadataResponse
+  property_count: 7
+  slug: amazon-workmail-get-personal-access-token-metadata-response
+- name: ListGroupsForEntityRequest
+  property_count: 5
+  slug: amazon-workmail-list-groups-for-entity-request
+- name: PutAccessControlRuleRequest
+  property_count: 12
+  slug: amazon-workmail-put-access-control-rule-request
+- name: PutIdentityProviderConfigurationRequest
+  property_count: 4
+  slug: amazon-workmail-put-identity-provider-configuration-request
+- name: PutIdentityProviderConfigurationResponse
+  property_count: 0
+  slug: amazon-workmail-put-identity-provider-configuration-response
+- name: PutMailboxPermissionsRequest
+  property_count: 4
+  slug: amazon-workmail-put-mailbox-permissions-request
+- name: RegisterToWorkMailRequest
+  property_count: 3
+  slug: amazon-workmail-register-to-work-mail-request
+- name: UpdateGroupRequest
+  property_count: 3
+  slug: amazon-workmail-update-group-request
+- name: UpdateMobileDeviceAccessRuleRequest
+  property_count: 13
+  slug: amazon-workmail-update-mobile-device-access-rule-request
+- name: UpdateUserRequest
+  property_count: 18
+  slug: amazon-workmail-update-user-request
 - name: AccessControlRuleAction
   property_count: 0
   slug: workmail-access-control-rule-action
@@ -3034,21 +3295,21 @@ modified: '2026-05-19'
 name: Amazon WorkMail
 nav: Providers
 network: true
-overview: 'Amazon WorkMail publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Amazon WorkMail API, Workmail Identity Provider Configuration API, and Workmail Operations API. Tagged areas include Amazon Web Services, Business Communication, Calendar, Email, and Enterprise.
+overview: 'Amazon WorkMail is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Amazon WorkMail API, Workmail Identity Provider Configuration API, and Workmail Operations API. Tagged areas include Amazon Web Services, Business Communication, Calendar, Email, and Enterprise.
 
 
-  The Amazon WorkMail catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon WorkMail catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon WorkMail''s developer surface includes pricing, authentication, developer portal, documentation, developer console, support, signup flow, and 17 more developer resources.'
+  Amazon WorkMail''s developer surface includes CLI, pricing, authentication, developer portal, documentation, developer console, support, and 42 more developer resources.'
 plans:
-- name: Amazon Workmail Plans Pricing
+- name: Amazon WorkMail Plans Pricing
   plan_count: 1
   slug: amazon-workmail-plans-pricing
 random_paper: 1
 rate_limits:
-- limit_count: 5
-  name: Amazon Workmail Rate Limits
+- limit_count: 4
+  name: Amazon WorkMail Rate Limits
   slug: amazon-workmail-rate-limits
 rules:
 - authorship: generated
@@ -3063,6 +3324,18 @@ rules:
     warn: 4
   slug: amazon-workmail-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon WorkMail API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-workmail-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -3075,44 +3348,63 @@ rules:
     warn: 13
   slug: amazon-workmail-spectral-rules
 score:
-  band: strong
-  composite: 59.3
+  band: exemplar
+  composite: 75.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.69
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 68.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 47.0
+    artifact_dirs: 43
+    catalog_earned: 89.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 67.1
-    contract_governance: 27.3
-    contract_quality: 62.5
-    developer_ergonomics: 66.2
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 76.6
+    contract_governance: 31.8
+    contract_quality: 81.5
+    developer_ergonomics: 80.9
+    discoverability: 91.1
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.6
+  previous_composite: 75.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
+      marker_coverage: 100.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -3120,19 +3412,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-workmail/amazon-workmail-2026-06-20T171848.png
 security:
 - kind: authentication
-  name: Amazon Workmail Authentication
+  name: Amazon WorkMail Authentication
   slug: amazon-workmail-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Workmail Domain Security
+  name: Amazon WorkMail Domain Security
   slug: amazon-workmail-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Workmail Vulnerability Disclosure
+  name: Amazon WorkMail Vulnerability Disclosure
   slug: amazon-workmail-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Workmail Trust Center
+  name: Amazon WorkMail Trust Center
   slug: amazon-workmail-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-workmail

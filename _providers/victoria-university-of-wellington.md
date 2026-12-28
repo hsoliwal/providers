@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 22.0
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: The university's Open Access institutional repository is a Figshare portal running on the institution's own vanity domain openaccess.wgtn.ac.nz, which CNAMEs to figshare.com, with wellington.figshare.
@@ -63,6 +75,7 @@ apis:
   slug: entra-id-federation
 - baseURL: https://www.wgtn.ac.nz/api/globalobject
   baseurl_source: declared
+  conformant_ops: 4
   description: Anonymous read and harvesting surfaces of the institution's own repository.
   name: Victoria University of Wellington Research Repository API
   slug: victoria-university-of-wellington-researchrepository-api
@@ -76,7 +89,7 @@ apis:
   description: SAML 2.0 identity federation surfaces operated by the institution.
   name: Victoria University of Wellington Identity Federation API
   slug: victoria-university-of-wellington-identity-federation-api
-artifact_total: 21
+artifact_total: 20
 common:
 - group: company
   title: ''
@@ -103,39 +116,39 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/school/victoria-university-of-wellington/
 - group: build
-  title: ''
+  title: Victoria University of Wellington — web UI toolkit and styles
   type: GitHubOrganization
   url: https://github.com/victoriauniversity
 - group: build
-  title: ''
+  title: Wellington University Library — Figshare OAI-PMH proxy, LibGuides, DSpace
   type: SourceCode
   url: https://github.com/VUW-Library
 - group: other
-  title: ''
+  title: Rāpoi HPC cluster documentation
   type: ResearchComputing
   url: https://vuw-research-computing.github.io/raapoi-docs/
 - group: build
-  title: ''
+  title: VUW Research Computing — Rāpoi tools, metrics, ORCID harvesting
   type: SourceCode
   url: https://github.com/vuw-research-computing
 - group: learn
-  title: ''
+  title: Public course catalogue, versioned by academic year
   type: CourseCatalog
   url: https://www.wgtn.ac.nz/courses
 - group: learn
-  title: ''
+  title: Machine-readable index of 12,160 course-year pages
   type: x-course-sitemap
   url: https://www.wgtn.ac.nz/sitemap-courses.xml
 - group: other
-  title: ''
+  title: Open Access institutional repository (Figshare tenancy)
   type: ResearchRepository
   url: https://openaccess.wgtn.ac.nz/
 - group: build
-  title: ''
+  title: Te Waharoa discovery (Ex Libris Primo tenancy)
   type: LibraryCatalog
   url: https://tewaharoa.victoria.ac.nz/discovery/search?vid=64VUW_INST:VUWNUI
 - group: other
-  title: ''
+  title: SAML 2.0 IdP metadata, registered in Tuakiri
   type: IdentityFederation
   url: https://idp.vuw.ac.nz/idp/shibboleth
 - group: auth
@@ -164,19 +177,19 @@ common:
   type: x-conformance
   url: conformance/victoria-university-of-wellington-conformance.yml
 - group: other
-  title: ''
+  title: Institutional Repository — self-hosted DSpace 7.6.7 (institution-operated)
   type: ResearchRepository
   url: https://ir.wgtn.ac.nz/
 - group: other
-  title: ''
+  title: Institution-operated OAI-PMH 2.0 base URL, 23,150 records
   type: x-oai-pmh
   url: https://ir.wgtn.ac.nz/oai/request?verb=Identify
 - group: other
-  title: ''
+  title: OpenSearch 1.1 description for the institutional repository
   type: x-opensearch
   url: https://ir.wgtn.ac.nz/server/opensearch/service
 - group: docs
-  title: ''
+  title: DSpace REST (HAL+JSON) root, anonymously readable
   type: APIReference
   url: https://ir.wgtn.ac.nz/server/api
 - group: auth
@@ -204,6 +217,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/victoria-university-of-wellington/terms/victoria-university-of-wellington-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/victoria-university-of-wellington-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/victoria-university-of-wellington/privacy/victoria-university-of-wellington-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/victoria-university-of-wellington-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/victoria-university-of-wellington/data-license/victoria-university-of-wellington-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/victoria-university-of-wellington-data-license.yml
 created: '2026-06-03'
 description: 'Te Herenga Waka—Victoria University of Wellington is a public research university in Wellington, Aotearoa New Zealand, and it operates almost no programmable surface of its own. It publishes no developer portal, no API documentation, no API keys, no status page and no changelog. What it has instead is what most universities have: a federation of vendor platforms bought under its own name, and four surfaces it genuinely runs itself. The four are a self-hosted DSpace 7.6.7 institutional repository at ir.wgtn.ac.nz — no CNAME, its own address space, 23,150 records harvestable over its own keyless OAI-PMH 2.0 base URL in twelve metadata formats, with an anonymously readable DSpace REST root, an OpenSearch 1.1 description and FAIR Signposting link sets alongside it; an undocumented but public, keyless JSON configuration endpoint on its own website (www.wgtn.ac.nz/api/globalobject, HTTP 200, CORS open to all origins); a self-hosted WSO2 Identity Server at auth-eis.vuw.ac.nz that
   issues SAML for the student-records system and whose every discovery endpoint answers HTTP 403 behind a web application firewall — live and protected, not missing; and a SAML 2.0 Shibboleth Identity Provider at idp.vuw.ac.nz, entityID https://idp.vuw.ac.nz/idp/shibboleth, scope vuw.ac.nz, registered in the Tuakiri New Zealand Access Federation since 2012 with the REFEDS Research & Scholarship entity category and a REFEDS Sirtfi assurance certification. The repository and the identity federation entry are the institution''s most durable and most genuinely machine-readable assets, and both are classes of interface a university operates by definition rather than by purchase. Everything else programmable that carries the university''s name is a tenancy: the Open Access research repository is a SECOND, Figshare-hosted repository on the institution''s own openaccess.wgtn.ac.nz vanity domain (OAI-PMH set portal_771, DataCite repository FIGSHARE.VUW, 4,301 DOIs) — the university runs two repositories,
@@ -211,15 +239,15 @@ description: 'Te Herenga Waka—Victoria University of Wellington is a public re
   is a self-hosted Ellucian Banner Self-Service behind SAML with no public interface at all.'
 examples:
 - key_count: 8
-  name: Victoria University Of Wellington Globalobject Example
+  name: Victoria University of Wellington Globalobject Example
   slug: victoria-university-of-wellington-globalobject-example
 - key_count: 6
-  name: Victoria University Of Wellington Ir Dspace Root
+  name: Victoria University of Wellington Ir Dspace Root
   slug: victoria-university-of-wellington-ir-dspace-root
 finops:
 - has_sources: true
   method: generated
-  name: Victoria University Of Wellington Finops
+  name: Victoria University of Wellington Finops
   primary_unit: ''
   service_category: Education
   slug: victoria-university-of-wellington-finops
@@ -239,21 +267,21 @@ modified: '2026-08-30'
 name: Victoria University of Wellington
 nav: Providers
 network: true
-overview: 'Victoria University of Wellington publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Research Repository API, Website API, Identity Federation API, and 7 more. Tagged areas include University, Higher Education, Education, New Zealand, and Public Research University.
+overview: 'Victoria University of Wellington publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Research Repository API, Website API, Identity Federation API, and 7 more. Tagged areas include University, Higher Education, Education, New Zealand, and Public Research University.
 
 
   The Victoria University of Wellington catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Victoria University of Wellington''s developer surface includes engineering blog, support, API reference, and 26 more developer resources.'
+  Victoria University of Wellington''s developer surface includes engineering blog, support, API reference, and 29 more developer resources.'
 plans:
-- name: Victoria University Of Wellington Plans Pricing
+- name: Victoria University of Wellington Plans Pricing
   plan_count: 2
   slug: victoria-university-of-wellington-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 1
-  name: Victoria University Of Wellington Rate Limits
+  name: Victoria University of Wellington Rate Limits
   slug: victoria-university-of-wellington-rate-limits
 rules:
 - authorship: derived
@@ -268,16 +296,22 @@ rules:
     info: 0
     warn: 4
   slug: victoria-university-of-wellington-rules
-scopes:
-- name: Victoria University Of Wellington Scopes
-  scope_count: 0
-  slug: victoria-university-of-wellington-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.0
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.61
+      facet: regulatory
+      mean: 18.4
+      score: 14.3
+      weight: 0.15
+    base: 27.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.84
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 60.3
     catalog_earned_first_party: 0.0
     catalog_gap: 54.8
@@ -285,12 +319,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 11.4
-    contract_quality: 23.6
-    developer_ergonomics: 23.8
+    contract_quality: 26.7
+    developer_ergonomics: 23.3
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -298,7 +332,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 27.0
+  previous_composite: 26.8
   provenance:
     conformance: derived
     contracts:
@@ -311,9 +345,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -322,13 +356,13 @@ score:
 screenshot: https://apis.io/screenshots/victoria-university-of-wellington/victoria-university-of-wellington-2026-06-20T201017.png
 security:
 - kind: authentication
-  name: Victoria University Of Wellington Authentication
+  name: Victoria University of Wellington Authentication
   slug: victoria-university-of-wellington-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Victoria University Of Wellington Domain Security
+  name: Victoria University of Wellington Domain Security
   slug: victoria-university-of-wellington-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: victoria-university-of-wellington
 tags:
 - University

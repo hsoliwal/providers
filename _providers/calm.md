@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -56,11 +68,24 @@ apis:
   baseurl_source: declared
   description: Obtain a JWT access token via OAuth 2.0 client credentials.
   name: Calm Authentication API
+  phrasing_intents:
+  - id: authorize
+    intent: Get a JWT for B2B partner calls
+    question: How does a partner system get a JWT to call Calm's B2B endpoints?
+  phrasing_ops: 1
   slug: calm-authentication-api
 - baseURL: https://auth.calm.com
   baseurl_source: declared
   description: Link and cancel partner-user Calm subscriptions.
   name: Calm Subscriptions API
+  phrasing_intents:
+  - id: linkUser
+    intent: Link a partner user to a Calm subscription
+    question: How do I link a user in my HR system to a Calm subscription?
+  - id: cancelUser
+    intent: Cancel a partner user's subscription
+    question: How do I stop a partner user's subscription from renewing?
+  phrasing_ops: 2
   slug: calm-subscriptions-api
 artifact_total: 35
 collections:
@@ -81,7 +106,7 @@ common:
   url: plans/calm-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/calm/capabilities/calm-capability-edges.yml
-  title: ''
+  title: Calm Business Capability Map
   type: CapabilityMap
   url: capabilities/calm-capability-edges.yml
 - group: other
@@ -228,23 +253,23 @@ common:
   type: Pricing
   url: https://www.calm.com/subscribe
 - group: docs
-  title: ''
+  title: Partner SSO Integration
   type: Documentation
   url: https://partner.calm.com/docs/sso
 - group: docs
-  title: ''
+  title: Partner SFTP Eligibility File Instructions
   type: Documentation
   url: https://partner.calm.com/docs/sftp-instructions
 - group: other
-  title: ''
+  title: Calm Business
   type: Product
   url: https://business.calm.com
 - group: other
-  title: ''
+  title: Calm Health
   type: Product
   url: https://health.calm.com
 - group: other
-  title: ''
+  title: Calm Health App
   type: Product
   url: https://app.calmhealth.com
 - group: operate
@@ -404,6 +429,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/calm-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/calm/terms/calm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/calm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/calm/privacy/calm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/calm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/calm/eligibility/calm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/calm-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/calm/ai-preferences/calm-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/calm-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/calm/data-license/calm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/calm-data-license.yml
 created: '2026-07-17'
 description: 'Calm is a leading consumer mental-wellness company whose app offers guided meditations, Sleep Stories, breathing programs, mindfulness masterclasses, and soundscapes. Beyond the direct-to-consumer app, Calm sells two B2B products: Calm Business, which delivers the Calm experience to employers as an employee wellness benefit, and Calm Health, a clinical mental-health offering for health plans and large self-insured employers. Both are powered by the Calm Partner API, an OAuth 2.0 client-credentials REST surface that partner HR and benefits systems use to provision, link, and cancel Calm subscriptions for their members, alongside SAML 2.0 IdP-initiated SSO and SFTP eligibility-file uploads. Calm is a portfolio company of Lightspeed Venture Partners.'
 examples:
@@ -459,18 +509,18 @@ modified: '2026-07-18'
 name: Calm
 nav: Providers
 network: true
-overview: 'Calm publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Authentication API and Subscriptions API. Tagged areas include Company, Mental Health, Wellness, Meditation, and Mindfulness.
+overview: 'Calm publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Authentication API and Subscriptions API. Tagged areas include Company, Mental Health, Wellness, Meditation, and Mindfulness.
 
 
   The Calm catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Calm''s developer surface includes documentation, API reference, getting-started guide, support, pricing, authentication, sandbox, and 69 more developer resources.'
+  Calm''s developer surface includes documentation, API reference, getting-started guide, support, pricing, authentication, sandbox, and 74 more developer resources.'
 plans:
 - name: Calm Plans Pricing
   plan_count: 0
   slug: calm-plans-pricing
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -490,23 +540,40 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 51.5
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.13
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 48.3
     catalog_earned_first_party: 0.0
     catalog_gap: 66.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 14.4
-    contract_quality: 61.6
-    developer_ergonomics: 66.1
-    discoverability: 74.1
-    operational_transparency: 18.4
-  previous_composite: 50.1
+    contract_quality: 69.3
+    developer_ergonomics: 64.5
+    discoverability: 75.0
+    operational_transparency: 19.0
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -522,9 +589,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -543,6 +610,7 @@ skill_count: 1
 skills:
 - name: Provision and cancel a Calm subscription for a partner user
   slug: calm-provision-and-cancel
+  url: https://artifacts.apis.io/calm/skills/calm-provision-and-cancel.md
 slug: calm
 tags:
 - Company

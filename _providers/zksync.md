@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 14.3
+  scored_at: '2026-12-26'
 api_count: 10
 apis:
 - description: JSON-RPC endpoint for zkSync Era mainnet (chain ID 324). Implements standard eth_* methods plus zks_* extensions for L1 batch info, fee estimation, bridge contracts, paymaster params, token addresses,
@@ -112,7 +124,7 @@ common:
   type: ContributionGuide
   url: https://github.com/zksync-sdk/zksync-ethers/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/zksync-sdk/zksync-ethers/blob/main/LICENSE
 - group: auth
@@ -173,7 +185,7 @@ description: zkSync is a family of Ethereum Layer 2 scaling networks from Matter
 finops:
 - has_sources: false
   method: generated
-  name: Zksync Finops
+  name: zkSync Finops
   primary_unit: ''
   service_category: API
   slug: zksync-finops
@@ -192,13 +204,13 @@ overview: 'zkSync is listed with 10 APIs on the [APIs.io](https://apis.io/) netw
 
   zkSync''s developer surface includes documentation, GitHub presence, developer portal, status page, engineering blog, and 17 more developer resources.'
 plans:
-- name: Zksync Plans Pricing
+- name: zkSync Plans Pricing
   plan_count: 1
   slug: zksync-plans-pricing
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 2
-  name: Zksync Rate Limits
+  name: zkSync Rate Limits
   slug: zksync-rate-limits
 rules:
 - authorship: generated
@@ -215,7 +227,23 @@ rules:
   slug: zksync-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: base
+      contribution: 7.05
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 29.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.78
   coverage:
     artifact_dirs: 9
     catalog_earned: 48.5
@@ -225,24 +253,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
     contract_quality: 40.6
-    developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 36.8
+    developer_ergonomics: 23.3
+    discoverability: 78.6
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 35.2
+  previous_composite: 35.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -251,7 +280,7 @@ score:
 screenshot: https://apis.io/screenshots/zksync/zksync-2026-06-20T201926.png
 security:
 - kind: domain-security
-  name: Zksync Domain Security
+  name: zkSync Domain Security
   slug: zksync-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: zksync

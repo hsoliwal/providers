@@ -11,32 +11,45 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: 'The core Mercor platform that matches expert humans to AI lab and enterprise demand for RLHF, SFT, evals, agent training, and frontier research projects. Domains covered include software engineering, '
@@ -117,7 +130,7 @@ common:
   type: Documentation
   url: https://www.mercor.com/docs/
 - group: docs
-  title: ''
+  title: Mercor Talent Help Center
   type: Documentation
   url: https://talent.docs.mercor.com
 - group: company
@@ -133,11 +146,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/Mercor-io
 - group: start
-  title: ''
+  title: Expert Sign-Up
   type: Signup
   url: https://www.mercor.com/experts/
 - group: operate
-  title: ''
+  title: Mercor Help Center
   type: Support
   url: https://talent.docs.mercor.com/
 - group: other
@@ -145,7 +158,7 @@ common:
   type: X
   url: https://x.com/mercor
 - group: build
-  title: ''
+  title: Mercor Intelligence
   type: GitHubOrganization
   url: https://github.com/Mercor-Intelligence
 - group: start
@@ -188,6 +201,44 @@ common:
   title: ''
   type: LlmsText
   url: https://talent.docs.mercor.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mercor/terms/mercor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mercor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mercor/privacy/mercor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mercor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mercor/compliance/mercor-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mercor-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mercor/eligibility/mercor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mercor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mercor/ai-preferences/mercor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mercor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mercor/data-license/mercor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mercor-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://talent.docs.mercor.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://talent.docs.mercor.com/.well-known/skills/index.json
 coverage:
   checked: '2026-10-27'
   detail: Mercor's Mintlify docs host docs.mercor.com 307-redirects every path, including /openapi.json and /api-reference, to /login, and its /mcp answers 401, while the public www.mercor.com/docs/api/ is a soft-404 page.
@@ -245,35 +296,46 @@ network: true
 overview: 'Mercor is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Talent Marketplace, Human Intelligence, RLHF, SFT, and AI Evals.
 
 
-  Mercor''s developer surface includes developer portal, documentation, engineering blog, signup flow, support, getting-started guide, YouTube channel, and 23 more developer resources.'
+  Mercor''s developer surface includes developer portal, documentation, engineering blog, signup flow, support, getting-started guide, YouTube channel, and 31 more developer resources.'
 plans:
 - name: Mercor Plans Pricing
   plan_count: 0
   slug: mercor-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Mercor Rate Limits
   slug: mercor-rate-limits
 score:
-  band: emerging
-  composite: 22.1
+  band: thin
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 28.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.07
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 34.5
-    discoverability: 72.5
-    operational_transparency: 2.6
-  previous_composite: 28.0
+    developer_ergonomics: 43.5
+    discoverability: 73.3
+    operational_transparency: 4.8
+  previous_composite: 29.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -282,10 +344,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -90,17 +102,28 @@ nav: Providers
 network: true
 overview: OneSpot is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AdTech, Content Marketing, Marketing Technology, and Personalization.
 plans:
-- name: Onespot Plans Pricing
+- name: OneSpot Plans Pricing
   plan_count: 0
   slug: onespot-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Onespot Rate Limits
+  name: OneSpot Rate Limits
   slug: onespot-rate-limits
 score:
   band: minimal
-  composite: 3.4
+  composite: 2.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.95
+      facet: regulatory
+      mean: 15.1
+      score: 2.1
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.87
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -116,15 +139,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 3.4
+  previous_composite: 2.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -133,9 +157,9 @@ score:
 screenshot: https://apis.io/screenshots/onespot/onespot-2026-08-07T190349.png
 security:
 - kind: domain-security
-  name: Onespot Domain Security
+  name: OneSpot Domain Security
   slug: onespot-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 slug: onespot
 tags:
 - Company

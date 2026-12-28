@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - security
   trial: false
   try_now: true
 agent_readiness:
@@ -21,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -54,28 +67,104 @@ apis:
   baseurl_source: declared
   description: Applicants (candidates) and candidate sources (ATS).
   name: Freshteam Applicants API
+  phrasing_intents:
+  - id: createApplicant
+    intent: Add a candidate to a job posting
+    question: How do I add a candidate to a job posting?
+  - id: listCandidateSources
+    intent: List candidate sources
+    question: What candidate sources are set up in Freshteam?
+  - id: createCandidateSource
+    intent: Create a candidate source
+    question: How do I add a new source for applicants?
+  phrasing_ops: 3
   slug: freshteam-applicants-api
 - baseURL: https://{domain}.freshteam.com/api
   baseurl_source: declared
   description: Employee records, custom fields, and organization structure (HRIS).
   name: Freshteam Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees
+    question: Who are the employees in my account?
+  - id: createEmployee
+    intent: Add an employee
+    question: How do I add a new employee to the account?
+  - id: getEmployee
+    intent: Get an employee
+    question: What details are stored for one employee?
+  - id: updateEmployee
+    intent: Update an employee
+    question: How do I change an employee's email or department?
+  - id: listEmployeeFields
+    intent: List employee record fields
+    question: What fields are defined on employee records?
+  - id: listBranches
+    intent: List branches
+    question: Which branches exist in the account?
+  - id: listDepartments
+    intent: List departments
+    question: What departments are set up?
+  - id: listSubDepartments
+    intent: List sub-departments
+    question: Which sub-departments belong to each department?
+  phrasing_ops: 11
   slug: freshteam-employees-api
 - baseURL: https://{domain}.freshteam.com/api
   baseurl_source: declared
   description: Job postings and their custom fields (recruiting).
   name: Freshteam Job Postings API
+  phrasing_intents:
+  - id: listJobPostings
+    intent: List job postings
+    question: Which job postings are open in our careers page?
+  - id: getJobPosting
+    intent: Get a job posting
+    question: What are the details of a specific job posting?
+  - id: listJobPostingFields
+    intent: List fields used in job postings
+    question: What fields are used when creating a job posting?
+  phrasing_ops: 3
   slug: freshteam-job-postings-api
 - baseURL: https://{domain}.freshteam.com/api
   baseurl_source: declared
   description: New-hire records for pre-boarding and onboarding.
   name: Freshteam Onboarding API
+  phrasing_intents:
+  - id: createNewHire
+    intent: Onboard a new employee
+    question: How do I start onboarding a new hire?
+  - id: getNewHire
+    intent: Get a new hire's onboarding record
+    question: What details are on file for a new hire?
+  phrasing_ops: 2
   slug: freshteam-onboarding-api
 - baseURL: https://{domain}.freshteam.com/api
   baseurl_source: declared
   description: Time-off (leave) requests and types.
   name: Freshteam Time-off API
+  phrasing_intents:
+  - id: listTimeOffs
+    intent: List time-off requests
+    question: Which employees have taken time off this month?
+  - id: createTimeOff
+    intent: Request time off
+    question: How do I request a vacation day?
+  - id: getTimeOff
+    intent: Get a time-off request
+    question: What are the dates and status of one leave request?
+  - id: approveTimeOff
+    intent: Approve a time-off request
+    question: How do I approve an employee's leave request?
+  - id: cancelTimeOff
+    intent: Cancel a time-off request
+    question: Can I cancel a leave request before it starts?
+  - id: listTimeOffTypes
+    intent: List time-off types
+    question: What leave types are configured for time off?
+  phrasing_ops: 6
   slug: freshteam-time-off-api
-artifact_total: 17
+artifact_total: 18
 collections:
 - collection_type: open
   name: Freshteam Applicants API
@@ -96,9 +185,14 @@ collections:
   name: Freshteam API
   slug: open-freshteam
 common:
+- group: auth
+  href: https://artifacts.apis.io/freshteam/security/freshteam-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/freshteam-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/freshteam/capabilities/freshteam-capability-edges.yml
-  title: ''
+  title: Freshteam Business Capability Map
   type: CapabilityMap
   url: capabilities/freshteam-capability-edges.yml
 - group: agent
@@ -154,18 +248,18 @@ modified: '2026-07-11'
 name: Freshteam
 nav: Providers
 network: true
-overview: 'Freshteam publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applicants API, Employees API, Job Postings API, and 2 more. Tagged areas include Human Resources, HRIS, Applicant Tracking, Recruiting, and Employee Management.
+overview: 'Freshteam publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Applicants API, Employees API, Job Postings API, and 2 more. Tagged areas include Human Resources, HRIS, Applicant Tracking, Recruiting, and Employee Management.
 
 
   The Freshteam catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Freshteam''s developer surface includes authentication, documentation, and 7 more developer resources.'
+  Freshteam''s developer surface includes authentication, documentation, and 8 more developer resources.'
 plans:
 - name: Freshteam Plans Pricing
   plan_count: 4
   slug: freshteam-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 4
   name: Freshteam Rate Limits
@@ -184,10 +278,27 @@ rules:
     warn: 1
   slug: freshteam-rules
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.65
+      facet: regulatory
+      mean: 18.8
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.29
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -195,13 +306,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 46.5
-    developer_ergonomics: 29.8
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 25.8
+    contract_quality: 50.7
+    developer_ergonomics: 29.1
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 27.3
   provenance:
     agentic_access: derived
     contracts:
@@ -214,9 +325,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -227,6 +338,10 @@ security:
   name: Freshteam Authentication
   slug: freshteam-authentication
   summary_line: http · 1 scheme
+- kind: domain-security
+  name: Freshteam Domain Security
+  slug: freshteam-domain-security
+  summary_line: TLSv1.3 · DMARC
 slug: freshteam
 tags:
 - Human Resources

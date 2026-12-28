@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -51,41 +63,87 @@ apis:
   baseurl_source: declared
   description: The Anomaly Detection API from Nixtla — 1 operation(s) for anomaly detection.
   name: Nixtla Anomaly Detection API
+  phrasing_intents:
+  - id: v2_anomaly_detection_v2_anomaly_detection_post
+    intent: Detect anomalies in multiple time series
+    question: Can I detect anomalies across many time series at once?
+  phrasing_ops: 1
   slug: nixtla-anomaly-detection-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Cross Validation API from Nixtla — 1 operation(s) for cross validation.
   name: Nixtla Cross Validation API
+  phrasing_intents:
+  - id: v2_cross_validation_v2_cross_validation_post
+    intent: Cross-validate forecasts across series
+    question: How do I cross-validate a multi-series forecast with a given horizon?
+  phrasing_ops: 1
   slug: nixtla-cross-validation-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The excluded API from Nixtla — 1 operation(s) for excluded.
   name: Nixtla Excluded API
+  phrasing_intents:
+  - id: get_model_params_model_params_get
+    intent: Get TimeGPT model parameters
+    question: What hyperparameters does TimeGPT accept for a given frequency?
+  phrasing_ops: 1
   slug: nixtla-excluded-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Finetune API from Nixtla — 1 operation(s) for finetune.
   name: Nixtla Finetune API
+  phrasing_intents:
+  - id: v2_finetune_v2_finetune_post
+    intent: Fine-tune a large time series model
+    question: How do I train a large time model on my own multivariate time series?
+  phrasing_ops: 1
   slug: nixtla-finetune-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Finetuned Models API from Nixtla — 2 operation(s) for finetuned models.
   name: Nixtla Finetuned Models API
+  phrasing_intents:
+  - id: v2_finetuned_models_v2_finetuned_models_get
+    intent: List my fine-tuned models
+    question: Which fine-tuned models have I saved for forecasting?
+  - id: v2_finetuned_model_v2_finetuned_models__finetuned_model_id__get
+    intent: Get a fine-tuned model's metadata
+    question: What metadata is stored for one of my fine-tuned models?
+  - id: v2_finetuned_models_delete_v2_finetuned_models__finetuned_model_id__delete
+    intent: Delete a fine-tuned model
+    question: How do I delete a forecast model I no longer need?
+  phrasing_ops: 3
   slug: nixtla-finetuned-models-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Forecast API from Nixtla — 1 operation(s) for forecast.
   name: Nixtla Forecast API
+  phrasing_intents:
+  - id: v2_forecast_v2_forecast_post
+    intent: Forecast many time series at once
+    question: How do I forecast several time series together from a single request?
+  phrasing_ops: 1
   slug: nixtla-forecast-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Online Anomaly Detection API from Nixtla — 1 operation(s) for online anomaly detection.
   name: Nixtla Online Anomaly Detection API
+  phrasing_intents:
+  - id: v2_online_anomaly_detection_v2_online_anomaly_detection_post
+    intent: Detect anomalies in a time series
+    question: Can I detect anomalies in a multivariate time series with cross-validation?
+  phrasing_ops: 1
   slug: nixtla-online-anomaly-detection-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Validate Api Key API from Nixtla — 1 operation(s) for validate api key.
   name: Nixtla Validate Api Key API
+  phrasing_intents:
+  - id: validate_api_key_validate_api_key_get
+    intent: Check that my API key works
+    question: Is my Nixtla API key valid?
+  phrasing_ops: 1
   slug: nixtla-validate-api-key-api
 artifact_total: 27
 collections:
@@ -121,7 +179,7 @@ common:
   url: plans/nixtla-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/nixtla/capabilities/nixtla-capability-edges.yml
-  title: ''
+  title: Nixtla Business Capability Map
   type: CapabilityMap
   url: capabilities/nixtla-capability-edges.yml
 - group: other
@@ -260,6 +318,36 @@ common:
   title: ''
   type: Website
   url: https://nixtla.io/
+- group: commercial
+  href: https://artifacts.apis.io/nixtla/terms/nixtla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nixtla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nixtla/privacy/nixtla-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nixtla-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nixtla/compliance/nixtla-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nixtla-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nixtla/eligibility/nixtla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nixtla-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nixtla/ai-preferences/nixtla-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nixtla-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nixtla/data-license/nixtla-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nixtla-data-license.yml
 created: '2026-07-17'
 description: Nixtla is an enterprise time-series intelligence platform built around TimeGPT, the first foundation model for time series. Through a simple REST API and Python/R SDKs it delivers zero-shot forecasting (no training data required), batch and real-time anomaly detection, cross-validation, and fine-tuning of the foundation model on customer data. The Nixtla Forecast API (OpenAPI 3.1) exposes /v2 endpoints for forecasting, anomaly detection, online anomaly detection, cross-validation, fine-tuning, and fine-tuned-model management, authenticated with a bearer API key. Nixtla also maintains a widely used open-source forecasting ecosystem (StatsForecast, NeuralForecast, MLForecast, HierarchicalForecast, CoreForecast) with tens of millions of downloads, offers cloud, self-hosted, and air-gapped deployments, ships MCP tools for agentic time-series workflows, and is SOC 2 Type II compliant. Nixtla is backed by Techstars and True Ventures.
 finops:
@@ -280,18 +368,18 @@ modified: '2026-07-20'
 name: Nixtla
 nav: Providers
 network: true
-overview: 'Nixtla publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anomaly Detection API, Cross Validation API, Excluded API, and 5 more. Tagged areas include Company, Time Series, Forecasting, Anomaly Detection, and Machine Learning.
+overview: 'Nixtla publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Anomaly Detection API, Cross Validation API, Excluded API, and 5 more. Tagged areas include Company, Time Series, Forecasting, Anomaly Detection, and Machine Learning.
 
 
   The Nixtla catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nixtla''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, pricing, and 25 more developer resources.'
+  Nixtla''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, pricing, and 31 more developer resources.'
 plans:
 - name: Nixtla Plans Pricing
   plan_count: 0
   slug: nixtla-plans-pricing
-random_paper: 8
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -307,9 +395,26 @@ rules:
   slug: nixtla-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 17.9
+      score: 20.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.4
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -317,13 +422,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 50.4
-    developer_ergonomics: 66.1
+    contract_quality: 55.3
+    developer_ergonomics: 64.5
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 50.2
+    operational_transparency: 33.3
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -339,9 +444,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -364,10 +469,13 @@ skill_count: 3
 skills:
 - name: Detect anomalies in time series with TimeGPT
   slug: nixtla-anomaly-detection
+  url: https://artifacts.apis.io/nixtla/skills/nixtla-anomaly-detection.md
 - name: Fine-tune and reuse a TimeGPT model
   slug: nixtla-finetune
+  url: https://artifacts.apis.io/nixtla/skills/nixtla-finetune.md
 - name: Forecast a time series with TimeGPT
   slug: nixtla-forecast
+  url: https://artifacts.apis.io/nixtla/skills/nixtla-forecast.md
 slug: nixtla
 tags:
 - Company

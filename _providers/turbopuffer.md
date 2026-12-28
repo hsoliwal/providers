@@ -12,37 +12,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Turbopuffer Agentic Access
+  name: turbopuffer Agentic Access
   operation_count: 14
   slug: turbopuffer-agentic-access
   summary_line: 14 operations · 10 acting
@@ -124,7 +136,7 @@ common:
   type: ContributionGuide
   url: https://github.com/turbopuffer/turbopuffer-python/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/turbopuffer/turbopuffer-python/blob/main/LICENSE
 - group: agent
@@ -190,12 +202,36 @@ common:
   title: ''
   type: Customers
   url: https://turbopuffer.com/customers
+- group: commercial
+  href: https://artifacts.apis.io/turbopuffer/terms/turbopuffer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/turbopuffer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/turbopuffer/eligibility/turbopuffer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/turbopuffer-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/turbopuffer/ai-preferences/turbopuffer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/turbopuffer-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/turbopuffer/data-license/turbopuffer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/turbopuffer-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/turbopuffer/skills
 created: '2026-05-23'
 description: turbopuffer is a serverless search engine that combines vector and full-text (BM25) search built from first principles directly on object storage. It exposes a single REST API organized around namespaces — each namespace stores documents with vector embeddings, attributes, and full-text indexes — and supports approximate nearest neighbor, full-text BM25, and hybrid query patterns with attribute filtering, ranking, and aggregation. The platform is used in production by Anthropic, Cursor, Notion, Linear, Superhuman, Pylon, Readwise, and Telus, and handles 4T+ documents, 10M+ writes/s, and 25k+ queries/s across customer fleets. Official client libraries ship for Python, TypeScript, Go, Java, Ruby, and C#, generated from a public OpenAPI 3.1 specification via Stainless. Pricing is tiered (Launch, Scale, Enterprise) with usage-based metering on storage, writes, and queries on top of monthly minimums.
 finops:
 - has_sources: true
   method: derived
-  name: Turbopuffer Finops
+  name: turbopuffer Finops
   primary_unit: minimum usage
   service_category: ''
   slug: turbopuffer-finops
@@ -206,24 +242,24 @@ modified: '2026-05-25'
 name: turbopuffer
 nav: Providers
 network: true
-overview: 'turbopuffer publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Namespaces API, and 10 more. Tagged areas include Vector Search, Full-Text Search, Hybrid Search, BM25, and Serverless.
+overview: 'turbopuffer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Namespaces API, and 10 more. Tagged areas include Vector Search, Full-Text Search, Hybrid Search, BM25, and Serverless.
 
 
   The turbopuffer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  turbopuffer''s developer surface includes authentication, documentation, GitHub presence, pricing, engineering blog, and 18 more developer resources.'
+  turbopuffer''s developer surface includes authentication, documentation, GitHub presence, pricing, engineering blog, and 23 more developer resources.'
 plans:
-- name: Turbopuffer Plans Pricing
+- name: turbopuffer Plans Pricing
   plan_count: 4
   slug: turbopuffer-plans-pricing
-- name: Turbopuffer Price Estimates
+- name: turbopuffer Price Estimates
   plan_count: 0
   slug: turbopuffer-price-estimates
 random_paper: 4
 rate_limits:
 - limit_count: 3
-  name: Turbopuffer Rate Limits
+  name: turbopuffer Rate Limits
   slug: turbopuffer-rate-limits
 rules:
 - authorship: generated
@@ -240,26 +276,48 @@ rules:
   slug: turbopuffer-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 15.1
+      score: 16.9
+      weight: 0.15
+    - against: base
+      contribution: 4.3
+      facet: open_source
+      score: 90.4
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.29
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 26
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 60.5
+    access_clarity: 59.6
     contract_governance: 13.6
-    contract_quality: 48.4
-    developer_ergonomics: 35.7
+    contract_quality: 54.7
+    developer_ergonomics: 41.2
     discoverability: 73.2
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
-    score: 85.0
-  previous_composite: 48.6
+    score: 90.4
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     contracts:
@@ -272,9 +330,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -282,11 +340,11 @@ score:
 screenshot: https://apis.io/screenshots/turbopuffer/turbopuffer-2026-06-20T195831.png
 security:
 - kind: authentication
-  name: Turbopuffer Authentication
+  name: turbopuffer Authentication
   slug: turbopuffer-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Turbopuffer Domain Security
+  name: turbopuffer Domain Security
   slug: turbopuffer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: turbopuffer

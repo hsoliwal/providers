@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'Razer Chroma REST API for controlling 16.8-million-color RGB lighting effects across Chroma-enabled keyboards, mice, headsets, mousepads, keypads and ChromaLink devices. Clients POST application info '
@@ -111,6 +123,10 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/razer-llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/razerofficial/synapse-cli-skills
 created: '2026-07-17'
 description: Razer is a global lifestyle brand for gamers that designs gaming hardware (Blade laptops, mice, keyboards, headsets and other peripherals), software (Synapse, Cortex) and services. For developers Razer operates the WYVRN immersive gaming platform, exposing the Razer Chroma RGB SDK and REST API for controlling 16.8-million-color lighting across devices, the Razer Sensa HD Haptics and THX Spatial Audio SDKs, Razer ID for user sign-in, and the Razer Gold / Razer Silver virtual-currency payment and rewards APIs for in-app monetization across 34,000+ integrated games and apps.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/razer.png
@@ -122,11 +138,22 @@ network: true
 overview: 'Razer is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Gaming, Hardware, and Peripherals.
 
 
-  Razer''s developer surface includes documentation, engineering blog, support, authentication, and 10 more developer resources.'
-random_paper: 20
+  Razer''s developer surface includes documentation, engineering blog, support, authentication, and 11 more developer resources.'
+random_paper: 28
 score:
   band: emerging
-  composite: 15.4
+  composite: 16.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.01
+      facet: regulatory
+      mean: 19.5
+      score: 6.1
+      weight: 0.15
+    base: 18.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.03
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -139,18 +166,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 50.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 15.4
+    operational_transparency: 4.8
+  previous_composite: 16.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -11,40 +11,53 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
-  human_in_the_loop: 2
-  name: Fabrica Land Agentic Access
-  operation_count: 37
+  human_in_the_loop: 0
+  name: fabrica-land Agentic Access
+  operation_count: 38
   slug: fabrica-land-agentic-access
-  summary_line: 37 operations · 16 acting · 2 human-in-the-loop
+  summary_line: 38 operations · 16 acting
 api_count: 1
 apis:
 - description: API for Fabrica.land providing access to land parcel data and marketplace operations.
@@ -117,6 +130,16 @@ apis:
   slug: fabrica-land-valuation-api
 artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/fabrica-land/capabilities/fabrica-land-capability-edges.yml
+  title: fabrica-land Business Capability Map
+  type: CapabilityMap
+  url: capabilities/fabrica-land-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/fabrica-land/mcp/fabrica-land-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/fabrica-land-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/fabrica-land/agentic-access/fabrica-land-agentic-access.yml
   title: ''
@@ -232,6 +255,35 @@ common:
   title: ''
   type: Website
   url: https://fabrica.land/
+- group: commercial
+  href: https://artifacts.apis.io/fabrica-land/terms/fabrica-land-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fabrica-land-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fabrica-land/privacy/fabrica-land-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fabrica-land-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fabrica-land/eligibility/fabrica-land-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fabrica-land-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fabrica-land/ai-preferences/fabrica-land-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fabrica-land-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fabrica-land/data-license/fabrica-land-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fabrica-land-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/fabrica-land/fabrica-mcp
 created: '2026-10-30'
 description: Fabrica.land is a digital marketplace that enables users to buy, sell, and borrow against real-world land parcels tokenized on the blockchain. Leveraging NFTs and decentralized finance, the platform lists properties across the United States, providing detailed parcel data, location maps, and pricing. It aims to democratize access to land ownership and collateralization, bridging traditional real estate with crypto technology for a broader audience.
 image: https://fabrica.land/og/home?v=iuqekf
@@ -245,14 +297,14 @@ modified: '2026-10-30'
 name: fabrica-land
 nav: Providers
 network: true
-overview: 'fabrica-land publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Change Of Ownership API, Document API, Media API, and 11 more. Tagged areas include Company, Real Estate, Blockchain, Marketplace, and Fintech.
+overview: 'fabrica-land publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Change Of Ownership API, Document API, Media API, and 11 more. Tagged areas include Company, Real Estate, Blockchain, Marketplace, and Fintech.
 
 
   The fabrica-land catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  fabrica-land''s developer surface includes changelog, authentication, support, engineering blog, API reference, getting-started guide, documentation, and 18 more developer resources.'
-random_paper: 20
+  fabrica-land''s developer surface includes changelog, authentication, support, engineering blog, API reference, getting-started guide, documentation, and 26 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -267,30 +319,47 @@ rules:
     warn: 3
   slug: fabrica-land-rules
 score:
-  band: thin
-  composite: 35.2
+  band: developing
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 15.1
+      score: 27.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.38
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 57.1
-    developer_ergonomics: 29.8
-    discoverability: 73.2
-    operational_transparency: 21.1
+    contract_quality: 64.6
+    developer_ergonomics: 38.8
+    discoverability: 85.0
+    operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.5
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -299,27 +368,27 @@ score:
       derived: 0
       marker_coverage: 100.0
       total: 13
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/fabrica-land/fabrica-land-2026-11-03T131801.png
 security:
 - kind: authentication
-  name: Fabrica Land Authentication
+  name: fabrica-land Authentication
   slug: fabrica-land-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Fabrica Land Domain Security
+  name: fabrica-land Domain Security
   slug: fabrica-land-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: fabrica-land

@@ -17,39 +17,77 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: The Archives API from Red Electrica (e-sios) — 2 operation(s) for archives.
   name: Red Electrica (e-sios) Archives API
+  phrasing_intents:
+  - id: get_archives
+    intent: List data archives
+    question: What archives of electricity data are available?
+  - id: get_archives_archiveId_archiveIdId
+    intent: Download an archive
+    question: How do I download a specific archive?
+  phrasing_ops: 2
   slug: esios-red-electrica-archives-api
 - description: The Calculator Data API from Red Electrica (e-sios) — 1 operation(s) for calculator data.
   name: Red Electrica (e-sios) Calculator Data API
+  phrasing_intents:
+  - id: get_calculator_data_72
+    intent: Get calculation data for archive 72
+    question: Can I pull the calculation data for archive 72 for a date range?
+  phrasing_ops: 1
   slug: esios-red-electrica-calculator-data-api
 - description: The Contents API from Red Electrica (e-sios) — 1 operation(s) for contents.
   name: Red Electrica (e-sios) Contents API
+  phrasing_intents:
+  - id: get_contents_contentId
+    intent: Get a static page by ID
+    question: How do I fetch a static page by its ID?
+  phrasing_ops: 1
   slug: esios-red-electrica-contents-api
 - description: The Es API from Red Electrica (e-sios) — 2 operation(s) for es.
   name: Red Electrica (e-sios) Es API
+  phrasing_intents:
+  - id: get_es_eId
+    intent: List the documentation pages of an eId
+    question: What documentation pages are published under an eId?
+  - id: get_es_eId_content_3
+    intent: Get a specific documentation page
+    question: How do I fetch the content of a documentation page by its slug?
+  phrasing_ops: 2
   slug: esios-red-electrica-es-api
 artifact_total: 25
 common:
@@ -245,7 +283,7 @@ overview: 'Red Electrica (e-sios) is listed with 4 APIs on the [APIs.io](https:/
 
 
   Red Electrica (e-sios)''s developer surface includes engineering blog, API reference, getting-started guide, documentation, support, and 20 more developer resources.'
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -261,22 +299,33 @@ rules:
   slug: esios-red-electrica-rules
 score:
   band: emerging
-  composite: 18.7
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 13.2
+      score: 14.2
+      weight: 0.15
+    base: 17.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.48
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 23.0
-    developer_ergonomics: 19.0
+    contract_quality: 26.4
+    developer_ergonomics: 9.3
     discoverability: 50.0
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -285,7 +334,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 22.0
+  previous_composite: 17.5
   provenance:
     conformance: derived
     contracts:
@@ -299,9 +348,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -310,11 +359,11 @@ score:
 screenshot: https://apis.io/screenshots/esios-red-electrica/esios-red-electrica-2026-10-11T104258.png
 security:
 - kind: domain-security
-  name: Esios Red Electrica Domain Security
+  name: Red Electrica (e-sios) Domain Security
   slug: esios-red-electrica-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Esios Red Electrica Vulnerability Disclosure
+  name: Red Electrica (e-sios) Vulnerability Disclosure
   slug: esios-red-electrica-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: esios-red-electrica

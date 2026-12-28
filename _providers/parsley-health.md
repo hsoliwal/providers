@@ -13,30 +13,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The agent-callable surface of Parsley Health's direct-to-consumer supplement store. A live, anonymous Universal Commerce Protocol MCP endpoint exposes thirteen tools for catalog search, product lookup
@@ -204,6 +216,31 @@ common:
   title: ''
   type: Store
   url: https://store.parsleyhealth.com
+- group: commercial
+  href: https://artifacts.apis.io/parsley-health/terms/parsley-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parsley-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/parsley-health/privacy/parsley-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parsley-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/parsley-health/eligibility/parsley-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/parsley-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/parsley-health/ai-preferences/parsley-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/parsley-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/parsley-health/data-license/parsley-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/parsley-health-data-license.yml
 created: '2026-08-02'
 description: 'Parsley Health is a physician-led virtual and in-person medical practice founded in 2016 by Dr. Robin Berzin, MD, headquartered at 126 5th Ave, New York, NY, that delivers functional medicine as a membership-based primary and specialty care service. Members are matched with board-certified MD, DO, NP or PA clinicians who hold additional functional medicine fellowship training through Parsley and the Institute for Functional Medicine, and are supported by functional nutrition coaches, an RN care manager and a care coordinator. Care programs cover gut and digestive health, hormone balance, autoimmune and inflammatory conditions, unexplained symptoms, mental and emotional health, heart and metabolic health, longevity, perimenopause and menopause, fertility, pregnancy and postpartum, and environmental exposure. The membership bundles five medical visits, two nutrition coaching sessions, advanced diagnostic lab testing, a personalized care plan, a symptom tracking dashboard and
   unlimited messaging, priced at $150/month or $1,500/year with insurance and $275/month or $2,750/year self-pay. Parsley is available nationwide via telehealth with in-person care in New York City and Los Angeles, is in network with major commercial insurers including Aetna, Cigna, UnitedHealthcare, BlueCross BlueShield, Humana and Centene, and also operates a direct-to-consumer supplement store. Parsley Health is a consumer healthcare service rather than a developer platform: it publishes no developer portal, no API reference, no API keys and no OpenAPI, and its public GitHub organization contains internal engineering tooling (Docker images, GitHub Actions, lint configs, an Apollo Router fork) rather than any client SDK. It does, however, serve real agent-callable surfaces on its supplement store at store.parsleyhealth.com: a live anonymous Universal Commerce Protocol MCP endpoint exposing thirteen catalog, cart, checkout and order tools, an anonymous Shopify Storefront GraphQL endpoint,
@@ -221,7 +258,7 @@ network: true
 overview: 'Parsley Health is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Telehealth, and Functional Medicine.
 
 
-  Parsley Health''s developer surface includes engineering blog, pricing, signup flow, support, FAQ, authentication, and 30 more developer resources.'
+  Parsley Health''s developer surface includes engineering blog, pricing, signup flow, support, FAQ, authentication, and 35 more developer resources.'
 plans:
 - name: Parsley Health Plans Pricing
   plan_count: 0
@@ -238,9 +275,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 30.4
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.45
+      facet: regulatory
+      mean: 12.1
+      score: 35.1
+      weight: 0.15
+    base: 27.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.35
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -248,25 +296,29 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 30.4
-    discoverability: 75.8
-    operational_transparency: 2.6
-  previous_composite: 30.4
+    developer_ergonomics: 29.7
+    discoverability: 76.7
+    operational_transparency: 4.8
+  previous_composite: 31.3
   provenance:
     conformance: first-party
     mcp: platform-generated
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -281,13 +333,15 @@ security:
 - kind: domain-security
   name: Parsley Health Domain Security
   slug: parsley-health-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: parsley-health-store-cart-checkout
   slug: parsley-health-store-cart-checkout
+  url: https://artifacts.apis.io/parsley-health/skills/parsley-health-store-cart-checkout.md
 - name: parsley-health-store-catalog-search
   slug: parsley-health-store-catalog-search
+  url: https://artifacts.apis.io/parsley-health/skills/parsley-health-store-catalog-search.md
 slug: parsley-health
 tags:
 - Company

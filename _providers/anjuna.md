@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.3
-  scored_at: '2026-11-06'
+  score: 9.9
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -113,10 +125,21 @@ overview: 'Anjuna is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Anjuna''s developer surface includes documentation, getting-started guide, engineering blog, support, changelog, CLI, and 7 more developer resources.'
-random_paper: 13
+random_paper: 37
 score:
   band: emerging
-  composite: 15.9
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.43
+      facet: regulatory
+      mean: 15.1
+      score: 5.6
+      weight: 0.15
+    base: 17.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.18
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -129,10 +152,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 46.5
     discoverability: 58.3
-    operational_transparency: 18.4
-  previous_composite: 15.9
+    operational_transparency: 19.0
+  previous_composite: 16.2
   provenance:
     mcp: first-party
   regulatory:
@@ -140,9 +163,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

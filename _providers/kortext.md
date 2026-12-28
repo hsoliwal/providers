@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The institution-facing integration surface behind vle.kortext.com — 1EdTech LTI 1.1 launch and LTI 1.3 Deep Linking endpoints that place Kortext content and KeyLinks reading lists inside Blackboard, M
@@ -95,7 +107,7 @@ common:
   url: https://kortext.com/us/feed/
 - group: other
   href: https://artifacts.apis.io/kortext/capabilities/kortext-capability-edges.yml
-  title: ''
+  title: Kortext Business Capability Map
   type: CapabilityMap
   url: capabilities/kortext-capability-edges.yml
 - group: auth
@@ -232,6 +244,31 @@ common:
   title: ''
   type: CookiePolicy
   url: https://kortext.com/us/cookie-policy/
+- group: commercial
+  href: https://artifacts.apis.io/kortext/terms/kortext-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kortext-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kortext/privacy/kortext-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kortext-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kortext/eligibility/kortext-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kortext-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kortext/ai-preferences/kortext-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kortext-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kortext/data-license/kortext-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kortext-data-license.yml
 created: '2026-08-23'
 description: Kortext is a UK-headquartered digital learning and student engagement company, founded in 2013 and led by CEO James Gray, that supplies etextbooks, course content, AI study tools and learning analytics to higher education institutions in the UK, US, Ireland, Australia and the Middle East. Its platform family covers content delivery and reading (Kortext study, read.kortext.com), the AI-assisted study layer (Kortext study+, Kortext IQ), teaching and reading-list tools (Kortext teach, KeyLinks), library acquisition workflows (Kortext acquire), engagement analytics (Kortext insights) and the unified Kortext fusion content and data layer. Publisher partners include Pearson, Wiley, McGraw Hill, Taylor & Francis, Oxford University Press and Palgrave, and in 2025 Follett Higher Education moved its North American ebook delivery onto Kortext. Institutional integration runs over 1EdTech LTI 1.1 and LTI 1.3 (including Deep Linking) into Blackboard, Moodle, Canvas and other VLEs, plus EDI
   and API integration with library management systems such as Ex Libris Alma. Kortext does not operate a public developer portal; its production APIs are authenticated and undocumented publicly, and the only openly published machine-readable contract is the OpenAPI 3.1 description of its AI "labs" study-tools API.
@@ -249,18 +286,18 @@ modified: '2026-10-06'
 name: Kortext
 nav: Providers
 network: true
-overview: 'Kortext publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat API, Content API, Health Checks API, and 7 more. Tagged areas include Education, EdTech, Higher Education, Digital Textbooks, and Learning Analytics.
+overview: 'Kortext publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Chat API, Content API, Health Checks API, and 7 more. Tagged areas include Education, EdTech, Higher Education, Digital Textbooks, and Learning Analytics.
 
 
   The Kortext catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kortext''s developer surface includes documentation, API reference, support, engineering blog, signup flow, getting-started guide, authentication, and 25 more developer resources.'
+  Kortext''s developer surface includes documentation, API reference, support, engineering blog, signup flow, getting-started guide, authentication, and 30 more developer resources.'
 plans:
 - name: Kortext Plans Pricing
   plan_count: 0
   slug: kortext-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Kortext Rate Limits
@@ -280,28 +317,45 @@ rules:
   slug: kortext-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.04
+      facet: regulatory
+      mean: 18.4
+      score: 25.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.2
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 47.7
-    developer_ergonomics: 58.9
+    contract_quality: 54.2
+    developer_ergonomics: 57.6
     discoverability: 66.1
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 41.8
+  previous_composite: 46.2
   provenance:
     conformance: first-party
     contracts:
@@ -316,9 +370,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -337,8 +391,10 @@ skill_count: 2
 skills:
 - name: kortext-quiz-a-textbook
   slug: kortext-quiz-a-textbook
+  url: https://artifacts.apis.io/kortext/skills/kortext-quiz-a-textbook.md
 - name: kortext-study-artifacts-from-content
   slug: kortext-study-artifacts-from-content
+  url: https://artifacts.apis.io/kortext/skills/kortext-study-artifacts-from-content.md
 slug: kortext
 tags:
 - Education

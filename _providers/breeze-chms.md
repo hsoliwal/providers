@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Open access
-  onboarding: open
-  pricing: freemium
-  public: true
+  label: Paid (free trial) · Self-serve signup
+  onboarding: self-serve
+  pricing: paid
+  public: false
   source:
   - plans
   - authentication
@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Breeze Chms Agentic Access
+  name: Breeze ChMS Agentic Access
   operation_count: 47
   slug: breeze-chms-agentic-access
   summary_line: 47 operations
@@ -188,7 +200,7 @@ description: Breeze ChMS is church management software (breezechms.com) for smal
 finops:
 - has_sources: true
   method: generated
-  name: Breeze Chms Finops
+  name: Breeze ChMS Finops
   primary_unit: ''
   service_category: Church Management Software (SaaS)
   slug: breeze-chms-finops
@@ -199,7 +211,7 @@ modified: '2026-07-03'
 name: Breeze ChMS
 nav: Providers
 network: true
-overview: 'Breeze ChMS publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Attendance API, Events API, and 7 more. Tagged areas include Church Management, ChMS, Non-Profit, Giving, and Membership.
+overview: 'Breeze ChMS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Attendance API, Events API, and 7 more. Tagged areas include Church Management, ChMS, Non-Profit, Giving, and Membership.
 
 
   The Breeze ChMS catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -207,13 +219,13 @@ overview: 'Breeze ChMS publishes 10 API contracts indexed on the [APIs.io](https
 
   Breeze ChMS''s developer surface includes authentication, documentation, engineering blog, and 7 more developer resources.'
 plans:
-- name: Breeze Chms Plans Pricing
+- name: Breeze ChMS Plans Pricing
   plan_count: 2
   slug: breeze-chms-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 3
-  name: Breeze Chms Rate Limits
+  name: Breeze ChMS Rate Limits
   slug: breeze-chms-rate-limits
 rules:
 - authorship: generated
@@ -230,7 +242,18 @@ rules:
   slug: breeze-chms-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    base: 28.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.65
   coverage:
     artifact_dirs: 14
     catalog_earned: 46.5
@@ -240,13 +263,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 45.1
-    developer_ergonomics: 32.1
+    contract_quality: 49.1
+    developer_ergonomics: 31.4
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 27.5
+    operational_transparency: 7.1
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
     contracts:
@@ -259,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -270,11 +293,11 @@ score:
 screenshot: https://apis.io/screenshots/breeze-chms/breeze-chms-2026-07-25T203746.png
 security:
 - kind: authentication
-  name: Breeze Chms Authentication
+  name: Breeze ChMS Authentication
   slug: breeze-chms-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Breeze Chms Domain Security
+  name: Breeze ChMS Domain Security
   slug: breeze-chms-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: breeze-chms

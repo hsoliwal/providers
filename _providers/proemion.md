@@ -13,32 +13,45 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Obtain and configure machine data from the DataPlatform, Proemion's API-first telematics cloud. Secured with OAuth2 client credentials (OpenID Connect / Keycloak).
@@ -112,7 +125,7 @@ common:
   url: https://trust.proemion.com/
 - group: other
   href: https://artifacts.apis.io/proemion/grpc/proemion-clmapi.proto
-  title: ''
+  title: CANlink mobile 10000 protobuf definition
   type: Protobuf
   url: grpc/proemion-clmapi.proto
 - group: build
@@ -170,6 +183,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/proemion-llms.txt
+- group: other
+  href: https://artifacts.apis.io/proemion/privacy/proemion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/proemion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/proemion/compliance/proemion-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/proemion-compliance.yml
 created: '2026-07-17'
 description: Proemion is a telematics provider for off-highway and heavy equipment OEMs, embedding data collection directly into the machine down to the ECU across CAN and Ethernet networks. Its API-first DataPlatform telematics cloud, DataPortal web application, Machine Companion app, ProInsights analytics, and Mixed Fleet Telematics let manufacturers and fleet operators obtain, configure, and analyze machine data. Proemion also ships Telematics Control Units (CAN/Ethernet gateways), CANlink displays, and wired CAN interfaces, and exposes a REST API, an AEMP/ISO 15143-3 standard export, and the CANlink mobile 10000 protobuf device API. It serves construction, agriculture, material handling, municipal services, and ground-support-equipment markets.
 image: https://avatars.githubusercontent.com/u/18528816?v=4
@@ -185,18 +208,29 @@ network: true
 overview: 'Proemion is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Telematics, IoT, Off-Highway Equipment, and CAN Bus.
 
 
-  Proemion''s developer surface includes documentation, API reference, engineering blog, support, CLI, authentication, and 20 more developer resources.'
-random_paper: 9
+  Proemion''s developer surface includes documentation, API reference, engineering blog, support, CLI, authentication, and 22 more developer resources.'
+random_paper: 33
 scopes:
 - name: Proemion Scopes
   scope_count: 12
   slug: proemion-scopes
   summary_line: 12 scopes · clientCredentials
 score:
-  band: thin
-  composite: 37.1
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.21
+      facet: regulatory
+      mean: 15.1
+      score: 36.5
+      weight: 0.15
+    base: 36.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.51
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -204,13 +238,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 22.3
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 57.1
+    contract_quality: 28.6
+    developer_ergonomics: 58.1
     discoverability: 71.7
-    operational_transparency: 28.9
-  previous_composite: 37.1
+    operational_transparency: 28.6
+  previous_composite: 39.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -219,9 +253,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

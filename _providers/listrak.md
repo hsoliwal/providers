@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 0
@@ -994,7 +1006,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/listrak/capabilities/listrak-capability-edges.yml
-  title: ''
+  title: Listrak Business Capability Map
   type: CapabilityMap
   url: capabilities/listrak-capability-edges.yml
 - group: agent
@@ -1184,6 +1196,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.listrak.com/privacy-and-terms/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/listrak/terms/listrak-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/listrak-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/listrak/privacy/listrak-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/listrak-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/listrak/compliance/listrak-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/listrak-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/listrak/eligibility/listrak-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/listrak-eligibility.yml
 created: 2026-06-13
 description: 'Listrak is a retail customer-engagement platform whose public API surface is eight separate REST APIs served from api.listrak.com: Email (83 operations), SMS (20), Data Import (5), Media (9), Mobile App Push (5), Two-Way SMS (4), Cross Channel custom events (3) and Privacy (2). Together they cover contacts and lists, message authoring and transactional sends, profile-field segmentation, behavioral events that drive Journey Hub automations, bulk upsert of retail customers, orders, products and reviews, media library management, mobile device registration, two-way SMS support conversations, and GDPR/CCPA forget requests. Every server-side API authenticates with OAuth 2.0 client_credentials against a single token endpoint at auth.listrak.com, returns a consistent {status, error, message} envelope drawn from a published 68-code error registry, and pages with cursor plus count.'
 examples:
@@ -1236,22 +1268,22 @@ jsonld:
   property_count: 32
   slug: listrak-context
 layout: provider
-modified: 2026-08-13
+modified: '2026-08-13'
 name: Listrak
 nav: Providers
 network: true
-overview: 'Listrak publishes 56 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Push Mobile Client Device API, App Push Mobile Client Engagements API, BroadcastMessage API, and 53 more. Tagged areas include Email Marketing, SMS Marketing, Marketing Automation, Cross-Channel, and Retail.
+overview: 'Listrak publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including App Push Mobile Client Device API, App Push Mobile Client Engagements API, BroadcastMessage API, and 53 more. Tagged areas include Email Marketing, SMS Marketing, Marketing Automation, Cross-Channel, and Retail.
 
 
   The Listrak catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Listrak''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 35 more developer resources.'
+  Listrak''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 39 more developer resources.'
 plans:
 - name: Listrak Plans Pricing
   plan_count: 1
   slug: listrak-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 9
   name: Listrak Rate Limits
@@ -1275,23 +1307,40 @@ scopes:
   summary_line: 10 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 73.8
+  composite: 72.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 20.4
+      score: 40.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 66.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.05
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 78.8
     catalog_earned_first_party: 20.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 28.0
     contract_quality: 71.2
-    developer_ergonomics: 60.1
+    developer_ergonomics: 58.7
     discoverability: 71.4
-    operational_transparency: 84.2
-  previous_composite: 72.7
+    operational_transparency: 78.6
+  previous_composite: 72.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1313,9 +1362,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1342,16 +1391,22 @@ skill_count: 6
 skills:
 - name: Honor a GDPR/CCPA forget request in Listrak
   slug: listrak-honor-a-privacy-forget-request
+  url: https://artifacts.apis.io/listrak/skills/listrak-honor-a-privacy-forget-request.md
 - name: Manage Listrak SMS subscriptions
   slug: listrak-manage-sms-subscriptions
+  url: https://artifacts.apis.io/listrak/skills/listrak-manage-sms-subscriptions.md
 - name: Post Listrak cross-channel custom events
   slug: listrak-post-cross-channel-events
+  url: https://artifacts.apis.io/listrak/skills/listrak-post-cross-channel-events.md
 - name: Send a Listrak transactional email
   slug: listrak-send-a-transactional-email
+  url: https://artifacts.apis.io/listrak/skills/listrak-send-a-transactional-email.md
 - name: Subscribe and profile a Listrak email contact
   slug: listrak-subscribe-and-profile-a-contact
+  url: https://artifacts.apis.io/listrak/skills/listrak-subscribe-and-profile-a-contact.md
 - name: Sync retail data into Listrak
   slug: listrak-sync-retail-data
+  url: https://artifacts.apis.io/listrak/skills/listrak-sync-retail-data.md
 slug: listrak
 tags:
 - Email Marketing

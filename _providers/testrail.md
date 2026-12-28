@@ -4,47 +4,61 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
+  - security
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
-  name: Testrail Agentic Access
+  name: TestRail Agentic Access
   operation_count: 56
   slug: testrail-agentic-access
   summary_line: 56 operations · 32 acting
@@ -105,7 +119,7 @@ apis:
   description: TestRail user lookup.
   name: TestRail Users API
   slug: testrail-users-api
-artifact_total: 29
+artifact_total: 30
 collections:
 - collection_type: open
   name: TestRail API (v2) Cases API
@@ -144,6 +158,11 @@ collections:
   name: TestRail API (v2)
   slug: open-testrail
 common:
+- group: auth
+  href: https://artifacts.apis.io/testrail/security/testrail-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/testrail-domain-security.yml
 - group: company
   title: ''
   type: Blog
@@ -154,7 +173,7 @@ common:
   url: https://www.testrail.com/blog/feed/
 - group: other
   href: https://artifacts.apis.io/testrail/capabilities/testrail-capability-edges.yml
-  title: ''
+  title: TestRail Business Capability Map
   type: CapabilityMap
   url: capabilities/testrail-capability-edges.yml
 - group: agent
@@ -203,7 +222,7 @@ description: TestRail is a web-based test case management and QA platform (origi
 finops:
 - has_sources: true
   method: generated
-  name: Testrail Finops
+  name: TestRail Finops
   primary_unit: ''
   service_category: Software and Development Tools
   slug: testrail-finops
@@ -214,21 +233,21 @@ modified: '2026-10-06'
 name: TestRail
 nav: Providers
 network: true
-overview: 'TestRail publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cases API, Configurations API, Milestones API, and 8 more. Tagged areas include Test Runs, Test Management, QA, Test Cases, and Test Results.
+overview: 'TestRail publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Cases API, Configurations API, Milestones API, and 8 more. Tagged areas include Test Runs, Test Management, QA, Test Cases, and Test Results.
 
 
   The TestRail catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TestRail''s developer surface includes engineering blog, authentication, documentation, pricing, and 8 more developer resources.'
+  TestRail''s developer surface includes engineering blog, authentication, documentation, pricing, and 9 more developer resources.'
 plans:
-- name: Testrail Plans Pricing
+- name: TestRail Plans Pricing
   plan_count: 4
   slug: testrail-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 4
-  name: Testrail Rate Limits
+  name: TestRail Rate Limits
   slug: testrail-rate-limits
 rules:
 - authorship: generated
@@ -245,9 +264,26 @@ rules:
   slug: testrail-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.84
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -255,13 +291,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 48.0
-    developer_ergonomics: 32.1
+    contract_quality: 52.2
+    developer_ergonomics: 31.4
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 29.3
+    operational_transparency: 7.1
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     contracts:
@@ -274,9 +310,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -284,9 +320,13 @@ score:
 screenshot: https://apis.io/screenshots/testrail/testrail-2026-09-02T163239.png
 security:
 - kind: authentication
-  name: Testrail Authentication
+  name: TestRail Authentication
   slug: testrail-authentication
   summary_line: http · 1 scheme
+- kind: domain-security
+  name: TestRail Domain Security
+  slug: testrail-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: testrail
 tags:
 - Test Runs

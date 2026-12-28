@@ -21,37 +21,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 216
+- acting_count: 233
   human_in_the_loop: 1
   name: Mailchimp Agentic Access
-  operation_count: 401
+  operation_count: 437
   slug: mailchimp-agentic-access
-  summary_line: 401 operations · 216 acting · 1 human-in-the-loop
+  summary_line: 437 operations · 233 acting · 1 human-in-the-loop
 api_count: 5
 apis:
 - description: An open source, API-first, modular commerce stack built using Node.js, React, and GraphQL. Formerly known as Reaction Commerce, the project has been discontinued but documentation remains available.
@@ -1020,52 +1032,175 @@ apis:
   slug: mailchimp-template-folders-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The authorized-apps API from Mailchimp — 2 operation(s) for authorized-apps.
+  description: The authorized-apps API from Mailchimp, for authorized-apps.
   name: Mailchimp Authorized Apps API
+  phrasing_intents:
+  - id: getAuthorizedApps
+    intent: List apps connected to my account
+    question: Which third-party apps have connected to my Mailchimp account?
+  - id: getAuthorizedAppsId
+    intent: Get details of one connected app
+    question: What permissions does a specific connected app have?
+  phrasing_ops: 2
   slug: mailchimp-authorized-apps-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The batch-webhooks API from Mailchimp — 2 operation(s) for batch-webhooks.
+  description: The batch-webhooks API from Mailchimp, for batch-webhooks.
   name: Mailchimp Batch Webhooks API
+  phrasing_intents:
+  - id: getBatchWebhooks
+    intent: List batch webhooks
+    question: Which webhooks are set up to fire when my batch requests finish?
+  - id: postBatchWebhooks
+    intent: Webhook for batch request completion
+    question: How do I get a webhook when every batch job finishes?
+  - id: deleteBatchWebhookId
+    intent: Delete a batch webhook
+    question: How do I stop a batch webhook from firing?
+  - id: getBatchWebhook
+    intent: Get a batch webhook
+    question: What URL and status does a specific batch webhook have?
+  - id: patchBatchWebhooks
+    intent: Update a batch webhook
+    question: Can I change the URL a batch webhook posts to?
+  phrasing_ops: 5
   slug: mailchimp-batch-webhooks-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The campaign-folders API from Mailchimp — 2 operation(s) for campaign-folders.
+  description: The campaign-folders API from Mailchimp, for campaign-folders.
   name: Mailchimp Campaign Folders API
+  phrasing_intents:
+  - id: getCampaignFolders
+    intent: List folders organizing campaigns
+    question: What folders are my campaigns organized into?
+  - id: postCampaignFolders
+    intent: Create a campaign folder
+    question: How do I create a folder to organize my campaigns?
+  - id: deleteCampaignFoldersId
+    intent: Delete a campaign folder
+    question: How do I delete a campaign folder?
+  - id: getCampaignFoldersId
+    intent: Get a campaign folder
+    question: What campaigns are in a particular folder?
+  - id: patchCampaignFoldersId
+    intent: Rename a campaign folder
+    question: Can I rename an existing campaign folder?
+  phrasing_ops: 5
   slug: mailchimp-campaign-folders-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The connected-sites API from Mailchimp — 3 operation(s) for connected-sites.
+  description: The connected-sites API from Mailchimp, for connected-sites.
   name: Mailchimp Connected Sites API
+  phrasing_intents:
+  - id: getConnectedSites
+    intent: List connected sites
+    question: Which websites have connected sites set up in my account?
+  - id: postConnectedSites
+    intent: Connect a website
+    question: How do I connect a new website to my Mailchimp account?
+  - id: deleteConnectedSitesId
+    intent: Remove a connected site
+    question: How do I disconnect a website from my account?
+  - id: getConnectedSitesId
+    intent: Get a connected site
+    question: How do I check the details of one connected site?
+  - id: postConnectedSitesIdActionsVerifyScriptInstallation
+    intent: Verify a connected site's script
+    question: How do I confirm the connected sites script is installed on a domain?
+  phrasing_ops: 5
   slug: mailchimp-connected-sites-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The search-campaigns API from Mailchimp — 1 operation(s) for search-campaigns.
+  description: The search-campaigns API from Mailchimp, for search-campaigns.
   name: Mailchimp Search Campaigns API
+  phrasing_intents:
+  - id: getSearchCampaigns
+    intent: Search campaigns by keyword
+    question: How do I find campaigns that mention a keyword?
+  phrasing_ops: 1
   slug: mailchimp-search-campaigns-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The search-members API from Mailchimp — 1 operation(s) for search-members.
+  description: The search-members API from Mailchimp, for search-members.
   name: Mailchimp Search Members API
+  phrasing_intents:
+  - id: getSearchMembers
+    intent: Search list members
+    question: How do I find a subscriber by email address?
+  phrasing_ops: 1
   slug: mailchimp-search-members-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The segments API from Mailchimp — 6 operation(s) for segments.
+  description: The Segments API from Mailchimp, for segments.
   name: Mailchimp Segments API
+  phrasing_intents:
+  - id: getSegmentList
+    intent: List segments of an audience
+    question: What advanced segments have I built on my audience?
+  - id: createSegment
+    intent: Create an advanced segment
+    question: How do I build a segment from a segment definition?
+  - id: deleteSegment
+    intent: Delete an advanced segment
+    question: How do I delete an advanced segment I no longer use?
+  - id: getSegment
+    intent: Get a segment's definition
+    question: What conditions make up a segment I created?
+  - id: updateSegment
+    intent: Rename or change a segment's definition
+    question: Can I rename an existing segment?
+  - id: createSegmentSnapshot
+    intent: Start a snapshot of a segment
+    question: How do I capture a segment's members as a snapshot?
+  - id: getSegmentSnapshot
+    intent: Check a segment snapshot's status
+    question: Has my segment snapshot finished yet?
+  - id: getSegmentSnapshotContactIdList
+    intent: List contact IDs in a segment snapshot
+    question: Which contact IDs are in a segment snapshot?
+  phrasing_ops: 9
   slug: mailchimp-segments-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The snapshots API from Mailchimp — 3 operation(s) for snapshots.
+  description: The Snapshots API from Mailchimp, for snapshots.
   name: Mailchimp Snapshots API
+  phrasing_intents:
+  - id: createSegmentSnapshot
+    intent: Start a snapshot of a segment's members
+    question: How do I capture the current members of a segment as a snapshot?
+  - id: getSegmentSnapshot
+    intent: Check a segment snapshot's status
+    question: Has my segment snapshot finished processing?
+  - id: getSegmentSnapshotContactIdList
+    intent: List the contact IDs in a segment snapshot
+    question: Which contact IDs were in a segment snapshot?
+  phrasing_ops: 3
   slug: mailchimp-snapshots-api
 - baseURL: https://api.mailchimp.com
   baseurl_source: declared
-  description: The verified-domains API from Mailchimp — 3 operation(s) for verified-domains.
+  description: The verified-domains API from Mailchimp, for verified-domains.
   name: Mailchimp Verified Domains API
+  phrasing_intents:
+  - id: getVerifiedDomains
+    intent: List verified sending domains
+    question: Which domains have I verified for sending?
+  - id: createVerifiedDomain
+    intent: Add a sending domain
+    question: How do I add a new domain for sending?
+  - id: deleteVerifiedDomain
+    intent: Delete a verified domain
+    question: How do I remove a verified domain?
+  - id: getVerifiedDomain
+    intent: Get a verified domain's details
+    question: What are the details of one verified domain?
+  - id: verifyDomain
+    intent: Verify a sending domain
+    question: How do I verify a domain I added?
+  phrasing_ops: 5
   slug: mailchimp-verified-domains-api
 - baseURL: https://mandrillapp.com/api/1.3
   baseurl_source: declared
-  description: The Allow Lists API from Mailchimp — 3 operation(s) for allow lists.
+  description: The Allow Lists API from Mailchimp, for allow lists.
   name: Mailchimp Allow Lists API
   phrasing_intents:
   - id: postAllowlistsAdd
@@ -1586,7 +1721,7 @@ common:
   url: https://www.mailchimp.com/
 - group: other
   href: https://artifacts.apis.io/mailchimp/capabilities/mailchimp-capability-edges.yml
-  title: ''
+  title: Mailchimp Business Capability Map
   type: CapabilityMap
   url: capabilities/mailchimp-capability-edges.yml
 - group: other
@@ -1606,7 +1741,7 @@ common:
   url: packages/mailchimp-packages.yml
 - group: build
   href: https://artifacts.apis.io/mailchimp/packages/mailchimp-packages.yml
-  title: ''
+  title: Eight official client libraries (4 Marketing, 4 Transactional) plus 2 mobile SDKs
   type: SDKs
   url: packages/mailchimp-packages.yml
 - group: agent
@@ -1685,103 +1820,111 @@ common:
   url: https://www.postman.com/kinlaneapi/mailchimp/overview
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-add-member-note-workflow.yml
-  title: ''
+  title: Mailchimp Add Member and Attach a Note
   type: Arazzo
   url: arazzo/mailchimp-add-member-note-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-add-member-tag-workflow.yml
-  title: ''
+  title: Mailchimp Add Member and Tag
   type: Arazzo
   url: arazzo/mailchimp-add-member-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-checklist-then-send-campaign-workflow.yml
-  title: ''
+  title: Mailchimp Pre-Send Checklist then Send Campaign
   type: Arazzo
   url: arazzo/mailchimp-checklist-then-send-campaign-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-create-audience-add-member-workflow.yml
-  title: ''
+  title: Mailchimp Create Audience and Add First Member
   type: Arazzo
   url: arazzo/mailchimp-create-audience-add-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-create-campaign-content-test-workflow.yml
-  title: ''
+  title: Mailchimp Create Campaign, Set Content, and Send Test
   type: Arazzo
   url: arazzo/mailchimp-create-campaign-content-test-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-create-campaign-set-content-schedule-workflow.yml
-  title: ''
+  title: Mailchimp Create Campaign, Set Content, and Schedule
   type: Arazzo
   url: arazzo/mailchimp-create-campaign-set-content-schedule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-create-campaign-set-content-send-workflow.yml
-  title: ''
+  title: Mailchimp Create Campaign, Set Content, and Send
   type: Arazzo
   url: arazzo/mailchimp-create-campaign-set-content-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-create-merge-field-add-member-workflow.yml
-  title: ''
+  title: Mailchimp Create Merge Field and Add Member
   type: Arazzo
   url: arazzo/mailchimp-create-merge-field-add-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-create-static-segment-add-members-workflow.yml
-  title: ''
+  title: Mailchimp Create Static Segment and Add Members
   type: Arazzo
   url: arazzo/mailchimp-create-static-segment-add-members-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-create-template-campaign-send-workflow.yml
-  title: ''
+  title: Mailchimp Create Template, Build Campaign, and Send
   type: Arazzo
   url: arazzo/mailchimp-create-template-campaign-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-find-and-pause-automation-workflow.yml
-  title: ''
+  title: Mailchimp Find and Pause an Automation
   type: Arazzo
   url: arazzo/mailchimp-find-and-pause-automation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-find-and-start-automation-workflow.yml
-  title: ''
+  title: Mailchimp Find and Start an Automation
   type: Arazzo
   url: arazzo/mailchimp-find-and-start-automation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-find-campaign-pull-report-workflow.yml
-  title: ''
+  title: Mailchimp Find Campaign and Pull Its Report
   type: Arazzo
   url: arazzo/mailchimp-find-campaign-pull-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-find-member-mark-vip-tag-workflow.yml
-  title: ''
+  title: Mailchimp Find Member, Mark VIP, and Tag
   type: Arazzo
   url: arazzo/mailchimp-find-member-mark-vip-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-onboard-member-to-segment-workflow.yml
-  title: ''
+  title: Mailchimp Onboard Member into a Static Segment
   type: Arazzo
   url: arazzo/mailchimp-onboard-member-to-segment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-put-member-tag-workflow.yml
-  title: ''
+  title: Mailchimp Add-or-Update Member and Tag
   type: Arazzo
   url: arazzo/mailchimp-put-member-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-replicate-campaign-test-workflow.yml
-  title: ''
+  title: Mailchimp Replicate Campaign and Send Test
   type: Arazzo
   url: arazzo/mailchimp-replicate-campaign-test-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-sync-static-segment-members-workflow.yml
-  title: ''
+  title: Mailchimp Sync Static Segment Members
   type: Arazzo
   url: arazzo/mailchimp-sync-static-segment-members-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mailchimp/arazzo/mailchimp-upsert-member-workflow.yml
-  title: ''
+  title: Mailchimp Upsert Audience Member
   type: Arazzo
   url: arazzo/mailchimp-upsert-member-workflow.yml
 - group: company
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/intuitmailchimp
+- group: other
+  title: ''
+  type: UseCases
+  url: https://mailchimp.com/solutions/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://mailchimp.com/integrations/
 - group: other
   title: ''
   type: Resources
@@ -1863,29 +2006,24 @@ common:
   type: GettingStarted
   url: https://mailchimp.com/developer/marketing/guides/quick-start/
 - group: build
-  title: ''
+  title: Mailchimp client library codegen (canonical home of both API specifications)
   type: SourceCode
   url: https://github.com/mailchimp/mailchimp-client-lib-codegen
-- group: design
-  href: https://artifacts.apis.io/mailchimp/vocabulary/mailchimp-vocabulary.yml
-  title: ''
-  type: Vocabulary
-  url: vocabulary/mailchimp-vocabulary.yml
 - group: docs
   href: https://artifacts.apis.io/mailchimp/asyncapi/mailchimp-marketing-webhooks-asyncapi.yml
-  title: ''
+  title: Mailchimp Marketing audience webhooks (AsyncAPI 2.6.0)
   type: AsyncAPI
   url: asyncapi/mailchimp-marketing-webhooks-asyncapi.yml
 - group: design
-  title: ''
+  title: Audience webhooks — six event types, HMAC-signed deliveries
   type: Webhooks
   url: https://mailchimp.com/developer/marketing/guides/sync-audience-data-webhooks/
 - group: auth
-  title: ''
+  title: Responsible disclosure program
   type: Security
   url: https://mailchimp.com/about/security/#Responsible_Disclosure
 - group: auth
-  title: ''
+  title: SOC 2, ISO 27001, EU-U.S. Data Privacy Framework, GDPR, VPAT
   type: Compliance
   url: https://mailchimp.com/about/security/
 - group: auth
@@ -1894,12 +2032,12 @@ common:
   type: TrustCenter
   url: security/mailchimp-trust-center.yml
 - group: operate
-  title: ''
+  title: API versions and shut-off notice statement
   type: Deprecation
   url: https://mailchimp.com/developer/marketing/docs/fundamentals/#api-versions
 - group: agent
   href: https://artifacts.apis.io/mailchimp/skills/_index.yml
-  title: ''
+  title: Six packaged Mailchimp agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: build
@@ -1917,6 +2055,26 @@ common:
   title: ''
   type: Plans
   url: plans/mailchimp-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailchimp/terms/mailchimp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailchimp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailchimp/compliance/mailchimp-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mailchimp-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mailchimp/eligibility/mailchimp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mailchimp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailchimp/data-license/mailchimp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mailchimp-data-license.yml
 created: '2023-11-23'
 description: 'Mailchimp is an Intuit company providing a marketing automation platform and email marketing service for managing mailing lists, creating email marketing campaigns, and automating marketing workflows. It exposes two distinct developer surfaces: the Marketing API (v3, REST, 298 operations at https://<dc>.api.mailchimp.com/3.0) covering audiences, members, tags, segments, campaigns, content, automations, customer journeys, reports, e-commerce stores and orders, file manager, templates, landing pages, batch operations and webhooks; and Mailchimp Transactional, formerly Mandrill (99 RPC-style POST methods at https://mandrillapp.com/api/1.0), for one-to-one transactional email and SMS, inbound processing, dedicated IP management and subaccounts. Authentication is an API key or OAuth 2 for the Marketing API and a body-parameter API key for Transactional. Mailchimp runs a hosted MCP server for the Transactional API, publishes eight official client libraries and two mobile SDKs, and
   delivers audience events as HMAC-signed webhooks.'
@@ -2460,13 +2618,13 @@ modified: '2026-08-13'
 name: Mailchimp
 nav: Providers
 network: true
-overview: 'Mailchimp publishes 54 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automations API, Batches API, Campaigns API, and 51 more. Tagged areas include Campaigns, Email Marketing, Marketing Automation, Newsletters, and Transactional Email.
+overview: 'Mailchimp publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Automations API, Batches API, Campaigns API, and 51 more. Tagged areas include Campaigns, Email Marketing, Marketing Automation, Newsletters, and Transactional Email.
 
 
   The Mailchimp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Mailchimp''s developer surface includes pricing, changelog, sandbox, authentication, developer portal, engineering blog, support, and 78 more developer resources.'
+  Mailchimp''s developer surface includes pricing, changelog, sandbox, authentication, developer portal, engineering blog, support, and 83 more developer resources.'
 plans:
 - name: Mailchimp Plans Pricing
   plan_count: 4
@@ -2474,7 +2632,7 @@ plans:
 - name: Mailchimp Price Estimates
   plan_count: 0
   slug: mailchimp-price-estimates
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 4
   name: Mailchimp Rate Limits
@@ -2517,35 +2675,58 @@ rules:
   slug: mailchimp-spectral-rules
 score:
   band: exemplar
-  composite: 78.3
+  composite: 78.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 20.4
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 75.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.72
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 48
     catalog_earned: 87.5
     catalog_earned_first_party: 24.0
     catalog_gap: 27.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 94.7
+    access_clarity: 93.6
     contract_governance: 24.2
-    contract_quality: 65.5
-    developer_ergonomics: 83.9
-    discoverability: 80.8
-    operational_transparency: 94.7
+    contract_quality: 68.3
+    developer_ergonomics: 82.0
+    discoverability: 91.7
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 78.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 83.0
+      callable: 69.8
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 43.4
       total: 53
     mcp: first-party
     skills: derived
@@ -2554,9 +2735,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2583,16 +2764,22 @@ skill_count: 6
 skills:
 - name: mailchimp-bulk-sync-with-batches
   slug: mailchimp-bulk-sync-with-batches
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-bulk-sync-with-batches.md
 - name: mailchimp-create-and-send-campaign
   slug: mailchimp-create-and-send-campaign
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-create-and-send-campaign.md
 - name: mailchimp-pull-campaign-report
   slug: mailchimp-pull-campaign-report
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-pull-campaign-report.md
 - name: mailchimp-send-transactional-message
   slug: mailchimp-send-transactional-message
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-send-transactional-message.md
 - name: mailchimp-sync-audience-with-webhooks
   slug: mailchimp-sync-audience-with-webhooks
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-sync-audience-with-webhooks.md
 - name: mailchimp-upsert-audience-member
   slug: mailchimp-upsert-audience-member
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-upsert-audience-member.md
 slug: mailchimp
 tags:
 - Campaigns

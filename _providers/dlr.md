@@ -11,37 +11,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dlr Agentic Access
+  name: DLR Agentic Access
   operation_count: 13
   slug: dlr-agentic-access
   summary_line: 13 operations
@@ -70,6 +82,7 @@ apis:
   slug: eoweb-geoportal-api
 - baseURL: https://geoservice.dlr.de/eoc/ogc/stac/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: essential characteristics of this API
   name: DLR Capabilities API
   slug: dlr-capabilities-api
@@ -186,7 +199,7 @@ modified: '2026-06-13'
 name: DLR
 nav: Providers
 network: true
-overview: 'DLR publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capabilities API, Data API, STAC API, and 7 more. Tagged areas include Earth Observation, Remote Sensing, Satellite Data, Geospatial, and Aerospace.
+overview: 'DLR publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Capabilities API, Data API, STAC API, and 7 more. Tagged areas include Earth Observation, Remote Sensing, Satellite Data, Geospatial, and Aerospace.
 
 
   The DLR catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -197,7 +210,7 @@ plans:
 - name: Plans
   plan_count: 5
   slug: plans
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -216,7 +229,18 @@ rules:
   slug: dlr-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.7
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 13.3
+      score: 22.8
+      weight: 0.15
+    base: 35.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.48
   coverage:
     artifact_dirs: 16
     catalog_earned: 54.3
@@ -226,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 55.9
-    developer_ergonomics: 19.0
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 34.7
+    contract_quality: 63.5
+    developer_ergonomics: 18.6
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     contracts:
@@ -245,9 +269,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -256,11 +280,11 @@ score:
 screenshot: https://apis.io/screenshots/dlr/dlr-2026-06-20T180058.png
 security:
 - kind: domain-security
-  name: Dlr Domain Security
+  name: DLR Domain Security
   slug: dlr-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dlr Vulnerability Disclosure
+  name: DLR Vulnerability Disclosure
   slug: dlr-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: dlr

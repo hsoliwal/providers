@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
-  name: Tryrook Io Agentic Access
+  name: ROOK Agentic Access
   operation_count: 6
   slug: tryrook-io-agentic-access
   summary_line: 6 operations · 5 acting · 1 human-in-the-loop
@@ -52,26 +64,54 @@ apis:
   baseurl_source: declared
   description: The Client Uuid API from ROOK — 1 operation(s) for client uuid.
   name: ROOK Client Uuid API
+  phrasing_intents:
+  - id: post_client_uuid_ROOK_CLIENT_UUID_user_id_USER_ID
+    intent: Link a user to a client UUID
+    question: How do I associate a user with a client UUID?
+  phrasing_ops: 1
   slug: tryrook-io-client-uuid-api
 - baseURL: https://api.rook-connect.com
   baseurl_source: declared
   description: The Extraction App API from ROOK — 1 operation(s) for extraction app.
   name: ROOK Extraction App API
+  phrasing_intents:
+  - id: post_api_v1_extraction_app_binding
+    intent: Bind an extraction app to a user
+    question: How do I bind an extraction app to a user?
+  phrasing_ops: 1
   slug: tryrook-io-extraction-app-api
 - baseURL: https://api.rook-connect.com
   baseurl_source: declared
   description: The User Id API from ROOK — 2 operation(s) for user id.
   name: ROOK User Id API
+  phrasing_intents:
+  - id: get_api_v1_user_id_userId_data_source_dataSource_authorizer
+    intent: Check a user's authorization for a data source
+    question: Has a user authorized my app to access their data from a given data source?
+  - id: post_api_v1_user_id_userId_data_sources_revoke_auth
+    intent: Revoke a user's authorization
+    question: How do I revoke a user's authorization to my app?
+  phrasing_ops: 2
   slug: tryrook-io-user-id-api
 - baseURL: https://api.rook-connect.com
   baseurl_source: declared
   description: The User Profile API from ROOK — 1 operation(s) for user profile.
   name: ROOK User Profile API
+  phrasing_intents:
+  - id: post_api_v2_user_profile
+    intent: Create a user profile
+    question: How do I create a profile for a new user?
+  phrasing_ops: 1
   slug: tryrook-io-user-profile-api
 - baseURL: https://api.rook-connect.com
   baseurl_source: declared
   description: The Webhooks API from ROOK — 1 operation(s) for webhooks.
   name: ROOK Webhooks API
+  phrasing_intents:
+  - id: post_webhooks_rook
+    intent: Send a webhook to ROOK
+    question: How do I send a webhook to ROOK?
+  phrasing_ops: 1
   slug: tryrook-io-webhooks-api
 artifact_total: 19
 common:
@@ -218,6 +258,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://tryrook.io/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/tryrook-io/terms/tryrook-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tryrook-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tryrook-io/privacy/tryrook-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tryrook-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tryrook-io/compliance/tryrook-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tryrook-io-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tryrook-io/eligibility/tryrook-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tryrook-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tryrook-io/ai-preferences/tryrook-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tryrook-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tryrook-io/data-license/tryrook-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tryrook-io-data-license.yml
 coverage:
   checked: '2026-10-14'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on the documented API reference page.
@@ -231,7 +301,7 @@ description: ROOK provides a unified Health Data API that aggregates data from w
 finops:
 - has_sources: true
   method: derived
-  name: Tryrook Io Finops
+  name: ROOK Finops
   primary_unit: seat
   service_category: ''
   slug: tryrook-io-finops
@@ -269,15 +339,15 @@ overview: 'ROOK is listed with 5 APIs on the [APIs.io](https://apis.io/) network
   The ROOK catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ROOK''s developer surface includes getting-started guide, changelog, authentication, documentation, support, engineering blog, pricing, and 24 more developer resources.'
+  ROOK''s developer surface includes getting-started guide, changelog, authentication, documentation, support, engineering blog, pricing, and 30 more developer resources.'
 plans:
-- name: Tryrook Io Plans Pricing
+- name: ROOK Plans Pricing
   plan_count: 4
   slug: tryrook-io-plans-pricing
-- name: Tryrook Io Price Estimates
+- name: ROOK Price Estimates
   plan_count: 0
   slug: tryrook-io-price-estimates
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -293,23 +363,40 @@ rules:
   slug: tryrook-io-rules
 score:
   band: developing
-  composite: 41.7
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.47
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 39
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 35.7
-    discoverability: 69.6
-    operational_transparency: 36.8
-  previous_composite: 48.7
+    contract_quality: 29.3
+    developer_ergonomics: 39.5
+    discoverability: 80.4
+    operational_transparency: 42.9
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,25 +411,25 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/tryrook-io/tryrook-io-2026-11-03T145157.png
 security:
 - kind: authentication
-  name: Tryrook Io Authentication
+  name: ROOK Authentication
   slug: tryrook-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Tryrook Io Domain Security
+  name: ROOK Domain Security
   slug: tryrook-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Tryrook Io Trust Center
+  name: ROOK Trust Center
   slug: tryrook-io-trust-center
   summary_line: HIPAA, GDPR
 slug: tryrook-io

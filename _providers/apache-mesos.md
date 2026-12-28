@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -81,7 +93,7 @@ common:
   url: finops/apache-mesos-finops.yml
 - group: other
   href: https://artifacts.apis.io/apache-mesos/capabilities/apache-mesos-capability-edges.yml
-  title: ''
+  title: Apache Mesos Business Capability Map
   type: CapabilityMap
   url: capabilities/apache-mesos-capability-edges.yml
 - group: company
@@ -97,7 +109,7 @@ common:
   type: ContributionGuide
   url: https://github.com/apache/mesos/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/mesos/blob/master/LICENSE
 - group: agent
@@ -139,6 +151,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.apache.org/licenses/LICENSE-2.0
+- group: commercial
+  href: https://artifacts.apis.io/apache-mesos/terms/apache-mesos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-mesos-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-mesos/data-license/apache-mesos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-mesos-data-license.yml
 created: '2026-03-16'
 description: Apache Mesos is a retired cluster manager (now in the Apache Attic) that provided efficient resource isolation and sharing across distributed applications or frameworks. It abstracted CPU, memory, storage, and other compute resources from machines, enabling fault-tolerant and elastic distributed systems. Mesos exposed comprehensive HTTP APIs for schedulers, operators, executors, and agents.
 features:
@@ -191,7 +213,7 @@ overview: 'Apache Mesos is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The Apache Mesos catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Apache Mesos'' developer surface includes developer portal, documentation, engineering blog, and 14 more developer resources.'
+  Apache Mesos'' developer surface includes developer portal, documentation, engineering blog, and 16 more developer resources.'
 plans:
 - name: Apache Mesos Plans Pricing
   plan_count: 3
@@ -216,9 +238,31 @@ rules:
   slug: apache-mesos-rules
 score:
   band: thin
-  composite: 28.6
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.63
+      facet: regulatory
+      mean: 15.1
+      score: 19.3
+      weight: 0.15
+    - against: base
+      contribution: 0.93
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.59
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -226,16 +270,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 39.8
-    developer_ergonomics: 21.4
+    contract_quality: 48.7
+    developer_ergonomics: 20.9
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 28.6
+  previous_composite: 31.6
   provenance:
     agentic_access: derived
     contracts:
@@ -248,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -18,30 +18,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.0
-  scored_at: '2026-11-06'
+  score: 58.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 160
   human_in_the_loop: 0
@@ -1570,7 +1582,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/close/capabilities/close-capability-edges.yml
-  title: ''
+  title: Close Business Capability Map
   type: CapabilityMap
   url: capabilities/close-capability-edges.yml
 - group: agent
@@ -1668,6 +1680,10 @@ common:
   title: ''
   type: FinOps
   url: finops/close-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://close.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -1804,6 +1820,45 @@ common:
   title: ''
   type: HelpCenter
   url: https://help.close.com/
+- group: commercial
+  href: https://artifacts.apis.io/close/terms/close-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/close-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/close/privacy/close-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/close-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/close/deprecation/close-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/close-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/close/compliance/close-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/close-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/close/eligibility/close-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/close-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/close/ai-preferences/close-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/close-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/close/data-license/close-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/close-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/closeio/agent-plugin
 created: '2026-05-08'
 description: Close is an inside-sales CRM with calling, email, SMS, and WhatsApp built in. The Close API exposes leads, contacts, opportunities, tasks, activities (calls, emails, SMS, meetings, notes), pipelines, custom objects, sequences, smart views, scheduling, phone numbers, reporting, and webhooks for sales automation.
 features:
@@ -1835,13 +1890,13 @@ modified: '2026-08-13'
 name: Close
 nav: Providers
 network: true
-overview: 'Close publishes 64 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Activities.calls API, Activities.creations API, and 61 more. Tagged areas include CRM, Sales Engagement, Inside Sales, Calling, and SMS.
+overview: 'Close publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 64 APIs, including Activities API, Activities.calls API, Activities.creations API, and 61 more. Tagged areas include CRM, Sales Engagement, Inside Sales, Calling, and SMS.
 
 
   The Close catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Close''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, changelog, and 45 more developer resources.'
+  Close''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, changelog, and 54 more developer resources.'
 plans:
 - name: Close Plans Pricing
   plan_count: 11
@@ -1849,7 +1904,7 @@ plans:
 - name: Close Price Estimates
   plan_count: 0
   slug: close-price-estimates
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 4
   name: Close Rate Limits
@@ -1874,23 +1929,40 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 78.3
+  composite: 76.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 20.4
+      score: 39.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 71.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.67
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 64.8
-    developer_ergonomics: 66.1
+    contract_quality: 66.9
+    developer_ergonomics: 64.5
     discoverability: 75.0
-    operational_transparency: 97.4
-  previous_composite: 76.9
+    operational_transparency: 95.2
+  previous_composite: 76.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1912,9 +1984,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1941,14 +2013,19 @@ skill_count: 5
 skills:
 - name: Page through and bulk-extract Close data without hitting the ceilings
   slug: close-bulk-extract-and-paginate
+  url: https://artifacts.apis.io/close/skills/close-bulk-extract-and-paginate.md
 - name: Connect an agent to the Close MCP server at the right privilege level
   slug: close-connect-the-mcp-server
+  url: https://artifacts.apis.io/close/skills/close-connect-the-mcp-server.md
 - name: Create a Close lead and log the first touch
   slug: close-create-lead-and-log-first-touch
+  url: https://artifacts.apis.io/close/skills/close-create-lead-and-log-first-touch.md
 - name: Open and advance a Close opportunity through a pipeline
   slug: close-manage-opportunity-pipeline
+  url: https://artifacts.apis.io/close/skills/close-manage-opportunity-pipeline.md
 - name: Subscribe to Close webhooks and verify deliveries
   slug: close-subscribe-to-webhooks
+  url: https://artifacts.apis.io/close/skills/close-subscribe-to-webhooks.md
 slug: close
 tags:
 - CRM

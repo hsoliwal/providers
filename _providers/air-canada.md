@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -84,6 +96,30 @@ asyncapis:
   name: Air Canada Ocn Webhooks
   slug: air-canada-ocn-webhooks
 common:
+- group: operate
+  href: https://artifacts.apis.io/air-canada/lifecycle/air-canada-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/air-canada-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/air-canada/hosts/air-canada-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/air-canada-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/air-canada/integrations/air-canada-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/air-canada-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/air-canada/vendors/air-canada-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/air-canada-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.aircanada.com/ca/en/aco/home/about/media/awards.html
 - group: auth
   href: https://artifacts.apis.io/air-canada/security/air-canada-domain-security.yml
   title: ''
@@ -150,11 +186,6 @@ common:
   type: AgenticAccess
   url: agentic-access/air-canada-agentic-access.yml
 - group: build
-  href: https://artifacts.apis.io/air-canada/packages/air-canada-packages.yml
-  title: ''
-  type: Packages
-  url: packages/air-canada-packages.yml
-- group: build
   href: https://artifacts.apis.io/air-canada/examples/_index.yml
   title: ''
   type: Examples
@@ -164,11 +195,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/air-canada/llms/air-canada-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/air-canada-llms.txt
 - group: company
   title: ''
   type: Website
@@ -277,6 +303,34 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/air-canada
+- group: commercial
+  href: https://artifacts.apis.io/air-canada/terms/air-canada-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/air-canada-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/air-canada/eligibility/air-canada-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/air-canada-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/air-canada/ai-preferences/air-canada-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/air-canada-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/air-canada/data-license/air-canada-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/air-canada-data-license.yml
+coverage:
+  checked: '2026-12-06'
+  detail: OpenAPI endpoint returns HTML shell instead of a machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://ndc.aircanada.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-28'
 description: 'Air Canada is Canada''s flag carrier and largest airline, headquartered in Montreal, operating scheduled passenger service under the AC designator along with Air Canada Rouge, Air Canada Express and the Aeroplan loyalty programme. Its home market is Canada, where it forms a duopoly with WestJet. Air Canada sits at the supply end of the travel distribution chain: it is the sole source of its own seat inventory, reached either through the legacy GDS EDIFACT channel (Amadeus, Sabre, Travelport), through certified NDC aggregators, or directly through its own NDC API. Its API posture is unusual for a carrier in that the distribution surface is genuinely well documented in public: the ndc.aircanada.com developer portal publishes complete IATA NDC 17.2 (EDIST) message documentation, request/response element tables, error catalogues, use cases and downloadable sample XML with no login. What is not public is access itself - production credentials require a commercial agreement with
   Air Canada''s distribution team, accredited IATA/ARC codes passed on every request, and passing Air Canada display certification test cases. There is no consumer API (no public flight status, booking or Aeroplan endpoint), no OpenAPI or machine-readable contract, no bulk export operation, and Air Canada publishes that it may revoke NDC programme access at its sole discretion. Public docs, gated access, no exit path.'
@@ -292,13 +346,24 @@ overview: 'Air Canada is listed with 10 APIs on the [APIs.io](https://apis.io/) 
   The Air Canada catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Air Canada''s developer surface includes authentication, sandbox, changelog, code examples, documentation, API reference, getting-started guide, and 37 more developer resources.'
+  Air Canada''s developer surface includes authentication, sandbox, changelog, code examples, documentation, API reference, getting-started guide, and 44 more developer resources.'
 random_paper: 1
 score:
   band: thin
-  composite: 32.7
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 33.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.54
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 41.3
     catalog_earned_first_party: 0.0
     catalog_gap: 73.8
@@ -306,12 +371,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 45.3
-    developer_ergonomics: 23.2
-    discoverability: 71.4
-    operational_transparency: 10.5
+    developer_ergonomics: 22.7
+    discoverability: 73.2
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -319,24 +384,26 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.7
+  previous_composite: 34.5
   provenance:
     agentic_access: derived
     conformance: first-party
+    mcp: derived
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/air-canada/air-canada-2026-12-08T092418.png
 security:
 - kind: authentication
   name: Air Canada Authentication
@@ -348,12 +415,15 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Cancel an Air Canada NDC order and choose the refund method
+- name: cancel-an-air-canada-ndc-order-and-choose-the-refund-method
   slug: air-canada-cancel-and-refund
-- name: Receive and handle Air Canada OrderChangeNotification (OCN) disruptions
+  url: https://artifacts.apis.io/air-canada/skills/air-canada-cancel-and-refund.md
+- name: receive-and-handle-air-canada-orderchangenotification-ocn-disrup
   slug: air-canada-handle-disruption-notifications
-- name: Shop, price and book an Air Canada flight over NDC
+  url: https://artifacts.apis.io/air-canada/skills/air-canada-handle-disruption-notifications.md
+- name: shop-price-and-book-an-air-canada-flight-over-ndc
   slug: air-canada-shop-and-book
+  url: https://artifacts.apis.io/air-canada/skills/air-canada-shop-and-book.md
 slug: air-canada
 tags:
 - Travel

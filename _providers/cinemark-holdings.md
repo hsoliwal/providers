@@ -12,36 +12,95 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
-api_count: 0
-artifact_total: 4
+  score: 19.3
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: Cinemark Holdings API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-08); not the provider's own document.
+  name: Cinemark Holdings API
+  slug: cinemark-holdings-api
+artifact_total: 11
 common:
+- group: design
+  href: https://artifacts.apis.io/cinemark-holdings/rules/cinemark-holdings-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cinemark-holdings-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cinemark-holdings/json-ld/cinemark-holdings-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cinemark-holdings-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cinemark-holdings/vocabulary/cinemark-holdings-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cinemark-holdings-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cinemark-holdings/data-model/cinemark-holdings-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cinemark-holdings-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cinemark-holdings/conformance/cinemark-holdings-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cinemark-holdings-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cinemark-holdings/hosts/cinemark-holdings-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cinemark-holdings-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cinemark-holdings/vendors/cinemark-holdings-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cinemark-holdings-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.home.google.com/matter/checklist
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.google.com/
 - group: auth
   href: https://artifacts.apis.io/cinemark-holdings/security/cinemark-holdings-domain-security.yml
   title: ''
@@ -103,16 +162,6 @@ common:
   title: ''
   type: HelpCenter
   url: https://www.cinemark.com/faq
-- group: build
-  href: https://artifacts.apis.io/cinemark-holdings/packages/cinemark-holdings-packages.yml
-  title: ''
-  type: Packages
-  url: packages/cinemark-holdings-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/cinemark-holdings/llms/cinemark-holdings-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/cinemark-holdings-llms.txt
 - group: auth
   href: https://artifacts.apis.io/cinemark-holdings/authentication/cinemark-holdings-authentication.yml
   title: ''
@@ -128,6 +177,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/cinemark-holdings-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/cinemark-holdings/terms/cinemark-holdings-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cinemark-holdings-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cinemark-holdings/privacy/cinemark-holdings-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cinemark-holdings-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cinemark-holdings/eligibility/cinemark-holdings-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cinemark-holdings-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cinemark-holdings/ai-preferences/cinemark-holdings-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cinemark-holdings-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cinemark-holdings/data-license/cinemark-holdings-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cinemark-holdings-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: Cinemark's only developer surface is its Brazilian subsidiary's Sensedia portal at developers.cinemark.com.br, whose API list and interactive API Browser are served only to registered accounts — an anonymous GET of /api-portal/apis returns HTTP 403 "Acesso negado" — while the pages it does serve publicly are unmodified vendor template (Lorem ipsum terms and FAQ, Tumblr's OAuth endpoints on the auth page, Evernote's SDK copy), and the api.cinemark.com host returns HTTP 502 on every path.
@@ -145,15 +219,36 @@ coverage:
 created: '2026-03-23'
 description: 'Cinemark Holdings, Inc. (NYSE: CNK) is one of the largest motion picture exhibitors in the world, operating theatres across the United States and fifteen Latin American countries under the Cinemark, Century, Tinseltown, Rave and CineArts brands. Cinemark publishes no general-purpose public API and no machine-readable contract of any kind: as of September 2026 there is no OpenAPI, GraphQL SDL, AsyncAPI, agent card, MCP server or .well-known document on any Cinemark-controlled host. Its Brazilian subsidiary does operate a branded Sensedia developer portal at developers.cinemark.com.br, but the API list and interactive API Browser are gated behind developer registration and most of the portal''s public pages remain unmodified vendor template content. Showtime, ticketing and loyalty integrations are delivered through partner agreements and third-party aggregators such as Fandango, Atom Tickets and Movio.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cinemark-holdings.png
+json_schemas:
+- name: GetUserinfoResponse
+  property_count: 6
+  slug: cinemark-holdings-get-userinfo-response
+- name: PostFulfillmentResponse
+  property_count: 9
+  slug: cinemark-holdings-post-fulfillment-response
+- name: PostTokenResponse
+  property_count: 1
+  slug: cinemark-holdings-post-token-response
+- name: PostV1BetaModelsGemini35FlashGeneratecontentRequest
+  property_count: 1
+  slug: cinemark-holdings-post-v1-beta-models-gemini35-flash-generatecontent-request
+jsonld:
+- class_count: 4
+  name: Cinemark Holdings Context
+  property_count: 16
+  slug: cinemark-holdings-context
 layout: provider
 modified: '2026-09-05'
 name: Cinemark Holdings
 nav: Providers
 network: true
-overview: 'Cinemark Holdings is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Cinema, Entertainment, Loyalty, Movie Theaters, and Ticketing.
+overview: 'Cinemark Holdings is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cinema, Entertainment, Loyalty, Movie Theaters, and Ticketing.
 
 
-  Cinemark Holdings'' developer surface includes support, signup flow, authentication, and 17 more developer resources.'
+  The Cinemark Holdings catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Cinemark Holdings'' developer surface includes getting-started guide, documentation, support, signup flow, authentication, and 27 more developer resources.'
 plans:
 - name: Cinemark Holdings Plans Pricing
   plan_count: 0
@@ -174,38 +269,70 @@ press:
 - date: ''
   title: Cinemark Announces Greater Movie Theater Accessibility
   url: https://afb.org/blog/entry/cinemark-announces-greater-movie-theater-accessibility
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Cinemark Holdings Rate Limits
   slug: cinemark-holdings-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 79
+  extends:
+  - spectral:oas
+  name: Cinemark Holdings API Rules
+  rule_count: 38
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 1
+    warn: 1
+  slug: cinemark-holdings-rules
 score:
-  band: emerging
-  composite: 18.3
+  band: thin
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 33.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.75
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 27.0
+    artifact_dirs: 31
+    catalog_earned: 54.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 26.2
-    discoverability: 55.4
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 24.6
+    developer_ergonomics: 46.5
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 18.3
+  previous_composite: 33.7
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

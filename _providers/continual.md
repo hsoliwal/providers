@@ -14,30 +14,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 4.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -92,6 +104,10 @@ common:
   title: ''
   type: DomainSecurity
   url: security/continual-domain-security.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/continual-ai/company-os
 created: '2026-07-17'
 description: 'Continual was an operational-AI / MLOps platform for the modern data stack, founded by Tristan Zajonc (previously Sense, acquired by Cloudera) and Tyler Kohn (co-founder of RichRelevance). It let data and analytics teams declaratively build, deploy, and continuously maintain production predictive models directly inside cloud data warehouses — Snowflake, Databricks, and BigQuery — using SQL and dbt as the primary interface rather than bespoke ML pipelines. The company raised a seed round led by Amplify Partners and a $14.5M Series A in 2022. The product is now dormant: continual.ai is a parked single-page shell, the documentation host redirects to the homepage, and the last release of the first-party Python CLI + SDK on PyPI was in March 2023. This profile captures the verifiable public artifacts that remain — the PyPI package, the GitHub organization, and a live domain-security posture.'
 image: https://continual.ai/favicon.svg
@@ -103,7 +119,7 @@ network: true
 overview: 'Continual is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Machine Learning, MLOps, and Artificial Intelligence.
 
 
-  Continual''s developer surface includes pricing, CLI, and 9 more developer resources.'
+  Continual''s developer surface includes pricing, CLI, and 10 more developer resources.'
 plans:
 - name: Continual Plans Pricing
   plan_count: 3
@@ -111,7 +127,18 @@ plans:
 random_paper: 13
 score:
   band: emerging
-  composite: 14.7
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.65
+      facet: regulatory
+      mean: 15.1
+      score: 4.1
+      weight: 0.15
+    base: 17.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.83
   coverage:
     artifact_dirs: 9
     catalog_earned: 39.0
@@ -119,23 +146,24 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 22.6
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 15.7
+    operational_transparency: 4.8
+  previous_composite: 15.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

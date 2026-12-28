@@ -1,19 +1,16 @@
 ---
 access_model:
   confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Paid (free trial) · Open access
-  onboarding: open
+  label: Paid (free trial)
+  onboarding: unknown
   pricing: paid
-  public: true
+  public: false
   source:
   - plans
   - security
   - '{''url'': ''https://roadmunk.com'', ''status'': 308, ''note'': ''declared website redirects to https://www.tempo.io/products/roadmaps — a different registrable domain (roadmunk.com -> tempo.io), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: true
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -22,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Roadmunk (Strategic Roadmaps) GraphQL API provides programmatic access to roadmaps, items, milestones, key dates, portfolios, feedback, ideas, customers, contacts, accounts, and user management. T
@@ -131,7 +140,7 @@ mcp_servers:
 - description: Remote MCP server at api.tempo.io over HTTP.
   name: Roadmunk MCP Server
   slug: roadmunk
-modified: 2026-06-13
+modified: '2026-06-13'
 name: Roadmunk
 nav: Providers
 network: true
@@ -146,14 +155,25 @@ plans:
 - name: Roadmunk Plans Pricing
   plan_count: 4
   slug: roadmunk-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Roadmunk Rate Limits
   slug: roadmunk-rate-limits
 score:
   band: thin
-  composite: 29.7
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.54
+      facet: regulatory
+      mean: 15.1
+      score: 11.5
+      weight: 0.15
+    base: 29.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.39
   coverage:
     artifact_dirs: 11
     catalog_earned: 53.0
@@ -163,13 +183,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 0.0
-    contract_quality: 46.8
-    developer_ergonomics: 11.9
+    contract_quality: 53.7
+    developer_ergonomics: 11.6
     discoverability: 68.3
-    operational_transparency: 26.3
-  previous_composite: 29.7
+    operational_transparency: 23.8
+  previous_composite: 29.4
   provenance:
     mcp: first-party
   regulatory:
@@ -177,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

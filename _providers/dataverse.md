@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-26'
 api_count: 27
 apis:
 - description: API endpoint discovered via preflight probes.
@@ -209,7 +221,7 @@ overview: 'Dataverse is listed with 27 APIs on the [APIs.io](https://apis.io/) n
 
 
   The Dataverse catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 23
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -225,9 +237,26 @@ rules:
   slug: dataverse-rules
 score:
   band: emerging
-  composite: 13.9
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 18.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.43
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.5
     catalog_earned_first_party: 0.0
     catalog_gap: 87.5
@@ -237,11 +266,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 35.3
-    developer_ergonomics: 7.1
+    contract_quality: 43.7
+    developer_ergonomics: 7.0
     discoverability: 41.1
     operational_transparency: 0.0
-  previous_composite: 13.9
+  previous_composite: 15.4
   provenance:
     contracts:
       callable: 0.0
@@ -253,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

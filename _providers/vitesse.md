@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -113,14 +125,25 @@ plans:
 - name: Vitesse Plans Pricing
   plan_count: 0
   slug: vitesse-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Vitesse Rate Limits
   slug: vitesse-rate-limits
 score:
   band: minimal
-  composite: 5.1
+  composite: 4.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 6.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.38
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -133,18 +156,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 5.1
+  previous_composite: 4.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

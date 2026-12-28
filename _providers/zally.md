@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -104,7 +116,7 @@ common:
   url: finops/zally-finops.yml
 - group: other
   href: https://artifacts.apis.io/zally/capabilities/zally-capability-edges.yml
-  title: ''
+  title: Zally Business Capability Map
   type: CapabilityMap
   url: capabilities/zally-capability-edges.yml
 - group: auth
@@ -139,53 +151,63 @@ common:
   type: Authentication
   url: authentication/zally-authentication.yml
 - group: company
-  title: ''
+  title: Zally Project Website
   type: Website
   url: https://opensource.zalando.com/zally/
 - group: docs
-  title: ''
+  title: Zally README
   type: Documentation
   url: https://github.com/zalando/zally#readme
 - group: build
-  title: ''
+  title: Zalando Zally Repository
   type: GitHubRepository
   url: https://github.com/zalando/zally
 - group: build
-  title: ''
+  title: Zalando GitHub Organization
   type: GitHubOrganization
   url: https://github.com/zalando
 - group: commercial
-  title: ''
+  title: MIT License
   type: License
   url: https://github.com/zalando/zally/blob/main/LICENSE
 - group: operate
-  title: ''
+  title: GitHub Issues
   type: Issues
   url: https://github.com/zalando/zally/issues
 - group: operate
-  title: ''
+  title: Releases
   type: ChangeLog
   url: https://github.com/zalando/zally/releases
 - group: build
-  title: ''
+  title: Zally CLI
   type: CLI
   url: https://github.com/zalando/zally/tree/main/cli
 - group: build
-  title: ''
+  title: Zally Web UI
   type: SDKs
   url: https://github.com/zalando/zally/tree/main/web-ui
 - group: docs
-  title: ''
+  title: Zalando RESTful API Guidelines
   type: Specification
   url: https://opensource.zalando.com/restful-api-guidelines/
 - group: design
-  title: ''
+  title: Zally Spectral Ruleset
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/zally/refs/heads/main/rules/zally-rules.yml
 - group: design
-  title: ''
+  title: Zally Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/zally/refs/heads/main/vocabulary/zally-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/zally/terms/zally-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zally-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/zally/data-license/zally-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zally-data-license.yml
 created: '2026-03-25'
 description: Zally is an open source API linter from Zalando that validates OpenAPI 2 and 3 specifications against configurable rule sets for API design consistency. It exposes a REST API, command-line interface, and web UI for checking API designs against Zalando's RESTful API Guidelines or custom rule sets.
 examples:
@@ -299,18 +321,18 @@ modified: '2026-05-19'
 name: Zally
 nav: Providers
 network: true
-overview: 'Zally publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Api Violations API, Review Statistics API, and Supported Rules API. Tagged areas include API Design, API Linting, API Quality, Open Source, and OpenAPI.
+overview: 'Zally publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Api Violations API, Review Statistics API, and Supported Rules API. Tagged areas include API Design, API Linting, API Quality, Open Source, and OpenAPI.
 
 
   The Zally catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Zally''s developer surface includes authentication, documentation, changelog, CLI, and 19 more developer resources.'
+  Zally''s developer surface includes authentication, documentation, changelog, CLI, and 21 more developer resources.'
 plans:
 - name: Zally Plans Pricing
   plan_count: 3
   slug: zally-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: Zally Rate Limits
@@ -340,23 +362,40 @@ rules:
   slug: zally-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.44
+      facet: regulatory
+      mean: 15.1
+      score: 18.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.55
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 67.2
+    artifact_dirs: 25
+    catalog_earned: 62.7
     catalog_earned_first_party: 0.0
-    catalog_gap: 47.9
+    catalog_gap: 52.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 23.5
-    contract_quality: 61.6
-    developer_ergonomics: 44.0
+    access_clarity: 12.8
+    contract_governance: 9.8
+    contract_quality: 67.1
+    developer_ergonomics: 45.3
     discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 39.5
+    operational_transparency: 35.7
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     contracts:
@@ -369,9 +408,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

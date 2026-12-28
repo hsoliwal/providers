@@ -16,40 +16,52 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
-  human_in_the_loop: 3
+  human_in_the_loop: 0
   name: Wompi Agentic Access
   operation_count: 11
   slug: wompi-agentic-access
-  summary_line: 11 operations · 6 acting · 3 human-in-the-loop
+  summary_line: 11 operations · 6 acting
 api_count: 1
 apis:
 - description: Server-to-server webhook notifications (HTTP POST) for transaction and payment-source state changes, validated with an asymmetric integrity checksum carried in the X-Event-Checksum header and the even
@@ -59,31 +71,76 @@ apis:
   baseurl_source: declared
   description: Merchant info and presigned acceptance tokens.
   name: Wompi Merchants API
+  phrasing_intents:
+  - id: getMerchant
+    intent: Get a merchant's configuration and acceptance tokens
+    question: Which payment methods does my merchant accept?
+  phrasing_ops: 1
   slug: wompi-merchants-api
 - baseURL: https://production.wompi.co/v1
   baseurl_source: declared
   description: Hosted, shareable payment links.
   name: Wompi Payment Links API
+  phrasing_intents:
+  - id: createPaymentLink
+    intent: Create a shareable payment link
+    question: How do I create a checkout link that customers can pay by card, Nequi or PSE?
+  - id: getPaymentLink
+    intent: Get a payment link
+    question: What is the status of a payment link I created?
+  phrasing_ops: 2
   slug: wompi-payment-links-api
 - baseURL: https://production.wompi.co/v1
   baseurl_source: declared
   description: Reusable payment sources for recurring charges.
   name: Wompi Payment Sources API
+  phrasing_intents:
+  - id: createPaymentSource
+    intent: Save a card or Nequi token as a payment source
+    question: How do I save a customer's card so I can charge it later?
+  phrasing_ops: 1
   slug: wompi-payment-sources-api
 - baseURL: https://production.wompi.co/v1
   baseurl_source: declared
   description: PSE financial institution catalog.
   name: Wompi PSE API
+  phrasing_intents:
+  - id: listPseFinancialInstitutions
+    intent: List banks for PSE online bank debit
+    question: Which Colombian banks can a customer pay through PSE online bank debit?
+  phrasing_ops: 1
   slug: wompi-pse-api
 - baseURL: https://production.wompi.co/v1
   baseurl_source: declared
   description: Tokenize cards and Nequi accounts.
   name: Wompi Tokenization API
+  phrasing_intents:
+  - id: tokenizeCard
+    intent: Tokenize a credit or debit card
+    question: How do I turn a card number into a single-use token?
+  - id: tokenizeNequi
+    intent: Start Nequi enrollment for a phone number
+    question: How do I enroll a Colombian user in Nequi so I can charge them later?
+  - id: getNequiToken
+    intent: Check a Nequi token's approval status
+    question: Has the user approved the Nequi subscription behind a Nequi token?
+  phrasing_ops: 3
   slug: wompi-tokenization-api
 - baseURL: https://production.wompi.co/v1
   baseurl_source: declared
   description: Create and track payment transactions.
   name: Wompi Transactions API
+  phrasing_intents:
+  - id: createTransaction
+    intent: Create a payment transaction
+    question: How do I take a card payment through Wompi?
+  - id: getTransaction
+    intent: Get a transaction's status
+    question: Has a customer's payment been approved yet?
+  - id: voidTransaction
+    intent: Void an approved card transaction
+    question: Can I cancel a card payment that was already approved?
+  phrasing_ops: 3
   slug: wompi-transactions-api
 artifact_total: 32
 asyncapis:
@@ -130,7 +187,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/wompi/capabilities/wompi-capability-edges.yml
-  title: ''
+  title: Wompi Business Capability Map
   type: CapabilityMap
   url: capabilities/wompi-capability-edges.yml
 - group: build
@@ -289,6 +346,11 @@ common:
   title: ''
   type: Postman
   url: collections/wompi.postman_collection.json
+- group: other
+  href: https://artifacts.apis.io/wompi/compliance/wompi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wompi-compliance.yml
 created: '2026-07-17'
 description: Wompi is the payment gateway of Grupo Bancolombia, serving Colombia (COP). Its REST API creates and tracks transactions across local payment methods - CARD, NEQUI (mobile wallet), PSE (online bank debit), and Bancolombia Transfer / Collect - plus card and Nequi tokenization, reusable payment sources, and hosted payment links. Public-key endpoints are browser-safe; private-key endpoints are server-side.
 finops:
@@ -305,18 +367,18 @@ modified: '2026-07-17'
 name: Wompi
 nav: Providers
 network: true
-overview: 'Wompi publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Merchants API, Payment Links API, Payment Sources API, and 4 more. Tagged areas include Payments, Fintech, Colombia, Latin America, and Payment Gateway.
+overview: 'Wompi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Merchants API, Payment Links API, Payment Sources API, and 4 more. Tagged areas include Payments, Fintech, Colombia, Latin America, and Payment Gateway.
 
 
   The Wompi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Wompi''s developer surface includes authentication, documentation, sandbox, API reference, getting-started guide, signup flow, and 28 more developer resources.'
+  Wompi''s developer surface includes authentication, documentation, sandbox, API reference, getting-started guide, signup flow, and 29 more developer resources.'
 plans:
 - name: Wompi Plans Pricing
   plan_count: 2
   slug: wompi-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 1
   name: Wompi Rate Limits
@@ -336,9 +398,26 @@ rules:
   slug: wompi-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.46
+      facet: regulatory
+      mean: 19.5
+      score: 35.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.55
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -346,12 +425,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 55.7
-    developer_ergonomics: 50.6
+    contract_quality: 58.1
+    developer_ergonomics: 49.4
     discoverability: 66.1
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -359,7 +438,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 46.0
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -375,9 +454,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -391,7 +470,7 @@ security:
 - kind: domain-security
   name: Wompi Domain Security
   slug: wompi-domain-security
-  summary_line: HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Wompi Vulnerability Disclosure
   slug: wompi-vulnerability-disclosure
@@ -404,10 +483,13 @@ skill_count: 3
 skills:
 - name: Charge a card end-to-end
   slug: wompi-card-charge
+  url: https://artifacts.apis.io/wompi/skills/wompi-card-charge.md
 - name: Create and track a payment link
   slug: wompi-payment-link
+  url: https://artifacts.apis.io/wompi/skills/wompi-payment-link.md
 - name: Store a payment source and charge it
   slug: wompi-recurring-charge
+  url: https://artifacts.apis.io/wompi/skills/wompi-recurring-charge.md
 slug: wompi
 tags:
 - Payments

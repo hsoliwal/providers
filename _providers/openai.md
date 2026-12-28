@@ -18,37 +18,49 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-11-06'
+  score: 58.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 154
-  human_in_the_loop: 6
-  name: Openai Agentic Access
-  operation_count: 265
+- acting_count: 207
+  human_in_the_loop: 0
+  name: OpenAI Agentic Access
+  operation_count: 376
   slug: openai-agentic-access
-  summary_line: 265 operations · 154 acting · 6 human-in-the-loop
+  summary_line: 376 operations · 207 acting
 api_count: 16
 apis:
 - baseURL: https://api.openai.com
@@ -81,7 +93,7 @@ apis:
   slug: openai-responses-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: The Moderations API can be used to check whether text or images are potentially harmful. It classifies content across several categories including harassment, hate speech, sexual content, self-harm, v
+  description: Given text and/or image inputs, classifies if those inputs are potentially harmful.
   name: OpenAI Moderations API
   phrasing_intents:
   - id: createModeration
@@ -91,7 +103,8 @@ apis:
   slug: openai-moderations-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: The Batch API enables asynchronous processing of requests with 50% cost discount, higher rate limits, and completion within 24 hours. It supports /v1/responses, /v1/chat/completions, /v1/embeddings, /
+  conformant_ops: 0
+  description: Create large batches of API requests to run asynchronously.
   name: OpenAI Batch API
   phrasing_intents:
   - id: createBatch
@@ -110,6 +123,7 @@ apis:
   slug: openai-batch-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Vector stores are collections of processed files that power semantic search for the file_search tool in the Responses and Assistants APIs. When you add a file to a vector store it is automatically chu
   name: OpenAI Vector Stores API
   phrasing_intents:
@@ -141,7 +155,7 @@ apis:
   slug: openai-vector-stores-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: The Uploads API creates an intermediate Upload object that you can add Parts to, enabling large file uploads. Currently an Upload can accept at most 8 GB in total and expires after an hour. Once you c
+  description: Use Uploads to upload large files in multiple parts.
   name: OpenAI Uploads API
   phrasing_intents:
   - id: createUpload
@@ -162,10 +176,37 @@ apis:
   baseurl_source: declared
   description: The Realtime API enables low-latency, bidirectional communication with models that natively support speech-to-speech interactions as well as multimodal inputs (audio, images, and text) and outputs (au
   name: OpenAI Realtime API
+  phrasing_intents:
+  - id: create-realtime-call
+    intent: Start a realtime voice call over WebRTC
+    question: How do I connect a browser to a realtime voice session over WebRTC?
+  - id: accept-realtime-call
+    intent: Accept an incoming SIP call
+    question: When a phone call comes in over SIP, how do I answer it with a realtime model?
+  - id: hangup-realtime-call
+    intent: Hang up an active realtime call
+    question: How do I end a live realtime call from my server?
+  - id: refer-realtime-call
+    intent: Transfer a SIP call to another destination
+    question: Can I transfer a caller from the voice agent to a human's phone line?
+  - id: reject-realtime-call
+    intent: Decline an incoming SIP call
+    question: Can I refuse an incoming phone call instead of answering it?
+  - id: create-realtime-client-secret
+    intent: Create a short-lived realtime client secret
+    question: How can my web or mobile app talk to the realtime model without exposing my API key?
+  - id: create-realtime-session
+    intent: Create an ephemeral realtime session token
+    question: Can I preconfigure voice, instructions and tools when creating a realtime session token?
+  - id: create-realtime-transcription-session
+    intent: Create a realtime transcription session
+    question: How do I set up live speech-to-text streaming from a client app?
+  phrasing_ops: 9
   slug: openai-realtime-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: The Evals API allows you to programmatically configure and run evaluations to test model outputs against your expectations. Evaluations ensure model responses meet style and content criteria you speci
+  conformant_ops: 0
+  description: Manage and run evals in the OpenAI platform.
   name: OpenAI Evals API
   phrasing_intents:
   - id: listEvals
@@ -227,7 +268,7 @@ apis:
   slug: openai-videos-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: The Conversations API allows you to create and manage stateful conversations for use with the Responses API. A conversation object contains an id, a created_at timestamp, and metadata. Because convers
+  description: Manage conversations and conversation items.
   name: OpenAI Conversations API
   phrasing_intents:
   - id: createConversationItems
@@ -258,6 +299,7 @@ apis:
   slug: openai-conversations-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'The Containers API manages sandboxed containers used by Code Interpreter for running Python, data work, file transforms, and iterative debugging. Containers can be created explicitly or auto-managed, '
   name: OpenAI Containers API
   phrasing_intents:
@@ -314,6 +356,7 @@ apis:
   slug: openai-chatkit-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Skills API surfaces OpenAI's Agent Skills — discoverable folders of instructions, scripts, and resources that agents (notably Codex) can use to perform specific tasks. Operations cover creating, r
   name: OpenAI Skills API
   phrasing_intents:
@@ -423,25 +466,6 @@ apis:
   slug: openai-audit-logs-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: Create large batches of API requests to run asynchronously.
-  name: OpenAI Batch API
-  phrasing_intents:
-  - id: createBatch
-    intent: Submit a batch of requests from a file
-    question: How do I run a large file of API requests asynchronously as a batch?
-  - id: listBatches
-    intent: List my organization's batches
-    question: Which batch jobs has my organization submitted?
-  - id: retrieveBatch
-    intent: Check the status of a batch
-    question: Has my batch finished, and where is its output file?
-  - id: cancelBatch
-    intent: Cancel an in-progress batch
-    question: How do I stop a batch that is still running?
-  phrasing_ops: 4
-  slug: openai-batch-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
   description: The Certificates API from OpenAI — 7 operation(s) for certificates.
   name: OpenAI Certificates API
   phrasing_intents:
@@ -473,31 +497,6 @@ apis:
   slug: openai-certificates-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: The Chatkit API from OpenAI — 5 operation(s) for chatkit.
-  name: OpenAI Chatkit API
-  phrasing_intents:
-  - id: CancelChatSessionMethod
-    intent: Cancel an active ChatKit session
-    question: How do I shut down a ChatKit session so its client secret stops working?
-  - id: CreateChatSessionMethod
-    intent: Start a ChatKit session for a user
-    question: How do I create a ChatKit session to embed chat for one of my users?
-  - id: ListThreadItemsMethod
-    intent: List the items in a ChatKit thread
-    question: What messages and items are in a particular ChatKit thread?
-  - id: GetThreadMethod
-    intent: Retrieve a ChatKit thread
-    question: Can I fetch a ChatKit thread by its identifier?
-  - id: DeleteThreadMethod
-    intent: Delete a ChatKit thread and its attachments
-    question: How do I delete a ChatKit conversation along with its stored attachments?
-  - id: ListThreadsMethod
-    intent: List ChatKit threads
-    question: Which ChatKit threads exist for my app?
-  phrasing_ops: 6
-  slug: openai-chatkit-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
   description: Given a prompt, the model will return one or more predicted completions, and can also return the probabilities of alternative tokens at each position.
   name: OpenAI Completions API
   phrasing_intents:
@@ -506,68 +505,6 @@ apis:
     question: How do I get a model to continue a piece of text with the legacy completions endpoint?
   phrasing_ops: 1
   slug: openai-completions-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
-  description: The Containers API from OpenAI — 5 operation(s) for containers.
-  name: OpenAI Containers API
-  phrasing_intents:
-  - id: ListContainers
-    intent: List my code containers
-    question: Which containers do I have running for code execution?
-  - id: CreateContainer
-    intent: Create a container for running code
-    question: How do I spin up a new container for code execution?
-  - id: RetrieveContainer
-    intent: Get a container's details
-    question: What is the status of a particular container?
-  - id: DeleteContainer
-    intent: Delete a container
-    question: How do I shut down and delete a container I'm done with?
-  - id: CreateContainerFile
-    intent: Add a file to a container
-    question: How do I put a file into a container so code can read it?
-  - id: ListContainerFiles
-    intent: List files inside a container
-    question: What files are inside one of my containers?
-  - id: RetrieveContainerFile
-    intent: Get metadata for a file in a container
-    question: What are the path and size of a file inside a container?
-  - id: DeleteContainerFile
-    intent: Delete a file from a container
-    question: How do I remove one file from a container?
-  phrasing_ops: 9
-  slug: openai-containers-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
-  description: Manage conversations and conversation items.
-  name: OpenAI Conversations API
-  phrasing_intents:
-  - id: createConversationItems
-    intent: Add items to a conversation
-    question: Can I append new messages to an existing conversation?
-  - id: listConversationItems
-    intent: List the items in a conversation
-    question: How do I read back everything said in a stored conversation?
-  - id: getConversationItem
-    intent: Retrieve one item from a conversation
-    question: What does a single message in a conversation contain?
-  - id: deleteConversationItem
-    intent: Delete an item from a conversation
-    question: Can I remove one message from a conversation's history?
-  - id: createConversation
-    intent: Create a conversation
-    question: How do I create a persistent conversation to keep state across responses?
-  - id: getConversation
-    intent: Retrieve a conversation
-    question: What metadata is attached to one of my conversations?
-  - id: deleteConversation
-    intent: Delete a conversation
-    question: Does deleting a conversation also delete the items inside it?
-  - id: updateConversation
-    intent: Update a conversation's metadata
-    question: Can I tag a conversation with my own customer or session IDs?
-  phrasing_ops: 8
-  slug: openai-conversations-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
   description: Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
@@ -580,37 +517,7 @@ apis:
   slug: openai-embeddings-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: Manage and run evals in the OpenAI platform.
-  name: OpenAI Evals API
-  phrasing_intents:
-  - id: listEvals
-    intent: List evaluations in a project
-    question: Which evals have I set up in this project?
-  - id: createEval
-    intent: Create an evaluation
-    question: How do I define an eval to test how well a model performs on my data?
-  - id: getEval
-    intent: Retrieve an evaluation
-    question: What testing criteria does one of my evals use?
-  - id: updateEval
-    intent: Rename or retag an evaluation
-    question: Can I rename an evaluation after I've created it?
-  - id: deleteEval
-    intent: Delete an evaluation
-    question: How do I remove an evaluation I no longer need?
-  - id: getEvalRuns
-    intent: List the runs of an evaluation
-    question: What runs have been executed against one of my evals?
-  - id: createEvalRun
-    intent: Start an evaluation run
-    question: How do I kick off a run to test a model against an existing eval?
-  - id: getEvalRun
-    intent: Check an evaluation run
-    question: Has my eval run finished, and what were the results?
-  phrasing_ops: 12
-  slug: openai-evals-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
+  conformant_ops: 1
   description: Files are used to upload documents that can be used with features like Assistants and Fine-tuning.
   name: OpenAI Files API
   phrasing_intents:
@@ -633,6 +540,7 @@ apis:
   slug: openai-files-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Fine Tuning API from OpenAI — 11 operation(s) for fine tuning.
   name: OpenAI Fine Tuning API
   phrasing_intents:
@@ -750,6 +658,7 @@ apis:
   slug: openai-invites-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
+  conformant_ops: 1
   description: List and describe the various models available in the API.
   name: OpenAI Models API
   phrasing_intents:
@@ -764,16 +673,6 @@ apis:
     question: How do I delete a fine-tuned model I no longer need?
   phrasing_ops: 3
   slug: openai-models-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
-  description: Given text and/or image inputs, classifies if those inputs are potentially harmful.
-  name: OpenAI Moderations API
-  phrasing_intents:
-  - id: createModeration
-    intent: Check text or images for harmful content
-    question: How do I check whether a user's message is harmful before showing it?
-  phrasing_ops: 1
-  slug: openai-moderations-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
   description: The Organization API from OpenAI — 2 operation(s) for organization.
@@ -874,65 +773,6 @@ apis:
   slug: openai-projects-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: The Realtime API from OpenAI — 9 operation(s) for realtime.
-  name: OpenAI Realtime API
-  phrasing_intents:
-  - id: create-realtime-call
-    intent: Start a realtime voice call over WebRTC
-    question: How do I connect a browser to a realtime voice session over WebRTC?
-  - id: accept-realtime-call
-    intent: Accept an incoming SIP call
-    question: When a phone call comes in over SIP, how do I answer it with a realtime model?
-  - id: hangup-realtime-call
-    intent: Hang up an active realtime call
-    question: How do I end a live realtime call from my server?
-  - id: refer-realtime-call
-    intent: Transfer a SIP call to another destination
-    question: Can I transfer a caller from the voice agent to a human's phone line?
-  - id: reject-realtime-call
-    intent: Decline an incoming SIP call
-    question: Can I refuse an incoming phone call instead of answering it?
-  - id: create-realtime-client-secret
-    intent: Create a short-lived realtime client secret
-    question: How can my web or mobile app talk to the realtime model without exposing my API key?
-  - id: create-realtime-session
-    intent: Create an ephemeral realtime session token
-    question: Can I preconfigure voice, instructions and tools when creating a realtime session token?
-  - id: create-realtime-transcription-session
-    intent: Create a realtime transcription session
-    question: How do I set up live speech-to-text streaming from a client app?
-  phrasing_ops: 9
-  slug: openai-realtime-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
-  description: The Responses API from OpenAI — 6 operation(s) for responses.
-  name: OpenAI Responses API
-  phrasing_intents:
-  - id: createResponse
-    intent: Generate a model response
-    question: How do I send a prompt to a model and get text or JSON back?
-  - id: getResponse
-    intent: Retrieve a model response
-    question: Can I fetch the output of a response I generated earlier by its ID?
-  - id: deleteResponse
-    intent: Delete a stored model response
-    question: How do I delete a stored response so it's no longer kept?
-  - id: cancelResponse
-    intent: Cancel a background response
-    question: Can I stop a background response that is still generating?
-  - id: listInputItems
-    intent: List the input items of a response
-    question: What inputs were sent to the model to produce a given response?
-  - id: Getinputtokencounts
-    intent: Count input tokens before sending a request
-    question: How many input tokens will my prompt use before I actually run it?
-  - id: Compactconversation
-    intent: Compact a long conversation
-    question: My conversation is getting too long for the context window — how can I shrink it?
-  phrasing_ops: 7
-  slug: openai-responses-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
   description: The Roles API from OpenAI — 4 operation(s) for roles.
   name: OpenAI Roles API
   phrasing_intents:
@@ -964,37 +804,6 @@ apis:
   slug: openai-roles-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: The Skills API from OpenAI — 6 operation(s) for skills.
-  name: OpenAI Skills API
-  phrasing_intents:
-  - id: CreateSkill
-    intent: Create a new skill from files
-    question: How do I upload a brand-new skill for my agents to use?
-  - id: ListSkills
-    intent: List the skills in my project
-    question: Which skills have been uploaded to my current project?
-  - id: DeleteSkill
-    intent: Delete a skill
-    question: How do I remove a skill entirely, all versions included?
-  - id: GetSkill
-    intent: Get a skill's details
-    question: What is the current default version of one of my skills?
-  - id: UpdateSkillDefaultVersion
-    intent: Change which version of a skill is the default
-    question: How do I roll a skill back to an earlier version?
-  - id: GetSkillContent
-    intent: Download a skill's default zip bundle
-    question: Can I download the zip bundle for a skill's current default?
-  - id: CreateSkillVersion
-    intent: Publish a new version of a skill
-    question: How do I upload an updated version of an existing skill?
-  - id: ListSkillVersions
-    intent: List the versions of a skill
-    question: What versions of a skill have been published?
-  phrasing_ops: 11
-  slug: openai-skills-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
   description: The Threads API from OpenAI — 13 operation(s) for threads.
   name: OpenAI Threads API
   phrasing_intents:
@@ -1024,25 +833,6 @@ apis:
     question: How do I post a user message into an existing thread?
   phrasing_ops: 19
   slug: openai-threads-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
-  description: Use Uploads to upload large files in multiple parts.
-  name: OpenAI Uploads API
-  phrasing_intents:
-  - id: createUpload
-    intent: Start a multipart upload for a large file
-    question: How do I upload a file too large for a single request?
-  - id: cancelUpload
-    intent: Cancel a multipart upload
-    question: Can I abandon a large upload partway through?
-  - id: completeUpload
-    intent: Finish a multipart upload into a usable file
-    question: Once all parts are uploaded, how do I turn them into a usable file?
-  - id: addUploadPart
-    intent: Add a chunk to a multipart upload
-    question: How do I send the next chunk of bytes for a large file upload?
-  phrasing_ops: 4
-  slug: openai-uploads-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
   description: The Usage API from OpenAI — 9 operation(s) for usage.
@@ -1111,126 +901,261 @@ apis:
   slug: openai-users-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
-  description: The Vector stores API from OpenAI — 10 operation(s) for vector stores.
-  name: OpenAI Vector stores API
-  phrasing_intents:
-  - id: listVectorStores
-    intent: List my vector stores
-    question: Which vector stores have I created for file search?
-  - id: createVectorStore
-    intent: Create a vector store
-    question: How do I set up a new vector store so my assistant can search my documents?
-  - id: getVectorStore
-    intent: Retrieve a vector store
-    question: How many files are in a vector store and are they done processing?
-  - id: modifyVectorStore
-    intent: Rename or update a vector store
-    question: Can I rename a vector store after creating it?
-  - id: deleteVectorStore
-    intent: Delete a vector store
-    question: How do I get rid of a vector store I'm done with?
-  - id: createVectorStoreFileBatch
-    intent: Add many files to a vector store at once
-    question: What's the most efficient way to add hundreds of files to a vector store in one go?
-  - id: getVectorStoreFileBatch
-    intent: Check a vector store file batch
-    question: Has my batch of files finished indexing into the vector store?
-  - id: cancelVectorStoreFileBatch
-    intent: Cancel a vector store file batch
-    question: Can I stop a file batch that's still being processed into a vector store?
-  phrasing_ops: 16
-  slug: openai-vector-stores-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
-  description: The Videos API from OpenAI — 8 operation(s) for videos.
-  name: OpenAI Videos API
-  phrasing_intents:
-  - id: createVideo
-    intent: Generate a new video from a prompt
-    question: How do I generate a video from a text prompt?
-  - id: ListVideos
-    intent: List recently generated videos
-    question: Which videos have I generated recently in this project?
-  - id: CreateVideoCharacter
-    intent: Create a reusable character from a video
-    question: Can I turn someone in an uploaded video into a character I can reuse?
-  - id: GetVideoCharacter
-    intent: Get a saved video character
-    question: What details are stored for a video character I created?
-  - id: CreateVideoEdit
-    intent: Edit a video with a prompt
-    question: How do I change something in an existing video using a prompt?
-  - id: CreateVideoExtend
-    intent: Extend a completed video
-    question: Can I make a finished video longer by continuing it?
-  - id: GetVideo
-    intent: Check a video generation job's status
-    question: Is my video still rendering or has it completed?
-  - id: DeleteVideo
-    intent: Delete a video and its stored assets
-    question: How do I permanently delete a generated video?
-  phrasing_ops: 10
-  slug: openai-videos-api
-- baseURL: https://api.openai.com
-  baseurl_source: declared
   description: The Agents API from OpenAI — 21 operation(s) for agents.
   name: OpenAI Agents API
+  phrasing_intents:
+  - id: retrieveAgentEnvironment
+    intent: Check an agent's execution environment
+    question: How do I see what an agent's execution environment is connected to?
+  - id: listAgentEnvironmentFiles
+    intent: List files on an agent environment
+    question: Which files are live on an agent's execution environment?
+  - id: createAgentEnvironmentFile
+    intent: Copy a file into an agent environment
+    question: How do I copy a file into an agent's execution environment?
+  - id: listAgentSessionSubagents
+    intent: List subagents in an agent session
+    question: What subagents has an agent session spawned?
+  - id: retrieveAgentSessionSubagent
+    intent: Get one subagent in an agent session
+    question: How do I look up a single subagent inside an agent session?
+  - id: listAgentSessionSubagentItems
+    intent: List an agent's own items across turns
+    question: What items has a subagent produced across all its turns?
+  - id: listAgentSessionSubagentTurns
+    intent: List all turns of a subagent
+    question: How do I see every turn a subagent took, including after a resume?
+  - id: retrieveAgentSessionSubagentTurn
+    intent: Get one turn of a subagent
+    question: How do I read a single turn from a subagent?
+  phrasing_ops: 33
   slug: openai-agents-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
   description: The Content Provenance Checks API from OpenAI — 1 operation(s) for content provenance checks.
   name: OpenAI Content Provenance Checks API
+  phrasing_intents:
+  - id: Createcontentprovenancecheck
+    intent: Check an image or audio for OpenAI provenance signals
+    question: How do I tell whether an image or audio file contains an OpenAI watermark?
+  phrasing_ops: 1
   slug: openai-content-provenance-checks-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
   description: The Data retention API from OpenAI — 2 operation(s) for data retention.
   name: OpenAI Data retention API
+  phrasing_intents:
+  - id: retrieve-organization-data-retention
+    intent: Get the organization's data retention setting
+    question: What data retention setting is my organization using?
+  - id: update-organization-data-retention
+    intent: Change the organization's data retention setting
+    question: How do I change how long my organization keeps data?
+  - id: retrieve-project-data-retention
+    intent: Get a project's data retention setting
+    question: What data retention setting does one of my projects have?
+  - id: update-project-data-retention
+    intent: Change a project's data retention setting
+    question: How do I change the data retention setting for one project?
+  phrasing_ops: 4
   slug: openai-data-retention-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
   description: The Hosted tools API from OpenAI — 1 operation(s) for hosted tools.
   name: OpenAI Hosted tools API
+  phrasing_intents:
+  - id: retrieve-project-hosted-tool-permissions
+    intent: Get a project's hosted tool permissions
+    question: Which hosted tools can my project use?
+  - id: update-project-hosted-tool-permissions
+    intent: Change a project's hosted tool permissions
+    question: How do I turn off web search for a hosted tools project?
+  phrasing_ops: 2
   slug: openai-hosted-tools-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
   description: The Live API from OpenAI — 7 operation(s) for live.
   name: OpenAI Live API
+  phrasing_intents:
+  - id: create-live
+    intent: Start a Live WebRTC session
+    question: How do I start a WebRTC session for live voice prompting?
+  - id: accept-live-session
+    intent: Accept an incoming Live SIP call
+    question: How do I accept a SIP call that came in over Live?
+  - id: fork-live-session
+    intent: Fork a stored Live session
+    question: Can I fork a stored Live session onto a new WebRTC connection?
+  - id: hangup-live-session
+    intent: End a Live SIP call
+    question: How do I hang up a Live SIP call?
+  - id: refer-live-session
+    intent: Transfer a Live SIP call
+    question: How do I transfer a Live SIP call to another number?
+  - id: reject-live-session
+    intent: Reject an incoming Live SIP call
+    question: How do I reject an incoming SIP call in a Live session?
+  - id: download-live-recording
+    intent: Download a Live session recording
+    question: How do I download the recording of a Live session?
+  phrasing_ops: 7
   slug: openai-live-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
   description: The Safety API from OpenAI — 2 operation(s) for safety.
   name: OpenAI Safety API
+  phrasing_intents:
+  - id: Getsafetycase
+    intent: Get a safety case
+    question: How do I look up a safety case by its ID?
+  - id: Getprojectsafetyalert
+    intent: Get a project safety alert
+    question: How do I read a safety alert from my own project?
+  phrasing_ops: 2
   slug: openai-safety-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
   description: The Spend alerts API from OpenAI — 4 operation(s) for spend alerts.
   name: OpenAI Spend alerts API
+  phrasing_intents:
+  - id: list-project-spend-alerts
+    intent: List a project's spend alerts
+    question: How do I see the spend alerts set on one of my projects?
+  - id: create-project-spend-alert
+    intent: Set a project spend alert
+    question: How do I get an email when a project's spend hits a certain amount?
+  - id: retrieve-project-spend-alert
+    intent: Get a project spend alert
+    question: What threshold and interval does a specific project spend alert use?
+  - id: update-project-spend-alert
+    intent: Change a project spend alert
+    question: How do I raise the spend threshold on a project alert?
+  - id: delete-project-spend-alert
+    intent: Delete a project spend alert
+    question: How do I stop a project from getting spend alerts?
+  - id: list-organization-spend-alerts
+    intent: List organization spend alerts
+    question: What spend alerts are set at the organization level?
+  - id: create-organization-spend-alert
+    intent: Set an organization spend alert
+    question: How do I get an email when my whole organization's spend hits a limit?
+  - id: retrieve-organization-spend-alert
+    intent: Get an organization spend alert
+    question: What threshold and interval does a specific organization spend alert use?
+  phrasing_ops: 10
   slug: openai-spend-alerts-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
   description: The Vaults API from OpenAI — 4 operation(s) for vaults.
   name: OpenAI Vaults API
+  phrasing_intents:
+  - id: listVaults
+    intent: List credential vaults
+    question: Which credential vaults exist in my project?
+  - id: createVault
+    intent: Create a credential vault
+    question: How do I create a vault to store credentials?
+  - id: retrieveVault
+    intent: Get a credential vault
+    question: What are the details of one credential vault?
+  - id: deleteVault
+    intent: Delete a credential vault and its credentials
+    question: How do I delete a vault and everything in it?
+  - id: listVaultCredentials
+    intent: List credentials in a vault
+    question: What credentials are stored in a vault?
+  - id: createVaultCredential
+    intent: Add a credential to a vault
+    question: How do I store a credential in a vault?
+  - id: retrieveVaultCredential
+    intent: Get a vault credential's metadata
+    question: What metadata is stored for a credential in a vault?
+  - id: rotateVaultCredential
+    intent: Rotate a vault credential's secret
+    question: How do I rotate the secret of a credential in a vault?
+  phrasing_ops: 9
   slug: openai-vaults-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Webhook Endpoints API from OpenAI — 4 operation(s) for webhook endpoints.
   name: OpenAI Webhook Endpoints API
+  phrasing_intents:
+  - id: ListWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints are set up for my project?
+  - id: CreateWebhookEndpoint
+    intent: Create a webhook endpoint
+    question: How do I receive webhook deliveries when an event happens?
+  - id: RetrieveWebhookEndpoint
+    intent: Get a webhook endpoint
+    question: What URL and event types does a webhook endpoint use?
+  - id: UpdateWebhookEndpoint
+    intent: Update a webhook endpoint
+    question: Can I change the URL a webhook endpoint sends to?
+  - id: DeleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop webhook deliveries to an endpoint?
+  - id: RotateWebhookEndpointSigningSecret
+    intent: Rotate a webhook endpoint's signing secret
+    question: How do I rotate the signing secret on a webhook endpoint?
+  - id: TestWebhookEndpoint
+    intent: Send a test event to a webhook endpoint
+    question: Can I send a sample event to a webhook endpoint to check it works?
+  phrasing_ops: 7
   slug: openai-webhook-endpoints-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Webhook Event Types API from OpenAI — 1 operation(s) for webhook event types.
   name: OpenAI Webhook Event Types API
+  phrasing_intents:
+  - id: ListWebhookEventTypes
+    intent: List webhook event types
+    question: Which webhook event types can my project receive?
+  phrasing_ops: 1
   slug: openai-webhook-event-types-api
 - baseURL: https://api.openai.com
   baseurl_source: declared
   description: The Decisions API from OpenAI — 1 operation(s) for decisions. Ask classification or scoring questions about the same input and get the answers back in order (public beta).
   name: OpenAI Decisions API
+  phrasing_intents:
+  - id: createDecision
+    intent: Ask several classification questions over text or images
+    question: How do I ask a model several classification questions about the same text or image?
+  phrasing_ops: 1
   slug: openai-decisions-api
 - baseURL: https://api.openai.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Given a list of messages comprising a conversation, the model will return a response.
   name: OpenAI Chat Completions API
+  phrasing_intents:
+  - id: listChatCompletions
+    intent: List stored chat completions
+    question: Which chat completions have I stored for later retrieval?
+  - id: createChatCompletion
+    intent: Start a chat completion
+    question: How do I send a chat message and get a model reply?
+  - id: getChatCompletion
+    intent: Get a stored chat completion
+    question: How do I fetch a chat completion I stored earlier?
+  - id: updateChatCompletion
+    intent: Update metadata on a stored chat completion
+    question: Can I change the metadata on a stored chat completion?
+  - id: deleteChatCompletion
+    intent: Delete a stored chat completion
+    question: How do I delete a chat completion I stored?
+  - id: getChatCompletionMessages
+    intent: List the messages in a stored chat completion
+    question: What messages were in a stored chat completion?
+  phrasing_ops: 6
   slug: openai-chat-completions-api
+- baseURL: https://api.openai.com/v1
+  baseurl_source: declared
+  description: The OpenAI API API from OpenAI, for openai api.
+  name: OpenAI OpenAI API
+  slug: openai-openai-api-api
 arazzos:
 - description: Create an assistant, open a thread, add a message, run it, poll the run, and read the reply.
   name: OpenAI Assistant Run
@@ -1283,7 +1208,7 @@ arazzos:
 - description: Attach a file to a vector store, wait until it is indexed, then run a semantic search.
   name: OpenAI Vector Store Search
   slug: openai-vector-store-search-workflow
-artifact_total: 320
+artifact_total: 315
 asyncapis:
 - description: The OpenAI Realtime API provides low-latency, bidirectional, event-driven communication with multimodal models that natively support speech-to-speech, text, and audio in a single conversation. This As
   name: OpenAI Realtime API
@@ -1458,6 +1383,34 @@ collections:
   name: OpenAI Assistants Videos API
   slug: open-openai-videos-api
 common:
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://openai.com/policies/sub-processor-list/
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://privacy.openai.com/
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://openai.com/policies/privacy-policy/
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://developers.openai.com/api/docs/guides/your-data
+- group: other
+  title: ''
+  type: AITransparency
+  url: https://help.openai.com/en/articles/8912793-c2pa-in-chatgpt-images
+- group: other
+  title: ''
+  type: AgeAssurance
+  url: https://openai.com/index/building-towards-age-prediction/
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://openai.com/transparency-and-content-moderation/
 - group: build
   href: https://artifacts.apis.io/openai/integrations/openai-integration-edges.yml
   title: ''
@@ -1572,7 +1525,7 @@ common:
   url: https://openai.com/
 - group: other
   href: https://artifacts.apis.io/openai/capabilities/openai-capability-edges.yml
-  title: ''
+  title: OpenAI Business Capability Map
   type: CapabilityMap
   url: capabilities/openai-capability-edges.yml
 - group: agent
@@ -1605,88 +1558,78 @@ common:
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/openai/overview
 - group: design
-  href: https://artifacts.apis.io/openai/arazzo/openai-assistant-run-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/openai-assistant-run-workflow.yml
-- group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-batch-job-workflow.yml
-  title: ''
+  title: OpenAI Batch Job
   type: Arazzo
   url: arazzo/openai-batch-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-cancel-fine-tuning-job-workflow.yml
-  title: ''
+  title: OpenAI Cancel Fine-Tuning Job
   type: Arazzo
   url: arazzo/openai-cancel-fine-tuning-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-chat-then-speak-workflow.yml
-  title: ''
+  title: OpenAI Chat then Speak
   type: Arazzo
   url: arazzo/openai-chat-then-speak-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-create-embedding-workflow.yml
-  title: ''
+  title: OpenAI Create Embedding
   type: Arazzo
   url: arazzo/openai-create-embedding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-download-batch-results-workflow.yml
-  title: ''
+  title: OpenAI Download Batch Results
   type: Arazzo
   url: arazzo/openai-download-batch-results-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-fine-tuning-job-workflow.yml
-  title: ''
+  title: OpenAI Fine-Tuning Job
   type: Arazzo
   url: arazzo/openai-fine-tuning-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-generate-image-workflow.yml
-  title: ''
+  title: OpenAI Moderate then Generate Image
   type: Arazzo
   url: arazzo/openai-generate-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-list-models-then-chat-workflow.yml
-  title: ''
+  title: OpenAI List Models then Create Chat Completion
   type: Arazzo
   url: arazzo/openai-list-models-then-chat-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-moderate-then-chat-workflow.yml
-  title: ''
+  title: OpenAI Moderate then Chat
   type: Arazzo
   url: arazzo/openai-moderate-then-chat-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-retrieve-and-delete-model-workflow.yml
-  title: ''
+  title: OpenAI Retrieve and Delete Fine-Tuned Model
   type: Arazzo
   url: arazzo/openai-retrieve-and-delete-model-workflow.yml
 - group: design
-  href: https://artifacts.apis.io/openai/arazzo/openai-thread-and-run-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/openai-thread-and-run-workflow.yml
-- group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-transcribe-then-summarize-workflow.yml
-  title: ''
+  title: OpenAI Transcribe then Summarize
   type: Arazzo
   url: arazzo/openai-transcribe-then-summarize-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-upload-and-verify-file-workflow.yml
-  title: ''
+  title: OpenAI Upload and Verify File
   type: Arazzo
   url: arazzo/openai-upload-and-verify-file-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-vector-store-file-batch-workflow.yml
-  title: ''
+  title: OpenAI Vector Store File Batch
   type: Arazzo
   url: arazzo/openai-vector-store-file-batch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-vector-store-ingest-file-workflow.yml
-  title: ''
+  title: OpenAI Vector Store Ingest File
   type: Arazzo
   url: arazzo/openai-vector-store-ingest-file-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-vector-store-search-workflow.yml
-  title: ''
+  title: OpenAI Vector Store Search
   type: Arazzo
   url: arazzo/openai-vector-store-search-workflow.yml
 - group: company
@@ -1694,98 +1637,98 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/openai
 - group: start
-  title: ''
+  title: Overview - OpenAI API
   type: Portal
   url: https://platform.openai.com/docs/overview
 - group: start
-  title: ''
+  title: Developer quickstart - OpenAI API
   type: GettingStarted
   url: https://platform.openai.com/docs/quickstart
 - group: build
-  title: ''
+  title: Libraries - OpenAI API
   type: SDKs
   url: https://platform.openai.com/docs/libraries
 - group: operate
-  title: ''
+  title: Categories - OpenAI Developer Community
   type: Forums
   url: https://community.openai.com/categories
 - group: operate
-  title: ''
+  title: Rate limits - OpenAI API
   type: RateLimits
   url: https://platform.openai.com/docs/guides/rate-limits
 - group: operate
-  title: ''
+  title: Deprecations - OpenAI API
   type: Deprecations
   url: https://platform.openai.com/docs/deprecations
 - group: commercial
-  title: ''
+  title: Terms & policies | OpenAI
   type: TermsOfService
   url: https://openai.com/policies/
 - group: commercial
-  title: ''
+  title: Terms of use | OpenAI
   type: TermsOfService
   url: https://openai.com/policies/terms-of-use/
 - group: commercial
-  title: ''
+  title: Privacy policy | OpenAI
   type: PrivacyPolicy
   url: https://openai.com/policies/privacy-policy/
 - group: docs
-  title: ''
+  title: Overview - OpenAI API
   type: Documentation
   url: https://platform.openai.com/docs/overview
 - group: operate
-  title: ''
+  title: OpenAI Help Center
   type: Support
   url: https://help.openai.com/en
 - group: operate
-  title: ''
+  title: OpenAI Status
   type: StatusPage
   url: https://status.openai.com/
 - group: auth
-  title: ''
+  title: API Reference - OpenAI API
   type: Authentication
   url: https://platform.openai.com/docs/api-reference/authentication
 - group: design
-  title: ''
+  title: API Reference - OpenAI API
   type: Webhooks
   url: https://platform.openai.com/docs/api-reference/webhook_events/response
 - group: docs
   href: https://artifacts.apis.io/openai/json-schema/openai-chat-completion-schema.json
-  title: ''
+  title: Chat Completion JSON Schema
   type: JSONSchema
   url: json-schema/openai-chat-completion-schema.json
 - group: docs
   href: https://artifacts.apis.io/openai/json-schema/openai-embedding-schema.json
-  title: ''
+  title: Embedding JSON Schema
   type: JSONSchema
   url: json-schema/openai-embedding-schema.json
 - group: design
   href: https://artifacts.apis.io/openai/json-ld/openai-context.jsonld
-  title: ''
+  title: OpenAI JSON-LD Context
   type: JSONLD
   url: json-ld/openai-context.jsonld
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/openai
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://openai.com/api/pricing/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://openai.com/api/pricing/
 - group: other
-  title: ''
+  title: Tiers
   type: Tiers
   url: https://openai.com/api/pricing/
 - group: operate
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: https://developers.openai.com/api/docs/guides/rate-limits
 - group: operate
-  title: ''
+  title: OpenAI Status
   type: StatusPage
   url: https://status.openai.com/
 - group: auth
@@ -1793,192 +1736,192 @@ common:
   type: API Keys
   url: https://platform.openai.com/api-keys
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://platform.openai.com/signup
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://platform.openai.com/login
 - group: operate
-  title: ''
+  title: Developer Changelog
   type: ChangeLog
   url: https://developers.openai.com/changelog/
 - group: company
-  title: ''
+  title: OpenAI Developer Blog
   type: Blog
   url: https://developers.openai.com/blog/
 - group: learn
-  title: ''
+  title: OpenAI Cookbook
   type: Cookbook
   url: https://cookbook.openai.com/
 - group: other
-  title: ''
+  title: Safety Best Practices
   type: SafetyBestPractices
   url: https://platform.openai.com/docs/guides/safety-best-practices
 - group: other
-  title: ''
+  title: Production Best Practices
   type: BestPractices
   url: https://platform.openai.com/docs/guides/production-best-practices
 - group: auth
-  title: ''
+  title: Security and Privacy
   type: Security
   url: https://openai.com/security-and-privacy/
 - group: docs
-  title: ''
+  title: Administration API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/administration
 - group: docs
-  title: ''
+  title: Audit Logs API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/audit-logs
 - group: docs
-  title: ''
+  title: Usage API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/usage
 - group: docs
-  title: ''
+  title: Function Calling Guide
   type: Documentation
   url: https://platform.openai.com/docs/guides/function-calling
 - group: docs
-  title: ''
+  title: Structured Outputs Guide
   type: Documentation
   url: https://platform.openai.com/docs/guides/structured-outputs
 - group: build
-  title: ''
+  title: OpenAI OpenAPI Specification
   type: GitHubRepository
   url: https://github.com/openai/openai-openapi
 - group: docs
   href: https://artifacts.apis.io/openai/openapi/_original/openai-openapi-master.yml
-  title: ''
+  title: OpenAI OpenAPI Master Specification
   type: OpenAPI
   url: openapi/_original/openai-openapi-master.yml
 - group: build
-  title: ''
+  title: OpenAI Python SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-python
 - group: build
-  title: ''
+  title: OpenAI Node SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-node
 - group: build
-  title: ''
+  title: OpenAI Go SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-go
 - group: build
-  title: ''
+  title: OpenAI .NET SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-dotnet
 - group: build
-  title: ''
+  title: OpenAI Java SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-java
 - group: build
-  title: ''
+  title: OpenAI Ruby SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-ruby
 - group: build
-  title: ''
+  title: OpenAI Agents SDK (Python)
   type: GitHubRepository
   url: https://github.com/openai/openai-agents-python
 - group: build
-  title: ''
+  title: OpenAI Agents SDK (JavaScript)
   type: GitHubRepository
   url: https://github.com/openai/openai-agents-js
 - group: build
-  title: ''
+  title: OpenAI Codex CLI
   type: GitHubRepository
   url: https://github.com/openai/codex
 - group: build
-  title: ''
+  title: OpenAI Skills Catalog
   type: GitHubRepository
   url: https://github.com/openai/skills
 - group: build
-  title: ''
+  title: OpenAI gpt-oss Open-Weight Models
   type: GitHubRepository
   url: https://github.com/openai/gpt-oss
 - group: build
-  title: ''
+  title: OpenAI Realtime Agents Demo
   type: GitHubRepository
   url: https://github.com/openai/openai-realtime-agents
 - group: build
-  title: ''
+  title: OpenAI Whisper
   type: GitHubRepository
   url: https://github.com/openai/whisper
 - group: build
-  title: ''
+  title: tiktoken Tokenizer
   type: GitHubRepository
   url: https://github.com/openai/tiktoken
 - group: commercial
-  title: ''
+  title: Service Terms
   type: TermsOfService
   url: https://openai.com/policies/service-terms/
 - group: docs
-  title: ''
+  title: Webhooks Guide
   type: Documentation
   url: https://platform.openai.com/docs/guides/webhooks
 - group: docs
-  title: ''
+  title: Webhook Events API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/webhook-events
 - group: docs
-  title: ''
+  title: Deep Research Guide
   type: Documentation
   url: https://developers.openai.com/api/docs/guides/deep-research/
 - group: docs
-  title: ''
+  title: Voice Agents Guide
   type: Documentation
   url: https://developers.openai.com/api/docs/guides/voice-agents/
 - group: docs
-  title: ''
+  title: Code Generation Guide
   type: Documentation
   url: https://developers.openai.com/api/docs/guides/code-generation/
 - group: docs
-  title: ''
+  title: Images and Vision Guide
   type: Documentation
   url: https://platform.openai.com/docs/guides/images-vision
 - group: docs
-  title: ''
+  title: Conversation State Guide
   type: Documentation
   url: https://developers.openai.com/api/docs/guides/conversation-state/
 - group: docs
-  title: ''
+  title: Migrate to Responses API Guide
   type: Documentation
   url: https://developers.openai.com/api/docs/guides/migrate-to-responses/
 - group: docs
-  title: ''
+  title: Containers API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/containers
 - group: docs
-  title: ''
+  title: Container Files API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/container-files
 - group: docs
-  title: ''
+  title: ChatKit API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/chatkit
 - group: docs
-  title: ''
+  title: Videos API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/videos
 - group: docs
-  title: ''
+  title: Conversations API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/conversations/create
 - group: start
-  title: ''
+  title: OpenAI for Developers
   type: Portal
   url: https://developers.openai.com/
 - group: docs
-  title: ''
+  title: OpenAI API Reference
   type: Documentation
   url: https://developers.openai.com/api/reference/
 - group: docs
-  title: ''
+  title: OpenAI Codex
   type: Documentation
   url: https://developers.openai.com/codex
 - group: build
-  title: ''
+  title: OpenAI ChatKit JS SDK
   type: GitHubRepository
   url: https://github.com/openai/chatkit-js
 - group: design
@@ -1992,7 +1935,7 @@ common:
   type: Vocabulary
   url: vocabulary/openai-vocabulary.yaml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/skills
 - group: agent
@@ -2165,74 +2108,148 @@ common:
   title: ''
   type: APIReference
   url: https://developers.openai.com/api/reference/
+- group: commercial
+  href: https://artifacts.apis.io/openai/terms/openai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openai/privacy/openai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/openai/deprecation/openai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/openai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openai/eligibility/openai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/openai/ai-preferences/openai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/openai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/openai/data-license/openai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openai-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openai/codex-plugin-cc
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openai/codex-security
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openai/plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openai/tunnel-client
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openai/openai-codemod
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openai/openai-developers-for-claude
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openai/community-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openai/openai-developers-for-cursor
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openai/symphony
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openai/mcp-extensions
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openai/redcard
 created: '2024-04-14'
 description: OpenAI publishes a single unversioned REST API at https://api.openai.com/v1 covering text and reasoning (Responses, Chat Completions), embeddings, images, audio and speech, video, moderation, file storage, vector stores and file search, containers, batch inference at half price, fine-tuning, evals, ChatKit, agent skills, and a full organization administration plane for projects, users, groups, roles, API keys, certificates, usage and audit logs. The contract is OpenAPI 3.1.0 with 242 operations, published by OpenAI itself under MIT at github.com/openai/openai-openapi. Realtime is a separate WebSocket surface at wss://api.openai.com/v1/realtime. Authentication is a project-scoped bearer API key; OAuth 2.0 / OIDC at auth.openai.com grants user identity only, not API authority. First-party SDKs ship for Python, JavaScript, Go, Java, .NET and Ruby, alongside the Codex CLI and an anonymous documentation MCP server at developers.openai.com/mcp.
 examples:
 - key_count: 6
-  name: Openai Audio Create Speech Request Example
+  name: OpenAI Audio Create Speech Request Example
   slug: openai-audio-create-speech-request-example
 - key_count: 7
-  name: Openai Audio Create Transcription Request Example
+  name: OpenAI Audio Create Transcription Request Example
   slug: openai-audio-create-transcription-request-example
 - key_count: 5
-  name: Openai Audio Create Translation Request Example
+  name: OpenAI Audio Create Translation Request Example
   slug: openai-audio-create-translation-request-example
 - key_count: 6
-  name: Openai Audio Transcription Response Example
+  name: OpenAI Audio Transcription Response Example
   slug: openai-audio-transcription-response-example
 - key_count: 5
-  name: Openai Audio Translation Response Example
+  name: OpenAI Audio Translation Response Example
   slug: openai-audio-translation-response-example
 - key_count: 4
-  name: Openai Chat Completions Chat Completion Choice Example
+  name: OpenAI Chat Completions Chat Completion Choice Example
   slug: openai-chat-completions-chat-completion-choice-example
 - key_count: 5
-  name: Openai Chat Completions Chat Completion Message Example
+  name: OpenAI Chat Completions Chat Completion Message Example
   slug: openai-chat-completions-chat-completion-message-example
 - key_count: 2
-  name: Openai Chat Completions Chat Completion Tool Example
+  name: OpenAI Chat Completions Chat Completion Tool Example
   slug: openai-chat-completions-chat-completion-tool-example
 - key_count: 5
-  name: Openai Chat Completions Completion Usage Example
+  name: OpenAI Chat Completions Completion Usage Example
   slug: openai-chat-completions-completion-usage-example
 - key_count: 3
-  name: Openai Chat Completions Content Part Example
+  name: OpenAI Chat Completions Content Part Example
   slug: openai-chat-completions-content-part-example
 - key_count: 21
-  name: Openai Chat Completions Create Chat Completion Request Example
+  name: OpenAI Chat Completions Create Chat Completion Request Example
   slug: openai-chat-completions-create-chat-completion-request-example
 - key_count: 7
-  name: Openai Chat Completions Create Chat Completion Response Example
+  name: OpenAI Chat Completions Create Chat Completion Response Example
   slug: openai-chat-completions-create-chat-completion-response-example
 - key_count: 3
-  name: Openai Chat Completions Tool Call Example
+  name: OpenAI Chat Completions Tool Call Example
   slug: openai-chat-completions-tool-call-example
 - key_count: 5
-  name: Openai Embeddings Create Embedding Request Example
+  name: OpenAI Embeddings Create Embedding Request Example
   slug: openai-embeddings-create-embedding-request-example
 - key_count: 3
-  name: Openai Embeddings Create Embedding Response Example
+  name: OpenAI Embeddings Create Embedding Response Example
   slug: openai-embeddings-create-embedding-response-example
 - key_count: 3
-  name: Openai Embeddings Embedding Example
+  name: OpenAI Embeddings Embedding Example
   slug: openai-embeddings-embedding-example
 - key_count: 2
-  name: Openai Embeddings Embedding Usage Example
+  name: OpenAI Embeddings Embedding Usage Example
   slug: openai-embeddings-embedding-usage-example
 - key_count: 8
-  name: Openai Images Create Image Edit Request Example
+  name: OpenAI Images Create Image Edit Request Example
   slug: openai-images-create-image-edit-request-example
 - key_count: 8
-  name: Openai Images Create Image Request Example
+  name: OpenAI Images Create Image Request Example
   slug: openai-images-create-image-request-example
 - key_count: 6
-  name: Openai Images Create Image Variation Request Example
+  name: OpenAI Images Create Image Variation Request Example
   slug: openai-images-create-image-variation-request-example
 - key_count: 3
-  name: Openai Images Image Example
+  name: OpenAI Images Image Example
   slug: openai-images-image-example
 - key_count: 2
-  name: Openai Images Images Response Example
+  name: OpenAI Images Images Response Example
   slug: openai-images-images-response-example
 features:
 - GPT-5.5 flagship model at $5/$30 per MTok input/output
@@ -2254,11 +2271,11 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Openai Finops
-  primary_unit: ''
+  name: OpenAI Finops
+  primary_unit: tokens
   service_category: ''
   slug: openai-finops
-  template: true
+  template: false
 image: https://openai.com/favicon.ico
 integrations:
 - description: Official Python client library for accessing all OpenAI API endpoints with async support and streaming.
@@ -2292,6 +2309,12 @@ json_schemas:
 - name: TranslationResponse
   property_count: 5
   slug: openai-audio-translation-response
+- name: ChatCompletionList
+  property_count: 5
+  slug: openai-chat-completion-list
+- name: ChatCompletionMessageList
+  property_count: 5
+  slug: openai-chat-completion-message-list
 - name: OpenAI Chat Completion
   property_count: 8
   slug: openai-chat-completion
@@ -2319,6 +2342,15 @@ json_schemas:
 - name: ToolCall
   property_count: 3
   slug: openai-chat-completions-tool-call
+- name: CreateChatCompletionRequest
+  property_count: 37
+  slug: openai-create-chat-completion-request
+- name: CreateChatCompletionResponse
+  property_count: 10
+  slug: openai-create-chat-completion-response
+- name: CreateChatCompletionStreamResponse
+  property_count: 10
+  slug: openai-create-chat-completion-stream-response
 - name: CreateContentProvenanceBody
   property_count: 1
   slug: openai-create-content-provenance-body
@@ -2388,6 +2420,9 @@ json_schemas:
 - name: LiveForkRequest
   property_count: 2
   slug: openai-live-fork-request
+- name: Metadata
+  property_count: 0
+  slug: openai-metadata
 - name: OrganizationDataRetention
   property_count: 2
   slug: openai-organization-data-retention
@@ -2476,70 +2511,70 @@ json_schemas:
   property_count: 2
   slug: openai-webhook-event-type-list-resource
 json_structures:
-- name: Openai Audio Create Speech Request Structure
+- name: OpenAI Audio Create Speech Request Structure
   property_count: 6
   slug: openai-audio-create-speech-request-structure
-- name: Openai Audio Create Transcription Request Structure
+- name: OpenAI Audio Create Transcription Request Structure
   property_count: 7
   slug: openai-audio-create-transcription-request-structure
-- name: Openai Audio Create Translation Request Structure
+- name: OpenAI Audio Create Translation Request Structure
   property_count: 5
   slug: openai-audio-create-translation-request-structure
-- name: Openai Audio Transcription Response Structure
+- name: OpenAI Audio Transcription Response Structure
   property_count: 6
   slug: openai-audio-transcription-response-structure
-- name: Openai Audio Translation Response Structure
+- name: OpenAI Audio Translation Response Structure
   property_count: 5
   slug: openai-audio-translation-response-structure
-- name: Openai Chat Completions Chat Completion Choice Structure
+- name: OpenAI Chat Completions Chat Completion Choice Structure
   property_count: 4
   slug: openai-chat-completions-chat-completion-choice-structure
-- name: Openai Chat Completions Chat Completion Message Structure
+- name: OpenAI Chat Completions Chat Completion Message Structure
   property_count: 5
   slug: openai-chat-completions-chat-completion-message-structure
-- name: Openai Chat Completions Chat Completion Tool Structure
+- name: OpenAI Chat Completions Chat Completion Tool Structure
   property_count: 2
   slug: openai-chat-completions-chat-completion-tool-structure
-- name: Openai Chat Completions Completion Usage Structure
+- name: OpenAI Chat Completions Completion Usage Structure
   property_count: 5
   slug: openai-chat-completions-completion-usage-structure
-- name: Openai Chat Completions Content Part Structure
+- name: OpenAI Chat Completions Content Part Structure
   property_count: 3
   slug: openai-chat-completions-content-part-structure
-- name: Openai Chat Completions Create Chat Completion Request Structure
+- name: OpenAI Chat Completions Create Chat Completion Request Structure
   property_count: 21
   slug: openai-chat-completions-create-chat-completion-request-structure
-- name: Openai Chat Completions Create Chat Completion Response Structure
+- name: OpenAI Chat Completions Create Chat Completion Response Structure
   property_count: 7
   slug: openai-chat-completions-create-chat-completion-response-structure
-- name: Openai Chat Completions Tool Call Structure
+- name: OpenAI Chat Completions Tool Call Structure
   property_count: 3
   slug: openai-chat-completions-tool-call-structure
-- name: Openai Embeddings Create Embedding Request Structure
+- name: OpenAI Embeddings Create Embedding Request Structure
   property_count: 5
   slug: openai-embeddings-create-embedding-request-structure
-- name: Openai Embeddings Create Embedding Response Structure
+- name: OpenAI Embeddings Create Embedding Response Structure
   property_count: 3
   slug: openai-embeddings-create-embedding-response-structure
-- name: Openai Embeddings Embedding Structure
+- name: OpenAI Embeddings Embedding Structure
   property_count: 3
   slug: openai-embeddings-embedding-structure
-- name: Openai Embeddings Embedding Usage Structure
+- name: OpenAI Embeddings Embedding Usage Structure
   property_count: 2
   slug: openai-embeddings-embedding-usage-structure
-- name: Openai Images Create Image Edit Request Structure
+- name: OpenAI Images Create Image Edit Request Structure
   property_count: 8
   slug: openai-images-create-image-edit-request-structure
-- name: Openai Images Create Image Request Structure
+- name: OpenAI Images Create Image Request Structure
   property_count: 8
   slug: openai-images-create-image-request-structure
-- name: Openai Images Create Image Variation Request Structure
+- name: OpenAI Images Create Image Variation Request Structure
   property_count: 6
   slug: openai-images-create-image-variation-request-structure
-- name: Openai Images Image Structure
+- name: OpenAI Images Image Structure
   property_count: 3
   slug: openai-images-image-structure
-- name: Openai Images Images Response Structure
+- name: OpenAI Images Images Response Structure
   property_count: 2
   slug: openai-images-images-response-structure
 jsonld:
@@ -2572,21 +2607,21 @@ modified: '2026-09-16'
 name: OpenAI
 nav: Providers
 network: true
-overview: 'OpenAI publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including Responses API, Moderations API, Batch API, and 59 more. Tagged areas include LLM, OpenAI, Artificial Intelligence, Generative AI, and Chatbots.
+overview: 'OpenAI publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Responses API, Moderations API, Batch API, and 48 more. Tagged areas include LLM, OpenAI, Artificial Intelligence, Generative AI, and Chatbots.
 
 
   The OpenAI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 5 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  OpenAI''s developer surface includes pricing, authentication, developer portal, getting-started guide, documentation, support, signup flow, and 151 more developer resources.'
+  OpenAI''s developer surface includes pricing, authentication, developer portal, getting-started guide, documentation, support, signup flow, and 173 more developer resources.'
 plans:
-- name: Openai Plans Pricing
-  plan_count: 27
+- name: OpenAI Plans Pricing
+  plan_count: 17
   slug: openai-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
-- limit_count: 6
-  name: Openai Rate Limits
+- limit_count: 4
+  name: OpenAI Rate Limits
   slug: openai-rate-limits
 rules:
 - authorship: generated
@@ -2613,16 +2648,16 @@ rules:
     warn: 5
   slug: openai-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: OpenAI API Rules
-  rule_count: 15
+  rule_count: 67
   severity_counts:
-    error: 10
+    error: 45
     hint: 0
-    info: 3
-    warn: 2
+    info: 5
+    warn: 17
   slug: openai-rules
 - authorship: generated
   effective_rule_count: 57
@@ -2637,42 +2672,59 @@ rules:
     warn: 8
   slug: openai-spectral-rules
 scopes:
-- name: Openai Scopes
+- name: OpenAI Scopes
   scope_count: 4
   slug: openai-scopes
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 81.8
+  composite: 87.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 7.5
+      facet: regulatory
+      mean: 17.9
+      score: 67.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 80.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 87.72
   coverage:
-    artifact_dirs: 45
-    catalog_earned: 71.0
+    artifact_dirs: 59
+    catalog_earned: 74.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 44.0
+    catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 72.5
-    developer_ergonomics: 96.4
-    discoverability: 64.2
-    operational_transparency: 94.7
+    contract_quality: 78.2
+    developer_ergonomics: 89.5
+    discoverability: 65.0
+    operational_transparency: 95.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 82.9
+  previous_composite: 87.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 48
+      marker_coverage: 91.8
+      total: 49
     mcp: first-party
     skills: first-party
   regulatory:
@@ -2686,9 +2738,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 67.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2696,19 +2748,19 @@ score:
 screenshot: https://apis.io/screenshots/openai/openai-2026-08-17T082822.png
 security:
 - kind: authentication
-  name: Openai Authentication
+  name: OpenAI Authentication
   slug: openai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Openai Domain Security
+  name: OpenAI Domain Security
   slug: openai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Openai Vulnerability Disclosure
+  name: OpenAI Vulnerability Disclosure
   slug: openai-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 - kind: trust-center
-  name: Openai Trust Center
+  name: OpenAI Trust Center
   slug: openai-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, FedRAMP, GDPR, CSA STAR
 skill_count: 44

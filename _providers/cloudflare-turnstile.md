@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -63,6 +75,11 @@ apis:
   baseurl_source: declared
   description: The Verification API from Cloudflare Turnstile — 1 operation(s) for verification.
   name: Cloudflare Turnstile Verification API
+  phrasing_intents:
+  - id: siteverify
+    intent: Verify a Turnstile challenge token
+    question: How do I check whether a visitor passed a Turnstile challenge?
+  phrasing_ops: 1
   slug: cloudflare-turnstile-verification-api
 artifact_total: 14
 collections:
@@ -90,7 +107,7 @@ common:
   url: finops/cloudflare-turnstile-finops.yml
 - group: other
   href: https://artifacts.apis.io/cloudflare-turnstile/capabilities/cloudflare-turnstile-capability-edges.yml
-  title: ''
+  title: Cloudflare Turnstile Business Capability Map
   type: CapabilityMap
   url: capabilities/cloudflare-turnstile-capability-edges.yml
 - group: company
@@ -164,7 +181,7 @@ modified: '2026-05-23'
 name: Cloudflare Turnstile
 nav: Providers
 network: true
-overview: 'Cloudflare Turnstile publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Verification API, and 4 more. Tagged areas include CAPTCHA, Bot Defense, Cloudflare, Turnstile, and Privacy.
+overview: 'Cloudflare Turnstile publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Verification API, and 4 more. Tagged areas include CAPTCHA, Bot Defense, Cloudflare, Turnstile, and Privacy.
 
 
   The Cloudflare Turnstile catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -175,7 +192,7 @@ plans:
 - name: Cloudflare Turnstile Plans Pricing
   plan_count: 1
   slug: cloudflare-turnstile-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Cloudflare Turnstile Rate Limits
@@ -195,9 +212,26 @@ rules:
   slug: cloudflare-turnstile-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.08
+      facet: regulatory
+      mean: 15.1
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.95
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -205,32 +239,32 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 44.4
-    developer_ergonomics: 19.0
+    contract_quality: 50.3
+    developer_ergonomics: 18.6
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 28.9
+    operational_transparency: 19.0
+  previous_composite: 27.9
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 1
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/cloudflare-turnstile/cloudflare-turnstile-2026-06-20T174557.png
 security:
 - kind: domain-security

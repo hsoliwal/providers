@@ -18,36 +18,75 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://acm.altinity.cloud/api/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Auth API from Altinity — 8 operation(s) for auth.
   name: Altinity Auth API
+  phrasing_intents:
+  - id: Login
+    intent: Log in with username and password
+    question: How do I get an access token for Altinity Cloud Manager?
+  - id: LoginRecovery
+    intent: Send a password reset email
+    question: How do I reset a forgotten password?
+  - id: LoginResetCheck
+    intent: Check a password reset token
+    question: Is my password reset token still valid?
+  - id: LoginReset
+    intent: Set a new password with a reset token
+    question: How do I set a new password after a reset link?
+  - id: LoginVerify
+    intent: Log in with a 2FA code
+    question: How do I finish logging in with my 2FA code?
+  - id: SystemProbe
+    intent: Probe the auth service
+    question: Is the auth service up?
+  - id: SignupQuick
+    intent: Create a trial account from an email
+    question: How do I sign up for a trial account with just an email?
+  - id: SignupCheck
+    intent: Check a trial signup token
+    question: Is my trial signup token still valid?
+  phrasing_ops: 11
   slug: altinity-auth-api
 artifact_total: 11
 collections:
@@ -172,6 +211,39 @@ common:
   title: ''
   type: DomainSecurity
   url: security/altinity-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/altinity/terms/altinity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/altinity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/altinity/privacy/altinity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/altinity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/altinity/eligibility/altinity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/altinity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/altinity/ai-preferences/altinity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/altinity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/altinity/data-license/altinity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/altinity-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/altinity/altinity-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/altinity/altinity-mcp
 created: '2026-07-17'
 description: Altinity is the enterprise provider for open-source ClickHouse, the real-time analytical database. It builds and operates Altinity.Cloud, a fully managed ClickHouse service available on AWS, GCP, Azure and Hetzner, plus a bring-your-own-cloud (BYOC) option, and delivers 24/7 expert support, performance tuning, and training. Altinity is a leading ClickHouse contributor and maintains widely used open-source tooling including the Altinity Kubernetes Operator for ClickHouse, clickhouse-backup, the clickhouse-sink-connector, a Grafana datasource plugin, Altinity Stable Builds, and an official MCP server for AI agents. Its Altinity Cloud Manager (ACM) exposes a REST API for managing environments and ClickHouse clusters programmatically.
 finops:
@@ -198,7 +270,7 @@ overview: 'Altinity publishes 1 API contract indexed on the [APIs.io](https://ap
   The Altinity catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Altinity''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 19 more developer resources.'
+  Altinity''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Altinity Plans Pricing
   plan_count: 7
@@ -206,7 +278,7 @@ plans:
 - name: Altinity Price Estimates
   plan_count: 0
   slug: altinity-price-estimates
-random_paper: 14
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -222,9 +294,26 @@ rules:
   slug: altinity-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.68
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -232,13 +321,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 42.2
-    developer_ergonomics: 66.1
+    contract_quality: 46.0
+    developer_ergonomics: 64.5
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 50.4
+    operational_transparency: 19.0
+  previous_composite: 50.7
   provenance:
     conformance: derived
     contracts:
@@ -253,9 +342,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -274,8 +363,10 @@ skill_count: 2
 skills:
 - name: Authenticate to the Altinity Cloud Manager API
   slug: altinity-authenticate
+  url: https://artifacts.apis.io/altinity/skills/altinity-authenticate.md
 - name: Create an Altinity.Cloud trial account
   slug: altinity-signup-trial
+  url: https://artifacts.apis.io/altinity/skills/altinity-signup-trial.md
 slug: altinity
 tags:
 - Company

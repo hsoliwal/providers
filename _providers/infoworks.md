@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://{host}:{port}/v3
@@ -365,12 +377,12 @@ apis:
 artifact_total: 75
 common:
 - group: other
-  title: ''
+  title: Uniphore
   type: ParentCompany
   url: https://apis.io/providers/uniphore/
 - group: other
   href: https://artifacts.apis.io/infoworks/capabilities/infoworks-capability-edges.yml
-  title: ''
+  title: Infoworks Business Capability Map
   type: CapabilityMap
   url: capabilities/infoworks-capability-edges.yml
 - group: other
@@ -504,7 +516,7 @@ modified: '2026-08-23'
 name: Infoworks
 nav: Providers
 network: true
-overview: 'Infoworks publishes 64 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Configurations API, Admin Metadata Backup API, Admin Metadata Cleanup API, and 61 more. Tagged areas include Data Engineering, Data Integration, Data Ingestion, Data Pipeline, and Workflow Orchestration.
+overview: 'Infoworks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 64 APIs, including Admin Configurations API, Admin Metadata Backup API, Admin Metadata Cleanup API, and 61 more. Tagged areas include Data Engineering, Data Integration, Data Ingestion, Data Pipeline, and Workflow Orchestration.
 
 
   The Infoworks catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -515,7 +527,7 @@ plans:
 - name: Infoworks Plans Pricing
   plan_count: 0
   slug: infoworks-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: Infoworks Rate Limits
@@ -535,23 +547,40 @@ rules:
   slug: infoworks-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 41.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.03
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.6
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 47.9
-    developer_ergonomics: 66.1
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 40.9
+    contract_quality: 52.1
+    developer_ergonomics: 45.9
+    discoverability: 73.2
+    operational_transparency: 28.6
+  previous_composite: 45.0
   provenance:
     conformance: derived
     contracts:
@@ -566,10 +595,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
@@ -595,10 +624,13 @@ skill_count: 3
 skills:
 - name: infoworks-authenticate
   slug: infoworks-authenticate
+  url: https://artifacts.apis.io/infoworks/skills/infoworks-authenticate.md
 - name: infoworks-onboard-source
   slug: infoworks-onboard-source
+  url: https://artifacts.apis.io/infoworks/skills/infoworks-onboard-source.md
 - name: infoworks-run-workflow
   slug: infoworks-run-workflow
+  url: https://artifacts.apis.io/infoworks/skills/infoworks-run-workflow.md
 slug: infoworks
 tags:
 - Data Engineering

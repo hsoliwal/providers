@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 9.5
-  scored_at: '2026-11-06'
+  score: 10.7
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: 'The CIP Kernel is a Super Long-Term Support (SLTS) Linux kernel branch maintained for ten or more years, providing a stable base for industrial systems that must remain in service across multi-decade '
@@ -127,7 +139,7 @@ common:
   url: https://cip-project.org/blog/
 - group: docs
   href: https://artifacts.apis.io/civil-infrastructure-platform/openapi/_original/civil-infrastructure-platform-tec-v1-openapi-original.json
-  title: ''
+  title: CIP Events REST API (tec/v1)
   type: OpenAPI
   url: openapi/_original/civil-infrastructure-platform-tec-v1-openapi-original.json
 - group: agent
@@ -170,7 +182,7 @@ common:
   type: Conformance
   url: conformance/civil-infrastructure-platform-conformance.yml
 - group: auth
-  title: ''
+  title: OpenSSF Best Practices — Gold badge
   type: Compliance
   url: https://www.bestpractices.dev/projects/10564
 - group: auth
@@ -179,7 +191,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/civil-infrastructure-platform-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: CIP security fix and vulnerability reporting process
   type: Security
   url: https://wiki.linuxfoundation.org/civilinfrastructureplatform/cipkernelmaintenance#security_fixes
 - group: build
@@ -250,13 +262,21 @@ common:
   type: X-MCPServerCandidate
   url: mcp/civil-infrastructure-platform-mcp.yml
 - group: docs
-  title: ''
+  title: Live self-served OpenAPI 3.0.4 reference for the CIP Events REST API
   type: APIReference
   url: https://cip-project.org/wp-json/tec/v1/docs
 - group: build
-  title: ''
+  title: CIP GitHub organization (0 public repos — the code lives on GitLab)
   type: GitHubOrganization
   url: https://github.com/cip-project
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.cip-project.org/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://cip-project.org/.well-known/agent-skills/index.json
 created: '2026-03-16'
 description: 'The Civil Infrastructure Platform (CIP) is a Linux Foundation collaborative project that builds an industrial-grade open source base layer for civil infrastructure systems such as transportation, power generation and distribution, building and city management, industrial control, and healthcare equipment. CIP curates a Super Long-Term Support (SLTS) kernel and core user-space packages that can be maintained for more than ten years, plus working groups for security (IEC 62443 alignment), software update, real-time, and testing. CIP''s primary programmable interface is source code — the kernel, CIP Core images and tooling published through GitLab and Debian-derived package archives — and it publishes machine-readable product lifecycle data for those. CIP also serves one live REST API: its own event calendar at cip-project.org/wp-json, declared in an RFC 9727 /.well-known/api-catalog and described by OpenAPI documents the site serves itself.'
 finops:
@@ -278,18 +298,18 @@ modified: '2026-09-16'
 name: Civil Infrastructure Platform
 nav: Providers
 network: true
-overview: 'Civil Infrastructure Platform publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Embedded, Industrial, Infrastructure, Linux, and Linux Foundation.
+overview: 'Civil Infrastructure Platform publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs. Tagged areas include Embedded, Industrial, Infrastructure, Linux, and Linux Foundation.
 
 
   The Civil Infrastructure Platform catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Civil Infrastructure Platform''s developer surface includes authentication, GitHub presence, engineering blog, documentation, support, pricing, signup flow, and 36 more developer resources.'
+  Civil Infrastructure Platform''s developer surface includes authentication, GitHub presence, engineering blog, documentation, support, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Civil Infrastructure Platform Plans Pricing
   plan_count: 0
   slug: civil-infrastructure-platform-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Civil Infrastructure Platform Rate Limits
@@ -309,9 +329,26 @@ rules:
   slug: civil-infrastructure-platform-rules
 score:
   band: thin
-  composite: 34.8
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.89
+      facet: regulatory
+      mean: 15.1
+      score: 34.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.08
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 41.8
     catalog_earned_first_party: 0.0
     catalog_gap: 73.3
@@ -319,13 +356,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 29.5
-    contract_quality: 10.7
-    developer_ergonomics: 37.5
+    contract_quality: 12.7
+    developer_ergonomics: 29.7
     discoverability: 71.4
-    operational_transparency: 28.9
-  previous_composite: 34.8
+    operational_transparency: 28.6
+  previous_composite: 32.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -335,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -360,6 +397,7 @@ skill_count: 1
 skills:
 - name: Read CIP events, venues and organizers
   slug: civil-infrastructure-platform-read-events
+  url: https://artifacts.apis.io/civil-infrastructure-platform/skills/civil-infrastructure-platform-read-events.md
 slug: civil-infrastructure-platform
 tags:
 - Embedded

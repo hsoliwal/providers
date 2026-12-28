@@ -21,44 +21,56 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.1
-  scored_at: '2026-11-06'
+  score: 55.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 114
-  human_in_the_loop: 93
+  human_in_the_loop: 12
   name: Drata Agentic Access
-  operation_count: 238
+  operation_count: 253
   slug: drata-agentic-access
-  summary_line: 238 operations · 114 acting · 93 human-in-the-loop
+  summary_line: 253 operations · 114 acting · 12 human-in-the-loop
 api_count: 3
 apis:
 - description: Drata's hosted remote Model Context Protocol server (Beta). MCP-compatible clients (Claude, ChatGPT, Cursor, Microsoft Copilot) connect over OAuth 2.1 with PKCE to regional endpoints for the US, EU an
   name: Drata MCP Server
   slug: mcp
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Account Members API from Drata — 3 operation(s) for account members.
   name: Drata Account Members API
   phrasing_intents:
@@ -76,8 +88,8 @@ apis:
     question: What's the way to resend an invitation email to an account member?
   phrasing_ops: 4
   slug: drata-account-members-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Accounts API from Drata — 3 operation(s) for accounts.
   name: Drata Accounts API
   phrasing_intents:
@@ -367,8 +379,8 @@ apis:
     question: Can I remove a device I pushed through a custom connection?
   phrasing_ops: 7
   slug: drata-devices-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Documents API from Drata — 4 operation(s) for documents.
   name: Drata Documents API
   phrasing_intents:
@@ -530,8 +542,8 @@ apis:
     question: How do I remove an employee identity from a custom HRIS connection?
   phrasing_ops: 4
   slug: drata-hris-user-identities-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Knowledge Base API from Drata — 3 operation(s) for knowledge base.
   name: Drata Knowledge Base API
   phrasing_intents:
@@ -571,8 +583,8 @@ apis:
     question: Which resources currently pass a given monitoring test?
   phrasing_ops: 6
   slug: drata-monitoring-tests-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Organization API from Drata — 4 operation(s) for organization.
   name: Drata Organization API
   phrasing_intents:
@@ -668,8 +680,8 @@ apis:
     question: Can I fetch one translated variant of a policy version by its ID?
   phrasing_ops: 3
   slug: drata-policy-languages-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Portals API from Drata — 1 operation(s) for portals.
   name: Drata Portals API
   phrasing_intents:
@@ -691,8 +703,8 @@ apis:
     question: Can I change how procurement records map to vendor fields?
   phrasing_ops: 2
   slug: drata-procurement-connection-mappings-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Products API from Drata — 1 operation(s) for products.
   name: Drata Products API
   phrasing_intents:
@@ -701,8 +713,8 @@ apis:
     question: Which products are set up in our trust center?
   phrasing_ops: 1
   slug: drata-products-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Questionnaires API from Drata — 2 operation(s) for questionnaires.
   name: Drata Questionnaires API
   phrasing_intents:
@@ -714,8 +726,8 @@ apis:
     question: Where can I download a questionnaire once it's completed?
   phrasing_ops: 2
   slug: drata-questionnaires-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Requests API from Drata — 3 operation(s) for requests.
   name: Drata Requests API
   phrasing_intents:
@@ -840,8 +852,8 @@ apis:
     question: What does the risk heatmap look like for a register?
   phrasing_ops: 8
   slug: drata-risks-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Tags API from Drata — 1 operation(s) for tags.
   name: Drata Tags API
   phrasing_intents:
@@ -875,8 +887,8 @@ apis:
     question: What policy renewals and vendor reviews are coming due?
   phrasing_ops: 6
   slug: drata-tasks-api
-- baseURL: https://public-api.drata.com/public/v2
-  baseurl_source: declared
+- baseURL: https://app.safebase.io/api/ext/v1/rest
+  baseurl_source: contract
   description: The Trust Center Updates API from Drata — 4 operation(s) for trust center updates.
   name: Drata Trust Center Updates API
   phrasing_intents:
@@ -1081,27 +1093,80 @@ apis:
   baseurl_source: declared
   description: The auth0-proxy API from Drata — 5 operation(s) for auth0-proxy.
   name: Drata Auth0 Proxy API
+  phrasing_intents:
+  - id: get_openid_configuration_auth0_proxy__well_known_openid_configuration_get
+    intent: Get the Auth0 OpenID configuration
+    question: Where is the OpenID configuration for Auth0's proxy?
+  - id: getAuth0ProxyWellKnownOpenidConfiguration
+    intent: Get Auth0's OpenID discovery document
+    question: Where can I fetch the OpenID Connect discovery document for Auth0?
+  - id: get_oauth_authorization_server_auth0_proxy__well_known_oauth_authorization_server_get
+    intent: Get the OAuth authorization server document
+    question: What does the OAuth authorization server document point to for Auth0?
+  - id: getAuth0ProxyWellKnownOauthAuthorizationServer
+    intent: Get the OAuth authorization server document
+    question: Does the OAuth client expect an authorization server document at a different path?
+  - id: authorize_auth0_proxy_authorize_get
+    intent: Authorize through the Auth0 proxy
+    question: How do I send an authorization request through the Auth0 proxy?
+  phrasing_ops: 5
   slug: drata-auth0-proxy-api
 - baseURL: https://mcp.drata.com/mcp/
   baseurl_source: declared
   description: The Health API from Drata — 1 operation(s) for health.
   name: Drata Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check the service health
+    question: Is the Drata service up right now?
+  phrasing_ops: 1
   slug: drata-health-api
 - baseURL: https://mcp.drata.com/mcp/
   baseurl_source: declared
   description: The Ready API from Drata — 1 operation(s) for ready.
   name: Drata Ready API
+  phrasing_intents:
+  - id: ready_ready_get
+    intent: Check the readiness of the API
+    question: Is the Drata Ready API up and responding?
+  phrasing_ops: 1
   slug: drata-ready-api
 - baseURL: https://mcp.drata.com/mcp/
   baseurl_source: declared
   description: The .well Known API from Drata — 4 operation(s) for .well known.
   name: Drata .well Known API
+  phrasing_intents:
+  - id: oauth_authorization_server__well_known_openid_configuration_get
+    intent: Get the OpenID configuration
+    question: Where is the OpenID configuration for my MCP client?
+  - id: options_handler__well_known_openid_configuration_options
+    intent: Preflight CORS for OpenID config
+    question: What CORS preflight does the root-level OIDC config accept?
+  - id: oauth_authorization_server__well_known_oauth_authorization_server_mcp_get
+    intent: Get MCP authorization server metadata
+    question: Where is the MCP authorization server metadata?
+  - id: options_handler__well_known_oauth_authorization_server_mcp_options
+    intent: Preflight CORS for MCP auth server
+    question: What CORS preflight does the MCP authorization server accept?
+  - id: oauth_authorization_server__well_known_oauth_authorization_server_get
+    intent: Get root OAuth authorization server metadata
+    question: What does the root-level OAuth authorization server metadata document contain for MCP clients?
+  - id: options_handler__well_known_oauth_authorization_server_options
+    intent: Preflight CORS for root auth server
+    question: What CORS preflight does the root authorization server accept?
+  - id: oauth_protected_resource__well_known_oauth_protected_resource_get
+    intent: Get OAuth protected resource metadata
+    question: Where is the OAuth protected resource metadata?
+  - id: options_handler__well_known_oauth_protected_resource_options
+    intent: Preflight CORS for protected resource metadata
+    question: What CORS preflight does the protected resource metadata accept?
+  phrasing_ops: 8
   slug: drata-well-known-api
 artifact_total: 72
 common:
 - group: other
   href: https://artifacts.apis.io/drata/capabilities/drata-capability-edges.yml
-  title: ''
+  title: Drata Business Capability Map
   type: CapabilityMap
   url: capabilities/drata-capability-edges.yml
 - group: agent
@@ -1232,7 +1297,7 @@ common:
   url: examples/drata-examples.yml
 - group: agent
   href: https://artifacts.apis.io/drata/skills/_index.yml
-  title: ''
+  title: Drata Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: operate
@@ -1292,6 +1357,35 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://drata.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/drata/terms/drata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/drata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/drata/privacy/drata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/drata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/drata/eligibility/drata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/drata-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/drata/ai-preferences/drata-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/drata-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/drata/data-license/drata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/drata-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/drata/drata-claude-plugin
 created: '2026-05-08'
 description: Drata is a continuous security and compliance automation platform supporting SOC 2, ISO 27001, HIPAA, PCI DSS, GDPR, and more, with policies, evidence, and trust center. Drata exposes a public REST API plus the SafeBase Trust API (acquired) and a Custom Connections framework for evidence collection.
 finops:
@@ -1312,18 +1406,18 @@ modified: '2026-08-27'
 name: Drata
 nav: Providers
 network: true
-overview: 'Drata publishes 56 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Members API, Accounts API, Assets API, and 53 more. Tagged areas include GRC, Compliance, SOC 2, ISO 27001, and Security.
+overview: 'Drata publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Account Members API, Accounts API, Assets API, and 53 more. Tagged areas include GRC, Compliance, SOC 2, ISO 27001, and Security.
 
 
   The Drata catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Drata''s developer surface includes authentication, changelog, code examples, documentation, API reference, getting-started guide, support, and 35 more developer resources.'
+  Drata''s developer surface includes authentication, changelog, code examples, documentation, API reference, getting-started guide, support, and 41 more developer resources.'
 plans:
 - name: Drata Plans Pricing
   plan_count: 1
   slug: drata-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Drata Rate Limits
@@ -1348,31 +1442,54 @@ scopes:
   summary_line: 34 scopes
 score:
   band: exemplar
-  composite: 70.7
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 62.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.33
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 58.6
-    developer_ergonomics: 58.9
-    discoverability: 73.3
-    operational_transparency: 65.8
-  previous_composite: 70.6
+    contract_quality: 65.5
+    developer_ergonomics: 57.6
+    discoverability: 80.0
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 92.9
+      callable: 92.7
       derived: 0
-      marker_coverage: 7.1
-      total: 56
+      marker_coverage: 7.3
+      total: 55
     mcp: first-party
     skills: derived
   regulatory:
@@ -1380,9 +1497,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1409,14 +1526,19 @@ skill_count: 5
 skills:
 - name: drata-audit-readiness-report
   slug: drata-audit-readiness-report
+  url: https://artifacts.apis.io/drata/skills/drata-audit-readiness-report.md
 - name: drata-custom-connection-sync
   slug: drata-custom-connection-sync
+  url: https://artifacts.apis.io/drata/skills/drata-custom-connection-sync.md
 - name: drata-evidence-upload
   slug: drata-evidence-upload
+  url: https://artifacts.apis.io/drata/skills/drata-evidence-upload.md
 - name: drata-risk-register-review
   slug: drata-risk-register-review
+  url: https://artifacts.apis.io/drata/skills/drata-risk-register-review.md
 - name: drata-vendor-security-review
   slug: drata-vendor-security-review
+  url: https://artifacts.apis.io/drata/skills/drata-vendor-security-review.md
 slug: drata
 tags:
 - GRC

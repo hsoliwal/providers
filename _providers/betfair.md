@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -84,7 +96,7 @@ apis:
   description: Session login, keep-alive, and logout via Betfair identity SSO.
   name: Betfair Identity API
   slug: betfair-identity-api
-artifact_total: 21
+artifact_total: 38
 asyncapis:
 - description: 'AsyncAPI 2.6 description of the Betfair **Exchange Stream API** - Betfair''s low-latency, subscription-based push channel for market and order changes. IMPORTANT TRANSPORT NOTE: this is **NOT a WebSock'
   name: Betfair Exchange Stream API (SSL/TCP)
@@ -109,6 +121,75 @@ collections:
   name: Betfair Exchange API (API-NG)
   slug: open-betfair
 common:
+- group: design
+  href: https://artifacts.apis.io/betfair/rules/betfair-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/betfair-rules.yml
+- group: design
+  href: https://artifacts.apis.io/betfair/rules/betfair-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/betfair-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/betfair/json-ld/betfair-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/betfair-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/betfair/vocabulary/betfair-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/betfair-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/betfair/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/betfair/data-model/betfair-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/betfair-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/betfair/errors/betfair-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/betfair-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/betfair/conformance/betfair-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/betfair-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/betfair/hosts/betfair-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/betfair-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/betfair/integrations/betfair-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/betfair-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/betfair/vendors/betfair-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/betfair-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/betfair/packages/betfair-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/betfair-packages.yml
+- group: build
+  href: https://artifacts.apis.io/betfair/packages/betfair-packages.yml
+  title: ''
+  type: Packages
+  url: packages/betfair-packages.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/betfair
 - group: agent
   href: https://artifacts.apis.io/betfair/agentic-access/betfair-agentic-access.yml
   title: ''
@@ -162,18 +243,57 @@ finops:
   slug: betfair-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/betfair.png
+json_schemas:
+- name: AccountFundsResponse
+  property_count: 7
+  slug: betfair-account-funds-response
+- name: CurrentOrderSummaryReport
+  property_count: 2
+  slug: betfair-current-order-summary-report
+- name: HistoricDataFilter
+  property_count: 11
+  slug: betfair-historic-data-filter
+- name: LoginResponse
+  property_count: 4
+  slug: betfair-login-response
+- name: MarketBook
+  property_count: 6
+  slug: betfair-market-book
+- name: MarketCatalogue
+  property_count: 4
+  slug: betfair-market-catalogue
+- name: MarketFilter
+  property_count: 10
+  slug: betfair-market-filter
+- name: PlaceExecutionReport
+  property_count: 5
+  slug: betfair-place-execution-report
+- name: PlaceInstruction
+  property_count: 5
+  slug: betfair-place-instruction
+- name: SsoStatusResponse
+  property_count: 4
+  slug: betfair-sso-status-response
+- name: TimeRange
+  property_count: 2
+  slug: betfair-time-range
+jsonld:
+- class_count: 16
+  name: Betfair Context
+  property_count: 62
+  slug: betfair-context
 layout: provider
 modified: '2026-07-03'
 name: Betfair
 nav: Providers
 network: true
-overview: 'Betfair publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Exchange Stream API, Accounts API, Betting API, and 4 more. Tagged areas include Betting Exchange, Sports Betting, Wagering, Trading, and Market Data.
+overview: 'Betfair publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Exchange Stream API, Accounts API, Betting API, and 4 more. Tagged areas include Betting Exchange, Sports Betting, Wagering, Trading, and Market Data.
 
 
-  The Betfair catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Betfair catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Betfair''s developer surface includes authentication, documentation, and 7 more developer resources.'
+  Betfair''s developer surface includes authentication, documentation, and 21 more developer resources.'
 plans:
 - name: Betfair Plans Pricing
   plan_count: 4
@@ -196,40 +316,72 @@ rules:
     info: 1
     warn: 6
   slug: betfair-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Betfair API Rules
+  rule_count: 68
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 3
+    warn: 3
+  slug: betfair-rules
 score:
   band: thin
-  composite: 29.9
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.54
+      facet: regulatory
+      mean: 20.6
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.02
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 47.5
+    artifact_dirs: 28
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 13.6
-    contract_quality: 54.6
-    developer_ergonomics: 29.8
+    access_clarity: 6.4
+    contract_governance: 22.0
+    contract_quality: 66.5
+    developer_ergonomics: 37.8
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 29.9
+    operational_transparency: 11.9
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -244,6 +396,20 @@ security:
   name: Betfair Domain Security
   slug: betfair-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 4
+skills:
+- name: betfair-authenticate-session
+  slug: betfair-authenticate-session
+  url: https://artifacts.apis.io/betfair/skills/betfair-authenticate-session.md
+- name: betfair-get-account-overview
+  slug: betfair-get-account-overview
+  url: https://artifacts.apis.io/betfair/skills/betfair-get-account-overview.md
+- name: betfair-historic-data-download
+  slug: betfair-historic-data-download
+  url: https://artifacts.apis.io/betfair/skills/betfair-historic-data-download.md
+- name: betfair-place-bet
+  slug: betfair-place-bet
+  url: https://artifacts.apis.io/betfair/skills/betfair-place-bet.md
 slug: betfair
 tags:
 - Betting Exchange

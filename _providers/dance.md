@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -88,6 +100,11 @@ common:
   title: ''
   type: Pricing
   url: https://dance.co/ebike
+- group: other
+  href: https://artifacts.apis.io/dance/privacy/dance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dance-privacy-policy.yml
 created: '2026-07-17'
 description: Dance is a Berlin-based electric mobility subscription company that offers e-bikes and e-mopeds as an all-in-one monthly subscription. A single fixed monthly fee bundles the vehicle together with on-demand repairs and maintenance, fast replacements, and theft protection, so members can ride without owning or servicing the hardware themselves. Dance operates in Berlin, Hamburg, and Paris, with product lines including the Dance One and Dance One Step e-bikes and the Dance Moped. Founded in 2020 by SoundCloud co-founders Alexander Ljung and Eric Quidenus-Wahlforss with Jimdo co-founder Christian Springub, Dance is a consumer-facing, app-based service backed by HV Capital. It does not currently publish a public developer API; this profile captures the company's public web, help, and security surface.
 image: https://dance.co/social.jpg
@@ -99,13 +116,24 @@ network: true
 overview: 'Dance is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Mobility, Micromobility, and E-Bikes.
 
 
-  Dance''s developer surface includes engineering blog, support, pricing, and 8 more developer resources.'
-random_paper: 3
+  Dance''s developer surface includes engineering blog, support, pricing, and 9 more developer resources.'
+random_paper: 27
 score:
   band: emerging
-  composite: 14.6
+  composite: 14.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.02
+      facet: regulatory
+      mean: 15.1
+      score: 21.9
+      weight: 0.15
+    base: 13.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.44
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,12 +141,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -127,15 +155,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 14.6
+  previous_composite: 14.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

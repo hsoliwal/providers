@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -53,27 +65,74 @@ apis:
   baseurl_source: declared
   description: Operations related to freelancer service charge invoices
   name: Malt Fee Invoices API
+  phrasing_intents:
+  - id: findFeeInvoices
+    intent: List service charge invoices
+    question: How much has Malt charged me in service fees this month?
+  - id: getFeeInvoice
+    intent: Get a service charge invoice
+    question: What are the details of one of my fee invoices?
+  - id: getFeeInvoicePdf
+    intent: Download a service charge invoice as PDF
+    question: Can I download a fee invoice as a PDF?
+  phrasing_ops: 3
   slug: malt-fee-invoices-api
 - baseURL: https://api.malt.com
   baseurl_source: declared
   description: Operations related to freelancer invoices
   name: Malt Invoices API
+  phrasing_intents:
+  - id: findInvoices
+    intent: List invoices in a date range
+    question: Which invoices have I issued between two dates?
+  - id: getInvoice
+    intent: Get an invoice
+    question: What are the details of one invoice?
+  - id: getInvoicePdf
+    intent: Download an invoice as PDF
+    question: Can I download an invoice as a PDF?
+  phrasing_ops: 3
   slug: malt-invoices-api
 - baseURL: https://api.malt.com
   baseurl_source: declared
   description: Operations related to freelancer payments
   name: Malt Payments API
+  phrasing_intents:
+  - id: findPayments
+    intent: List payments received as a freelancer
+    question: How much has my client paid me this month?
+  phrasing_ops: 1
   slug: malt-payments-api
 - baseURL: https://api.malt.com
   baseurl_source: declared
   description: Manage users
   name: Malt SCIM API
+  phrasing_intents:
+  - id: findUsers
+    intent: Query existing users
+    question: How do I find users in Malt by a filter?
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new user to Malt?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I delete a user from Malt?
+  - id: getUserById
+    intent: Fetch an existing user
+    question: How do I look up a user by their ID?
+  - id: modifyUser
+    intent: Deactivate a user
+    question: How do I deactivate a user without deleting them?
+  - id: replaceUser
+    intent: Replace a user's details
+    question: How do I overwrite all of a user's details at once?
+  phrasing_ops: 6
   slug: malt-scim-api
 artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/malt/capabilities/malt-capability-edges.yml
-  title: ''
+  title: Malt Business Capability Map
   type: CapabilityMap
   url: capabilities/malt-capability-edges.yml
 - group: company
@@ -274,7 +333,7 @@ modified: '2026-09-16'
 name: Malt
 nav: Providers
 network: true
-overview: 'Malt publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fee Invoices API, Invoices API, Payments API, and 1 more. Tagged areas include Company, Marketplace, Freelance Marketplace, Freelance Management System, and Talent Marketplace.
+overview: 'Malt publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Fee Invoices API, Invoices API, Payments API, and 1 more. Tagged areas include Company, Marketplace, Freelance Marketplace, Freelance Management System, and Talent Marketplace.
 
 
   The Malt catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -285,7 +344,7 @@ plans:
 - name: Malt Plans Pricing
   plan_count: 3
   slug: malt-plans-pricing
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: Malt Rate Limits
@@ -304,10 +363,27 @@ rules:
     warn: 8
   slug: malt-rules
 score:
-  band: strong
-  composite: 56.9
+  band: developing
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 19.5
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.44
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -315,12 +391,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 55.8
-    developer_ergonomics: 58.9
-    discoverability: 67.0
-    operational_transparency: 28.9
+    contract_quality: 61.1
+    developer_ergonomics: 57.6
+    discoverability: 67.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -329,7 +405,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 56.9
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,13 +421,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/malt/malt-2026-09-02T150425.png
 security:
 - kind: authentication
@@ -370,10 +446,13 @@ skill_count: 3
 skills:
 - name: Reconcile Malt freelancer revenue for a period
   slug: malt-freelancer-revenue-reconciliation
+  url: https://artifacts.apis.io/malt/skills/malt-freelancer-revenue-reconciliation.md
 - name: Retrieve a Malt invoice document as a PDF
   slug: malt-invoice-document-retrieval
+  url: https://artifacts.apis.io/malt/skills/malt-invoice-document-retrieval.md
 - name: Provision and offboard Malt users via SCIM 2.0
   slug: malt-scim-user-lifecycle
+  url: https://artifacts.apis.io/malt/skills/malt-scim-user-lifecycle.md
 slug: malt
 tags:
 - Company

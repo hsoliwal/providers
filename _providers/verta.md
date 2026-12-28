@@ -7,36 +7,49 @@ access_model:
   public: false
   source:
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.5
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 178
   human_in_the_loop: 0
@@ -101,7 +114,7 @@ apis:
   description: The VersioningService API from Verta — 40 operation(s) for versioningservice.
   name: Verta VersioningService API
   slug: verta-versioningservice-api
-artifact_total: 27
+artifact_total: 28
 collections:
 - collection_type: open
   name: deployment/APISync.proto AuthzService API
@@ -137,13 +150,18 @@ collections:
   name: deployment/APISync.proto AuthzService VersioningService API
   slug: open-verta-versioningservice-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/verta/security/verta-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/verta-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/verta/capabilities/verta-capability-edges.yml
-  title: ''
+  title: Verta Business Capability Map
   type: CapabilityMap
   url: capabilities/verta-capability-edges.yml
 - group: other
-  title: ''
+  title: Cloudera
   type: ParentCompany
   url: https://apis.io/providers/cloudera/
 - group: company
@@ -164,7 +182,7 @@ common:
   type: Overlay
   url: overlays/verta-apisync-overlay.yaml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/VertaAI/modeldb/blob/main/LICENSE
 - group: agent
@@ -244,6 +262,16 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/VertaAI/modeldb
+- group: commercial
+  href: https://artifacts.apis.io/verta/terms/verta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/verta-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/verta/data-license/verta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/verta-data-license.yml
 created: '2026-07-17'
 description: Verta was an MLOps model-management, experiment-tracking, and model-registry platform (verta.ai) acquired by Cloudera on 2024-06-03; verta.ai now redirects to Cloudera Machine Learning. Its open-source core, ModelDB (Apache-2.0, github.com/VertaAI/modeldb), remains actively maintained and provides ML model versioning, metadata management, and experiment tracking. The REST API is a grpc-gateway transcoding of the ModelDB and UAC gRPC services — 11 services and 264 operations served under /v1 — covering projects, experiments, experiment runs, datasets, a model registry, Git-style versioning, deployment stages, monitoring, and SCIM/UAC access control.
 image: https://github.com/VertaAI.png
@@ -252,14 +280,14 @@ modified: '2026-09-16'
 name: Verta
 nav: Providers
 network: true
-overview: 'Verta publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including AuthzService API, DatasetService API, ExperimentRunService API, and 8 more. Tagged areas include MLOps, Machine Learning, Model Management, Experiment Tracking, and Model Registry.
+overview: 'Verta publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including AuthzService API, DatasetService API, ExperimentRunService API, and 8 more. Tagged areas include MLOps, Machine Learning, Model Management, Experiment Tracking, and Model Registry.
 
 
   The Verta catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Verta''s developer surface includes authentication, changelog, documentation, and 20 more developer resources.'
-random_paper: 18
+  Verta''s developer surface includes authentication, changelog, documentation, and 23 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -274,10 +302,32 @@ rules:
     warn: 2
   slug: verta-rules
 score:
-  band: emerging
-  composite: 24.8
+  band: thin
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: base
+      contribution: -0.22
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 27.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.84
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -285,16 +335,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 18.2
-    contract_quality: 34.2
-    developer_ergonomics: 20.8
+    contract_quality: 37.3
+    developer_ergonomics: 20.3
     discoverability: 78.6
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 24.8
+  previous_composite: 26.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -310,9 +360,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -323,12 +373,18 @@ security:
   name: Verta Authentication
   slug: verta-authentication
   summary_line: custom · 0 schemes
+- kind: domain-security
+  name: Verta Domain Security
+  slug: verta-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Register and version a model in Verta ModelDB
   slug: verta-register-model
+  url: https://artifacts.apis.io/verta/skills/verta-register-model.md
 - name: Track an ML experiment in Verta ModelDB
   slug: verta-track-experiment
+  url: https://artifacts.apis.io/verta/skills/verta-track-experiment.md
 slug: verta
 tags:
 - MLOps

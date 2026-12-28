@@ -17,39 +17,53 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - baseURL: https://api.merqube.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The helper API from MerQube — 14 operation(s) for helper.
   name: MerQube Helper API
   slug: merqube-helper-api
 - baseURL: https://api.merqube.com
   baseurl_source: declared
+  conformant_ops: 0
   description: tickers for various providers
   name: MerQube Identifier API
   slug: merqube-identifier-api
@@ -70,25 +84,29 @@ apis:
   slug: merqube-options-api
 - baseURL: https://api.merqube.com
   baseurl_source: declared
+  conformant_ops: 0
   description: list of portfolio handlers
   name: MerQube Portfolio Handler API
   slug: merqube-portfolio-handler-api
 - baseURL: https://api.merqube.com
   baseurl_source: declared
+  conformant_ops: 0
   description: securities
   name: MerQube Security API
   slug: merqube-security-api
 - baseURL: https://api.merqube.com
   baseurl_source: declared
+  conformant_ops: 0
   description: lists of securities
   name: MerQube Security List API
   slug: merqube-security-list-api
 - baseURL: https://api.merqube.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The MerQube API API from MerQube — 1 operation(s) for merqube api.
   name: MerQube MerQube API
   slug: merqube-merqube-api-api
-artifact_total: 18
+artifact_total: 19
 common:
 - group: auth
   href: https://artifacts.apis.io/merqube/security/merqube-domain-security.yml
@@ -240,29 +258,62 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/merqube/terms/merqube-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/merqube-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/merqube/privacy/merqube-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/merqube-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/merqube/eligibility/merqube-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/merqube-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/merqube/ai-preferences/merqube-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/merqube-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/merqube/data-license/merqube-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/merqube-data-license.yml
 created: '2026-08-25'
 description: 'MerQube is an index technology company that designs, calculates and administers rules-based investment strategies and custom indices for banks, asset managers and ETF issuers. Its cloud-native platform is API-first: the public MerQube API (api.merqube.com) exposes an IndexAPI for creating, editing, running and deleting index manifests, target portfolios, index documents and identifiers, and a SecAPI for retrieving security metrics, index levels, portfolios and statistics across equities, futures, options and MerQube indices. The company publishes a link-resolved OpenAPI 3.1 description from the API host itself, a browsable rendering at merqube.com/api, a Stoplight documentation portal, and a first-party Apache-2.0 Python client library on PyPI and GitHub.'
+finops:
+- has_sources: true
+  method: derived
+  name: MerQube Finops
+  primary_unit: ''
+  service_category: ''
+  slug: merqube-finops
+  template: true
 image: https://merqube.com/MerQube_Favicon_apple-touch-icon.png
 layout: provider
 modified: '2026-09-16'
 name: MerQube
 nav: Providers
 network: true
-overview: 'MerQube publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Helper API, Identifier API, Index API, and 6 more. Tagged areas include Company, Financial Services, Index Data, Market Data, and Capital Markets.
+overview: 'MerQube publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Helper API, Identifier API, Index API, and 6 more. Tagged areas include Company, Financial Services, Index Data, Market Data, and Capital Markets.
 
 
   The MerQube catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MerQube''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, FAQ, and 26 more developer resources.'
+  MerQube''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, FAQ, and 31 more developer resources.'
 plans:
-- name: Merqube Plans Pricing
+- name: MerQube Plans Pricing
   plan_count: 0
   slug: merqube-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 0
-  name: Merqube Rate Limits
+  name: MerQube Rate Limits
   slug: merqube-rate-limits
 rules:
 - authorship: generated
@@ -279,9 +330,26 @@ rules:
   slug: merqube-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.54
+      facet: regulatory
+      mean: 20.6
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.05
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -289,13 +357,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 44.0
-    developer_ergonomics: 70.8
+    contract_quality: 51.1
+    developer_ergonomics: 71.5
     discoverability: 71.4
-    operational_transparency: 18.4
-  previous_composite: 39.8
+    operational_transparency: 19.0
+  previous_composite: 40.1
   provenance:
     conformance: derived
     contracts:
@@ -310,33 +378,37 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/merqube/merqube-2026-09-02T150527.png
 security:
 - kind: authentication
-  name: Merqube Authentication
+  name: MerQube Authentication
   slug: merqube-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Merqube Domain Security
+  name: MerQube Domain Security
   slug: merqube-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 4
 skills:
 - name: merqube-discover-public-indices
   slug: merqube-discover-public-indices
+  url: https://artifacts.apis.io/merqube/skills/merqube-discover-public-indices.md
 - name: merqube-rehearse-index-creation
   slug: merqube-rehearse-index-creation
+  url: https://artifacts.apis.io/merqube/skills/merqube-rehearse-index-creation.md
 - name: merqube-retrieve-index-levels
   slug: merqube-retrieve-index-levels
+  url: https://artifacts.apis.io/merqube/skills/merqube-retrieve-index-levels.md
 - name: merqube-update-target-portfolio
   slug: merqube-update-target-portfolio
+  url: https://artifacts.apis.io/merqube/skills/merqube-update-target-portfolio.md
 slug: merqube
 tags:
 - Company
@@ -344,7 +416,7 @@ tags:
 - Index Data
 - Market Data
 - Capital Markets
-- investment-strategies
+- Investment Strategies
 - Asset Management
 - ETFs
 - Structured Products

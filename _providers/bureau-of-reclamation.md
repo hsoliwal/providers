@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bureau Of Reclamation Agentic Access
+  name: Bureau of Reclamation Agentic Access
   operation_count: 17
   slug: bureau-of-reclamation-agentic-access
   summary_line: 17 operations
@@ -159,7 +171,7 @@ description: Established in 1902, the Bureau of Reclamation is best known for th
 finops:
 - has_sources: false
   method: generated
-  name: Bureau Of Reclamation Finops
+  name: Bureau of Reclamation Finops
   primary_unit: request
   service_category: API
   slug: bureau-of-reclamation-finops
@@ -178,13 +190,13 @@ overview: 'Bureau of Reclamation is listed with 6 APIs on the [APIs.io](https://
 
   Bureau of Reclamation''s developer surface includes engineering blog, developer portal, and 10 more developer resources.'
 plans:
-- name: Bureau Of Reclamation Plans Pricing
+- name: Bureau of Reclamation Plans Pricing
   plan_count: 3
   slug: bureau-of-reclamation-plans-pricing
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 5
-  name: Bureau Of Reclamation Rate Limits
+  name: Bureau of Reclamation Rate Limits
   slug: bureau-of-reclamation-rate-limits
 rules:
 - authorship: generated
@@ -201,7 +213,18 @@ rules:
   slug: bureau-of-reclamation-rules
 score:
   band: emerging
-  composite: 24.4
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 13.2
+      score: 2.8
+      weight: 0.15
+    base: 27.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.04
   coverage:
     artifact_dirs: 14
     catalog_earned: 50.5
@@ -211,18 +234,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 38.6
-    developer_ergonomics: 21.4
+    contract_quality: 47.3
+    developer_ergonomics: 20.9
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 24.4
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     contracts:
@@ -235,9 +258,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -246,7 +269,7 @@ score:
 screenshot: https://apis.io/screenshots/bureau-of-reclamation/bureau-of-reclamation-2026-06-20T173820.png
 security:
 - kind: domain-security
-  name: Bureau Of Reclamation Domain Security
+  name: Bureau of Reclamation Domain Security
   slug: bureau-of-reclamation-domain-security
   summary_line: TLSv1.2 · DNSSEC · DMARC
 slug: bureau-of-reclamation

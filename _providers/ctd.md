@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Simple REST API exposing the full Connect The Dots relationship graph — reachable people and companies, warm paths to a target (including natural-language and stage-filtered path search), recent job c
@@ -46,6 +58,11 @@ apis:
   slug: ctd-paths-api
 artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/ctd/mcp/ctd-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/ctd-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/ctd/mcp/ctd-mcp.yml
   title: ''
@@ -152,6 +169,36 @@ common:
   title: ''
   type: Website
   url: https://ctd.ai
+- group: commercial
+  href: https://artifacts.apis.io/ctd/terms/ctd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ctd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ctd/privacy/ctd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ctd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ctd/compliance/ctd-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ctd-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ctd/eligibility/ctd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ctd-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ctd/ai-preferences/ctd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ctd-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ctd/data-license/ctd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ctd-data-license.yml
 created: '2026-07-17'
 description: Connect The Dots (CTD) is a relationship intelligence platform that scores every relationship across a team's network — from real two-way email and LinkedIn activity — to surface the warmest introduction path to any person or company. It merges everyone's contacts into one deduplicated "Supergraph," routes intros through the best-connected colleague (including "ghost emails" sent on their behalf), tracks job changes, and activates the network for sales, recruiting, and VC/PE deal sourcing. Everything in the app is exposed through a simple two-header REST API and a hosted MCP server for AI clients like Claude and Cursor. Backed by Norwest Venture Partners.
 image: https://ctd.ai/assets/images/og-default.png
@@ -167,18 +214,29 @@ network: true
 overview: 'Connect The Dots is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Relationship Intelligence, Sales, Warm Introductions, and Network Graph.
 
 
-  Connect The Dots'' developer surface includes authentication, API reference, documentation, pricing, engineering blog, support, signup flow, and 16 more developer resources.'
-random_paper: 3
+  Connect The Dots'' developer surface includes authentication, API reference, documentation, pricing, engineering blog, support, signup flow, and 23 more developer resources.'
+random_paper: 35
 scopes:
-- name: Ctd Scopes
+- name: Connect The Dots Scopes
   scope_count: 2
   slug: ctd-scopes
   summary_line: 2 scopes · authorization_code
 score:
   band: thin
-  composite: 33.3
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    base: 30.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.57
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -186,13 +244,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 5.3
-    developer_ergonomics: 35.7
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 33.3
+    contract_quality: 6.3
+    developer_ergonomics: 34.9
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 35.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -207,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -218,19 +276,19 @@ score:
 screenshot: https://apis.io/screenshots/ctd/ctd-2026-07-25T210842.png
 security:
 - kind: authentication
-  name: Ctd Authentication
+  name: Connect The Dots Authentication
   slug: ctd-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Ctd Domain Security
+  name: Connect The Dots Domain Security
   slug: ctd-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ctd Vulnerability Disclosure
+  name: Connect The Dots Vulnerability Disclosure
   slug: ctd-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Ctd Trust Center
+  name: Connect The Dots Trust Center
   slug: ctd-trust-center
   summary_line: SOC 2 Type II, GDPR, CCPA
 slug: ctd

@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Arphie's remote Model Context Protocol server. It exposes Arphie projects, workload and project-volume metrics, and the company's agentic chat engine to MCP clients such as Claude, ChatGPT, Cursor, an
@@ -100,6 +112,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.arphie.ai/privacy-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.arphie.ai/integrations
 - group: docs
   title: ''
   type: Documentation
@@ -158,6 +174,31 @@ common:
   title: ''
   type: Plans
   url: plans/arphie-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/arphie/terms/arphie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arphie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arphie/privacy/arphie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arphie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arphie/compliance/arphie-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/arphie-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/arphie/eligibility/arphie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arphie-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/arphie/data-license/arphie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arphie-data-license.yml
 created: '2026-07-17'
 description: Arphie is an AI-powered knowledge activation platform that helps go-to-market teams automate RFP (Request for Proposal) responses, security questionnaires, and due-diligence questionnaires. Its AI agents draft answers from a company's knowledge base, cite sources with confidence scores, and integrate with knowledge sources such as Google Drive, SharePoint, Confluence, Notion, Seismic, and Highspot. Arphie is used by high-growth and publicly traded companies to win more deals faster while keeping proposal content accurate, current, and auditable. The company is SOC 2 Type 2 compliant, operates zero data retention with model providers, supports SAML 2.0 SSO and role-based access controls, and is backed by General Catalyst. Arphie publishes no REST API and no OpenAPI, but it does operate a live, remote Model Context Protocol server at https://app.arphie.ai/api/mcp — OAuth-protected, with RFC 9728 protected-resource discovery — that brings Arphie projects, workload metrics, and
   agentic chat into Claude, ChatGPT, Cursor, an IDE, or the terminal. Arphie also serves an llms.txt for AI agents. This profile was surfaced as a portfolio lead and enriched by the API Evangelist pipeline.
@@ -174,12 +215,12 @@ network: true
 overview: 'Arphie is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Artificial Intelligence, Sales Enablement, and RFP Automation.
 
 
-  Arphie''s developer surface includes signup flow, engineering blog, support, documentation, getting-started guide, authentication, and 18 more developer resources.'
+  Arphie''s developer surface includes signup flow, engineering blog, support, documentation, getting-started guide, authentication, and 24 more developer resources.'
 plans:
 - name: Arphie Plans Pricing
   plan_count: 0
   slug: arphie-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: Arphie Rate Limits
@@ -191,9 +232,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 33.5
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.15
+      facet: regulatory
+      mean: 15.1
+      score: 42.8
+      weight: 0.15
+    base: 30.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.05
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -201,13 +253,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 33.5
+    operational_transparency: 9.5
+  previous_composite: 35.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -216,9 +268,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

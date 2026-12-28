@@ -14,37 +14,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 45.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Gb Bank Agentic Access
+  name: GB Bank Agentic Access
   operation_count: 86
   slug: gb-bank-agentic-access
   summary_line: 86 operations · 20 acting
@@ -232,7 +244,7 @@ common:
   url: https://www.gbbank.co.uk/feed/
 - group: other
   href: https://artifacts.apis.io/gb-bank/capabilities/gb-bank-capability-edges.yml
-  title: ''
+  title: GB Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/gb-bank-capability-edges.yml
 - group: auth
@@ -318,13 +330,28 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/thegbb
 - group: other
-  title: ''
+  title: UK Open Banking Open Data Standard
   type: Standard
   url: https://github.com/OpenBankingUK/opendata-api-spec-compiled
 - group: other
-  title: ''
+  title: UK Open Banking Read/Write API Standard
   type: Standard
   url: https://standards.openbanking.org.uk/
+- group: commercial
+  href: https://artifacts.apis.io/gb-bank/terms/gb-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gb-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gb-bank/privacy/gb-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gb-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gb-bank/eligibility/gb-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gb-bank-eligibility.yml
 created: '2026-07-23'
 description: GB Bank Limited is a UK challenger bank headquartered in Middlesbrough (2 Centre Square) with a London office (73 Brook Street, Mayfair). Wholly owned and privately backed rather than a mutual building society, it secured its full UK banking licence in 2022 and is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the PRA (Financial Services Register number 850286). GB Bank funds SME regional property developers and investors with development finance, buy-to-let and bridging loans (typically between £26k and £5m across underserved UK regions) and funds that lending with retail deposits - fixed-rate bonds, notice accounts and easy-access savings accounts protected by the FSCS up to £85,000, managed through an online portal and a GB Bank mobile app. As a small, non-CMA9 FCA-authorised bank focused on savings and secured lending, GB Bank does not operate a public developer portal or a documented UK Open Banking (OBIE / PSD2) API
   surface; the Open Banking API families listed here are represented as the shared industry standard the bank would conform to as an FCA-authorised ASPSP, and are unverified for GB Bank pending a confirmed developer portal or Open Data endpoint.
@@ -334,14 +361,14 @@ modified: '2026-10-06'
 name: GB Bank
 nav: Providers
 network: true
-overview: 'GB Bank publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'GB Bank publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The GB Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GB Bank''s developer surface includes authentication, support, engineering blog, and 19 more developer resources.'
-random_paper: 10
+  GB Bank''s developer surface includes authentication, support, engineering blog, and 22 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -356,15 +383,32 @@ rules:
     warn: 7
   slug: gb-bank-rules
 scopes:
-- name: Gb Bank Scopes
+- name: GB Bank Scopes
   scope_count: 3
   slug: gb-bank-scopes
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 35.1
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 20.4
+      score: 34.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.34
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -372,10 +416,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 46.9
-    developer_ergonomics: 35.7
+    contract_quality: 53.3
+    developer_ergonomics: 34.9
     discoverability: 69.6
     operational_transparency: 0.0
   jurisdiction:
@@ -386,7 +430,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 35.1
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -400,13 +444,15 @@ score:
     jurisdictions:
     - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: obie
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 44.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -414,11 +460,11 @@ score:
 screenshot: https://apis.io/screenshots/gb-bank/gb-bank-2026-07-25T215509.png
 security:
 - kind: authentication
-  name: Gb Bank Authentication
+  name: GB Bank Authentication
   slug: gb-bank-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Gb Bank Domain Security
+  name: GB Bank Domain Security
   slug: gb-bank-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: gb-bank

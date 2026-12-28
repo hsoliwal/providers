@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -18,106 +19,269 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 17
+- acting_count: 19
   human_in_the_loop: 0
   name: Amazon Ground Station Agentic Access
-  operation_count: 33
+  operation_count: 41
   slug: amazon-ground-station-agentic-access
-  summary_line: 33 operations · 17 acting
-api_count: 1
+  summary_line: 41 operations · 19 acting
+api_count: 14
 apis:
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Agent API from Amazon Ground Station — 3 operation(s) for agent.
   name: Amazon Ground Station Agent API
+  phrasing_intents:
+  - id: RegisterAgent
+    intent: Register a Ground Station agent
+    question: How does an agent register itself with AWS Ground Station?
+  - id: UpdateAgentStatus
+    intent: Report an agent's status
+    question: How does an agent report its status back to Ground Station?
+  - id: GetAgentConfiguration
+    intent: Get an agent's configuration
+    question: What configuration does Ground Station send to an agent?
+  phrasing_ops: 3
   slug: amazon-ground-station-agent-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Config API from Amazon Ground Station — 2 operation(s) for config.
   name: Amazon Ground Station Config API
+  phrasing_intents:
+  - id: CreateConfig
+    intent: Create a ground station config
+    question: How do I create a config for scheduling contacts?
+  - id: ListConfigs
+    intent: List Ground Station configs
+    question: Which ground station configs have I created?
+  - id: GetConfig
+    intent: Get a ground station config
+    question: What does a particular config contain?
+  - id: UpdateConfig
+    intent: Update a ground station config
+    question: How do I change the settings of an existing config?
+  - id: DeleteConfig
+    intent: Delete a ground station config
+    question: How do I delete a config I no longer need?
+  phrasing_ops: 5
   slug: amazon-ground-station-config-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Contact API from Amazon Ground Station — 2 operation(s) for contact.
   name: Amazon Ground Station Contact API
+  phrasing_intents:
+  - id: ReserveContact
+    intent: Reserve a satellite contact
+    question: How do I reserve a ground station contact for a satellite?
+  - id: DescribeContact
+    intent: Describe a contact
+    question: What are the details of a satellite contact?
+  - id: CancelContact
+    intent: Cancel or stop a contact
+    question: How do I cancel a contact that hasn't started yet?
+  - id: ListContacts
+    intent: List contacts by status and time
+    question: Which satellite contacts are available in a time window?
+  phrasing_ops: 4
   slug: amazon-ground-station-contact-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Contacts API from Amazon Ground Station — 1 operation(s) for contacts.
   name: Amazon Ground Station Contacts API
+  phrasing_intents:
+  - id: ListContacts
+    intent: List scheduled contacts
+    question: Which ground station contacts are available between two times?
+  phrasing_ops: 1
   slug: amazon-ground-station-contacts-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Ephemerides API from Amazon Ground Station — 1 operation(s) for ephemerides.
   name: Amazon Ground Station Ephemerides API
+  phrasing_intents:
+  - id: ListEphemerides
+    intent: List satellite ephemerides
+    question: Which satellite ephemerides have I uploaded?
+  phrasing_ops: 1
   slug: amazon-ground-station-ephemerides-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Ephemeris API from Amazon Ground Station — 2 operation(s) for ephemeris.
   name: Amazon Ground Station Ephemeris API
+  phrasing_intents:
+  - id: CreateEphemeris
+    intent: Create a satellite ephemeris
+    question: How do I load a satellite's position ephemeris into Ground Station?
+  - id: DescribeEphemeris
+    intent: Get a satellite ephemeris
+    question: What satellite and priority does a given ephemeris use?
+  - id: UpdateEphemeris
+    intent: Enable or disable an ephemeris
+    question: How do I turn an existing ephemeris on or off?
+  - id: DeleteEphemeris
+    intent: Delete a satellite ephemeris
+    question: How do I remove an ephemeris I no longer need?
+  phrasing_ops: 4
   slug: amazon-ground-station-ephemeris-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Groundstation API from Amazon Ground Station — 1 operation(s) for groundstation.
   name: Amazon Ground Station Groundstation API
+  phrasing_intents:
+  - id: ListGroundStations
+    intent: List ground stations
+    question: Which ground stations are available for my satellite?
+  phrasing_ops: 1
   slug: amazon-ground-station-groundstation-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Minute Usage API from Amazon Ground Station — 1 operation(s) for minute usage.
   name: Amazon Ground Station Minute Usage API
+  phrasing_intents:
+  - id: GetMinuteUsage
+    intent: Get the number of reserved minutes used
+    question: How many reserved minutes has my account used this month?
+  phrasing_ops: 1
   slug: amazon-ground-station-minute-usage-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Missionprofile API from Amazon Ground Station — 2 operation(s) for missionprofile.
   name: Amazon Ground Station Missionprofile API
+  phrasing_intents:
+  - id: CreateMissionProfile
+    intent: Create a mission profile
+    question: How do I set up a mission profile that receives telemetry from a satellite?
+  - id: ListMissionProfiles
+    intent: List mission profiles
+    question: Which mission profiles are configured for my Ground Station?
+  - id: GetMissionProfile
+    intent: Get a mission profile
+    question: What are the settings of one mission profile?
+  - id: UpdateMissionProfile
+    intent: Update a mission profile
+    question: Can I change the minimum viable contact duration on an existing mission profile?
+  - id: DeleteMissionProfile
+    intent: Delete a mission profile
+    question: How do I delete a mission profile I no longer use?
+  phrasing_ops: 5
   slug: amazon-ground-station-missionprofile-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Satellite API from Amazon Ground Station — 2 operation(s) for satellite.
   name: Amazon Ground Station Satellite API
+  phrasing_intents:
+  - id: GetSatellite
+    intent: Get a satellite
+    question: What are the details of a satellite by its ID?
+  - id: ListSatellites
+    intent: List satellites
+    question: Which satellites are available in Ground Station?
+  phrasing_ops: 2
   slug: amazon-ground-station-satellite-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Ground Station — 2 operation(s) for tags.
   name: Amazon Ground Station Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: What tags are assigned to a ground station or mission profile?
+  - id: TagResource
+    intent: Tag a resource
+    question: How do I add a tag to a ground station or mission profile?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag from a ground station or mission profile?
+  phrasing_ops: 3
   slug: amazon-ground-station-tags-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Ground Station Operations API from Amazon Ground Station — 5 operation(s) for ground station operations.
   name: Amazon Ground Station Ground Station Operations API
+  phrasing_intents:
+  - id: GetAgentTaskResponseUrl
+    intent: Get a presigned URL for agent task logs
+    question: How does a Ground Station Agent upload its task response logs?
+  - id: CreateDataflowEndpointGroupV2
+    intent: Create a V2 dataflow endpoint group
+    question: How do I group several ground station endpoints for a mission profile?
+  - id: ListAntennas
+    intent: List antennas at a ground station
+    question: Which antennas are available at a ground station?
+  - id: ListGroundStationReservations
+    intent: List reservations at a ground station
+    question: What ground station reservations exist for a given time window?
+  phrasing_ops: 4
   slug: amazon-ground-station-operations-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Ground Station Versions API from Amazon Ground Station — 2 operation(s) for ground station versions.
   name: Amazon Ground Station Ground Station Versions API
+  phrasing_intents:
+  - id: DescribeContactVersion
+    intent: Get one version of a contact
+    question: What are the details of a specific version of a contact?
+  - id: ListContactVersions
+    intent: List versions of a contact
+    question: Which versions exist for a contact?
+  - id: UpdateContact
+    intent: Update a contact
+    question: How do I change a contact's satellite or tracking overrides?
+  phrasing_ops: 3
   slug: amazon-ground-station-versions-api
 - baseURL: https://groundstation.amazonaws.com
   baseurl_source: declared
   description: The Dataflow Endpoint Group API from Amazon Ground Station — 2 operation(s) for dataflow endpoint group.
   name: Amazon Ground Station Dataflow Endpoint Group API
+  phrasing_intents:
+  - id: CreateDataflowEndpointGroup
+    intent: Create a dataflow endpoint group
+    question: How do I group several ground station endpoints together for contacts?
+  - id: ListDataflowEndpointGroups
+    intent: List dataflow endpoint groups
+    question: Which dataflow endpoint groups exist in my account?
+  - id: GetDataflowEndpointGroup
+    intent: Get a dataflow endpoint group
+    question: What endpoints are in a particular dataflow endpoint group?
+  - id: DeleteDataflowEndpointGroup
+    intent: Delete a dataflow endpoint group
+    question: How do I remove a dataflow endpoint group I no longer use?
+  phrasing_ops: 4
   slug: amazon-ground-station-dataflow-endpoint-group-api
-artifact_total: 579
+artifact_total: 645
 collections:
 - collection_type: postman
   name: AWS Ground Station Agent API
@@ -192,6 +356,121 @@ collections:
   name: AWS Ground Station Agent Tags API
   slug: open-amazon-ground-station-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-ground-station/rules/amazon-ground-station-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ground-station-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ground-station/rules/amazon-ground-station-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ground-station-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ground-station/rules/amazon-ground-station-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ground-station-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ground-station/vocabulary/amazon-ground-station-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-ground-station-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ground-station/data-model/amazon-ground-station-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-ground-station-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ground-station/cli/amazon-ground-station-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-ground-station-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-ground-station/changelog/amazon-ground-station-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-ground-station-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ground-station/conventions/amazon-ground-station-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-ground-station-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ground-station/conventions/amazon-ground-station-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-ground-station-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-ground-station/lifecycle/amazon-ground-station-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-ground-station-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ground-station/errors/amazon-ground-station-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-ground-station-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ground-station/conformance/amazon-ground-station-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-ground-station-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-ground-station/llms/amazon-ground-station-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-ground-station-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-ground-station/well-known/amazon-ground-station-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ground-station-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-ground-station/well-known/amazon-ground-station-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-ground-station-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ground-station/hosts/amazon-ground-station-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-ground-station-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ground-station/vendors/amazon-ground-station-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-ground-station-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ground-station/packages/amazon-ground-station-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-ground-station-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ground-station/packages/amazon-ground-station-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-ground-station-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-ground-station/plans/amazon-ground-station-plans-pricing.yml
   title: ''
@@ -294,6 +573,35 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-ground-station-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-ground-station/terms/amazon-ground-station-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-ground-station-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ground-station/privacy/amazon-ground-station-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-ground-station-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ground-station/compliance/amazon-ground-station-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-ground-station-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ground-station/eligibility/amazon-ground-station-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-ground-station-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-ground-station/ai-preferences/amazon-ground-station-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-ground-station-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Ground Station is a fully managed service that lets you control satellite communications, process satellite data, and scale your satellite operations without having to worry about building or managing your own ground station infrastructure.
 examples:
@@ -658,7 +966,198 @@ finops:
   slug: amazon-ground-station-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-ground-station.png
+integrations:
+- description: Store downlinked satellite data directly in S3 for archival and processing.
+  name: Amazon S3
+- description: Stream real-time satellite data into Kinesis for immediate processing.
+  name: Amazon Kinesis
+- description: Process satellite data on EC2 compute instances co-located with ground station endpoints.
+  name: Amazon EC2
+- description: Trigger Lambda functions when satellite contact data arrives for automated processing.
+  name: AWS Lambda
+- description: Apply machine learning to satellite imagery and telemetry data.
+  name: Amazon SageMaker
 json_schemas:
+- name: CancelContactRequest
+  property_count: 1
+  slug: amazon-ground-station-cancel-contact-request
+- name: ConfigIdResponse
+  property_count: 3
+  slug: amazon-ground-station-config-id-response
+- name: ContactIdResponse
+  property_count: 2
+  slug: amazon-ground-station-contact-id-response
+- name: CreateDataflowEndpointGroupRequest
+  property_count: 4
+  slug: amazon-ground-station-create-dataflow-endpoint-group-request
+- name: CreateDataflowEndpointGroupV2Request
+  property_count: 4
+  slug: amazon-ground-station-create-dataflow-endpoint-group-v2-request
+- name: CreateEphemerisRequest
+  property_count: 8
+  slug: amazon-ground-station-create-ephemeris-request
+- name: CreateMissionProfileRequest
+  property_count: 10
+  slug: amazon-ground-station-create-mission-profile-request
+- name: DeleteConfigRequest
+  property_count: 2
+  slug: amazon-ground-station-delete-config-request
+- name: DeleteDataflowEndpointGroupRequest
+  property_count: 1
+  slug: amazon-ground-station-delete-dataflow-endpoint-group-request
+- name: DeleteEphemerisRequest
+  property_count: 1
+  slug: amazon-ground-station-delete-ephemeris-request
+- name: DeleteMissionProfileRequest
+  property_count: 1
+  slug: amazon-ground-station-delete-mission-profile-request
+- name: DescribeContactResponse
+  property_count: 19
+  slug: amazon-ground-station-describe-contact-response
+- name: DescribeContactVersionResponse
+  property_count: 19
+  slug: amazon-ground-station-describe-contact-version-response
+- name: DescribeEphemerisRequest
+  property_count: 1
+  slug: amazon-ground-station-describe-ephemeris-request
+- name: DescribeEphemerisResponse
+  property_count: 11
+  slug: amazon-ground-station-describe-ephemeris-response
+- name: EphemerisIdResponse
+  property_count: 1
+  slug: amazon-ground-station-ephemeris-id-response
+- name: GetAgentTaskResponseUrlResponse
+  property_count: 3
+  slug: amazon-ground-station-get-agent-task-response-url-response
+- name: GetConfigRequest
+  property_count: 2
+  slug: amazon-ground-station-get-config-request
+- name: GetConfigResponse
+  property_count: 6
+  slug: amazon-ground-station-get-config-response
+- name: GetDataflowEndpointGroupRequest
+  property_count: 1
+  slug: amazon-ground-station-get-dataflow-endpoint-group-request
+- name: GetDataflowEndpointGroupResponse
+  property_count: 6
+  slug: amazon-ground-station-get-dataflow-endpoint-group-response
+- name: GetMinuteUsageRequest
+  property_count: 2
+  slug: amazon-ground-station-get-minute-usage-request
+- name: GetMinuteUsageResponse
+  property_count: 5
+  slug: amazon-ground-station-get-minute-usage-response
+- name: GetMissionProfileResponse
+  property_count: 13
+  slug: amazon-ground-station-get-mission-profile-response
+- name: GetSatelliteRequest
+  property_count: 1
+  slug: amazon-ground-station-get-satellite-request
+- name: GetSatelliteResponse
+  property_count: 5
+  slug: amazon-ground-station-get-satellite-response
+- name: ListAntennasRequest
+  property_count: 3
+  slug: amazon-ground-station-list-antennas-request
+- name: ListAntennasResponse
+  property_count: 2
+  slug: amazon-ground-station-list-antennas-response
+- name: ListConfigsResponse
+  property_count: 2
+  slug: amazon-ground-station-list-configs-response
+- name: ListContactVersionsRequest
+  property_count: 3
+  slug: amazon-ground-station-list-contact-versions-request
+- name: ListContactVersionsResponse
+  property_count: 2
+  slug: amazon-ground-station-list-contact-versions-response
+- name: ListContactsRequest
+  property_count: 9
+  slug: amazon-ground-station-list-contacts-request
+- name: ListContactsResponse
+  property_count: 2
+  slug: amazon-ground-station-list-contacts-response
+- name: ListDataflowEndpointGroupsRequest
+  property_count: 2
+  slug: amazon-ground-station-list-dataflow-endpoint-groups-request
+- name: ListDataflowEndpointGroupsResponse
+  property_count: 2
+  slug: amazon-ground-station-list-dataflow-endpoint-groups-response
+- name: ListEphemeridesRequest
+  property_count: 7
+  slug: amazon-ground-station-list-ephemerides-request
+- name: ListEphemeridesResponse
+  property_count: 2
+  slug: amazon-ground-station-list-ephemerides-response
+- name: ListGroundStationReservationsRequest
+  property_count: 6
+  slug: amazon-ground-station-list-ground-station-reservations-request
+- name: ListGroundStationReservationsResponse
+  property_count: 2
+  slug: amazon-ground-station-list-ground-station-reservations-response
+- name: ListGroundStationsRequest
+  property_count: 3
+  slug: amazon-ground-station-list-ground-stations-request
+- name: ListGroundStationsResponse
+  property_count: 2
+  slug: amazon-ground-station-list-ground-stations-response
+- name: ListMissionProfilesRequest
+  property_count: 2
+  slug: amazon-ground-station-list-mission-profiles-request
+- name: ListMissionProfilesResponse
+  property_count: 2
+  slug: amazon-ground-station-list-mission-profiles-response
+- name: ListSatellitesRequest
+  property_count: 2
+  slug: amazon-ground-station-list-satellites-request
+- name: ListSatellitesResponse
+  property_count: 2
+  slug: amazon-ground-station-list-satellites-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-ground-station-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-ground-station-list-tags-for-resource-response
+- name: RegisterAgentRequest
+  property_count: 3
+  slug: amazon-ground-station-register-agent-request
+- name: RegisterAgentResponse
+  property_count: 1
+  slug: amazon-ground-station-register-agent-response
+- name: ReserveContactRequest
+  property_count: 7
+  slug: amazon-ground-station-reserve-contact-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-ground-station-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-ground-station-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-ground-station-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-ground-station-untag-resource-response
+- name: UpdateAgentStatusRequest
+  property_count: 4
+  slug: amazon-ground-station-update-agent-status-request
+- name: UpdateAgentStatusResponse
+  property_count: 1
+  slug: amazon-ground-station-update-agent-status-response
+- name: UpdateConfigRequest
+  property_count: 4
+  slug: amazon-ground-station-update-config-request
+- name: UpdateContactRequest
+  property_count: 4
+  slug: amazon-ground-station-update-contact-request
+- name: UpdateEphemerisRequest
+  property_count: 4
+  slug: amazon-ground-station-update-ephemeris-request
+- name: UpdateMissionProfileRequest
+  property_count: 10
+  slug: amazon-ground-station-update-mission-profile-request
 - name: AgentCpuCoresList
   property_count: 0
   slug: ground-station-agent-cpu-cores-list
@@ -1888,20 +2387,20 @@ modified: '2026-09-16'
 name: Amazon Ground Station
 nav: Providers
 network: true
-overview: 'Amazon Ground Station publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Config API, Contact API, and 11 more. Tagged areas include Amazon Web Services, Data Processing, IoT, Satellite Communications, and Space Technology.
+overview: 'Amazon Ground Station is listed with 14 APIs on the [APIs.io](https://apis.io/) network, including Agent API, Config API, Contact API, and 11 more. Tagged areas include Amazon Web Services, Data Processing, IoT, Satellite Communications, and Space Technology.
 
 
-  The Amazon Ground Station catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Ground Station catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Ground Station''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 16 more developer resources.'
+  Amazon Ground Station''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 46 more developer resources.'
 plans:
 - name: Amazon Ground Station Plans Pricing
   plan_count: 0
   slug: amazon-ground-station-plans-pricing
 random_paper: 1
 rate_limits:
-- limit_count: 5
+- limit_count: 9
   name: Amazon Ground Station Rate Limits
   slug: amazon-ground-station-rate-limits
 rules:
@@ -1917,6 +2416,18 @@ rules:
     warn: 3
   slug: amazon-ground-station-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon Ground Station API Rules
+  rule_count: 60
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-ground-station-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -1929,44 +2440,63 @@ rules:
     warn: 8
   slug: amazon-ground-station-spectral-rules
 score:
-  band: strong
-  composite: 57.0
+  band: exemplar
+  composite: 75.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.16
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 60.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    artifact_dirs: 46
+    catalog_earned: 81.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 52.6
-    contract_governance: 27.3
-    contract_quality: 65.4
-    developer_ergonomics: 65.5
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 66.0
+    contract_governance: 31.8
+    contract_quality: 84.7
+    developer_ergonomics: 80.2
+    discoverability: 91.1
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.3
+  previous_composite: 75.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 14.3
+      marker_coverage: 100.0
       total: 14
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

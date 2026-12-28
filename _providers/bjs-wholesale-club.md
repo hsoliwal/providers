@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Bjs Wholesale Club Agentic Access
+  name: BJ's Wholesale Club Agentic Access
   operation_count: 7
   slug: bjs-wholesale-club-agentic-access
   summary_line: 7 operations · 2 acting
@@ -76,7 +88,7 @@ apis:
   description: The Products API from BJ's Wholesale Club — 2 operation(s) for products.
   name: BJ's Wholesale Club Products API
   slug: bjs-wholesale-club-products-api
-artifact_total: 43
+artifact_total: 46
 collections:
 - collection_type: open
   name: BJ's Wholesale Club Partner Clubs API
@@ -94,6 +106,70 @@ collections:
   name: BJ's Wholesale Club Partner Clubs Products API
   slug: open-bjs-wholesale-club-products-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/bjs-wholesale-club/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bjs-wholesale-club/rules/bjs-wholesale-club-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bjs-wholesale-club-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bjs-wholesale-club/rules/bjs-wholesale-club-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bjs-wholesale-club-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bjs-wholesale-club/rules/bjs-wholesale-club-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bjs-wholesale-club-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bjs-wholesale-club/rules/bjs-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bjs-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bjs-wholesale-club/json-ld/bjs-wholesale-club-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bjs-wholesale-club-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bjs-wholesale-club/vocabulary/bjs-wholesale-club-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bjs-wholesale-club-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/bjs-wholesale-club/data-model/bjs-wholesale-club-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bjs-wholesale-club-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/bjs-wholesale-club/errors/bjs-wholesale-club-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bjs-wholesale-club-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bjs-wholesale-club/conformance/bjs-wholesale-club-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bjs-wholesale-club-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/bjs-wholesale-club/hosts/bjs-wholesale-club-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bjs-wholesale-club-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bjs-wholesale-club/vendors/bjs-wholesale-club-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bjs-wholesale-club-vendors.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/BJs
 - group: commercial
   href: https://artifacts.apis.io/bjs-wholesale-club/plans/bjs-wholesale-club-plans-pricing.yml
   title: ''
@@ -111,7 +187,7 @@ common:
   url: finops/bjs-wholesale-club-finops.yml
 - group: other
   href: https://artifacts.apis.io/bjs-wholesale-club/capabilities/bjs-wholesale-club-capability-edges.yml
-  title: ''
+  title: BJ's Wholesale Club Business Capability Map
   type: CapabilityMap
   url: capabilities/bjs-wholesale-club-capability-edges.yml
 - group: agent
@@ -159,6 +235,14 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/bjs-vocabulary.yaml
+coverage:
+  checked: '2026-12-07'
+  detail: All attempted OpenAPI spec URLs on api.bjs.com returned 404 and no API documentation host was found.
+  evidence:
+  - status: 404
+    url: https://api.bjs.com/openapi.json
+  reason: no-developer-program
+  state: none
 created: '2026-03-21'
 description: BJ's Wholesale Club is a leading operator of membership warehouse clubs concentrated primarily on the eastern half of the United States. BJ's offers its members significant savings on a wide assortment of merchandise, including fresh foods, groceries, household essentials, and general merchandise. The company operates over 230 clubs and is focused on digital transformation, offering APIs to partners for product data, inventory, pricing, and order management integrations.
 examples:
@@ -187,7 +271,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Bjs Wholesale Club Finops
+  name: BJ's Wholesale Club Finops
   primary_unit: request
   service_category: API
   slug: bjs-wholesale-club-finops
@@ -225,26 +309,30 @@ jsonld:
   name: Bjs Context
   property_count: 0
   slug: bjs-context
+- class_count: 10
+  name: Bjs Wholesale Club Context
+  property_count: 43
+  slug: bjs-wholesale-club-context
 layout: provider
 modified: '2026-05-19'
 name: BJ's Wholesale Club
 nav: Providers
 network: true
-overview: 'BJ''s Wholesale Club publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clubs API, Inventory API, Membership API, and 2 more. Tagged areas include E-Commerce, Membership, Retail, and Wholesale.
+overview: 'BJ''s Wholesale Club publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Clubs API, Inventory API, Membership API, and 2 more. Tagged areas include E-Commerce, Membership, Retail, and Wholesale.
 
 
-  The BJ''s Wholesale Club catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The BJ''s Wholesale Club catalog on APIs.io includes 2 JSON-LD contexts and 4 Spectral governance rulesets.
 
 
-  BJ''s Wholesale Club''s developer surface includes authentication, signup flow, support, and 11 more developer resources.'
+  BJ''s Wholesale Club''s developer surface includes authentication, signup flow, support, and 24 more developer resources.'
 plans:
-- name: Bjs Wholesale Club Plans Pricing
+- name: BJ's Wholesale Club Plans Pricing
   plan_count: 3
   slug: bjs-wholesale-club-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 5
-  name: Bjs Wholesale Club Rate Limits
+  name: BJ's Wholesale Club Rate Limits
   slug: bjs-wholesale-club-rate-limits
 rules:
 - authorship: unmarked
@@ -270,6 +358,18 @@ rules:
     warn: 3
   slug: bjs-wholesale-club-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: BJ's Wholesale Club API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: bjs-wholesale-club-rules
+- authorship: generated
   effective_rule_count: 51
   extends:
   - spectral:oas
@@ -283,38 +383,58 @@ rules:
   slug: bjs-wholesale-club-spectral-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.44
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 59.0
+    artifact_dirs: 32
+    catalog_earned: 62.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.0
+    catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
-    contract_governance: 27.3
-    contract_quality: 64.1
-    developer_ergonomics: 26.2
+    access_clarity: 34.0
+    contract_governance: 31.8
+    contract_quality: 72.0
+    developer_ergonomics: 27.3
     discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 39.5
+    operational_transparency: 11.9
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -322,13 +442,18 @@ score:
 screenshot: https://apis.io/screenshots/bjs-wholesale-club/bjs-wholesale-club-2026-10-11T183857.png
 security:
 - kind: authentication
-  name: Bjs Wholesale Club Authentication
+  name: BJ's Wholesale Club Authentication
   slug: bjs-wholesale-club-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bjs Wholesale Club Domain Security
+  name: BJ's Wholesale Club Domain Security
   slug: bjs-wholesale-club-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: bjs-wholesale-club-create-and-get-order
+  slug: bjs-wholesale-club-create-and-get-order
+  url: https://artifacts.apis.io/bjs-wholesale-club/skills/bjs-wholesale-club-create-and-get-order.md
 slug: bjs-wholesale-club
 tags:
 - E-Commerce

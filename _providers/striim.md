@@ -20,66 +20,149 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - baseURL: https://striim.stoplight.io
   baseurl_source: declared
   description: The application API from Striim — 4 operation(s) for application.
   name: Striim Application API
+  phrasing_intents:
+  - id: ApplicationsGet
+    intent: List applications in the cluster
+    question: Which applications are running in my Striim cluster?
+  - id: ApplicationsPost
+    intent: Create an application from a template
+    question: How do I create a new application from a template?
+  - id: ApplicationsByAppFqnGet
+    intent: Get an application's details
+    question: What are the details of a specific application?
+  - id: ApplicationsByAppFqnDelete
+    intent: Drop an application
+    question: How do I drop an application and all its components?
+  - id: ApplicationsDeploymentByAppFqnPost
+    intent: Deploy an application
+    question: How do I deploy an application to a deployment group?
+  - id: ApplicationsDeploymentByAppFqnDelete
+    intent: Undeploy an application
+    question: How do I undeploy an application?
+  - id: ApplicationsSprintByAppFqnPost
+    intent: Start an application
+    question: How do I start a deployed application?
+  - id: ApplicationsSprintByAppFqnDelete
+    intent: Stop an application
+    question: How do I stop a running application?
+  phrasing_ops: 8
   slug: striim-application-api
 - baseURL: https://striim.stoplight.io
   baseurl_source: declared
   description: The applicationMetadata API from Striim — 2 operation(s) for applicationmetadata.
   name: Striim Application Metadata API
+  phrasing_intents:
+  - id: ApplicationsApplicationMetadataByOracleReaderNameGet
+    intent: Get file lineage for an Oracle CDC source
+    question: How do I see which files an Oracle CDC source read?
+  - id: ApplicationsApplicationMetadataByFileReaderNameGet
+    intent: Get file lineage for a file source or target
+    question: Which files did a file reader or writer process?
+  phrasing_ops: 2
   slug: striim-applicationmetadata-api
 - baseURL: https://striim.stoplight.io
   baseurl_source: declared
   description: The checkpoint API from Striim — 1 operation(s) for checkpoint.
   name: Striim Checkpoint API
+  phrasing_intents:
+  - id: ApplicationsApplicationCheckpointByApplicationNameGet
+    intent: Get an application's restart and current positions
+    question: Where is a running application's restart position in Striim?
+  phrasing_ops: 1
   slug: striim-checkpoint-api
 - baseURL: https://striim.stoplight.io
   baseurl_source: declared
   description: The monitoring API from Striim — 1 operation(s) for monitoring.
   name: Striim Monitoring API
+  phrasing_intents:
+  - id: ApplicationsApplicationMonitoringReportByApplicationNameGet
+    intent: Get a monitoring report for an app or component
+    question: How do I see the monitoring report for a Striim application or component?
+  phrasing_ops: 1
   slug: striim-monitoring-api
 - baseURL: https://striim.stoplight.io
   baseurl_source: declared
   description: The template API from Striim — 3 operation(s) for template.
   name: Striim Template API
+  phrasing_intents:
+  - id: ApplicationsTemplatesGet
+    intent: List application templates
+    question: Which application templates are available in my Striim cluster?
+  - id: ApplicationsTemplatesTemplateDefinition
+    intent: Create an application template
+    question: How do I create a template that reads from Oracle and writes to BigQuery?
+  - id: ApplicationsTemplatesByTemplateIdGet
+    intent: Get an application template
+    question: What properties does a particular application template define?
+  phrasing_ops: 3
   slug: striim-template-api
 - baseURL: https://striim.stoplight.io
   baseurl_source: declared
   description: The tqlfiles API from Striim — 2 operation(s) for tqlfiles.
   name: Striim Tqlfiles API
+  phrasing_intents:
+  - id: TqlFilesUpload
+    intent: Upload a TQL file
+    question: How do I upload a TQL file to the cluster?
+  - id: TqlFilesList
+    intent: List uploaded TQL files
+    question: Which TQL files have I uploaded to Striim?
+  - id: TqlFilesDelete
+    intent: Delete a TQL file
+    question: How do I delete a TQL file I uploaded?
+  phrasing_ops: 3
   slug: striim-tqlfiles-api
 - baseURL: https://striim.stoplight.io
   baseurl_source: declared
   description: The tungsten API from Striim — 1 operation(s) for tungsten.
   name: Striim Tungsten API
+  phrasing_intents:
+  - id: TungstenCommandExecution
+    intent: Run a console or TQL command
+    question: How do I run a console command against the Tungsten cluster?
+  phrasing_ops: 1
   slug: striim-tungsten-api
 artifact_total: 18
 common:
@@ -211,6 +294,31 @@ common:
   title: ''
   type: Support
   url: https://www.striim.com/contact-us/
+- group: commercial
+  href: https://artifacts.apis.io/striim/terms/striim-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/striim-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/striim/privacy/striim-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/striim-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/striim/compliance/striim-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/striim-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/striim/eligibility/striim-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/striim-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/striim/data-license/striim-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/striim-data-license.yml
 created: '2026-07-02'
 description: Unified data integration and streaming platform offering change data capture (CDC), real-time streaming analytics, and data validation. Exposes a token-authenticated REST API (WActionStore queries, system health, Application Management) consumed against your own Striim instance or Striim Cloud service.
 finops:
@@ -231,18 +339,18 @@ modified: '2026-09-03'
 name: Striim
 nav: Providers
 network: true
-overview: 'Striim publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, Application Metadata API, Checkpoint API, and 4 more. Tagged areas include Data, Streaming, Change Data Capture, Real-Time, and Data Integration.
+overview: 'Striim publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Application API, Application Metadata API, Checkpoint API, and 4 more. Tagged areas include Data, Streaming, Change Data Capture, Real-Time, and Data Integration.
 
 
   The Striim catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Striim''s developer surface includes authentication, engineering blog, changelog, sandbox, pricing, support, and 21 more developer resources.'
+  Striim''s developer surface includes authentication, engineering blog, changelog, sandbox, pricing, support, and 26 more developer resources.'
 plans:
 - name: Striim Plans Pricing
   plan_count: 4
   slug: striim-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Striim Rate Limits
@@ -262,9 +370,26 @@ rules:
   slug: striim-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.89
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -272,13 +397,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 45.6
-    developer_ergonomics: 44.6
+    contract_quality: 50.6
+    developer_ergonomics: 43.6
     discoverability: 70.0
-    operational_transparency: 18.4
-  previous_composite: 49.1
+    operational_transparency: 19.0
+  previous_composite: 49.9
   provenance:
     conformance: derived
     contracts:
@@ -293,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -318,10 +443,13 @@ skill_count: 3
 skills:
 - name: striim-deploy-and-run-application
   slug: striim-deploy-and-run-application
+  url: https://artifacts.apis.io/striim/skills/striim-deploy-and-run-application.md
 - name: striim-execute-console-commands
   slug: striim-execute-console-commands
+  url: https://artifacts.apis.io/striim/skills/striim-execute-console-commands.md
 - name: striim-manage-tql-files
   slug: striim-manage-tql-files
+  url: https://artifacts.apis.io/striim/skills/striim-manage-tql-files.md
 slug: striim
 tags:
 - Data

@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -55,46 +67,193 @@ apis:
   baseurl_source: declared
   description: Manage sub-accounts for customers including balances and funding
   name: Tango Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List all customer accounts
+    question: Which customer accounts exist across every customer?
+  - id: listCustomerAccounts
+    intent: List a customer's accounts
+    question: What accounts belong to one customer?
+  - id: createAccount
+    intent: Create an account for a customer
+    question: How do I open a new account for a customer?
+  - id: getAccount
+    intent: Get a customer account and its balance
+    question: What is the current balance of a customer account?
+  - id: updateAccount
+    intent: Update a customer account
+    question: How do I rename an existing account?
+  phrasing_ops: 5
   slug: tango-accounts-api
 - baseURL: https://api.tangocard.com/raas/v2
   baseurl_source: declared
   description: Browse the global digital reward catalog
   name: Tango Catalog API
+  phrasing_intents:
+  - id: getCatalog
+    intent: List the full digital reward catalog
+    question: What gift cards and prepaid cards are available to my customers?
+  - id: listBrandCategories
+    intent: List brand categories for filtering the catalog
+    question: Which brand categories can I filter the reward catalog by?
+  - id: listChoiceProducts
+    intent: List Tango Choice products
+    question: What Tango Choice products are available?
+  - id: getChoiceProduct
+    intent: Get a choice gift card product
+    question: What are the details of a specific choice gift card?
+  phrasing_ops: 4
   slug: tango-catalog-api
 - baseURL: https://api.tangocard.com/raas/v2
   baseurl_source: declared
   description: Manage customer accounts within the Tango platform
   name: Tango Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List all customers
+    question: Which customer accounts exist on the platform?
+  - id: createCustomer
+    intent: Create a customer account
+    question: How do I add a new customer to the platform?
+  - id: getCustomer
+    intent: Get a customer's details
+    question: What are the details of a specific customer?
+  phrasing_ops: 3
   slug: tango-customers-api
 - baseURL: https://api.tangocard.com/raas/v2
   baseurl_source: declared
   description: Create and manage email delivery templates for rewards
   name: Tango Digital Templates API
+  phrasing_intents:
+  - id: listDigitalTemplates
+    intent: List digital email templates
+    question: Which email templates are configured for reward notifications?
+  - id: createDigitalTemplate
+    intent: Create a digital email template
+    question: How do I add a new email template for reward notifications?
+  - id: getDigitalTemplate
+    intent: Get a digital email template
+    question: What subject and message does a particular digital template have?
+  - id: updateDigitalTemplate
+    intent: Update a digital email template
+    question: Can I change the subject of an existing digital template?
+  - id: deleteDigitalTemplate
+    intent: Delete a digital email template
+    question: How do I remove an email template I no longer use?
+  phrasing_ops: 5
   slug: tango-digital-templates-api
 - baseURL: https://api.tangocard.com/raas/v2
   baseurl_source: declared
   description: Fund accounts via credit card deposits and fund transfers
   name: Tango Funding API
+  phrasing_intents:
+  - id: createCreditCardDeposit
+    intent: Fund an account with a credit card
+    question: How do I fund a customer's account balance with a credit card?
+  - id: getCreditCardDeposit
+    intent: Get a credit card deposit
+    question: What are the details of a credit card deposit?
+  - id: listCreditCards
+    intent: List registered credit cards
+    question: Which credit cards are registered on my account?
+  - id: registerCreditCard
+    intent: Register a credit card
+    question: How do I add a new credit card to my account?
+  - id: getCreditCard
+    intent: Get a registered credit card
+    question: What details are stored for a registered card?
+  - id: listFundTransfers
+    intent: List fund transfer history
+    question: What fund transfers have happened on my account?
+  phrasing_ops: 6
   slug: tango-funding-api
 - baseURL: https://api.tangocard.com/raas/v2
   baseurl_source: declared
   description: Manage individual order line items
   name: Tango Line Items API
+  phrasing_intents:
+  - id: listLineItems
+    intent: List order line items
+    question: Which rewards or gift cards have been ordered in my account?
+  - id: listLineItemReasonCodes
+    intent: List line item reason codes
+    question: What reason codes can I use when changing a line item's status?
+  - id: getLineItem
+    intent: Get an order line item
+    question: What are the details of one specific line item?
+  - id: updateLineItem
+    intent: Update a line item's notes
+    question: Can I add notes to a line item without changing its status?
+  - id: cancelLineItem
+    intent: Cancel a pending line item
+    question: How do I cancel a reward order before it's fulfilled?
+  - id: freezeLineItem
+    intent: Freeze a line item
+    question: Can I pause delivery of a reward order temporarily?
+  - id: unfreezeLineItem
+    intent: Unfreeze a frozen line item
+    question: How do I resume delivery of a frozen reward order?
+  - id: reissueLineItem
+    intent: Reissue a failed or expired line item
+    question: How do I reissue a reward that failed or expired?
+  phrasing_ops: 9
   slug: tango-line-items-api
 - baseURL: https://api.tangocard.com/raas/v2
   baseurl_source: declared
   description: Configure low balance alerts for accounts
   name: Tango Low Balance Alerts API
+  phrasing_intents:
+  - id: createLowBalanceAlert
+    intent: Set a low balance alert threshold
+    question: How do I get emailed when an account balance drops below a certain amount?
+  - id: listLowBalanceAlerts
+    intent: List low balance alerts for an account
+    question: Which accounts are running low on balance for my customer?
+  - id: getLowBalanceAlert
+    intent: Get a low balance alert
+    question: What threshold and email does one low balance alert use?
+  - id: updateLowBalanceAlert
+    intent: Change a low balance alert threshold
+    question: Can I raise or lower the threshold on an existing low balance alert?
+  - id: deleteLowBalanceAlert
+    intent: Remove a low balance alert
+    question: How do I stop low balance alerts on an account?
+  phrasing_ops: 5
   slug: tango-low-balance-alerts-api
 - baseURL: https://api.tangocard.com/raas/v2
   baseurl_source: declared
   description: Place and manage reward orders
   name: Tango Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List reward orders
+    question: Which reward orders has my account placed?
+  - id: createOrder
+    intent: Place a reward order
+    question: How do I send a digital gift card to an employee?
+  - id: getOrder
+    intent: Get a reward order
+    question: What are the details of a specific reward order?
+  - id: resendOrder
+    intent: Resend a fulfilled reward order
+    question: How do I resend a reward order that failed to reach the recipient?
+  phrasing_ops: 4
   slug: tango-orders-api
 - baseURL: https://api.tangocard.com/raas/v2
   baseurl_source: declared
   description: Exchange rates, reward countries, and credential types
   name: Tango Reference Data API
+  phrasing_intents:
+  - id: getExchangeRates
+    intent: Get current exchange rates
+    question: What is the current exchange rate between USD and EUR?
+  - id: listRewardCountries
+    intent: List countries where rewards can be delivered
+    question: In which countries can digital rewards be delivered?
+  - id: listCredentialTypes
+    intent: List credential types for reward delivery
+    question: What credential types are available for delivering rewards?
+  phrasing_ops: 3
   slug: tango-reference-data-api
 arazzos:
 - description: Create a digital email template, then place a reward order that delivers using that template.
@@ -165,7 +324,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tango/capabilities/tango-capability-edges.yml
-  title: ''
+  title: Tango Business Capability Map
   type: CapabilityMap
   url: capabilities/tango-capability-edges.yml
 - group: commercial
@@ -204,52 +363,52 @@ common:
   url: https://www.postman.com/kinlaneapi/tango/overview
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-branded-order-with-template-workflow.yml
-  title: ''
+  title: Tango Branded Order with Email Template
   type: Arazzo
   url: arazzo/tango-branded-order-with-template-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-explore-catalog-choice-product-workflow.yml
-  title: ''
+  title: Tango Explore Catalog and Choice Product
   type: Arazzo
   url: arazzo/tango-explore-catalog-choice-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-freeze-and-cancel-line-item-workflow.yml
-  title: ''
+  title: Tango Freeze and Cancel a Line Item
   type: Arazzo
   url: arazzo/tango-freeze-and-cancel-line-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-fund-account-credit-card-workflow.yml
-  title: ''
+  title: Tango Fund Account by Credit Card
   type: Arazzo
   url: arazzo/tango-fund-account-credit-card-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-low-balance-alert-workflow.yml
-  title: ''
+  title: Tango Configure Low Balance Alert
   type: Arazzo
   url: arazzo/tango-low-balance-alert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-onboard-customer-account-workflow.yml
-  title: ''
+  title: Tango Onboard Customer and Account
   type: Arazzo
   url: arazzo/tango-onboard-customer-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-place-order-with-balance-check-workflow.yml
-  title: ''
+  title: Tango Place Order with Balance Check
   type: Arazzo
   url: arazzo/tango-place-order-with-balance-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-place-reward-order-workflow.yml
-  title: ''
+  title: Tango Place Reward Order
   type: Arazzo
   url: arazzo/tango-place-reward-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-resend-order-workflow.yml
-  title: ''
+  title: Tango Resend Order
   type: Arazzo
   url: arazzo/tango-resend-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-resolve-line-item-workflow.yml
-  title: ''
+  title: Tango Resolve a Failed Line Item
   type: Arazzo
   url: arazzo/tango-resolve-line-item-workflow.yml
 - group: company
@@ -336,6 +495,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/tango-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.tangocard.com/solutions/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -393,18 +556,18 @@ modified: '2026-05-19'
 name: Tango
 nav: Providers
 network: true
-overview: 'Tango publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Catalog API, Customers API, and 6 more. Tagged areas include Catalog Management, Digital Rewards, Gift Cards, Incentives, and Loyalty.
+overview: 'Tango publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Catalog API, Customers API, and 6 more. Tagged areas include Catalog Management, Digital Rewards, Gift Cards, Incentives, and Loyalty.
 
 
   The Tango catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tango''s developer surface includes authentication, developer portal, getting-started guide, sandbox, changelog, engineering blog, and 33 more developer resources.'
+  Tango''s developer surface includes authentication, developer portal, getting-started guide, sandbox, changelog, engineering blog, and 34 more developer resources.'
 plans:
 - name: Tango Plans Pricing
   plan_count: 3
   slug: tango-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Tango Rate Limits
@@ -435,23 +598,40 @@ rules:
   slug: tango-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 19.5
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.79
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 57.2
-    developer_ergonomics: 47.6
+    contract_quality: 64.2
+    developer_ergonomics: 46.5
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 40.0
+    operational_transparency: 21.4
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     contracts:
@@ -465,9 +645,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

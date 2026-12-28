@@ -17,37 +17,50 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Humboldt Universitat Zu Berlin Agentic Access
+  name: Humboldt-Universität zu Berlin Agentic Access
   operation_count: 31
   slug: humboldt-universitat-zu-berlin-agentic-access
   summary_line: 31 operations
-api_count: 3
+api_count: 1
 apis:
 - baseURL: https://edoc.hu-berlin.de/server/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Public, unauthenticated read API of the edoc-Server, the Open Access institutional repository of Humboldt-Universität zu Berlin, operated by the University Library's Arbeitsgruppe Elektronisches Publi
   name: edoc-Server DSpace REST API
   slug: edoc-rest
@@ -74,22 +87,25 @@ apis:
 - description: GenderOpen is the shared open-access repository for gender studies run jointly by the Freie Universität Berlin, Humboldt-Universität zu Berlin and Technische Universität Berlin. It is a DSpace deploym
   name: GenderOpen Repositorium — HU DOI tenancy
   slug: genderopen
-- baseURL: https://edoc.hu-berlin.de/server/api
-  baseurl_source: declared
+- baseURL: https://www.laudatio-repository.org
+  baseurl_source: contract
+  conformant_ops: 1
   description: Annotation layers and their preparation metadata
   name: Humboldt-Universität zu Berlin Annotations API
   slug: humboldt-universitat-zu-berlin-annotations-api
-- baseURL: https://edoc.hu-berlin.de/server/api
-  baseurl_source: declared
+- baseURL: https://www.laudatio-repository.org
+  baseurl_source: contract
+  conformant_ops: 1
   description: Published historical corpora and their header metadata
   name: Humboldt-Universität zu Berlin Corpora API
   slug: humboldt-universitat-zu-berlin-corpora-api
-- baseURL: https://edoc.hu-berlin.de/server/api
-  baseurl_source: declared
+- baseURL: https://www.laudatio-repository.org
+  baseurl_source: contract
+  conformant_ops: 1
   description: Documents belonging to a published corpus
   name: Humboldt-Universität zu Berlin Documents API
   slug: humboldt-universitat-zu-berlin-documents-api
-artifact_total: 31
+artifact_total: 34
 collections:
 - collection_type: open
   name: edoc-Server DSpace REST API (Humboldt-Universität zu Berlin) Core API
@@ -101,6 +117,84 @@ collections:
   name: edoc-Server DSpace REST API (Humboldt-Universität zu Berlin) Core Root API
   slug: open-humboldt-universitat-zu-berlin-root-api
 common:
+- group: design
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/rules/humboldt-universitat-zu-berlin-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/humboldt-universitat-zu-berlin-rules.yml
+- group: design
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/rules/humboldt-universitat-zu-berlin-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/humboldt-universitat-zu-berlin-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/json-ld/humboldt-universitat-zu-berlin-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/humboldt-universitat-zu-berlin-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/vocabulary/humboldt-universitat-zu-berlin-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/humboldt-universitat-zu-berlin-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/data-model/humboldt-universitat-zu-berlin-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/humboldt-universitat-zu-berlin-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://informationssicherheit.hu-berlin.de/de/schwachstellenmeldung
+- group: design
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/errors/humboldt-universitat-zu-berlin-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/humboldt-universitat-zu-berlin-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/well-known/humboldt-universitat-zu-berlin-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/humboldt-universitat-zu-berlin-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/well-known/humboldt-universitat-zu-berlin-shib-idp-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/humboldt-universitat-zu-berlin-shib-idp-security.txt
+- group: auth
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/well-known/humboldt-universitat-zu-berlin-scm-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/humboldt-universitat-zu-berlin-scm-security.txt
+- group: auth
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/well-known/humboldt-universitat-zu-berlin-edoc-info-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/humboldt-universitat-zu-berlin-edoc-info-security.txt
+- group: auth
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/well-known/humboldt-universitat-zu-berlin-agnes-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/humboldt-universitat-zu-berlin-agnes-security.txt
+- group: agent
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/well-known/humboldt-universitat-zu-berlin-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/humboldt-universitat-zu-berlin-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/hosts/humboldt-universitat-zu-berlin-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/humboldt-universitat-zu-berlin-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/integrations/humboldt-universitat-zu-berlin-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/humboldt-universitat-zu-berlin-integration-edges.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.hu-berlin.de/
 - group: company
   title: ''
   type: Website
@@ -168,8 +262,8 @@ common:
   url: conformance/humboldt-universitat-zu-berlin-conformance.yml
 - group: other
   href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/capabilities/humboldt-universitat-zu-berlin-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Humboldt-Universität zu Berlin Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/humboldt-universitat-zu-berlin-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/humboldt-universitat-zu-berlin/agentic-access/humboldt-universitat-zu-berlin-agentic-access.yml
@@ -211,18 +305,18 @@ description: 'Humboldt-Universität zu Berlin (HU Berlin) is a public research u
   REST API over its Elasticsearch index. HU operates its own Shibboleth/SAML identity provider, registered in DFN-AAI and published to eduGAIN, and is a DataCite member (VLEF) minting 32,950 DOIs under its own prefix 10.18452 across ten registered repositories. Its library discovery is an Ex Libris Primo/Alma tenancy and is not HU engineering. Note for machine consumers: hu-berlin.de web hosts, including the GitLab instance at scm.cms.hu-berlin.de, sit behind an Anubis proof-of-work bot wall that returns HTTP 200 with a JavaScript challenge instead of content — the data hosts (edoc, LAUDATIO) do not.'
 examples:
 - key_count: 8
-  name: Humboldt Universitat Zu Berlin Get Collection Example
+  name: Humboldt-Universität zu Berlin Get Collection Example
   slug: humboldt-universitat-zu-berlin-get-collection-example
 - key_count: 2
-  name: Humboldt Universitat Zu Berlin List Communities Example
+  name: Humboldt-Universität zu Berlin List Communities Example
   slug: humboldt-universitat-zu-berlin-list-communities-example
 - key_count: 1
-  name: Humboldt Universitat Zu Berlin Search Objects Example
+  name: Humboldt-Universität zu Berlin Search Objects Example
   slug: humboldt-universitat-zu-berlin-search-objects-example
 finops:
 - has_sources: true
   method: generated
-  name: Humboldt Universitat Zu Berlin Finops
+  name: Humboldt-Universität zu Berlin Finops
   primary_unit: ''
   service_category: Education
   slug: humboldt-universitat-zu-berlin-finops
@@ -235,14 +329,23 @@ json_schemas:
 - name: DSpace Community
   property_count: 8
   slug: humboldt-universitat-zu-berlin-community
+- name: CountEnvelope
+  property_count: 5
+  slug: humboldt-universitat-zu-berlin-count-envelope
+- name: HitListEnvelope
+  property_count: 4
+  slug: humboldt-universitat-zu-berlin-hit-list-envelope
 - name: DSpace Item
   property_count: 12
   slug: humboldt-universitat-zu-berlin-item
+- name: PagedResponse
+  property_count: 3
+  slug: humboldt-universitat-zu-berlin-paged-response
 json_structures:
-- name: Humboldt Universitat Zu Berlin Community Structure
+- name: Humboldt-Universität zu Berlin Community Structure
   property_count: 7
   slug: humboldt-universitat-zu-berlin-community-structure
-- name: Humboldt Universitat Zu Berlin Item Structure
+- name: Humboldt-Universität zu Berlin Item Structure
   property_count: 11
   slug: humboldt-universitat-zu-berlin-item-structure
 jsonld:
@@ -255,21 +358,21 @@ modified: '2026-09-01'
 name: Humboldt-Universität zu Berlin
 nav: Providers
 network: true
-overview: 'Humboldt-Universität zu Berlin publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including edoc-Server DSpace REST API, edoc-Server OAI-PMH 2.0 Interface, Annotations API, and 8 more. Tagged areas include University, Higher Education, Education, Research, and Germany.
+overview: 'Humboldt-Universität zu Berlin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including edoc-Server DSpace REST API, edoc-Server OAI-PMH 2.0 Interface, Annotations API, and 8 more. Tagged areas include University, Higher Education, Education, Research, and Germany.
 
 
   The Humboldt-Universität zu Berlin catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Humboldt-Universität zu Berlin''s developer surface includes API reference, authentication, and 22 more developer resources.'
+  Humboldt-Universität zu Berlin''s developer surface includes documentation, API reference, authentication, and 37 more developer resources.'
 plans:
-- name: Humboldt Universitat Zu Berlin Plans Pricing
+- name: Humboldt-Universität zu Berlin Plans Pricing
   plan_count: 2
   slug: humboldt-universitat-zu-berlin-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Humboldt Universitat Zu Berlin Rate Limits
+  name: Humboldt-Universität zu Berlin Rate Limits
   slug: humboldt-universitat-zu-berlin-rate-limits
 rules:
 - authorship: generated
@@ -295,23 +398,34 @@ rules:
     warn: 3
   slug: humboldt-universitat-zu-berlin-rules
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 18.4
+      score: 30.9
+      weight: 0.15
+    base: 26.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.97
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 50.3
+    artifact_dirs: 29
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.8
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 3.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 28.0
-    contract_quality: 29.6
-    developer_ergonomics: 16.7
-    discoverability: 62.5
-    operational_transparency: 18.4
+    access_clarity: 4.3
+    contract_governance: 41.7
+    contract_quality: 38.3
+    developer_ergonomics: 7.0
+    discoverability: 67.9
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -320,23 +434,30 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 23.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
-      derived: 4
-      marker_coverage: 57.1
-      total: 7
+      callable: 100.0
+      derived: 6
+      marker_coverage: 66.7
+      total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -345,11 +466,11 @@ score:
 screenshot: https://apis.io/screenshots/humboldt-universitat-zu-berlin/humboldt-universitat-zu-berlin-2026-06-20T182937.png
 security:
 - kind: domain-security
-  name: Humboldt Universitat Zu Berlin Domain Security
+  name: Humboldt-Universität zu Berlin Domain Security
   slug: humboldt-universitat-zu-berlin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Humboldt Universitat Zu Berlin Vulnerability Disclosure
+  name: Humboldt-Universität zu Berlin Vulnerability Disclosure
   slug: humboldt-universitat-zu-berlin-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: humboldt-universitat-zu-berlin

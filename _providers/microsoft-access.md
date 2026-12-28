@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
-    spec_presence: true
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-11-06'
+  score: 3.8
+  scored_at: '2026-12-26'
 api_count: 8
 apis:
 - description: API for programmatic access to Microsoft Access databases through various interfaces including ODBC, OLE DB, and DAO.
@@ -66,6 +78,61 @@ apis:
   slug: power-automate-access-actions-api
 artifact_total: 18
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
+- group: design
+  href: https://artifacts.apis.io/microsoft-access/rules/microsoft-access-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-access-jsonschema-spectral-rules.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.microsoft.com/en-us/trust-center
+- group: agent
+  href: https://artifacts.apis.io/microsoft-access/llms/microsoft-access-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-access-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/microsoft-access/well-known/microsoft-access-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-access-security.txt
+- group: agent
+  href: https://artifacts.apis.io/microsoft-access/well-known/microsoft-access-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-access-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-access/hosts/microsoft-access-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-access-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-access/integrations/microsoft-access-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/microsoft-access-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-access/vendors/microsoft-access-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-access-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.microsoft.com/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.microsoft.com/leadership
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.microsoft.com/en-us/changelog
 - group: commercial
   href: https://artifacts.apis.io/microsoft-access/plans/microsoft-access-plans-pricing.yml
   title: ''
@@ -155,6 +222,45 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/microsoft-access-table-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-access/terms/microsoft-access-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-access-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-access/privacy/microsoft-access-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-access-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-access/eligibility/microsoft-access-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-access-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-access/ai-preferences/microsoft-access-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-access-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-access/data-license/microsoft-access-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-access-data-license.yml
+coverage:
+  checked: '2026-11-12'
+  detail: Access is a desktop database whose programmable surfaces (VBA object model, DAO, ADO, ODBC/OLE DB, Access SQL) are documented as prose on learn.microsoft.com with no OpenAPI, AsyncAPI, GraphQL or MCP contract; the prior record's api.example.com base and example.com OpenAPI were placeholders and were removed.
+  evidence:
+  - status: 200
+    url: https://learn.microsoft.com/en-us/office/client-developer/access/access-home
+  - status: 200
+    url: https://learn.microsoft.com/en-us/office/vba/api/overview/access
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024'
 description: Microsoft Access is a database management system from Microsoft that combines the relational Microsoft Jet Database Engine with a graphical user interface and software development tools.
 finops:
@@ -183,18 +289,18 @@ modified: '2026-04-28'
 name: Microsoft Access
 nav: Providers
 network: true
-overview: 'Microsoft Access is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Database Engine API, and 7 more. Tagged areas include Access Database, Database, Desktop Database, Microsoft, and Relational Database.
+overview: 'Microsoft Access is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Access Database, Database, Desktop Database, Microsoft, and Relational Database.
 
 
   The Microsoft Access catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Access'' developer surface includes developer portal, support, pricing, engineering blog, documentation, and 15 more developer resources.'
+  Microsoft Access'' developer surface includes getting-started guide, changelog, developer portal, support, pricing, engineering blog, documentation, and 31 more developer resources.'
 plans:
 - name: Microsoft Access Plans Pricing
   plan_count: 3
   slug: microsoft-access-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Microsoft Access Rate Limits
@@ -212,10 +318,21 @@ rules:
     warn: 4
   slug: microsoft-access-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 37.3
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    base: 36.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.68
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 20
     catalog_earned: 39.3
     catalog_earned_first_party: 0.0
     catalog_gap: 75.8
@@ -223,21 +340,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 55.3
     contract_governance: 9.8
-    contract_quality: 30.7
-    developer_ergonomics: 45.2
-    discoverability: 51.8
-    operational_transparency: 21.1
-  previous_composite: 37.3
+    contract_quality: 7.9
+    developer_ergonomics: 55.8
+    discoverability: 64.3
+    operational_transparency: 35.7
+  previous_composite: 39.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

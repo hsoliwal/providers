@@ -7,36 +7,49 @@ access_model:
   public: false
   source:
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -71,7 +84,7 @@ apis:
   description: The Health API from Styra — 1 operation(s) for health.
   name: Styra Health API
   slug: styra-health-api
-artifact_total: 15
+artifact_total: 16
 collections:
 - collection_type: open
   name: Enterprise OPA REST Batch API
@@ -89,9 +102,14 @@ collections:
   name: Enterprise OPA REST Batch Health API
   slug: open-styra-health-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/styra/security/styra-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/styra-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/styra/capabilities/styra-capability-edges.yml
-  title: ''
+  title: Styra Business Capability Map
   type: CapabilityMap
   url: capabilities/styra-capability-edges.yml
 - group: other
@@ -152,17 +170,17 @@ common:
   url: llms/styra-llms.txt
 - group: other
   href: https://artifacts.apis.io/styra/grpc/styra-data-v1.proto
-  title: ''
+  title: Data service (gRPC)
   type: Protobuf
   url: grpc/styra-data-v1.proto
 - group: other
   href: https://artifacts.apis.io/styra/grpc/styra-bulk-v1-bulk.proto
-  title: ''
+  title: Bulk service (gRPC)
   type: Protobuf
   url: grpc/styra-bulk-v1-bulk.proto
 - group: other
   href: https://artifacts.apis.io/styra/grpc/styra-policy-v1-policy.proto
-  title: ''
+  title: Policy service (gRPC)
   type: Protobuf
   url: grpc/styra-policy-v1-policy.proto
 - group: design
@@ -212,14 +230,14 @@ modified: '2026-09-16'
 name: Styra
 nav: Providers
 network: true
-overview: 'Styra publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Compile API, Data API, and 2 more. Tagged areas include Company, Cybersecurity, Authorization, Policy as Code, and OPA.
+overview: 'Styra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Batch API, Compile API, Data API, and 2 more. Tagged areas include Company, Cybersecurity, Authorization, Policy as Code, and OPA.
 
 
   The Styra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Styra''s developer surface includes documentation, API reference, authentication, CLI, changelog, and 19 more developer resources.'
-random_paper: 11
+  Styra''s developer surface includes documentation, API reference, authentication, CLI, changelog, and 20 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -235,9 +253,26 @@ rules:
   slug: styra-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.59
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -247,11 +282,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 40.5
-    developer_ergonomics: 54.2
+    contract_quality: 46.3
+    developer_ergonomics: 55.2
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 30.6
+    operational_transparency: 19.0
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -267,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -280,12 +315,18 @@ security:
   name: Styra Authentication
   slug: styra-authentication
   summary_line: http · 1 scheme
+- kind: domain-security
+  name: Styra Domain Security
+  slug: styra-domain-security
+  summary_line: TLSv1.3 · HSTS
 skill_count: 2
 skills:
 - name: Push authorization down to the database with OPA data filtering
   slug: styra-data-filtering-compile
+  url: https://artifacts.apis.io/styra/skills/styra-data-filtering-compile.md
 - name: Evaluate an authorization policy decision with OPA
   slug: styra-evaluate-policy-decision
+  url: https://artifacts.apis.io/styra/skills/styra-evaluate-policy-decision.md
 slug: styra
 tags:
 - Company

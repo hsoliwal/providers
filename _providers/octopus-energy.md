@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,36 +73,91 @@ apis:
   baseurl_source: declared
   description: Half-hourly smart-meter consumption readings.
   name: Octopus Energy Consumption API
+  phrasing_intents:
+  - id: listElectricityConsumption
+    intent: List half-hourly electricity consumption
+    question: How much electricity did my smart meter use each half-hour?
+  - id: listGasConsumption
+    intent: List half-hourly gas consumption
+    question: How much gas did my smart meter use each half-hour?
+  phrasing_ops: 2
   slug: octopus-energy-consumption-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
   description: Electricity meter points (MPAN) and registered meters.
   name: Octopus Energy ElectricityMeterPoints API
+  phrasing_intents:
+  - id: getElectricityMeterPoint
+    intent: Get an electricity meter point
+    question: Which GSP region is a given electricity meter point in?
+  phrasing_ops: 1
   slug: octopus-energy-electricitymeterpoints-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
   description: Electricity tariff unit rates and standing charges.
   name: Octopus Energy ElectricityTariffs API
+  phrasing_intents:
+  - id: listElectricityStandardUnitRates
+    intent: List half-hourly electricity unit rates
+    question: What is the half-hourly unit rate for a tariff like Agile Octopus?
+  - id: listElectricityStandingCharges
+    intent: List electricity standing charges
+    question: What standing charge does a tariff have?
+  - id: listElectricityDayUnitRates
+    intent: List daytime electricity unit rates
+    question: What is the daytime unit rate for a tariff?
+  - id: listElectricityNightUnitRates
+    intent: List nighttime electricity unit rates
+    question: What is the nighttime unit rate for a tariff?
+  phrasing_ops: 4
   slug: octopus-energy-electricitytariffs-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
   description: Gas meter points (MPRN) and registered meters.
   name: Octopus Energy GasMeterPoints API
+  phrasing_intents:
+  - id: getGasMeterPoint
+    intent: Get a gas meter point
+    question: What is the gas meter point reference number for my gas meter?
+  phrasing_ops: 1
   slug: octopus-energy-gasmeterpoints-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
   description: Gas tariff unit rates and standing charges.
   name: Octopus Energy GasTariffs API
+  phrasing_intents:
+  - id: listGasStandardUnitRates
+    intent: List gas standard unit rates
+    question: What does a gas tariff charge per kWh?
+  - id: listGasStandingCharges
+    intent: List gas standing charges
+    question: What is the daily standing charge on a gas tariff?
+  phrasing_ops: 2
   slug: octopus-energy-gastariffs-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: UK industry references such as grid supply points.
   name: Octopus Energy Industry API
+  phrasing_intents:
+  - id: listGridSupplyPoints
+    intent: Find grid supply points for a postcode
+    question: Which grid supply point does a UK postcode resolve to?
+  phrasing_ops: 1
   slug: octopus-energy-industry-api
 - baseURL: https://api.octopus.energy/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: Octopus Energy product catalog and tariff lookups.
   name: Octopus Energy Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List energy products
+    question: Which Octopus Energy products are available right now?
+  - id: getProduct
+    intent: Get an energy product and its tariffs
+    question: What tariffs does a specific product include?
+  phrasing_ops: 2
   slug: octopus-energy-products-api
 artifact_total: 51
 collections:
@@ -119,6 +186,88 @@ collections:
   name: Octopus Energy Public API
   slug: open-octopus-energy-public-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/octopus-energy/changelog/octopus-energy-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/octopus-energy-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/octopus-energy/rules/octopus-energy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/octopus-energy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/octopus-energy/rules/octopus-energy-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/octopus-energy-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/octopus-energy/vocabulary/octopus-energy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/octopus-energy-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/octopus-energy/data-model/octopus-energy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/octopus-energy-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/octopus-energy/conformance/octopus-energy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/octopus-energy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/octopus-energy/overlays/octopus-energy-consumption-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/octopus-energy-consumption-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/octopus-energy/well-known/octopus-energy-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/octopus-energy-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/octopus-energy/well-known/octopus-energy-kraken-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/octopus-energy-kraken-security.txt
+- group: agent
+  href: https://artifacts.apis.io/octopus-energy/well-known/octopus-energy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/octopus-energy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/octopus-energy/hosts/octopus-energy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/octopus-energy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/octopus-energy/integrations/octopus-energy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/octopus-energy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/octopus-energy/vendors/octopus-energy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/octopus-energy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/octopus-energy/packages/octopus-energy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/octopus-energy-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://octopus.energy/policies/terms-of-use/
+- group: start
+  title: ''
+  type: Login
+  url: https://octopus.energy/login/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://octopus.energy/blog/intelligent-go-faqs/octopus-charge-setup/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -129,7 +278,7 @@ common:
   url: https://octopus.energy
 - group: other
   href: https://artifacts.apis.io/octopus-energy/capabilities/octopus-energy-capability-edges.yml
-  title: ''
+  title: Octopus Energy Business Capability Map
   type: CapabilityMap
   url: capabilities/octopus-energy-capability-edges.yml
 - group: agent
@@ -157,115 +306,115 @@ common:
   type: Portal
   url: https://octopus.energy
 - group: start
-  title: ''
+  title: Octopus Energy Developer Portal
   type: Portal
   url: https://developer.octopus.energy/
 - group: docs
-  title: ''
+  title: Octopus Energy Public API Docs
   type: Documentation
   url: https://developer.octopus.energy/docs/api/
 - group: docs
-  title: ''
+  title: Kraken REST API Docs
   type: Documentation
   url: https://developer.octopus.energy/rest/
 - group: docs
-  title: ''
+  title: Kraken GraphQL API Docs
   type: Documentation
   url: https://developer.octopus.energy/graphql/
 - group: operate
-  title: ''
+  title: API Announcements
   type: ChangeLog
   url: https://developer.octopus.energy/announcements/
 - group: start
-  title: ''
+  title: Developer Portal Login
   type: Signup
   url: https://developer.octopus.energy/auth/login/
 - group: start
-  title: ''
+  title: My Octopus Account
   type: Signup
   url: https://octopus.energy/dashboard/
 - group: operate
-  title: ''
+  title: API Information FAQ
   type: Support
   url: https://octopus.energy/help-and-faqs/articles/api-information/
 - group: auth
-  title: ''
+  title: Security at Octopus Energy
   type: Security
   url: https://octopus.energy/help-and-faqs/articles/security-at-octopus-energy/
 - group: docs
-  title: ''
+  title: Policies
   type: Documentation
   url: https://octopus.energy/policies/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://octopus.energy/privacy/
 - group: company
-  title: ''
+  title: Octopus Energy Blog
   type: Blog
   url: https://octopus.energy/blog/
 - group: company
-  title: ''
+  title: Press
   type: Press
   url: https://octopus.energy/press/
 - group: company
-  title: ''
+  title: Careers
   type: Careers
   url: https://octopus.energy/careers/
 - group: company
-  title: ''
+  title: About Us
   type: AboutUs
   url: https://octopus.energy/about-us/
 - group: operate
-  title: ''
+  title: Contact Us
   type: ContactUs
   url: https://octopus.energy/contact-us/
 - group: start
-  title: ''
+  title: Kraken Technologies
   type: Portal
   url: https://kraken.tech/
 - group: company
-  title: ''
+  title: Kraken News
   type: Blog
   url: https://kraken.tech/news
 - group: docs
-  title: ''
+  title: Kraken Customer Management
   type: Documentation
   url: https://kraken.tech/customer-management
 - group: docs
-  title: ''
+  title: Kraken Residential Flexibility
   type: Documentation
   url: https://kraken.tech/residential-flexibility
 - group: docs
-  title: ''
+  title: Kraken Field Operations
   type: Documentation
   url: https://kraken.tech/field-operations
 - group: docs
-  title: ''
+  title: Kraken Infrastructure Flexibility
   type: Documentation
   url: https://kraken.tech/infrastructure-flexibility
 - group: docs
-  title: ''
+  title: Octopus Agile
   type: Documentation
   url: https://octopus.energy/agile/
 - group: docs
-  title: ''
+  title: Octopus Tracker
   type: Documentation
   url: https://octopus.energy/smart/tracker/
 - group: docs
-  title: ''
+  title: Intelligent Octopus Go
   type: Documentation
   url: https://octopus.energy/smart/intelligent-octopus-go/
 - group: docs
-  title: ''
+  title: Octopus Electroverse
   type: Documentation
   url: https://octopus.energy/electric-vehicles/electroverse/
 - group: docs
-  title: ''
+  title: Cosy Octopus (Heat Pumps)
   type: Documentation
   url: https://octopus.energy/heat-pumps/
 - group: docs
-  title: ''
+  title: Octopus Electric Vehicles
   type: Documentation
   url: https://octopusev.com/
 - group: build
@@ -273,31 +422,31 @@ common:
   type: GitHubOrganization
   url: https://github.com/octoenergy
 - group: build
-  title: ''
+  title: Octopus Energy Public Conventions
   type: Tools
   url: https://github.com/octoenergy/public-conventions
 - group: build
-  title: ''
+  title: xocto - Python/Django Utilities from Kraken Technologies
   type: SDKs
   url: https://github.com/octoenergy/xocto
 - group: build
-  title: ''
+  title: Octopus Energy Japan API Example
   type: CodeExamples
   url: https://github.com/octoenergy/oejp-api-example
 - group: build
-  title: ''
+  title: octotools - UK Energy Market Utilities
   type: Tools
   url: https://github.com/octoenergy/octotools
 - group: build
-  title: ''
+  title: Tech Zero Hackathon 2024
   type: CodeExamples
   url: https://github.com/octoenergy/techzero-hackathon-2024
 - group: build
-  title: ''
+  title: timeserio - Time Series Models
   type: Tools
   url: https://github.com/octoenergy/timeserio
 - group: build
-  title: ''
+  title: Terraform Provider for Split Policies
   type: Tools
   url: https://github.com/octoenergy/terraform-provider-splitpolicies
 - group: company
@@ -305,7 +454,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/octopus-energy
 - group: company
-  title: ''
+  title: Kraken Technologies LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/krakentech
 - group: company
@@ -331,6 +480,11 @@ common:
   title: ''
   type: FinOps
   url: finops/octopus-energy-finops.yml
+- group: other
+  href: https://artifacts.apis.io/octopus-energy/privacy/octopus-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/octopus-energy-privacy-policy.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Octopus Energy is a UK-founded retail energy supplier and the parent of Kraken Technologies, the AI-powered energy operating system that runs both Octopus and many of the world's largest utilities. Octopus operates a free, open REST API at api.octopus.energy/v1/ that exposes the full UK product catalog, electricity and gas tariff pricing (including the half-hourly wholesale-linked Agile Octopus and Tracker tariffs), meter-point details, half-hourly smart-meter consumption, and industry grid supply points. The Kraken developer portal at developer.octopus.energy adds a second REST surface generated from an OpenAPI spec plus a GraphQL API at /v1/graphql/ with API Collections grouping partner-facing queries and mutations for accounts, ledgers, billing, smart meters, EV charging, heat pumps, batteries, and Intelligent Octopus dispatch. Through Kraken Technologies the same platform powers 90M+ customer accounts at EDF, E.ON, Origin Energy, Tokyo Gas, Plentitude, National Grid, Severn
   Trent, and other utilities in 30 countries — making Octopus one of the most consequential open and programmable surfaces in retail energy.
@@ -393,18 +547,18 @@ modified: '2026-09-16'
 name: Octopus Energy
 nav: Providers
 network: true
-overview: 'Octopus Energy publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Consumption API, ElectricityMeterPoints API, ElectricityTariffs API, and 6 more. Tagged areas include Energy, Electricity, Gas, Renewable Energy, and Smart Meter.
+overview: 'Octopus Energy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Consumption API, ElectricityMeterPoints API, ElectricityTariffs API, and 6 more. Tagged areas include Energy, Electricity, Gas, Renewable Energy, and Smart Meter.
 
 
   The Octopus Energy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Octopus Energy''s developer surface includes authentication, developer portal, documentation, changelog, signup flow, support, engineering blog, and 44 more developer resources.'
+  Octopus Energy''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, signup flow, support, and 62 more developer resources.'
 plans:
 - name: Octopus Energy Plans Pricing
   plan_count: 2
   slug: octopus-energy-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 3
   name: Octopus Energy Rate Limits
@@ -435,22 +589,33 @@ rules:
   slug: octopus-energy-rules
 score:
   band: developing
-  composite: 44.9
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.01
+      facet: regulatory
+      mean: 13.2
+      score: 26.6
+      weight: 0.15
+    base: 47.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.75
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 58.5
+    artifact_dirs: 36
+    catalog_earned: 63.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.5
+    catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 13.6
-    contract_quality: 61.3
-    developer_ergonomics: 48.8
-    discoverability: 58.9
-    operational_transparency: 39.5
+    access_clarity: 36.2
+    contract_governance: 31.8
+    contract_quality: 66.8
+    developer_ergonomics: 41.9
+    discoverability: 69.6
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -459,22 +624,24 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 44.9
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

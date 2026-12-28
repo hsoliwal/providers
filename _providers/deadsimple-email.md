@@ -20,28 +20,40 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-11-06'
+  score: 57.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 7
@@ -171,12 +183,17 @@ apis:
   description: The Workspaces API from Deadsimple Email — 2 operation(s) for workspaces.
   name: Deadsimple Email Workspaces API
   slug: deadsimple-email-workspaces-api
-artifact_total: 38
+artifact_total: 44
 asyncapis:
 - description: ''
   name: Deadsimple Email Webhooks
   slug: deadsimple-email-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/deadsimple-email/capabilities/deadsimple-email-capability-edges.yml
+  title: Deadsimple Email Business Capability Map
+  type: CapabilityMap
+  url: capabilities/deadsimple-email-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/deadsimple-email/agentic-access/deadsimple-email-agentic-access.yml
   title: ''
@@ -328,6 +345,14 @@ common:
   url: https://deadsimple.email/terms-of-service.html
 created: '2026-11-05'
 description: Dead Simple Email provides an Email API designed for AI agents, offering programmable inboxes, sending and receiving messages, and real‑time webhooks. It eliminates Gmail suspensions, SMTP complexity, and per‑seat pricing, with plans starting at 100 inboxes for $29 per month. The service targets developers building autonomous agents that need reliable email handling without traditional email infrastructure headaches.
+finops:
+- has_sources: true
+  method: derived
+  name: Deadsimple Email Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: deadsimple-email-finops
+  template: false
 image: https://deadsimple.email/og-image.png
 json_schemas:
 - name: CalendarEventInput
@@ -345,9 +370,24 @@ json_schemas:
 - name: IdentityClientRegistration
   property_count: 8
   slug: deadsimple-email-identity-client-registration
+- name: InboxCreated
+  property_count: 13
+  slug: deadsimple-email-inbox-created
+- name: Metrics
+  property_count: 5
+  slug: deadsimple-email-metrics
+- name: TrackingStats
+  property_count: 5
+  slug: deadsimple-email-tracking-stats
 - name: Webhook
   property_count: 9
   slug: deadsimple-email-webhook
+- name: WorkspaceList
+  property_count: 2
+  slug: deadsimple-email-workspace-list
+- name: Workspace
+  property_count: 7
+  slug: deadsimple-email-workspace
 jsonld:
 - class_count: 32
   name: Deadsimple Email Context
@@ -358,18 +398,18 @@ modified: '2026-11-05'
 name: Deadsimple Email
 nav: Providers
 network: true
-overview: 'Deadsimple Email publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aliases API, API Keys API, Auth API, and 21 more. Tagged areas include Email, Artificial Intelligence, Automation, and Communications.
+overview: 'Deadsimple Email publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Aliases API, API Keys API, Auth API, and 21 more. Tagged areas include Email, Artificial Intelligence, Automation, and Communications.
 
 
   The Deadsimple Email catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Deadsimple Email''s developer surface includes CLI, authentication, API reference, documentation, engineering blog, getting-started guide, pricing, and 25 more developer resources.'
+  Deadsimple Email''s developer surface includes CLI, authentication, API reference, documentation, engineering blog, getting-started guide, pricing, and 26 more developer resources.'
 plans:
 - name: Deadsimple Email Plans Pricing
   plan_count: 4
   slug: deadsimple-email-plans-pricing
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -390,21 +430,46 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 56.9
+  composite: 56.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 15.1
+      score: 32.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.07
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 69.8
+    artifact_dirs: 33
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 67.7
-    developer_ergonomics: 57.1
-    discoverability: 57.1
-    operational_transparency: 18.4
+    contract_quality: 70.9
+    developer_ergonomics: 58.1
+    discoverability: 64.3
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -419,13 +484,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: Deadsimple Email Authentication
@@ -434,7 +499,7 @@ security:
 - kind: domain-security
   name: Deadsimple Email Domain Security
   slug: deadsimple-email-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: deadsimple-email
 tags:
 - Email

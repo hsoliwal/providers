@@ -18,47 +18,92 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
-  human_in_the_loop: 1
+  human_in_the_loop: 0
   name: Factory Agentic Access
   operation_count: 8
   slug: factory-agentic-access
-  summary_line: 8 operations · 2 acting · 1 human-in-the-loop
+  summary_line: 8 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://docs.factory.com
   baseurl_source: declared
   description: The Automations API from Factory — 6 operation(s) for automations.
   name: Factory Automations API
+  phrasing_intents:
+  - id: PostOpenACiWorkflowPrCreateEditDelete
+    intent: Create, edit or delete a CI workflow and open a PR
+    question: How do I add a new GitHub Actions workflow to my repositories?
+  - id: GetListCiAutomationJobs
+    intent: List CI automation jobs
+    question: What CI automation jobs are available to my organization?
+  - id: GetListCiEligibleRepositories
+    intent: List repositories eligible for CI automation
+    question: Which repositories can I enable Factory CI on?
+  - id: GetListCiRepositoryOwners
+    intent: List repository owners for CI automation
+    question: Who are the repository owners I can choose when setting up CI?
+  - id: GetListGithubActionsRunsForCiAutomationWorkflows
+    intent: List GitHub Actions runs for CI workflows
+    question: What GitHub Actions runs have Factory CI workflows triggered?
+  - id: GetScanRepositoriesForCiWorkflows
+    intent: Scan repositories for CI workflow configuration
+    question: How do I check which repositories already have Factory CI workflows?
+  phrasing_ops: 6
   slug: factory-automations-api
 - baseURL: https://docs.factory.com
   baseurl_source: declared
   description: The Computers API from Factory — 1 operation(s) for computers.
   name: Factory Computers API
+  phrasing_intents:
+  - id: listComputers
+    intent: List my owned computers
+    question: Which computers do I own?
+  - id: createComputer
+    intent: Create a computer
+    question: How do I add a new computer to my account?
+  phrasing_ops: 2
   slug: factory-computers-api
-artifact_total: 13
+artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/factory/capabilities/factory-capability-edges.yml
+  title: Factory Business Capability Map
+  type: CapabilityMap
+  url: capabilities/factory-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/factory/data-model/factory-data-model.yml
   title: ''
@@ -185,8 +230,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Factory-AI
+- group: commercial
+  href: https://artifacts.apis.io/factory/terms/factory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/factory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/factory/privacy/factory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/factory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/factory/compliance/factory-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/factory-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/factory/eligibility/factory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/factory-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/factory/data-license/factory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/factory-data-license.yml
 created: '2026-10-22'
 description: Factory provides a cloud‑based manufacturing operations platform that connects factories, suppliers, and customers through real‑time data integration, workflow automation, and analytics. The solution enables manufacturers to digitize production lines, monitor equipment health, manage inventory, and optimize supply‑chain logistics, delivering increased efficiency and transparency across the entire manufacturing ecosystem.
+finops:
+- has_sources: true
+  method: derived
+  name: Factory Finops
+  primary_unit: seat
+  service_category: ''
+  slug: factory-finops
+  template: false
 image: https://factory.com/og-v3.png
 json_schemas:
 - name: CreateComputerRequestBody
@@ -212,18 +290,18 @@ modified: '2026-10-22'
 name: Factory
 nav: Providers
 network: true
-overview: 'Factory publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Automations API and Computers API. Tagged areas include Manufacturing, Software-as-a-Service, Cloud, Automation, and Supply Chain.
+overview: 'Factory publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Automations API and Computers API. Tagged areas include Manufacturing, Software-as-a-Service, Cloud, Automation, and Supply Chain.
 
 
   The Factory catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Factory''s developer surface includes CLI, changelog, getting-started guide, API reference, documentation, pricing, support, and 21 more developer resources.'
+  Factory''s developer surface includes CLI, changelog, getting-started guide, API reference, documentation, pricing, support, and 27 more developer resources.'
 plans:
 - name: Factory Plans Pricing
   plan_count: 6
   slug: factory-plans-pricing
-random_paper: 16
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -239,29 +317,46 @@ rules:
   slug: factory-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.15
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 63.8
+    artifact_dirs: 34
+    catalog_earned: 66.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.3
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.3
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 43.8
-    developer_ergonomics: 28.6
-    discoverability: 74.1
-    operational_transparency: 15.8
+    contract_quality: 47.7
+    developer_ergonomics: 51.2
+    discoverability: 75.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.5
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -276,10 +371,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

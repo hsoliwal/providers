@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -181,7 +193,7 @@ modified: '2026-07-18'
 name: Code Ocean
 nav: Providers
 network: true
-overview: 'Code Ocean publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Capsules API, Computations API, and Data Assets API. Tagged areas include Company, Reproducible Research, Computational Science, Data Science, and Research Computing.
+overview: 'Code Ocean publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Capsules API, Computations API, and Data Assets API. Tagged areas include Company, Reproducible Research, Computational Science, Data Science, and Research Computing.
 
 
   The Code Ocean catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -209,9 +221,26 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 36.4
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.94
+      facet: regulatory
+      mean: 12.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.17
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -221,11 +250,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 56.7
-    developer_ergonomics: 58.9
+    contract_quality: 64.4
+    developer_ergonomics: 57.6
     discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 36.4
+    operational_transparency: 4.8
+  previous_composite: 37.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -241,9 +270,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -262,10 +291,13 @@ skill_count: 3
 skills:
 - name: Create a data asset and share it
   slug: code-ocean-create-and-share-data-asset
+  url: https://artifacts.apis.io/code-ocean/skills/code-ocean-create-and-share-data-asset.md
 - name: Find a pipeline, attach data, and run it
   slug: code-ocean-find-and-run-pipeline
+  url: https://artifacts.apis.io/code-ocean/skills/code-ocean-find-and-run-pipeline.md
 - name: Run a capsule and retrieve its results
   slug: code-ocean-run-capsule-and-get-results
+  url: https://artifacts.apis.io/code-ocean/skills/code-ocean-run-capsule-and-get-results.md
 slug: code-ocean
 tags:
 - Company

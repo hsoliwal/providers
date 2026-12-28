@@ -15,34 +15,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 48.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: Aistoryhub Co Agentic Access
+  name: AIStoryHub Agentic Access
   operation_count: 40
   slug: aistoryhub-co-agentic-access
   summary_line: 40 operations · 23 acting
@@ -93,8 +105,13 @@ apis:
   description: World-building entries (characters, locations, lore, etc.).
   name: AIStoryHub World API
   slug: aistoryhub-co-world-api
-artifact_total: 20
+artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/aistoryhub-co/capabilities/aistoryhub-co-capability-edges.yml
+  title: AIStoryHub Business Capability Map
+  type: CapabilityMap
+  url: capabilities/aistoryhub-co-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aistoryhub-co/agentic-access/aistoryhub-co-agentic-access.yml
   title: ''
@@ -204,6 +221,39 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://aistoryhub.co/developers
+- group: commercial
+  href: https://artifacts.apis.io/aistoryhub-co/terms/aistoryhub-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aistoryhub-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aistoryhub-co/privacy/aistoryhub-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aistoryhub-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aistoryhub-co/eligibility/aistoryhub-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aistoryhub-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aistoryhub-co/ai-preferences/aistoryhub-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aistoryhub-co-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aistoryhub-co/data-license/aistoryhub-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aistoryhub-co-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/aistoryhub/etincel
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/aistoryhub/AIStoryHub_LLM_Cliche_Corpus
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -219,12 +269,30 @@ created: '2026-11-01'
 description: AIStoryHub provides a free AI-powered writing studio tailored for fiction writers. Users can create, edit, and refine stories with AI voiceprints that match their unique style. The platform offers features like story drafting, voiceprint training, and integration with popular AI models, all without requiring an API key to start. It includes a community, labs, pricing plans, and extensive documentation for developers.
 image: https://aistoryhub.co/og-image-home.png
 json_schemas:
+- name: Account
+  property_count: 4
+  slug: aistoryhub-co-account
+- name: AiText
+  property_count: 1
+  slug: aistoryhub-co-ai-text
+- name: ChapterDetail
+  property_count: 7
+  slug: aistoryhub-co-chapter-detail
+- name: ChapterSummary
+  property_count: 6
+  slug: aistoryhub-co-chapter-summary
+- name: EditorialResult
+  property_count: 3
+  slug: aistoryhub-co-editorial-result
 - name: Memory
   property_count: 7
   slug: aistoryhub-co-memory
 - name: Rule
   property_count: 9
   slug: aistoryhub-co-rule
+- name: Skill
+  property_count: 5
+  slug: aistoryhub-co-skill
 - name: StoryCreate
   property_count: 11
   slug: aistoryhub-co-story-create
@@ -247,14 +315,14 @@ modified: '2026-11-01'
 name: AIStoryHub
 nav: Providers
 network: true
-overview: 'AIStoryHub publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AI API, Chapters API, and 6 more. Tagged areas include Artificial Intelligence, Writing, Fiction, Platform, and Free.
+overview: 'AIStoryHub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, AI API, Chapters API, and 6 more. Tagged areas include Artificial Intelligence, Writing, Fiction, Platform, and Free.
 
 
   The AIStoryHub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIStoryHub''s developer surface includes authentication, documentation, pricing, engineering blog, and 20 more developer resources.'
-random_paper: 9
+  AIStoryHub''s developer surface includes authentication, documentation, pricing, engineering blog, and 28 more developer resources.'
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -269,24 +337,47 @@ rules:
     warn: 1
   slug: aistoryhub-co-rules
 score:
-  band: thin
-  composite: 36.0
+  band: developing
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 49.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.06
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 62.8
-    developer_ergonomics: 22.6
-    discoverability: 67.0
-    operational_transparency: 10.5
-  previous_composite: 44.6
+    contract_quality: 72.9
+    developer_ergonomics: 38.8
+    discoverability: 85.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -301,21 +392,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
+screenshot: https://apis.io/screenshots/aistoryhub-co/aistoryhub-co-2026-12-08T092431.png
 security:
 - kind: authentication
-  name: Aistoryhub Co Authentication
+  name: AIStoryHub Authentication
   slug: aistoryhub-co-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Aistoryhub Co Domain Security
+  name: AIStoryHub Domain Security
   slug: aistoryhub-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aistoryhub-co

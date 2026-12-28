@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: The in-toto specification defines the metadata format for recording software supply chain steps. It includes layout metadata that defines the expected steps and their authorized functionaries, and lin
@@ -135,12 +147,16 @@ common:
   title: ''
   type: Rules
   url: rules/in-toto-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://in-toto.io/ecosystem/
 created: '2026-03-16'
 description: in-toto is a CNCF graduated framework for securing the integrity of software supply chains. It provides a specification for generating and verifying metadata about each step in a software supply chain, from source code to deployment. in-toto ensures that each step is performed by the authorized party and that materials and products are not tampered with between steps.
 finops:
 - has_sources: false
   method: generated
-  name: In Toto Finops
+  name: In-Toto Finops
   primary_unit: request
   service_category: API
   slug: in-toto-finops
@@ -172,15 +188,15 @@ overview: 'In-Toto is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
   The In-Toto catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  In-Toto''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, and 14 more developer resources.'
+  In-Toto''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, and 15 more developer resources.'
 plans:
-- name: In Toto Plans Pricing
+- name: In-Toto Plans Pricing
   plan_count: 3
   slug: in-toto-plans-pricing
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 5
-  name: In Toto Rate Limits
+  name: In-Toto Rate Limits
   slug: in-toto-rate-limits
 rules:
 - authorship: generated
@@ -207,7 +223,18 @@ rules:
   slug: in-toto-rules
 score:
   band: emerging
-  composite: 25.8
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    base: 27.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.61
   coverage:
     artifact_dirs: 12
     catalog_earned: 64.3
@@ -217,21 +244,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 26.7
-    developer_ergonomics: 33.3
-    discoverability: 69.6
-    operational_transparency: 26.3
-  previous_composite: 25.8
+    contract_quality: 31.7
+    developer_ergonomics: 34.9
+    discoverability: 62.5
+    operational_transparency: 26.2
+  previous_composite: 25.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -240,7 +268,7 @@ score:
 screenshot: https://apis.io/screenshots/in-toto/in-toto-2026-06-20T183303.png
 security:
 - kind: domain-security
-  name: In Toto Domain Security
+  name: In-Toto Domain Security
   slug: in-toto-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: in-toto

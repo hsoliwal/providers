@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -58,21 +70,65 @@ apis:
   baseurl_source: declared
   description: Knowledge article management operations
   name: Salesforce Knowledge Management Articles API
+  phrasing_intents:
+  - id: listKnowledgeArticles
+    intent: List knowledge articles in the org
+    question: Which knowledge articles exist in our org?
+  - id: getKnowledgeArticle
+    intent: Get a knowledge article's metadata
+    question: What is the publication status and version of a knowledge article?
+  - id: searchKnowledgeArticles
+    intent: Search knowledge articles by channel or category
+    question: Which help articles are visible on the public site or community channel?
+  - id: getKnowledgeArticleDetail
+    intent: Get a knowledge article's full content
+    question: Where do I read the full body of a knowledge article?
+  - id: createKnowledgeArticle
+    intent: Create a knowledge article draft
+    question: How do I create a new knowledge article draft?
+  - id: updateKnowledgeArticle
+    intent: Update a knowledge article version
+    question: Can I edit a published knowledge article?
+  - id: deleteKnowledgeArticle
+    intent: Delete a knowledge article version
+    question: Can I delete a published knowledge article?
+  - id: publishKnowledgeArticles
+    intent: Publish knowledge articles
+    question: How do I make knowledge articles visible to customers?
+  phrasing_ops: 8
   slug: salesforce-knowledge-management-articles-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0/support
   baseurl_source: declared
   description: Data category management for knowledge articles
   name: Salesforce Knowledge Management Categories API
+  phrasing_intents:
+  - id: listDataCategoryGroups
+    intent: List data category groups
+    question: Which data category groups are available for categorizing knowledge articles?
+  - id: listDataCategories
+    intent: List categories in a data category group
+    question: What categories are in a data category group?
+  phrasing_ops: 2
   slug: salesforce-knowledge-management-categories-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0/support
   baseurl_source: declared
   description: Knowledge article search operations
   name: Salesforce Knowledge Management Search API
+  phrasing_intents:
+  - id: searchKnowledgeArticles
+    intent: Search knowledge articles
+    question: How do I search knowledge articles for my support community?
+  phrasing_ops: 1
   slug: salesforce-knowledge-management-search-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0/support
   baseurl_source: declared
   description: Article suggestion operations for cases and communities
   name: Salesforce Knowledge Management Suggestions API
+  phrasing_intents:
+  - id: getSuggestedArticles
+    intent: Suggest knowledge articles for a case
+    question: Can I get suggested knowledge articles for a case subject?
+  phrasing_ops: 1
   slug: salesforce-knowledge-management-suggestions-api
 artifact_total: 30
 collections:
@@ -111,7 +167,7 @@ common:
   url: plans/salesforce-knowledge-management-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/salesforce-knowledge-management/capabilities/salesforce-knowledge-management-capability-edges.yml
-  title: ''
+  title: Salesforce Knowledge Management Business Capability Map
   type: CapabilityMap
   url: capabilities/salesforce-knowledge-management-capability-edges.yml
 - group: company
@@ -207,6 +263,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/salesforce-knowledge-management-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/salesforce-knowledge-management/privacy/salesforce-knowledge-management-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/salesforce-knowledge-management-privacy-policy.yml
 created: '2024'
 description: API for managing knowledge articles, categories, and data in Salesforce Knowledge. Enables creating, reading, updating, publishing, and archiving knowledge articles for customer self-service and agent-assisted support scenarios across multiple channels including internal app, public knowledge base, and customer portals.
 examples:
@@ -246,13 +307,13 @@ modified: '2026-05-19'
 name: Salesforce Knowledge Management
 nav: Providers
 network: true
-overview: 'Salesforce Knowledge Management publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Articles API, Categories API, Search API, and 2 more. Tagged areas include Articles, CRM, Customer Service, Documentation, and Knowledge Management.
+overview: 'Salesforce Knowledge Management publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Articles API, Categories API, Search API, and 2 more. Tagged areas include Articles, CRM, Customer Service, Documentation, and Knowledge Management.
 
 
   The Salesforce Knowledge Management catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Salesforce Knowledge Management''s developer surface includes authentication, engineering blog, getting-started guide, and 20 more developer resources.'
+  Salesforce Knowledge Management''s developer surface includes authentication, engineering blog, getting-started guide, and 21 more developer resources.'
 plans:
 - name: Salesforce Knowledge Management Plans Pricing
   plan_count: 8
@@ -260,7 +321,7 @@ plans:
 - name: Salesforce Knowledge Management Price Estimates
   plan_count: 0
   slug: salesforce-knowledge-management-price-estimates
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Salesforce Knowledge Management Rate Limits
@@ -295,9 +356,26 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 49.6
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 15.1
+      score: 30.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.18
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
@@ -305,13 +383,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 23.5
-    contract_quality: 56.1
-    developer_ergonomics: 44.0
+    contract_quality: 63.1
+    developer_ergonomics: 43.0
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 49.6
+    operational_transparency: 19.0
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     contracts:
@@ -324,9 +402,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -340,7 +418,7 @@ security:
 - kind: domain-security
   name: Salesforce Knowledge Management Domain Security
   slug: salesforce-knowledge-management-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: salesforce-knowledge-management
 tags:
 - Articles

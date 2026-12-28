@@ -20,30 +20,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,11 +69,21 @@ apis:
   baseurl_source: declared
   description: Operations about applications
   name: Okteto Applications API
+  phrasing_intents:
+  - id: ListApplicationsForNamespace
+    intent: List applications deployed in a namespace
+    question: Which applications are deployed in my namespace?
+  phrasing_ops: 1
   slug: okteto-applications-api
 - baseURL: https://{oktetoURL}/api/v0
   baseurl_source: declared
   description: Operations about namespaces (Development or Preview)
   name: Okteto Namespaces API
+  phrasing_intents:
+  - id: ListNamespaces
+    intent: List namespaces on the Okteto platform
+    question: Which namespaces does Okteto manage?
+  phrasing_ops: 1
   slug: okteto-namespaces-api
 artifact_total: 18
 common:
@@ -259,8 +281,40 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.okteto.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/okteto/terms/okteto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/okteto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/okteto/privacy/okteto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/okteto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/okteto/eligibility/okteto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/okteto-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/okteto/ai-preferences/okteto-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/okteto-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/okteto/okteto-agent-skills
 created: '2026-10-18'
 description: 'Okteto is a development-environment platform built on Kubernetes. Its site says it "gives coding agents production-like environments to verify their work": isolated, full-stack environments that run on your own infrastructure. Teams use it for Kubernetes development environments, preview environments and testing of cloud-native applications. Okteto publishes an open-source CLI (github.com/okteto/okteto), reference documentation, release notes and a community forum.'
+finops:
+- has_sources: true
+  method: derived
+  name: Okteto Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: okteto-finops
+  template: false
 image: https://www.okteto.com/okteto-meta-image.png
 json_schemas:
 - name: Application
@@ -279,18 +333,18 @@ modified: '2026-10-18'
 name: Okteto
 nav: Providers
 network: true
-overview: 'Okteto publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Applications API and Namespaces API. Tagged areas include Company, Kubernetes, Developer Environments, Cloud-Native, and Developer Tools.
+overview: 'Okteto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Applications API and Namespaces API. Tagged areas include Company, Kubernetes, Developer Environments, Cloud-Native, and Developer Tools.
 
 
   The Okteto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Okteto''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 35 more developer resources.'
+  Okteto''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 40 more developer resources.'
 plans:
 - name: Okteto Plans Pricing
   plan_count: 3
   slug: okteto-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Okteto Rate Limits
@@ -308,41 +362,47 @@ rules:
     info: 1
     warn: 1
   slug: okteto-rules
-scopes:
-- name: Okteto Scopes
-  scope_count: 0
-  slug: okteto-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 54.4
+  band: exemplar
+  composite: 68.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    base: 65.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.18
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 71.8
+    artifact_dirs: 43
+    catalog_earned: 71.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 58.7
-    developer_ergonomics: 58.3
-    discoverability: 73.2
-    operational_transparency: 19.7
+    contract_quality: 67.3
+    developer_ergonomics: 76.7
+    discoverability: 83.9
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.7
+  previous_composite: 68.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
@@ -353,10 +413,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

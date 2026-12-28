@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -55,61 +67,136 @@ apis:
   baseurl_source: declared
   description: Retrieve and monitor Workday account signon events where the username corresponds to a valid Workday account. Provides detailed signon history including timestamps, IP addresses, and authentication me
   name: Workday Security Account Signons API
+  phrasing_intents:
+  - id: listAccountSignons
+    intent: List signon events for a time range
+    question: Which users signed in to Workday over a given period?
+  - id: getAccountSignon
+    intent: Get one signon event
+    question: What IP address and device did a specific signon come from?
+  phrasing_ops: 2
   slug: workday-security-account-signons-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service/
   baseurl_source: declared
   description: Retrieve audit log entries that record system events, configuration changes, and administrative actions for compliance monitoring.
   name: Workday Security Audit Logs API
+  phrasing_intents:
+  - id: listAuditLogs
+    intent: List audit log entries
+    question: Who changed a configuration setting in Workday recently?
+  - id: getAuditLogEntry
+    intent: Get a single audit log entry
+    question: What exactly happened in a specific audit log entry?
+  phrasing_ops: 2
   slug: workday-security-audit-logs-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service/
   baseurl_source: declared
   description: Manage authentication policies and configurations including SSO, SAML, and multi-factor authentication settings.
   name: Workday Security Authentication Configuration API
+  phrasing_intents:
+  - id: listAuthenticationPolicies
+    intent: List authentication policies
+    question: What SSO and MFA policies are configured for my tenant?
+  phrasing_ops: 1
   slug: workday-security-authentication-configuration-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service/
   baseurl_source: declared
   description: Generate and retrieve compliance reports summarizing audit activity, policy adherence, and regulatory compliance status.
   name: Workday Security Compliance Reports API
+  phrasing_intents:
+  - id: listComplianceReports
+    intent: List compliance reports
+    question: What compliance reports are available for my tenant?
+  phrasing_ops: 1
   slug: workday-security-compliance-reports-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service/
   baseurl_source: declared
   description: Manage domain security policies that define which security groups have access to specific Workday functional domains and the permission levels granted.
   name: Workday Security Domain Security Policies API
+  phrasing_intents:
+  - id: listDomainSecurityPolicies
+    intent: List domain security policies
+    question: Which security groups have access to a given functional domain?
+  - id: getDomainSecurityPolicy
+    intent: Get a domain security policy
+    question: What security groups and permission levels does a domain security policy grant?
+  phrasing_ops: 2
   slug: workday-security-domain-security-policies-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service/
   baseurl_source: declared
   description: Obtain and manage OAuth 2.0 access tokens for authenticating REST API requests to Workday services.
   name: Workday Security OAuth Tokens API
+  phrasing_intents:
+  - id: requestAccessToken
+    intent: Request an OAuth 2.0 access token
+    question: How do I exchange an authorization code for a bearer access token?
+  phrasing_ops: 1
   slug: workday-security-oauth-tokens-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service/
   baseurl_source: declared
   description: Access security-specific audit records including permission changes, security group modifications, and access control events.
   name: Workday Security Audit API
+  phrasing_intents:
+  - id: listPermissionChanges
+    intent: List security permission changes
+    question: Who changed security group memberships in our tenant recently?
+  phrasing_ops: 1
   slug: workday-security-security-audit-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service/
   baseurl_source: declared
   description: Manage the membership of users and integration system users within security groups.
   name: Workday Security Group Members API
+  phrasing_intents:
+  - id: listSecurityGroupMembers
+    intent: List members of a security group
+    question: Who are the users in a given security group?
+  phrasing_ops: 1
   slug: workday-security-security-group-members-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service/
   baseurl_source: declared
   description: Create, retrieve, and manage security groups that control access to Workday domains, business processes, and securable items.
   name: Workday Security Groups API
+  phrasing_intents:
+  - id: listSecurityGroups
+    intent: List security groups
+    question: Which security groups exist in my Workday tenant?
+  - id: getSecurityGroup
+    intent: Get a security group
+    question: What type and members does a particular security group have?
+  phrasing_ops: 2
   slug: workday-security-security-groups-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service/
   baseurl_source: declared
   description: Retrieve and manage active authentication sessions including signon history and session metadata.
   name: Workday Security Sessions API
+  phrasing_intents:
+  - id: listActiveSessions
+    intent: List active authentication sessions
+    question: Which users are currently signed in to my tenant?
+  phrasing_ops: 1
   slug: workday-security-sessions-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service/
   baseurl_source: declared
   description: Retrieve and monitor unidentified signon attempts where the provided username does not correspond to a valid Workday account. Used for detecting potential unauthorized access attempts.
   name: Workday Security Unidentified Signons API
+  phrasing_intents:
+  - id: listUnidentifiedSignons
+    intent: List failed signons for invalid usernames
+    question: How do I find failed signon attempts with usernames that don't exist?
+  phrasing_ops: 1
   slug: workday-security-unidentified-signons-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service/
   baseurl_source: declared
   description: Manage Workday user accounts including account status, credentials, and associated security configurations.
   name: Workday Security User Accounts API
+  phrasing_intents:
+  - id: listUserAccounts
+    intent: List user accounts
+    question: Which user accounts exist in Workday and what are their statuses?
+  - id: getUserAccount
+    intent: Get a user account
+    question: When did a specific user last sign on?
+  phrasing_ops: 2
   slug: workday-security-user-accounts-api
 artifact_total: 72
 collections:
@@ -210,7 +297,7 @@ common:
   url: finops/workday-security-finops.yml
 - group: other
   href: https://artifacts.apis.io/workday-security/capabilities/workday-security-capability-edges.yml
-  title: ''
+  title: Workday Security Business Capability Map
   type: CapabilityMap
   url: capabilities/workday-security-capability-edges.yml
 - group: build
@@ -318,6 +405,16 @@ common:
   title: ''
   type: Login
   url: https://www.myworkday.com
+- group: other
+  href: https://artifacts.apis.io/workday-security/privacy/workday-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-security/compliance/workday-security-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-security-compliance.yml
 created: '2024-01-15'
 description: Collection of Workday Security APIs for managing authentication, authorization, and security configurations including identity management, security groups, audit logging, privacy, and user activity monitoring.
 finops:
@@ -402,13 +499,13 @@ modified: '2026-09-16'
 name: Workday Security
 nav: Providers
 network: true
-overview: 'Workday Security publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Signons API, Audit Logs API, Authentication Configuration API, and 10 more. Tagged areas include Access Control, Audit, Authentication, Compliance, and Enterprise.
+overview: 'Workday Security publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account Signons API, Audit Logs API, Authentication Configuration API, and 10 more. Tagged areas include Access Control, Audit, Authentication, Compliance, and Enterprise.
 
 
   The Workday Security catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Workday Security''s developer surface includes authentication, developer portal, getting-started guide, documentation, support, engineering blog, signup flow, and 21 more developer resources.'
+  Workday Security''s developer surface includes authentication, developer portal, getting-started guide, documentation, support, engineering blog, signup flow, and 23 more developer resources.'
 plans:
 - name: Workday Security Plans Pricing
   plan_count: 1
@@ -437,9 +534,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.6
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.09
+      facet: regulatory
+      mean: 15.1
+      score: 35.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.99
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 47.3
     catalog_earned_first_party: 0.0
     catalog_gap: 67.8
@@ -447,17 +561,17 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 53.2
     contract_governance: 9.8
-    contract_quality: 48.4
-    developer_ergonomics: 34.5
+    contract_quality: 58.0
+    developer_ergonomics: 33.7
     discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 42.6
+    operational_transparency: 26.2
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 12
@@ -466,9 +580,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

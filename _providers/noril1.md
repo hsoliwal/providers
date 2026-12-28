@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: '@nori/sdk — robot-local teleoperation SDK. Connects to a Nori robot over WebRTC, receives video and telemetry, and drives it from the browser via the RemoteTeleop client. Signaling over the reference '
@@ -132,10 +144,21 @@ overview: 'Nori is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Nori''s developer surface includes documentation, API reference, getting-started guide, support, and 13 more developer resources.'
-random_paper: 21
+random_paper: 37
 score:
   band: emerging
-  composite: 16.7
+  composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 15.1
+      score: 8.0
+      weight: 0.15
+    base: 17.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.29
   coverage:
     artifact_dirs: 11
     catalog_earned: 32.0
@@ -148,10 +171,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 16.7
+    operational_transparency: 4.8
+  previous_composite: 16.3
   provenance:
     conformance: derived
   regulatory:
@@ -159,9 +182,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -170,9 +193,9 @@ score:
 screenshot: https://apis.io/screenshots/noril1/noril1-2026-08-07T185516.png
 security:
 - kind: domain-security
-  name: Noril1 Domain Security
+  name: Nori Domain Security
   slug: noril1-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: noril1
 tags:
 - Company

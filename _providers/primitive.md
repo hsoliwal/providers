@@ -12,34 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 73.2
-  scored_at: '2026-11-06'
+  score: 74.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 1
@@ -136,11 +147,13 @@ apis:
   slug: primitive-sending-api
 - baseURL: https://api.primitive.dev/v1
   baseurl_source: spec
+  conformant_ops: 0
   description: Operational endpoints such as the unauthenticated health/liveness probe.
   name: Primitive Service API
   slug: primitive-service-api
 - baseURL: https://api.primitive.dev/v1
   baseurl_source: spec
+  conformant_ops: 1
   description: Public Function template registry reads used to browse installable agent templates.
   name: Primitive Templates API
   slug: primitive-templates-api
@@ -232,13 +245,18 @@ collections:
   name: Primitive Account Webhook Deliveries API
   slug: open-primitive-webhook-deliveries-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/primitive/security/primitive-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/primitive-domain-security.yml
 - group: build
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/primitive/overview
 - group: other
   href: https://artifacts.apis.io/primitive/capabilities/primitive-capability-edges.yml
-  title: ''
+  title: Primitive Business Capability Map
   type: CapabilityMap
   url: capabilities/primitive-capability-edges.yml
 - group: agent
@@ -258,7 +276,7 @@ common:
   url: overlays/primitive-openapi-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/primitive/a2a/primitive-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/primitive-a2a.yml
 created: '2026-07-17'
@@ -272,11 +290,11 @@ modified: '2026-07-17'
 name: Primitive
 nav: Providers
 network: true
-overview: 'Primitive publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agent API, CLI API, and 19 more. Tagged areas include Company and A2A.
+overview: 'Primitive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account API, Agent API, CLI API, and 19 more. Tagged areas include Company and A2A.
 
 
   The Primitive catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.'
-random_paper: 1
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -292,9 +310,26 @@ rules:
   slug: primitive-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 28.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.76
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 19.5
     catalog_earned_first_party: 0.0
     catalog_gap: 95.5
@@ -304,17 +339,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 62.9
-    developer_ergonomics: 8.3
+    contract_quality: 64.9
+    developer_ergonomics: 17.4
     discoverability: 38.3
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-  previous_composite: 30.4
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -330,9 +365,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -345,7 +380,7 @@ security:
 - kind: domain-security
   name: Primitive Domain Security
   slug: primitive-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Primitive Vulnerability Disclosure
   slug: primitive-vulnerability-disclosure
@@ -354,8 +389,10 @@ skill_count: 2
 skills:
 - name: primitive-chat
   slug: primitive-chat
+  url: https://artifacts.apis.io/primitive/skills/primitive-chat.md
 - name: primitive-inbox
   slug: primitive-inbox
+  url: https://artifacts.apis.io/primitive/skills/primitive-inbox.md
 slug: primitive
 tags:
 - Company

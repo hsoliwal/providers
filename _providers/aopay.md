@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.3
-  scored_at: '2026-11-06'
+  score: 16.5
+  scored_at: '2026-12-26'
 api_count: 20
 apis:
 - description: Payment and payout APIs for merchants.
@@ -213,6 +225,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aopay.in/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/aopay/terms/aopay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aopay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aopay/privacy/aopay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aopay-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/aopay/data-license/aopay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aopay-data-license.yml
 coverage:
   checked: '2026-10-15'
   detail: No OpenAPI/AsyncAPI/GraphQL spec found at api.aopay.in endpoints (404 responses).
@@ -259,8 +286,8 @@ overview: 'AOPAY Technology is listed with 20 APIs on the [APIs.io](https://apis
   The AOPAY Technology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AOPAY Technology''s developer surface includes authentication, getting-started guide, support, engineering blog, pricing, and 11 more developer resources.'
-random_paper: 10
+  AOPAY Technology''s developer surface includes authentication, getting-started guide, support, engineering blog, pricing, and 14 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -275,24 +302,41 @@ rules:
     warn: 1
   slug: aopay-rules
 score:
-  band: emerging
-  composite: 23.3
+  band: thin
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.19
+      facet: regulatory
+      mean: 20.4
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.05
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 35.6
-    contract_quality: 25.5
-    developer_ergonomics: 21.4
+    contract_quality: 29.3
+    developer_ergonomics: 30.2
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 28.9
+  previous_composite: 30.0
   provenance:
     conformance: first-party
     contracts:
@@ -306,21 +350,21 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/aopay/aopay-2026-11-03T120930.png
 security:
 - kind: authentication
-  name: Aopay Authentication
+  name: AOPAY Technology Authentication
   slug: aopay-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aopay Domain Security
+  name: AOPAY Technology Domain Security
   slug: aopay-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: aopay

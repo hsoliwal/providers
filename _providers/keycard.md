@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Keycard provides a platform for secure identity and access management.
@@ -156,6 +168,14 @@ common:
   title: ''
   type: Website
   url: https://keycard.sh
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/keycardai/keycard-workshop-agent-mcp-code
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/keycardai/plugins
 coverage:
   checked: '2026-10-24'
   detail: Documentation at https://docs.keycard.ai is HTML without a machine‑readable OpenAPI/GraphQL/AsyncAPI spec.
@@ -202,7 +222,7 @@ overview: 'Keycard is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Keycard catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Keycard''s developer surface includes CLI, authentication, pricing, engineering blog, getting-started guide, and 17 more developer resources.'
+  Keycard''s developer surface includes CLI, authentication, pricing, engineering blog, getting-started guide, and 19 more developer resources.'
 plans:
 - name: Keycard Plans Pricing
   plan_count: 3
@@ -222,30 +242,41 @@ rules:
     warn: 1
   slug: keycard-rules
 score:
-  band: thin
-  composite: 34.1
+  band: developing
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 15.1
+      score: 26.3
+      weight: 0.15
+    base: 40.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.87
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 24.2
-    developer_ergonomics: 31.0
-    discoverability: 64.3
-    operational_transparency: 13.2
+    contract_quality: 26.7
+    developer_ergonomics: 50.5
+    discoverability: 75.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.3
+  previous_composite: 41.9
   provenance:
     conformance: first-party
     contracts:
@@ -259,13 +290,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/keycard/keycard-2026-11-03T134359.png
 security:
 - kind: authentication
@@ -275,7 +307,7 @@ security:
 - kind: domain-security
   name: Keycard Domain Security
   slug: keycard-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: keycard
 tags:
 - Authentication

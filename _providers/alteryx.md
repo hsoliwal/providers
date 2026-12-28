@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -73,31 +85,163 @@ apis:
   baseurl_source: declared
   description: Manage collections of workflows, schedules, users, and user groups
   name: Alteryx Collections API
+  phrasing_intents:
+  - id: createCollection
+    intent: Create a collection
+    question: How do I create a new collection for a team?
+  - id: getCollections
+    intent: List all collections
+    question: What collections exist on my Alteryx Server?
+  - id: getCollection
+    intent: Get a collection's details
+    question: Who owns a particular collection and what are its permissions?
+  - id: updateCollection
+    intent: Rename a collection or change its owner
+    question: Can I rename a collection or change who owns it?
+  - id: deleteCollection
+    intent: Delete a collection
+    question: How do I delete a collection?
+  - id: addUserToCollection
+    intent: Add a user to a collection
+    question: How do I add a user to a collection with specific permissions?
+  - id: updateCollectionUserPermissions
+    intent: Change a user's permissions in a collection
+    question: Can I change what one user is allowed to do in a collection?
+  - id: removeUserFromCollection
+    intent: Remove a user from a collection
+    question: How do I take a user out of a collection?
+  phrasing_ops: 15
   slug: alteryx-collections-api
 - baseURL: https://your-server/webapi
   baseurl_source: declared
   description: Manage stored credentials and credential sharing
   name: Alteryx Credentials API
+  phrasing_intents:
+  - id: getCredentials
+    intent: List stored credentials
+    question: Which stored credentials can I see?
+  - id: createCredential
+    intent: Store a new credential
+    question: How do I store a Windows login credential for a user?
+  - id: getCredential
+    intent: Get a credential
+    question: What username and password are stored in a credential?
+  - id: updateCredential
+    intent: Change a credential's password
+    question: How do I rotate the password on an existing credential?
+  - id: deleteCredential
+    intent: Delete a credential
+    question: How do I remove a credential from the system?
+  - id: shareCredentialWithUser
+    intent: Share a credential with a user
+    question: How do I give a user access to a credential?
+  - id: removeCredentialUserAccess
+    intent: Revoke a user's access to a credential
+    question: How do I stop a user from using a credential?
+  - id: shareCredentialWithUserGroup
+    intent: Share a credential with a user group
+    question: How do I give a whole user group access to a credential?
+  phrasing_ops: 9
   slug: alteryx-credentials-api
 - baseURL: https://your-server/webapi
   baseurl_source: declared
   description: Manage and monitor workflow execution jobs
   name: Alteryx Jobs API
+  phrasing_intents:
+  - id: getWorkflowJobs
+    intent: List a workflow's execution jobs
+    question: Which jobs have run for a particular workflow?
+  - id: createJob
+    intent: Queue a new execution job for a workflow
+    question: How do I run a workflow on demand instead of on its schedule?
+  phrasing_ops: 2
   slug: alteryx-jobs-api
 - baseURL: https://your-server/webapi
   baseurl_source: declared
   description: Create, retrieve, update, and delete workflow execution schedules
   name: Alteryx Schedules API
+  phrasing_intents:
+  - id: createSchedule
+    intent: Schedule a workflow to run
+    question: How do I schedule a workflow to run on a recurring schedule?
+  - id: getSchedules
+    intent: List scheduled workflow runs
+    question: Which workflows are scheduled to run on my server?
+  - id: getSchedule
+    intent: Get a scheduled workflow run
+    question: What iteration and owner does a particular schedule have?
+  - id: updateSchedule
+    intent: Replace a schedule's properties
+    question: How do I fully replace a schedule's settings?
+  - id: patchSchedule
+    intent: Change a schedule's settings
+    question: Can I change just the priority or worker tag of an existing schedule?
+  - id: deleteSchedule
+    intent: Delete a schedule
+    question: How do I remove a scheduled workflow run?
+  phrasing_ops: 6
   slug: alteryx-schedules-api
 - baseURL: https://your-server/webapi
   baseurl_source: declared
   description: Manage user accounts, permissions, and asset transfers
   name: Alteryx Users API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a new user account
+    question: How do I add a new user to the server?
+  - id: getUsers
+    intent: List users on the server
+    question: Which users are on our Alteryx Server?
+  - id: getUser
+    intent: Get a user's profile
+    question: What role and permissions does a particular user have?
+  - id: updateUser
+    intent: Update a user's profile and permissions
+    question: How do I change a user's role or permissions?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a user who owns no assets?
+  - id: deactivateUser
+    intent: Deactivate a user account
+    question: How do I deactivate a user without deleting them?
+  - id: resetUserPassword
+    intent: Send a user a password reset email
+    question: How do I send a password reset email to a user?
+  - id: getUserAssets
+    intent: List a user's owned assets
+    question: What workflows, schedules and collections does a user own?
+  phrasing_ops: 9
   slug: alteryx-users-api
 - baseURL: https://your-server/webapi
   baseurl_source: declared
   description: Manage workflows including upload, retrieval, update, deletion, versioning, and job execution
   name: Alteryx Workflows API
+  phrasing_intents:
+  - id: uploadWorkflow
+    intent: Upload a workflow package
+    question: How do I upload a YXZP workflow package to Alteryx Server?
+  - id: getWorkflows
+    intent: List workflows
+    question: Which workflows are on my Alteryx Server?
+  - id: getWorkflow
+    intent: Get a workflow's details
+    question: What are the details of one specific workflow?
+  - id: updateWorkflow
+    intent: Update an existing workflow
+    question: How do I change the owner or district tags of an existing workflow?
+  - id: deleteWorkflow
+    intent: Delete a workflow
+    question: How do I delete a workflow from the server?
+  - id: uploadWorkflowVersion
+    intent: Upload a new version of a workflow
+    question: How do I add a new version to an existing workflow?
+  - id: downloadWorkflowPackage
+    intent: Download a workflow package
+    question: How do I download the YXZP package of a workflow?
+  - id: getWorkflowQuestions
+    intent: Get a workflow's input questions
+    question: What input questions does an analytic app workflow ask?
+  phrasing_ops: 9
   slug: alteryx-workflows-api
 artifact_total: 153
 collections:
@@ -143,7 +287,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/alteryx/capabilities/alteryx-capability-edges.yml
-  title: ''
+  title: Alteryx Business Capability Map
   type: CapabilityMap
   url: capabilities/alteryx-capability-edges.yml
 - group: commercial
@@ -255,6 +399,20 @@ common:
   title: ''
   type: Legal
   url: https://www.alteryx.com/legal
+- group: other
+  href: https://artifacts.apis.io/alteryx/privacy/alteryx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alteryx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alteryx/compliance/alteryx-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/alteryx-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alteryx/skills
 created: '2024-01-15'
 description: Alteryx is an analytics automation platform that enables data analysts and scientists to break data barriers, deliver insights, and experience the thrill of getting to the answer faster.
 examples:
@@ -601,13 +759,13 @@ modified: '2026-05-19'
 name: Alteryx
 nav: Providers
 network: true
-overview: 'Alteryx publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Credentials API, Jobs API, and 9 more. Tagged areas include Analytics, Automation, Data Engineering, Data Preparation, and Data Science.
+overview: 'Alteryx publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Collections API, Credentials API, Jobs API, and 9 more. Tagged areas include Analytics, Automation, Data Engineering, Data Preparation, and Data Science.
 
 
   The Alteryx catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Alteryx''s developer surface includes authentication, getting-started guide, support, engineering blog, pricing, legal docs, and 20 more developer resources.'
+  Alteryx''s developer surface includes authentication, getting-started guide, support, engineering blog, pricing, legal docs, and 23 more developer resources.'
 plans:
 - name: Alteryx Plans Pricing
   plan_count: 3
@@ -615,7 +773,7 @@ plans:
 - name: Alteryx Price Estimates
   plan_count: 0
   slug: alteryx-price-estimates
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Alteryx Rate Limits
@@ -651,9 +809,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.8
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.99
+      facet: regulatory
+      mean: 15.1
+      score: 41.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.51
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
@@ -661,13 +836,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 72.3
     contract_governance: 13.6
-    contract_quality: 53.0
-    developer_ergonomics: 53.6
+    contract_quality: 61.6
+    developer_ergonomics: 48.1
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 53.8
+    operational_transparency: 26.2
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     contracts:
@@ -680,9 +855,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -696,7 +871,7 @@ security:
 - kind: domain-security
   name: Alteryx Domain Security
   slug: alteryx-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Alteryx Vulnerability Disclosure
   slug: alteryx-vulnerability-disclosure

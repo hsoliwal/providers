@@ -19,46 +19,92 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.genderapi.io
   baseurl_source: declared
   description: The Gender inference API from Ozan Soft — 6 operation(s) for gender inference.
   name: Ozan Soft Gender inference API
+  phrasing_intents:
+  - id: inferGenderFromName
+    intent: Infer gender from a single name
+    question: How likely is a given first name to be male or female in a particular country?
+  - id: inferGenderFromNames
+    intent: Infer gender from several names
+    question: Can I send a batch of names and get gender probabilities back for each?
+  - id: inferGenderFromEmail
+    intent: Infer gender from an email address
+    question: Can I guess someone's gender from their email address?
+  - id: inferGenderFromEmails
+    intent: Infer gender from several email addresses
+    question: Can I batch-guess gender from a list of email addresses?
+  - id: inferGenderFromUsername
+    intent: Infer gender from a username
+    question: Can I guess a person's gender from just their username?
+  - id: inferGenderFromUsernames
+    intent: Infer gender from several usernames
+    question: Can I send a batch of usernames and get gender probabilities back for each?
+  phrasing_ops: 6
   slug: ozan-soft-gender-inference-api
 - baseURL: https://api.genderapi.io
   baseurl_source: declared
   description: The Phone API from Ozan Soft — 1 operation(s) for phone.
   name: Ozan Soft Phone API
+  phrasing_intents:
+  - id: validatePhoneWithQuery
+    intent: Validate and format a phone number via query
+    question: How do I validate a phone number by passing it as a query parameter?
+  - id: validatePhone
+    intent: Validate and format a phone number with a request body
+    question: Can I send a phone number in a request body to get it validated and formatted?
+  phrasing_ops: 2
   slug: ozan-soft-phone-api
 - baseURL: https://api.genderapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Quota API from Ozan Soft — 1 operation(s) for quota.
   name: Ozan Soft Quota API
+  phrasing_intents:
+  - id: getRemainingQuota
+    intent: Check remaining gender API quota
+    question: How many gender API lookups do I have left before my quota resets?
+  phrasing_ops: 1
   slug: ozan-soft-quota-api
 artifact_total: 11
 common:
@@ -73,7 +119,7 @@ common:
   type: Authentication
   url: authentication/ozan-soft-authentication.yml
 - group: auth
-  title: ''
+  title: Authentication (docs)
   type: Authentication
   url: https://www.genderapi.io/docs-authentication
 - group: agent
@@ -82,7 +128,7 @@ common:
   type: LLMsTxt
   url: llms/ozan-soft-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://www.genderapi.io/llms.txt
 - group: agent
@@ -91,11 +137,11 @@ common:
   type: AgentSkill
   url: skills/ozan-soft-integrate-genderapi.md
 - group: agent
-  title: ''
+  title: Agent Skill (provider-hosted)
   type: AgentSkill
   url: https://www.genderapi.io/skill.md
 - group: other
-  title: ''
+  title: APIs.json index (provider self-hosted)
   type: APIsJson
   url: https://www.genderapi.io/apis.json
 - group: other
@@ -144,7 +190,7 @@ common:
   type: Conformance
   url: conformance/ozan-soft-conformance.yml
 - group: auth
-  title: ''
+  title: GDPR compliance
   type: Compliance
   url: https://www.genderapi.io/gdpr-compliance
 - group: design
@@ -230,6 +276,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/GenderAPI
+- group: commercial
+  href: https://artifacts.apis.io/ozan-soft/terms/ozan-soft-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ozan-soft-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ozan-soft/privacy/ozan-soft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ozan-soft-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/ozan-soft/ai-preferences/ozan-soft-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ozan-soft-ai-preferences.yml
 created: '2026-09-19'
 description: Independent software company based in Ankara, Türkiye, whose flagship developer product is GenderAPI.io — a REST API for gender detection and name/email/username analysis, phone validation, and demographic data enrichment.
 finops:
@@ -245,13 +306,13 @@ modified: '2026-09-20'
 name: Ozan Soft
 nav: Providers
 network: true
-overview: 'Ozan Soft publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Gender inference API, Phone API, and Quota API. Tagged areas include Data Enrichment, Gender Detection, Name Analysis, Demographics, and Identity.
+overview: 'Ozan Soft publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Gender inference API, Phone API, and Quota API. Tagged areas include Data Enrichment, Gender Detection, Name Analysis, Demographics, and Identity.
 
 
   The Ozan Soft catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ozan Soft''s developer surface includes authentication, pricing, signup flow, support, engineering blog, and 33 more developer resources.'
+  Ozan Soft''s developer surface includes authentication, pricing, signup flow, support, engineering blog, and 36 more developer resources.'
 plans:
 - name: Ozan Soft Plans Pricing
   plan_count: 13
@@ -259,7 +320,7 @@ plans:
 - name: Ozan Soft Price Estimates
   plan_count: 0
   slug: ozan-soft-price-estimates
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: Ozan Soft Rate Limits
@@ -278,23 +339,40 @@ rules:
     warn: 2
   slug: ozan-soft-rules
 score:
-  band: developing
-  composite: 51.1
+  band: strong
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 15.1
+      score: 31.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.6
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 63.5
     catalog_earned_first_party: 24.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 38.6
-    developer_ergonomics: 57.1
-    discoverability: 64.3
-    operational_transparency: 42.1
+    contract_quality: 43.5
+    developer_ergonomics: 72.1
+    discoverability: 71.4
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -303,7 +381,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 58.9
+  previous_composite: 56.6
   provenance:
     conformance: derived
     contracts:
@@ -315,13 +393,19 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -339,6 +423,7 @@ skill_count: 1
 skills:
 - name: integrate-genderapi
   slug: ozan-soft-integrate-genderapi
+  url: https://artifacts.apis.io/ozan-soft/skills/ozan-soft-integrate-genderapi.md
 slug: ozan-soft
 tags:
 - Data Enrichment

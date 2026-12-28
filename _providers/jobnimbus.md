@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST-like API for managing contacts, jobs, tasks, files, and workflow automation in JobNimbus. Supports GET, PUT, and POST methods with JSON payloads. Authentication uses an API key generated from the
@@ -73,6 +85,10 @@ common:
   title: ''
   type: Signup
   url: https://app.jobnimbus.com/signup
+- group: build
+  title: ''
+  type: Integrations
+  url: https://support.jobnimbus.com/integrations
 - group: operate
   title: ''
   type: Support
@@ -92,11 +108,22 @@ network: true
 overview: 'JobNimbus is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include CRM, Project Management, Contractors, Roofing, and Construction.
 
 
-  JobNimbus'' developer surface includes documentation, pricing, signup flow, support, engineering blog, and 4 more developer resources.'
+  JobNimbus'' developer surface includes documentation, pricing, signup flow, support, engineering blog, and 5 more developer resources.'
 random_paper: 9
 score:
   band: emerging
-  composite: 16.0
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    base: 17.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.41
   coverage:
     artifact_dirs: 6
     catalog_earned: 37.0
@@ -106,21 +133,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 16.0
+    developer_ergonomics: 27.9
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 15.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -129,7 +157,7 @@ score:
 screenshot: https://apis.io/screenshots/jobnimbus/jobnimbus-2026-06-20T183745.png
 security:
 - kind: domain-security
-  name: Jobnimbus Domain Security
+  name: JobNimbus Domain Security
   slug: jobnimbus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: jobnimbus

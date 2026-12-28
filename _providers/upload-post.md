@@ -20,37 +20,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-06'
+  score: 54.8
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 7
+- acting_count: 6
   human_in_the_loop: 0
-  name: Upload Post Agentic Access
+  name: Upload-Post Agentic Access
   operation_count: 15
   slug: upload-post-agentic-access
-  summary_line: 15 operations · 7 acting
+  summary_line: 15 operations · 6 acting
 api_count: 1
 apis:
 - baseURL: https://api.upload-post.com/api
@@ -97,7 +109,7 @@ common:
   url: https://www.upload-post.com/
 - group: other
   href: https://artifacts.apis.io/upload-post/capabilities/upload-post-capability-edges.yml
-  title: ''
+  title: Upload-Post Business Capability Map
   type: CapabilityMap
   url: capabilities/upload-post-capability-edges.yml
 - group: agent
@@ -146,12 +158,60 @@ common:
   title: ''
   type: FinOps
   url: finops/upload-post-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upload-post/skill-autoshorts
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upload-post/upload-post-larry-marketing-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upload-post/upload-post-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upload-post/skill-autoecom
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upload-post/upload-post-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upload-post/upload-post-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upload-post/upload-post-agent-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upload-post/avatar-mix
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upload-post/viraloop
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upload-post/upload-post-comment-funnel
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.upload-post.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://upload-post.com/.well-known/agent-skills/index.json
 created: '2026-06-25'
 description: Upload-Post is a universal social media publishing API that lets developers publish videos, photos, and text posts to TikTok, Instagram, YouTube, LinkedIn, Facebook, X (Twitter), Threads, Pinterest, Bluesky, Reddit, Discord, Telegram, and Google Business Profile through a single REST interface, with managed user profiles, OAuth account linking, scheduling, and cross-platform analytics.
 finops:
 - has_sources: true
   method: generated
-  name: Upload Post Finops
+  name: Upload-Post Finops
   primary_unit: ''
   service_category: Web and Application Services
   slug: upload-post-finops
@@ -166,24 +226,24 @@ modified: '2026-06-25'
 name: Upload-Post
 nav: Providers
 network: true
-overview: 'Upload-Post publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Upload API, Upload Management API, and 1 more. Tagged areas include Social Media, Publishing, Video, Content, and Cross-Posting.
+overview: 'Upload-Post publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Analytics API, Upload API, Upload Management API, and 1 more. Tagged areas include Social Media, Publishing, Video, Content, and Cross-Posting.
 
 
   The Upload-Post catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Upload-Post''s developer surface includes pricing, authentication, documentation, and 9 more developer resources.'
+  Upload-Post''s developer surface includes pricing, authentication, documentation, and 21 more developer resources.'
 plans:
-- name: Upload Post Plans Pricing
+- name: Upload-Post Plans Pricing
   plan_count: 5
   slug: upload-post-plans-pricing
-- name: Upload Post Price Estimates
+- name: Upload-Post Price Estimates
   plan_count: 0
   slug: upload-post-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 17
-  name: Upload Post Rate Limits
+  name: Upload-Post Rate Limits
   slug: upload-post-rate-limits
 rules:
 - authorship: generated
@@ -199,8 +259,25 @@ rules:
     warn: 1
   slug: upload-post-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.45
   coverage:
     artifact_dirs: 18
     catalog_earned: 65.5
@@ -208,15 +285,15 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 51.1
-    developer_ergonomics: 29.8
-    discoverability: 68.3
-    operational_transparency: 34.2
-  previous_composite: 38.9
+    contract_quality: 55.7
+    developer_ergonomics: 35.3
+    discoverability: 75.0
+    operational_transparency: 33.3
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     contracts:
@@ -230,9 +307,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -240,13 +317,13 @@ score:
 screenshot: https://apis.io/screenshots/upload-post/upload-post-2026-09-02T165043.png
 security:
 - kind: authentication
-  name: Upload Post Authentication
+  name: Upload-Post Authentication
   slug: upload-post-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Upload Post Domain Security
+  name: Upload-Post Domain Security
   slug: upload-post-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: upload-post
 tags:
 - Social Media

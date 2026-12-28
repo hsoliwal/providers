@@ -19,37 +19,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 121
+- acting_count: 119
   human_in_the_loop: 1
   name: Iterable Agentic Access
   operation_count: 192
   slug: iterable-agentic-access
-  summary_line: 192 operations · 121 acting · 1 human-in-the-loop
+  summary_line: 192 operations · 119 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.iterable.com
@@ -738,7 +750,7 @@ common:
   url: overlays/iterable-webpush-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/iterable/capabilities/iterable-capability-edges.yml
-  title: ''
+  title: Iterable Business Capability Map
   type: CapabilityMap
   url: capabilities/iterable-capability-edges.yml
 - group: other
@@ -748,7 +760,7 @@ common:
   url: overlays/iterable-experimentmetrics-api-overlay.yaml
 - group: docs
   href: https://artifacts.apis.io/iterable/openapi/_original/iterable-api-openapi.json
-  title: ''
+  title: Iterable API (harvested Swagger 2.0 source, 129 paths)
   type: OpenAPI
   url: openapi/_original/iterable-api-openapi.json
 - group: build
@@ -758,17 +770,17 @@ common:
   url: packages/iterable-packages.yml
 - group: build
   href: https://artifacts.apis.io/iterable/packages/iterable-packages.yml
-  title: ''
+  title: Iterable first-party SDKs and client libraries
   type: SDKs
   url: packages/iterable-packages.yml
 - group: build
   href: https://artifacts.apis.io/iterable/cli/iterable-cli.yml
-  title: ''
+  title: Iterable CLI (@iterable/cli)
   type: CLI
   url: cli/iterable-cli.yml
 - group: agent
   href: https://artifacts.apis.io/iterable/mcp/iterable-mcp.yml
-  title: ''
+  title: Iterable MCP Server (@iterable/mcp, local stdio)
   type: MCPServer
   url: mcp/iterable-mcp.yml
 - group: build
@@ -778,7 +790,7 @@ common:
   url: mcp/iterable-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/iterable/skills/_index.yml
-  title: ''
+  title: Iterable Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -793,12 +805,12 @@ common:
   url: conventions/iterable-conventions.yml
 - group: design
   href: https://artifacts.apis.io/iterable/errors/iterable-error-codes.yml
-  title: ''
+  title: Iterable named error codes
   type: ErrorCatalog
   url: errors/iterable-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/iterable/errors/iterable-problem-types.yml
-  title: ''
+  title: Iterable HTTP problem types
   type: ErrorCatalog
   url: errors/iterable-problem-types.yml
 - group: operate
@@ -817,11 +829,11 @@ common:
   type: Lifecycle
   url: lifecycle/iterable-lifecycle.yml
 - group: operate
-  title: ''
+  title: Iterable Status
   type: StatusPage
   url: https://status.iterable.com/
 - group: operate
-  title: ''
+  title: Iterable SDK Support Policy (12-month end-of-life; SDK-scoped)
   type: Deprecation
   url: https://support.iterable.com/hc/en-us/articles/360046136171-SDK-Support-Policy
 - group: design
@@ -830,7 +842,7 @@ common:
   type: Conformance
   url: conformance/iterable-conformance.yml
 - group: auth
-  title: ''
+  title: Iterable Trust Center (SOC 2, ISO 27001, HIPAA, GDPR)
   type: Compliance
   url: https://trust.iterable.com/
 - group: operate
@@ -839,11 +851,11 @@ common:
   type: ChangeLog
   url: changelog/iterable-changelog.yml
 - group: operate
-  title: ''
+  title: Iterable 2026 Release Notes
   type: ChangeLog
   url: https://support.iterable.com/hc/en-us/articles/44900665796628-2026-Release-Notes
 - group: design
-  title: ''
+  title: Iterable System Webhooks
   type: Webhooks
   url: https://support.iterable.com/hc/en-us/articles/208013936-System-Webhooks
 - group: design
@@ -852,15 +864,15 @@ common:
   type: Vocabulary
   url: vocabulary/iterable-vocabulary.yml
 - group: start
-  title: ''
+  title: Iterable Developer Documentation
   type: DeveloperPortal
   url: https://support.iterable.com/hc/en-us/categories/360002288712
 - group: docs
-  title: ''
+  title: Iterable API Reference (USDC)
   type: APIReference
   url: https://api.iterable.com/api/docs
 - group: start
-  title: ''
+  title: Getting Started with Iterable's API
   type: GettingStarted
   url: https://support.iterable.com/hc/en-us/articles/41044692130196-Getting-Started-with-Iterable-s-API
 - group: build
@@ -868,7 +880,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/Iterable
 - group: operate
-  title: ''
+  title: Iterable Community
   type: Community
   url: https://community.iterable.com/
 - group: build
@@ -930,33 +942,67 @@ common:
   type: JSONSchema
   url: json-schema/iterable-commerce-item-schema.json
 - group: company
-  title: ''
+  title: Iterable
   type: Website
   url: https://iterable.com/
 - group: docs
-  title: ''
+  title: Iterable Developer Documentation
   type: Documentation
   url: https://api.iterable.com/api/docs
 - group: operate
-  title: ''
+  title: Iterable Support Center
   type: Support
   url: https://support.iterable.com/hc/en-us
 - group: company
-  title: ''
+  title: Iterable Blog
   type: Blog
   url: https://iterable.com/blog/
 - group: start
-  title: ''
+  title: Iterable Login
   type: Login
   url: https://app.iterable.com/login
 - group: commercial
-  title: ''
+  title: Iterable Privacy Policy
   type: PrivacyPolicy
   url: https://iterable.com/trust/privacy-policy/
 - group: commercial
-  title: ''
+  title: Iterable Terms of Service
   type: TermsOfService
   url: https://iterable.com/legal/terms/
+- group: commercial
+  href: https://artifacts.apis.io/iterable/terms/iterable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iterable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iterable/privacy/iterable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iterable-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/iterable/deprecation/iterable-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/iterable-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/iterable/compliance/iterable-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/iterable-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/iterable/eligibility/iterable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/iterable-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/iterable/data-license/iterable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/iterable-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/iterable/iterable-sdk-skill
 created: '2026-03-20'
 description: Iterable is an AI customer engagement platform that powers unified cross-channel marketing experiences and empowers marketers to create, optimize, and measure relevant interactions across email, push, SMS, in-app, and web channels. Their developer platform provides REST APIs, export APIs, AsyncAPI webhooks, and native SDKs for web, iOS, Android, and React Native.
 features:
@@ -1055,13 +1101,13 @@ modified: '2026-08-13'
 name: Iterable
 nav: Providers
 network: true
-overview: 'Iterable publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Export API, Campaigns API, Catalogs API, and 26 more. Tagged areas include Cross-Channel Messaging, Customer Engagement, Email, Marketing Automation, and Push Notifications.
+overview: 'Iterable publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Export API, Campaigns API, Catalogs API, and 26 more. Tagged areas include Cross-Channel Messaging, Customer Engagement, Email, Marketing Automation, and Push Notifications.
 
 
   The Iterable catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Iterable''s developer surface includes CLI, changelog, API reference, getting-started guide, authentication, documentation, support, and 46 more developer resources.'
+  Iterable''s developer surface includes CLI, changelog, API reference, getting-started guide, authentication, documentation, support, and 53 more developer resources.'
 plans:
 - name: Iterable Plans Pricing
   plan_count: 3
@@ -1097,31 +1143,48 @@ rules:
   slug: iterable-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 67.9
+  composite: 69.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 20.4
+      score: 21.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 66.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.98
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 66.0
     catalog_earned_first_party: 12.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 61.8
-    developer_ergonomics: 79.8
+    contract_quality: 63.8
+    developer_ergonomics: 80.2
     discoverability: 71.7
-    operational_transparency: 81.6
-  previous_composite: 67.5
+    operational_transparency: 81.0
+  previous_composite: 69.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 30.8
-      total: 26
+      marker_coverage: 32.0
+      total: 25
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1129,9 +1192,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1154,12 +1217,16 @@ skill_count: 4
 skills:
 - name: iterable-android
   slug: iterable-android-sdk
+  url: https://artifacts.apis.io/iterable/skills/iterable-android-sdk.md
 - name: Export Iterable project data
   slug: iterable-export-project-data
+  url: https://artifacts.apis.io/iterable/skills/iterable-export-project-data.md
 - name: Send a transactional message from a template
   slug: iterable-send-transactional-message
+  url: https://artifacts.apis.io/iterable/skills/iterable-send-transactional-message.md
 - name: Track a user event and trigger a journey
   slug: iterable-track-event-and-trigger-journey
+  url: https://artifacts.apis.io/iterable/skills/iterable-track-event-and-trigger-journey.md
 slug: iterable
 tags:
 - Cross-Channel Messaging

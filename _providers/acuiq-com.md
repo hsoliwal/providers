@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Acuiq Com Agentic Access
+  name: AcuiQ Agentic Access
   operation_count: 9
   slug: acuiq-com-agentic-access
   summary_line: 9 operations · 3 acting
@@ -84,6 +96,7 @@ apis:
   slug: acuiq-com-reviews-api
 - baseURL: https://acuiq.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Symptoms API from AcuiQ — 1 operation(s) for symptoms.
   name: AcuiQ Symptoms API
   slug: acuiq-com-symptoms-api
@@ -94,6 +107,11 @@ apis:
   slug: acuiq-com-wiki-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/acuiq-com/capabilities/acuiq-com-capability-edges.yml
+  title: AcuiQ Business Capability Map
+  type: CapabilityMap
+  url: capabilities/acuiq-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/acuiq-com/agentic-access/acuiq-com-agentic-access.yml
   title: ''
@@ -189,6 +207,26 @@ common:
   title: ''
   type: FAQ
   url: https://acuiq.com/faq
+- group: commercial
+  href: https://artifacts.apis.io/acuiq-com/terms/acuiq-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/acuiq-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/acuiq-com/privacy/acuiq-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acuiq-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/acuiq-com/ai-preferences/acuiq-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/acuiq-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/acuiq-com/data-license/acuiq-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/acuiq-com-data-license.yml
 created: '2026-10-31'
 description: AcuiQ provides a searchable index of acupuncture points linked to published scientific studies and clinical texts. Users can enter symptoms to retrieve point selections with source citations, without needing to create an account or share personal data. The platform also offers related guides, needle products, and reference charts for clinicians and students, emphasizing transparency and evidence-based information.
 image: https://acuiq.com/opengraph-image?425f19851a3e450d
@@ -222,14 +260,14 @@ modified: '2026-10-31'
 name: AcuiQ
 nav: Providers
 network: true
-overview: 'AcuiQ publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkout API, Corpus API, Llms.txt API, and 6 more. Tagged areas include Health, Acupuncture, Data, Research, and Wellness.
+overview: 'AcuiQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Checkout API, Corpus API, Llms.txt API, and 6 more. Tagged areas include Health, Acupuncture, Data, Research, and Wellness.
 
 
   The AcuiQ catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AcuiQ''s developer surface includes authentication, documentation, FAQ, and 17 more developer resources.'
-random_paper: 7
+  AcuiQ''s developer surface includes authentication, documentation, FAQ, and 22 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -245,23 +283,46 @@ rules:
   slug: acuiq-com-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 12.1
+      score: 16.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.19
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 62.0
+    artifact_dirs: 27
+    catalog_earned: 58.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.0
+    catalog_gap: 56.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 19.7
-    contract_quality: 63.3
-    developer_ergonomics: 23.1
-    discoverability: 65.0
+    contract_quality: 68.2
+    developer_ergonomics: 27.2
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 35.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -277,21 +338,21 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/acuiq-com/acuiq-com-2026-12-08T090938.png
 security:
 - kind: authentication
-  name: Acuiq Com Authentication
+  name: AcuiQ Authentication
   slug: acuiq-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Acuiq Com Domain Security
+  name: AcuiQ Domain Security
   slug: acuiq-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: acuiq-com

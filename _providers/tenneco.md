@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: DRiV, a Tenneco company, provides digital parts catalog and vehicle fitment lookup capabilities for its portfolio of more than 30 aftermarket brands including Monroe, Champion, Walker, and Fel-Pro.
@@ -81,6 +93,10 @@ common:
   title: ''
   type: News
   url: https://www.tenneco.com/news-and-features/newsroom
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.tenneco.com/solutions
 - group: design
   title: ''
   type: Vocabulary
@@ -112,7 +128,7 @@ overview: 'Tenneco is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Tenneco catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Tenneco''s developer surface includes product news and 8 more developer resources.'
+  Tenneco''s developer surface includes product news and 9 more developer resources.'
 plans:
 - name: Tenneco Plans Pricing
   plan_count: 3
@@ -133,14 +149,25 @@ press:
 - date: ''
   title: Winning at this level takes partners you trust. We' ...
   url: https://www.linkedin.com/posts/tenneco_winning-at-this-level-takes-partners-you-activity-7420103720606175232-MQsC
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: Tenneco Rate Limits
   slug: tenneco-rate-limits
 score:
   band: emerging
-  composite: 13.1
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    base: 14.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.87
   coverage:
     artifact_dirs: 11
     catalog_earned: 53.5
@@ -150,21 +177,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 0.0
-    discoverability: 58.0
-    operational_transparency: 7.9
-  previous_composite: 13.1
+    discoverability: 58.9
+    operational_transparency: 7.1
+  previous_composite: 12.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

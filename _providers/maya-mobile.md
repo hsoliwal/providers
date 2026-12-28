@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -88,7 +100,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/maya-mobile/capabilities/maya-mobile-capability-edges.yml
-  title: ''
+  title: Maya Mobile Business Capability Map
   type: CapabilityMap
   url: capabilities/maya-mobile-capability-edges.yml
 - group: agent
@@ -149,7 +161,7 @@ modified: '2026-06-21'
 name: Maya Mobile
 nav: Providers
 network: true
-overview: 'Maya Mobile publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including eSIMs API, Orders API, Plans API, and 1 more. Tagged areas include eSIM, Connectivity, Mobile Data, Roaming, and Telecommunications.
+overview: 'Maya Mobile publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including eSIMs API, Orders API, Plans API, and 1 more. Tagged areas include eSIM, Connectivity, Mobile Data, Roaming, and Telecommunications.
 
 
   The Maya Mobile catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -180,7 +192,24 @@ rules:
   slug: maya-mobile-rules
 score:
   band: emerging
-  composite: 22.6
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.2
+      facet: regulatory
+      mean: 20.4
+      score: 5.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.38
   coverage:
     artifact_dirs: 14
     catalog_earned: 46.5
@@ -190,13 +219,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 47.8
-    developer_ergonomics: 13.1
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 22.6
+    contract_quality: 52.0
+    developer_ergonomics: 12.8
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 23.4
   provenance:
     agentic_access: derived
     contracts:
@@ -209,9 +238,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -15,30 +15,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.validere.io/app
@@ -485,7 +497,7 @@ common:
   url: https://blog.validere.com/rss.xml
 - group: other
   href: https://artifacts.apis.io/validere/capabilities/validere-capability-edges.yml
-  title: ''
+  title: Validere Business Capability Map
   type: CapabilityMap
   url: capabilities/validere-capability-edges.yml
 - group: other
@@ -597,6 +609,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/validere/terms/validere-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/validere-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/validere/privacy/validere-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/validere-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/validere/compliance/validere-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/validere-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/validere/eligibility/validere-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/validere-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/validere/ai-preferences/validere-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/validere-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/validere/data-license/validere-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/validere-data-license.yml
 created: '2026-07-17'
 description: Validere is an enterprise environmental operations and emissions data management platform for the energy industry. Upstream, midstream, refining, utility, and CCUS operators use it to unify operational, measurement, and emissions data for regulatory and voluntary emissions reporting, methane management, EHS compliance, asset management, and production accounting. Its public REST API at api.validere.io spans the CarbonHub App API (facilities, equipment, flows, devices, measurements, estimation methods, records, workflows, and reports) and the Data Platform Source API for pushing JSON or file data validated against registered JSON Schemas, with ingestion tracked through a Transactions API.
 image: https://github.com/ValidereInc.png
@@ -605,13 +647,13 @@ modified: '2026-10-06'
 name: Validere
 nav: Providers
 network: true
-overview: 'Validere publishes 54 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Asset Groups API, Assets API, and 51 more. Tagged areas include Company, Application, Energy, Emissions, and Methane.
+overview: 'Validere publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Activities API, Asset Groups API, Assets API, and 51 more. Tagged areas include Company, Application, Energy, Emissions, and Methane.
 
 
   The Validere catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Validere''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, and 20 more developer resources.'
+  Validere''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, and 26 more developer resources.'
 random_paper: 4
 rules:
 - authorship: generated
@@ -628,9 +670,26 @@ rules:
   slug: validere-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 13.2
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 46.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.29
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -638,13 +697,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 47.5
-    developer_ergonomics: 49.4
+    contract_quality: 53.3
+    developer_ergonomics: 48.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 45.1
+    operational_transparency: 4.8
+  previous_composite: 49.3
   provenance:
     conformance: first-party
     contracts:
@@ -659,9 +718,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -675,7 +734,7 @@ security:
 - kind: domain-security
   name: Validere Domain Security
   slug: validere-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Validere Trust Center
   slug: validere-trust-center
@@ -684,10 +743,13 @@ skill_count: 3
 skills:
 - name: Push JSON data into the Validere platform
   slug: validere-push-json-data
+  url: https://artifacts.apis.io/validere/skills/validere-push-json-data.md
 - name: Query assets and measurements in CarbonHub
   slug: validere-query-assets-and-measurements
+  url: https://artifacts.apis.io/validere/skills/validere-query-assets-and-measurements.md
 - name: Track data ingestion transactions
   slug: validere-track-data-transactions
+  url: https://artifacts.apis.io/validere/skills/validere-track-data-transactions.md
 slug: validere
 tags:
 - Company

@@ -13,34 +13,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Cipherhub Cloud Agentic Access
+  name: CipherHUB.Cloud Agentic Access
   operation_count: 4
   slug: cipherhub-cloud-agentic-access
   summary_line: 4 operations · 2 acting
@@ -48,6 +60,7 @@ api_count: 1
 apis:
 - baseURL: https://tools.cipherhub.cloud
   baseurl_source: declared
+  conformant_ops: 1
   description: The Cipherhub API from CipherHUB.Cloud — 4 operation(s) for cipherhub.
   name: CipherHUB.Cloud Cipherhub API
   slug: cipherhub-cloud-cipherhub-api
@@ -135,6 +148,10 @@ common:
   title: ''
   type: Topics
   url: https://cipherhub.cloud/topics/
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://cipherhub.cloud/.well-known/agent-skills/index.json
 created: '2026-11-03'
 description: CipherHUB.Cloud is a personal technical blog and service platform focused on applied cryptography, trust infrastructure engineering, and AI agent security. Operated by Yang X. Chen, the site offers deep engineering articles, cryptographic toolkits, OIDC mapping resources, and interoperability reports across major cloud KMS providers. It emphasizes post‑quantum migration, zero‑trust identity, and secure credential management for agents and services.
 image: https://cipherhub.cloud/images/cipherhub-logo.png
@@ -164,14 +181,14 @@ modified: '2026-11-03'
 name: CipherHUB.Cloud
 nav: Providers
 network: true
-overview: 'CipherHUB.Cloud publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Cipherhub API. Tagged areas include Cryptography, Security, Cloud, Artificial Intelligence, and TrustInfrastructure.
+overview: 'CipherHUB.Cloud publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Cipherhub API. Tagged areas include Cryptography, Security, Cloud, Artificial Intelligence, and Trust Infrastructure.
 
 
   The CipherHUB.Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CipherHUB.Cloud''s developer surface includes getting-started guide, engineering blog, tooling, and 15 more developer resources.'
-random_paper: 22
+  CipherHUB.Cloud''s developer surface includes getting-started guide, engineering blog, tooling, and 16 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -187,21 +204,46 @@ rules:
   slug: cipherhub-cloud-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 15.1
+      score: 12.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.93
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 60.1
-    developer_ergonomics: 20.7
-    discoverability: 66.1
-    operational_transparency: 5.3
+    contract_quality: 69.5
+    developer_ergonomics: 27.2
+    discoverability: 73.2
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -217,16 +259,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/cipherhub-cloud/cipherhub-cloud-2026-12-08T200051.png
 security:
 - kind: domain-security
-  name: Cipherhub Cloud Domain Security
+  name: CipherHUB.Cloud Domain Security
   slug: cipherhub-cloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cipherhub-cloud
@@ -235,6 +278,6 @@ tags:
 - Security
 - Cloud
 - Artificial Intelligence
-- TrustInfrastructure
+- Trust Infrastructure
 website: https://cipherhub.cloud/
 ---

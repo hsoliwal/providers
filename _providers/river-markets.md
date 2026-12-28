@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -164,7 +176,7 @@ common:
   url: https://www.rivermarkets.com/
 - group: other
   href: https://artifacts.apis.io/river-markets/capabilities/river-markets-capability-edges.yml
-  title: ''
+  title: River Markets Business Capability Map
   type: CapabilityMap
   url: capabilities/river-markets-capability-edges.yml
 - group: start
@@ -279,14 +291,14 @@ modified: '2026-09-16'
 name: River Markets
 nav: Providers
 network: true
-overview: 'River Markets publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Complex Orders API, Fair Values API, and 10 more. Tagged areas include Company, Prediction Markets, Trading, Prime Brokerage, and Financial Services.
+overview: 'River Markets publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Balance API, Complex Orders API, Fair Values API, and 10 more. Tagged areas include Company, Prediction Markets, Trading, Prime Brokerage, and Financial Services.
 
 
   The River Markets catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   River Markets'' developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, and 19 more developer resources.'
-random_paper: 12
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -302,9 +314,26 @@ rules:
   slug: river-markets-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.32
+      facet: regulatory
+      mean: 20.6
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.25
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -314,11 +343,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 63.5
-    developer_ergonomics: 58.9
+    contract_quality: 65.4
+    developer_ergonomics: 39.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 36.1
+    operational_transparency: 4.8
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -334,9 +363,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -350,13 +379,15 @@ security:
 - kind: domain-security
   name: River Markets Domain Security
   slug: river-markets-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: Search a market and place an order
   slug: river-markets-search-and-trade
+  url: https://artifacts.apis.io/river-markets/skills/river-markets-search-and-trade.md
 - name: Set up a subaccount and track positions
   slug: river-markets-subaccount-and-positions
+  url: https://artifacts.apis.io/river-markets/skills/river-markets-subaccount-and-positions.md
 slug: river-markets
 tags:
 - Company

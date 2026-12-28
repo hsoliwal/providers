@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Collect payments from customers in Africa via card, bank transfer, USSD, M-Pesa, mobile money and the Klasha wallet, including charge validation, refunds and exchange rates.
@@ -216,6 +228,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/klasha/terms/klasha-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/klasha-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/klasha/privacy/klasha-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/klasha-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/klasha/compliance/klasha-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/klasha-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/klasha/eligibility/klasha-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/klasha-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/klasha/data-license/klasha-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/klasha-data-license.yml
 created: '2026-07-17'
 description: Klasha is a cross-border payments company for emerging markets that lets international businesses sell into Africa and accept payments online in local African currencies. The Klasha platform covers payment collection (cards, bank transfer, USSD, M-Pesa and mobile money, Klasha wallet), payouts to bank accounts and mobile money wallets across Africa and to China, currency swap between merchant wallets at internal Klasha rates, virtual account creation for bank-account collection, payment links, and an embeddable JavaScript checkout. Developers integrate through the documented REST APIs at developers.klasha.com, the Klasha Inline JavaScript library, first-party web and mobile SDKs (Angular, React, Vue 2/3, iOS, Android, Flutter, Ionic, React Native), or ready-made e-commerce plugins for WooCommerce, Magento 2, BigCommerce, OpenCart, Ecwid, Wix and Weebly.
 finops:
@@ -238,7 +275,7 @@ overview: 'Klasha is listed with 5 APIs on the [APIs.io](https://apis.io/) netwo
   The Klasha catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Klasha''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 27 more developer resources.'
+  Klasha''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 32 more developer resources.'
 plans:
 - name: Klasha Plans Pricing
   plan_count: 8
@@ -246,12 +283,23 @@ plans:
 - name: Klasha Price Estimates
   plan_count: 0
   slug: klasha-price-estimates
-random_paper: 4
+random_paper: 28
 score:
   band: strong
-  composite: 59.2
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 19.5
+      score: 38.3
+      weight: 0.15
+    base: 54.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.76
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -259,18 +307,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 75.6
+    developer_ergonomics: 73.8
     discoverability: 78.6
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 59.2
+  previous_composite: 57.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -280,9 +328,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -306,12 +354,16 @@ skill_count: 4
 skills:
 - name: Collect a card payment with Klasha
   slug: klasha-collect-card-payment
+  url: https://artifacts.apis.io/klasha/skills/klasha-collect-card-payment.md
 - name: Pay out to an African bank account or mobile money wallet
   slug: klasha-payout-to-africa
+  url: https://artifacts.apis.io/klasha/skills/klasha-payout-to-africa.md
 - name: Swap currency between Klasha merchant wallets
   slug: klasha-swap-wallet-currency
+  url: https://artifacts.apis.io/klasha/skills/klasha-swap-wallet-currency.md
 - name: Collect funds through a Klasha virtual account
   slug: klasha-virtual-account-collection
+  url: https://artifacts.apis.io/klasha/skills/klasha-virtual-account-collection.md
 slug: klasha
 tags:
 - Company

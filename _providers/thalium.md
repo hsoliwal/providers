@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    ratelimit_headers_declared: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Persistent memory and reasoning API platform
@@ -148,6 +160,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://thalium.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/thalium/terms/thalium-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thalium-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thalium/privacy/thalium-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thalium-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thalium/eligibility/thalium-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thalium-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/thalium/ai-preferences/thalium-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/thalium-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/thalium/data-license/thalium-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thalium-data-license.yml
 created: '2026-10-19'
 description: Thalium provides a persistent memory and reasoning API platform that enables applications to store state, orchestrate workflows, and enforce governance without building custom infrastructure. It offers a simple API for memory, reasoning, and security, with free tier access and clear pricing, emphasizing data privacy by not using customer data to train models.
 layout: provider
@@ -161,12 +198,12 @@ overview: 'SYSGRAFT is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The SYSGRAFT catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SYSGRAFT''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, and 16 more developer resources.'
+  SYSGRAFT''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, and 21 more developer resources.'
 plans:
-- name: Thalium Plans Pricing
+- name: SYSGRAFT Plans Pricing
   plan_count: 5
   slug: thalium-plans-pricing
-random_paper: 12
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -181,24 +218,35 @@ rules:
     warn: 1
   slug: thalium-rules
 score:
-  band: thin
-  composite: 34.1
+  band: developing
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    base: 41.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.21
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 47.8
     catalog_earned_first_party: 12.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 10.5
-    developer_ergonomics: 26.2
+    contract_quality: 12.0
+    developer_ergonomics: 39.5
     discoverability: 53.6
-    operational_transparency: 13.2
-  previous_composite: 44.8
+    operational_transparency: 23.8
+  previous_composite: 44.2
   provenance:
     conformance: first-party
     contracts:
@@ -216,30 +264,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/thalium/thalium-2026-11-03T144521.png
 security:
 - kind: authentication
-  name: Thalium Authentication
+  name: SYSGRAFT Authentication
   slug: thalium-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Thalium Domain Security
+  name: SYSGRAFT Domain Security
   slug: thalium-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Thalium Vulnerability Disclosure
+  name: SYSGRAFT Vulnerability Disclosure
   slug: thalium-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Thalium Trust Center
+  name: SYSGRAFT Trust Center
   slug: thalium-trust-center
   summary_line: SOC 2, GDPR
 slug: thalium

@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-06'
+  score: 3.7
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -144,6 +156,21 @@ common:
   title: ''
   type: Support
   url: https://www.ons.gov.uk/aboutus/contactus
+- group: commercial
+  href: https://artifacts.apis.io/office-for-national-statistics/terms/office-for-national-statistics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/office-for-national-statistics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/office-for-national-statistics/privacy/office-for-national-statistics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/office-for-national-statistics-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/office-for-national-statistics/data-license/office-for-national-statistics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/office-for-national-statistics-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Developer portal provides documentation but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL specifications were found.
@@ -162,30 +189,41 @@ network: true
 overview: 'Office for National Statistics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Government, Statistics, Data, United Kingdom, and Public Sector.
 
 
-  Office for National Statistics'' developer surface includes getting-started guide, documentation, API reference, engineering blog, support, and 18 more developer resources.'
-random_paper: 11
+  Office for National Statistics'' developer surface includes getting-started guide, documentation, API reference, engineering blog, support, and 21 more developer resources.'
+random_paper: 35
 rate_limits:
 - limit_count: 3
-  name: Office For National Statistics Rate Limits
+  name: Office for National Statistics Rate Limits
   slug: office-for-national-statistics-rate-limits
 score:
-  band: emerging
-  composite: 17.9
+  band: thin
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.29
+      facet: regulatory
+      mean: 13.3
+      score: 21.9
+      weight: 0.15
+    base: 26.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.22
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 12.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 29.0
-    discoverability: 45.5
-    operational_transparency: 39.5
+    developer_ergonomics: 50.5
+    discoverability: 57.1
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -194,7 +232,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 26.3
+  previous_composite: 28.2
   provenance:
     mcp: unknown
     skills: unknown
@@ -203,10 +241,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -214,11 +252,11 @@ score:
 screenshot: https://apis.io/screenshots/office-for-national-statistics/office-for-national-statistics-2026-11-03T140449.png
 security:
 - kind: domain-security
-  name: Office For National Statistics Domain Security
+  name: Office for National Statistics Domain Security
   slug: office-for-national-statistics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Office For National Statistics Vulnerability Disclosure
+  name: Office for National Statistics Vulnerability Disclosure
   slug: office-for-national-statistics-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: office-for-national-statistics

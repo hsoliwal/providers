@@ -16,41 +16,54 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 0
+- acting_count: 2
   human_in_the_loop: 0
   name: Datamuse Agentic Access
-  operation_count: 2
+  operation_count: 4
   slug: datamuse-agentic-access
-  summary_line: 2 operations
+  summary_line: 4 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://api.datamuse.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Word-finding queries combining semantic, phonetic, orthographic, and vocabulary constraints.
   name: Datamuse Words API
   slug: datamuse-words-api
@@ -71,6 +84,61 @@ collections:
   name: Datamuse API
   slug: open-datamuse
 common:
+- group: design
+  href: https://artifacts.apis.io/datamuse/rules/datamuse-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/datamuse-rules.yml
+- group: design
+  href: https://artifacts.apis.io/datamuse/rules/datamuse-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/datamuse-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/datamuse/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/datamuse/data-model/datamuse-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/datamuse-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/datamuse/errors/datamuse-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/datamuse-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/datamuse/conformance/datamuse-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/datamuse-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/datamuse/well-known/datamuse-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/datamuse-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/datamuse/hosts/datamuse-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/datamuse-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/datamuse/integrations/datamuse-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/datamuse-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/datamuse/vendors/datamuse-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/datamuse-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/datamuse/packages/datamuse-packages.yml
+  title: ''
+  type: Packages
+  url: packages/datamuse-packages.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -202,6 +270,34 @@ common:
   title: ''
   type: Tools
   url: https://github.com/Eyalm321/multilingual-dictionary-mcp
+- group: commercial
+  href: https://artifacts.apis.io/datamuse/terms/datamuse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/datamuse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/datamuse/privacy/datamuse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datamuse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datamuse/eligibility/datamuse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/datamuse-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/datamuse/data-license/datamuse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datamuse-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Datamuse documentation lacks an OpenAPI/AsyncAPI/GraphQL spec for its own API; the discovered openapi.yaml describes OneLook.
+  evidence:
+  - status: 200
+    url: https://www.datamuse.com/openapi.yaml
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-28'
 description: Datamuse operates a word-finding query engine and lexical search service for developers, educators, and creative-writing applications. The Datamuse API exposes a /words endpoint that finds words matching a rich combination of semantic, phonetic, orthographic, and vocabulary constraints (means-like, sounds-like, spelled-like, synonyms, antonyms, hypernyms, meronyms, triggers, rhymes, homophones, and more) plus a /sug autocomplete endpoint. Free for non-commercial use up to 100,000 requests per day with no API key required; commercial use, custom vocabularies, and higher rate limits are available via a paid commercial agreement. Datamuse also runs OneLook, OneLook Thesaurus, RhymeZone, Rimar.io, and CivicSearch — consumer-facing word search tools built on the same lexical infrastructure.
 examples:
@@ -292,13 +388,13 @@ modified: '2026-10-06'
 name: Datamuse
 nav: Providers
 network: true
-overview: 'Datamuse publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Words API and Pets API. Tagged areas include Word Finding, Lexical Search, Natural-Language, Vocabulary, and Synonyms.
+overview: 'Datamuse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Words API and Pets API. Tagged areas include Word Finding, Lexical Search, Natural-Language, Vocabulary, and Synonyms.
 
 
   The Datamuse catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Datamuse''s developer surface includes engineering blog, documentation, API reference, pricing, support, tooling, and 25 more developer resources.'
+  Datamuse''s developer surface includes engineering blog, documentation, API reference, pricing, support, tooling, and 40 more developer resources.'
 plans:
 - name: Datamuse Plans Pricing
   plan_count: 0
@@ -333,39 +429,59 @@ rules:
     warn: 6
   slug: datamuse-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.46
+      facet: regulatory
+      mean: 15.1
+      score: 12.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.24
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 34
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 31.6
-    contract_governance: 27.3
-    contract_quality: 55.9
-    developer_ergonomics: 41.7
-    discoverability: 73.2
+    access_clarity: 38.3
+    contract_governance: 31.8
+    contract_quality: 63.7
+    developer_ergonomics: 47.0
+    discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 38.6
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 40.0
-      total: 5
+      marker_coverage: 100.0
+      total: 2
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -375,7 +491,7 @@ security:
 - kind: domain-security
   name: Datamuse Domain Security
   slug: datamuse-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: datamuse
 solutions:
 - description: Up to 100,000 requests per day with no API key, no signup, suitable for prototypes, hobby projects, research, and non-commercial education.

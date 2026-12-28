@@ -15,35 +15,47 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
-    agent_skills: unknown
+    agent_card: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Beliefstate Ai Agentic Access
+  name: BeliefState Agentic Access
   operation_count: 40
   slug: beliefstate-ai-agentic-access
   summary_line: 40 operations · 13 acting
@@ -66,6 +78,7 @@ apis:
   slug: beliefstate-ai-brief-api
 - baseURL: https://beliefstate.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Research API from BeliefState — 18 operation(s) for research.
   name: BeliefState Research API
   slug: beliefstate-ai-research-api
@@ -81,11 +94,17 @@ apis:
   slug: beliefstate-ai-sources-api
 - baseURL: https://beliefstate.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Tickers API from BeliefState — 1 operation(s) for tickers.
   name: BeliefState Tickers API
   slug: beliefstate-ai-tickers-api
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/beliefstate-ai/capabilities/beliefstate-ai-capability-edges.yml
+  title: BeliefState Business Capability Map
+  type: CapabilityMap
+  url: capabilities/beliefstate-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/beliefstate-ai/agentic-access/beliefstate-ai-agentic-access.yml
   title: ''
@@ -232,6 +251,47 @@ common:
   title: ''
   type: GettingStarted
   url: https://beliefstate.ai/guides/ai-investing
+- group: commercial
+  href: https://artifacts.apis.io/beliefstate-ai/terms/beliefstate-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beliefstate-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beliefstate-ai/privacy/beliefstate-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beliefstate-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beliefstate-ai/eligibility/beliefstate-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beliefstate-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beliefstate-ai/ai-preferences/beliefstate-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beliefstate-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/beliefstate-ai/data-license/beliefstate-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beliefstate-ai-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://beliefstate.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://beliefstate.ai/.well-known/skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.beliefstate.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.beliefstate.ai/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -247,6 +307,14 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: BeliefState provides an AI-powered platform delivering top analyst research, price targets, and risk assessments directly to AI agents. Users can access curated investment theses, real-time market data, and customizable research feeds, enabling AI-driven decision making and automated analysis across stocks and sectors.
+finops:
+- has_sources: true
+  method: derived
+  name: BeliefState Finops
+  primary_unit: ''
+  service_category: ''
+  slug: beliefstate-ai-finops
+  template: true
 image: https://beliefstate.ai/brand/beliefstate-x-pfp.png
 json_schemas:
 - name: X402BriefOverview
@@ -281,21 +349,21 @@ modified: '2026-11-02'
 name: BeliefState
 nav: Providers
 network: true
-overview: 'BeliefState publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Beliefs API, Brief API, and 4 more. Tagged areas include Artificial Intelligence, Finance, Research, Analytics, and Platform.
+overview: 'BeliefState publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Access API, Beliefs API, Brief API, and 4 more. Tagged areas include Artificial Intelligence, Finance, Research, Analytics, and Platform.
 
 
   The BeliefState catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BeliefState''s developer surface includes changelog, authentication, API reference, documentation, pricing, support, getting-started guide, and 24 more developer resources.'
+  BeliefState''s developer surface includes changelog, authentication, API reference, documentation, pricing, support, getting-started guide, and 34 more developer resources.'
 plans:
-- name: Beliefstate Ai Plans Pricing
+- name: BeliefState Plans Pricing
   plan_count: 3
   slug: beliefstate-ai-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Beliefstate Ai Rate Limits
+  name: BeliefState Rate Limits
   slug: beliefstate-ai-rate-limits
 rules:
 - authorship: generated
@@ -310,28 +378,48 @@ rules:
     info: 6
     warn: 6
   slug: beliefstate-ai-rules
-scopes:
-- name: Beliefstate Ai Scopes
-  scope_count: 0
-  slug: beliefstate-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 46.6
+  band: strong
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.57
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 61.8
-    developer_ergonomics: 35.0
-    discoverability: 65.0
-    operational_transparency: 21.1
+    contract_quality: 69.5
+    developer_ergonomics: 50.5
+    discoverability: 85.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,30 +435,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Beliefstate Ai Authentication
+  name: BeliefState Authentication
   slug: beliefstate-ai-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Beliefstate Ai Domain Security
+  name: BeliefState Domain Security
   slug: beliefstate-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Beliefstate Ai Vulnerability Disclosure
+  name: BeliefState Vulnerability Disclosure
   slug: beliefstate-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: beliefstate
   slug: beliefstate-ai-beliefstate
+  url: https://artifacts.apis.io/beliefstate-ai/skills/beliefstate-ai-beliefstate.md
 slug: beliefstate-ai
 tags:
 - Artificial Intelligence

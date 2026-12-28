@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 79
   human_in_the_loop: 1
@@ -133,7 +145,7 @@ artifact_total: 26
 common:
 - group: other
   href: https://artifacts.apis.io/flueid/capabilities/flueid-capability-edges.yml
-  title: ''
+  title: Flueid Business Capability Map
   type: CapabilityMap
   url: capabilities/flueid-capability-edges.yml
 - group: other
@@ -237,6 +249,16 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/flueid-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/flueid/privacy/flueid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flueid-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flueid/compliance/flueid-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flueid-compliance.yml
 created: '2026-08-16'
 description: Flueid is an Austin, Texas real estate technology company, founded in 2017, that built the Verification of Title (VOT) category — digitizing the legacy title search, examination and underwriting risk process so title status can be returned as data rather than a manual report. Its platform spans Flueid Decision (the patented VOT decisioning engine used by mortgage lenders, servicers, title underwriters and secondary-market investors), Flueid Transact (workflow and settlement orchestration) and Flueid Pro (a property research, data and lead-discovery workspace for real estate agents, loan officers and title agents). Flueid Pro exposes a public OpenAPI 3.0.1 contract at api.pro.flueid.com covering orders, property data, farms, partners, documents and account management; the Decision and Transact platform APIs are token-based partner integrations negotiated under contract rather than self-service.
 image: https://www.flueid.com/favicons/android-chrome-192x192.png
@@ -245,18 +267,18 @@ modified: '2026-08-16'
 name: Flueid
 nav: Providers
 network: true
-overview: 'Flueid publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Partner API, Client Companies API, and 13 more. Tagged areas include Company, Real Estate, Title Insurance, Mortgage, and Property Data.
+overview: 'Flueid publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account API, Account Partner API, Client Companies API, and 13 more. Tagged areas include Company, Real Estate, Title Insurance, Mortgage, and Property Data.
 
 
   The Flueid catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Flueid''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, and 17 more developer resources.'
+  Flueid''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, and 19 more developer resources.'
 plans:
 - name: Flueid Plans Pricing
   plan_count: 0
   slug: flueid-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: Flueid Rate Limits
@@ -276,23 +298,40 @@ rules:
   slug: flueid-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 16.6
+      score: 11.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 32.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.84
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 14.9
     contract_governance: 31.8
-    contract_quality: 37.6
-    developer_ergonomics: 30.4
+    contract_quality: 40.9
+    developer_ergonomics: 29.7
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 30.6
+    operational_transparency: 14.3
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -312,9 +351,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -337,10 +376,13 @@ skill_count: 3
 skills:
 - name: Build and report on a Flueid Pro farm
   slug: flueid-build-and-report-on-a-farm
+  url: https://artifacts.apis.io/flueid/skills/flueid-build-and-report-on-a-farm.md
 - name: Open and track a Flueid Pro title order
   slug: flueid-open-and-track-title-order
+  url: https://artifacts.apis.io/flueid/skills/flueid-open-and-track-title-order.md
 - name: Research a property with Flueid Pro
   slug: flueid-property-research
+  url: https://artifacts.apis.io/flueid/skills/flueid-property-research.md
 slug: flueid
 tags:
 - Company

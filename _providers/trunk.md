@@ -16,32 +16,45 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: half
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 60.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -86,9 +99,14 @@ collections:
   name: Trunk Flaky Tests Merge Queue API
   slug: open-trunk-merge-queue-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/trunk/mcp/trunk-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/trunk-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/trunk/capabilities/trunk-capability-edges.yml
-  title: ''
+  title: Trunk Business Capability Map
   type: CapabilityMap
   url: capabilities/trunk-capability-edges.yml
 - group: company
@@ -220,18 +238,18 @@ modified: '2026-08-08'
 name: Trunk
 nav: Providers
 network: true
-overview: 'Trunk publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Flaky Tests API, Merge Queue API, and 3 more. Tagged areas include Developer Tools, CI/CD, Code Quality, Flaky Tests, and Merge Queue.
+overview: 'Trunk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Flaky Tests API, Merge Queue API, and 3 more. Tagged areas include Developer Tools, CI/CD, Code Quality, Flaky Tests, and Merge Queue.
 
 
   The Trunk catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Trunk''s developer surface includes documentation, engineering blog, authentication, CLI, and 21 more developer resources.'
+  Trunk''s developer surface includes documentation, engineering blog, authentication, CLI, and 22 more developer resources.'
 plans:
 - name: Trunk Plans Pricing
   plan_count: 3
   slug: trunk-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Trunk Rate Limits
@@ -251,9 +269,26 @@ rules:
   slug: trunk-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.79
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -261,13 +296,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 18.2
-    contract_quality: 58.1
-    developer_ergonomics: 51.8
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 39.4
+    contract_quality: 59.9
+    developer_ergonomics: 52.9
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -276,16 +311,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 2
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -308,8 +343,10 @@ skill_count: 2
 skills:
 - name: Control the merge queue
   slug: trunk-merge-queue-control
+  url: https://artifacts.apis.io/trunk/skills/trunk-merge-queue-control.md
 - name: Triage flaky tests
   slug: trunk-triage-flaky-tests
+  url: https://artifacts.apis.io/trunk/skills/trunk-triage-flaky-tests.md
 slug: trunk
 tags:
 - Developer Tools

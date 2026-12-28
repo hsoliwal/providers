@@ -12,37 +12,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 3
-  name: Ispring Agentic Access
+  name: iSpring Learn Agentic Access
   operation_count: 142
   slug: ispring-agentic-access
   summary_line: 142 operations · 81 acting · 3 human-in-the-loop
@@ -217,7 +229,7 @@ common:
   url: https://ispringhelpdocs.com
 - group: other
   href: https://artifacts.apis.io/ispring/capabilities/ispring-capability-edges.yml
-  title: ''
+  title: iSpring Learn Business Capability Map
   type: CapabilityMap
   url: capabilities/ispring-capability-edges.yml
 - group: agent
@@ -236,70 +248,95 @@ common:
   type: Authentication
   url: authentication/ispring-authentication.yml
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://ispringhelpdocs.com/ispring-learn/api-documentation-10685383.html
 - group: docs
-  title: ''
+  title: REST API Reference
   type: Reference
   url: https://ispringhelpdocs.com/ispring-learn/rest-api-10684924.html
 - group: docs
-  title: ''
+  title: OpenAPI Specification
   type: OpenAPI
   url: https://api-learn.ispringlearn.com/docs/rest-api
 - group: design
-  title: ''
+  title: Webhook Documentation
   type: Webhooks
   url: https://ispringhelpdocs.com/ispring-learn/webhook-62863671.html
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://ispringhelpdocs.com/ispring-learn/rest-api-10684924.html
 - group: start
-  title: ''
+  title: Integration Guide
   type: GettingStarted
   url: https://www.ispringsolutions.com/articles/integration-of-ispring-learn-with-your-system
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.ispringsolutions.com/blog/
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://www.ispring.com/whats-new
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://www.ispringsolutions.com/support
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.ispringsolutions.com/company/policy/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.ispringsolutions.com/services-subscription-agreement
 - group: commercial
   href: https://artifacts.apis.io/ispring/plans/ispring-plans-pricing.yml
-  title: ''
+  title: Plans
   type: Plans
   url: plans/ispring-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/ispring/rate-limits/ispring-rate-limits.yml
-  title: ''
+  title: RateLimits
   type: RateLimits
   url: rate-limits/ispring-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/ispring/finops/ispring-finops.yml
-  title: ''
+  title: FinOps
   type: FinOps
   url: finops/ispring-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/ispring/terms/ispring-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ispring-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ispring/privacy/ispring-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ispring-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ispring/eligibility/ispring-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ispring-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ispring/ai-preferences/ispring-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ispring-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ispring/data-license/ispring-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ispring-data-license.yml
 created: '2026-06-13'
 description: iSpring Learn is an eLearning platform and LMS that provides a REST API for managing courses, users, groups, departments, enrollments, learning paths, and accessing detailed learner progress reports. The API supports content management, assignment grading, 360-degree performance reviews, on-the-job training, and event-driven webhooks. API access requires a Business subscription.
 finops:
 - has_sources: false
   method: generated
-  name: Ispring Finops
+  name: iSpring Learn Finops
   primary_unit: ''
   service_category: ''
   slug: ispring-finops
@@ -893,21 +930,21 @@ modified: '2026-09-16'
 name: iSpring Learn
 nav: Providers
 network: true
-overview: 'iSpring Learn publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assignments API, Certificate API, Content API, and 17 more. Tagged areas include E-Learning, LMS, Training, Courses, and Enrollment.
+overview: 'iSpring Learn publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Assignments API, Certificate API, Content API, and 17 more. Tagged areas include E-Learning, LMS, Training, Courses, and Enrollment.
 
 
   The iSpring Learn catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  iSpring Learn''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, support, and 13 more developer resources.'
+  iSpring Learn''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, support, and 18 more developer resources.'
 plans:
-- name: Ispring Plans Pricing
+- name: iSpring Learn Plans Pricing
   plan_count: 3
   slug: ispring-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 3
-  name: Ispring Rate Limits
+  name: iSpring Learn Rate Limits
   slug: ispring-rate-limits
 rules:
 - authorship: generated
@@ -923,23 +960,40 @@ rules:
   slug: ispring-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 18.4
+      score: 14.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.76
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 46.3
     catalog_earned_first_party: 0.0
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 9.8
     contract_quality: 50.6
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 38.1
+    operational_transparency: 28.6
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
     contracts:
@@ -952,9 +1006,9 @@ score:
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -962,11 +1016,11 @@ score:
 screenshot: https://apis.io/screenshots/ispring/ispring-2026-06-20T183622.png
 security:
 - kind: authentication
-  name: Ispring Authentication
+  name: iSpring Learn Authentication
   slug: ispring-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ispring Domain Security
+  name: iSpring Learn Domain Security
   slug: ispring-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ispring

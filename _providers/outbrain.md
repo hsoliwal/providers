@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
@@ -533,7 +545,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/outbrain/capabilities/outbrain-capability-edges.yml
-  title: ''
+  title: Outbrain Business Capability Map
   type: CapabilityMap
   url: capabilities/outbrain-capability-edges.yml
 - group: company
@@ -578,79 +590,79 @@ common:
   type: Portal
   url: https://www.teads.com
 - group: docs
-  title: ''
+  title: Outbrain Developer Center
   type: Documentation
   url: https://developer.outbrain.com
 - group: docs
-  title: ''
+  title: APIs Overview
   type: Documentation
   url: https://developer.outbrain.com/apis/
 - group: docs
-  title: ''
+  title: Amplify API Home
   type: Documentation
   url: https://developer.outbrain.com/home-page/amplify-api/
 - group: docs
-  title: ''
+  title: Amplify API Documentation
   type: Documentation
   url: https://developer.outbrain.com/home-page/amplify-api/documentation/
 - group: docs
-  title: ''
+  title: Amplify API Apiary
   type: Documentation
   url: https://amplifyv01.docs.apiary.io/
 - group: docs
-  title: ''
+  title: Teads API Apiary
   type: Documentation
   url: https://teadsapi.docs.apiary.io/
 - group: start
-  title: ''
+  title: Partner API Access Request
   type: Signup
   url: https://www.outbrain.com/partner-api/
 - group: start
-  title: ''
+  title: Amplify API Application
   type: Signup
   url: https://developer.outbrain.com/home-page/amplify-api/apply/
 - group: docs
-  title: ''
+  title: JS Widget Implementation Guide
   type: Documentation
   url: https://developer.outbrain.com/outbrain-javascript-implementation-guide/
 - group: docs
-  title: ''
+  title: JS API Guide
   type: Documentation
   url: https://developer.outbrain.com/apis/outbrain-js-api-guide/
 - group: build
-  title: ''
+  title: Outbrain Mobile SDK
   type: SDKs
   url: https://sdk.outbrain.com
 - group: docs
-  title: ''
+  title: How to use the Outbrain API
   type: Documentation
   url: https://www.outbrain.com/help/advertisers/amplify-api/
 - group: learn
-  title: ''
+  title: Teads Academy
   type: Training
   url: https://academy.teads.com
 - group: company
-  title: ''
+  title: Teads Engineering Blog
   type: Blog
   url: https://engineering.teads.com
 - group: company
-  title: ''
+  title: Outbrain Blog
   type: Blog
   url: https://blog.outbrain.com
 - group: company
-  title: ''
+  title: Outbrain Blog (alt)
   type: Blog
   url: https://www.outbrain.com/blog/
 - group: company
-  title: ''
+  title: Teads Blog
   type: Blog
   url: https://www.teads.com/blog/
 - group: docs
-  title: ''
+  title: Investor Relations
   type: Documentation
   url: https://investors.teads.com
 - group: commercial
-  title: ''
+  title: Legal
   type: TermsOfService
   url: https://www.outbrain.com/legal/
 - group: commercial
@@ -662,7 +674,7 @@ common:
   type: Support
   url: https://www.outbrain.com/help/
 - group: operate
-  title: ''
+  title: Amplify API Google Group
   type: Forums
   url: https://groups.google.com/g/outbrain-amplifyapi
 - group: build
@@ -674,39 +686,39 @@ common:
   type: GitHubOrganization
   url: https://github.com/teads
 - group: build
-  title: ''
+  title: Teads iOS SDK
   type: SDKs
   url: https://github.com/teads/TeadsSDK-iOS
 - group: build
-  title: ''
+  title: Teads Android SDK
   type: SDKs
   url: https://github.com/teads/TeadsSDK-android
 - group: build
-  title: ''
+  title: Teads React Native SDK
   type: SDKs
   url: https://github.com/teads/TeadsSDK-ReactNative
 - group: build
-  title: ''
+  title: Teads GTM Template
   type: Tools
   url: https://github.com/teads/teads-gtm-template
 - group: build
-  title: ''
+  title: Teads Conversion API GTM Server Template
   type: Tools
   url: https://github.com/teads/teads-advertiser-conversion-api-gtm-template
 - group: build
-  title: ''
+  title: Teads Prebid Server fork
   type: Tools
   url: https://github.com/teads/prebid-server-fork
 - group: build
-  title: ''
+  title: go-secretcrypt
   type: Tools
   url: https://github.com/outbrain/go-secretcrypt
 - group: build
-  title: ''
+  title: gracefulshutdown
   type: Tools
   url: https://github.com/outbrain/gracefulshutdown
 - group: build
-  title: ''
+  title: Elasticsearch Prometheus Exporter
   type: Tools
   url: https://github.com/outbrain/elasticsearch_exporter
 - group: company
@@ -757,7 +769,7 @@ common:
   url: packages/outbrain-packages.yml
 - group: build
   href: https://artifacts.apis.io/outbrain/packages/outbrain-packages.yml
-  title: ''
+  title: Outbrain / Teads client SDKs
   type: SDKs
   url: packages/outbrain-packages.yml
 - group: agent
@@ -771,11 +783,11 @@ common:
   type: SecurityTxt
   url: well-known/outbrain-security.txt
 - group: auth
-  title: ''
+  title: Outbrain bug bounty and vulnerability disclosure
   type: Security
   url: https://www.outbrain.com/security/bug-bounty/
 - group: auth
-  title: ''
+  title: Outbrain security and compliance (SOC 2, ISO/IEC 27001)
   type: Compliance
   url: https://www.outbrain.com/security/
 - group: agent
@@ -819,7 +831,7 @@ common:
   type: ChangeLog
   url: changelog/outbrain-changelog.yml
 - group: operate
-  title: ''
+  title: Amplify API updates
   type: ChangeLog
   url: https://amplifyv01.docs.apiary.io/
 - group: start
@@ -844,62 +856,72 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/outbrain/overlays/outbrain-amplify-api-full-overlay.yaml
-  title: ''
+  title: Amplify API enhancements
   type: Overlay
   url: overlays/outbrain-amplify-api-full-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/outbrain/overlays/outbrain-teads-report-api-overlay.yaml
-  title: ''
+  title: Teads Report API enhancements
   type: Overlay
   url: overlays/outbrain-teads-report-api-overlay.yaml
 - group: start
-  title: ''
+  title: Teads Developer Portal
   type: DeveloperPortal
   url: https://developers.teads.com
 - group: docs
-  title: ''
+  title: Outbrain Amplify API reference
   type: APIReference
   url: https://amplifyv01.docs.apiary.io/
 - group: docs
-  title: ''
+  title: Teads Report API reference
   type: APIReference
   url: https://teadsapi.docs.apiary.io/
 - group: start
-  title: ''
+  title: Teads Developer Portal - Start Here
   type: GettingStarted
   url: https://developers.teads.com/docs/category/start-here
 - group: operate
-  title: ''
+  title: Teads support centre
   type: Support
   url: https://support.teads.com
 - group: operate
-  title: ''
+  title: Amplify API Google Group
   type: Support
   url: https://groups.google.com/g/outbrain-amplifyapi
 - group: start
-  title: ''
+  title: Amplify API partner access request
   type: SignUp
   url: https://www.outbrain.com/partner-api/
 - group: start
-  title: ''
+  title: Amplify API token page
   type: Login
   url: https://my.outbrain.com/create-token
 - group: commercial
-  title: ''
+  title: Teads terms
   type: TermsOfService
   url: https://www.teads.com/terms/
 - group: commercial
-  title: ''
+  title: Teads privacy policy
   type: PrivacyPolicy
   url: https://www.teads.com/privacy-policy/
 - group: build
-  title: ''
+  title: Teads iOS SDK
   type: SourceCode
   url: https://github.com/teads/TeadsSDK-iOS
 - group: build
-  title: ''
+  title: Teads Android SDK
   type: SourceCode
   url: https://github.com/teads/TeadsSDK-android
+- group: other
+  href: https://artifacts.apis.io/outbrain/privacy/outbrain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outbrain-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/outbrain/compliance/outbrain-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/outbrain-compliance.yml
 created: '2026-05-25T00:00:00.000Z'
 description: 'Outbrain Inc. (NASDAQ: OB), which closed its acquisition of Teads in early 2025 and now operates publicly as Teads, is one of the largest open-internet advertising platforms — reaching 2 billion+ consumers per month across 50+ markets, with 20,000+ direct advertisers and 10,000+ premium media properties. The combined company spans open-web native (Outbrain Amplify), premium video, display, and Connected TV (Teads), powered by a Predictive AI engine and an omnichannel data graph. Developer surface area centers on the Amplify API (campaign management + reporting), the Engage API (publisher content recommendations and the JS Widget / Mobile SDK), and a server-side Conversion API for cookieless measurement and optimization.'
 examples:
@@ -933,10 +955,10 @@ finops:
 - has_sources: true
   method: derived
   name: Outbrain Finops
-  primary_unit: ''
+  primary_unit: clicks
   service_category: ''
   slug: outbrain-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/outbrain.png
 json_schemas:
 - name: Outbrain Amplify Campaign
@@ -962,18 +984,18 @@ modified: '2026-09-16'
 name: Outbrain
 nav: Providers
 network: true
-overview: 'Outbrain publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Budgets API, Campaigns API, and 20 more. Tagged areas include Advertising, Native Advertising, Open Web, CTV, and Connected TV.
+overview: 'Outbrain publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Authentication API, Budgets API, Campaigns API, and 20 more. Tagged areas include Advertising, Native Advertising, Open Web, CTV, and Connected TV.
 
 
   The Outbrain catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Outbrain''s developer surface includes authentication, developer portal, documentation, signup flow, training material, engineering blog, support, and 78 more developer resources.'
+  Outbrain''s developer surface includes authentication, developer portal, documentation, signup flow, training material, engineering blog, support, and 80 more developer resources.'
 plans:
 - name: Outbrain Plans Pricing
   plan_count: 4
   slug: outbrain-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 7
   name: Outbrain Rate Limits
@@ -1004,28 +1026,45 @@ rules:
   slug: outbrain-rules
 score:
   band: exemplar
-  composite: 73.3
+  composite: 70.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.97
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 90.0
+    artifact_dirs: 44
+    catalog_earned: 93.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 63.8
-    developer_ergonomics: 83.9
+    contract_quality: 71.5
+    developer_ergonomics: 75.0
     discoverability: 71.4
-    operational_transparency: 63.2
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.3
+  previous_composite: 70.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1045,13 +1084,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/outbrain/outbrain-2026-06-20T191227.png
 security:
 - kind: authentication
@@ -1074,12 +1113,16 @@ skill_count: 4
 skills:
 - name: Authenticate to the Outbrain Amplify API and list marketers
   slug: outbrain-authenticate-and-list-marketers
+  url: https://artifacts.apis.io/outbrain/skills/outbrain-authenticate-and-list-marketers.md
 - name: Fund, launch and creative-load an Outbrain Amplify campaign
   slug: outbrain-create-campaign-and-promoted-links
+  url: https://artifacts.apis.io/outbrain/skills/outbrain-create-campaign-and-promoted-links.md
 - name: Pull Outbrain Amplify performance reporting
   slug: outbrain-pull-campaign-performance
+  url: https://artifacts.apis.io/outbrain/skills/outbrain-pull-campaign-performance.md
 - name: Run an asynchronous Teads analytics report
   slug: outbrain-run-teads-report
+  url: https://artifacts.apis.io/outbrain/skills/outbrain-run-teads-report.md
 slug: outbrain
 tags:
 - Advertising

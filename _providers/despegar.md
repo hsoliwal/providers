@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - baseURL: https://api.despegar.com/v3
@@ -206,7 +218,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/despegar/capabilities/despegar-capability-edges.yml
-  title: ''
+  title: Despegar Business Capability Map
   type: CapabilityMap
   url: capabilities/despegar-capability-edges.yml
 - group: start
@@ -328,7 +340,7 @@ modified: '2026-07-18'
 name: Despegar
 nav: Providers
 network: true
-overview: 'Despegar publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Booking API, Cancellations API, and 17 more. Tagged areas include Company, Consumer, Travel, Hotels, and Flights.
+overview: 'Despegar publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Availability API, Booking API, Cancellations API, and 17 more. Tagged areas include Company, Consumer, Travel, Hotels, and Flights.
 
 
   The Despegar catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -351,28 +363,45 @@ rules:
   slug: despegar-rules
 score:
   band: thin
-  composite: 36.2
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.36
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 47.5
-    developer_ergonomics: 63.7
+    contract_quality: 51.8
+    developer_ergonomics: 62.2
     discoverability: 80.0
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 32.4
+  previous_composite: 37.4
   provenance:
     conformance: derived
     contracts:
@@ -387,9 +416,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -403,7 +432,7 @@ security:
 - kind: domain-security
   name: Despegar Domain Security
   slug: despegar-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Despegar Vulnerability Disclosure
   slug: despegar-vulnerability-disclosure
@@ -412,10 +441,13 @@ skill_count: 3
 skills:
 - name: Search and book a hotel
   slug: despegar-book-hotel
+  url: https://artifacts.apis.io/despegar/skills/despegar-book-hotel.md
 - name: Cancel a reservation
   slug: despegar-cancel-reservation
+  url: https://artifacts.apis.io/despegar/skills/despegar-cancel-reservation.md
 - name: Search flights and start a booking
   slug: despegar-search-flights
+  url: https://artifacts.apis.io/despegar/skills/despegar-search-flights.md
 slug: despegar
 tags:
 - Company

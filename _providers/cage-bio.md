@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -71,10 +83,21 @@ name: Cage Bio
 nav: Providers
 network: true
 overview: Cage Bio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Dermatology, Immunology, and Ionic Liquids.
-random_paper: 15
+random_paper: 39
 score:
   band: minimal
-  composite: 3.7
+  composite: 4.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.54
+      facet: regulatory
+      mean: 12.1
+      score: 1.8
+      weight: 0.15
+    base: 5.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.0
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -88,9 +111,9 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 3.7
+  previous_composite: 4.0
   provenance:
     mcp: unknown
   regulatory:
@@ -98,9 +121,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

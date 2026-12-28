@@ -11,37 +11,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Apsis19B1 Agentic Access
+  name: Apsis19b1 Agentic Access
   operation_count: 4
   slug: apsis19b1-agentic-access
   summary_line: 4 operations · 2 acting
@@ -51,11 +63,27 @@ apis:
   baseurl_source: declared
   description: The Audience API from Apsis19b1 — 3 operation(s) for audience.
   name: Apsis19b1 Audience API
+  phrasing_intents:
+  - id: get_audience_keyspaces
+    intent: List audience keyspaces
+    question: Which audience keyspaces exist for my profiles?
+  - id: delete_audience_keyspaces_keyspaceDiscriminator_profiles_profileKey
+    intent: Permanently delete a profile
+    question: How do I permanently delete a profile and all its consents and events?
+  - id: put_audience_keyspaces_keyspaceDiscriminator_profiles_profileKey_locks
+    intent: Lock and delete a profile
+    question: Can I lock a profile so its data is permanently deleted?
+  phrasing_ops: 3
   slug: apsis19b1-audience-api
 - baseURL: https://api.apsis.one
   baseurl_source: declared
   description: The Oauth API from Apsis19b1 — 1 operation(s) for oauth.
   name: Apsis19b1 OAuth API
+  phrasing_intents:
+  - id: get_oauth_token
+    intent: Get an OAuth access token
+    question: How do I exchange an authorization code for an access token?
+  phrasing_ops: 1
   slug: apsis19b1-oauth-api
 artifact_total: 11
 common:
@@ -213,6 +241,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.apsis.com/privacy
+- group: other
+  href: https://artifacts.apis.io/apsis19b1/privacy/apsis19b1-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apsis19b1-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apsis19b1/compliance/apsis19b1-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/apsis19b1-compliance.yml
 coverage:
   checked: '2026-09-25'
   detail: API documentation at developer.apsis.com returns HTML shells for OpenAPI endpoints, no machine-readable spec found.
@@ -226,8 +264,8 @@ description: Apsis is a Nordic marketing technology company, part of the efficy 
 finops:
 - has_sources: true
   method: derived
-  name: Apsis19B1 Finops
-  primary_unit: seat
+  name: Apsis19b1 Finops
+  primary_unit: subscription
   service_category: ''
   slug: apsis19b1-finops
   template: false
@@ -252,15 +290,15 @@ overview: 'Apsis19b1 is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Apsis19b1 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Apsis19b1''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
+  Apsis19b1''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
 plans:
-- name: Apsis19B1 Plans Pricing
+- name: Apsis19b1 Plans Pricing
   plan_count: 3
   slug: apsis19b1-plans-pricing
-- name: Apsis19B1 Price Estimates
+- name: Apsis19b1 Price Estimates
   plan_count: 0
   slug: apsis19b1-price-estimates
-random_paper: 5
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -275,24 +313,41 @@ rules:
     warn: 1
   slug: apsis19b1-rules
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.09
+      facet: regulatory
+      mean: 15.1
+      score: 29.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.26
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 68.2
     catalog_earned_first_party: 12.0
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.5
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 18.1
-    developer_ergonomics: 22.6
-    discoverability: 74.1
-    operational_transparency: 13.2
-  previous_composite: 49.9
+    contract_quality: 20.9
+    developer_ergonomics: 44.2
+    discoverability: 85.7
+    operational_transparency: 23.8
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -311,21 +366,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/apsis19b1/apsis19b1-2026-10-11T100039.png
 security:
 - kind: domain-security
-  name: Apsis19B1 Domain Security
+  name: Apsis19b1 Domain Security
   slug: apsis19b1-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Apsis19B1 Trust Center
+  name: Apsis19b1 Trust Center
   slug: apsis19b1-trust-center
   summary_line: ISO 27001, GDPR
 slug: apsis19b1

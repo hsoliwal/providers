@@ -18,30 +18,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 50.0
+  scored_at: '2026-12-26'
 api_count: 24
 apis:
 - baseURL: https://localhost:8081/mec_service_mgmt/v1
@@ -420,13 +432,28 @@ common:
   title: ''
   type: Overlay
   url: overlays/etsi-camara-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/etsi/terms/etsi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/etsi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/etsi/privacy/etsi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/etsi-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/etsi/data-license/etsi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/etsi-data-license.yml
 created: '2026-07-25'
 description: 'ETSI, the European Telecommunications Standards Institute, is a not-for-profit standards development organisation headquartered in Sophia Antipolis, France, and one of only three bodies officially recognised by the European Union as a European Standards Organisation. With over 900 member organisations from more than 60 countries it standardises ICT across mobile, fixed, broadcast, IoT, security and emerging technologies, and it hosts the 3GPP Mobile Competence Centre. In the telecom value chain ETSI sits upstream of every operator and vendor: it does not run a network or sell connectivity, it writes the specifications that the network is built from. Its API posture is unusually open for a standards body. Every ETSI deliverable is downloadable free of charge without login from etsi.org/deliver, and the machine-readable API artefacts are published as BSD-3-Clause OpenAPI on two public GitLab instances, forge.etsi.org and labs.etsi.org, both of which serve an anonymous REST API.
   From those ETSI publishes the ISG MEC edge service APIs, the NFV SOL lifecycle and orchestration APIs, the ISG CIM NGSI-LD context information API, and open-source implementations including OpenCAPIF for 3GPP CAPIF, OpenSlice for TM Forum Open APIs, and an Operator Platform Open Exposure Gateway that exposes northbound CAMARA APIs. What is member-gated is participation, not publication: portal.etsi.org, working documents, drafting and voting sit behind ETSI membership, while the finished standards and their OpenAPI are open to anyone. ETSI itself is not a GSMA Open Gateway operator and not a CAMARA member organisation; it reaches CAMARA through liaison and through its own open-source code.'
 finops:
 - has_sources: true
   method: derived
-  name: Etsi Finops
+  name: ETSI Finops
   primary_unit: annual contribution
   service_category: ''
   slug: etsi-finops
@@ -447,25 +474,36 @@ overview: 'ETSI is listed with 24 APIs on the [APIs.io](https://apis.io/) networ
   The ETSI catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  ETSI''s developer surface includes documentation, developer portal, sandbox, API reference, getting-started guide, support, engineering blog, and 51 more developer resources.'
+  ETSI''s developer surface includes documentation, developer portal, sandbox, API reference, getting-started guide, support, engineering blog, and 54 more developer resources.'
 plans:
-- name: Etsi Plans Pricing
+- name: ETSI Plans Pricing
   plan_count: 14
   slug: etsi-plans-pricing
-- name: Etsi Price Estimates
+- name: ETSI Price Estimates
   plan_count: 0
   slug: etsi-price-estimates
-random_paper: 5
+random_paper: 37
 scopes:
-- name: Etsi Scopes
+- name: ETSI Scopes
   scope_count: 13
   slug: etsi-scopes
   summary_line: 13 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 61.6
+  composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 20.4
+      score: 40.2
+      weight: 0.15
+    base: 55.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.84
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 50.0
     catalog_earned_first_party: 12.0
     catalog_gap: 65.0
@@ -473,12 +511,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 4.5
-    contract_quality: 50.3
-    developer_ergonomics: 73.2
+    contract_quality: 51.4
+    developer_ergonomics: 71.5
     discoverability: 71.7
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -487,7 +525,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 61.6
+  previous_composite: 58.8
   provenance:
     conformance: derived
     contracts:
@@ -502,9 +540,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 49.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -513,29 +551,34 @@ score:
 screenshot: https://apis.io/screenshots/etsi/etsi-2026-08-07T165027.png
 security:
 - kind: authentication
-  name: Etsi Authentication
+  name: ETSI Authentication
   slug: etsi-authentication
   summary_line: oauth2/openIdConnect/http · 4 schemes
 - kind: domain-security
-  name: Etsi Domain Security
+  name: ETSI Domain Security
   slug: etsi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Etsi Vulnerability Disclosure
+  name: ETSI Vulnerability Disclosure
   slug: etsi-vulnerability-disclosure
   summary_line: contact published
 skill_count: 5
 skills:
 - name: Find an ETSI standard and its machine-readable OpenAPI
   slug: etsi-discover-standards-and-specs
+  url: https://artifacts.apis.io/etsi/skills/etsi-discover-standards-and-specs.md
 - name: Register and discover services on an ETSI MEC platform
   slug: etsi-mec-register-and-discover-edge-services
+  url: https://artifacts.apis.io/etsi/skills/etsi-mec-register-and-discover-edge-services.md
 - name: Manage context entities with the ETSI NGSI-LD API
   slug: etsi-ngsi-ld-manage-context-entities
+  url: https://artifacts.apis.io/etsi/skills/etsi-ngsi-ld-manage-context-entities.md
 - name: Onboard an API invoker with ETSI OpenCAPIF
   slug: etsi-opencapif-onboard-an-api-invoker
+  url: https://artifacts.apis.io/etsi/skills/etsi-opencapif-onboard-an-api-invoker.md
 - name: Order a network service from the ETSI OpenSlice catalog
   slug: etsi-openslice-order-a-network-service
+  url: https://artifacts.apis.io/etsi/skills/etsi-openslice-order-a-network-service.md
 slug: etsi
 tags:
 - Telecommunications

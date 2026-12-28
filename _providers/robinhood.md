@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -92,7 +104,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/robinhood/capabilities/robinhood-capability-edges.yml
-  title: ''
+  title: Robinhood Business Capability Map
   type: CapabilityMap
   url: capabilities/robinhood-capability-edges.yml
 - group: auth
@@ -231,7 +243,7 @@ modified: '2026-07-21'
 name: Robinhood
 nav: Providers
 network: true
-overview: 'Robinhood publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Holdings API, Market Data API, and 2 more. Tagged areas include Company, Fintech, Cryptocurrency, Trading, and Brokerage.
+overview: 'Robinhood publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Holdings API, Market Data API, and 2 more. Tagged areas include Company, Fintech, Cryptocurrency, Trading, and Brokerage.
 
 
   The Robinhood catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -254,9 +266,26 @@ rules:
   slug: robinhood-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 20.6
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.18
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -264,13 +293,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 52.3
-    developer_ergonomics: 58.9
+    contract_quality: 61.1
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 42.8
+    operational_transparency: 28.6
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -286,9 +315,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -311,8 +340,10 @@ skill_count: 2
 skills:
 - name: Place a Robinhood crypto order
   slug: robinhood-place-crypto-order
+  url: https://artifacts.apis.io/robinhood/skills/robinhood-place-crypto-order.md
 - name: Review Robinhood crypto holdings and open orders
   slug: robinhood-review-portfolio
+  url: https://artifacts.apis.io/robinhood/skills/robinhood-review-portfolio.md
 slug: robinhood
 tags:
 - Company

@@ -12,40 +12,46 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-06'
-api_count: 4
+  score: 33.6
+  scored_at: '2026-12-26'
+api_count: 3
 apis:
-- baseURL: https://your-metabase-instance.com
-  baseurl_source: spec
-  description: Integration documentation for Flows360 provides technical references and guides to implement connected workflows.
-  name: Flows360 API
-  slug: flows360-api
 - baseURL: https://your-metabase-instance.com
   baseurl_source: declared
   description: The Purchase Orders API from Flows360 — 1 operation(s) for purchase orders.
@@ -61,7 +67,7 @@ apis:
   description: The Suppliers API from Flows360 — 1 operation(s) for suppliers.
   name: Flows360 Suppliers API
   slug: flows360-suppliers-api
-artifact_total: 13
+artifact_total: 12
 common:
 - group: commercial
   href: https://artifacts.apis.io/flows360/plans/flows360-plans-pricing.yml
@@ -167,6 +173,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.flows360.co/terms-of-service/
+- group: commercial
+  href: https://artifacts.apis.io/flows360/terms/flows360-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flows360-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flows360/privacy/flows360-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flows360-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flows360/compliance/flows360-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flows360-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/flows360/eligibility/flows360-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flows360-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/flows360/data-license/flows360-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flows360-data-license.yml
 coverage:
   checked: '2026-10-16'
   detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
@@ -181,7 +212,7 @@ finops:
 - has_sources: true
   method: derived
   name: Flows360 Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: flows360-finops
   template: false
@@ -203,13 +234,13 @@ modified: '2026-10-16'
 name: Flows360
 nav: Providers
 network: true
-overview: 'Flows360 is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Purchase Orders API, Session API, and 2 more. Tagged areas include Company, Automation, Workflows, Integration, and Software-as-a-Service.
+overview: 'Flows360 is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Purchase Orders API, Session API, and Suppliers API. Tagged areas include Company, Automation, Workflows, Integration, and Software-as-a-Service.
 
 
   The Flows360 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Flows360''s developer surface includes changelog, support, getting-started guide, documentation, engineering blog, pricing, and 17 more developer resources.'
+  Flows360''s developer surface includes changelog, support, getting-started guide, documentation, engineering blog, pricing, and 22 more developer resources.'
 plans:
 - name: Flows360 Plans Pricing
   plan_count: 3
@@ -217,7 +248,7 @@ plans:
 - name: Flows360 Price Estimates
   plan_count: 0
   slug: flows360-price-estimates
-random_paper: 12
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -232,24 +263,41 @@ rules:
     warn: 1
   slug: flows360-rules
 score:
-  band: thin
-  composite: 34.1
+  band: developing
+  composite: 42.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 15.1
+      score: 23.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.58
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 69.8
+    artifact_dirs: 26
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 19.4
-    developer_ergonomics: 14.3
-    discoverability: 69.6
-    operational_transparency: 22.4
-  previous_composite: 42.7
+    contract_quality: 20.5
+    developer_ergonomics: 27.9
+    discoverability: 78.6
+    operational_transparency: 26.2
+  previous_composite: 42.6
   provenance:
     conformance: derived
     contracts:
@@ -263,10 +311,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

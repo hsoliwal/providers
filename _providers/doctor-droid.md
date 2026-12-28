@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The DrDroid platform surface — the hosted Model Context Protocol (MCP) server and DroidAgent investigation API at aiops.drdroid.io, authenticated with a Bearer API key generated from the dashboard (Se
@@ -166,9 +178,41 @@ common:
   url: cli/doctor-droid-cli.yml
 - group: operate
   href: https://artifacts.apis.io/doctor-droid/changelog/doctor-droid-changelog.yml
-  title: ''
+  title: DrDroid Changelog (artifact)
   type: ChangeLog
   url: changelog/doctor-droid-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/doctor-droid/terms/doctor-droid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/doctor-droid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/doctor-droid/privacy/doctor-droid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/doctor-droid-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/doctor-droid/eligibility/doctor-droid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/doctor-droid-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/doctor-droid/data-license/doctor-droid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/doctor-droid-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/drdroidlab/open-index
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/drdroidlab/hindsight
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/drdroidlab/TestTrout
 created: '2026-07-17'
 description: Doctor Droid (DrDroid), built by Deep Sea Tech Inc., is an AI-powered SRE and on-call agent that builds a knowledge graph of your technology stack — cloud, code, and telemetry — to accelerate incident response and root-cause analysis. DroidAgent runs automated investigations from the dashboard, from Slack, or through a hosted Model Context Protocol (MCP) server in tools like Cursor and Claude Desktop, correlating alerts across observability sources (Datadog, Grafana, Prometheus, CloudWatch, Sentry, New Relic, SigNoz and dozens more) and suggesting or executing remediation. The platform ships open-source tooling including the PlayBooks runbook-automation engine and the droidctx infrastructure-context CLI, and is SOC 2 Type II and ISO 27001 certified.
 finops:
@@ -195,7 +239,7 @@ network: true
 overview: 'Doctor Droid is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AIOps, SRE, and Incident Response.
 
 
-  Doctor Droid''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, changelog, and 21 more developer resources.'
+  Doctor Droid''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, changelog, and 28 more developer resources.'
 plans:
 - name: Doctor Droid Plans Pricing
   plan_count: 4
@@ -203,12 +247,23 @@ plans:
 - name: Doctor Droid Price Estimates
   plan_count: 0
   slug: doctor-droid-price-estimates
-random_paper: 2
+random_paper: 26
 score:
   band: developing
-  composite: 45.1
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.09
+      facet: regulatory
+      mean: 15.1
+      score: 29.0
+      weight: 0.15
+    base: 43.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.89
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 24
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -216,13 +271,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 64.4
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 45.1
+    operational_transparency: 35.7
+  previous_composite: 45.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -231,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

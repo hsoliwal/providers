@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.4
-  scored_at: '2026-11-06'
+  score: 19.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://seeclickfix.com/api/v2
@@ -90,7 +102,7 @@ common:
   url: https://www.civicplus.com/feed/
 - group: other
   href: https://artifacts.apis.io/civicplus/capabilities/civicplus-capability-edges.yml
-  title: ''
+  title: CivicPlus Business Capability Map
   type: CapabilityMap
   url: capabilities/civicplus-capability-edges.yml
 - group: company
@@ -209,7 +221,7 @@ modified: '2026-10-06'
 name: CivicPlus
 nav: Providers
 network: true
-overview: 'CivicPlus publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Request API, Requests.{response Format} API, Services API, and 2 more. Tagged areas include Company, Government, GovTech, Local Government, and 311.
+overview: 'CivicPlus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Request API, Requests.{response Format} API, Services API, and 2 more. Tagged areas include Company, Government, GovTech, Local Government, and 311.
 
 
   The CivicPlus catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -232,9 +244,26 @@ rules:
   slug: civicplus-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 13.3
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.53
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -244,11 +273,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 39.2
-    developer_ergonomics: 64.3
+    contract_quality: 42.7
+    developer_ergonomics: 62.8
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 34.4
+    operational_transparency: 19.0
+  previous_composite: 34.5
   provenance:
     conformance: derived
     contracts:
@@ -262,9 +291,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -272,11 +301,11 @@ score:
 screenshot: https://apis.io/screenshots/civicplus/civicplus-2026-07-25T205443.png
 security:
 - kind: authentication
-  name: Civicplus Authentication
+  name: CivicPlus Authentication
   slug: civicplus-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Civicplus Domain Security
+  name: CivicPlus Domain Security
   slug: civicplus-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: civicplus

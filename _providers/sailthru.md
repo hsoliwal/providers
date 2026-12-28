@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The core Sailthru HTTPS API. All requests are GET, POST or DELETE calls to https://api.sailthru.com/<endpointName>, authenticated with api_key, an MD5 sig over the sorted parameter values, and a forma
@@ -195,6 +207,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sailthru-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sailthru/terms/sailthru-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sailthru-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sailthru/eligibility/sailthru-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sailthru-eligibility.yml
 created: '2026-08-12'
 description: Sailthru is a cross-channel relationship-marketing and personalization platform built for media, publishing, retail and e-commerce brands, unifying email, SMS, mobile push, in-app and on-site messaging around a single customer profile with predictive segmentation and 1:1 content personalization. Founded in New York in 2008, it was acquired by CM Group (later Marigold) in 2018 and became part of Zeta Global in November 2025 when Zeta bought Marigold's enterprise software business; the product is now documented as Sailthru by Zeta. Its public HTTPS API lives at api.sailthru.com and covers users, lists, content, templates, blasts (campaigns), transactional sends, triggers, purchases, events, includes, ad plans and stats, authenticated with an api_key plus an MD5 signature computed over the request parameters. It is complemented by the Zephyr template language, a JavaScript on-site personalization tag, mobile SDKs, and API postbacks (webhooks) for opt-out, hardbounce, verify and
   profile-update events.
@@ -222,21 +244,32 @@ overview: 'Sailthru is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Sailthru catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Sailthru''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 24 more developer resources.'
+  Sailthru''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 26 more developer resources.'
 plans:
 - name: Sailthru Plans Pricing
   plan_count: 0
   slug: sailthru-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: Sailthru Rate Limits
   slug: sailthru-rate-limits
 score:
   band: developing
-  composite: 51.3
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.52
+      facet: regulatory
+      mean: 20.4
+      score: 30.5
+      weight: 0.15
+    base: 48.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.71
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -244,13 +277,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 41.5
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 68.3
-    operational_transparency: 68.4
-  previous_composite: 51.3
+    operational_transparency: 64.3
+  previous_composite: 49.7
   provenance:
     conformance: derived
     mcp: first-party
@@ -267,9 +300,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

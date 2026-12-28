@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Self-hosted gRPC interfaces (proto3, package tari.rpc) to a Tari base node and wallet, for querying the chain and controlling a wallet. Servers run locally on the operator's node rather than at a sing
@@ -74,7 +86,7 @@ common:
   url: https://github.com/tari-project/tari/releases
 - group: other
   href: https://artifacts.apis.io/tari/grpc/_index.yml
-  title: ''
+  title: gRPC service index
   type: Protobuf
   url: grpc/_index.yml
 - group: build
@@ -140,10 +152,21 @@ overview: 'Tari is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Tari''s developer surface includes documentation, getting-started guide, engineering blog, changelog, CLI, and 13 more developer resources.'
-random_paper: 0
+random_paper: 32
 score:
   band: emerging
-  composite: 24.3
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 19.5
+      score: 8.3
+      weight: 0.15
+    base: 27.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.56
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -155,11 +178,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
-    contract_quality: 24.0
-    developer_ergonomics: 47.6
+    contract_quality: 28.6
+    developer_ergonomics: 48.8
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 24.3
+    operational_transparency: 19.0
+  previous_composite: 25.6
   provenance:
     conformance: derived
     mcp: derived
@@ -168,9 +191,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

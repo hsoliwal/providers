@@ -12,33 +12,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
-    idempotency: verified
+    event_surface_described: verified
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://app.drip-apex.com
@@ -52,6 +63,11 @@ asyncapis:
   name: Drip Apex Com Webhooks
   slug: drip-apex-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/drip-apex-com/capabilities/drip-apex-com-capability-edges.yml
+  title: DRIP Apex Business Capability Map
+  type: CapabilityMap
+  url: capabilities/drip-apex-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/drip-apex-com/rules/drip-apex-com-rules.yml
   title: ''
@@ -211,8 +227,8 @@ overview: 'DRIP Apex is listed with 1 API on the [APIs.io](https://apis.io/) net
   The DRIP Apex catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DRIP Apex''s developer surface includes authentication, API reference, getting-started guide, documentation, and 20 more developer resources.'
-random_paper: 22
+  DRIP Apex''s developer surface includes authentication, API reference, getting-started guide, documentation, and 21 more developer resources.'
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -228,21 +244,34 @@ rules:
   slug: drip-apex-com-rules
 score:
   band: thin
-  composite: 37.4
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.92
+      facet: regulatory
+      mean: 15.1
+      score: 27.9
+      weight: 0.15
+    base: 34.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.46
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 33.7
-    developer_ergonomics: 40.5
-    discoverability: 66.1
-    operational_transparency: 18.4
+    contract_quality: 34.2
+    developer_ergonomics: 39.5
+    discoverability: 73.2
+    operational_transparency: 16.7
+  previous_composite: 36.5
   provenance:
     conformance: derived
     contracts:
@@ -256,24 +285,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Drip Apex Com Authentication
+  name: DRIP Apex Authentication
   slug: drip-apex-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Drip Apex Com Domain Security
+  name: DRIP Apex Domain Security
   slug: drip-apex-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Drip Apex Com Trust Center
+  name: DRIP Apex Trust Center
   slug: drip-apex-com-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: drip-apex-com

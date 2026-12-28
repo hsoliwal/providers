@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -52,31 +64,118 @@ apis:
   baseurl_source: declared
   description: Run asynchronous or blocking full-text queries over indexed logs.
   name: Scanner Ad Hoc Queries API
+  phrasing_intents:
+  - id: startQuery
+    intent: Start an asynchronous ad hoc query
+    question: How do I run a long-running ad hoc query and check its results later?
+  - id: getQueryProgress
+    intent: Check an ad hoc query's progress
+    question: Has my ad hoc query finished yet?
+  - id: cancelQuery
+    intent: Cancel an ad hoc query
+    question: How do I stop an ad hoc query that is taking too long?
+  - id: blockingQuery
+    intent: Run an ad hoc query synchronously
+    question: Can I get ad hoc query results immediately instead of polling?
+  phrasing_ops: 4
   slug: scanner-ad-hoc-queries-api
 - baseURL: https://app.scanner.dev
   baseurl_source: declared
   description: Create, list, update, and delete streaming detection rules.
   name: Scanner Detection Rules API
+  phrasing_intents:
+  - id: createDetectionRule
+    intent: Create a detection rule
+    question: How do I create a rule that runs a query against my logs every few minutes?
+  - id: listDetectionRules
+    intent: List detection rules
+    question: Which detection rules are configured for my tenant?
+  - id: getDetectionRule
+    intent: Get a detection rule
+    question: What query and sinks does a specific detection rule use?
+  - id: updateDetectionRule
+    intent: Update a detection rule
+    question: How do I change the query text of an existing detection rule?
+  - id: deleteDetectionRule
+    intent: Delete a detection rule
+    question: How do I remove a detection rule I no longer need?
+  phrasing_ops: 5
   slug: scanner-detection-rules-api
 - baseURL: https://app.scanner.dev
   baseurl_source: declared
   description: Manage alert destinations (Slack, Webhook, PagerDuty).
   name: Scanner Event Sinks API
+  phrasing_intents:
+  - id: createEventSink
+    intent: Create an alert event sink
+    question: How do I send Scanner alerts to Slack?
+  - id: listEventSinks
+    intent: List alert event sinks
+    question: Which Slack, webhook or PagerDuty alert sinks exist for my tenant?
+  - id: getEventSink
+    intent: Get an event sink
+    question: What type and configuration does one event sink have?
+  - id: updateEventSink
+    intent: Update an event sink
+    question: How do I change the webhook URL on an existing alert sink?
+  - id: deleteEventSink
+    intent: Delete an event sink
+    question: How do I stop alert notifications by removing a sink?
+  phrasing_ops: 5
   slug: scanner-event-sinks-api
 - baseURL: https://app.scanner.dev
   baseurl_source: declared
   description: List and retrieve searchable indexes for a tenant.
   name: Scanner Indexes API
+  phrasing_intents:
+  - id: listIndexes
+    intent: List searchable indexes
+    question: Which indexes can I search in my tenant?
+  - id: getIndex
+    intent: Get a searchable index
+    question: How do I look up one index by id?
+  phrasing_ops: 2
   slug: scanner-indexes-api
 - baseURL: https://app.scanner.dev
   baseurl_source: declared
   description: Account and query-capacity metrics.
   name: Scanner Info API
+  phrasing_intents:
+  - id: getQueryCapacity
+    intent: Get query capacity metrics for a tenant
+    question: How many queries can my tenant run before hitting capacity?
+  phrasing_ops: 1
   slug: scanner-info-api
 - baseURL: https://app.scanner.dev
   baseurl_source: declared
   description: Upload, manage, and download lookup table files for enrichment.
   name: Scanner Lookup Tables API
+  phrasing_intents:
+  - id: uploadLookupTableFile
+    intent: Upload a lookup table file
+    question: How do I upload a CSV file to enrich my logs with custom data?
+  - id: listLookupTableFiles
+    intent: List lookup table files
+    question: Which lookup table files have I uploaded for my tenant?
+  - id: getLookupTableFile
+    intent: Get a lookup table file's metadata
+    question: What metadata is stored for a lookup table file?
+  - id: updateLookupTableFile
+    intent: Update a lookup table file's description
+    question: Can I change the description on a lookup table file?
+  - id: deleteLookupTableFile
+    intent: Delete a lookup table file
+    question: How do I remove a lookup table file I no longer need?
+  - id: downloadLookupTableFile
+    intent: Download a lookup table file
+    question: Can I download the actual contents of a lookup table file?
+  - id: previewLookupTableFile
+    intent: Preview rows of a lookup table file
+    question: Can I see the first few rows of a lookup table before using it?
+  - id: replaceLookupTableFileData
+    intent: Replace a lookup table file's contents
+    question: Can I overwrite the contents of an existing lookup table file?
+  phrasing_ops: 8
   slug: scanner-lookup-tables-api
 artifact_total: 25
 asyncapis:
@@ -245,6 +344,31 @@ common:
   title: ''
   type: Website
   url: https://scanner.dev/
+- group: commercial
+  href: https://artifacts.apis.io/scanner/terms/scanner-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scanner-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scanner/privacy/scanner-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scanner-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scanner/compliance/scanner-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/scanner-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/scanner/eligibility/scanner-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scanner-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/scanner/data-license/scanner-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scanner-data-license.yml
 created: '2026-07-17'
 description: Scanner is a cloud-native security data platform that indexes security logs directly in Amazon S3 to deliver full-text search across petabytes, continuous streaming threat detection, and programmatic and agent-native access to security data — an alternative to traditional SIEMs and data lakes. Its REST API (v1) covers searchable indexes, detection rules, event sinks, lookup tables, ad hoc queries, and query-capacity info, and it ships a hosted Model Context Protocol (MCP) server plus a detection-rules-as-code CLI (scanner-cli). Authentication is a Scanner API key presented as an HTTP Bearer token; console SSO is brokered by Stytch (Okta, Google Workspace, Microsoft Entra, SCIM). SOC 2 Type II certified and GDPR compliant. Backed by CRV.
 finops:
@@ -265,13 +389,13 @@ modified: '2026-07-21'
 name: Scanner
 nav: Providers
 network: true
-overview: 'Scanner publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Hoc Queries API, Detection Rules API, Event Sinks API, and 3 more. Tagged areas include Company, Security, SIEM, Log Analytics, and Threat Detection.
+overview: 'Scanner publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Ad Hoc Queries API, Detection Rules API, Event Sinks API, and 3 more. Tagged areas include Company, Security, SIEM, Log Analytics, and Threat Detection.
 
 
   The Scanner catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Scanner''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 24 more developer resources.'
+  Scanner''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 29 more developer resources.'
 plans:
 - name: Scanner Plans Pricing
   plan_count: 3
@@ -279,7 +403,7 @@ plans:
 - name: Scanner Price Estimates
   plan_count: 0
   slug: scanner-price-estimates
-random_paper: 2
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -295,9 +419,26 @@ rules:
   slug: scanner-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.29
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -305,13 +446,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 28.4
-    developer_ergonomics: 61.3
+    contract_quality: 29.2
+    developer_ergonomics: 62.2
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 49.4
+    operational_transparency: 21.4
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -331,9 +472,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -356,10 +497,13 @@ skill_count: 3
 skills:
 - name: Create and manage a Scanner detection rule
   slug: scanner-manage-detection-rule
+  url: https://artifacts.apis.io/scanner/skills/scanner-manage-detection-rule.md
 - name: Route Scanner alerts to Slack, PagerDuty, or a webhook
   slug: scanner-route-alerts
+  url: https://artifacts.apis.io/scanner/skills/scanner-route-alerts.md
 - name: Run a Scanner threat-hunt query
   slug: scanner-threat-hunt-query
+  url: https://artifacts.apis.io/scanner/skills/scanner-threat-hunt-query.md
 slug: scanner
 tags:
 - Company

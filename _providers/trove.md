@@ -13,33 +13,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 51.8
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,34 +64,93 @@ apis:
   baseurl_source: declared
   description: Contributors
   name: Trove Contributor API
+  phrasing_intents:
+  - id: findContributors
+    intent: Search contributors
+    question: How do I find contributors by keyword?
+  - id: getContributor
+    intent: Get a contributor
+    question: How do I look up one contributor's profile?
+  phrasing_ops: 2
   slug: trove-contributor-api
 - baseURL: https://api.trove.nla.gov.au/v3
   baseurl_source: declared
   description: Lists
   name: Trove List API
+  phrasing_intents:
+  - id: getList
+    intent: Get a Trove list
+    question: How do I fetch one list by its ID?
+  phrasing_ops: 1
   slug: trove-list-api
 - baseURL: https://api.trove.nla.gov.au/v3
   baseurl_source: declared
   description: Newspapers and Gazettes
   name: Trove Newspaper API
+  phrasing_intents:
+  - id: getNewspaperArticle
+    intent: Get a newspaper article
+    question: Can I fetch a single newspaper article by its ID?
+  - id: findNewspaperTitles
+    intent: Search newspaper titles
+    question: Which newspaper titles were published in a particular state?
+  - id: getNewspaperTitle
+    intent: Get a newspaper title
+    question: Can I look up the full details of a newspaper title?
+  - id: getGazetteArticle
+    intent: Get a gazette article
+    question: Can I fetch a single gazette article by its ID?
+  - id: findGazetteTitles
+    intent: Search gazette titles
+    question: Which gazette titles were published in a particular state?
+  - id: getGazetteTitle
+    intent: Get a gazette title
+    question: Can I look up the full details of a gazette title?
+  phrasing_ops: 6
   slug: trove-newspaper-api
 - baseURL: https://api.trove.nla.gov.au/v3
   baseurl_source: declared
   description: People and Organisations
   name: Trove People API
+  phrasing_intents:
+  - id: getPersonOrOrg
+    intent: Get a person or organisation
+    question: How do I look up a person or organisation by ID?
+  phrasing_ops: 1
   slug: trove-people-api
 - baseURL: https://api.trove.nla.gov.au/v3
   baseurl_source: declared
   description: Search
   name: Trove Search API
+  phrasing_intents:
+  - id: search
+    intent: Search newspaper, gazette and magazine articles
+    question: How do I find 19th-century Australian newspaper articles about Aboriginal people?
+  phrasing_ops: 1
   slug: trove-search-api
 - baseURL: https://api.trove.nla.gov.au/v3
   baseurl_source: declared
   description: Works
   name: Trove Work API
+  phrasing_intents:
+  - id: getWork
+    intent: Get a Trove Work record
+    question: How do I look up a specific work by its ID?
+  - id: findMagazineTitles
+    intent: Search magazine and newsletter titles
+    question: Which magazines and newsletters cover a particular place?
+  - id: getMagazineTitle
+    intent: Get a magazine or newsletter title
+    question: How do I look up a magazine title by its ID?
+  phrasing_ops: 3
   slug: trove-work-api
 artifact_total: 23
 common:
+- group: auth
+  href: https://artifacts.apis.io/trove/well-known/trove-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/trove-www-security.txt
 - group: agent
   href: https://artifacts.apis.io/trove/agentic-access/trove-agentic-access.yml
   title: ''
@@ -159,12 +229,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/trove/hosts/trove-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/trove-hosts.yml
 - group: other
   href: https://artifacts.apis.io/trove/vendors/trove-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/trove-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/trove/authentication/trove-authentication.yml
@@ -248,53 +318,64 @@ modified: '2026-10-21'
 name: Trove
 nav: Providers
 network: true
-overview: 'Trove publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contributor API, List API, Newspaper API, and 3 more. Tagged areas include News, Public APIs, Library, Cultural Heritage, and Digitised Newspapers.
+overview: 'Trove publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Contributor API, List API, Newspaper API, and 3 more. Tagged areas include News, Public APIs, Library, Cultural Heritage, and Digitised Newspapers.
 
 
   The Trove catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Trove''s developer surface includes changelog, authentication, support, engineering blog, and 25 more developer resources.'
+  Trove''s developer surface includes changelog, authentication, support, engineering blog, and 26 more developer resources.'
 plans:
 - name: Trove Plans Pricing
   plan_count: 0
   slug: trove-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Trove Rate Limits
   slug: trove-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 98
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Trove API Rules
-  rule_count: 57
+  rule_count: 58
   severity_counts:
-    error: 53
+    error: 54
     hint: 0
     info: 1
     warn: 3
   slug: trove-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.05
+      facet: regulatory
+      mean: 18.4
+      score: 25.4
+      weight: 0.15
+    base: 49.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.72
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 33
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 2.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 59.0
-    developer_ergonomics: 41.1
-    discoverability: 73.2
-    operational_transparency: 36.8
+    contract_quality: 65.1
+    developer_ergonomics: 55.2
+    discoverability: 76.8
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -302,7 +383,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 50.1
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,10 +399,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -340,12 +421,16 @@ skill_count: 4
 skills:
 - name: trove-browse-magazines
   slug: trove-browse-magazines
+  url: https://artifacts.apis.io/trove/skills/trove-browse-magazines.md
 - name: trove-browse-newspaper-titles
   slug: trove-browse-newspaper-titles
+  url: https://artifacts.apis.io/trove/skills/trove-browse-newspaper-titles.md
 - name: trove-find-contributors
   slug: trove-find-contributors
+  url: https://artifacts.apis.io/trove/skills/trove-find-contributors.md
 - name: trove-search-collection
   slug: trove-search-collection
+  url: https://artifacts.apis.io/trove/skills/trove-search-collection.md
 slug: trove
 tags:
 - News

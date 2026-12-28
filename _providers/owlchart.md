@@ -11,32 +11,45 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 45.5
+  scored_at: '2026-12-26'
 api_count: 27
 apis:
 - description: Live market data API providing OHLCV candles, real‑time order‑book data, symbol search and analytics.
@@ -120,8 +133,13 @@ apis:
 - description: The Wlfi API from OwlChart — 1 operation(s) for wlfi.
   name: OwlChart Wlfi API
   slug: owlchart-wlfi-api
-artifact_total: 36
+artifact_total: 47
 common:
+- group: agent
+  href: https://artifacts.apis.io/owlchart/mcp/owlchart-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/owlchart-hosted-mcp.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -192,6 +210,19 @@ common:
   title: ''
   type: APIReference
   url: https://owlchart.com/developers.html
+- group: other
+  href: https://artifacts.apis.io/owlchart/privacy/owlchart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/owlchart-privacy-policy.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://owlchart.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://owlchart.com/.well-known/skills/index.json
 coverage:
   checked: '2026-10-02'
   detail: The provider's documentation is HTML only and no OpenAPI/AsyncAPI/GraphQL spec was found.
@@ -207,9 +238,24 @@ json_schemas:
 - name: GetApiApiidResponse
   property_count: 7
   slug: owlchart-get-api-apiid-response
+- name: GetApiConsoleConsoleidResponse
+  property_count: 1
+  slug: owlchart-get-api-console-consoleid-response
 - name: GetApiCycleMetricResponse
   property_count: 13
   slug: owlchart-get-api-cycle-metric-response
+- name: GetApiLogoCoinResponse
+  property_count: 1
+  slug: owlchart-get-api-logo-coin-response
+- name: GetApiMarketsMarketidResponse
+  property_count: 1
+  slug: owlchart-get-api-markets-marketid-response
+- name: GetApiMcpMcpidResponse
+  property_count: 5
+  slug: owlchart-get-api-mcp-mcpid-response
+- name: GetApiOwlcapCheckResponse
+  property_count: 2
+  slug: owlchart-get-api-owlcap-check-response
 - name: GetApiV1MdOhlcvResponse
   property_count: 7
   slug: owlchart-get-api-v1-md-ohlcv-response
@@ -219,9 +265,27 @@ json_schemas:
 - name: GetApiV1V1IdResponse
   property_count: 5
   slug: owlchart-get-api-v1-v1-id-response
+- name: PostApiOwlVerifyRequest
+  property_count: 1
+  slug: owlchart-post-api-owl-verify-request
+- name: PostApiOwlviewStateRequest
+  property_count: 1
+  slug: owlchart-post-api-owlview-state-request
+- name: PostApiOwlviewStateResponse
+  property_count: 1
+  slug: owlchart-post-api-owlview-state-response
 - name: PostApiPatternsTrainerAnswerRequest
   property_count: 2
   slug: owlchart-post-api-patterns-trainer-answer-request
+- name: PostApiPresenceBeatRequest
+  property_count: 1
+  slug: owlchart-post-api-presence-beat-request
+- name: PostMcpRequest
+  property_count: 4
+  slug: owlchart-post-mcp-request
+- name: PostMcpResponse
+  property_count: 4
+  slug: owlchart-post-mcp-response
 jsonld:
 - class_count: 17
   name: Owlchart Context
@@ -238,8 +302,8 @@ overview: 'OwlChart is listed with 27 APIs on the [APIs.io](https://apis.io/) ne
   The OwlChart catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OwlChart''s developer surface includes documentation, API reference, and 13 more developer resources.'
-random_paper: 4
+  OwlChart''s developer surface includes documentation, API reference, and 17 more developer resources.'
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -255,23 +319,40 @@ rules:
   slug: owlchart-rules
 score:
   band: emerging
-  composite: 17.9
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 23.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.79
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 23.1
-    developer_ergonomics: 8.3
-    discoverability: 69.6
+    contract_quality: 26.5
+    developer_ergonomics: 22.6
+    discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 20.9
+  previous_composite: 22.8
   provenance:
     conformance: derived
     contracts:
@@ -279,15 +360,15 @@ score:
       derived: 27
       marker_coverage: 100.0
       total: 27
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -295,9 +376,9 @@ score:
 screenshot: https://apis.io/screenshots/owlchart/owlchart-2026-10-11T112231.png
 security:
 - kind: domain-security
-  name: Owlchart Domain Security
+  name: OwlChart Domain Security
   slug: owlchart-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 slug: owlchart
 tags:
 - Finance

@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 137
   human_in_the_loop: 0
@@ -1154,7 +1166,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/penpot/capabilities/penpot-capability-edges.yml
-  title: ''
+  title: Penpot Business Capability Map
   type: CapabilityMap
   url: capabilities/penpot-capability-edges.yml
 - group: agent
@@ -1219,6 +1231,10 @@ common:
   title: ''
   type: FinOps
   url: finops/penpot-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/penpot/penpot-ai-kit
 created: '2026-06-12'
 description: Penpot is an open-source design and prototyping platform built for design and code collaboration, offering a self-hostable alternative to Figma. It provides a REST RPC API that enables developers to programmatically access and manage projects, files, pages, components, and design assets. Authentication is handled via personal access tokens, and the platform supports outbound webhooks for event-driven integrations triggered by file changes, comments, and other workspace activity. Penpot also offers a plugin system and an MCP server for AI-assisted design-to-code workflows, making it a flexible integration target for modern development toolchains.
 examples:
@@ -1248,13 +1264,13 @@ modified: '2026-06-12'
 name: Penpot
 nav: Providers
 network: true
-overview: 'Penpot publishes 139 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add Team To Organization API, Assemble File Media Object API, Clone File Media Object API, and 136 more. Tagged areas include Design, Prototyping, Open Source, Self-Hosted, and Figma Alternative.
+overview: 'Penpot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 139 APIs, including Add Team To Organization API, Assemble File Media Object API, Clone File Media Object API, and 136 more. Tagged areas include Design, Prototyping, Open Source, Self-Hosted, and Figma Alternative.
 
 
   The Penpot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Penpot''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
+  Penpot''s developer surface includes documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
 - name: Penpot Plans Pricing
   plan_count: 4
@@ -1262,7 +1278,7 @@ plans:
 - name: Penpot Price Estimates
   plan_count: 0
   slug: penpot-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Penpot Rate Limits
@@ -1281,7 +1297,24 @@ rules:
   slug: penpot-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 15.1
+      score: 8.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.12
   coverage:
     artifact_dirs: 19
     catalog_earned: 73.2
@@ -1291,13 +1324,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 23.5
-    contract_quality: 54.2
-    developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 33.1
+    contract_quality: 59.0
+    developer_ergonomics: 17.9
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     contracts:
@@ -1310,9 +1343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

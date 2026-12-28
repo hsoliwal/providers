@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Schema-driven GraphQL access to CMG's live and historical ECM dataset. Per CMG's published FAQ the feed lets teams "query specific fields across deals, participants, terms and activity through a singl
@@ -115,6 +127,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/capital-markets-gateway-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/capital-markets-gateway/terms/capital-markets-gateway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/capital-markets-gateway-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/capital-markets-gateway/privacy/capital-markets-gateway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/capital-markets-gateway-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/capital-markets-gateway/eligibility/capital-markets-gateway-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/capital-markets-gateway-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/capital-markets-gateway/data-license/capital-markets-gateway-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/capital-markets-gateway-data-license.yml
 coverage:
   checked: '2026-08-09'
   detail: CMG names three programmatic surfaces in its own public FAQs — a DataLab Real-Time Feed (GraphQL API), a CMG XC REST API and EventHub event notifications — but its documentation host docs.cmgx.io 302s to a Document360 knowledge base behind the id.cmgecm.com customer identity gate, so no endpoint, GraphQL SDL, OpenAPI or event catalog is reachable without an active tenant.
@@ -144,13 +176,24 @@ overview: 'Capital Markets Gateway is listed with 3 APIs on the [APIs.io](https:
   The Capital Markets Gateway catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Capital Markets Gateway''s developer surface includes engineering blog, signup flow, support, and 11 more developer resources.'
-random_paper: 9
+  Capital Markets Gateway''s developer surface includes engineering blog, signup flow, support, and 15 more developer resources.'
+random_paper: 17
 score:
   band: thin
-  composite: 28.1
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 20.6
+      score: 18.8
+      weight: 0.15
+    base: 29.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.65
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -158,13 +201,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 69.6
-    operational_transparency: 10.5
-  previous_composite: 28.1
+    operational_transparency: 11.9
+  previous_composite: 29.7
   provenance:
     conformance: first-party
   regulatory:
@@ -172,9 +215,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

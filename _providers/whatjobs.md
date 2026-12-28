@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.4
-  scored_at: '2026-11-06'
+  score: 11.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Job search engine
@@ -70,12 +82,23 @@ name: WhatJobs
 nav: Providers
 network: true
 overview: WhatJobs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Job, Public APIs, and Job Board.
-random_paper: 2
+random_paper: 26
 score:
   band: minimal
-  composite: 5.5
+  composite: 4.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    base: 6.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.26
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 6
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
@@ -86,10 +109,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 50.0
+    developer_ergonomics: 9.3
+    discoverability: 43.3
     operational_transparency: 0.0
-  previous_composite: 5.5
+  previous_composite: 4.3
   provenance:
     mcp: first-party
   regulatory:
@@ -97,9 +120,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -108,7 +131,7 @@ score:
 screenshot: https://apis.io/screenshots/whatjobs/whatjobs-2026-06-20T201423.png
 security:
 - kind: domain-security
-  name: Whatjobs Domain Security
+  name: WhatJobs Domain Security
   slug: whatjobs-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: whatjobs

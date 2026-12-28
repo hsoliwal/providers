@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://cyberark.github.io/conjur
@@ -77,7 +89,7 @@ collections:
   slug: open-status
 common:
 - group: other
-  title: ''
+  title: CyberArk
   type: ParentCompany
   url: https://apis.io/providers/cyberark/
 - group: operate
@@ -206,10 +218,21 @@ overview: 'Conjur publishes 1 API contract indexed on the [APIs.io](https://apis
 
 
   Conjur''s developer surface includes documentation, API reference, authentication, CLI, changelog, and 20 more developer resources.'
-random_paper: 9
+random_paper: 17
 score:
   band: thin
-  composite: 31.0
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    base: 32.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.56
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -221,11 +244,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
-    contract_quality: 39.1
-    developer_ergonomics: 54.2
+    contract_quality: 46.3
+    developer_ergonomics: 55.2
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 31.0
+    operational_transparency: 19.0
+  previous_composite: 32.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -235,9 +258,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -257,10 +280,13 @@ skill_count: 3
 skills:
 - name: Authenticate to Conjur and fetch a secret
   slug: conjur-authenticate-and-fetch-secret
+  url: https://artifacts.apis.io/conjur/skills/conjur-authenticate-and-fetch-secret.md
 - name: Load and update Conjur policy
   slug: conjur-load-policy
+  url: https://artifacts.apis.io/conjur/skills/conjur-load-policy.md
 - name: Store, read, and version secrets
   slug: conjur-manage-secrets
+  url: https://artifacts.apis.io/conjur/skills/conjur-manage-secrets.md
 slug: conjur
 tags:
 - Company

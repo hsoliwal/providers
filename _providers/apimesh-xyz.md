@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'Live, free, unauthenticated endpoint behind the agentsmd wedge: POST /normalize accepts {source_format, content, targets} and returns {files, warnings, detected_formats}, converting between AGENTS.md,'
@@ -58,16 +70,32 @@ apis:
   baseurl_source: declared
   description: The APIMesh API from APIMesh — 1 operation(s) for apimesh.
   name: APIMesh API Mesh API
+  phrasing_intents:
+  - id: getRoot
+    intent: Get API info and available endpoints
+    question: What endpoints does API Mesh expose?
+  phrasing_ops: 1
   slug: apimesh-xyz-apimesh-api
 - baseURL: https://email-verify.apimesh.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from APIMesh — 1 operation(s) for health.
   name: APIMesh Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the service health
+    question: Is the service up right now?
+  phrasing_ops: 1
   slug: apimesh-xyz-health-api
 - baseURL: https://email-verify.apimesh.xyz
   baseurl_source: declared
   description: The Preview API from APIMesh — 1 operation(s) for preview.
   name: APIMesh Preview API
+  phrasing_intents:
+  - id: getPreview
+    intent: Get a free preview of web analysis results
+    question: Can I try web analysis without paying?
+  phrasing_ops: 1
   slug: apimesh-xyz-preview-api
 artifact_total: 13
 common:
@@ -104,7 +132,7 @@ common:
   type: Roadmap
   url: https://github.com/mbeato/APIMesh/blob/main/.planning/ROADMAP.md
 - group: commercial
-  title: ''
+  title: Per-call price list (README)
   type: Pricing
   url: https://github.com/mbeato/APIMesh#all-apis
 - group: start
@@ -120,11 +148,11 @@ common:
   type: Console
   url: https://apimesh.xyz/dashboard
 - group: other
-  title: ''
+  title: agentsmd live demo
   type: Playground
   url: https://agentsmd.apimesh.xyz/
 - group: other
-  title: ''
+  title: stripesig live demo
   type: Playground
   url: https://stripesig.apimesh.xyz/
 - group: commercial
@@ -136,15 +164,15 @@ common:
   type: PrivacyPolicy
   url: https://apimesh.xyz/legal/privacy
 - group: commercial
-  title: ''
+  title: Acceptable Use Policy
   type: Legal
   url: https://apimesh.xyz/legal/acceptable-use
 - group: commercial
-  title: ''
+  title: Refund and Credit Policy
   type: Legal
   url: https://apimesh.xyz/legal/refund
 - group: commercial
-  title: ''
+  title: Cookie Disclosure
   type: Legal
   url: https://apimesh.xyz/legal/cookies
 - group: other
@@ -161,7 +189,7 @@ common:
   type: AgentCard
   url: a2a/apimesh-xyz-a2a.yml
 - group: other
-  title: ''
+  title: A2A agent card (provider-hosted)
   type: AgentCard
   url: https://apimesh.xyz/.well-known/agent-card.json
 - group: agent
@@ -175,7 +203,7 @@ common:
   type: LLMsTxt
   url: llms/apimesh-xyz-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://apimesh.xyz/llms.txt
 - group: agent
@@ -258,12 +286,36 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/apimesh-xyz-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/apimesh-xyz/terms/apimesh-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apimesh-xyz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apimesh-xyz/privacy/apimesh-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apimesh-xyz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apimesh-xyz/eligibility/apimesh-xyz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apimesh-xyz-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/apimesh-xyz/data-license/apimesh-xyz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apimesh-xyz-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://apimesh.xyz/.well-known/agent-skills/index.json
 created: '2026-09-19'
 description: 'APIMesh (apimesh.xyz) is a solo, MIT-licensed developer-tools project by Maximus Beato that launched in February 2026 as a pay-per-call web-analysis API marketplace — SEO audits, security headers, email verification, tech-stack detection and dozens of autonomously generated endpoints, each on its own subdomain and payable by x402 (USDC on Base), Stripe Machine Payments Protocol or prepaid API-key credits, with a 76-tool MCP server on npm. The marketplace was retired on 2026-05-11 and the domain now hosts two free "wedge" tools: agentsmd (normalize AGENTS.md, CLAUDE.md and other agent rules files via POST /normalize, a CLI and an MCP server) and stripesig (a webhook signature debugger for Stripe, GitHub, Slack and Shopify via POST /check). The A2A agent card, ai-plugin manifest, OpenAPI, llms.txt and x402/MPP discovery documents are still served and describe the retired surface.'
 finops:
 - has_sources: true
   method: derived
-  name: Apimesh Xyz Finops
+  name: APIMesh Finops
   primary_unit: ''
   service_category: ''
   slug: apimesh-xyz-finops
@@ -278,21 +330,21 @@ modified: '2026-09-19'
 name: APIMesh
 nav: Providers
 network: true
-overview: 'APIMesh publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Mesh API, Health API, Preview API, and 3 more. Tagged areas include Web Analysis, SEO, Web Security, Email Verification, and Developer Tools.
+overview: 'APIMesh publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including API Mesh API, Health API, Preview API, and 3 more. Tagged areas include Web Analysis, SEO, Web Security, Email Verification, and Developer Tools.
 
 
   The APIMesh catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  APIMesh''s developer surface includes documentation, API reference, getting-started guide, support, GitHub presence, pricing, signup flow, and 35 more developer resources.'
+  APIMesh''s developer surface includes documentation, API reference, getting-started guide, support, GitHub presence, pricing, signup flow, and 40 more developer resources.'
 plans:
-- name: Apimesh Xyz Plans Pricing
+- name: APIMesh Plans Pricing
   plan_count: 2
   slug: apimesh-xyz-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 4
-  name: Apimesh Xyz Rate Limits
+  name: APIMesh Rate Limits
   slug: apimesh-xyz-rate-limits
 rules:
 - authorship: generated
@@ -309,23 +361,42 @@ rules:
   slug: apimesh-xyz-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.49
+      facet: regulatory
+      mean: 15.1
+      score: 25.0
+      weight: 0.15
+    - against: base
+      contribution: -5.71
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 57.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.9
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 20.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 42.9
-    developer_ergonomics: 46.4
+    contract_quality: 48.9
+    developer_ergonomics: 73.7
     discoverability: 63.3
-    operational_transparency: 55.3
-  previous_composite: 56.4
+    operational_transparency: 52.4
+  open_source:
+    applies: true
+    score: 0.0
+  previous_composite: 52.9
   provenance:
     conformance: first-party
     contracts:
@@ -339,10 +410,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -350,11 +421,11 @@ score:
 screenshot: https://apis.io/screenshots/apimesh-xyz/apimesh-xyz-2026-10-11T095927.png
 security:
 - kind: authentication
-  name: Apimesh Xyz Authentication
+  name: APIMesh Authentication
   slug: apimesh-xyz-authentication
   summary_line: apiKey/x402/mpp/none · 4 schemes
 - kind: domain-security
-  name: Apimesh Xyz Domain Security
+  name: APIMesh Domain Security
   slug: apimesh-xyz-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: apimesh-xyz

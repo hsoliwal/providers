@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -72,10 +84,21 @@ name: Temple
 nav: Providers
 network: true
 overview: Temple is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Digital Assets, Hedge Funds, and Algorithmic Trading.
-random_paper: 23
+random_paper: 7
 score:
   band: minimal
-  composite: 3.5
+  composite: 3.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.79
+      facet: regulatory
+      mean: 20.6
+      score: 2.0
+      weight: 0.15
+    base: 5.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.04
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -91,7 +114,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 3.5
+  previous_composite: 3.0
   provenance:
     mcp: platform-generated
   regulatory:
@@ -99,9 +122,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 5.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

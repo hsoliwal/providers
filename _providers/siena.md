@@ -17,27 +17,39 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 5
 common:
@@ -74,6 +86,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.siena.cx/privacy-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.siena.cx/integrations
 - group: operate
   title: ''
   type: StatusPage
@@ -112,6 +128,36 @@ common:
   title: ''
   type: Security
   url: security/siena-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/siena/terms/siena-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/siena-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/siena/privacy/siena-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/siena-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/siena/compliance/siena-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/siena-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/siena/eligibility/siena-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/siena-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/siena/ai-preferences/siena-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/siena-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/siena/data-license/siena-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/siena-data-license.yml
 created: '2026-07-17'
 description: Siena AI is an empathic AI agent platform built for commerce brands. It combines AI automation with human empathy to handle customer service across email, chat, SMS, social, and WhatsApp, and integrates with Shopify, Gorgias, Zendesk, Kustomer, Recharge, Klaviyo and 20+ commerce tools. Its agents cover support, shopping, reviews, QA, order tracking, and post-purchase workflows, letting brands automate 60-80% of support tickets while preserving brand voice. Siena is backed by Sierra Ventures and holds SOC 2 Type II, GDPR, CPRA, and HIPAA compliance.
 image: https://framerusercontent.com/assets/FHZo6GH2CeM1egfYU9t6ZdbpY.jpg
@@ -127,17 +173,28 @@ network: true
 overview: 'Siena is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Customer Service, and Customer Experience.
 
 
-  Siena''s developer surface includes documentation, pricing, engineering blog, and 13 more developer resources.'
+  Siena''s developer surface includes documentation, pricing, engineering blog, and 20 more developer resources.'
 plans:
 - name: Siena Plans Pricing
   plan_count: 3
   slug: siena-plans-pricing
-random_paper: 0
+random_paper: 8
 score:
   band: thin
-  composite: 27.5
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.02
+      facet: regulatory
+      mean: 17.9
+      score: 24.7
+      weight: 0.15
+    base: 28.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.12
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -145,13 +202,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 93.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 58.3
-    operational_transparency: 26.3
-  previous_composite: 27.5
+    operational_transparency: 23.8
+  previous_composite: 29.1
   provenance:
     mcp: first-party
   regulatory:
@@ -159,9 +216,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

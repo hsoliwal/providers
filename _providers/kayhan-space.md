@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 0
@@ -220,6 +232,11 @@ collections:
   name: Satcat Service Authentication Two Line Elements (TLEs) API
   slug: open-kayhan-space-two-line-elements-tles-api
 common:
+- group: other
+  href: https://artifacts.apis.io/kayhan-space/capabilities/kayhan-space-capability-edges.yml
+  title: Kayhan Space Business Capability Map
+  type: CapabilityMap
+  url: capabilities/kayhan-space-capability-edges.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -341,18 +358,38 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/kayhan-space/arazzo/kayhan-space-screen-ephemeris.yml
-  title: ''
+  title: Screen an ephemeris and review conjunctions
   type: Arazzo
   url: arazzo/kayhan-space-screen-ephemeris.yml
 - group: design
   href: https://artifacts.apis.io/kayhan-space/arazzo/kayhan-space-cdm-event-review.yml
-  title: ''
+  title: Ingest CDMs and inspect a conjunction event
   type: Arazzo
   url: arazzo/kayhan-space-cdm-event-review.yml
 - group: company
   title: ''
   type: Website
   url: https://kayhan.space/
+- group: commercial
+  href: https://artifacts.apis.io/kayhan-space/terms/kayhan-space-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kayhan-space-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kayhan-space/privacy/kayhan-space-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kayhan-space-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kayhan-space/eligibility/kayhan-space-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kayhan-space-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kayhan-space/data-license/kayhan-space-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kayhan-space-data-license.yml
 created: '2026-07-17'
 description: Kayhan Space is a spaceflight-safety company building autonomous space traffic coordination and collision-avoidance technology for satellite operators. Its Satcat platform delivers space situational awareness, conjunction assessment (CDM ingestion and analysis), on-orbit screening, ephemeris and Two-Line Element (TLE) catalog services, propagation, orbit determination, maneuver design, and collision-avoidance (COLA) planning through the Satcat Service API. Kayhan also offers Dynamics, an astrodynamics estimation and orbit-simulation engine. Founded in 2019 and backed by Initialized Capital and Techstars, Kayhan Space serves commercial, civil, and defense satellite operators.
 image: https://www.satcat.com/og.png
@@ -361,13 +398,13 @@ modified: '2026-09-16'
 name: Kayhan Space
 nav: Providers
 network: true
-overview: 'Kayhan Space publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Catalog API, Conjunction API, and 17 more. Tagged areas include Company, Frontier Tech, Space, Satellite, and Space Situational Awareness.
+overview: 'Kayhan Space publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Authentication API, Catalog API, Conjunction API, and 17 more. Tagged areas include Company, Frontier Tech, Space, Satellite, and Space Situational Awareness.
 
 
   The Kayhan Space catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kayhan Space''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 23 more developer resources.'
+  Kayhan Space''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 28 more developer resources.'
 random_paper: 5
 rules:
 - authorship: generated
@@ -389,23 +426,40 @@ scopes:
   summary_line: 1 scope · password/clientCredentials
 score:
   band: developing
-  composite: 46.7
+  composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 15.1
+      score: 28.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.57
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 53.3
-    developer_ergonomics: 66.1
+    contract_quality: 60.2
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 45.5
+    operational_transparency: 16.7
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -421,9 +475,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -437,13 +491,15 @@ security:
 - kind: domain-security
   name: Kayhan Space Domain Security
   slug: kayhan-space-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Ingest CDMs and review a conjunction event
   slug: kayhan-space-cdm-event-review
+  url: https://artifacts.apis.io/kayhan-space/skills/kayhan-space-cdm-event-review.md
 - name: Screen an ephemeris for conjunctions
   slug: kayhan-space-screen-ephemeris
+  url: https://artifacts.apis.io/kayhan-space/skills/kayhan-space-screen-ephemeris.md
 slug: kayhan-space
 tags:
 - Company

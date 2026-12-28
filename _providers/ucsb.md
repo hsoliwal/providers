@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-12-26'
 api_count: 42
 apis:
 - description: Central campus API developer portal. Catalogs 37 campus APIs across six categories, renders each published contract with Swagger UI, and runs registration, App/consumer-key creation and the API Access
@@ -342,7 +354,7 @@ artifact_total: 87
 common:
 - group: other
   href: https://artifacts.apis.io/ucsb/capabilities/ucsb-capability-edges.yml
-  title: ''
+  title: University of California, Santa Barbara Business Capability Map
   type: CapabilityMap
   url: capabilities/ucsb-capability-edges.yml
 - group: company
@@ -463,62 +475,39 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/ucsb-context.jsonld
-coverage:
-  detail: 'UCSB is one of the genuinely programmable institutions in this cohort, but nothing it publishes is callable without a manually approved account. The CONTRACTS are open: 21 first-party OpenAPI documents download anonymously from developer.ucsb.edu and every one declares a ucsb.edu host, so the estate is fully readable and fully attributable. The ENDPOINTS are not: api.ucsb.edu returns 401 to any request without a ucsb-api-key, portal registration is approved by hand, 25 of 37 catalogued APIs sit above the Auto-Approved tier, and 16 of the 37 do not expose a contract publicly at all — their portal pages return an Access-denied body under HTTP 200. No response bodies, rate-limit headers or live schemas could therefore be captured. The gap is authorization, not absence.'
-  evidence:
-  - note: 37 APIs listed with access classification
-    status: 200
-    url: https://developer.ucsb.edu/apis/all
-  - note: first-party OpenAPI, downloads anonymously
-    status: 200
-    url: https://developer.ucsb.edu/sites/default/files/openapi/quartercalendar-v1-api.ucsb_.edu_.yaml
-  - note: live gateway; Invalid ApiKey fault, no key issuable without approval
-    status: 401
-    url: https://api.ucsb.edu/academics/quartercalendar/v1/quarters/current
-  - note: HTTP 200 but body is "Access denied" — one of 16 APIs with no public contract
-    status: 200
-    url: https://developer.ucsb.edu/content/dining-commons
-  - note: '"an administrator will review your account and will grant new accounts manually"'
-    status: 200
-    url: https://developer.ucsb.edu/docs/getting-started
-  - note: SAML metadata for UCSB IdP, retrievable without credentials
-    status: 200
-    url: https://mdq.incommon.org/entities/urn%3Amace%3Aincommon%3Aucsb.edu
-  - note: no OAI-PMH on a UCSB host
-    status: 403
-    url: https://digital.library.ucsb.edu/oai-pmh?verb=Identify
-  - note: superseded v1 contract deleted, still referenced by UCSB own client repo
-    status: 404
-    url: https://developer.ucsb.edu/sites/default/files/openapi/curriculums-v1.out_.api_.yml
-  - status: 404
-    url: https://www.ucsb.edu/llms.txt
-  - status: 404
-    url: https://developer.ucsb.edu/.well-known/security.txt
-  reason: auth-required
-  state: gated
+- group: commercial
+  href: https://artifacts.apis.io/ucsb/terms/ucsb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ucsb-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/ucsb/data-license/ucsb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ucsb-data-license.yml
 created: '2026-06-03'
 description: 'University of California, Santa Barbara is a public land-grant research university in the University of California system and an Association of American Universities member. Unusually for this cohort, UCSB runs a real, institution-operated API programme rather than a shelf of vendor contracts: a Campus API Gateway at api.ucsb.edu, a developer portal at developer.ucsb.edu cataloging 37 campus APIs across Academics, Administration, Dining, Employees, Housing and Students, a written and binding API design standard for campus publishers, and 21 downloadable first-party OpenAPI documents — every one of which declares a ucsb.edu host, so none of it is misattributed vendor engineering. The programme is real but it is closed: portal accounts are approved by hand, 25 of the 37 APIs sit above the Auto-Approved tier, and no endpoint is callable without an approved consumer key (an unauthenticated probe returns 401). UCSB also operates its own Shibboleth identity provider registered in
   InCommon, whose SAML metadata is openly machine-readable, and the Alexandria Digital Research Library, which is institution-run but has no API. Its library discovery layer and its open-access scholarship are vendor and UC-system tenancies and are recorded as such. There is no open-data portal, no OAuth authorization server, no llms.txt and no changelog.'
 examples:
 - key_count: 6
-  name: Ucsb Clas Schedules Subjects Example
+  name: University of California, Santa Barbara Clas Schedules Subjects Example
   slug: ucsb-clas-schedules-subjects-example
 - key_count: 6
-  name: Ucsb Curriculum Class Search Example
+  name: University of California, Santa Barbara Curriculum Class Search Example
   slug: ucsb-curriculum-class-search-example
 - key_count: 5
-  name: Ucsb Gateway Error Example
+  name: University of California, Santa Barbara Gateway Error Example
   slug: ucsb-gateway-error-example
 - key_count: 6
-  name: Ucsb Lookups Departments Example
+  name: University of California, Santa Barbara Lookups Departments Example
   slug: ucsb-lookups-departments-example
 - key_count: 6
-  name: Ucsb Quarter Calendar Current Example
+  name: University of California, Santa Barbara Quarter Calendar Current Example
   slug: ucsb-quarter-calendar-current-example
 finops:
 - has_sources: true
   method: generated
-  name: Ucsb Finops
+  name: University of California, Santa Barbara Finops
   primary_unit: ''
   service_category: Education
   slug: ucsb-finops
@@ -574,21 +563,21 @@ modified: '2026-08-30'
 name: University of California, Santa Barbara
 nav: Providers
 network: true
-overview: 'University of California, Santa Barbara publishes 61 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admit Levels API, Classes API, Classifications API, and 58 more. Tagged areas include Education, Higher Education, University, Public Research University, and UC System.
+overview: 'University of California, Santa Barbara publishes 42 API contracts, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Admit Levels API, Classes API, Classifications API, and 58 more. Tagged areas include Education, Higher Education, University, Public Research University, and UC System.
 
 
   The University of California, Santa Barbara catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of California, Santa Barbara''s developer surface includes documentation, API reference, getting-started guide, signup flow, GitHub presence, support, status page, and 22 more developer resources.'
+  University of California, Santa Barbara''s developer surface includes documentation, API reference, getting-started guide, signup flow, GitHub presence, support, status page, and 24 more developer resources.'
 plans:
-- name: Ucsb Plans Pricing
+- name: University of California, Santa Barbara Plans Pricing
   plan_count: 2
   slug: ucsb-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 1
-  name: Ucsb Rate Limits
+  name: University of California, Santa Barbara Rate Limits
   slug: ucsb-rate-limits
 rules:
 - authorship: provider
@@ -603,28 +592,45 @@ rules:
     warn: 0
   slug: ucsb-rules
 scopes:
-- name: Ucsb Scopes
+- name: University of California, Santa Barbara Scopes
   scope_count: 3
   slug: ucsb-scopes
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 43.3
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.0
+      facet: regulatory
+      mean: 18.4
+      score: 31.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.63
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 48.3
     catalog_earned_first_party: 0.0
     catalog_gap: 66.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 55.7
-    developer_ergonomics: 57.1
+    contract_quality: 60.4
+    developer_ergonomics: 55.8
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -632,7 +638,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 42.2
+  previous_composite: 43.6
   provenance:
     conformance: first-party
     contracts:
@@ -645,9 +651,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -655,11 +661,11 @@ score:
 screenshot: https://apis.io/screenshots/ucsb/ucsb-2026-06-20T195943.png
 security:
 - kind: authentication
-  name: Ucsb Authentication
+  name: University of California, Santa Barbara Authentication
   slug: ucsb-authentication
   summary_line: apiKey/basic/oauth2 · 3 schemes
 - kind: domain-security
-  name: Ucsb Domain Security
+  name: University of California, Santa Barbara Domain Security
   slug: ucsb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ucsb

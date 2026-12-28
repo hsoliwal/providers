@@ -20,34 +20,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Agent402 Dev Agentic Access
+  name: agent402.dev Agentic Access
   operation_count: 12
   slug: agent402-dev-agentic-access
   summary_line: 12 operations · 6 acting
@@ -55,6 +67,7 @@ api_count: 1
 apis:
 - baseURL: https://agent402.dev
   baseurl_source: spec
+  conformant_ops: 2
   description: The Developer tools API from agent402.dev — 9 operation(s) for developer tools.
   name: agent402.dev Developer tools API
   slug: agent402-dev-developer-tools-api
@@ -80,7 +93,7 @@ common:
   type: Website
   url: https://agent402.dev/
 - group: commercial
-  title: ''
+  title: Resource Catalog — per-call USDC price of every resource (homepage table); the machine-readable price list is the x402 manifest
   type: Pricing
   url: https://agent402.dev/
 - group: agent
@@ -89,7 +102,7 @@ common:
   type: LLMsTxt
   url: llms/agent402-dev-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt as served by the provider
   type: LLMsTxt
   url: https://agent402.dev/llms.txt
 - group: other
@@ -104,12 +117,12 @@ common:
   url: well-known/agent402-dev-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/agent402-dev/mcp/agent402-dev-mcp.yml
-  title: ''
+  title: No MCP server — /mcp and /.well-known/mcp.json answer 410 Gone (a retired surface); this manifest records that evidence and an API-Evangelist-derived candidate tool list. NOT a live MCPServer.
   type: X-MCPServerCandidate
   url: mcp/agent402-dev-mcp.yml
 - group: build
   href: https://artifacts.apis.io/agent402-dev/packages/agent402-dev-packages.yml
-  title: ''
+  title: No first-party SDK; the provider pins four third-party npm buyer packages. The agent402-* npm namespace belongs to agent402.tools, a different company.
   type: Packages
   url: packages/agent402-dev-packages.yml
 - group: auth
@@ -182,10 +195,10 @@ description: 'agent402.dev is a pay-per-call agent-commerce service that sells w
   manifest at /.well-known/x402, a conformant A2A agent card, llms.txt and a JSON endpoint map at /meta.json — while the operator is not named anywhere on the site. An earlier MCP surface has been deliberately retired (410 Gone).'
 examples:
 - key_count: 14
-  name: Agent402 Dev Site Release Audit Sample
+  name: agent402.dev Site Release Audit Sample
   slug: agent402-dev-site-release-audit-sample
 - key_count: 5
-  name: Agent402 Dev Url Evidence 402 Challenge
+  name: agent402.dev Url Evidence 402 Challenge
   slug: agent402-dev-url-evidence-402-challenge
 image: https://agent402.dev/favicon.ico
 layout: provider
@@ -193,7 +206,7 @@ modified: '2026-09-19'
 name: agent402.dev
 nav: Providers
 network: true
-overview: 'agent402.dev publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Developer tools API, Downloads API, and Productivity API. Tagged areas include Company, x402, Agentic Payments, Agentic Commerce, and AI Agents.
+overview: 'agent402.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Developer tools API, Downloads API, and Productivity API. Tagged areas include Company, x402, Agentic Payments, Agentic Commerce, and AI Agents.
 
 
   The agent402.dev catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -201,13 +214,13 @@ overview: 'agent402.dev publishes 3 API contracts indexed on the [APIs.io](https
 
   agent402.dev''s developer surface includes pricing, authentication, sandbox, and 19 more developer resources.'
 plans:
-- name: Agent402 Dev Plans Pricing
+- name: agent402.dev Plans Pricing
   plan_count: 1
   slug: agent402-dev-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Agent402 Dev Rate Limits
+  name: agent402.dev Rate Limits
   slug: agent402-dev-rate-limits
 rules:
 - authorship: generated
@@ -223,8 +236,25 @@ rules:
     warn: 1
   slug: agent402-dev-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 19.5
+      score: 9.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.17
   coverage:
     artifact_dirs: 27
     catalog_earned: 52.5
@@ -232,15 +262,15 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 56.5
-    developer_ergonomics: 35.1
+    contract_quality: 63.7
+    developer_ergonomics: 48.3
     discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 40.6
+    operational_transparency: 19.0
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -256,9 +286,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -266,21 +296,24 @@ score:
 screenshot: https://apis.io/screenshots/agent402-dev/agent402-dev-2026-10-11T093045.png
 security:
 - kind: authentication
-  name: Agent402 Dev Authentication
+  name: agent402.dev Authentication
   slug: agent402-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agent402 Dev Domain Security
+  name: agent402.dev Domain Security
   slug: agent402-dev-domain-security
   summary_line: TLSv1.3
 skill_count: 3
 skills:
 - name: capture-url-evidence
   slug: agent402-dev-capture-url-evidence
+  url: https://artifacts.apis.io/agent402-dev/skills/agent402-dev-capture-url-evidence.md
 - name: check-x402-endpoint
   slug: agent402-dev-check-x402-endpoint
+  url: https://artifacts.apis.io/agent402-dev/skills/agent402-dev-check-x402-endpoint.md
 - name: run-ai-discovery-site-audit
   slug: agent402-dev-run-ai-discovery-site-audit
+  url: https://artifacts.apis.io/agent402-dev/skills/agent402-dev-run-ai-discovery-site-audit.md
 slug: agent402-dev
 tags:
 - Company

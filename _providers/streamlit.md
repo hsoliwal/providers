@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -105,7 +117,7 @@ common:
   url: finops/streamlit-finops.yml
 - group: other
   href: https://artifacts.apis.io/streamlit/capabilities/streamlit-capability-edges.yml
-  title: ''
+  title: Streamlit Business Capability Map
   type: CapabilityMap
   url: capabilities/streamlit-capability-edges.yml
 - group: agent
@@ -192,6 +204,31 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.streamlit.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/streamlit/terms/streamlit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/streamlit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/streamlit/compliance/streamlit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/streamlit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/streamlit/eligibility/streamlit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/streamlit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/streamlit/ai-preferences/streamlit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/streamlit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/streamlit/data-license/streamlit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/streamlit-data-license.yml
 created: '2025-02-12'
 description: Streamlit is an open-source Python framework that makes it easy to build and share beautiful, custom web apps for machine learning and data science. With Streamlit, you can turn data scripts into shareable web applications in minutes without needing front-end experience. Streamlit Community Cloud provides free hosting for Streamlit apps directly from GitHub repositories. The framework offers a Python API for displaying data, creating interactive widgets, caching computation, and connecting to databases and APIs.
 examples:
@@ -228,13 +265,13 @@ modified: '2026-05-19'
 name: Streamlit
 nav: Providers
 network: true
-overview: 'Streamlit publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Secrets API, Workspaces API, and 1 more. Tagged areas include Data Science, Machine Learning, Open Source, Python, and Web Applications.
+overview: 'Streamlit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Apps API, Secrets API, Workspaces API, and 1 more. Tagged areas include Data Science, Machine Learning, Open Source, Python, and Web Applications.
 
 
   The Streamlit catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Streamlit''s developer surface includes authentication, documentation, GitHub presence, engineering blog, changelog, signup flow, and 19 more developer resources.'
+  Streamlit''s developer surface includes authentication, documentation, GitHub presence, engineering blog, changelog, signup flow, and 24 more developer resources.'
 plans:
 - name: Streamlit Plans Pricing
   plan_count: 3
@@ -270,9 +307,26 @@ rules:
   slug: streamlit-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 15.1
+      score: 23.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.55
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -280,13 +334,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 13.6
-    contract_quality: 51.8
-    developer_ergonomics: 29.8
+    contract_quality: 58.4
+    developer_ergonomics: 29.1
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 41.9
+    operational_transparency: 26.2
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     contracts:
@@ -299,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
-  name: Apache Servicemix Agentic Access
+  name: Apache ServiceMix Agentic Access
   operation_count: 9
   slug: apache-servicemix-agentic-access
   summary_line: 9 operations · 3 acting · 1 human-in-the-loop
@@ -143,31 +155,31 @@ created: '2026-03-16'
 description: Apache ServiceMix is a flexible, open-source integration container that unifies the features and functionality of Apache ActiveMQ, Camel, CXF, and Karaf into a powerful runtime for building enterprise integration solutions.
 examples:
 - key_count: 6
-  name: Apache Servicemix Bundle Example
+  name: Apache ServiceMix Bundle Example
   slug: apache-servicemix-bundle-example
 - key_count: 2
-  name: Apache Servicemix Bundle List Example
+  name: Apache ServiceMix Bundle List Example
   slug: apache-servicemix-bundle-list-example
 - key_count: 1
-  name: Apache Servicemix Bundle State Request Example
+  name: Apache ServiceMix Bundle State Request Example
   slug: apache-servicemix-bundle-state-request-example
 - key_count: 4
-  name: Apache Servicemix Endpoint Example
+  name: Apache ServiceMix Endpoint Example
   slug: apache-servicemix-endpoint-example
 - key_count: 1
-  name: Apache Servicemix Endpoint List Example
+  name: Apache ServiceMix Endpoint List Example
   slug: apache-servicemix-endpoint-list-example
 - key_count: 5
-  name: Apache Servicemix Queue Example
+  name: Apache ServiceMix Queue Example
   slug: apache-servicemix-queue-example
 - key_count: 1
-  name: Apache Servicemix Queue List Example
+  name: Apache ServiceMix Queue List Example
   slug: apache-servicemix-queue-list-example
 - key_count: 7
-  name: Apache Servicemix Route Example
+  name: Apache ServiceMix Route Example
   slug: apache-servicemix-route-example
 - key_count: 1
-  name: Apache Servicemix Route List Example
+  name: Apache ServiceMix Route List Example
   slug: apache-servicemix-route-list-example
 features:
 - description: Apache Karaf-based OSGi container for modular deployment
@@ -185,7 +197,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Servicemix Finops
+  name: Apache ServiceMix Finops
   primary_unit: request
   service_category: API
   slug: apache-servicemix-finops
@@ -231,31 +243,31 @@ json_schemas:
   property_count: 7
   slug: apache-servicemix-route
 json_structures:
-- name: Apache Servicemix Bundle List Structure
+- name: Apache ServiceMix Bundle List Structure
   property_count: 2
   slug: apache-servicemix-bundle-list-structure
-- name: Apache Servicemix Bundle State Request Structure
+- name: Apache ServiceMix Bundle State Request Structure
   property_count: 1
   slug: apache-servicemix-bundle-state-request-structure
-- name: Apache Servicemix Bundle Structure
+- name: Apache ServiceMix Bundle Structure
   property_count: 6
   slug: apache-servicemix-bundle-structure
-- name: Apache Servicemix Endpoint List Structure
+- name: Apache ServiceMix Endpoint List Structure
   property_count: 1
   slug: apache-servicemix-endpoint-list-structure
-- name: Apache Servicemix Endpoint Structure
+- name: Apache ServiceMix Endpoint Structure
   property_count: 4
   slug: apache-servicemix-endpoint-structure
-- name: Apache Servicemix Queue List Structure
+- name: Apache ServiceMix Queue List Structure
   property_count: 1
   slug: apache-servicemix-queue-list-structure
-- name: Apache Servicemix Queue Structure
+- name: Apache ServiceMix Queue Structure
   property_count: 5
   slug: apache-servicemix-queue-structure
-- name: Apache Servicemix Route List Structure
+- name: Apache ServiceMix Route List Structure
   property_count: 1
   slug: apache-servicemix-route-list-structure
-- name: Apache Servicemix Route Structure
+- name: Apache ServiceMix Route Structure
   property_count: 7
   slug: apache-servicemix-route-structure
 jsonld:
@@ -268,7 +280,7 @@ modified: '2026-09-16'
 name: Apache ServiceMix
 nav: Providers
 network: true
-overview: 'Apache ServiceMix publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bundles API, Endpoints API, Messaging API, and 1 more. Tagged areas include Enterprise Integration, ESB, Integration, Messaging, and OSGi.
+overview: 'Apache ServiceMix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Bundles API, Endpoints API, Messaging API, and 1 more. Tagged areas include Enterprise Integration, ESB, Integration, Messaging, and OSGi.
 
 
   The Apache ServiceMix catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -276,13 +288,13 @@ overview: 'Apache ServiceMix publishes 4 API contracts indexed on the [APIs.io](
 
   Apache ServiceMix''s developer surface includes documentation and 11 more developer resources.'
 plans:
-- name: Apache Servicemix Plans Pricing
+- name: Apache ServiceMix Plans Pricing
   plan_count: 3
   slug: apache-servicemix-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Apache Servicemix Rate Limits
+  name: Apache ServiceMix Rate Limits
   slug: apache-servicemix-rate-limits
 rules:
 - authorship: generated
@@ -310,7 +322,24 @@ rules:
   slug: apache-servicemix-spectral-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 15.1
+      score: 20.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.99
   coverage:
     artifact_dirs: 17
     catalog_earned: 58.0
@@ -320,13 +349,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 47.9
-    developer_ergonomics: 9.5
+    contract_quality: 52.1
+    developer_ergonomics: 9.3
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 26.7
+    operational_transparency: 21.4
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     contracts:
@@ -339,9 +368,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -349,11 +378,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-servicemix/apache-servicemix-2026-06-20T172139.png
 security:
 - kind: domain-security
-  name: Apache Servicemix Domain Security
+  name: Apache ServiceMix Domain Security
   slug: apache-servicemix-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Servicemix Vulnerability Disclosure
+  name: Apache ServiceMix Vulnerability Disclosure
   slug: apache-servicemix-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-servicemix

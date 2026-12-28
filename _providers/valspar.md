@@ -17,31 +17,43 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 5
 common:
 - group: other
-  title: ''
+  title: Sherwin-Williams
   type: ParentCompany
   url: https://apis.io/providers/sherwin-williams/
 - group: auth
@@ -54,35 +66,39 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/valspar
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.valspar.com
 - group: other
-  title: ''
+  title: Color Tools
   type: Product
   url: https://www.valspar.com/en/colors/color-tools
 - group: other
-  title: ''
+  title: Color Visualizer
   type: Product
   url: https://www.valspar.com/en/colors/color-tools
 - group: company
-  title: ''
+  title: Sherwin-Williams Parent Company
   type: Website
   url: https://www.sherwin-williams.com
 - group: docs
-  title: ''
+  title: Sherwin-Williams Design Tool Integrations
   type: Documentation
   url: https://www.sherwin-williams.com/architects-specifiers-designers/inspiration/styles-and-techniques/SW-ART-STIR-DESIGN-TOOL
+- group: build
+  title: BIMsmith Integration
+  type: Integrations
+  url: https://www.bimsmith.com
 - group: other
-  title: ''
+  title: ColorSnap Professional Tools
   type: Product
   url: https://www.swcolorsnap.com
 - group: docs
-  title: ''
+  title: Sherwin-Williams Color PDF
   type: Schema
   url: https://images.sherwin-williams.com/content_images/sw-pdf-sherwin-williams-colorc.pdf
 - group: docs
-  title: ''
+  title: Wikipedia
   type: Documentation
   url: https://en.wikipedia.org/wiki/Valspar
 - group: company
@@ -116,7 +132,7 @@ overview: 'Valspar is profiled on the [APIs.io](https://apis.io/) network. Tagge
   The Valspar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Valspar''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
+  Valspar''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
 press:
 - date: ''
   title: PGA Tour in significant Valspar, Dream Finders Homes ...
@@ -133,7 +149,7 @@ press:
 - date: ''
   title: Sherwin-Williams paint company to buy Valspar for $9.3 ...
   url: https://www.reuters.com/article/business/sherwin-williams-paint-company-to-buy-valspar-for-93-billion-idUSKCN0WM0W1/
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -148,7 +164,18 @@ rules:
   slug: valspar-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 11.4
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    base: 12.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.79
   coverage:
     artifact_dirs: 11
     catalog_earned: 41.3
@@ -160,19 +187,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 9.8
-    contract_quality: 14.7
-    developer_ergonomics: 11.9
+    contract_quality: 17.5
+    developer_ergonomics: 11.6
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.4
+  previous_composite: 11.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

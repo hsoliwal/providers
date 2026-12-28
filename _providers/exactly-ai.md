@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -55,11 +67,63 @@ apis:
   baseurl_source: declared
   description: The Images v1 API from Exactly Ai — 6 operation(s) for images v1.
   name: Exactly Ai Images v1 API
+  phrasing_intents:
+  - id: durer_backend_public_api_api_routes_images_generate_images
+    intent: Generate images from a text prompt
+    question: How do I generate a picture of a cat in a garden with my trained style model?
+  - id: durer_backend_public_api_api_routes_images_get_image
+    intent: Get an image by its unique ID
+    question: How do I fetch the details and download URL of a generated image?
+  - id: durer_backend_public_api_api_routes_images_upscale_image
+    intent: Upscale an image to a higher resolution
+    question: How do I make a generated image bigger, like 4k or 8k?
+  - id: durer_backend_public_api_api_routes_images_get_image_upscale
+    intent: Get an upscaled version of an image
+    question: How do I get a higher-resolution upscaled version of an image?
+  - id: durer_backend_public_api_api_routes_images_vectorize_image
+    intent: Vectorize an image into SVG
+    question: How do I turn a generated image into a scalable SVG?
+  - id: durer_backend_public_api_api_routes_images_get_image_vector
+    intent: Get the vectorized version of an image
+    question: How do I get an SVG vector of my image?
+  - id: durer_backend_public_api_api_routes_images_remove_bg_image
+    intent: Remove the background from an image
+    question: How do I remove the background from a generated image?
+  - id: durer_backend_public_api_api_routes_images_get_removed_bg_image
+    intent: Get the image with the background removed
+    question: How do I download the background-removed version of an image?
+  phrasing_ops: 8
   slug: exactly-ai-images-v1-api
 - baseURL: https://api.exactly.ai
   baseurl_source: declared
   description: The Models v1 API from Exactly Ai — 9 operation(s) for models v1.
   name: Exactly Ai Models v1 API
+  phrasing_intents:
+  - id: durer_backend_public_api_api_routes_models_create_model
+    intent: Create a custom model
+    question: How do I create a new custom model for my style?
+  - id: durer_backend_public_api_api_routes_models_list_models
+    intent: List my custom models
+    question: Which custom models have I created?
+  - id: durer_backend_public_api_api_routes_models_get_model
+    intent: Get a custom model
+    question: What are the details of one of my custom models?
+  - id: durer_backend_public_api_api_routes_models_delete_model
+    intent: Delete a custom model
+    question: How do I delete a custom model I no longer use?
+  - id: durer_backend_public_api_api_routes_models_make_model_draft
+    intent: Put a model back into draft
+    question: How do I reset a trained model back to draft so I can retrain it?
+  - id: durer_backend_public_api_api_routes_models_add_train_image
+    intent: Add a training image to a model
+    question: How do I add a new image to a model's training dataset?
+  - id: durer_backend_public_api_api_routes_models_list_train_images
+    intent: List a model's training images
+    question: Which images are in a model's training dataset?
+  - id: durer_backend_public_api_api_routes_models_delete_item
+    intent: Remove a training image from a model
+    question: How do I take a bad image out of a model's training dataset?
+  phrasing_ops: 12
   slug: exactly-ai-models-v1-api
 arazzos:
 - description: Generate an image from an existing style model, then upscale, vectorize, and remove its background.
@@ -92,7 +156,7 @@ common:
   url: https://www.exactly.ai/
 - group: other
   href: https://artifacts.apis.io/exactly-ai/capabilities/exactly-ai-capability-edges.yml
-  title: ''
+  title: Exactly Ai Business Capability Map
   type: CapabilityMap
   url: capabilities/exactly-ai-capability-edges.yml
 - group: agent
@@ -201,24 +265,44 @@ common:
   url: overlays/exactly-ai-public-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/exactly-ai/skills/exactly-ai-train-style-model.md
-  title: ''
+  title: Train a custom exactly.ai style model
   type: AgentSkill
   url: skills/exactly-ai-train-style-model.md
 - group: agent
   href: https://artifacts.apis.io/exactly-ai/skills/exactly-ai-generate-images.md
-  title: ''
+  title: Generate on-brand images from a style model
   type: AgentSkill
   url: skills/exactly-ai-generate-images.md
 - group: design
   href: https://artifacts.apis.io/exactly-ai/arazzo/exactly-ai-train-and-generate.yml
-  title: ''
+  title: Train a style model and generate images
   type: Arazzo
   url: arazzo/exactly-ai-train-and-generate.yml
 - group: design
   href: https://artifacts.apis.io/exactly-ai/arazzo/exactly-ai-generate-and-postprocess.yml
-  title: ''
+  title: Generate and post-process an image
   type: Arazzo
   url: arazzo/exactly-ai-generate-and-postprocess.yml
+- group: commercial
+  href: https://artifacts.apis.io/exactly-ai/terms/exactly-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exactly-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exactly-ai/privacy/exactly-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/exactly-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/exactly-ai/eligibility/exactly-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/exactly-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/exactly-ai/data-license/exactly-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/exactly-ai-data-license.yml
 created: '2026-07-17'
 description: Exactly.ai is a private, brand-safe AI image generation platform for brands, agencies, and creative teams. It trains custom AI "style" models from as few as ten brand images, then generates hundreds of on-brand image variations with consistent look and feel. Beyond generation the platform edits and animates images, pins characters, upscales to 8K, vectorizes to SVG, and removes backgrounds, with outputs fully licensed for commercial use and original artists compensated when their styles are used. Exactly.ai exposes an enterprise Public API (bearer-token authenticated) for programmatic model creation and training, image generation, upscaling, vectorization, and background removal, alongside the e.studio web product. The company is a portfolio company of Speedinvest and is tracked in the API Evangelist network.
 finops:
@@ -235,13 +319,13 @@ modified: '2026-10-06'
 name: Exactly Ai
 nav: Providers
 network: true
-overview: 'Exactly Ai publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Images v1 API and Models v1 API. Tagged areas include Company, Artificial Intelligence, Image Generation, Generative AI, and Creative Tools.
+overview: 'Exactly Ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Images v1 API and Models v1 API. Tagged areas include Company, Artificial Intelligence, Image Generation, Generative AI, and Creative Tools.
 
 
   The Exactly Ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Exactly Ai''s developer surface includes engineering blog, documentation, API reference, pricing, support, signup flow, getting-started guide, and 24 more developer resources.'
+  Exactly Ai''s developer surface includes engineering blog, documentation, API reference, pricing, support, signup flow, getting-started guide, and 28 more developer resources.'
 plans:
 - name: Exactly Ai Plans Pricing
   plan_count: 8
@@ -249,7 +333,7 @@ plans:
 - name: Exactly Ai Price Estimates
   plan_count: 0
   slug: exactly-ai-price-estimates
-random_paper: 1
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -265,23 +349,40 @@ rules:
   slug: exactly-ai-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 17.9
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.92
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 51.0
-    developer_ergonomics: 58.9
+    contract_quality: 60.7
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 53.9
+    operational_transparency: 4.8
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -297,9 +398,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -313,13 +414,15 @@ security:
 - kind: domain-security
   name: Exactly Ai Domain Security
   slug: exactly-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Generate on-brand images from a style model
   slug: exactly-ai-generate-images
+  url: https://artifacts.apis.io/exactly-ai/skills/exactly-ai-generate-images.md
 - name: Train a custom exactly.ai style model
   slug: exactly-ai-train-style-model
+  url: https://artifacts.apis.io/exactly-ai/skills/exactly-ai-train-style-model.md
 slug: exactly-ai
 tags:
 - Company

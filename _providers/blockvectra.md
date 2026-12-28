@@ -20,34 +20,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 3
-  name: Blockvectra Agentic Access
+  name: BlockVectra Agentic Access
   operation_count: 66
   slug: blockvectra-agentic-access
   summary_line: 66 operations · 24 acting · 3 human-in-the-loop
@@ -73,6 +85,7 @@ apis:
   slug: blockvectra-auth-api
 - baseURL: https://console-api.blockvectra.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Balances, charges, top-ups, and usage
   name: BlockVectra Billing API
   slug: blockvectra-billing-api
@@ -83,6 +96,7 @@ apis:
   slug: blockvectra-chain-api
 - baseURL: https://api.blockvectra.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Public list of served chains and their static parameters (Section 12).
   name: BlockVectra Chains API
   slug: blockvectra-chains-api
@@ -141,20 +155,23 @@ apis:
   description: Historical callTracer call trees.
   name: BlockVectra Traces API
   slug: blockvectra-traces-api
-- description: Provides blockchain data via REST endpoints as described in the documentation.
-  name: BlockVectra Data API
-  slug: blockvectra-data-api
 - baseURL: https://api.blockvectra.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Top Up API from BlockVectra — 3 operation(s) for top up.
   name: BlockVectra Top Up API
   slug: blockvectra-top-up-api
-artifact_total: 54
+artifact_total: 61
 asyncapis:
 - description: ''
   name: Blockvectra Webhooks
   slug: blockvectra-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/blockvectra/capabilities/blockvectra-capability-edges.yml
+  title: BlockVectra Business Capability Map
+  type: CapabilityMap
+  url: capabilities/blockvectra-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/blockvectra/plans/blockvectra-plans-pricing.yml
   title: ''
@@ -346,8 +363,49 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/blockvectra
+- group: commercial
+  href: https://artifacts.apis.io/blockvectra/terms/blockvectra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blockvectra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blockvectra/privacy/blockvectra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blockvectra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blockvectra/eligibility/blockvectra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blockvectra-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blockvectra/ai-preferences/blockvectra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blockvectra-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blockvectra/data-license/blockvectra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blockvectra-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/blockvectra/agent-quickstart
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/blockvectra/skills
 created: '2026-11-02'
 description: BlockVectra provides multi‑chain RPC and blockchain data APIs, offering a single API key for JSON‑RPC on every supported chain and a Data API for indexed blocks, transactions, addresses, tokens, NFTs and DEX activity. The platform delivers real‑time and historical blockchain data with flexible metering via Compute Units, a free tier of 30 million CU, and pay‑as‑you‑go pricing. It serves developers building crypto applications, analytics, and DeFi services.
+finops:
+- has_sources: true
+  method: derived
+  name: BlockVectra Finops
+  primary_unit: ''
+  service_category: ''
+  slug: blockvectra-finops
+  template: true
 json_schemas:
 - name: AddResult
   property_count: 4
@@ -358,6 +416,12 @@ json_schemas:
 - name: BalanceResponse
   property_count: 7
   slug: blockvectra-balance-response
+- name: BlockTracesEnvelope
+  property_count: 2
+  slug: blockvectra-block-traces-envelope
+- name: ChainList
+  property_count: 1
+  slug: blockvectra-chain-list
 - name: DexSwapListEnvelope
   property_count: 3
   slug: blockvectra-dex-swap-list-envelope
@@ -382,6 +446,12 @@ json_schemas:
 - name: KeyView
   property_count: 12
   slug: blockvectra-key-view
+- name: NftListEnvelope
+  property_count: 3
+  slug: blockvectra-nft-list-envelope
+- name: NftPointEnvelope
+  property_count: 2
+  slug: blockvectra-nft-point-envelope
 - name: PlansResponse
   property_count: 6
   slug: blockvectra-plans-response
@@ -394,6 +464,12 @@ json_schemas:
 - name: SessionResponse
   property_count: 2
   slug: blockvectra-session-response
+- name: StockDailyListEnvelope
+  property_count: 2
+  slug: blockvectra-stock-daily-list-envelope
+- name: StockTokenEnvelope
+  property_count: 2
+  slug: blockvectra-stock-token-envelope
 - name: SubscriptionCreate
   property_count: 3
   slug: blockvectra-subscription-create
@@ -412,6 +488,9 @@ json_schemas:
 - name: TransactionListEnvelope
   property_count: 3
   slug: blockvectra-transaction-list-envelope
+- name: TxTraceEnvelope
+  property_count: 2
+  slug: blockvectra-tx-trace-envelope
 jsonld:
 - class_count: 120
   name: Blockvectra Context
@@ -419,28 +498,28 @@ jsonld:
   slug: blockvectra-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at docs.blockvectra.com.
+- description: 'Docs-only MCP server over Streamable HTTP: search_docs and read_doc across BlockVectra documentation, no account or API key.'
   name: BlockVectra MCP Server
-  slug: blockvectra-mcp-yml
+  slug: com-blockvectra-docs
 modified: '2026-11-02'
 name: BlockVectra
 nav: Providers
 network: true
-overview: 'BlockVectra publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Addresses API, Auth API, and 17 more. Tagged areas include Blockchain, Data API, Multi-Chain, Cryptocurrency, and Developer Platform.
+overview: 'BlockVectra publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, Addresses API, Auth API, and 16 more. Tagged areas include Blockchain, Data API, Multi-Chain, Cryptocurrency, and Developer Platform.
 
 
   The BlockVectra catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BlockVectra''s developer surface includes authentication, sandbox, getting-started guide, documentation, API reference, pricing, support, and 34 more developer resources.'
+  BlockVectra''s developer surface includes authentication, sandbox, getting-started guide, documentation, API reference, pricing, support, and 42 more developer resources.'
 plans:
-- name: Blockvectra Plans Pricing
+- name: BlockVectra Plans Pricing
   plan_count: 1
   slug: blockvectra-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 6
-  name: Blockvectra Rate Limits
+  name: BlockVectra Rate Limits
   slug: blockvectra-rate-limits
 rules:
 - authorship: generated
@@ -455,28 +534,42 @@ rules:
     info: 5
     warn: 12
   slug: blockvectra-rules
-scopes:
-- name: Blockvectra Scopes
-  scope_count: 0
-  slug: blockvectra-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 55.8
+  band: exemplar
+  composite: 67.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.98
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 43
     catalog_earned: 83.8
     catalog_earned_first_party: 20.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 72.8
-    developer_ergonomics: 50.5
-    discoverability: 66.7
-    operational_transparency: 48.7
+    contract_quality: 76.6
+    developer_ergonomics: 73.7
+    discoverability: 86.7
+    operational_transparency: 50.0
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -492,32 +585,37 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Blockvectra Authentication
+  name: BlockVectra Authentication
   slug: blockvectra-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Blockvectra Domain Security
+  name: BlockVectra Domain Security
   slug: blockvectra-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Blockvectra Vulnerability Disclosure
+  name: BlockVectra Vulnerability Disclosure
   slug: blockvectra-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 2
+skill_count: 3
 skills:
+- name: blockvectra-docs
+  slug: blockvectra-docs-skill
+  url: https://artifacts.apis.io/blockvectra/skills/blockvectra-docs-skill.md
 - name: get-status-skill
   slug: blockvectra-get-status-skill
+  url: https://artifacts.apis.io/blockvectra/skills/blockvectra-get-status-skill.md
 - name: list-chains-skill
   slug: blockvectra-list-chains-skill
+  url: https://artifacts.apis.io/blockvectra/skills/blockvectra-list-chains-skill.md
 slug: blockvectra
 tags:
 - Blockchain

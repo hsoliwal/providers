@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.9
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 114
   human_in_the_loop: 0
@@ -52,6 +64,11 @@ apis:
   slug: cellarity-com-website-wordpress-rest
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/cellarity/capabilities/cellarity-capability-edges.yml
+  title: Cellarity Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cellarity-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/cellarity/overlays/cellarity-content-overlay.yaml
   title: ''
@@ -169,6 +186,31 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/cellarity-problem-types.yml
+- group: commercial
+  href: https://artifacts.apis.io/cellarity/terms/cellarity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cellarity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cellarity/privacy/cellarity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cellarity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cellarity/eligibility/cellarity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cellarity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cellarity/ai-preferences/cellarity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cellarity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cellarity/data-license/cellarity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cellarity-data-license.yml
 created: '2026-08-09'
 description: Cellarity is a Somerville, Massachusetts based clinical-stage biotechnology company founded in 2017 inside Flagship Labs by Flagship Pioneering, which discovers medicines against the cell as a whole rather than a single molecular target. Its multi-omics, AI-powered platform is trained on tens of millions of single-cell transcriptomes to characterize disease as a shift in cell state and to design small molecules that course-correct that state back toward health. The company has raised roughly $294M across Series A, B and C rounds from Flagship Pioneering, BlackRock, The Baupost Group and Pictet Group, runs an active MASH collaboration with Novo Nordisk, and is advancing CLY-124 — a first-in-class globin-switching oral medicine for sickle cell disease — through a Phase 1 clinical study, alongside myelofibrosis and exploratory hematology programs. Cellarity publishes no product or developer API and runs no developer program; its only anonymously readable machine-readable surface
   is the WordPress REST API (wp/v2) that serves cellarity.com — news items, the drug-development pipeline, leadership and board profiles, event speakers, case studies, platform videos, media and site search — as JSON. Its scientific software is published as open-source research code in the github.com/Cellarity organization (DrugReflector, DILImap, MolRL), and its technical documentation site at docs.cellarity.com is a private Read the Docs Business instance behind SSO.
@@ -181,27 +223,38 @@ network: true
 overview: 'Cellarity is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Drug Discovery, Life Sciences, and Artificial Intelligence.
 
 
-  Cellarity''s developer surface includes product news, support, authentication, and 23 more developer resources.'
+  Cellarity''s developer surface includes product news, support, authentication, and 29 more developer resources.'
 random_paper: 9
 score:
   band: emerging
-  composite: 16.9
+  composite: 19.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 12.1
+      score: 15.1
+      weight: 0.15
+    base: 19.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.84
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 23.2
-    discoverability: 58.0
-    operational_transparency: 2.6
-  previous_composite: 17.9
+    contract_quality: 2.0
+    developer_ergonomics: 27.3
+    discoverability: 58.9
+    operational_transparency: 4.8
+  previous_composite: 19.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -216,9 +269,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -238,10 +291,13 @@ skill_count: 3
 skills:
 - name: Map Cellarity leadership, board and event speakers
   slug: cellarity-map-people
+  url: https://artifacts.apis.io/cellarity/skills/cellarity-map-people.md
 - name: Read the Cellarity drug-development pipeline
   slug: cellarity-read-pipeline
+  url: https://artifacts.apis.io/cellarity/skills/cellarity-read-pipeline.md
 - name: Track the Cellarity newsroom
   slug: cellarity-track-newsroom
+  url: https://artifacts.apis.io/cellarity/skills/cellarity-track-newsroom.md
 slug: cellarity
 tags:
 - Company

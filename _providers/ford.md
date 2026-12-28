@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
@@ -60,31 +72,97 @@ apis:
   baseurl_source: declared
   description: The Charging API from Ford — 4 operation(s) for charging.
   name: Ford Charging API
+  phrasing_intents:
+  - id: postApiFordconnectVehiclesV1ByVehicleIdStartCharge
+    intent: Start charging an EV
+    question: How do I start charging my electric vehicle remotely?
+  - id: postApiFordconnectVehiclesV1ByVehicleIdStopCharge
+    intent: Stop charging an EV
+    question: How do I stop charging my electric car?
+  - id: getApiFordconnectVehiclesV1ByVehicleIdChargeSchedules
+    intent: Get an EV's charge schedule
+    question: What charge schedules are set for my electric vehicle?
+  - id: getApiFordconnectVehiclesV1ByVehicleIdDepartureTimes
+    intent: Get an EV's departure times
+    question: What departure times are configured for my electric vehicle?
+  phrasing_ops: 4
   slug: ford-charging-api
 - baseURL: https://api.mps.ford.com
   baseurl_source: declared
   description: The Commands API from Ford — 7 operation(s) for commands.
   name: Ford Commands API
+  phrasing_intents:
+  - id: postApiFordconnectVehiclesV1ByVehicleIdLock
+    intent: Lock the vehicle doors
+    question: How do I lock my Ford remotely?
+  - id: getApiFordconnectVehiclesV1ByVehicleIdLockByCommandId
+    intent: Check a lock command's status
+    question: Has my lock command been processed?
+  - id: postApiFordconnectVehiclesV1ByVehicleIdUnlock
+    intent: Unlock the vehicle doors
+    question: How do I unlock my Ford remotely?
+  - id: getApiFordconnectVehiclesV1ByVehicleIdUnlockByCommandId
+    intent: Check an unlock command's status
+    question: Has my unlock command been processed?
+  - id: postApiFordconnectVehiclesV1ByVehicleIdStartEngine
+    intent: Remote start the engine
+    question: How do I start my Ford's engine remotely?
+  - id: postApiFordconnectVehiclesV1ByVehicleIdStopEngine
+    intent: Remote stop the engine
+    question: How do I stop the remote engine from running?
+  - id: postApiFordconnectVehiclesV1ByVehicleIdWake
+    intent: Wake the vehicle from sleep
+    question: How do I wake a Ford that's in sleep mode?
+  phrasing_ops: 7
   slug: ford-commands-api
 - baseURL: https://api.mps.ford.com
   baseurl_source: declared
   description: The Images API from Ford — 2 operation(s) for images.
   name: Ford Images API
+  phrasing_intents:
+  - id: getApiFordconnectVehiclesV1ByVehicleIdImagesThumbnail
+    intent: Get a vehicle's thumbnail image
+    question: Can I get a small thumbnail of my vehicle's image?
+  - id: getApiFordconnectVehiclesV1ByVehicleIdImagesFull
+    intent: Get a vehicle's full image
+    question: Can I download the full-size image of my vehicle?
+  phrasing_ops: 2
   slug: ford-images-api
 - baseURL: https://api.mps.ford.com
   baseurl_source: declared
   description: The Status API from Ford — 2 operation(s) for status.
   name: Ford Status API
+  phrasing_intents:
+  - id: postApiFordconnectVehiclesV1ByVehicleIdStatus
+    intent: Request a fresh vehicle status snapshot
+    question: How do I get the latest status of a vehicle, like fuel and battery?
+  - id: postApiFordconnectVehiclesV1ByVehicleIdLocation
+    intent: Request a vehicle's location
+    question: How do I get the current location of a vehicle?
+  phrasing_ops: 2
   slug: ford-status-api
 - baseURL: https://api.mps.ford.com
   baseurl_source: declared
   description: The Vehicles API from Ford — 2 operation(s) for vehicles.
   name: Ford Vehicles API
+  phrasing_intents:
+  - id: getApiFordconnectVehiclesV1
+    intent: List vehicles enrolled with my account
+    question: Which vehicles are enrolled with my FordPass account?
+  - id: getApiFordconnectVehiclesV1ByVehicleId
+    intent: Get a vehicle's information
+    question: How do I get the VIN and model of one specific vehicle?
+  phrasing_ops: 2
   slug: ford-vehicles-api
 - baseURL: https://api.mps.ford.com
   baseurl_source: declared
   description: The OAuth API from Ford — 1 operation(s) for oauth.
   name: Ford O Auth API
+  phrasing_intents:
+  - id: postOauth2V20Token
+    intent: Exchange an authorization code for a token
+    question: How do I turn an authorization code into an access token?
+  phrasing_ops: 1
   slug: ford-oauth-api
 artifact_total: 24
 collections:
@@ -116,7 +194,7 @@ common:
   url: https://www.ford.com/blog/
 - group: other
   href: https://artifacts.apis.io/ford/capabilities/ford-capability-edges.yml
-  title: ''
+  title: Ford Business Capability Map
   type: CapabilityMap
   url: capabilities/ford-capability-edges.yml
 - group: agent
@@ -151,6 +229,10 @@ common:
   title: ''
   type: Portal
   url: https://developer.ford.com/
+- group: start
+  title: ''
+  type: Portal
+  url: https://developerportal.ford.com/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -251,18 +333,18 @@ modified: '2026-10-06'
 name: Ford
 nav: Providers
 network: true
-overview: 'Ford publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Charging API, Commands API, Images API, and 5 more. Tagged areas include Automobiles, Cars, Vehicles, Connected Vehicles, and Automotive.
+overview: 'Ford publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Charging API, Commands API, Images API, and 5 more. Tagged areas include Automobiles, Cars, Vehicles, Connected Vehicles, and Automotive.
 
 
   The Ford catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ford''s developer surface includes engineering blog, authentication, developer portal, documentation, support, and 22 more developer resources.'
+  Ford''s developer surface includes engineering blog, authentication, developer portal, documentation, support, and 23 more developer resources.'
 plans:
 - name: Ford Plans Pricing
   plan_count: 0
   slug: ford-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Ford Rate Limits
@@ -287,9 +369,26 @@ scopes:
   summary_line: 14 scopes
 score:
   band: thin
-  composite: 27.0
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.18
+      facet: regulatory
+      mean: 13.2
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.53
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 5.0
     catalog_gap: 73.5
@@ -297,13 +396,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 47.0
-    contract_quality: 12.6
-    developer_ergonomics: 38.1
-    discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 27.0
+    contract_quality: 14.3
+    developer_ergonomics: 37.2
+    discoverability: 64.3
+    operational_transparency: 14.3
+  previous_composite: 28.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -315,12 +414,12 @@ score:
     mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 27.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -349,5 +448,16 @@ tags:
 - Telematics
 - Electric Vehicles
 - Fleet Management
+- Vehicle Data
+- Vehicle Health
+- Remote Commands
+- OEM
+- Mobility
+- Ford Pro
+- Ford Connect
+- Blue Cruise
+- EV Charging
+- Phone As A Key
+- Sync
 website: https://www.ford.com/
 ---

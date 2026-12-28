@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -196,7 +208,7 @@ common:
   url: https://www.fours.com/resources/blog/
 - group: other
   href: https://artifacts.apis.io/suger/capabilities/suger-capability-edges.yml
-  title: ''
+  title: Suger Business Capability Map
   type: CapabilityMap
   url: capabilities/suger-capability-edges.yml
 - group: build
@@ -256,6 +268,11 @@ common:
   title: ''
   type: Pricing
   url: https://www.suger.io/pricing
+- group: other
+  href: https://artifacts.apis.io/suger/compliance/suger-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/suger-compliance.yml
 created: '2025-02-21'
 description: Suger is the fastest and easiest way for ISVs to list, transact, and co-sell on cloud marketplaces including AWS Marketplace, Azure Marketplace, GCP Marketplace, and Snowflake Marketplace. Suger provides a full API for managing products, offers, entitlements, buyers, usage metering, and revenue reporting.
 examples:
@@ -299,18 +316,18 @@ modified: '2026-10-06'
 name: Suger
 nav: Providers
 network: true
-overview: 'Suger publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Buyer API, Contact API, and 8 more. Tagged areas include Cloud Marketplace, Go-To-Market, Software-as-a-Service, Billing, and Entitlements.
+overview: 'Suger publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Billing API, Buyer API, Contact API, and 8 more. Tagged areas include Cloud Marketplace, Go-To-Market, Software-as-a-Service, Billing, and Entitlements.
 
 
   The Suger catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Suger''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, pricing, and 12 more developer resources.'
+  Suger''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, pricing, and 13 more developer resources.'
 plans:
 - name: Suger Plans Pricing
   plan_count: 5
   slug: suger-plans-pricing
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Suger Rate Limits
@@ -341,9 +358,26 @@ rules:
   slug: suger-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 15.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 45.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.45
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 64.5
     catalog_earned_first_party: 12.0
     catalog_gap: 50.5
@@ -351,13 +385,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 57.3
-    developer_ergonomics: 41.7
-    discoverability: 68.3
-    operational_transparency: 18.4
-  previous_composite: 49.7
+    contract_quality: 64.8
+    developer_ergonomics: 52.3
+    discoverability: 75.0
+    operational_transparency: 16.7
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     contracts:
@@ -371,9 +405,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -387,7 +421,7 @@ security:
 - kind: domain-security
   name: Suger Domain Security
   slug: suger-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Suger Vulnerability Disclosure
   slug: suger-vulnerability-disclosure

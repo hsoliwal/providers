@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-11-06'
+  score: 15.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: GraphQL API providing programmatic access to Wave accounting features including businesses, customers, invoices, products, accounts, transactions, vendors, taxes, and webhooks.
@@ -113,7 +125,7 @@ graphqls:
   slug: wave-financial-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wave-financial.png
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: Wave Financial
 nav: Providers
 network: true
@@ -125,14 +137,25 @@ plans:
 - name: Wave Financial Plans Pricing
   plan_count: 3
   slug: wave-financial-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 3
   name: Wave Financial Rate Limits
   slug: wave-financial-rate-limits
 score:
   band: thin
-  composite: 28.1
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.71
+      facet: regulatory
+      mean: 19.5
+      score: 8.1
+      weight: 0.15
+    base: 30.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.6
   coverage:
     artifact_dirs: 11
     catalog_earned: 43.0
@@ -142,21 +165,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 39.4
-    developer_ergonomics: 27.4
+    contract_quality: 45.1
+    developer_ergonomics: 30.2
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 28.1
+    operational_transparency: 26.2
+  previous_composite: 28.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

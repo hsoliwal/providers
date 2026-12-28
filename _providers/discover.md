@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-12-26'
 api_count: 17
 apis:
 - description: Discover HCE Wallet Services offers a secure and convenient way for customers to add their Discover card to their mobile devices for contactless payments. By utilizing Host Card Emulation (HCE) techno
@@ -146,51 +158,51 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/discover
 - group: company
-  title: ''
+  title: Discover Partner Product Portal
   type: Partners
   url: https://partner.discoverglobalnetwork.com/partner-resources
 - group: operate
-  title: ''
+  title: FAQs | Discover Partner Product Portal
   type: FAQ
   url: https://partner.discoverglobalnetwork.com/faq
 - group: commercial
-  title: ''
+  title: Global Privacy Center | Discover Global Network
   type: PrivacyPolicy
   url: https://www.discoverglobalnetwork.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Terms of Use | Discover Global Network/
   type: TermsOfService
   url: https://www.discoverglobalnetwork.com/terms-of-use/
 - group: start
-  title: ''
+  title: Discover Partner Product Portal
   type: DeveloperPortal
   url: https://partner.discoverglobalnetwork.com/
 - group: start
-  title: ''
+  title: Discover Developer Center
   type: Portal
   url: https://developer.discover.com/home
 - group: docs
-  title: ''
+  title: Discover developer guide
   type: Documentation
   url: https://partner.discoverglobalnetwork.com/going-live-with-discover?tab=developer-guide
 - group: docs
-  title: ''
+  title: Discover API product specifications
   type: APIReference
   url: https://partner.discoverglobalnetwork.com/products
 - group: start
-  title: ''
+  title: Going Live with Discover
   type: GettingStarted
   url: https://partner.discoverglobalnetwork.com/going-live-with-discover
 - group: operate
-  title: ''
+  title: Contact Discover partner support
   type: Support
   url: https://partner.discoverglobalnetwork.com/contact-us
 - group: start
-  title: ''
+  title: Discover Developer Center log in
   type: Login
   url: https://developer.discover.com/user/login
 - group: auth
-  title: ''
+  title: Discover Responsible Disclosure
   type: Security
   url: https://www.discover.com/responsible-disclosure
 - group: auth
@@ -273,6 +285,26 @@ common:
   title: ''
   type: FinOps
   url: finops/discover-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/discover/terms/discover-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/discover-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/discover/privacy/discover-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/discover-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/discover/eligibility/discover-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/discover-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/discover/data-license/discover-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/discover-data-license.yml
 created: '2024-11-15T00:00:00.000Z'
 description: 'Discover Financial Services is a US consumer bank and payments network - credit cards, personal loans, student loans, home equity loans, and online savings and checking accounts - and, through Discover Global Network, one of the four global card acceptance networks, alongside the Diners Club International and PULSE brands. Its developer-facing business is the network side: issuers, acquirers, processors, wallet providers and token requestors integrate through the Discover Partner Product Portal and the invitation-only Discover Developer Center for tokenization, account updating, IIN/BIN lookup, fraud alerts, enhanced decisioning and a set of travel and acceptance tools. Discover''s footer now reads "Discover, a division of Capital One, N.A., Member FDIC".'
 finops:
@@ -295,7 +327,7 @@ overview: 'Discover is listed with 17 APIs on the [APIs.io](https://apis.io/) ne
   The Discover catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Discover''s developer surface includes signup flow, engineering blog, legal docs, FAQ, developer portal, documentation, API reference, and 32 more developer resources.'
+  Discover''s developer surface includes signup flow, engineering blog, legal docs, FAQ, developer portal, documentation, API reference, and 36 more developer resources.'
 plans:
 - name: Discover Plans Pricing
   plan_count: 0
@@ -312,9 +344,20 @@ scopes:
   summary_line: 8 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 43.5
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.36
+      facet: regulatory
+      mean: 19.5
+      score: 41.9
+      weight: 0.15
+    base: 41.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.51
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -322,13 +365,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 60.5
     discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 43.5
+    operational_transparency: 21.4
+  previous_composite: 44.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -337,9 +380,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 42.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -354,7 +397,7 @@ security:
 - kind: domain-security
   name: Discover Domain Security
   slug: discover-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Discover Vulnerability Disclosure
   slug: discover-vulnerability-disclosure

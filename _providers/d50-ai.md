@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://app.d50.ai
@@ -48,6 +60,11 @@ apis:
   slug: d50-ai-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/d50-ai/capabilities/d50-ai-capability-edges.yml
+  title: D50 AI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/d50-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/d50-ai/plans/d50-ai-plans-pricing.yml
   title: ''
@@ -171,12 +188,12 @@ overview: 'D50 AI is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The D50 AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  D50 AI''s developer surface includes authentication, documentation, pricing, getting-started guide, and 14 more developer resources.'
+  D50 AI''s developer surface includes authentication, documentation, pricing, getting-started guide, and 15 more developer resources.'
 plans:
-- name: D50 Ai Plans Pricing
+- name: D50 AI Plans Pricing
   plan_count: 3
   slug: d50-ai-plans-pricing
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -192,21 +209,34 @@ rules:
   slug: d50-ai-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    base: 31.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.77
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 21.4
-    developer_ergonomics: 42.9
-    discoverability: 65.0
+    contract_quality: 23.9
+    developer_ergonomics: 41.9
+    discoverability: 75.0
     operational_transparency: 0.0
+  previous_composite: 30.8
   provenance:
     conformance: derived
     contracts:
@@ -220,20 +250,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: D50 Ai Authentication
+  name: D50 AI Authentication
   slug: d50-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: D50 Ai Domain Security
+  name: D50 AI Domain Security
   slug: d50-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: d50-ai

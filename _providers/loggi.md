@@ -18,33 +18,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 8
+- acting_count: 7
   human_in_the_loop: 0
   name: Loggi Agentic Access
-  operation_count: 11
+  operation_count: 10
   slug: loggi-agentic-access
-  summary_line: 11 operations · 8 acting
+  summary_line: 10 operations · 7 acting
 api_count: 17
 apis:
 - description: Loggi's REST integration platform for freight quotation, shipment creation (sync/async), label generation, package update/cancel, package details, real-time tracking, webhooks, integrator management a
@@ -106,6 +118,11 @@ asyncapis:
   name: Loggi Webhooks
   slug: loggi-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/loggi/capabilities/loggi-capability-edges.yml
+  title: Loggi Business Capability Map
+  type: CapabilityMap
+  url: capabilities/loggi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/loggi/agentic-access/loggi-agentic-access.yml
   title: ''
@@ -243,6 +260,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/loggi-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/loggi/privacy/loggi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/loggi-privacy-policy.yml
 created: '2026-07-17'
 description: 'Loggi is the largest private shipping and last-mile logistics company in Brazil, operating its own delivery network across more than 4,000 municipalities. Loggi publishes a REST developer platform (docs.api.loggi.com) that lets partner platforms and integrators estimate freight prices and delivery times, create single or multiple shipments (synchronously or asynchronously), generate Loggi shipping labels, update or cancel packages, retrieve package details, track packages in real time, and receive delivery status updates via webhooks. Authentication is OAuth2 client-credentials style (client_id/client_secret exchanged for a JWT). Backed by Fifth Wall, GGV Capital and SoftBank Vision Fund. Sector: logistics.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/loggi.png
@@ -305,14 +327,14 @@ modified: '2026-07-20'
 name: Loggi
 nav: Providers
 network: true
-overview: 'Loggi publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Details API, Dropoff Locations API, Integrator Company API, and 8 more. Tagged areas include Company, Logistics, Shipping, Last Mile Delivery, and Freight.
+overview: 'Loggi publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Details API, Dropoff Locations API, Integrator Company API, and 8 more. Tagged areas include Company, Logistics, Shipping, Last Mile Delivery, and Freight.
 
 
   The Loggi catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Loggi''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, and 23 more developer resources.'
-random_paper: 2
+  Loggi''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, and 25 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -333,22 +355,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 48.0
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.78
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.1
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 22.0
     contract_quality: 72.8
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 78.6
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -356,7 +395,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 42.9
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -364,17 +403,17 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 15
+      total: 10
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 25.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -387,7 +426,7 @@ security:
 - kind: domain-security
   name: Loggi Domain Security
   slug: loggi-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: loggi
 tags:
 - Company

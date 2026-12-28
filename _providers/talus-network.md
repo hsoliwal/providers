@@ -13,30 +13,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 4.5
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,7 +69,7 @@ common:
   type: Documentation
   url: https://docs.talus.network
 - group: docs
-  title: ''
+  title: Nexus Core API docs (Move modules)
   type: APIReference
   url: https://docs.talus.network/developer-docs/index/nexus-core-api-docs.md
 - group: start
@@ -79,12 +91,12 @@ common:
   url: packages/talus-network-packages.yml
 - group: build
   href: https://artifacts.apis.io/talus-network/packages/talus-network-packages.yml
-  title: ''
+  title: Nexus SDK (Rust)
   type: SDKs
   url: packages/talus-network-packages.yml
 - group: build
   href: https://artifacts.apis.io/talus-network/cli/talus-network-cli.yml
-  title: ''
+  title: Nexus CLI
   type: CLI
   url: cli/talus-network-cli.yml
 - group: agent
@@ -97,6 +109,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/talus-network-domain-security.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/talus-network/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/talus-network/claude
 created: '2026-07-17'
 description: Talus Network is a decentralized Layer 1 platform for building and running autonomous, verifiable AI agents fully on-chain. Its core product, Nexus, is an agentic workflow engine that lets developers compose agents as directed acyclic graphs (DAGs) of reusable Tools — LLM calls, HTTP requests, storage, exchanges — executed and settled on-chain. Talus is built on Sui Move smart contracts with a Cosmos SDK / CometBFT Protochain node, and ships a developer surface as Rust crates (nexus-sdk, nexus-cli, nexus-toolkit), a Homebrew/AUR CLI, GitBook developer docs, and on-chain Move module API references. Backed by Polychain, Talus positions itself as infrastructure for the autonomous digital economy. There is no traditional REST / OpenAPI HTTP API; the platform is consumed through the SDK, CLI, and Move contracts.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/talus-network.png
@@ -108,11 +128,22 @@ network: true
 overview: 'Talus Network is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Blockchain, AI Agents, Blockchain, and Web3.
 
 
-  Talus Network''s developer surface includes documentation, API reference, getting-started guide, engineering blog, CLI, and 8 more developer resources.'
-random_paper: 8
+  Talus Network''s developer surface includes documentation, API reference, getting-started guide, engineering blog, CLI, and 10 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 15.5
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    base: 18.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.65
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -125,18 +156,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 62.1
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 15.5
+    operational_transparency: 4.8
+  previous_composite: 16.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

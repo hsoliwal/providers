@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://screendoor.dobt.co/api
@@ -220,14 +232,14 @@ modified: '2026-07-18'
 name: Department of Better Technology
 nav: Providers
 network: true
-overview: 'Department of Better Technology publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Files API, Forms API, Labels API, and 5 more. Tagged areas include Company, Forms, Government, GovTech, and Civic Technology.
+overview: 'Department of Better Technology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Files API, Forms API, Labels API, and 5 more. Tagged areas include Company, Forms, Government, GovTech, and Civic Technology.
 
 
   The Department of Better Technology catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Department of Better Technology''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 17 more developer resources.'
-random_paper: 10
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -243,9 +255,26 @@ rules:
   slug: department-of-better-technology-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.25
+      facet: regulatory
+      mean: 13.3
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.42
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -253,13 +282,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 13.2
-    developer_ergonomics: 47.0
+    contract_quality: 14.6
+    developer_ergonomics: 45.9
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 31.1
+    operational_transparency: 28.6
+  previous_composite: 29.4
   provenance:
     conformance: derived
     contracts:
@@ -274,9 +303,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -284,21 +313,24 @@ score:
 screenshot: https://apis.io/screenshots/department-of-better-technology/department-of-better-technology-2026-07-25T211725.png
 security:
 - kind: authentication
-  name: Department Of Better Technology Authentication
+  name: Department of Better Technology Authentication
   slug: department-of-better-technology-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Department Of Better Technology Domain Security
+  name: Department of Better Technology Domain Security
   slug: department-of-better-technology-domain-security
   summary_line: TLSv1.3
 skill_count: 3
 skills:
 - name: Assign and review a submission
   slug: department-of-better-technology-assign-and-review
+  url: https://artifacts.apis.io/department-of-better-technology/skills/department-of-better-technology-assign-and-review.md
 - name: Build a Screendoor form
   slug: department-of-better-technology-build-a-form
+  url: https://artifacts.apis.io/department-of-better-technology/skills/department-of-better-technology-build-a-form.md
 - name: Collect and triage submissions
   slug: department-of-better-technology-collect-and-triage-submissions
+  url: https://artifacts.apis.io/department-of-better-technology/skills/department-of-better-technology-collect-and-triage-submissions.md
 slug: department-of-better-technology
 tags:
 - Company

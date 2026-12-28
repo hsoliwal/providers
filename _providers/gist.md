@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Publisher ingest API for the Gist Content Network. Lets publisher partners push articles to ProRata in real time (`POST /ingest/article`) or in bulk for archival backfill (`POST /ingest/multiple_artic
@@ -89,7 +101,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/gist/capabilities/gist-capability-edges.yml
-  title: ''
+  title: Gist Business Capability Map
   type: CapabilityMap
   url: capabilities/gist-capability-edges.yml
 - group: company
@@ -231,6 +243,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/gist-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/gist/terms/gist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gist/privacy/gist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gist/eligibility/gist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gist-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gist/ai-preferences/gist-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gist-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gist/data-license/gist-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gist-data-license.yml
 created: '2026-07-17'
 description: 'Gist is an AI brand-visibility, answer-engine and content-monetization platform built by ProRata (founded 2024) that helps publishers and advertisers stay visible, measurable and monetizable inside generative AI experiences. It ships three products: Gist GEO (generative engine optimization for consistent organic visibility in AI answers), Gist Ads (paid brand amplification placed directly in AI search surfaces, with native iOS and Android ad SDKs and a publisher ad tag), and Gist Answers (an embeddable, publisher-backed AI answer engine for on-site engagement and monetization). Behind those products sits a real developer surface documented at the Gist Developer Hub: the Prorata API Service (chat, streaming completions, citations, per-source attribution, threads, recommended and related questions, publisher management and document summarization) at api.gist.ai, the Gist Content API for publisher article ingestion, the Gist Content Network crawler and CMS/RSS ingestion paths,
   and the gist-chat-widget web component distributed from cdn.gist.ai. Gist positions itself as turning AI from a black box into a measurable, actionable channel for brands and content owners, with fair attribution and a 50/50 publisher revenue share as the stated basis of the model.'
@@ -258,18 +295,18 @@ modified: '2026-08-12'
 name: Gist
 nav: Providers
 network: true
-overview: 'Gist publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat API, Health API, Publishers API, and 6 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Advertising, and Marketing.
+overview: 'Gist publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Chat API, Health API, Publishers API, and 6 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Advertising, and Marketing.
 
 
   The Gist catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gist''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, sandbox, authentication, and 24 more developer resources.'
+  Gist''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, sandbox, authentication, and 29 more developer resources.'
 plans:
 - name: Gist Plans Pricing
   plan_count: 0
   slug: gist-plans-pricing
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 1
   name: Gist Rate Limits
@@ -289,23 +326,40 @@ rules:
   slug: gist-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.08
+      facet: regulatory
+      mean: 17.9
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.3
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 45.6
-    developer_ergonomics: 73.2
+    contract_quality: 49.6
+    developer_ergonomics: 71.5
     discoverability: 64.3
-    operational_transparency: 23.7
-  previous_composite: 41.1
+    operational_transparency: 23.8
+  previous_composite: 46.3
   provenance:
     conformance: derived
     contracts:
@@ -320,9 +374,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -341,12 +395,16 @@ skill_count: 4
 skills:
 - name: Ask Gist Answers and read the attribution
   slug: gist-ask-and-attribute
+  url: https://artifacts.apis.io/gist/skills/gist-ask-and-attribute.md
 - name: Embed the Gist Answers widget on a publisher site
   slug: gist-embed-answers-widget
+  url: https://artifacts.apis.io/gist/skills/gist-embed-answers-widget.md
 - name: Push publisher content into the Gist Content Network
   slug: gist-ingest-publisher-content
+  url: https://artifacts.apis.io/gist/skills/gist-ingest-publisher-content.md
 - name: Summarize an authorized publisher URL
   slug: gist-summarize-publisher-url
+  url: https://artifacts.apis.io/gist/skills/gist-summarize-publisher-url.md
 slug: gist
 tags:
 - Company

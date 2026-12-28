@@ -16,36 +16,49 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 47.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Adplug Agentic Access
+  name: AdPlug Agentic Access
   operation_count: 35
   slug: adplug-agentic-access
   summary_line: 35 operations · 15 acting
@@ -86,6 +99,11 @@ apis:
   slug: adplug-webhooks-api
 artifact_total: 18
 common:
+- group: agent
+  href: https://artifacts.apis.io/adplug/mcp/adplug-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/adplug-hosted-mcp.yml
 - group: docs
   title: ''
   type: Documentation
@@ -197,13 +215,38 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/adplug/workspace
+- group: commercial
+  href: https://artifacts.apis.io/adplug/terms/adplug-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adplug-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adplug/privacy/adplug-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adplug-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adplug/eligibility/adplug-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adplug-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adplug/ai-preferences/adplug-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adplug-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adplug/data-license/adplug-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adplug-data-license.yml
 created: '2026-10-15'
 description: AdPlug provides AI‑powered Marketing Cloud Platforms (MCP) that integrate with Google Ads, LinkedIn Ads, Microsoft Ads, and Google Search Console. It enables agencies and PPC specialists to audit, safely edit, and automate campaign data across multiple accounts using large language models like Claude and ChatGPT. The platform offers multi‑account management, audit logs, team seats, and a suite of guides and resources for performance optimization.
 finops:
 - has_sources: true
   method: derived
-  name: Adplug Finops
-  primary_unit: seat
+  name: AdPlug Finops
+  primary_unit: subscription
   service_category: ''
   slug: adplug-finops
   template: false
@@ -218,21 +261,21 @@ modified: '2026-10-15'
 name: AdPlug
 nav: Providers
 network: true
-overview: 'AdPlug publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, MCP API, OAuth API, and 4 more. Tagged areas include PPC, AI Integration, Agency Tools, and Search Console.
+overview: 'AdPlug publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Health API, MCP API, OAuth API, and 4 more. Tagged areas include PPC, AI Integration, Agency Tools, and Search Console.
 
 
   The AdPlug catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AdPlug''s developer surface includes documentation, authentication, getting-started guide, pricing, signup flow, and 19 more developer resources.'
+  AdPlug''s developer surface includes documentation, authentication, getting-started guide, pricing, signup flow, and 25 more developer resources.'
 plans:
-- name: Adplug Plans Pricing
+- name: AdPlug Plans Pricing
   plan_count: 4
   slug: adplug-plans-pricing
-- name: Adplug Price Estimates
+- name: AdPlug Price Estimates
   plan_count: 0
   slug: adplug-price-estimates
-random_paper: 13
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -248,23 +291,40 @@ rules:
   slug: adplug-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.81
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 43.5
-    developer_ergonomics: 26.8
-    discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 47.8
+    contract_quality: 45.3
+    developer_ergonomics: 36.6
+    discoverability: 66.7
+    operational_transparency: 4.8
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -273,7 +333,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 6
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -284,31 +344,34 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/adplug/adplug-2026-11-03T120320.png
 security:
 - kind: authentication
-  name: Adplug Authentication
+  name: AdPlug Authentication
   slug: adplug-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Adplug Domain Security
+  name: AdPlug Domain Security
   slug: adplug-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: adplug-manage-paddle-subscription
   slug: adplug-manage-paddle-subscription
+  url: https://artifacts.apis.io/adplug/skills/adplug-manage-paddle-subscription.md
 - name: adplug-oauth-authorization
   slug: adplug-oauth-authorization
+  url: https://artifacts.apis.io/adplug/skills/adplug-oauth-authorization.md
 - name: adplug-oauth-legacy-compat-flow
   slug: adplug-oauth-legacy-compat-flow
+  url: https://artifacts.apis.io/adplug/skills/adplug-oauth-legacy-compat-flow.md
 slug: adplug
 tags:
 - PPC

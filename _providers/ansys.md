@@ -15,30 +15,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 3.8
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'Open-source Python ecosystem for Ansys products. The pyansys metapackage bundles 45+ libraries including PyMAPDL (Mechanical APDL), PyFluent (Fluent CFD), PyAEDT (Electronics Desktop / HFSS / Maxwell '
@@ -81,7 +93,7 @@ common:
   type: ContributionGuide
   url: https://github.com/ansys/.github/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/ansys/pyansys/blob/main/LICENSE
 - group: auth
@@ -165,6 +177,24 @@ common:
   title: ''
   type: TrustCenter
   url: https://www.ansys.com/legal/trust-center
+- group: commercial
+  href: https://artifacts.apis.io/ansys/terms/ansys-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ansys-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/ansys/data-license/ansys-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ansys-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ansys/pyfluent-mcp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ansys/pycfx-mcp
 created: '2026-05-23'
 description: Ansys is a global engineering simulation company (now part of Synopsys) with a deep portfolio spanning structures (Mechanical, LS-DYNA, Motion), fluids (Fluent, CFX, Rocky), electronics (HFSS, Maxwell, SIwave, Icepak), semiconductors (RedHawk, Totem), optics, photonics, materials (Granta), 3D design (Discovery, SpaceClaim), embedded software (SCADE), and systems (optiSLang, Twin Builder). Ansys also runs Ansys Cloud for burst HPC and offers Ansys Apps in the Cloud. The primary public developer surface is PyAnsys — an open-source family of 45+ Python packages on GitHub (ansys/pyansys metapackage) that wrap individual Ansys products as Pythonic interfaces. There is no public web REST API portal; programmatic access is licensed per product and driven through PyAnsys, ACT (Ansys Customization Toolkit), product scripting (MAPDL, Fluent TUI/Scheme), and Ansys Cloud.
 finops:
@@ -184,21 +214,37 @@ network: true
 overview: 'Ansys is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Simulation, Engineering, CAE, CFD, and FEA.
 
 
-  Ansys'' developer surface includes documentation, GitHub presence, engineering blog, YouTube channel, support, pricing, and 22 more developer resources.'
+  Ansys'' developer surface includes documentation, GitHub presence, engineering blog, YouTube channel, support, pricing, and 26 more developer resources.'
 plans:
 - name: Ansys Plans Pricing
   plan_count: 1
   slug: ansys-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: Ansys Rate Limits
   slug: ansys-rate-limits
 score:
   band: emerging
-  composite: 21.7
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    - against: base
+      contribution: 4.61
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 18.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.59
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -206,24 +252,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 26.3
+    developer_ergonomics: 31.9
+    discoverability: 73.2
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 21.7
+  previous_composite: 21.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

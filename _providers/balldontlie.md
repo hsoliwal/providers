@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Balldontlie provides access to stats data from the NBA
@@ -77,10 +89,21 @@ overview: 'balldontlie is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   balldontlie''s developer surface includes engineering blog and 3 more developer resources.'
-random_paper: 10
+random_paper: 2
 score:
   band: minimal
-  composite: 6.0
+  composite: 4.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 6.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.55
   coverage:
     artifact_dirs: 7
     catalog_earned: 22.0
@@ -93,10 +116,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 50.0
+    developer_ergonomics: 11.6
+    discoverability: 43.3
     operational_transparency: 0.0
-  previous_composite: 6.0
+  previous_composite: 4.6
   provenance:
     mcp: first-party
   regulatory:
@@ -104,9 +127,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -115,7 +138,7 @@ score:
 screenshot: https://apis.io/screenshots/balldontlie/balldontlie-2026-08-07T162247.png
 security:
 - kind: domain-security
-  name: Balldontlie Domain Security
+  name: balldontlie Domain Security
   slug: balldontlie-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: balldontlie

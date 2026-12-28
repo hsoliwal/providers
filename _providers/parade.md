@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -117,7 +129,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/parade/capabilities/parade-capability-edges.yml
-  title: ''
+  title: Parade Business Capability Map
   type: CapabilityMap
   url: capabilities/parade-capability-edges.yml
 - group: company
@@ -222,6 +234,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/parade-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/parade/terms/parade-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parade-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/parade/privacy/parade-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parade-privacy-policy.yml
 created: '2026-07-17'
 description: Parade is an AI-powered capacity-management and carrier-access platform for freight brokers. It layers on top of a broker's existing Transportation Management System (TMS) and load boards to surface truck availability, syndicate loads to third-party loadboards and carriers, and digitally transact quotes and bookings. Parade's syndication APIs let integration partners search available loads, submit carrier quotes, book loads (Book Now), post available trucks, check carrier onboarding status, and receive digital-conversion and carrier-sync webhooks. Its CoDriver AI agent handles inbound carrier calls and emails. Parade is backed by Menlo Ventures and serves freight brokerages that have collectively transacted tens of billions of dollars in freight.
 image: https://www.parade.ai/favicon.png
@@ -230,13 +252,13 @@ modified: '2026-07-20'
 name: Parade
 nav: Providers
 network: true
-overview: 'Parade publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Available Trucks API, Bookings API, Carrier Onboarding Status API, and 5 more. Tagged areas include Company, Freight, Logistics, Trucking, and Supply Chain.
+overview: 'Parade publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Available Trucks API, Bookings API, Carrier Onboarding Status API, and 5 more. Tagged areas include Company, Freight, Logistics, Trucking, and Supply Chain.
 
 
   The Parade catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Parade''s developer surface includes documentation, API reference, engineering blog, signup flow, authentication, sandbox, and 17 more developer resources.'
+  Parade''s developer surface includes documentation, API reference, engineering blog, signup flow, authentication, sandbox, and 19 more developer resources.'
 random_paper: 21
 rules:
 - authorship: generated
@@ -252,10 +274,27 @@ rules:
     warn: 5
   slug: parade-rules
 score:
-  band: developing
-  composite: 40.1
+  band: thin
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.54
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -263,13 +302,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 48.8
-    developer_ergonomics: 47.0
+    contract_quality: 50.6
+    developer_ergonomics: 45.9
     discoverability: 78.6
-    operational_transparency: 7.9
-  previous_composite: 40.1
+    operational_transparency: 7.1
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -285,13 +324,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/parade/parade-2026-08-07T191355.png
 security:
 - kind: authentication
@@ -306,8 +345,10 @@ skill_count: 2
 skills:
 - name: Post available capacity and check carrier onboarding
   slug: parade-post-truck-and-check-carrier
+  url: https://artifacts.apis.io/parade/skills/parade-post-truck-and-check-carrier.md
 - name: Quote and book a freight load
   slug: parade-quote-and-book-load
+  url: https://artifacts.apis.io/parade/skills/parade-quote-and-book-load.md
 slug: parade
 tags:
 - Company

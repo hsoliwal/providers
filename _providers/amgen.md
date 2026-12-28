@@ -19,32 +19,44 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Amgen discovers, develops, manufactures, and delivers innovative biologic medicines for patients with serious illnesses. The company does not currently publish a public developer API.
   name: Amgen Website
   slug: website
-artifact_total: 19
+artifact_total: 22
 common:
 - group: commercial
   href: https://artifacts.apis.io/amgen/plans/amgen-plans-pricing.yml
@@ -112,6 +124,35 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/amgen
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.amgen.com/partners
+- group: commercial
+  href: https://artifacts.apis.io/amgen/terms/amgen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amgen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amgen/privacy/amgen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amgen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amgen/eligibility/amgen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amgen-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amgen/ai-preferences/amgen-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amgen-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amgen/data-license/amgen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amgen-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: 'Amgen manufactures biologic medicines, not software: its full 2,773-URL corporate sitemap contains no developer, API or documentation section, /developers and /openapi.json both 404, the whole /.well-known/ directory is 403 at the edge, and api.amgen.com resolves only to a shared Salesforce Commerce Cloud host serving an unrelated tenant.'
@@ -156,15 +197,22 @@ finops:
   slug: amgen-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amgen.png
+integrations:
+- description: Patient support program providing financial assistance, insurance navigation, and access services for Amgen medicines.
+  name: Amgen SupportPlus
+- description: Global clinical research network conducting Phase I through Phase III trials across therapeutic areas with AI-optimized trial design.
+  name: Clinical Trials Network
+- description: Portfolio of biosimilar medicines offered through partnerships with healthcare systems globally to improve treatment access.
+  name: Amgen Biosimilars
 layout: provider
 modified: '2026-09-02'
 name: Amgen
 nav: Providers
 network: true
-overview: 'Amgen is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Biotechnology, Biopharmaceutical, Oncology, inflammation, and Cardiovascular.
+overview: 'Amgen is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Biotechnology, Biopharmaceutical, Oncology, Inflammation, and Cardiovascular.
 
 
-  Amgen''s developer surface includes engineering blog, support, YouTube channel, and 12 more developer resources.'
+  Amgen''s developer surface includes engineering blog, support, YouTube channel, and 18 more developer resources.'
 plans:
 - name: Amgen Plans Pricing
   plan_count: 0
@@ -185,16 +233,27 @@ press:
 - date: ''
   title: 'On the Global Stage: Amgen''s Top Voices Drive ...'
   url: https://www.amgen.com/stories/2025/05/on-the-global-stage-amgens-top-voices-drive-conversations-on-ai-and-innovation
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Amgen Rate Limits
   slug: amgen-rate-limits
 score:
   band: emerging
-  composite: 11.5
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 12.1
+      score: 7.8
+      weight: 0.15
+    base: 14.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.47
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -202,21 +261,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 11.5
+    operational_transparency: 4.8
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -233,7 +293,7 @@ tags:
 - Biotechnology
 - Biopharmaceutical
 - Oncology
-- inflammation
+- Inflammation
 - Cardiovascular
 - Rare Disease
 - Biosimilars

@@ -13,40 +13,52 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 1
+- acting_count: 6
   human_in_the_loop: 0
-  name: Linkup So Agentic Access
-  operation_count: 5
+  name: Linkup Agentic Access
+  operation_count: 14
   slug: linkup-so-agentic-access
-  summary_line: 5 operations · 1 acting
+  summary_line: 14 operations · 6 acting
 api_count: 2
 apis:
 - baseURL: https://api.linkup.so/v1
@@ -107,6 +119,11 @@ collections:
   name: Linkup API
   slug: open-linkup-so
 common:
+- group: other
+  href: https://artifacts.apis.io/linkup-so/capabilities/linkup-so-capability-edges.yml
+  title: Linkup Business Capability Map
+  type: CapabilityMap
+  url: capabilities/linkup-so-capability-edges.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -166,12 +183,33 @@ common:
   title: ''
   type: FinOps
   url: finops/linkup-so-finops.yml
+- group: other
+  href: https://artifacts.apis.io/linkup-so/compliance/linkup-so-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/linkup-so-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/linkupplatform/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/linkupplatform/linkup-for-agents
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/linkupplatform/linkup-hermes-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/linkupplatform/linkup-cursor-plugin
 created: '2026-06-20'
 description: Linkup is a production-grade web search and answer API for AI agents and LLMs. Its /search endpoint grounds model responses in real-time web context, returning ranked results, sourced answers with citations, or structured output, plus /fetch for clean LLM-ready markdown, an async /research endpoint, and a credits balance endpoint - all authenticated with a Bearer API key.
 finops:
 - has_sources: true
   method: generated
-  name: Linkup So Finops
+  name: Linkup Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: linkup-so-finops
@@ -182,21 +220,21 @@ modified: '2026-06-20'
 name: Linkup
 nav: Providers
 network: true
-overview: 'Linkup publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Credits API, Fetch API, Research API, and 5 more. Tagged areas include Artificial Intelligence, LLM, Web Search, Grounding, and RAG.
+overview: 'Linkup publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Credits API, Fetch API, Research API, and 5 more. Tagged areas include Artificial Intelligence, LLM, Web Search, Grounding, and RAG.
 
 
   The Linkup catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Linkup''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
+  Linkup''s developer surface includes pricing, authentication, documentation, engineering blog, and 15 more developer resources.'
 plans:
-- name: Linkup So Plans Pricing
+- name: Linkup Plans Pricing
   plan_count: 4
   slug: linkup-so-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Linkup So Rate Limits
+  name: Linkup Rate Limits
   slug: linkup-so-rate-limits
 rules:
 - authorship: generated
@@ -212,39 +250,62 @@ rules:
     warn: 3
   slug: linkup-so-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.68
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: -0.2
   facets:
     access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 51.7
-    developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 39.7
+    contract_quality: 58.5
+    developer_ergonomics: 36.5
+    discoverability: 73.2
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 13
+      total: 8
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -252,15 +313,15 @@ score:
 screenshot: https://apis.io/screenshots/linkup-so/linkup-so-2026-06-20T184547.png
 security:
 - kind: authentication
-  name: Linkup So Authentication
+  name: Linkup Authentication
   slug: linkup-so-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Linkup So Domain Security
+  name: Linkup Domain Security
   slug: linkup-so-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Linkup So Trust Center
+  name: Linkup Trust Center
   slug: linkup-so-trust-center
   summary_line: SOC 2
 slug: linkup-so

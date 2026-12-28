@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: gRPC service that classifies UI element screenshots into semantic labels. A single RPC, ClassifyElements, takes a map of element id to PNG bytes plus a label hint, a confidence threshold and a weaker-
@@ -73,7 +85,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/test-ai/capabilities/test-ai-capability-edges.yml
-  title: ''
+  title: test.ai Business Capability Map
   type: CapabilityMap
   url: capabilities/test-ai-capability-edges.yml
 - group: other
@@ -82,7 +94,7 @@ common:
   type: Overlay
   url: overlays/test-ai-opentestdata-overlay.yaml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/testdotai/opentestdata-api/blob/master/LICENSE
 - group: build
@@ -150,7 +162,7 @@ modified: '2026-08-30'
 name: test.ai
 nav: Providers
 network: true
-overview: 'test.ai publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Ping API, Search API, and 3 more. Tagged areas include Company, Testing, Test Automation, Quality Assurance, and Artificial Intelligence.
+overview: 'test.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Data API, Ping API, Search API, and 3 more. Tagged areas include Company, Testing, Test Automation, Quality Assurance, and Artificial Intelligence.
 
 
   The test.ai catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -158,13 +170,13 @@ overview: 'test.ai publishes 6 API contracts indexed on the [APIs.io](https://ap
 
   test.ai''s developer surface includes documentation, getting-started guide, and 13 more developer resources.'
 plans:
-- name: Test Ai Plans Pricing
+- name: test.ai Plans Pricing
   plan_count: 0
   slug: test-ai-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Test Ai Rate Limits
+  name: test.ai Rate Limits
   slug: test-ai-rate-limits
 rules:
 - authorship: generated
@@ -183,7 +195,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -212,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -222,11 +234,11 @@ score:
 screenshot: https://apis.io/screenshots/test-ai/test-ai-2026-09-02T163223.png
 security:
 - kind: authentication
-  name: Test Ai Authentication
+  name: test.ai Authentication
   slug: test-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Test Ai Domain Security
+  name: test.ai Domain Security
   slug: test-ai-domain-security
   summary_line: HSTS
 slug: test-ai

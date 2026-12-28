@@ -15,58 +15,125 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Paychex Developer Agentic Access
+  name: Paychex Agentic Access
   operation_count: 5
   slug: paychex-developer-agentic-access
   summary_line: 5 operations · 1 acting
-api_count: 3
+api_count: 4
 apis:
 - baseURL: https://api.paychex.com
   baseurl_source: declared
   description: Companies available to the registered application.
   name: Paychex Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List payroll-bearing companies
+    question: Which companies does my app have access to for Workers and Time calls?
+  - id: getCompany
+    intent: Get a payroll company
+    question: How do I look up one company's configuration by its ID?
+  phrasing_ops: 2
   slug: paychex-developer-companies-api
 - baseURL: https://api.paychex.com
   baseurl_source: declared
   description: Time entry, punch, and time-worked submissions.
   name: Paychex Time Entries API
+  phrasing_intents:
+  - id: createTimeEntries
+    intent: Submit time entries for a company
+    question: How do I send worked hours and earnings categories for employees into Paychex Payroll?
+  phrasing_ops: 1
   slug: paychex-developer-time-entries-api
 - baseURL: https://api.paychex.com
   baseurl_source: declared
   description: Employees and contractors for a Paychex Flex company.
   name: Paychex Workers API
+  phrasing_intents:
+  - id: listCompanyWorkers
+    intent: List employees and contractors
+    question: Who are the employees and contractors in my company?
+  - id: getCompanyWorker
+    intent: Get one employee or contractor
+    question: What are the details of a specific worker?
+  phrasing_ops: 2
   slug: paychex-developer-workers-api
-artifact_total: 48
+- baseURL: https://api.paychex.com
+  baseurl_source: declared
+  description: The Authentication API from Paychex, for authentication.
+  name: Paychex Authentication API
+  slug: paychex-developer-authentication-api
+- baseURL: https://api.paychex.com
+  baseurl_source: declared
+  description: The Company API from Paychex, for company.
+  name: Paychex Company API
+  slug: paychex-developer-company-api
+- baseURL: https://api.paychex.com
+  baseurl_source: declared
+  description: The Management API from Paychex, for management.
+  name: Paychex Management API
+  slug: paychex-developer-management-api
+- baseURL: https://api.paychex.com
+  baseurl_source: declared
+  description: The Payroll API from Paychex, for payroll.
+  name: Paychex Payroll API
+  slug: paychex-developer-payroll-api
+- baseURL: https://api.paychex.com
+  baseurl_source: declared
+  description: The Webhooks API from Paychex, for webhooks.
+  name: Paychex Webhooks API
+  slug: paychex-developer-webhooks-api
+- baseURL: https://api.paychex.com
+  baseurl_source: declared
+  description: The Worker API from Paychex, for worker.
+  name: Paychex Worker API
+  slug: paychex-developer-worker-api
+artifact_total: 59
+asyncapis:
+- description: ''
+  name: Paychex Developer Webhooks
+  slug: paychex-developer-webhooks
 collections:
 - collection_type: open
   name: Paychex Payroll Companies API
@@ -87,13 +154,107 @@ collections:
   name: Paychex Workers API
   slug: open-paychex-workers
 common:
+- group: agent
+  href: https://artifacts.apis.io/paychex-developer/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/paychex-developer/asyncapi/paychex-developer-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/paychex-developer-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/paychex-developer/conventions/paychex-developer-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/paychex-developer-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/paychex-developer/rules/paychex-developer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paychex-developer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paychex-developer/rules/paychex-developer-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paychex-developer-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paychex-developer/data-model/paychex-developer-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/paychex-developer-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/paychex-developer/errors/paychex-developer-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/paychex-developer-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/paychex-developer/conformance/paychex-developer-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/paychex-developer-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/paychex-developer/overlays/paychex-developer-companies-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/paychex-developer-companies-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/paychex-developer/llms/paychex-developer-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/paychex-developer-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/paychex-developer/well-known/paychex-developer-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/paychex-developer-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/paychex-developer/hosts/paychex-developer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/paychex-developer-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/paychex-developer/integrations/paychex-developer-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/paychex-developer-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/paychex-developer/vendors/paychex-developer-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/paychex-developer-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.paychex.com/corporate/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.paychex.com/esc_itsupport
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.paychex.com/corporate/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.paychex.com/corporate/security/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.paychex.com/partnerships/financial-advisors/plans
+- group: start
+  title: ''
+  type: Login
+  url: https://www.paychex.com/login
 - group: build
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/paychex/overview
 - group: other
   href: https://artifacts.apis.io/paychex-developer/capabilities/paychex-developer-capability-edges.yml
-  title: ''
+  title: Paychex Business Capability Map
   type: CapabilityMap
   url: capabilities/paychex-developer-capability-edges.yml
 - group: company
@@ -115,11 +276,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/paychex-developer-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/paychex-developer/scopes/paychex-developer-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/paychex-developer-scopes.yml
 - group: start
   title: ''
   type: Portal
@@ -152,10 +308,6 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/Paychex
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/user/PaychexInc
 - group: company
   title: ''
   type: Blog
@@ -227,6 +379,14 @@ common:
   title: Paychex Spectral Rules
   type: SpectralRules
   url: rules/paychex-developer-rules.yml
+coverage:
+  checked: '2026-12-10'
+  detail: OpenAPI spec fetched does not identify Paychex, so ownership cannot be verified.
+  evidence:
+  - status: 200
+    url: https://developer.paychex.com/sites/default/files/apidocument/openapi-merge-develop.213-public.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: 'Paychex, Inc. (NASDAQ: PAYX) is a Rochester, New York-based provider of integrated payroll, human resources, retirement, insurance, and benefits outsourcing services for small- and medium-sized businesses, with developer APIs exposed through the Paychex Flex platform.'
 examples:
@@ -264,11 +424,12 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Paychex Developer Finops
+  name: Paychex Finops
   primary_unit: ''
   service_category: Human Capital Management
   slug: paychex-developer-finops
   template: false
+image: https://www.paychex.com/sites/default/files/image/2022-10/paychex-logo.png
 integrations:
 - description: Native integration with Paychex Flex — the cloud HR, payroll, time, and benefits platform that the developer APIs sit on top of.
   name: Paychex Flex
@@ -315,21 +476,21 @@ modified: '2026-05-25'
 name: Paychex
 nav: Providers
 network: true
-overview: 'Paychex publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Companies API, Time Entries API, and Workers API. Tagged areas include Benefits, HCM, Human Resources, Paychex Flex, and Payroll.
+overview: 'Paychex publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Companies API, Time Entries API, Workers API, and 6 more. Tagged areas include Benefits, HCM, Human Resources, Paychex Flex, and Payroll.
 
 
-  The Paychex catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Paychex catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Paychex''s developer surface includes authentication, developer portal, documentation, getting-started guide, YouTube channel, engineering blog, and 25 more developer resources.'
+  Paychex''s developer surface includes support, pricing, authentication, developer portal, documentation, getting-started guide, engineering blog, and 42 more developer resources.'
 plans:
-- name: Paychex Developer Plans Pricing
+- name: Paychex Plans Pricing
   plan_count: 2
   slug: paychex-developer-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 4
-  name: Paychex Developer Rate Limits
+  name: Paychex Rate Limits
   slug: paychex-developer-rate-limits
 rules:
 - authorship: generated
@@ -356,28 +517,45 @@ rules:
     warn: 5
   slug: paychex-developer-rules
 scopes:
-- name: Paychex Developer Scopes
+- name: Paychex Scopes
   scope_count: 0
   slug: paychex-developer-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 18.8
+      score: 34.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.08
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.0
+    artifact_dirs: 35
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.0
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 27.3
-    contract_quality: 62.4
-    developer_ergonomics: 46.4
-    discoverability: 68.8
-    operational_transparency: 10.5
+    access_clarity: 40.4
+    contract_governance: 31.8
+    contract_quality: 69.7
+    developer_ergonomics: 51.7
+    discoverability: 80.4
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -385,22 +563,25 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.9
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -408,13 +589,27 @@ score:
 screenshot: https://apis.io/screenshots/paychex-developer/paychex-developer-2026-06-20T191450.png
 security:
 - kind: authentication
-  name: Paychex Developer Authentication
+  name: Paychex Authentication
   slug: paychex-developer-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Paychex Developer Domain Security
+  name: Paychex Domain Security
   slug: paychex-developer-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: paychex-developer-create-and-retrieve-company-custom-field
+  slug: paychex-developer-create-and-retrieve-company-custom-field
+  url: https://artifacts.apis.io/paychex-developer/skills/paychex-developer-create-and-retrieve-company-custom-field.md
+- name: paychex-developer-create-worker-check
+  slug: paychex-developer-create-worker-check
+  url: https://artifacts.apis.io/paychex-developer/skills/paychex-developer-create-worker-check.md
+- name: paychex-developer-create-worker-communication
+  slug: paychex-developer-create-worker-communication
+  url: https://artifacts.apis.io/paychex-developer/skills/paychex-developer-create-worker-communication.md
+- name: paychex-developer-management-client-access
+  slug: paychex-developer-management-client-access
+  url: https://artifacts.apis.io/paychex-developer/skills/paychex-developer-management-client-access.md
 slug: paychex-developer
 tags:
 - Benefits

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -73,7 +85,18 @@ overview: ChampionX is profiled on the [APIs.io](https://apis.io/) network. Tagg
 random_paper: 7
 score:
   band: minimal
-  composite: 4.8
+  composite: 5.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.14
+      facet: regulatory
+      mean: 13.2
+      score: 14.1
+      weight: 0.15
+    base: 5.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.3
   coverage:
     artifact_dirs: 3
     catalog_earned: 22.0
@@ -88,16 +111,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 39.3
-    operational_transparency: 10.5
-  previous_composite: 4.8
+    operational_transparency: 9.5
+  previous_composite: 5.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -106,11 +130,11 @@ score:
 screenshot: https://apis.io/screenshots/championx/championx-2026-06-20T174207.png
 security:
 - kind: domain-security
-  name: Championx Domain Security
+  name: ChampionX Domain Security
   slug: championx-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Championx Vulnerability Disclosure
+  name: ChampionX Vulnerability Disclosure
   slug: championx-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: championx

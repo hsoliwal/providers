@@ -5,37 +5,50 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://venueauthority.com
@@ -68,8 +81,13 @@ apis:
   description: The Resolve API from Venue Authority — 1 operation(s) for resolve.
   name: Venue Authority Resolve API
   slug: venueauthority-resolve-api
-artifact_total: 8
+artifact_total: 9
 common:
+- group: auth
+  href: https://artifacts.apis.io/venueauthority/security/venueauthority-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/venueauthority-domain-security.yml
 - group: other
   title: ''
   type: APIsJSON
@@ -151,14 +169,14 @@ modified: '2026-08-21'
 name: Venue Authority
 nav: Providers
 network: true
-overview: 'Venue Authority publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Exports API, Coverage API, Webhooks API, and 3 more. Tagged areas include Food Service, facility verification, Merchant Onboarding, regulator records, and Monitoring.
+overview: 'Venue Authority publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Audit Exports API, Coverage API, Webhooks API, and 3 more. Tagged areas include Food Service, facility verification, Merchant Onboarding, regulator records, and Monitoring.
 
 
   The Venue Authority catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Venue Authority''s developer surface includes support and 16 more developer resources.'
-random_paper: 12
+  Venue Authority''s developer surface includes support and 17 more developer resources.'
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -174,23 +192,40 @@ rules:
   slug: venueauthority-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 19.5
+      score: 18.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.2
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 33.5
     catalog_earned_first_party: 0.0
     catalog_gap: 81.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 52.8
-    developer_ergonomics: 66.7
+    contract_quality: 54.8
+    developer_ergonomics: 65.1
     discoverability: 58.3
-    operational_transparency: 28.9
-  previous_composite: 42.3
+    operational_transparency: 26.2
+  previous_composite: 42.2
   provenance:
     contracts:
       callable: 100.0
@@ -202,14 +237,19 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/venueauthority/venueauthority-2026-09-02T165648.png
+security:
+- kind: domain-security
+  name: Venue Authority Domain Security
+  slug: venueauthority-domain-security
+  summary_line: TLSv1.3
 slug: venueauthority
 tags:
 - Food Service

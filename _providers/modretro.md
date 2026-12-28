@@ -13,33 +13,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: ModRetro's agent-facing commerce API. A remote Model Context Protocol server implementing the Universal Commerce Protocol shopping service (versions 2026-04-08 and 2026-01-23), exposing 13 tools acros
@@ -180,6 +192,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://modretro.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/modretro/terms/modretro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/modretro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/modretro/privacy/modretro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modretro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/modretro/eligibility/modretro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/modretro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/modretro/ai-preferences/modretro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/modretro-ai-preferences.yml
 created: '2026-08-26'
 description: 'ModRetro Inc. designs and sells modern recreations of classic game consoles — the Chromatic, an FPGA-based Game Boy-compatible handheld, and the M64, a Nintendo 64-style console — along with physical cartridges, controllers and accessories. It is a consumer hardware company, not a software vendor, and it publishes no developer portal, no OpenAPI and no SDKs. It does, however, run a live agent-facing commerce API: its Shopify storefront at modretro.com serves a Universal Commerce Protocol (UCP 2026-04-08) merchant profile at /.well-known/ucp and a remote Model Context Protocol server at /api/ucp/mcp exposing 13 catalog, cart, checkout and order tools, advertised from its own robots.txt, /agents.md and /llms.txt, with idempotency required on checkout completion and an explicit human-approval rule on payment. Separately, ModRetro publishes the Chromatic''s FPGA and MCU design files on GitHub under GPL-3.0 with a dated firmware changelog.'
 image: https://modretro.com/cdn/shop/files/MR_SocialShare_ModRetro.png?v=1780328409&width=1200
@@ -195,26 +227,37 @@ network: true
 overview: 'ModRetro is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Electronics, Gaming, Retro Gaming, and Hardware.
 
 
-  ModRetro''s developer surface includes documentation, authentication, changelog, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  ModRetro''s developer surface includes documentation, authentication, changelog, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Modretro Plans Pricing
+- name: ModRetro Plans Pricing
   plan_count: 0
   slug: modretro-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 2
-  name: Modretro Rate Limits
+  name: ModRetro Rate Limits
   slug: modretro-rate-limits
 scopes:
-- name: Modretro Scopes
+- name: ModRetro Scopes
   scope_count: 4
   slug: modretro-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 32.7
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 15.1
+      score: 31.3
+      weight: 0.15
+    base: 30.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.79
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -222,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 30.4
+    developer_ergonomics: 29.7
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 32.7
+    operational_transparency: 38.1
+  previous_composite: 32.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -238,9 +281,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -249,21 +292,24 @@ score:
 screenshot: https://apis.io/screenshots/modretro/modretro-2026-09-02T150613.png
 security:
 - kind: authentication
-  name: Modretro Authentication
+  name: ModRetro Authentication
   slug: modretro-authentication
   summary_line: openIdConnect/oauth2/http · 3 schemes
 - kind: domain-security
-  name: Modretro Domain Security
+  name: ModRetro Domain Security
   slug: modretro-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Buy a ModRetro console on a buyer's behalf
   slug: modretro-buy-a-console
+  url: https://artifacts.apis.io/modretro/skills/modretro-buy-a-console.md
 - name: Look up ModRetro products, prices and availability
   slug: modretro-catalog-lookup
+  url: https://artifacts.apis.io/modretro/skills/modretro-catalog-lookup.md
 - name: Check a ModRetro order and explain what can still be changed
   slug: modretro-order-status
+  url: https://artifacts.apis.io/modretro/skills/modretro-order-status.md
 slug: modretro
 tags:
 - Company

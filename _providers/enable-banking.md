@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -55,23 +67,73 @@ apis:
   baseurl_source: declared
   description: The Accounts data API from Enable Banking — 4 operation(s) for accounts data.
   name: Enable Banking Accounts data API
+  phrasing_intents:
+  - id: get_account_accounts__account_id__details_get
+    intent: Get a bank account's details
+    question: What are the details of a specific bank account?
+  - id: get_account_balances_accounts__account_id__balances_get
+    intent: Get a bank account's balances
+    question: What is the current balance of a bank account?
+  - id: get_account_transactions_accounts__account_id__transactions_get
+    intent: Get a bank account's transactions
+    question: What transactions have been made on a bank account?
+  - id: get_transaction_accounts__account_id__transactions__transaction_id__get
+    intent: Get a bank transaction's details
+    question: What are the details of a specific bank transaction?
+  phrasing_ops: 4
   slug: enable-banking-accounts-data-api
 - baseURL: https://api.enablebanking.com
   baseurl_source: declared
   description: The Misc API from Enable Banking — 2 operation(s) for misc.
   name: Enable Banking Misc API
+  phrasing_intents:
+  - id: get_aspsps_aspsps_get
+    intent: List ASPSPs for payments
+    question: Which ASPSPs support a given country and payment type?
+  - id: get_application_application_get
+    intent: Get the application behind a JWT key
+    question: Which application is my JWT key ID associated with?
+  phrasing_ops: 2
   slug: enable-banking-misc-api
 - baseURL: https://api.enablebanking.com
   baseurl_source: declared
   description: The Payments API from Enable Banking — 3 operation(s) for payments.
   name: Enable Banking Payments API
+  phrasing_intents:
+  - id: create_payment_payments_post
+    intent: Create a payment
+    question: How do I send a payment through a bank account?
+  - id: get_payment_payments__payment_id__get
+    intent: Check a payment's status
+    question: Has my payment been completed yet?
+  - id: delete_payment_payments__payment_id__delete
+    intent: Delete a finished or failed payment
+    question: Can I remove a payment that failed or finished?
+  - id: get_payment_transaction_payments__payment_id__transactions__transaction_id__get
+    intent: Get one transaction in a payment
+    question: What are the details of a single transaction inside a bulk payment?
+  phrasing_ops: 4
   slug: enable-banking-payments-api
 - baseURL: https://api.enablebanking.com
   baseurl_source: declared
   description: The User sessions API from Enable Banking — 3 operation(s) for user sessions.
   name: Enable Banking User sessions API
+  phrasing_intents:
+  - id: initialize_session_auth_post
+    intent: Start a user authorization session
+    question: How do I start a PSU's authorization session for a bank?
+  - id: authorize_session_sessions_post
+    intent: Complete a user authorization session
+    question: How do I finish a PSU's authorization once they return from the bank?
+  - id: get_session_sessions__session_id__get
+    intent: Get a user session's data
+    question: What data is stored for a user session I started?
+  - id: delete_session_sessions__session_id__delete
+    intent: Delete a user session
+    question: How do I close a PSU's bank consent after authorization?
+  phrasing_ops: 4
   slug: enable-banking-user-sessions-api
-artifact_total: 29
+artifact_total: 31
 collections:
 - collection_type: postman
   name: API reference Accounts data API
@@ -101,13 +163,75 @@ collections:
   name: API reference Accounts data User sessions API
   slug: open-enable-banking-user-sessions-api
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://enablebanking.com/sign-in/
+- group: design
+  href: https://artifacts.apis.io/enable-banking/rules/enable-banking-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/enable-banking-rules.yml
+- group: design
+  href: https://artifacts.apis.io/enable-banking/rules/enable-banking-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/enable-banking-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/enable-banking/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/enable-banking/data-model/enable-banking-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/enable-banking-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/enable-banking/errors/enable-banking-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/enable-banking-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/enable-banking/conformance/enable-banking-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/enable-banking-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/enable-banking/overlays/enable-banking-accounts-data-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/enable-banking-accounts-data-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/enable-banking/hosts/enable-banking-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/enable-banking-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/enable-banking/integrations/enable-banking-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/enable-banking-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/enable-banking/vendors/enable-banking-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/enable-banking-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://enablebanking.com/privacy-policy
 - group: company
   title: ''
   type: Website
   url: https://www.enablebanking.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://enablebanking.com/terms/
 - group: other
   href: https://artifacts.apis.io/enable-banking/capabilities/enable-banking-capability-edges.yml
-  title: ''
+  title: Enable Banking Business Capability Map
   type: CapabilityMap
   url: capabilities/enable-banking-capability-edges.yml
 - group: build
@@ -166,11 +290,11 @@ common:
   type: ContactForm
   url: https://enablebanking.com/contact/
 - group: start
-  title: ''
+  title: Control Panel
   type: Console
   url: https://enablebanking.com/cp/
 - group: start
-  title: ''
+  title: Tilisy Demo
   type: Demo
   url: https://tilisy.com
 - group: build
@@ -212,6 +336,14 @@ common:
   title: ''
   type: FinOps
   url: finops/enable-banking-finops.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Provider docs are public but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec was found on the documented API host.
+  evidence:
+  - status: 200
+    url: https://enablebanking.com/docs/api/reference/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: Enable Banking is a Finland-based Open Banking connectivity engine and licensed PSD2 Account Information Service Provider (AISP) regulated by the Finnish Financial Supervisory Authority (FIN-FSA). Headquartered in Espoo, Enable Banking provides a single harmonized API across 2,700+ banks (ASPSPs) in 30 European countries, exposing Account Information Services (AIS) and Payment Initiation Services (PIS), TPP Infrastructure-as-a-Service for licensed Third Party Providers, and an eIDAS-backed JWT authentication model. The platform processes 25M+ API requests monthly across the EEA and maintains 1,000+ ASPSP integrations, serving accounting and ERP platforms, credit risk and KYC providers, wealth managers, and payment service providers including Qred Bank, Fimento, CapitalBox, and iDenfy. Enable Banking is GDPR and DORA compliant with an active PSD3 / FIDA roadmap.
 examples:
@@ -257,18 +389,18 @@ modified: '2026-05-25'
 name: Enable Banking
 nav: Providers
 network: true
-overview: 'Enable Banking publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts data API, Misc API, Payments API, and 1 more. Tagged areas include Open Banking, PSD2, AISP, PISP, and Banking.
+overview: 'Enable Banking publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Accounts data API, Misc API, Payments API, and 1 more. Tagged areas include Open Banking, PSD2, AISP, PISP, and Banking.
 
 
   The Enable Banking catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Enable Banking''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, pricing, and 19 more developer resources.'
+  Enable Banking''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, pricing, and 32 more developer resources.'
 plans:
 - name: Enable Banking Plans Pricing
   plan_count: 3
   slug: enable-banking-plans-pricing
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Enable Banking Rate Limits
@@ -299,9 +431,26 @@ rules:
   slug: enable-banking-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 20.4
+      score: 15.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.09
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 36
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
@@ -309,12 +458,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 27.3
-    contract_quality: 65.7
-    developer_ergonomics: 61.9
+    access_clarity: 34.0
+    contract_governance: 31.8
+    contract_quality: 75.6
+    developer_ergonomics: 64.5
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -323,22 +472,25 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 39.9
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -352,7 +504,15 @@ security:
 - kind: domain-security
   name: Enable Banking Domain Security
   slug: enable-banking-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: enable-banking-payments-create-and-retrieve
+  slug: enable-banking-payments-create-and-retrieve
+  url: https://artifacts.apis.io/enable-banking/skills/enable-banking-payments-create-and-retrieve.md
+- name: enable-banking-user-sessions-flow
+  slug: enable-banking-user-sessions-flow
+  url: https://artifacts.apis.io/enable-banking/skills/enable-banking-user-sessions-flow.md
 slug: enable-banking
 tags:
 - Open Banking

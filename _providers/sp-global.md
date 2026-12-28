@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -20,34 +20,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.1
-  scored_at: '2026-11-06'
+  score: 64.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Sp Global Agentic Access
+  name: S&P Global Agentic Access
   operation_count: 79
   slug: sp-global-agentic-access
   summary_line: 79 operations · 13 acting
@@ -182,7 +194,7 @@ apis:
   slug: marketplace-catalog
 - baseURL: https://kfinance.kensho.com
   baseurl_source: declared
-  description: The Funding Rounds API from S&P Global — 2 operation(s) for funding rounds.
+  description: The Funding Rounds API from S&P Global, for funding rounds.
   name: S&P Global Funding Rounds API
   phrasing_intents:
   - id: fundingrounds_investor_retrieve
@@ -193,7 +205,7 @@ apis:
     question: What funding rounds has this startup raised?
   phrasing_ops: 2
   slug: sp-global-funding-rounds-api
-artifact_total: 226
+artifact_total: 237
 asyncapis:
 - description: Real-time streaming transcription WebSocket API from Kensho Technologies (a wholly-owned S&P Global subsidiary). Companion to the Kensho Scribe v2 batch REST API. Streams uncompressed PCM audio chunks
   name: Kensho Scribe Real Time API
@@ -434,9 +446,43 @@ collections:
   name: Kensho Extract annotations-async Users API
   slug: open-sp-global-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/sp-global/rules/sp-global-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sp-global-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sp-global/rules/sp-global-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sp-global-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sp-global/rules/sp-global-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sp-global-asyncapi-spectral-rules.yml
+- group: other
+  href: https://artifacts.apis.io/sp-global/hosts/sp-global-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sp-global-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sp-global/integrations/sp-global-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sp-global-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sp-global/vendors/sp-global-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sp-global-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.kensho.com/authentication/personal-token
 - group: other
   href: https://artifacts.apis.io/sp-global/capabilities/sp-global-capability-edges.yml
-  title: ''
+  title: S&P Global Business Capability Map
   type: CapabilityMap
   url: capabilities/sp-global-capability-edges.yml
 - group: build
@@ -502,20 +548,11 @@ common:
   title: S&P Global Research & Insights
   type: Blog
   url: https://www.spglobal.com/en/research-insights
-- group: company
-  title: Kensho Blog
-  type: Blog
-  url: https://kensho.com/blog
 - group: commercial
   href: https://artifacts.apis.io/sp-global/plans/sp-global-plans-pricing.yml
-  title: S&P Global / Kensho API Plans (API Commons Plans 0.1)
+  title: S&P Global / Kensho API Rate Limits (API Commons Rate Limits 0.1)
   type: Plans
   url: plans/sp-global-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/sp-global/rate-limits/sp-global-rate-limits.yml
-  title: S&P Global / Kensho API Rate Limits (API Commons Rate Limits 0.1)
-  type: RateLimits
-  url: rate-limits/sp-global-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/sp-global/finops/sp-global-finops.yml
   title: S&P Global / Kensho API FinOps mapping (FOCUS aligned)
@@ -562,14 +599,9 @@ common:
   url: well-known/sp-global-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/sp-global/mcp/sp-global-mcp.yml
-  title: Hosted kFinance MCP server manifest (https://kfinance.kensho.com/integrations/mcp)
+  title: Generated llms.txt for the S&P Global / Kensho API surface
   type: MCPServer
   url: mcp/sp-global-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/sp-global/llms/sp-global-llms.txt
-  title: Generated llms.txt for the S&P Global / Kensho API surface
-  type: LLMsTxt
-  url: llms/sp-global-llms.txt
 - group: auth
   href: https://artifacts.apis.io/sp-global/scopes/sp-global-scopes.yml
   title: OAuth scopes (from live RFC 8414 metadata)
@@ -904,7 +936,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Sp Global Finops
+  name: S&P Global Finops
   primary_unit: ''
   service_category: ''
   slug: sp-global-finops
@@ -955,6 +987,39 @@ json_schemas:
 - name: Kensho Scribe Transcription
   property_count: 5
   slug: kensho-scribe-transcription
+- name: AuditorRequest
+  property_count: 4
+  slug: sp-global-auditor-request
+- name: AuditorResponse
+  property_count: 2
+  slug: sp-global-auditor-response
+- name: jsonOptions
+  property_count: 6
+  slug: sp-global-json-options
+- name: jsonTranscript
+  property_count: 3
+  slug: sp-global-json-transcript
+- name: mpfdOptions
+  property_count: 2
+  slug: sp-global-mpfd-options
+- name: nerd_job_response
+  property_count: 4
+  slug: sp-global-nerd-job-response
+- name: Output
+  property_count: 2
+  slug: sp-global-output
+- name: PollTranscriptionResponse
+  property_count: 4
+  slug: sp-global-poll-transcription-response
+- name: RoundsOfFunding
+  property_count: 1
+  slug: sp-global-rounds-of-funding
+- name: transcriptionId
+  property_count: 1
+  slug: sp-global-transcription-id
+- name: vttTranscript
+  property_count: 0
+  slug: sp-global-vtt-transcript
 json_structures:
 - name: Kensho Extract Extraction Structure
   property_count: 0
@@ -990,31 +1055,31 @@ jsonld:
   slug: sp-global-context
 layout: provider
 mcp_servers:
+- description: 'Hosted (remote) MCP server for the S&P Global LLM-Ready API (kFinance), operated by Kensho. Documented first-class integrations: Claude (Desktop/Cowork/Code), ChatGPT, Microsoft Copilot Studio, Amazon'
+  name: Generated llms.txt for the S&P Global / Kensho API surface
+  slug: spglobal-kfinance
 - description: ''
   name: kFinance MCP server (stdio, SSE, streamable-http transports)
   slug: kfinance-mcp-server-stdio-sse-streamable-http-transports
-- description: 'Hosted (remote) MCP server for the S&P Global LLM-Ready API (kFinance), operated by Kensho. Documented first-class integrations: Claude (Desktop/Cowork/Code), ChatGPT, Microsoft Copilot Studio, Amazon'
-  name: Hosted kFinance MCP server manifest (https://kfinance.kensho.com/integrations/mcp)
-  slug: spglobal-kfinance
 modified: '2026-07-22'
 name: S&P Global
 nav: Providers
 network: true
-overview: 'S&P Global publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including LLM-Ready API (kFinance), Kensho Extract API, Kensho NERD API, and 9 more. Tagged areas include Capital IQ, Commodity Insights, Credit Ratings, Document Extraction, and ESG.
+overview: 'S&P Global publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including LLM-Ready API (kFinance), Kensho Extract API, Kensho NERD API, and 9 more. Tagged areas include Capital IQ, Commodity Insights, Credit Ratings, Document Extraction, and ESG.
 
 
   The S&P Global catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  S&P Global''s developer surface includes authentication, developer portal, documentation, code examples, GitHub presence, engineering blog, changelog, and 42 more developer resources.'
+  S&P Global''s developer surface includes getting-started guide, authentication, developer portal, documentation, code examples, GitHub presence, engineering blog, and 46 more developer resources.'
 plans:
-- name: Sp Global Plans Pricing
+- name: S&P Global Plans Pricing
   plan_count: 7
   slug: sp-global-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Sp Global Rate Limits
+  name: S&P Global Rate Limits
   slug: sp-global-rate-limits
 rules:
 - authorship: generated
@@ -1053,34 +1118,51 @@ rules:
     warn: 7
   slug: sp-global-rules
 scopes:
-- name: Sp Global Scopes
+- name: S&P Global Scopes
   scope_count: 2
   slug: sp-global-scopes
   summary_line: 2 scopes · authorizationCode/refresh_token
 score:
   band: strong
-  composite: 61.3
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 15.1
+      score: 27.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.73
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 58.0
+    artifact_dirs: 43
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 28.7
     contract_governance: 45.5
-    contract_quality: 68.4
-    developer_ergonomics: 89.3
+    contract_quality: 74.0
+    developer_ergonomics: 87.2
     discoverability: 71.7
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.3
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1096,9 +1178,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1106,23 +1188,27 @@ score:
 screenshot: https://apis.io/screenshots/sp-global/sp-global-2026-06-20T194233.png
 security:
 - kind: authentication
-  name: Sp Global Authentication
+  name: S&P Global Authentication
   slug: sp-global-authentication
   summary_line: http/oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Sp Global Domain Security
+  name: S&P Global Domain Security
   slug: sp-global-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: earnings-preview-single
   slug: sp-global-earnings-preview-beta
+  url: https://artifacts.apis.io/sp-global/skills/sp-global-earnings-preview-beta.md
 - name: funding-digest
   slug: sp-global-funding-digest
+  url: https://artifacts.apis.io/sp-global/skills/sp-global-funding-digest.md
 - name: sp-capital-iq-excel-pro
   slug: sp-global-sp-capital-iq-excel-pro
+  url: https://artifacts.apis.io/sp-global/skills/sp-global-sp-capital-iq-excel-pro.md
 - name: tear-sheet
   slug: sp-global-tear-sheet
+  url: https://artifacts.apis.io/sp-global/skills/sp-global-tear-sheet.md
 slug: sp-global
 tags:
 - Capital IQ

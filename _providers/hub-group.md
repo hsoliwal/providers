@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: half
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.3
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -98,7 +110,7 @@ press:
 - date: ''
   title: Hub Group Using AI, Machine Learning for Real-Time ...
   url: https://www.truckinginfo.com/news/hub-group-using-ai-machine-learning-for-real-time-visibility-of-shipments
-random_paper: 9
+random_paper: 1
 rules:
 - authorship: unmarked
   effective_rule_count: 0
@@ -113,7 +125,18 @@ rules:
   slug: hub-group-rules
 score:
   band: minimal
-  composite: 3.5
+  composite: 3.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.78
+      facet: regulatory
+      mean: 20.4
+      score: 1.9
+      weight: 0.15
+    base: 5.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.06
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -129,7 +152,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 3.5
+  previous_composite: 3.1
   provenance:
     mcp: first-party
   regulatory:
@@ -137,9 +160,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 5.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -148,7 +171,7 @@ score:
 screenshot: https://apis.io/screenshots/hub-group/hub-group-2026-06-20T182920.png
 security:
 - kind: domain-security
-  name: Hub Group Domain Security
+  name: HUB Group Domain Security
   slug: hub-group-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: hub-group

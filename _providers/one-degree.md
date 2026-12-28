@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://data.1degree.org/v1
@@ -204,9 +216,34 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/one-degree/arazzo/one-degree-find-services.yml
-  title: ''
+  title: One Degree — find and detail a nearby service
   type: Arazzo
   url: arazzo/one-degree-find-services.yml
+- group: commercial
+  href: https://artifacts.apis.io/one-degree/terms/one-degree-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/one-degree-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/one-degree/privacy/one-degree-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/one-degree-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/one-degree/eligibility/one-degree-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/one-degree-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/one-degree/ai-preferences/one-degree-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/one-degree-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/one-degree/data-license/one-degree-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/one-degree-data-license.yml
 created: '2026-07-17'
 description: One Degree is a California-based 501(c)(3) nonprofit technology organization that empowers low-income and underserved individuals, families, and social-service professionals to find and access life-changing benefits and services. Its Resource Server API exposes a curated, community- maintained database of social-service resources — organizations and the opportunities (programs and services) they offer, along with locations, phones, schedules, ratings, tags, comments, images, properties, guides, and housing properties. The API is designed for interoperability with third-party services so communities can coordinate and deliver social services more effectively. It is a read-focused REST API served at data.1degree.org/v1, authenticated with an api_key query parameter and HMAC-SHA256 request signatures for write verbs. Resource data is licensed under Creative Commons Attribution-NonCommercial 4.0 International.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/one-degree.png
@@ -215,14 +252,14 @@ modified: '2026-10-06'
 name: One Degree
 nav: Providers
 network: true
-overview: 'One Degree publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Housing API, Locations API, Opportunities API, and 3 more. Tagged areas include Company, Non-Profit, Social Services, Community Resources, and Human Services.
+overview: 'One Degree publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Housing API, Locations API, Opportunities API, and 3 more. Tagged areas include Company, Non-Profit, Social Services, Community Resources, and Human Services.
 
 
   The One Degree catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  One Degree''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, and 18 more developer resources.'
-random_paper: 3
+  One Degree''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, and 23 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -237,10 +274,21 @@ rules:
     warn: 1
   slug: one-degree-rules
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.65
+      facet: regulatory
+      mean: 13.3
+      score: 17.6
+      weight: 0.15
+    base: 39.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.46
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -248,12 +296,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 37.2
     contract_governance: 18.2
-    contract_quality: 45.8
-    developer_ergonomics: 48.2
+    contract_quality: 51.3
+    developer_ergonomics: 47.1
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -261,7 +309,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.1
+  previous_composite: 40.5
   provenance:
     conformance: derived
     contracts:
@@ -276,9 +324,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -293,13 +341,15 @@ security:
 - kind: domain-security
   name: One Degree Domain Security
   slug: one-degree-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Explore a provider organization and its locations
   slug: one-degree-explore-organization
+  url: https://artifacts.apis.io/one-degree/skills/one-degree-explore-organization.md
 - name: Find social services near a location
   slug: one-degree-find-services-near-me
+  url: https://artifacts.apis.io/one-degree/skills/one-degree-find-services-near-me.md
 slug: one-degree
 tags:
 - Company

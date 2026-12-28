@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: platform
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: REST API for Black Duck SCA (Hub) — projects, versions, components, vulnerabilities, policies, scans, and reports. Each Black Duck server publishes its own OpenAPI 3 document at /api-doc/openapi3-publ
@@ -48,26 +60,57 @@ apis:
   baseurl_source: declared
   description: The Black Duck API API from Black Duck — 1 operation(s) for black duck api.
   name: Black Duck Black Duck API
+  phrasing_intents:
+  - id: get_api_apiid
+    intent: Get the current user
+    question: How do I see the user information for the current user?
+  phrasing_ops: 1
   slug: black-duck-black-duck-api-api
 - baseURL: https://polaris.blackduck.com
   baseurl_source: declared
   description: The Issues API from Black Duck — 1 operation(s) for issues.
   name: Black Duck Issues API
+  phrasing_intents:
+  - id: get_api_v2_issues_sourceCodeInfo
+    intent: Get source code info for a CID
+    question: Can I get detailed source code information for a specific CID?
+  phrasing_ops: 1
   slug: black-duck-issues-api
 - baseURL: https://polaris.blackduck.com
   baseurl_source: declared
   description: The Projects API from Black Duck — 3 operation(s) for projects.
   name: Black Duck Projects API
+  phrasing_intents:
+  - id: put_api_projects_19a61354_doc2_5d40_8374_ba71f3dd6983_versions_abqwe336_dee2_412
+    intent: Update a BOM component version
+    question: Why is my PUT to update a project component version failing with a missing componentType?
+  - id: put_api_projects_projectid_versions_projectversionid_components_componentid
+    intent: Update a component in a project version
+    question: Can I update a component inside a project version?
+  - id: get_api_projects_projectid_versions_projectversionid_vulnerable_bom_components
+    intent: List vulnerable BOM components in a project version
+    question: Which components in a project version have vulnerabilities?
+  phrasing_ops: 3
   slug: black-duck-projects-api
 - baseURL: https://polaris.blackduck.com
   baseurl_source: declared
   description: The Search API from Black Duck — 1 operation(s) for search.
   name: Black Duck Search API
+  phrasing_intents:
+  - id: get_api_search_components_in_use
+    intent: List components in use across projects
+    question: Which open source components are in use across my projects?
+  phrasing_ops: 1
   slug: black-duck-search-api
 - baseURL: https://polaris.blackduck.com
   baseurl_source: declared
   description: The Users API from Black Duck — 1 operation(s) for users.
   name: Black Duck Users API
+  phrasing_intents:
+  - id: get_api_v2_users
+    intent: List users in the platform
+    question: Which users exist in our Black Duck account?
+  phrasing_ops: 1
   slug: black-duck-users-api
 artifact_total: 17
 common:
@@ -226,6 +269,16 @@ common:
   title: ''
   type: Security
   url: https://www.blackduck.com/company/legal/security-commitments.html
+- group: other
+  href: https://artifacts.apis.io/black-duck/privacy/black-duck-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/black-duck-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/black-duck/compliance/black-duck-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/black-duck-compliance.yml
 coverage:
   checked: '2026-10-03'
   detail: No OpenAPI or other machine-readable contract found despite API documentation at https://documentation.blackduck.com/category/api.
@@ -271,7 +324,7 @@ overview: 'Black Duck is listed with 6 APIs on the [APIs.io](https://apis.io/) n
   The Black Duck catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Black Duck''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Black Duck''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Black Duck Plans Pricing
   plan_count: 1
@@ -292,23 +345,40 @@ rules:
   slug: black-duck-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 15.1
+      score: 34.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.43
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 67.8
     catalog_earned_first_party: 8.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 20.8
-    developer_ergonomics: 61.9
+    contract_quality: 24.1
+    developer_ergonomics: 62.8
     discoverability: 80.0
-    operational_transparency: 44.7
-  previous_composite: 47.3
+    operational_transparency: 42.9
+  previous_composite: 48.4
   provenance:
     conformance: derived
     contracts:
@@ -316,15 +386,15 @@ score:
       derived: 6
       marker_coverage: 100.0
       total: 6
-    mcp: third-party
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

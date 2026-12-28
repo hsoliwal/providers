@@ -23,30 +23,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.3
-  scored_at: '2026-11-06'
+  score: 44.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Trendsmcp Ai Agentic Access
+  name: trendsmcp-ai Agentic Access
   operation_count: 1
   slug: trendsmcp-ai-agentic-access
   summary_line: 1 operation
@@ -56,6 +68,11 @@ apis:
   baseurl_source: declared
   description: Trend data operations
   name: trendsmcp-ai Trends API
+  phrasing_intents:
+  - id: queryTrends
+    intent: Get trend data for a keyword
+    question: How do I see Google Trends history for a keyword?
+  phrasing_ops: 1
   slug: trendsmcp-ai-trends-api
 artifact_total: 16
 common:
@@ -180,6 +197,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.trendsmcp.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/trendsmcp-ai/terms/trendsmcp-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trendsmcp-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trendsmcp-ai/privacy/trendsmcp-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trendsmcp-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trendsmcp-ai/eligibility/trendsmcp-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trendsmcp-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trendsmcp-ai/ai-preferences/trendsmcp-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trendsmcp-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trendsmcp-ai/data-license/trendsmcp-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trendsmcp-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -199,6 +241,14 @@ coverage:
   state: gated
 created: '2026-10-29'
 description: Trends MCP provides a unified MCP server and API that delivers live trend data across dozens of platforms—including Google Search, YouTube, TikTok, Reddit, Amazon, Wikipedia, and more—to AI assistants and agents. With a single API key, developers can query normalized trend metrics without managing individual platform credentials. The service offers a free tier of 100 requests per month and paid plans for higher volume, and supports up to five years of weekly historical data.
+finops:
+- has_sources: true
+  method: derived
+  name: trendsmcp-ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: trendsmcp-ai-finops
+  template: true
 image: https://www.trendsmcp.ai/brand/trendsmcp.ai/logo.svg
 json_schemas:
 - name: GetContextRequest
@@ -239,15 +289,15 @@ overview: 'trendsmcp-ai publishes 1 API contract indexed on the [APIs.io](https:
   The trendsmcp-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  trendsmcp-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 19 more developer resources.'
+  trendsmcp-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
 plans:
-- name: Trendsmcp Ai Plans Pricing
+- name: trendsmcp-ai Plans Pricing
   plan_count: 4
   slug: trendsmcp-ai-plans-pricing
 random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Trendsmcp Ai Rate Limits
+  name: trendsmcp-ai Rate Limits
   slug: trendsmcp-ai-rate-limits
 rules:
 - authorship: generated
@@ -262,28 +312,40 @@ rules:
     info: 1
     warn: 1
   slug: trendsmcp-ai-rules
-scopes:
-- name: Trendsmcp Ai Scopes
-  scope_count: 0
-  slug: trendsmcp-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 45.5
+  band: strong
+  composite: 54.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.35
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 66.9
-    developer_ergonomics: 39.3
-    discoverability: 75.0
+    contract_quality: 78.1
+    developer_ergonomics: 53.5
+    discoverability: 85.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -291,7 +353,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.3
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -306,21 +368,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/trendsmcp-ai/trendsmcp-ai-2026-11-03T145054.png
 security:
 - kind: authentication
-  name: Trendsmcp Ai Authentication
+  name: trendsmcp-ai Authentication
   slug: trendsmcp-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Trendsmcp Ai Domain Security
+  name: trendsmcp-ai Domain Security
   slug: trendsmcp-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: trendsmcp-ai

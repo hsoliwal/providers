@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Zdnet Agentic Access
+  name: ZDNet Agentic Access
   operation_count: 6
   slug: zdnet-agentic-access
   summary_line: 6 operations
@@ -111,81 +123,106 @@ common:
   type: DomainSecurity
   url: security/zdnet-domain-security.yml
 - group: company
-  title: ''
+  title: ZDNet Website
   type: Website
   url: https://www.zdnet.com/
 - group: company
-  title: ''
+  title: About ZDNet
   type: About
   url: https://www.zdnet.com/about-zdnet/
 - group: other
-  title: ''
+  title: News RSS Feed
   type: RSS
   url: https://www.zdnet.com/news/rss.xml
 - group: other
-  title: ''
+  title: Security RSS Feed
   type: RSS
   url: https://www.zdnet.com/topic/security/rss.xml
 - group: other
-  title: ''
+  title: Cloud RSS Feed
   type: RSS
   url: https://www.zdnet.com/topic/cloud/rss.xml
 - group: other
-  title: ''
+  title: AI RSS Feed
   type: RSS
   url: https://www.zdnet.com/topic/artificial-intelligence/rss.xml
 - group: other
-  title: ''
+  title: Developer RSS Feed
   type: RSS
   url: https://www.zdnet.com/topic/developer/rss.xml
 - group: company
-  title: ''
+  title: Newsletters
   type: Newsletter
   url: https://www.zdnet.com/newsletters/
 - group: other
-  title: ''
+  title: Editorial Team
   type: Team
   url: https://www.zdnet.com/meet-the-team/
 - group: other
-  title: ''
+  title: Advertise
   type: Advertising
   url: https://www.zdnet.com/advertise/
 - group: docs
-  title: ''
+  title: Editorial Guidelines
   type: EditorialGuidelines
   url: https://www.zdnet.com/article/zdnet-editorial-guidelines/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.zdnet.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://www.zdnet.com/terms-of-use/
 - group: other
-  title: ''
+  title: X (Twitter)
   type: X
   url: https://x.com/ZDNet
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/zdnet-com
 - group: company
-  title: ''
+  title: Facebook
   type: Facebook
   url: https://www.facebook.com/ZDNet
 - group: other
-  title: ''
+  title: ZDNet Video Podcast on Apple Podcasts
   type: Podcast
   url: https://podcasts.apple.com/us/podcast/zdnet-video/id271364310
 - group: design
-  title: ''
+  title: ZDNet Spectral Ruleset
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/zdnet/refs/heads/main/rules/zdnet-rules.yml
 - group: design
-  title: ''
+  title: ZDNet Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/zdnet/refs/heads/main/vocabulary/zdnet-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/zdnet/terms/zdnet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zdnet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zdnet/privacy/zdnet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zdnet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zdnet/eligibility/zdnet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zdnet-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zdnet/ai-preferences/zdnet-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zdnet-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zdnet/data-license/zdnet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zdnet-data-license.yml
 created: '2024-01-01'
 description: ZDNet is a business technology news website owned by Ziff Davis, covering enterprise IT, cybersecurity, cloud computing, hardware, software, and innovation for IT professionals and tech-savvy business leaders. ZDNet provides news, analysis, product reviews, and how-to guides. No public developer API is available; content is accessible via RSS feeds.
 examples:
@@ -205,7 +242,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Zdnet Finops
+  name: ZDNet Finops
   primary_unit: request
   service_category: API
   slug: zdnet-finops
@@ -235,18 +272,18 @@ modified: '2026-05-19'
 name: ZDNet
 nav: Providers
 network: true
-overview: 'ZDNet publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Cloud API, News API, and 1 more. Tagged areas include Enterprise IT, Media, and Technology News.
+overview: 'ZDNet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including AI API, Cloud API, News API, and 1 more. Tagged areas include Enterprise IT, Media, and Technology News.
 
 
   The ZDNet catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
 plans:
-- name: Zdnet Plans Pricing
+- name: ZDNet Plans Pricing
   plan_count: 3
   slug: zdnet-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 5
-  name: Zdnet Rate Limits
+  name: ZDNet Rate Limits
   slug: zdnet-rate-limits
 rules:
 - authorship: generated
@@ -273,9 +310,20 @@ rules:
   slug: zdnet-rules
 score:
   band: thin
-  composite: 28.4
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 15.1
+      score: 15.4
+      weight: 0.15
+    base: 31.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.44
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 51.2
     catalog_earned_first_party: 0.0
     catalog_gap: 63.9
@@ -283,13 +331,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 23.5
-    contract_quality: 53.9
+    contract_quality: 60.7
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 28.4
+    operational_transparency: 7.1
+  previous_composite: 31.4
   provenance:
     agentic_access: derived
     contracts:
@@ -302,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -313,7 +361,7 @@ score:
 screenshot: https://apis.io/screenshots/zdnet/zdnet-2026-06-20T201804.png
 security:
 - kind: domain-security
-  name: Zdnet Domain Security
+  name: ZDNet Domain Security
   slug: zdnet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: zdnet

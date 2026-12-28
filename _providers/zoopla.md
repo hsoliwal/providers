@@ -1,47 +1,56 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Self-serve signup
-  onboarding: self-serve
-  pricing: unknown
+  confidence: high
+  label: Paid · Zoopla membership required · credentials issued by Member Services
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
+  - documentation
   - authentication
-  - scopes
-  - security
+  - terms-of-use
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -83,6 +92,11 @@ collections:
   name: Weekly Featured Property (WFP) Activations
   slug: open-zoopla-weekly-featured-property-activations
 common:
+- group: other
+  href: https://artifacts.apis.io/zoopla/capabilities/zoopla-capability-edges.yml
+  title: Zoopla Business Capability Map
+  type: CapabilityMap
+  url: capabilities/zoopla-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/zoopla/overlays/zoopla-leads-api-overlay.yaml
   title: ''
@@ -164,19 +178,19 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/zoopla
 - group: start
-  title: ''
+  title: Zoopla Developer Docs
   type: DeveloperPortal
   url: https://developers.zoopla.co.uk/
 - group: start
-  title: ''
+  title: Getting Started with Zoopla
   type: GettingStarted
   url: https://developers.zoopla.co.uk/
 - group: docs
-  title: ''
+  title: Zoopla APIs index
   type: APIReference
   url: https://developers.zoopla.co.uk/pages/zoopla-apis
 - group: auth
-  title: ''
+  title: Vulnerability disclosure
   type: Security
   url: https://www.zoopla.co.uk/vulnerability-disclosure/
 - group: auth
@@ -195,17 +209,17 @@ common:
   type: Packages
   url: packages/zoopla-packages.yml
 - group: build
-  title: ''
+  title: Official "01. Products API" Postman collection
   type: Postman
   url: https://support.zoopla.co.uk/hc/en-gb/article_attachments/360016811117/Products-API.json
 - group: build
   href: https://artifacts.apis.io/zoopla/postman/zoopla-products-api.postman_collection.json
-  title: ''
+  title: Archived copy of the official Postman collection
   type: Postman
   url: postman/zoopla-products-api.postman_collection.json
 - group: agent
   href: https://artifacts.apis.io/zoopla/mcp/zoopla-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface (no hosted server published)
   type: X-MCPServerCandidate
   url: mcp/zoopla-mcp.yml
 - group: build
@@ -225,12 +239,12 @@ common:
   url: conformance/zoopla-conformance.yml
 - group: design
   href: https://artifacts.apis.io/zoopla/errors/zoopla-error-codes.yml
-  title: ''
+  title: Published numeric error registers
   type: ErrorCatalog
   url: errors/zoopla-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/zoopla/errors/zoopla-problem-types.yml
-  title: ''
+  title: Error responses derived from the specs
   type: ErrorCatalog
   url: errors/zoopla-problem-types.yml
 - group: design
@@ -250,44 +264,54 @@ common:
   url: data-model/zoopla-data-model.yml
 - group: docs
   href: https://artifacts.apis.io/zoopla/asyncapi/zoopla-leads-push-asyncapi.yml
-  title: ''
+  title: Lead Push Service (derived AsyncAPI 3.0.0)
   type: AsyncAPI
   url: asyncapi/zoopla-leads-push-asyncapi.yml
 - group: design
   href: https://artifacts.apis.io/zoopla/asyncapi/zoopla-leads-webhooks.yml
-  title: ''
+  title: Lead Push Service webhook catalog
   type: Webhooks
   url: asyncapi/zoopla-leads-webhooks.yml
 - group: build
   href: https://artifacts.apis.io/zoopla/examples/_index.yml
-  title: ''
+  title: Example payloads published in the Zoopla docs
   type: Examples
   url: examples/_index.yml
 - group: agent
   href: https://artifacts.apis.io/zoopla/skills/_index.yml
-  title: ''
+  title: Zoopla agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/zoopla/skills/zoopla-poll-leads.md
-  title: ''
+  title: Poll Zoopla for new applicant and appraisal leads
   type: AgentSkill
   url: skills/zoopla-poll-leads.md
 - group: agent
   href: https://artifacts.apis.io/zoopla/skills/zoopla-receive-lead-push.md
-  title: ''
+  title: Receive Zoopla leads in real time over the Push Service
   type: AgentSkill
   url: skills/zoopla-receive-lead-push.md
 - group: agent
   href: https://artifacts.apis.io/zoopla/skills/zoopla-activate-premium-listing.md
-  title: ''
+  title: Activate a Zoopla Premium Listing from a CRM
   type: AgentSkill
   url: skills/zoopla-activate-premium-listing.md
 - group: agent
   href: https://artifacts.apis.io/zoopla/skills/zoopla-activate-weekly-featured-property.md
-  title: ''
+  title: Activate a Zoopla Weekly Featured Property from a CRM
   type: AgentSkill
   url: skills/zoopla-activate-weekly-featured-property.md
+- group: commercial
+  href: https://artifacts.apis.io/zoopla/terms/zoopla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zoopla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zoopla/eligibility/zoopla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zoopla-eligibility.yml
 created: '2026-07-26'
 description: 'Zoopla Limited is one of the two dominant residential property portals in the United Kingdom, operating zoopla.co.uk alongside PrimeLocation under the Houseful group (formerly ZPG), which also owns the Alto/Jupix estate-agency CRM software and the Hometrack valuation and mortgage-risk business. In a market with no MLS and no cooperative listing standard, Zoopla sits at the demand end of the value chain — consumers search on the portal, and listings reach it from agency CRM systems rather than from a shared data pool. Its API posture reflects that position honestly: the old public Zoopla listings API on the Mashery-hosted developer.zoopla.co.uk portal has been retired and the site no longer serves a valid certificate, and the current developer documentation at developers.zoopla.co.uk states plainly that "the Zoopla listings API is no longer publicly available." What remains public is a small, real, machine-readable surface aimed at member estate agents and their CRM vendors
   — a Leads API for polling applicant and appraisal enquiries, a real-time lead Push service, and two product-activation APIs for Premium Listings and Weekly Featured Properties. The documentation and three Swagger/OpenAPI contracts are openly readable with no login, but credentials are not self-serve: you must already be a Zoopla member on a listings package, and client_id/client_secret are issued by Member Services after you send them a GPG public key. There is no RESO Web API or Data Dictionary certification, no OData $metadata document, and no Universal Property Identifier anywhere in Zoopla''s stack — RESO is a North American construct and the UK has not adopted it. Zoopla publishes no open data; the open property layer in the UK belongs to the public sector (HM Land Registry Price Paid and Ordnance Survey), not to the portals.'
@@ -348,14 +372,14 @@ modified: '2026-07-26'
 name: Zoopla
 nav: Providers
 network: true
-overview: 'Zoopla publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Products API and REST Endpoints API. Tagged areas include Real Estate, United Kingdom, Property Listings, Property Portal, and PropTech.
+overview: 'Zoopla publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Products API and REST Endpoints API. Tagged areas include Real Estate, United Kingdom, Property Listings, Property Portal, and PropTech.
 
 
   The Zoopla catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Zoopla''s developer surface includes authentication, documentation, signup flow, support, getting-started guide, API reference, code examples, and 37 more developer resources.'
-random_paper: 13
+  Zoopla''s developer surface includes authentication, documentation, signup flow, support, getting-started guide, API reference, code examples, and 40 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -376,9 +400,26 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: thin
-  composite: 38.2
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 15.1
+      score: 33.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.23
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -386,12 +427,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 58.1
-    developer_ergonomics: 42.3
+    contract_quality: 58.5
+    developer_ergonomics: 41.3
     discoverability: 67.9
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -400,7 +441,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 38.2
+  previous_composite: 39.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -416,9 +457,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -441,12 +482,16 @@ skill_count: 4
 skills:
 - name: Activate a Zoopla Premium Listing from a CRM
   slug: zoopla-activate-premium-listing
+  url: https://artifacts.apis.io/zoopla/skills/zoopla-activate-premium-listing.md
 - name: Activate a Zoopla Weekly Featured Property from a CRM
   slug: zoopla-activate-weekly-featured-property
+  url: https://artifacts.apis.io/zoopla/skills/zoopla-activate-weekly-featured-property.md
 - name: Poll Zoopla for new applicant and appraisal leads
   slug: zoopla-poll-leads
+  url: https://artifacts.apis.io/zoopla/skills/zoopla-poll-leads.md
 - name: Receive Zoopla leads in real time over the Push Service
   slug: zoopla-receive-lead-push
+  url: https://artifacts.apis.io/zoopla/skills/zoopla-receive-lead-push.md
 slug: zoopla
 tags:
 - Real Estate

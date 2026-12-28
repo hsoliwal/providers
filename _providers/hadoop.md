@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Hadoop Agentic Access
+  name: Apache Hadoop Agentic Access
   operation_count: 17
   slug: hadoop-agentic-access
   summary_line: 17 operations · 7 acting
@@ -108,7 +120,7 @@ common:
   url: finops/hadoop-finops.yml
 - group: other
   href: https://artifacts.apis.io/hadoop/capabilities/hadoop-capability-edges.yml
-  title: ''
+  title: Apache Hadoop Business Capability Map
   type: CapabilityMap
   url: capabilities/hadoop-capability-edges.yml
 - group: agent
@@ -163,7 +175,7 @@ description: Apache Hadoop is an open-source framework for distributed storage a
 finops:
 - has_sources: false
   method: generated
-  name: Hadoop Finops
+  name: Apache Hadoop Finops
   primary_unit: request
   service_category: API
   slug: hadoop-finops
@@ -174,7 +186,7 @@ modified: '2026-05-19'
 name: Apache Hadoop
 nav: Providers
 network: true
-overview: 'Apache Hadoop publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebHDFS API, YARN Applications API, YARN Cluster API, and 3 more. Tagged areas include Big Data, Data Processing, Distributed Computing, HDFS, and MapReduce.
+overview: 'Apache Hadoop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including WebHDFS API, YARN Applications API, YARN Cluster API, and 3 more. Tagged areas include Big Data, Data Processing, Distributed Computing, HDFS, and MapReduce.
 
 
   The Apache Hadoop catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -182,13 +194,13 @@ overview: 'Apache Hadoop publishes 6 API contracts indexed on the [APIs.io](http
 
   Apache Hadoop''s developer surface includes documentation, getting-started guide, changelog, and 12 more developer resources.'
 plans:
-- name: Hadoop Plans Pricing
+- name: Apache Hadoop Plans Pricing
   plan_count: 3
   slug: hadoop-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 5
-  name: Hadoop Rate Limits
+  name: Apache Hadoop Rate Limits
   slug: hadoop-rate-limits
 rules:
 - authorship: generated
@@ -205,7 +217,24 @@ rules:
   slug: hadoop-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.63
+      facet: regulatory
+      mean: 15.1
+      score: 19.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.26
   coverage:
     artifact_dirs: 13
     catalog_earned: 42.5
@@ -215,13 +244,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 37.7
-    developer_ergonomics: 23.8
+    contract_quality: 41.0
+    developer_ergonomics: 25.6
     discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 29.4
+    operational_transparency: 35.7
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     contracts:
@@ -234,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -244,11 +273,11 @@ score:
 screenshot: https://apis.io/screenshots/hadoop/hadoop-2026-06-20T182452.png
 security:
 - kind: domain-security
-  name: Hadoop Domain Security
+  name: Apache Hadoop Domain Security
   slug: hadoop-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hadoop Vulnerability Disclosure
+  name: Apache Hadoop Vulnerability Disclosure
   slug: hadoop-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: hadoop

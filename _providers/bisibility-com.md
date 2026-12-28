@@ -15,37 +15,49 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.8
-  scored_at: '2026-11-06'
+  score: 61.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 87
+- acting_count: 86
   human_in_the_loop: 6
-  name: Bisibility Com Agentic Access
+  name: Bisibility Agentic Access
   operation_count: 161
   slug: bisibility-com-agentic-access
-  summary_line: 161 operations · 87 acting · 6 human-in-the-loop
+  summary_line: 161 operations · 86 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - description: Public API for Bisibility platform
@@ -166,8 +178,13 @@ apis:
   description: Create and manage webhook endpoints.
   name: Bisibility Webhooks API
   slug: bisibility-com-webhooks-api
-artifact_total: 33
+artifact_total: 34
 common:
+- group: other
+  href: https://artifacts.apis.io/bisibility-com/capabilities/bisibility-com-capability-edges.yml
+  title: Bisibility Business Capability Map
+  type: CapabilityMap
+  url: capabilities/bisibility-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bisibility-com/agentic-access/bisibility-com-agentic-access.yml
   title: ''
@@ -326,6 +343,30 @@ common:
   title: ''
   type: Website
   url: https://bisibility.com/
+- group: commercial
+  href: https://artifacts.apis.io/bisibility-com/terms/bisibility-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bisibility-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bisibility-com/privacy/bisibility-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bisibility-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bisibility-com/eligibility/bisibility-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bisibility-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bisibility-com/data-license/bisibility-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bisibility-com-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://bisibility.com/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -339,6 +380,14 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: Bisibility provides an open-source SEO platform that can be self‑hosted or used as a cloud service. It offers keyword rank tracking, backlink monitoring, and search console data integration, supporting multiple SERP providers. Users can start with a 7‑day free trial and choose monthly cloud plans or run the software on their own infrastructure.
+finops:
+- has_sources: true
+  method: derived
+  name: Bisibility Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: bisibility-com-finops
+  template: false
 image: https://bisibility.com/opengraph-image?v=2
 jsonld:
 - class_count: 120
@@ -350,15 +399,15 @@ modified: '2026-11-02'
 name: Bisibility
 nav: Providers
 network: true
-overview: 'Bisibility publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access API, Alerts API, Analytics API, and 21 more. Tagged areas include SEO, Open Source, KeywordTracking, BacklinkMonitoring, and Cloud.
+overview: 'Bisibility publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Account Access API, Alerts API, Analytics API, and 21 more. Tagged areas include SEO, Open Source, Keyword Tracking, Backlink Monitoring, and Cloud.
 
 
   The Bisibility catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bisibility''s developer surface includes CLI, authentication, pricing, documentation, changelog, engineering blog, getting-started guide, and 27 more developer resources.'
+  Bisibility''s developer surface includes CLI, authentication, pricing, documentation, changelog, engineering blog, getting-started guide, and 33 more developer resources.'
 plans:
-- name: Bisibility Com Plans Pricing
+- name: Bisibility Plans Pricing
   plan_count: 1
   slug: bisibility-com-plans-pricing
 random_paper: 0
@@ -376,27 +425,46 @@ rules:
     warn: 14
   slug: bisibility-com-rules
 scopes:
-- name: Bisibility Com Scopes
+- name: Bisibility Scopes
   scope_count: 2
   slug: bisibility-com-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 43.8
+  band: strong
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.78
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 61.8
+    artifact_dirs: 36
+    catalog_earned: 64.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 53.3
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 52.1
-    developer_ergonomics: 34.5
-    discoverability: 73.2
-    operational_transparency: 15.8
+    contract_quality: 60.1
+    developer_ergonomics: 51.6
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,36 +479,37 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bisibility Com Authentication
+  name: Bisibility Authentication
   slug: bisibility-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bisibility Com Domain Security
+  name: Bisibility Domain Security
   slug: bisibility-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bisibility Com Vulnerability Disclosure
+  name: Bisibility Vulnerability Disclosure
   slug: bisibility-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: bisibility
   slug: bisibility-com-bisibility
+  url: https://artifacts.apis.io/bisibility-com/skills/bisibility-com-bisibility.md
 slug: bisibility-com
 tags:
 - SEO
 - Open Source
-- KeywordTracking
-- BacklinkMonitoring
+- Keyword Tracking
+- Backlink Monitoring
 - Cloud
 website: https://bisibility.com/
 ---

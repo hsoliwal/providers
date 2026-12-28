@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Zoetis Vetscan Connectivity provides bidirectional communication between veterinary practice information management systems (PIMS) and Zoetis point-of-care analyzers and reference laboratory services.
@@ -92,6 +104,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.zoetis.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/zoetis/privacy/zoetis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zoetis-privacy-policy.yml
 created: '2026-05-03'
 description: Zoetis is the world's leading animal health company, dedicated to discovering, developing, manufacturing, and commercializing medicines, vaccines, diagnostics, and technologies for animals. The company operates in over 100 countries and provides digital connectivity solutions that integrate veterinary diagnostics, reference laboratory services, and practice management systems through the Vetscan platform, enabling bidirectional communication between point-of-care analyzers and veterinary practice information management systems (PIMS).
 finops:
@@ -111,7 +128,7 @@ network: true
 overview: 'Zoetis is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Animal Health, Veterinary, Diagnostics, and Life Sciences.
 
 
-  Zoetis'' developer surface includes engineering blog, documentation, and 8 more developer resources.'
+  Zoetis'' developer surface includes engineering blog, documentation, and 9 more developer resources.'
 plans:
 - name: Zoetis Plans Pricing
   plan_count: 3
@@ -132,16 +149,27 @@ press:
 - date: ''
   title: Zoetis announces first AI analyser update Bosses said ...
   url: https://www.facebook.com/vettimesuk/posts/zoetis-announces-first-ai-analyser-updatebosses-said-the-updates-to-the-analyser/1425086699632340/
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Zoetis Rate Limits
   slug: zoetis-rate-limits
 score:
-  band: emerging
-  composite: 11.3
+  band: minimal
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.96
+      facet: regulatory
+      mean: 12.1
+      score: 5.7
+      weight: 0.15
+    base: 11.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.92
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 33.0
     catalog_earned_first_party: 0.0
     catalog_gap: 82.0
@@ -149,21 +177,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 11.3
+    operational_transparency: 7.1
+  previous_composite: 10.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

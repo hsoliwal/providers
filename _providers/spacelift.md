@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -58,6 +70,11 @@ apis:
   baseurl_source: declared
   description: Spacelift GraphQL endpoint
   name: Spacelift Graph QL API
+  phrasing_intents:
+  - id: executeGraphQL
+    intent: Run a GraphQL query or mutation
+    question: How do I read a stack's status with a GraphQL query?
+  phrasing_ops: 1
   slug: spacelift-graph-ql-api
 artifact_total: 19
 collections:
@@ -99,7 +116,7 @@ common:
   type: ContributionGuide
   url: https://github.com/spacelift-io/spacectl/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/spacelift-io/spacectl/blob/main/LICENSE
 - group: build
@@ -163,10 +180,23 @@ common:
   title: ''
   type: ChangeLog
   url: https://spacelift.io/changelog
+- group: build
+  title: ''
+  type: Integrations
+  url: https://spacelift.io/platform/integrations
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.spacelift.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/spacelift/compliance/spacelift-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spacelift-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/spacelift-io/claude-plugins
 created: '2026-03-27'
 description: Spacelift is an infrastructure-as-code (IaC) orchestration platform that combines AI-assisted deployments, GitOps pipelines, and policy-as-code governance. It supports Terraform, OpenTofu, Pulumi, CloudFormation, Kubernetes, and Ansible. Key features include drift detection, OPA-based policies, self-service blueprints, dynamic credentials, and multi-tenancy. Available as fully managed SaaS and FedRAMP-authorized self-hosted.
 examples:
@@ -204,18 +234,18 @@ modified: '2026-05-02'
 name: Spacelift
 nav: Providers
 network: true
-overview: 'Spacelift publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Graph QL API, and 1 more. Tagged areas include Infrastructure as Code, FinOps, DevOps, Platform Engineering, and Terraform.
+overview: 'Spacelift publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Graph QL API, and 1 more. Tagged areas include Infrastructure as Code, FinOps, DevOps, Platform Engineering, and Terraform.
 
 
   The Spacelift catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Spacelift''s developer surface includes authentication, documentation, GitHub presence, pricing, engineering blog, changelog, and 16 more developer resources.'
+  Spacelift''s developer surface includes authentication, documentation, GitHub presence, pricing, engineering blog, changelog, and 19 more developer resources.'
 plans:
 - name: Spacelift Plans Pricing
   plan_count: 5
   slug: spacelift-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 5
   name: Spacelift Rate Limits
@@ -234,26 +264,48 @@ rules:
   slug: spacelift-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.46
+      facet: regulatory
+      mean: 15.1
+      score: 31.5
+      weight: 0.15
+    - against: base
+      contribution: 1.55
+      facet: open_source
+      score: 64.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.82
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 76.2
     catalog_earned_first_party: 12.0
     catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 23.5
-    contract_quality: 65.0
-    developer_ergonomics: 36.9
+    contract_quality: 72.8
+    developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   open_source:
     applies: true
-    score: 50.0
-  previous_composite: 48.3
+    score: 64.0
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     contracts:
@@ -266,9 +318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

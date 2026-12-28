@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 9.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Desvela AI Brand Watch platform API
@@ -44,6 +56,11 @@ apis:
   slug: desvela-api
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/desvela-dev/mcp/desvela-dev-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/desvela-dev-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/desvela-dev/llms/desvela-dev-llms.txt
   title: ''
@@ -87,10 +104,21 @@ name: desvela-dev
 nav: Providers
 network: true
 overview: desvela-dev is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Brand Monitoring, Analytics, Software-as-a-Service, and Desvela.
-random_paper: 0
+random_paper: 24
 score:
   band: minimal
-  composite: 5.0
+  composite: 4.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 6.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.41
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -104,7 +132,7 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 64.3
+    discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -112,17 +140,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 5.0
+  previous_composite: 4.4
   provenance:
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -131,7 +159,7 @@ score:
 screenshot: https://apis.io/screenshots/desvela-dev/desvela-dev-2026-11-03T130548.png
 security:
 - kind: domain-security
-  name: Desvela Dev Domain Security
+  name: desvela-dev Domain Security
   slug: desvela-dev-domain-security
   summary_line: TLSv1.3
 slug: desvela-dev

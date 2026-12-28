@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-12-26'
 api_count: 10
 apis:
 - description: Redpanda implements the Apache Kafka wire protocol natively, allowing existing Kafka clients (producers, consumers, AdminClient, Streams, Connect) to work unchanged against Redpanda brokers on TCP por
@@ -217,14 +229,36 @@ common:
   title: ''
   type: FinOps
   url: finops/redpanda-finops.yml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.redpanda.com/partners
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://www.redpanda.com/blog/building-low-code-mcp-servers-in-redpanda-cloud
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.redpanda.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/redpanda/terms/redpanda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/redpanda-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/redpanda/data-license/redpanda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/redpanda-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/redpanda-data/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/redpanda-data/ai-sdk-go
 created: '2026-05-08'
 description: Redpanda is a Kafka API-compatible streaming data platform written in C++ with no JVM and no ZooKeeper, optimized for low latency and operational simplicity. The core broker (redpanda) is open source and available under the Business Source License 1.1, and a fully managed cloud service (Redpanda Cloud — Serverless, Dedicated, BYOC) is offered commercially. Redpanda Connect (formerly Benthos) provides stream processing. The platform exposes the Kafka wire protocol, an Admin API, a Schema Registry API, an HTTP Proxy (Pandaproxy), Kafka-compatible client APIs, and the Redpanda Cloud Control Plane and Data Plane APIs for managed deployments.
 finops:
@@ -251,21 +285,32 @@ network: true
 overview: 'Redpanda is listed with 10 APIs on the [APIs.io](https://apis.io/) network, including Admin API, and 9 more. Tagged areas include Streaming, Kafka, Event Streaming, Real-Time, and Data Platform.
 
 
-  Redpanda''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, developer console, code examples, and 25 more developer resources.'
+  Redpanda''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, developer console, code examples, and 30 more developer resources.'
 plans:
 - name: Redpanda Plans Pricing
   plan_count: 5
   slug: redpanda-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 6
   name: Redpanda Rate Limits
   slug: redpanda-rate-limits
 score:
   band: thin
-  composite: 33.2
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 15.1
+      score: 20.2
+      weight: 0.15
+    base: 37.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.8
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -273,13 +318,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 38.3
     contract_governance: 0.0
-    contract_quality: 30.5
-    developer_ergonomics: 38.1
+    contract_quality: 36.3
+    developer_ergonomics: 43.5
     discoverability: 63.3
-    operational_transparency: 36.8
-  previous_composite: 33.2
+    operational_transparency: 40.5
+  previous_composite: 37.8
   provenance:
     mcp: first-party
   regulatory:
@@ -287,9 +332,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

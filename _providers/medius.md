@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 14.4
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 4
 common:
@@ -141,6 +153,11 @@ common:
   title: ''
   type: Pricing
   url: https://www.medius.com/pricing/
+- group: other
+  href: https://artifacts.apis.io/medius/privacy/medius-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/medius-privacy-policy.yml
 coverage:
   checked: '2026-10-15'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were discovered despite public documentation pages.
@@ -160,40 +177,52 @@ network: true
 overview: 'Medius is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AP Automation, Payments, Artificial Intelligence, and ERP Integration.
 
 
-  Medius'' developer surface includes support, getting-started guide, engineering blog, pricing, and 18 more developer resources.'
+  Medius'' developer surface includes support, getting-started guide, engineering blog, pricing, and 19 more developer resources.'
 plans:
 - name: Medius Plans Pricing
   plan_count: 1
   slug: medius-plans-pricing
-random_paper: 23
+random_paper: 7
 score:
   band: emerging
-  composite: 18.6
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 19.5
+      score: 24.3
+      weight: 0.15
+    base: 22.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.01
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 25.1
+    developer_ergonomics: 18.6
+    discoverability: 69.6
+    operational_transparency: 23.8
+  previous_composite: 23.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

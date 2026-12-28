@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Region-scoped HTTP API for reading, writing, and deleting cache items in a Momento cache without a gRPC client. Supports GET, PUT (set with TTL), and DELETE against a named cache, authenticated with a
@@ -189,6 +201,21 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/gomomento
+- group: commercial
+  href: https://artifacts.apis.io/momento/terms/momento-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/momento-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/momento/privacy/momento-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/momento-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/momento/eligibility/momento-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/momento-eligibility.yml
 created: '2026-07-17'
 description: Momento is a serverless data platform that provides low-latency, pay-as-you-go infrastructure without servers to provision, tune, or scale. Its core services are Momento Cache (an ephemeral serverless cache and drop-in Redis replacement), Momento Topics (a serverless publish/subscribe event bus), and Momento Leaderboards (massive, durable sorted sets). The platform is accessed over gRPC and a region-scoped HTTP API, with official SDKs for 15+ languages spanning browsers, mobile (iOS/Android/Flutter/Unity/Unreal), and 10+ server-side runtimes, plus a CLI and a Terraform provider. Authentication uses Momento API keys and short-lived disposable tokens with fine-grained permissions. Momento is backed by Bain Capital Ventures.
 finops:
@@ -211,7 +238,7 @@ overview: 'Momento is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Momento catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Momento''s developer surface includes engineering blog, documentation, API reference, getting-started guide, CLI, authentication, pricing, and 23 more developer resources.'
+  Momento''s developer surface includes engineering blog, documentation, API reference, getting-started guide, CLI, authentication, pricing, and 26 more developer resources.'
 plans:
 - name: Momento Plans Pricing
   plan_count: 15
@@ -219,12 +246,23 @@ plans:
 - name: Momento Price Estimates
   plan_count: 0
   slug: momento-price-estimates
-random_paper: 23
+random_paper: 7
 score:
   band: developing
-  composite: 48.8
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 47.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.78
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -232,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 68.1
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 70.8
+    developer_ergonomics: 71.5
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 48.8
+    operational_transparency: 11.9
+  previous_composite: 47.8
   provenance:
     conformance: derived
     mcp: derived
@@ -248,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -270,10 +308,13 @@ skill_count: 3
 skills:
 - name: Cache a value and read it back
   slug: momento-cache-set-and-get
+  url: https://artifacts.apis.io/momento/skills/momento-cache-set-and-get.md
 - name: Maintain a leaderboard and read ranks
   slug: momento-leaderboard-upsert-and-rank
+  url: https://artifacts.apis.io/momento/skills/momento-leaderboard-upsert-and-rank.md
 - name: Publish and subscribe on a Topic
   slug: momento-topics-pub-sub
+  url: https://artifacts.apis.io/momento/skills/momento-topics-pub-sub.md
 slug: momento
 tags:
 - Company

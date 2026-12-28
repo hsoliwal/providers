@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Aalto's own Red Hat 3scale API gateway, the front door to every institution-operated API at Aalto. Five API products are documented on the portal; the underlying ActiveDocs index is public and lists f
@@ -126,7 +138,7 @@ common:
   url: https://www.aalto.fi/en/news/feed?redirectFrom=news%2Ffeed%2F
 - group: other
   href: https://artifacts.apis.io/aalto/capabilities/aalto-capability-edges.yml
-  title: ''
+  title: Aalto University Business Capability Map
   type: CapabilityMap
   url: capabilities/aalto-capability-edges.yml
 - group: company
@@ -242,13 +254,27 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/aalto/privacy/aalto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aalto-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/aalto/ai-preferences/aalto-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aalto-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/aaltoscicomp/triton-skills
 created: '2026-06-03'
 description: 'Aalto University is a multidisciplinary public research university in Espoo, Finland, formed in 2010 from the merger of the Helsinki University of Technology, the Helsinki School of Economics and the University of Art and Design Helsinki. Unusually for this cohort, Aalto operates a real institution-owned API program rather than only a set of vendor tenancies: the Aalto API Gateway (Red Hat 3scale, at 3scale.apps.ocp4.aalto.fi) publishes five documented API products — facilities and room reservations, SISU course data, Acris research publications, projects and cost centres, and a deprecated Oodi-sourced course API — and its ActiveDocs index is publicly readable, exposing forty-four Aalto-authored Swagger/OpenAPI documents whose servers all sit under *.api.aalto.fi. Every one of those endpoints is API-key gated and returns 403 to an anonymous caller, so the contracts are public while the data is not. The genuinely anonymous surfaces are elsewhere: the Aaltodoc institutional repository
   (Aalto-hosted DSpace 9.2) serves a live OAI-PMH 2.0 endpoint with sixteen metadata formats and an open REST API, and the Linked Open Aalto Data SPARQL endpoint answers real queries — but only over POST, since GET times out. Aalto also runs its own Shibboleth SAML 2.0 identity provider and is registered in the Haka federation with forty-one entities, which is machine-readable institutional infrastructure that almost no university in this cohort catalogues. Its library discovery, research information system and research portal are vendor tenancies (Ex Libris, Elsevier Pure) and are recorded as relationships, not as Aalto''s engineering.'
 finops:
 - has_sources: true
   method: generated
-  name: Aalto Finops
+  name: Aalto University Finops
   primary_unit: ''
   service_category: Education
   slug: aalto-finops
@@ -271,21 +297,21 @@ modified: '2026-10-06'
 name: Aalto University
 nav: Providers
 network: true
-overview: 'Aalto University publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buildings API, Groups API, Organisational Data API, and 15 more. Tagged areas include University, Higher Education, Education, Finland, and Europe.
+overview: 'Aalto University publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Buildings API, Groups API, Organisational Data API, and 15 more. Tagged areas include University, Higher Education, Education, Finland, and Europe.
 
 
   The Aalto University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aalto University''s developer surface includes engineering blog, documentation, API reference, developer portal, signup flow, authentication, and 23 more developer resources.'
+  Aalto University''s developer surface includes engineering blog, documentation, API reference, developer portal, signup flow, authentication, and 26 more developer resources.'
 plans:
-- name: Aalto Plans Pricing
+- name: Aalto University Plans Pricing
   plan_count: 2
   slug: aalto-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Aalto Rate Limits
+  name: Aalto University Rate Limits
   slug: aalto-rate-limits
 rules:
 - authorship: generated
@@ -302,22 +328,33 @@ rules:
   slug: aalto-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.34
+      facet: regulatory
+      mean: 18.4
+      score: 16.1
+      weight: 0.15
+    base: 38.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.18
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 54.4
-    developer_ergonomics: 40.5
+    contract_quality: 60.7
+    developer_ergonomics: 45.8
     discoverability: 53.6
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -326,22 +363,22 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 35.7
+  previous_composite: 38.2
   provenance:
     conformance: first-party
     contracts:
-      callable: 50.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 8.3
-      total: 12
+      marker_coverage: 10.0
+      total: 10
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -350,11 +387,11 @@ score:
 screenshot: https://apis.io/screenshots/aalto/aalto-2026-06-20T162945.png
 security:
 - kind: authentication
-  name: Aalto Authentication
+  name: Aalto University Authentication
   slug: aalto-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aalto Domain Security
+  name: Aalto University Domain Security
   slug: aalto-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aalto

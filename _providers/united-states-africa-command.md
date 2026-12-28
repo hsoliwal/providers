@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -85,6 +97,10 @@ common:
   title: ''
   type: Contact
   url: https://www.africom.mil/contact
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.africom.mil/integrations
 created: '2024-11-20'
 description: United States Africa Command (AFRICOM) is a unified combatant command of the United States Department of Defense responsible for military operations and coordination in Africa. AFRICOM's primary mission is to advance U.S. national security interests and promote regional stability through security cooperation, military assistance, and joint training exercises with African partner nations. AFRICOM is headquartered at Kelley Barracks in Stuttgart, Germany and maintains relationships with 53 African nations. The command is led by a four-star general and conducts operations spanning humanitarian assistance, counter-terrorism, peacekeeping support, and capacity-building activities across the continent.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/united-states-africa-command.png
@@ -104,11 +120,22 @@ overview: 'United States Africa Command is profiled on the [APIs.io](https://api
   The United States Africa Command catalog on APIs.io includes 1 JSON-LD context.
 
 
-  United States Africa Command''s developer surface includes YouTube channel and 10 more developer resources.'
-random_paper: 9
+  United States Africa Command''s developer surface includes YouTube channel and 11 more developer resources.'
+random_paper: 33
 score:
   band: minimal
-  composite: 7.3
+  composite: 7.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.96
+      facet: regulatory
+      mean: 13.3
+      score: 6.9
+      weight: 0.15
+    base: 8.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.53
   coverage:
     artifact_dirs: 5
     catalog_earned: 33.0
@@ -120,9 +147,9 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 0.0
-    discoverability: 40.2
+    discoverability: 41.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -130,15 +157,16 @@ score:
     regions:
     - africa
     - north-america
-  previous_composite: 7.3
+  previous_composite: 7.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

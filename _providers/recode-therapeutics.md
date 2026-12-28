@@ -17,30 +17,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the ReCode Therapeutics website at recodetx.com: the route index of the site''s content management system, catalogued as one site surface rather than as separ'
@@ -192,6 +204,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/recode-therapeutics/terms/recode-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/recode-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/recode-therapeutics/privacy/recode-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/recode-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/recode-therapeutics/eligibility/recode-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/recode-therapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/recode-therapeutics/data-license/recode-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/recode-therapeutics-data-license.yml
 created: '2026-08-05'
 description: ReCode Therapeutics is a clinical-stage genetic medicines company headquartered in Menlo Park, California with operations in Dallas, Texas, founded in 2015 out of research at UT Southwestern. Its Selective Organ Targeting (SORT) lipid nanoparticle platform is a delivery technology that directs mRNA and gene-correction payloads to organs, tissues and cells beyond the liver — the constraint that has limited genetic medicines to date — with redosing capability. Its lead programmes are RCT1100, an inhaled DNAI1 mRNA therapy for primary ciliary dyskinesia which has reported first-ever proof of activity in PCD patients, and RCT2100, an inhaled CFTR mRNA therapy for cystic fibrosis now in a Phase 2 combination trial with ivacaftor; both hold U.S. FDA Orphan Drug designation. The company collaborates with Intellia Therapeutics on CRISPR-based gene correction for cystic fibrosis, is funded in part by the Cystic Fibrosis Foundation, and has raised over $260 million in Series B financing.
   ReCode Therapeutics runs no developer program and publishes no product API, developer portal or API documentation; the only machine-readable surface reachable without credentials is the WordPress REST content API behind recodetx.com, catalogued here alongside the llms.txt the site publishes.
@@ -212,25 +244,36 @@ overview: 'ReCode Therapeutics is listed with 1 API on the [APIs.io](https://api
   The ReCode Therapeutics catalog on APIs.io includes 1 JSON-LD context.
 
 
-  ReCode Therapeutics'' developer surface includes product news, authentication, and 31 more developer resources.'
-random_paper: 0
+  ReCode Therapeutics'' developer surface includes product news, authentication, and 35 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 18.3
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 12.1
+      score: 15.1
+      weight: 0.15
+    base: 20.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.76
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
-    contract_quality: 8.3
-    developer_ergonomics: 18.5
-    discoverability: 66.1
+    contract_quality: 9.9
+    developer_ergonomics: 22.7
+    discoverability: 67.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -239,7 +282,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.2
+  previous_composite: 20.8
   provenance:
     conformance: derived
     contracts:
@@ -253,9 +296,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -264,21 +307,24 @@ score:
 screenshot: https://apis.io/screenshots/recode-therapeutics/recode-therapeutics-2026-09-02T153045.png
 security:
 - kind: authentication
-  name: Recode Therapeutics Authentication
+  name: ReCode Therapeutics Authentication
   slug: recode-therapeutics-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Recode Therapeutics Domain Security
+  name: ReCode Therapeutics Domain Security
   slug: recode-therapeutics-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: recode-therapeutics-harvest-events-and-media
   slug: recode-therapeutics-harvest-events-and-media
+  url: https://artifacts.apis.io/recode-therapeutics/skills/recode-therapeutics-harvest-events-and-media.md
 - name: recode-therapeutics-read-corporate-content
   slug: recode-therapeutics-read-corporate-content
+  url: https://artifacts.apis.io/recode-therapeutics/skills/recode-therapeutics-read-corporate-content.md
 - name: recode-therapeutics-track-press-releases
   slug: recode-therapeutics-track-press-releases
+  url: https://artifacts.apis.io/recode-therapeutics/skills/recode-therapeutics-track-press-releases.md
 slug: recode-therapeutics
 tags:
 - Company
@@ -286,14 +332,14 @@ tags:
 - Biotechnology
 - Biopharmaceutical
 - mRNA
-- gene-correction
+- Gene Correction
 - Lipid Nanoparticles
 - Drug Delivery
 - Rare Disease
 - Cystic Fibrosis
-- primary-ciliary-dyskinesia
+- Primary Ciliary Dyskinesia
 - Clinical Trials
 - Life Sciences
-- content-api
+- Content API
 website: https://recodetx.com/
 ---

@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - baseURL: https://openbank.newcastlepermanent.com.au/cds-au/v1/banking/products
@@ -133,7 +145,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/newcastle-permanent/capabilities/newcastle-permanent-capability-edges.yml
-  title: ''
+  title: Newcastle Permanent Building Society Business Capability Map
   type: CapabilityMap
   url: capabilities/newcastle-permanent-capability-edges.yml
 - group: auth
@@ -269,14 +281,14 @@ modified: '2026-07-21'
 name: Newcastle Permanent Building Society
 nav: Providers
 network: true
-overview: 'Newcastle Permanent Building Society publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 6 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
+overview: 'Newcastle Permanent Building Society publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 6 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
   The Newcastle Permanent Building Society catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Newcastle Permanent Building Society''s developer surface includes getting-started guide, documentation, API reference, sandbox, authentication, support, and 23 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 117
@@ -291,15 +303,26 @@ rules:
     warn: 5
   slug: newcastle-permanent-rules
 scopes:
-- name: Newcastle Permanent Scopes
+- name: Newcastle Permanent Building Society Scopes
   scope_count: 12
   slug: newcastle-permanent-scopes
   summary_line: 12 scopes · authorizationCode
 score:
   band: developing
-  composite: 40.9
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.53
+      facet: regulatory
+      mean: 20.4
+      score: 43.9
+      weight: 0.15
+    base: 36.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.74
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -307,12 +330,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 46.3
-    developer_ergonomics: 35.1
+    contract_quality: 51.1
+    developer_ergonomics: 34.3
     discoverability: 78.6
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -322,7 +345,7 @@ score:
     - anz
     - europe
     - united-kingdom-ireland
-  previous_composite: 40.9
+  previous_composite: 39.7
   provenance:
     conformance: derived
     contracts:
@@ -341,27 +364,29 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 54.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/newcastle-permanent/newcastle-permanent-2026-07-21T115738.png
 security:
 - kind: authentication
-  name: Newcastle Permanent Authentication
+  name: Newcastle Permanent Building Society Authentication
   slug: newcastle-permanent-authentication
   summary_line: none/oauth2/openIdConnect/mutualTLS · 4 schemes
 - kind: domain-security
-  name: Newcastle Permanent Domain Security
+  name: Newcastle Permanent Building Society Domain Security
   slug: newcastle-permanent-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: Browse Newcastle Permanent banking products (CDR PRD)
   slug: newcastle-permanent-browse-products
+  url: https://artifacts.apis.io/newcastle-permanent/skills/newcastle-permanent-browse-products.md
 slug: newcastle-permanent
 tags:
 - Finance

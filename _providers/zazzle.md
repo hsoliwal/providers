@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 47.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -219,6 +231,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/zazzle-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/zazzle/terms/zazzle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zazzle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zazzle/privacy/zazzle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zazzle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zazzle/eligibility/zazzle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zazzle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zazzle/ai-preferences/zazzle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zazzle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zazzle/data-license/zazzle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zazzle-data-license.yml
 created: '2026-08-05'
 description: 'Zazzle is an online marketplace and on-demand manufacturing platform where independent designers, brands and shoppers create and buy customized physical products — invitations, cards, apparel, mugs, signage, business products and hundreds of other made-to-order goods. Zazzle exposes three distinct public integration surfaces rather than one general-purpose REST API: the Create-a-Product API, a URL "linkover" contract that injects a partner site''s images and text into a Zazzle product template and returns a purchasable product (or a whole "Templates Buffet" of them); the RealView image service, which renders a dynamic product mockup of that same template for preview on the partner''s own page; and the partner-gated Vendor (Maker) API, an XML RPC endpoint that Zazzle manufacturing partners use to pull new orders, acknowledge them, fetch packing sheets and print files, and buy or void Zazzle-issued shipping labels. The Create-a-Product surface is monetized through the Zazzle
   Associates/Ambassador program, with partners setting their own royalty and earning a referral share on each sale.'
@@ -234,8 +271,8 @@ overview: 'Zazzle publishes 3 API contracts indexed on the [APIs.io](https://api
   The Zazzle catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zazzle''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, authentication, and 25 more developer resources.'
-random_paper: 0
+  Zazzle''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, authentication, and 30 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -251,23 +288,34 @@ rules:
   slug: zazzle-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 15.1
+      score: 24.6
+      weight: 0.15
+    base: 29.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.85
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 14.9
     contract_governance: 18.2
-    contract_quality: 27.6
-    developer_ergonomics: 44.6
+    contract_quality: 31.1
+    developer_ergonomics: 43.6
     discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 28.8
+    operational_transparency: 4.8
+  previous_composite: 30.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -300,7 +348,7 @@ security:
 - kind: domain-security
   name: Zazzle Domain Security
   slug: zazzle-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Zazzle Vulnerability Disclosure
   slug: zazzle-vulnerability-disclosure
@@ -309,8 +357,10 @@ skill_count: 2
 skills:
 - name: Create a purchasable Zazzle product from a template
   slug: zazzle-create-product-from-template
+  url: https://artifacts.apis.io/zazzle/skills/zazzle-create-product-from-template.md
 - name: Pull, acknowledge, and ship a Zazzle Maker order
   slug: zazzle-maker-order-fulfillment
+  url: https://artifacts.apis.io/zazzle/skills/zazzle-maker-order-fulfillment.md
 slug: zazzle
 tags:
 - Company

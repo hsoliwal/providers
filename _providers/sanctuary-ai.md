@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -104,6 +116,16 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/thesanctuaryai/
+- group: commercial
+  href: https://artifacts.apis.io/sanctuary-ai/terms/sanctuary-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sanctuary-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sanctuary-ai/privacy/sanctuary-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sanctuary-ai-privacy-policy.yml
 created: '2026-05-24'
 description: Sanctuary AI is a Vancouver, British Columbia humanoid robotics company on a mission to create and deploy industrial-grade general-purpose humanoid robots to help address growing labor challenges. Its flagship product is Phoenix, a bipedal humanoid robot designed for dull, dirty, and dangerous work in automotive, manufacturing, and logistics environments. Phoenix is driven by Carbon, Sanctuary AI's proprietary AI control system that mimics human cognitive subsystems — memory, sight, sound, and touch — to translate natural-language tasks into dexterous physical actions. The company is vertically integrated, designing everything from motors and actuators through to generative AI algorithms in-house. Co-founded by James Wells (CEO) and Olivia Norton (CTO/CPO), Sanctuary AI has a private GitHub organization with no public repositories, no developer portal, no public API, no SDK, and no published OpenAPI/AsyncAPI specifications. The commercial model is hardware sales and enterprise
   deployments; Carbon is a proprietary on-board system and there is no public developer surface.
@@ -124,13 +146,24 @@ overview: 'Sanctuary AI is profiled on the [APIs.io](https://apis.io/) network. 
   The Sanctuary AI catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Sanctuary AI''s developer surface includes product news, engineering blog, terms of service, and 12 more developer resources.'
-random_paper: 9
+  Sanctuary AI''s developer surface includes product news, engineering blog, terms of service, and 14 more developer resources.'
+random_paper: 33
 score:
   band: emerging
-  composite: 11.4
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 15.1
+      score: 11.7
+      weight: 0.15
+    base: 14.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.06
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -138,21 +171,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 14.7
-    developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 2.6
-  previous_composite: 11.4
+    contract_quality: 17.5
+    developer_ergonomics: 2.3
+    discoverability: 57.1
+    operational_transparency: 4.8
+  previous_composite: 14.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -161,7 +195,7 @@ score:
 screenshot: https://apis.io/screenshots/sanctuary-ai/sanctuary-ai-2026-06-20T193403.png
 security:
 - kind: domain-security
-  name: Sanctuary Ai Domain Security
+  name: Sanctuary AI Domain Security
   slug: sanctuary-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sanctuary-ai

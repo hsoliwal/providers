@@ -21,30 +21,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Public, unauthenticated GET endpoint returning aggregate social sharing metrics for any URL — clicks and shares broken out per network (facebook, twitter, linkedin, pinterest, whatsapp and dozens more
@@ -57,37 +69,91 @@ apis:
   baseurl_source: declared
   description: Generates the "Key Observations" summary for the Sharing Intelligence Overview page from a compact, pre-aggregated metrics payload. The OpenAI key stays server-side.
   name: ShareThis AI Summary API
+  phrasing_intents:
+  - id: postGenerateAiSummary
+    intent: Get AI summary of a property's sharing metrics
+    question: What are the key observations from a property's social sharing metrics?
+  phrasing_ops: 1
   slug: sharethis-ai-summary-api
 - baseURL: https://platform-api.sharethis.com/v2.0
   baseurl_source: declared
   description: ShareThis apps attached to a property
   name: ShareThis Apps API
+  phrasing_intents:
+  - id: postPropertiesByPropertyIdApps
+    intent: Create or update a website app
+    question: How do I install a share or comment app on my site?
+  - id: listPropertyApps
+    intent: List apps on a property
+    question: Which apps are enabled on my property?
+  - id: getPropertyApp
+    intent: Get an app's configuration on a property
+    question: How do I see the configuration of one app on a property?
+  - id: deletePropertyApp
+    intent: Remove an app from a property
+    question: How do I remove an app from my website property?
+  phrasing_ops: 4
   slug: sharethis-apps-api
 - baseURL: https://platform-api.sharethis.com/v2.0
   baseurl_source: declared
   description: Audience analytics for the Sharing Intelligence page.
   name: ShareThis Audience API
+  phrasing_intents:
+  - id: postAudiencePageviews
+    intent: Get total pageviews for a property
+    question: How many total pageviews has my website had over a date range?
+  phrasing_ops: 1
   slug: sharethis-audience-api
 - baseURL: https://platform-api.sharethis.com/v2.0
   baseurl_source: declared
   description: Managing user authentication
   name: ShareThis Authentication API
+  phrasing_intents:
+  - id: postAuthLogin
+    intent: Log in and get an access token
+    question: How do I get a short-lived JWT to use the ShareThis Platform?
+  phrasing_ops: 1
   slug: sharethis-authentication-api
 - baseURL: https://platform-api.sharethis.com/v2.0
   baseurl_source: declared
   description: Manage machine-to-machine (client_credentials) OAuth credentials for the authenticated account. Create a client to receive a client_id and a client_secret (shown once), then exchange them at /v2.0/mcp
   name: ShareThis OAuth Clients API
+  phrasing_intents:
+  - id: postOauthClients
+    intent: Create an OAuth client
+    question: How do I generate machine-to-machine credentials for my account?
+  - id: getOauthClients
+    intent: List OAuth clients
+    question: Which OAuth clients does my account own?
+  - id: deleteOauthClientsByClientId
+    intent: Delete an OAuth client
+    question: How do I revoke an OAuth client I no longer use?
+  phrasing_ops: 3
   slug: sharethis-oauth-clients-api
 - baseURL: https://platform-api.sharethis.com/v2.0
   baseurl_source: declared
   description: Managing properties. A Property represents a single website or domain and is used to configure and manage multiple apps under that domain.
   name: ShareThis Properties API
+  phrasing_intents:
+  - id: postProperties
+    intent: Create a website property
+    question: How do I add a new website to my ShareThis account?
+  - id: getProperties
+    intent: List my website properties
+    question: Which websites have I added to my account?
+  - id: getPropertiesByPropertyId
+    intent: Get a website property
+    question: How do I look up one property by its ID?
+  - id: postPropertiesByPropertyIdValidate
+    intent: Verify a website property
+    question: How do I prove I own a website property?
+  phrasing_ops: 4
   slug: sharethis-properties-api
 artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/sharethis/capabilities/sharethis-capability-edges.yml
-  title: ''
+  title: ShareThis Business Capability Map
   type: CapabilityMap
   url: capabilities/sharethis-capability-edges.yml
 - group: other
@@ -228,12 +294,37 @@ common:
   title: ''
   type: MCPServer
   url: mcp/sharethis-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/sharethis/terms/sharethis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sharethis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sharethis/privacy/sharethis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sharethis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sharethis/eligibility/sharethis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sharethis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sharethis/ai-preferences/sharethis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sharethis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sharethis/data-license/sharethis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sharethis-data-license.yml
 created: '2026-08-27'
 description: ShareThis is a Palo Alto, California website-tools and audience-data company, founded in 2007 and now operating as a brand of Predactiv following the 2024 corporate rebrand. Its share, follow, reaction, image and video buttons are embedded across millions of publisher sites via a single sharethis.js loader, and the resulting real-time sharing behavior feeds the company's audience, analytics and targeting data products. For developers ShareThis publishes an OpenAPI 3.0.3-described Platform API for managing properties, app configurations, OAuth clients and AI summaries, an unauthenticated Social Share Count API, and a remote Model Context Protocol server at mcp.sharethis.com that exposes property and app management to AI agents over OAuth.
 finops:
 - has_sources: true
   method: derived
-  name: Sharethis Finops
+  name: ShareThis Finops
   primary_unit: ''
   service_category: ''
   slug: sharethis-finops
@@ -248,21 +339,21 @@ modified: '2026-08-27'
 name: ShareThis
 nav: Providers
 network: true
-overview: 'ShareThis publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Summary API, Apps API, Audience API, and 5 more. Tagged areas include Company, Social Sharing, Website Tools, Audience Data, and AdTech.
+overview: 'ShareThis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AI Summary API, Apps API, Audience API, and 5 more. Tagged areas include Company, Social Sharing, Website Tools, Audience Data, and AdTech.
 
 
   The ShareThis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ShareThis'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
+  ShareThis'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 29 more developer resources.'
 plans:
-- name: Sharethis Plans Pricing
+- name: ShareThis Plans Pricing
   plan_count: 1
   slug: sharethis-plans-pricing
 random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Sharethis Rate Limits
+  name: ShareThis Rate Limits
   slug: sharethis-rate-limits
 rules:
 - authorship: generated
@@ -278,29 +369,46 @@ rules:
     warn: 5
   slug: sharethis-rules
 scopes:
-- name: Sharethis Scopes
+- name: ShareThis Scopes
   scope_count: 1
   slug: sharethis-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 50.1
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 15.1
+      score: 28.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 48.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.65
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 52.4
-    developer_ergonomics: 66.1
+    contract_quality: 57.0
+    developer_ergonomics: 64.5
     discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 48.8
+    operational_transparency: 4.8
+  previous_composite: 51.6
   provenance:
     conformance: first-party
     contracts:
@@ -315,9 +423,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -325,21 +433,24 @@ score:
 screenshot: https://apis.io/screenshots/sharethis/sharethis-2026-09-02T155116.png
 security:
 - kind: authentication
-  name: Sharethis Authentication
+  name: ShareThis Authentication
   slug: sharethis-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Sharethis Domain Security
+  name: ShareThis Domain Security
   slug: sharethis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: sharethis-configure-buttons
   slug: sharethis-configure-buttons
+  url: https://artifacts.apis.io/sharethis/skills/sharethis-configure-buttons.md
 - name: sharethis-onboard-property
   slug: sharethis-onboard-property
+  url: https://artifacts.apis.io/sharethis/skills/sharethis-onboard-property.md
 - name: sharethis-share-counts
   slug: sharethis-share-counts
+  url: https://artifacts.apis.io/sharethis/skills/sharethis-share-counts.md
 slug: sharethis
 tags:
 - Company

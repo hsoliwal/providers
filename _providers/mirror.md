@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 5.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Read-only GraphQL data service (Mirror Graph) exposing Mirror Protocol state — synthetic assets (mAssets), prices, positions, and staking — from a single unauthenticated HTTP POST endpoint, with a Gra
@@ -150,10 +162,21 @@ overview: 'Mirror is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Mirror''s developer surface includes documentation, API reference, getting-started guide, engineering blog, CLI, authentication, sandbox, and 13 more developer resources.'
-random_paper: 19
+random_paper: 27
 score:
   band: emerging
-  composite: 16.4
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 15.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.06
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -166,10 +189,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 37.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 16.4
+    operational_transparency: 4.8
+  previous_composite: 17.1
   provenance:
     conformance: derived
     mcp: derived
@@ -178,9 +201,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -195,7 +218,7 @@ security:
 - kind: domain-security
   name: Mirror Domain Security
   slug: mirror-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.3
 - kind: vulnerability-disclosure
   name: Mirror Vulnerability Disclosure
   slug: mirror-vulnerability-disclosure

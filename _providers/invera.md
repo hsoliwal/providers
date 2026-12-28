@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.2
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -89,10 +101,21 @@ overview: 'Invera is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Invera''s developer surface includes support, YouTube channel, and 6 more developer resources.'
-random_paper: 21
+random_paper: 5
 score:
   band: minimal
-  composite: 4.2
+  composite: 4.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.78
+      facet: regulatory
+      mean: 20.6
+      score: 2.1
+      weight: 0.15
+    base: 6.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.96
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -105,9 +128,9 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 51.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -115,7 +138,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 4.2
+  previous_composite: 4.0
   provenance:
     mcp: first-party
   regulatory:
@@ -123,9 +146,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 5.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

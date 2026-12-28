@@ -18,30 +18,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 54.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 2
@@ -64,26 +76,66 @@ apis:
   baseurl_source: declared
   description: Return records for user activity that occurred in your tenant.
   name: Amperity Audit Events API
+  phrasing_intents:
+  - id: list-events
+    intent: List audit events
+    question: Who changed what in my Amperity tenant?
+  phrasing_ops: 1
   slug: amperity-audit-events-api
 - baseURL: https://app.amperity.com/api
   baseurl_source: declared
   description: Return information about campaigns and campaign drafts.
   name: Amperity Campaigns API
+  phrasing_intents:
+  - id: list-campaign-draft
+    intent: List draft campaigns
+    question: Which campaigns are still in draft?
+  - id: list-campaign
+    intent: List published campaigns
+    question: What campaigns have been sent out?
+  phrasing_ops: 2
   slug: amperity-campaigns-api
 - baseURL: https://app.amperity.com/api
   baseurl_source: declared
   description: Return details about ingest jobs.
   name: Amperity Ingest API
+  phrasing_intents:
+  - id: list-ingest-jobs
+    intent: List recent data ingest jobs
+    question: Which data ingest jobs ran in my tenant over the last 7 days?
+  - id: get-ingest-job
+    intent: Get an ingest job's details
+    question: How many records, files and feeds did a specific ingest job process?
+  phrasing_ops: 2
   slug: amperity-ingest-api
 - baseURL: https://app.amperity.com/api
   baseurl_source: declared
   description: Return a list of segments available in your tenant.
   name: Amperity Segments API
+  phrasing_intents:
+  - id: list-segment
+    intent: List segments in the tenant
+    question: Which segments exist in my Amperity tenant?
+  phrasing_ops: 1
   slug: amperity-segments-api
 - baseURL: https://app.amperity.com/api
   baseurl_source: declared
   description: List, run, and stop workflows.
   name: Amperity Workflow API
+  phrasing_intents:
+  - id: list-workflows
+    intent: List workflow runs
+    question: Which workflows ran between two dates?
+  - id: run-workflow
+    intent: Run a workflow
+    question: How do I start a courier group or campaign?
+  - id: get-workflow
+    intent: Get a workflow run
+    question: What state is a workflow in?
+  - id: stop-workflow
+    intent: Stop a running workflow
+    question: How do I stop a workflow that's still running?
+  phrasing_ops: 4
   slug: amperity-workflow-api
 artifact_total: 23
 asyncapis:
@@ -104,7 +156,7 @@ common:
   url: https://amperity.com/blog
 - group: other
   href: https://artifacts.apis.io/amperity/capabilities/amperity-capability-edges.yml
-  title: ''
+  title: Amperity Business Capability Map
   type: CapabilityMap
   url: capabilities/amperity-capability-edges.yml
 - group: agent
@@ -258,6 +310,11 @@ common:
   title: ''
   type: Compliance
   url: https://trust.amperity.com/
+- group: operate
+  href: https://artifacts.apis.io/amperity/deprecation/amperity-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/amperity-deprecation-policy.yml
 created: '2026-07-17'
 description: 'Amperity is a Seattle-based customer data platform (CDP) that helps consumer brands build accurate, unified customer profiles by stitching together fragmented first-party data from across their systems. Using AI-powered identity resolution (its patented Stitch technology), Amperity assembles a durable Customer 360 that powers segmentation, marketing campaigns, personalization, analytics, and activation to downstream destinations. For developers, Amperity exposes three public REST APIs: the Amperity API for programmatic access to tenant resources (campaigns, segments, ingest jobs, audit events, and workflow runs), the Profile API for real-time access to unified customer profiles by index, and the Streaming API for low-latency, high-throughput ingestion of events from external systems. Amperity publishes a downloadable OpenAPI 3.0.3 document for the Amperity API plus a separate unstable preview spec, and it hosts an official remote Model Context Protocol server at mcp.amperity.com
   exposing more than 200 tools across databases, queries, Stitch identity resolution, couriers, destinations, campaigns, journeys and predictive models, gated by OAuth2 authorization-code with PKCE and per-session safety modes. The REST APIs use OAuth2 client-credentials tokens (JWT bearer), cursor pagination, date-based versioning via an api-version header, and an RFC 8594 deprecation/sunset policy. Amperity serves retail, travel, hospitality, financial services, and other consumer-facing verticals.'
@@ -279,18 +336,18 @@ modified: '2026-10-06'
 name: Amperity
 nav: Providers
 network: true
-overview: 'Amperity publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Events API, Campaigns API, Ingest API, and 5 more. Tagged areas include Company, Enterprise, Customer Data Platform, CDP, and Identity Resolution.
+overview: 'Amperity publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Audit Events API, Campaigns API, Ingest API, and 5 more. Tagged areas include Company, Enterprise, Customer Data Platform, CDP, and Identity Resolution.
 
 
   The Amperity catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Amperity''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, CLI, and 27 more developer resources.'
+  Amperity''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, CLI, and 28 more developer resources.'
 plans:
 - name: Amperity Plans Pricing
   plan_count: 0
   slug: amperity-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 4
   name: Amperity Rate Limits
@@ -311,21 +368,38 @@ rules:
 score:
   band: developing
   composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 15.1
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.53
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 31.8
-    contract_quality: 58.7
-    developer_ergonomics: 68.5
+    contract_quality: 61.1
+    developer_ergonomics: 69.2
     discoverability: 73.2
-    operational_transparency: 81.6
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -333,7 +407,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.6
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -349,9 +423,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -374,10 +448,13 @@ skill_count: 3
 skills:
 - name: Operate Amperity safely over MCP
   slug: amperity-mcp-safe-operation
+  url: https://artifacts.apis.io/amperity/skills/amperity-mcp-safe-operation.md
 - name: Paginate any Amperity list endpoint
   slug: amperity-paginate-list-endpoints
+  url: https://artifacts.apis.io/amperity/skills/amperity-paginate-list-endpoints.md
 - name: Run and monitor an Amperity workflow
   slug: amperity-run-and-monitor-workflow
+  url: https://artifacts.apis.io/amperity/skills/amperity-run-and-monitor-workflow.md
 slug: amperity
 tags:
 - Company

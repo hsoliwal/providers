@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Us Army Agentic Access
+  name: US Army Agentic Access
   operation_count: 4
   slug: us-army-agentic-access
   summary_line: 4 operations
@@ -113,12 +125,12 @@ created: '2024-11-21'
 description: The US Army is the largest branch of the United States military and is responsible for conducting ground combat operations. Its mission is to defend the nation and support humanitarian, peacekeeping, and training missions worldwide. The Army maintains a public API at api.army.mil providing access to news articles, events, and official content using OpenAPI 3 specification.
 examples:
 - key_count: 2
-  name: Us Army Public Get Article By Id Example
+  name: US Army Public Get Article By Id Example
   slug: us-army-public-get-article-by-id-example
 finops:
 - has_sources: false
   method: generated
-  name: Us Army Finops
+  name: US Army Finops
   primary_unit: request
   service_category: API
   slug: us-army-finops
@@ -129,7 +141,7 @@ json_schemas:
   property_count: 11
   slug: us-army-article
 json_structures:
-- name: Us Army Article Structure
+- name: US Army Article Structure
   property_count: 0
   slug: us-army-article-structure
 jsonld:
@@ -142,18 +154,18 @@ modified: '2026-05-19'
 name: US Army
 nav: Providers
 network: true
-overview: 'US Army publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Articles API, Events API, News API, and 1 more. Tagged areas include Army, Federal Government, Military, Defense, and Open Data.
+overview: 'US Army publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Articles API, Events API, News API, and 1 more. Tagged areas include Army, Federal Government, Military, Defense, and Open Data.
 
 
   The US Army catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
 plans:
-- name: Us Army Plans Pricing
+- name: US Army Plans Pricing
   plan_count: 3
   slug: us-army-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 5
-  name: Us Army Rate Limits
+  name: US Army Rate Limits
   slug: us-army-rate-limits
 rules:
 - authorship: generated
@@ -181,7 +193,18 @@ rules:
   slug: us-army-public-rules
 score:
   band: emerging
-  composite: 25.5
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.8
+      facet: regulatory
+      mean: 13.3
+      score: 8.0
+      weight: 0.15
+    base: 26.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.76
   coverage:
     artifact_dirs: 17
     catalog_earned: 55.9
@@ -191,18 +214,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 53.4
-    developer_ergonomics: 9.5
+    contract_quality: 58.1
+    developer_ergonomics: 9.3
     discoverability: 57.1
-    operational_transparency: 13.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.5
+  previous_composite: 25.8
   provenance:
     agentic_access: derived
     contracts:
@@ -215,9 +238,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -226,7 +249,7 @@ score:
 screenshot: https://apis.io/screenshots/us-army/us-army-2026-06-20T200556.png
 security:
 - kind: domain-security
-  name: Us Army Domain Security
+  name: US Army Domain Security
   slug: us-army-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: us-army

@@ -1,52 +1,61 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Cartviral Com Agentic Access
+  name: CartViral Agentic Access
   operation_count: 34
   slug: cartviral-com-agentic-access
   summary_line: 34 operations · 20 acting
@@ -114,6 +123,11 @@ apis:
   slug: cartviral-com-static-ads-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/cartviral-com/capabilities/cartviral-com-capability-edges.yml
+  title: CartViral Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cartviral-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cartviral-com/agentic-access/cartviral-com-agentic-access.yml
   title: ''
@@ -232,6 +246,11 @@ common:
   title: ''
   type: Website
   url: https://cartviral.com/
+- group: other
+  href: https://artifacts.apis.io/cartviral-com/privacy/cartviral-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cartviral-com-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -258,15 +277,15 @@ modified: '2026-11-03'
 name: CartViral
 nav: Providers
 network: true
-overview: 'CartViral publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Carousels API, Characters API, and 9 more. Tagged areas include Company, Artificial Intelligence, E-Commerce, Video Generation, and Marketing.
+overview: 'CartViral publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Account API, Carousels API, Characters API, and 9 more. Tagged areas include Company, Artificial Intelligence, E-Commerce, Video Generation, and Marketing.
 
 
   The CartViral catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CartViral''s developer surface includes support, pricing, documentation, API reference, authentication, and 20 more developer resources.'
+  CartViral''s developer surface includes support, pricing, documentation, API reference, authentication, and 22 more developer resources.'
 plans:
-- name: Cartviral Com Plans Pricing
+- name: CartViral Plans Pricing
   plan_count: 4
   slug: cartviral-com-plans-pricing
 random_paper: 12
@@ -284,27 +303,46 @@ rules:
     warn: 2
   slug: cartviral-com-rules
 scopes:
-- name: Cartviral Com Scopes
+- name: CartViral Scopes
   scope_count: 1
   slug: cartviral-com-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.86
+      facet: regulatory
+      mean: 17.9
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.05
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 54.8
-    developer_ergonomics: 24.4
-    discoverability: 65.0
+    contract_quality: 61.7
+    developer_ergonomics: 34.3
+    discoverability: 75.0
     operational_transparency: 0.0
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,26 +358,27 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Cartviral Com Authentication
+  name: CartViral Authentication
   slug: cartviral-com-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Cartviral Com Domain Security
+  name: CartViral Domain Security
   slug: cartviral-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: cartviral-com-create-product-clips
   slug: cartviral-com-create-product-clips
+  url: https://artifacts.apis.io/cartviral-com/skills/cartviral-com-create-product-clips.md
 slug: cartviral-com
 tags:
 - Company

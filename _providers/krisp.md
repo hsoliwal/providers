@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,11 +68,24 @@ apis:
   baseurl_source: declared
   description: Programmatic retrieval of licensed SDK packages and model files.
   name: Krisp SDK Distribution API
+  phrasing_intents:
+  - id: getSdkVersionDownloadUrls
+    intent: Get download URLs for an SDK version
+    question: Where do I get temporary links to download an SDK version and its models?
+  phrasing_ops: 1
   slug: krisp-sdk-distribution-api
 - baseURL: https://api.developers.krisp.ai
   baseurl_source: declared
   description: Session minting and language discovery for the real-time voice translation service.
   name: Krisp Voice Translation API
+  phrasing_intents:
+  - id: createVoiceTranslationSessionToken
+    intent: Mint a short-lived session key for voice translation
+    question: How do I get a short-lived key for the voice translation WebSocket?
+  - id: listVoiceTranslationLanguages
+    intent: List languages available for voice translation
+    question: Which languages can I translate between for voice translation?
+  phrasing_ops: 2
   slug: krisp-voice-translation-api
 artifact_total: 16
 asyncapis:
@@ -168,7 +193,7 @@ common:
   url: https://sdk-docs.krisp.ai/changelog
 - group: operate
   href: https://artifacts.apis.io/krisp/changelog/krisp-changelog.yml
-  title: ''
+  title: Krisp SDK changelog artifact
   type: ChangeLog
   url: changelog/krisp-changelog.yml
 - group: start
@@ -250,6 +275,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/krisp/terms/krisp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/krisp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/krisp/privacy/krisp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/krisp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/krisp/compliance/krisp-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/krisp-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/krisp/eligibility/krisp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/krisp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/krisp/ai-preferences/krisp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/krisp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/krisp/data-license/krisp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/krisp-data-license.yml
 created: '2026-07-17'
 description: 'Krisp is a Voice AI platform whose real-time speech-enhancement models run on over 200 million devices, licensed by Discord, Twilio, and VMware among others. Beyond its consumer AI Note Taker, Krisp ships a developer surface: the AI Voice SDK family (VIVA for voice AI agents — voice isolation, turn prediction, interruption prediction, VAD; and RTC for human-to-human calls — accent conversion, bidirectional noise cancellation, background voice cancellation) across Windows, macOS, Linux, Web (JS/WASM), iOS, and Android with C++, Python, Node.js, Go, Rust, and JavaScript bindings, plus framework integrations for LiveKit, WebRTC, and Pipecat. Krisp also runs a self-serve Voice Translation API — a streaming WebSocket speech-to-speech translation service covering 61 languages behind a REST session-token mint — and a programmatic SDK and model download REST API for CI/CD pipelines.'
 finops:
@@ -266,13 +321,13 @@ modified: '2026-10-06'
 name: Krisp
 nav: Providers
 network: true
-overview: 'Krisp publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: SDK Distribution API and Voice Translation API. Tagged areas include Company, Artificial Intelligence, Voice AI, Speech, and Audio.
+overview: 'Krisp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: SDK Distribution API and Voice Translation API. Tagged areas include Company, Artificial Intelligence, Voice AI, Speech, and Audio.
 
 
   The Krisp catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Krisp''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Krisp''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Krisp Plans Pricing
   plan_count: 10
@@ -280,7 +335,7 @@ plans:
 - name: Krisp Price Estimates
   plan_count: 0
   slug: krisp-price-estimates
-random_paper: 1
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -295,24 +350,35 @@ rules:
     warn: 1
   slug: krisp-rules
 score:
-  band: strong
-  composite: 54.9
+  band: developing
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.28
+      facet: regulatory
+      mean: 17.9
+      score: 33.1
+      weight: 0.15
+    base: 51.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.88
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 22.4
-    developer_ergonomics: 67.3
+    contract_quality: 22.9
+    developer_ergonomics: 65.7
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 51.7
+    operational_transparency: 28.6
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -328,9 +394,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -358,8 +424,10 @@ skill_count: 2
 skills:
 - name: Run a Krisp real-time voice translation session
   slug: krisp-real-time-voice-translation
+  url: https://artifacts.apis.io/krisp/skills/krisp-real-time-voice-translation.md
 - name: Pull Krisp SDK and model artifacts into a CI/CD pipeline
   slug: krisp-sdk-download-pipeline
+  url: https://artifacts.apis.io/krisp/skills/krisp-sdk-download-pipeline.md
 slug: krisp
 tags:
 - Company

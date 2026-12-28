@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Client-side JavaScript API for embedding interactive Desmos calculators (Graphing, 3D, Geometry, Scientific, Four-Function) into web pages and apps, controlled through a browser object model.
@@ -47,7 +59,7 @@ apis:
 artifact_total: 3
 common:
 - group: other
-  title: ''
+  title: Amplify
   type: ParentCompany
   url: https://apis.io/providers/amplify/
 - group: company
@@ -133,6 +145,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/desmos-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/desmos/terms/desmos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/desmos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/desmos/privacy/desmos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/desmos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/desmos/eligibility/desmos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/desmos-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/desmos/data-license/desmos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/desmos-data-license.yml
 created: '2026-07-17'
 description: Desmos (Desmos Studio PBC) is the dead-simple way to embed rich, interactive math into a web page or web app. Its developer product is not a REST API but a client-side JavaScript library that mounts embeddable calculators — a full-featured Graphing Calculator, a 3D Calculator, and Geometry, Scientific, and Four-Function calculators — controlled through a browser object model (expressions, graph state, screenshots, and events). The API loads via a single versioned script include and authenticates with an API key passed as a URL parameter. Founded in 2011 by Eli Luberoff and originally backed by GV, the world-renowned Desmos calculators now operate as an independent public benefit corporation and remain free to all, while the Desmos curriculum business was acquired by Amplify in 2022.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/desmos.png
@@ -144,13 +176,24 @@ network: true
 overview: 'Desmos is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Education, Mathematics, and Graphing Calculator.
 
 
-  Desmos'' developer surface includes documentation, API reference, getting-started guide, signup flow, changelog, engineering blog, authentication, and 13 more developer resources.'
-random_paper: 3
+  Desmos'' developer surface includes documentation, API reference, getting-started guide, signup flow, changelog, engineering blog, authentication, and 17 more developer resources.'
+random_paper: 11
 score:
   band: thin
-  composite: 30.7
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 18.4
+      score: 14.1
+      weight: 0.15
+    base: 31.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.33
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -158,21 +201,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 58.1
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 30.7
+    operational_transparency: 38.1
+  previous_composite: 31.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

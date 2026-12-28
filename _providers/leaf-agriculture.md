@@ -1,51 +1,68 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 107
+- acting_count: 110
   human_in_the_loop: 1
   name: Leaf Agriculture Agentic Access
-  operation_count: 234
+  operation_count: 257
   slug: leaf-agriculture-agentic-access
-  summary_line: 234 operations · 107 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 257 operations · 110 acting · 1 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://api.withleaf.io
   baseurl_source: spec
@@ -342,7 +359,11 @@ apis:
   description: The Weather API from Leaf Agriculture — 8 operation(s) for weather.
   name: Leaf Agriculture Weather API
   slug: leaf-agriculture-weather-api
-artifact_total: 126
+artifact_total: 133
+asyncapis:
+- description: ''
+  name: Leaf Agriculture Webhooks
+  slug: leaf-agriculture-webhooks
 collections:
 - collection_type: open
   name: Leaf Agriculture Leaf API Reference > Alerts API
@@ -525,6 +546,87 @@ collections:
   name: Leaf Agriculture Leaf API
   slug: open-leaf-agriculture
 common:
+- group: agent
+  href: https://artifacts.apis.io/leaf-agriculture/well-known/leaf-agriculture-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/leaf-agriculture-well-known.yml
+- group: design
+  href: https://artifacts.apis.io/leaf-agriculture/rules/leaf-agriculture-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/leaf-agriculture-rules.yml
+- group: design
+  href: https://artifacts.apis.io/leaf-agriculture/vocabulary/leaf-agriculture-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/leaf-agriculture-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/leaf-agriculture/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/leaf-agriculture/asyncapi/leaf-agriculture-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/leaf-agriculture-webhooks.yml
+- group: auth
+  href: https://artifacts.apis.io/leaf-agriculture/authentication/leaf-agriculture-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/leaf-agriculture-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/leaf-agriculture/errors/leaf-agriculture-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/leaf-agriculture-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/leaf-agriculture/conformance/leaf-agriculture-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/leaf-agriculture-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/leaf-agriculture/llms/leaf-agriculture-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/leaf-agriculture-llms.txt
+- group: other
+  href: https://artifacts.apis.io/leaf-agriculture/a2a/leaf-agriculture-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/leaf-agriculture-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/leaf-agriculture/mcp/leaf-agriculture-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/leaf-agriculture-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/leaf-agriculture/hosts/leaf-agriculture-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/leaf-agriculture-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/leaf-agriculture/vendors/leaf-agriculture-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/leaf-agriculture-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.withleaf.io/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://portal.withleaf.io/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://withleaf.io/whats-new/index.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.withleaf.io/getting-started/welcome
 - group: commercial
   href: https://artifacts.apis.io/leaf-agriculture/plans/leaf-agriculture-plans-pricing.yml
   title: ''
@@ -542,7 +644,7 @@ common:
   url: finops/leaf-agriculture-finops.yml
 - group: other
   href: https://artifacts.apis.io/leaf-agriculture/capabilities/leaf-agriculture-capability-edges.yml
-  title: ''
+  title: Leaf Agriculture Business Capability Map
   type: CapabilityMap
   url: capabilities/leaf-agriculture-capability-edges.yml
 - group: agent
@@ -595,86 +697,126 @@ modified: '2026-05-19'
 name: Leaf Agriculture
 nav: Providers
 network: true
-overview: 'Leaf Agriculture publishes 59 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Authentication API, Authentication > ClimateFieldView API, and 56 more. Tagged areas include Agriculture, Farm Data, Field Boundaries, Machine Operations, and Provider Integrations.
+overview: 'Leaf Agriculture publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 59 APIs, including Alerts API, Authentication API, Authentication > ClimateFieldView API, and 56 more. Tagged areas include Agriculture, Farm Data, Field Boundaries, Machine-Operations, and Provider Integrations.
 
 
-  The Leaf Agriculture catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Leaf Agriculture catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Leaf Agriculture''s developer surface includes documentation and 10 more developer resources.'
+  Leaf Agriculture''s developer surface includes authentication, changelog, getting-started guide, documentation, and 24 more developer resources.'
 plans:
 - name: Leaf Agriculture Plans Pricing
   plan_count: 3
   slug: leaf-agriculture-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Leaf Agriculture Rate Limits
   slug: leaf-agriculture-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 84
+  effective_rule_count: 87
   extends:
   - spectral:oas
   name: Leaf Agriculture API Rules
-  rule_count: 43
+  rule_count: 46
   severity_counts:
     error: 36
     hint: 0
-    info: 2
-    warn: 5
+    info: 4
+    warn: 6
   slug: leaf-agriculture-rules
 score:
-  band: thin
-  composite: 30.2
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 39.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.95
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 42.5
+    artifact_dirs: 29
+    catalog_earned: 43.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 13.6
-    contract_quality: 43.0
-    developer_ergonomics: 33.3
+    access_clarity: 6.4
+    contract_governance: 22.0
+    contract_quality: 55.8
+    developer_ergonomics: 43.6
     discoverability: 66.7
-    operational_transparency: 10.5
-  previous_composite: 29.7
+    operational_transparency: 47.6
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 49.6
-      total: 119
+      marker_coverage: 96.6
+      total: 59
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/leaf-agriculture/leaf-agriculture-2026-06-20T184352.png
 security:
+- kind: authentication
+  name: Leaf Agriculture Authentication
+  slug: leaf-agriculture-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Leaf Agriculture Domain Security
   slug: leaf-agriculture-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 5
+skills:
+- name: leaf-agriculture-alerts-manage-webhook
+  slug: leaf-agriculture-alerts-manage-webhook
+  url: https://artifacts.apis.io/leaf-agriculture/skills/leaf-agriculture-alerts-manage-webhook.md
+- name: leaf-agriculture-authenticate-climatefieldview
+  slug: leaf-agriculture-authenticate-climatefieldview
+  url: https://artifacts.apis.io/leaf-agriculture/skills/leaf-agriculture-authenticate-climatefieldview.md
+- name: leaf-agriculture-create-sharing-and-permissions
+  slug: leaf-agriculture-create-sharing-and-permissions
+  url: https://artifacts.apis.io/leaf-agriculture/skills/leaf-agriculture-create-sharing-and-permissions.md
+- name: leaf-agriculture-get-operation-with-images
+  slug: leaf-agriculture-get-operation-with-images
+  url: https://artifacts.apis.io/leaf-agriculture/skills/leaf-agriculture-get-operation-with-images.md
+- name: leaf-agriculture-manage-leaf-users
+  slug: leaf-agriculture-manage-leaf-users
+  url: https://artifacts.apis.io/leaf-agriculture/skills/leaf-agriculture-manage-leaf-users.md
 slug: leaf-agriculture
 tags:
 - Agriculture
 - Farm Data
 - Field Boundaries
-- Machine Operations
+- Machine-Operations
 - Provider Integrations
 - Unified API
 - Weather

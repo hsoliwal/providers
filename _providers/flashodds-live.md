@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Flash Props API provides player-props data and MCP services.
@@ -49,7 +61,7 @@ apis:
   description: Sorqen API is a sports fair-value API and MCP server by Flash AI Solutions, providing sportsbook-derived no-vig probabilities, confidence, provenance, history, and prediction-market reference pricing.
   name: Sorqen API API
   slug: sorqen-api-api
-artifact_total: 10
+artifact_total: 11
 common:
 - group: design
   href: https://artifacts.apis.io/flashodds-live/rules/flashodds-live-rules.yml
@@ -156,8 +168,36 @@ common:
   title: ''
   type: Website
   url: https://flashodds.live/
+- group: commercial
+  href: https://artifacts.apis.io/flashodds-live/terms/flashodds-live-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flashodds-live-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flashodds-live/privacy/flashodds-live-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flashodds-live-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flashodds-live/eligibility/flashodds-live-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flashodds-live-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flashodds-live/ai-preferences/flashodds-live-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flashodds-live-ai-preferences.yml
 created: '2026-10-30'
 description: FlashOdds Live provides real-time sports betting odds and analytics through a modern API, enabling developers to integrate live odds, event data, and betting market information into applications, websites, and platforms. The service offers comprehensive coverage of major sports, detailed market depth, and historical data, supporting use cases such as odds comparison, betting widgets, and automated trading strategies. It emphasizes low latency, high reliability, and clear documentation for seamless integration.
+finops:
+- has_sources: true
+  method: derived
+  name: flashodds-live Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: flashodds-live-finops
+  template: false
 image: https://flashodds.live/og/site
 json_schemas:
 - name: FairValue
@@ -179,18 +219,18 @@ modified: '2026-10-30'
 name: flashodds-live
 nav: Providers
 network: true
-overview: 'flashodds-live publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Sorqen API API, and 1 more. Tagged areas include Sports, Betting, Odds, Real-Time, and Analytics.
+overview: 'flashodds-live publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Sorqen API API, and 1 more. Tagged areas include Sports, Betting, Odds, Real-Time, and Analytics.
 
 
   The flashodds-live catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  flashodds-live''s developer surface includes authentication, pricing, documentation, getting-started guide, API reference, and 18 more developer resources.'
+  flashodds-live''s developer surface includes authentication, pricing, documentation, getting-started guide, API reference, and 22 more developer resources.'
 plans:
-- name: Flashodds Live Plans Pricing
+- name: flashodds-live Plans Pricing
   plan_count: 4
   slug: flashodds-live-plans-pricing
-random_paper: 13
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -205,24 +245,41 @@ rules:
     warn: 1
   slug: flashodds-live-rules
 score:
-  band: developing
-  composite: 43.2
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.8
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 74.8
+    artifact_dirs: 28
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 60.5
-    developer_ergonomics: 31.0
-    discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 53.9
+    contract_quality: 67.9
+    developer_ergonomics: 48.8
+    discoverability: 83.9
+    operational_transparency: 14.3
+  previous_composite: 55.8
   provenance:
     conformance: derived
   regulatory:
@@ -230,21 +287,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/flashodds-live/flashodds-live-2026-11-03T132122.png
 security:
 - kind: authentication
-  name: Flashodds Live Authentication
+  name: flashodds-live Authentication
   slug: flashodds-live-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Flashodds Live Domain Security
+  name: flashodds-live Domain Security
   slug: flashodds-live-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: flashodds-live

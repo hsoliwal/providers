@@ -1,53 +1,68 @@
 ---
 access_model:
   confidence: high
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium (free trial) · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
   - rate-limits
   - security
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.5
-  scored_at: '2026-11-06'
+  score: 68.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Mailfloss Agentic Access
+  name: mailfloss Agentic Access
   operation_count: 33
   slug: mailfloss-agentic-access
   summary_line: 33 operations · 14 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.mailfloss.com
   baseurl_source: declared
@@ -80,17 +95,61 @@ apis:
   name: mailfloss Team API
   slug: mailfloss-team-api
 - baseURL: https://api.mailfloss.com
-  baseurl_source: declared
-  description: Single-email verification endpoints
+  baseurl_source: spec
+  description: ''
   name: mailfloss Verification API
   slug: mailfloss-verification-api
+- baseURL: https://api.mailfloss.com
+  baseurl_source: declared
+  description: Single-email verification endpoints
+  name: mailfloss API
+  slug: mailfloss-api
 - baseURL: https://api.mailfloss.com
   baseurl_source: declared
   description: Webhook subscriptions — event notifications POSTed to your endpoints
   name: mailfloss Webhooks API
   slug: mailfloss-webhooks-api
-artifact_total: 16
+- baseURL: https://api.mailfloss.com/
+  baseurl_source: declared
+  description: mailfloss email batch verification API
+  name: Mailfloss batch verify API
+  slug: mailfloss-batch-verify-api
+- baseURL: https://api.mailfloss.com/
+  baseurl_source: declared
+  description: mailfloss email verification API
+  name: Mailfloss Verify API
+  slug: mailfloss-verify-api
+artifact_total: 30
+asyncapis:
+- description: ''
+  name: Mailfloss Webhooks
+  slug: mailfloss-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/mailfloss/asyncapi/mailfloss-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/mailfloss-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailfloss/finops/mailfloss-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/mailfloss-finops.yml
+- group: build
+  href: https://artifacts.apis.io/mailfloss/integrations/mailfloss-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/mailfloss-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/mailfloss/capabilities/mailfloss-capability-edges.yml
+  title: Mailfloss Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mailfloss-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/mailfloss/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/mailfloss/agentic-access/mailfloss-agentic-access.yml
   title: ''
@@ -207,7 +266,7 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://api.mailfloss.com\
+  url: https://developers.mailfloss.com
 - group: build
   title: ''
   type: GitHubOrganization
@@ -241,7 +300,7 @@ common:
 - group: operate
   title: ''
   type: Support
-  url: https://status.mailfloss.com
+  url: https://docs.mailfloss.com
 - group: company
   title: ''
   type: Blog
@@ -258,86 +317,182 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mailfloss.com/privacy
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: null
-    url: https://developers.mailfloss.com/mcp
-  - status: null
-    url: https://api.mailfloss.com/swagger.json
-  - status: 401
-    url: https://api.mailfloss.com/mcp
-  - status: 200
-    url: https://mailfloss.com/
-  reason: partner-login
-  state: gated
+- group: commercial
+  href: https://artifacts.apis.io/mailfloss/terms/mailfloss-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailfloss-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailfloss/privacy/mailfloss-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailfloss-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mailfloss/eligibility/mailfloss-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mailfloss-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mailfloss/ai-preferences/mailfloss-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mailfloss-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailfloss/data-license/mailfloss-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mailfloss-data-license.yml
+- group: operate
+  title: ''
+  type: Status
+  url: https://status.mailfloss.com
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://api.mailfloss.com/mcp
+- group: auth
+  title: ''
+  type: X-OAuthProtectedResource
+  url: https://api.mailfloss.com/.well-known/oauth-protected-resource
+- group: docs
+  title: ''
+  type: X-OpenAPICanonical
+  url: https://api.mailfloss.com/v1/openapi.json
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://mailfloss.com/apis.json
+- group: agent
+  href: https://artifacts.apis.io/mailfloss/mcp/mailfloss-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/mailfloss-mcp.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailfloss/mailfloss-mcp
 created: '2026-11-03'
 description: mailfloss provides an automated email verification service that cleans email lists on autopilot, preventing bot sign‑ups, typos, and bounces. Founded to solve deliverability problems, it integrates with major ESPs, offers real‑time typo fixing, and supports teams of any size. The platform runs continuously, protecting sender reputation and reducing ad spend by ensuring only valid addresses remain in marketing lists.
+finops:
+- has_sources: true
+  method: derived
+  name: mailfloss Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: mailfloss-finops
+  template: false
 image: https://mailfloss.com/og-default.png
+json_schemas:
+- name: BatchVerify
+  property_count: 1
+  slug: mailfloss-batch-verify
+- name: JobCancel
+  property_count: 1
+  slug: mailfloss-job-cancel
+- name: Job
+  property_count: 10
+  slug: mailfloss-job
+- name: ResultsArray
+  property_count: 0
+  slug: mailfloss-results-array
+- name: Verify
+  property_count: 10
+  slug: mailfloss-verify
 jsonld:
 - class_count: 1
   name: Mailfloss Context
   property_count: 1
   slug: mailfloss-context
 layout: provider
-modified: '2026-11-03'
+mcp_servers:
+- description: ''
+  name: mailfloss MCP Server
+  slug: mcp
+modified: '2026-11-11'
 name: mailfloss
 nav: Providers
 network: true
-overview: 'mailfloss publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Batch API, Integrations API, and 5 more. Tagged areas include Email Verification, Marketing, Software-as-a-Service, Automation, and Deliverability.
+overview: 'mailfloss publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Batch API, Integrations API, and 8 more. Tagged areas include Email Verification, Marketing, Software-as-a-Service, Automation, and Deliverability.
 
 
-  The mailfloss catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The mailfloss catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  mailfloss'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
+  mailfloss'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 46 more developer resources.'
 plans:
-- name: Mailfloss Plans Pricing
-  plan_count: 3
+- name: mailfloss Plans Pricing
+  plan_count: 4
   slug: mailfloss-plans-pricing
 random_paper: 10
 rate_limits:
-- limit_count: 2
-  name: Mailfloss Rate Limits
+- limit_count: 1
+  name: mailfloss Rate Limits
   slug: mailfloss-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: mailfloss API Rules
-  rule_count: 62
+  rule_count: 70
   severity_counts:
-    error: 55
+    error: 56
     hint: 0
-    info: 3
-    warn: 4
+    info: 8
+    warn: 6
   slug: mailfloss-rules
 score:
-  band: developing
-  composite: 51.2
+  band: exemplar
+  composite: 67.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.64
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 67.8
+    artifact_dirs: 41
+    catalog_earned: 69.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 47.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 56.1
-    developer_ergonomics: 41.7
-    discoverability: 66.1
-    operational_transparency: 42.1
+    contract_quality: 76.1
+    developer_ergonomics: 64.5
+    discoverability: 68.3
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 67.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 8
+      marker_coverage: 100.0
+      total: 10
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -347,26 +502,38 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/mailfloss/mailfloss-2026-12-08T225801.png
 security:
 - kind: authentication
-  name: Mailfloss Authentication
+  name: mailfloss Authentication
   slug: mailfloss-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Mailfloss Domain Security
+  name: mailfloss Domain Security
   slug: mailfloss-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mailfloss Vulnerability Disclosure
+  name: mailfloss Vulnerability Disclosure
   slug: mailfloss-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: mailfloss-batch-verify
+  slug: mailfloss-batch-verify
+  url: https://artifacts.apis.io/mailfloss/skills/mailfloss-batch-verify.md
+- name: mailfloss-connect-and-test-integration
+  slug: mailfloss-connect-and-test-integration
+  url: https://artifacts.apis.io/mailfloss/skills/mailfloss-connect-and-test-integration.md
+- name: mailfloss-manage-webhooks
+  slug: mailfloss-manage-webhooks
+  url: https://artifacts.apis.io/mailfloss/skills/mailfloss-manage-webhooks.md
 slug: mailfloss
 tags:
 - Email Verification

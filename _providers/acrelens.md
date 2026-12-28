@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Land suitability scoring API for any US property: off-grid, rural, recreational, investment'
@@ -73,7 +85,18 @@ overview: AcreLens is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 random_paper: 5
 score:
   band: minimal
-  composite: 5.8
+  composite: 5.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.67
+      facet: regulatory
+      mean: 13.3
+      score: 2.2
+      weight: 0.15
+    base: 6.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.2
   coverage:
     artifact_dirs: 5
     catalog_earned: 22.0
@@ -86,10 +109,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 5.8
+  previous_composite: 5.2
   provenance:
     mcp: first-party
   regulatory:
@@ -97,9 +120,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -108,7 +131,7 @@ score:
 screenshot: https://apis.io/screenshots/acrelens/acrelens-2026-06-20T163956.png
 security:
 - kind: domain-security
-  name: Acrelens Domain Security
+  name: AcreLens Domain Security
   slug: acrelens-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: acrelens

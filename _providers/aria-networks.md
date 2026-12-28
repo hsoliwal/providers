@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Aria API is the REST control surface for the Aria Networks Deep Networking platform. Its unauthenticated root index at https://api.arianetworks.com/ advertises version 1.0.0 and sixteen resource g
@@ -95,6 +107,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/aria-networks-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/aria-networks/terms/aria-networks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aria-networks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aria-networks/privacy/aria-networks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aria-networks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aria-networks/eligibility/aria-networks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aria-networks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aria-networks/ai-preferences/aria-networks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aria-networks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aria-networks/data-license/aria-networks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aria-networks-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: Aria Networks runs a live REST API at api.arianetworks.com whose unauthenticated root index advertises sixteen /v1 resource groups, but its Mintlify documentation site 302-redirects every single path — including /llms.txt and /docs.json — to /login, and the doc_url that every API error response points at (https://api.arianetworks.com/reference) returns 404, so no reference or spec is reachable without a customer account.
@@ -127,13 +164,24 @@ network: true
 overview: 'Aria Networks is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Networking, Data Center, Artificial Intelligence, and Infrastructure.
 
 
-  Aria Networks'' developer surface includes documentation, engineering blog, support, and 9 more developer resources.'
-random_paper: 7
+  Aria Networks'' developer surface includes documentation, engineering blog, support, and 14 more developer resources.'
+random_paper: 31
 score:
   band: emerging
-  composite: 19.5
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    base: 21.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.6
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -141,13 +189,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 19.5
+  previous_composite: 21.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -156,9 +204,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.4
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -76,10 +88,21 @@ name: Castore
 nav: Providers
 network: true
 overview: Castore is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Sportswear, Apparel, Performance, United Kingdom, and E-Commerce.
-random_paper: 9
+random_paper: 33
 score:
   band: minimal
-  composite: 3.5
+  composite: 3.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 4.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.06
   coverage:
     artifact_dirs: 6
     catalog_earned: 25.0
@@ -103,7 +126,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 3.5
+  previous_composite: 3.1
   provenance:
     mcp: first-party
   regulatory:
@@ -111,9 +134,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -123,7 +146,7 @@ security:
 - kind: domain-security
   name: Castore Domain Security
   slug: castore-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: castore
 tags:
 - Sportswear

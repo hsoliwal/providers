@@ -15,37 +15,49 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 10
+- acting_count: 24
   human_in_the_loop: 0
   name: Fyndiq Agentic Access
-  operation_count: 16
+  operation_count: 46
   slug: fyndiq-agentic-access
-  summary_line: 16 operations · 10 acting
+  summary_line: 46 operations · 24 acting
 api_count: 1
 apis:
 - baseURL: https://merchants-api.fyndiq.se/api/v1
@@ -117,7 +129,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/fyndiq/capabilities/fyndiq-capability-edges.yml
-  title: ''
+  title: Fyndiq Business Capability Map
   type: CapabilityMap
   url: capabilities/fyndiq-capability-edges.yml
 - group: other
@@ -243,14 +255,14 @@ modified: '2026-07-19'
 name: Fyndiq
 nav: Providers
 network: true
-overview: 'Fyndiq publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Articles API, Orders API, Carrier Codes API, and 8 more. Tagged areas include Company, Consumer, Marketplace, E-Commerce, and Retail.
+overview: 'Fyndiq publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Articles API, Orders API, Carrier Codes API, and 8 more. Tagged areas include Company, Consumer, Marketplace, E-Commerce, and Retail.
 
 
   The Fyndiq catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Fyndiq''s developer surface includes documentation, API reference, support, authentication, sandbox, and 21 more developer resources.'
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -266,22 +278,39 @@ rules:
   slug: fyndiq-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.04
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 33.5
-    developer_ergonomics: 63.7
+    contract_quality: 47.4
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -290,15 +319,15 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 36.4
+  previous_composite: 39.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 21.4
+      callable: 0.0
       derived: 0
-      marker_coverage: 78.6
-      total: 14
+      marker_coverage: 100.0
+      total: 11
     mcp: derived
     skills: derived
   regulatory:
@@ -306,9 +335,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -327,8 +356,10 @@ skill_count: 2
 skills:
 - name: Fulfil Fyndiq orders
   slug: fyndiq-fulfill-orders
+  url: https://artifacts.apis.io/fyndiq/skills/fyndiq-fulfill-orders.md
 - name: Manage the Fyndiq product catalog
   slug: fyndiq-manage-product-catalog
+  url: https://artifacts.apis.io/fyndiq/skills/fyndiq-manage-product-catalog.md
 slug: fyndiq
 tags:
 - Company

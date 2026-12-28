@@ -15,37 +15,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 40
+- acting_count: 39
   human_in_the_loop: 0
-  name: 1Komma5 Agentic Access
+  name: 1KOMMA5° Agentic Access
   operation_count: 73
   slug: 1komma5-agentic-access
-  summary_line: 73 operations · 40 acting
+  summary_line: 73 operations · 39 acting
 api_count: 1
 apis:
 - description: The Heartbeat API is the customer-facing energy API behind the 1KOMMA5° mobile apps and the Heartbeat AI platform — sites and systems, live power snapshots for PV, battery, heat pump and EV charger, e
@@ -275,7 +287,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/1komma5/capabilities/1komma5-capability-edges.yml
-  title: ''
+  title: 1KOMMA5° Business Capability Map
   type: CapabilityMap
   url: capabilities/1komma5-capability-edges.yml
 - group: agent
@@ -408,6 +420,21 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/1komma5-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/1komma5/terms/1komma5-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/1komma5-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/1komma5/privacy/1komma5-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/1komma5-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/1komma5/eligibility/1komma5-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/1komma5-eligibility.yml
 created: '2026-08-02'
 description: '1KOMMA5° (1Komma5 Grad) is a Hamburg, Germany headquartered smart-energy company that sells, installs and operates integrated residential energy systems — rooftop photovoltaics, battery storage, heat pumps and EV charging — and ties them together with Heartbeat AI, its energy-management platform. Heartbeat aggregates customer hardware into one of Europe''s largest residential virtual power plants, optimising self-consumption and trading household flexibility against day-ahead and intraday electricity markets. The company operates across Germany, Australia, the Netherlands, Sweden, Finland, Denmark and Belgium. Its machine-readable surface is small and mostly internal: a live OpenAPI 3.0 for the Offer Tool API used by its sales and partner network, an Auth0-backed OIDC provider at auth.1komma5grad.com, and the undocumented Heartbeat customer API that its mobile apps and community-built Home Assistant integrations consume.'
 image: https://1komma5.com/icon.svg
@@ -416,14 +443,14 @@ modified: '2026-08-02'
 name: 1KOMMA5°
 nav: Providers
 network: true
-overview: '1KOMMA5° publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin - Audit Logs API, Admin - Branches API, Admin - Concepts API, and 25 more. Tagged areas include Company, Energy, Solar, Renewable Energy, and Smart Home.
+overview: '1KOMMA5° publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Admin - Audit Logs API, Admin - Branches API, Admin - Concepts API, and 25 more. Tagged areas include Company, Energy, Solar, Renewable Energy, and Smart Home.
 
 
   The 1KOMMA5° catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  1KOMMA5°''s developer surface includes support, engineering blog, authentication, and 26 more developer resources.'
-random_paper: 11
+  1KOMMA5°''s developer surface includes support, engineering blog, authentication, and 29 more developer resources.'
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -438,15 +465,32 @@ rules:
     warn: 4
   slug: 1komma5-rules
 scopes:
-- name: 1Komma5 Scopes
+- name: 1KOMMA5° Scopes
   scope_count: 14
   slug: 1komma5-scopes
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: thin
-  composite: 30.7
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.11
+      facet: regulatory
+      mean: 13.2
+      score: 33.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.98
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -454,12 +498,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 35.5
-    developer_ergonomics: 20.8
+    contract_quality: 39.4
+    developer_ergonomics: 20.3
     discoverability: 73.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -468,7 +512,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 30.7
+  previous_composite: 32.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -484,9 +528,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -494,25 +538,28 @@ score:
 screenshot: https://apis.io/screenshots/1komma5/1komma5-2026-08-07T160650.png
 security:
 - kind: authentication
-  name: 1Komma5 Authentication
+  name: 1KOMMA5° Authentication
   slug: 1komma5-authentication
   summary_line: openIdConnect/oauth2/http · 3 schemes
 - kind: domain-security
-  name: 1Komma5 Domain Security
+  name: 1KOMMA5° Domain Security
   slug: 1komma5-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: 1Komma5 Vulnerability Disclosure
+  name: 1KOMMA5° Vulnerability Disclosure
   slug: 1komma5-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
 - name: Administer 1KOMMA5° Offer Tool tenants, branches and users
   slug: 1komma5-administer-tenant-users
+  url: https://artifacts.apis.io/1komma5/skills/1komma5-administer-tenant-users.md
 - name: Browse the 1KOMMA5° product catalogue and pricebook
   slug: 1komma5-browse-product-catalogue
+  url: https://artifacts.apis.io/1komma5/skills/1komma5-browse-product-catalogue.md
 - name: Build and send a 1KOMMA5° solar offer
   slug: 1komma5-build-and-send-offer
+  url: https://artifacts.apis.io/1komma5/skills/1komma5-build-and-send-offer.md
 slug: 1komma5
 tags:
 - Company

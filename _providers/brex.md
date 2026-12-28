@@ -23,33 +23,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.0
-  scored_at: '2026-11-06'
+  score: 54.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 9
-  human_in_the_loop: 0
+- acting_count: 27
+  human_in_the_loop: 1
   name: Brex Agentic Access
-  operation_count: 17
+  operation_count: 52
   slug: brex-agentic-access
-  summary_line: 17 operations · 9 acting
+  summary_line: 52 operations · 27 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://platform.brexapis.com
@@ -143,7 +155,7 @@ common:
   url: finops/brex-finops.yml
 - group: other
   href: https://artifacts.apis.io/brex/capabilities/brex-capability-edges.yml
-  title: ''
+  title: Brex Business Capability Map
   type: CapabilityMap
   url: capabilities/brex-capability-edges.yml
 - group: agent
@@ -193,7 +205,7 @@ modified: '2026-05-30'
 name: Brex
 nav: Providers
 network: true
-overview: 'Brex publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Budget Programs API, Budgets API, Spend Limits API, and 8 more. Tagged areas include Bill Pay, Corporate Cards, Expenses, Reimbursement, and Spending.
+overview: 'Brex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Budget Programs API, Budgets API, Spend Limits API, and 8 more. Tagged areas include Bill Pay, Corporate Cards, Expenses, Reimbursement, and Spending.
 
 
   The Brex catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -204,7 +216,7 @@ plans:
 - name: Brex Plans Pricing
   plan_count: 3
   slug: brex-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Brex Rate Limits
@@ -224,7 +236,24 @@ rules:
   slug: brex-asyncapi-spectral-rules
 score:
   band: emerging
-  composite: 22.7
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.99
   coverage:
     artifact_dirs: 17
     catalog_earned: 41.8
@@ -232,15 +261,15 @@ score:
     catalog_gap: 73.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 11.4
-    contract_quality: 45.3
-    developer_ergonomics: 11.9
+    contract_quality: 45.5
+    developer_ergonomics: 11.6
     discoverability: 66.7
-    operational_transparency: 10.5
-  previous_composite: 21.8
+    operational_transparency: 11.9
+  previous_composite: 22.0
   provenance:
     agentic_access: derived
     contracts:
@@ -254,9 +283,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

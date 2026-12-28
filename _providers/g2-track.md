@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: G2 Track, the SaaS spend management product BetterCloud acquired from G2 on 2024-03-12 and now sells as BetterCloud Spend Optimization — spend monitoring, contract tracking, license reclamation and us
@@ -179,6 +191,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/g2-track-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/g2-track/privacy/g2-track-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/g2-track-privacy-policy.yml
 created: '2026-03-27'
 description: 'G2 Track was G2''s SaaS spend management product — a single view of purchased applications, users, contracts and license utilization, used by IT and finance teams to find shadow IT, reclaim unused licenses and benchmark contracts ahead of renewal. BetterCloud acquired the G2 Track product line from G2 on 2024-03-12 and sells it today as the BetterCloud Spend Optimization module of the BetterCloud SaaS management platform, alongside User Automation, Workspace Management for Google and File Governance. The standalone product is gone: g2track.com is now a parked ad-redirect page, and the surviving surfaces — pricing, status, documentation, support and the platform API — are BetterCloud''s. There is no G2 Track-specific API; the module is reached through the BetterCloud platform API at api.bettercloud.com, which BetterCloud documents on developer.bettercloud.com.'
 finops:
@@ -202,7 +219,7 @@ network: true
 overview: 'G2 Track is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Contract Management, SaaS Management, Spend Optimization, Shadow IT, and License Management.
 
 
-  G2 Track''s developer surface includes documentation, API reference, pricing, signup flow, support, engineering blog, changelog, and 23 more developer resources.'
+  G2 Track''s developer surface includes documentation, API reference, pricing, signup flow, support, engineering blog, changelog, and 24 more developer resources.'
 plans:
 - name: G2 Track Plans Pricing
   plan_count: 2
@@ -214,9 +231,20 @@ rate_limits:
   slug: g2-track-rate-limits
 score:
   band: developing
-  composite: 45.5
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    base: 39.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.5
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -224,24 +252,30 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 45.5
+    operational_transparency: 42.9
+  previous_composite: 42.5
   provenance:
     conformance: first-party
     mcp: site-plugin
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

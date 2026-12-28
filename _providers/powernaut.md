@@ -15,37 +15,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
-  human_in_the_loop: 5
+  human_in_the_loop: 1
   name: Powernaut Agentic Access
   operation_count: 38
   slug: powernaut-agentic-access
-  summary_line: 38 operations · 22 acting · 5 human-in-the-loop
+  summary_line: 38 operations · 22 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.powernaut.io
@@ -278,14 +290,14 @@ modified: '2026-10-06'
 name: Powernaut
 nav: Providers
 network: true
-overview: 'Powernaut publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Baselining API, Creating Bids API, and 11 more. Tagged areas include Company, Energy, Virtual Power Plant, Distributed Energy Resources, and Energy Trading.
+overview: 'Powernaut publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Authentication API, Baselining API, Creating Bids API, and 11 more. Tagged areas include Company, Energy, Virtual Power Plant, Distributed Energy Resources, and Energy Trading.
 
 
   The Powernaut catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Powernaut''s developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, and 17 more developer resources.'
-random_paper: 13
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -300,10 +312,27 @@ rules:
     warn: 9
   slug: powernaut-rules
 score:
-  band: developing
-  composite: 42.6
+  band: thin
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 13.2
+      score: 12.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 35.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.95
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -311,12 +340,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 62.3
-    developer_ergonomics: 54.2
+    contract_quality: 64.5
+    developer_ergonomics: 27.3
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -325,7 +354,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 42.6
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -341,13 +370,13 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/powernaut/powernaut-2026-09-02T151845.png
 security:
 - kind: authentication
@@ -362,8 +391,10 @@ skill_count: 2
 skills:
 - name: Bid resource flexibility and receive activation
   slug: powernaut-bid-flexibility-and-activate
+  url: https://artifacts.apis.io/powernaut/skills/powernaut-bid-flexibility-and-activate.md
 - name: Onboard a site and its flexible resources
   slug: powernaut-onboard-site-and-resources
+  url: https://artifacts.apis.io/powernaut/skills/powernaut-onboard-site-and-resources.md
 slug: powernaut
 tags:
 - Company

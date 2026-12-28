@@ -15,63 +15,75 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: partial
-    protected_resource_metadata: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Apigit Agentic Access
+  name: APIGit Agentic Access
   operation_count: 5
   slug: apigit-agentic-access
   summary_line: 5 operations · 2 acting
-api_count: 4
+api_count: 3
 apis:
-- baseURL: https://api.apigit.com/v1
+- baseURL: https://app.apigit.com/api/v1
   baseurl_source: declared
   description: Manage dynamic mock servers.
   name: APIGit Mocks API
   slug: apigit-mocks-api
-- baseURL: https://api.apigit.com/v1
+- baseURL: https://app.apigit.com/api/v1
   baseurl_source: declared
   description: Manage API Git repositories.
   name: APIGit Repositories API
   slug: apigit-repositories-api
-- baseURL: https://api.apigit.com/v1
-  baseurl_source: declared
-  description: Manage API tests.
-  name: APIGit Tests API
-  slug: apigit-tests-api
-- baseURL: https://api.apigit.com/v1
+- baseURL: https://app.apigit.com/api/v1
   baseurl_source: declared
   description: Manage API definitions and designs.
   name: APIGit APIs API
   slug: apigit-apis-api
-artifact_total: 37
+artifact_total: 38
+asyncapis:
+- description: ''
+  name: Apigit Webhooks
+  slug: apigit-webhooks
 collections:
 - collection_type: open
   name: APIGit APIs API
@@ -82,10 +94,105 @@ collections:
 - collection_type: open
   name: APIGit APIs Repositories API
   slug: open-apigit-repositories-api
-- collection_type: open
-  name: APIGit APIs Tests API
-  slug: open-apigit-tests-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/apigit/mcp/apigit-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/apigit-mcp.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://app.apigit.com/login
+- group: design
+  href: https://artifacts.apis.io/apigit/rules/apigit-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apigit-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apigit/rules/apigit-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apigit-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apigit/rules/apigit-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apigit-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apigit/vocabulary/apigit-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apigit-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/apigit/asyncapi/apigit-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/apigit-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/apigit/data-model/apigit-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/apigit-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/apigit/cli/apigit-cli.yml
+  title: ''
+  type: CLI
+  url: cli/apigit-cli.yml
+- group: design
+  href: https://artifacts.apis.io/apigit/errors/apigit-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/apigit-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/apigit/conformance/apigit-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/apigit-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/apigit/llms/apigit-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/apigit-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/apigit/well-known/apigit-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/apigit-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/apigit/hosts/apigit-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apigit-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/apigit/vendors/apigit-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apigit-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://apigit.com/doc/git/advanced/webhooks
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://apigit.com/legal/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://apigit.com/doc/on-premise/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://apigit.com/legal/privacy
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://apigit.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://apigit.com/doc/get-started
 - group: commercial
   href: https://artifacts.apis.io/apigit/plans/apigit-plans-pricing.yml
   title: ''
@@ -144,14 +251,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@apigit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/apigitlabs/apigit-action
+coverage:
+  checked: '2026-12-07'
+  detail: Documentation pages are JavaScript‑rendered and no machine‑readable OpenAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://apigit.com/api-document
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-08'
-description: APIGit is a Git-native platform for full lifecycle API development that combines version control, API design, documentation generation, governance, testing, and dynamic mock servers in a single integrated environment. Teams can build, publish, share, and secure APIs through Git-based workflows.
+description: APIGit is a Git-native API platform. OpenAPI, AsyncAPI and GraphQL files and Markdown guides live in a hosted Git repository, with a visual editor, lint rules in pull requests, published documentation sites, mock servers, a CLI and MCP endpoints. It runs as a cloud service in the United States (app.apigit.com) or Europe (app.eu.apigit.com), or self-hosted as APIGit On-Premise.
 examples:
 - key_count: 4
-  name: Apigit Mock Server Example
+  name: APIGit Mock Server Example
   slug: apigit-mock-server-example
 - key_count: 4
-  name: Apigit Repository Example
+  name: APIGit Repository Example
   slug: apigit-repository-example
 features:
 - description: Version-controlled API repositories with Git-native workflows for teams.
@@ -162,14 +281,14 @@ features:
   name: API Documentation
 - description: Policy management and compliance controls for API standards enforcement.
   name: API Governance
-- description: Built-in automated API testing with test case management.
-  name: API Testing
+- description: The apigit CLI (npm @apigit/cli) lints, scores, bundles and compares OpenAPI files and publishes documents and mock servers; it also runs as an MCP server.
+  name: CLI and MCP
 - description: Zero-configuration dynamic mock servers generated from API definitions.
   name: Dynamic Mock Server
 finops:
 - has_sources: false
   method: generated
-  name: Apigit Finops
+  name: APIGit Finops
   primary_unit: request
   service_category: API
   slug: apigit-finops
@@ -188,10 +307,10 @@ json_schemas:
   property_count: 4
   slug: apigit-repository
 json_structures:
-- name: Apigit Mock Server Structure
+- name: APIGit Mock Server Structure
   property_count: 4
   slug: apigit-mock-server-structure
-- name: Apigit Repository Structure
+- name: APIGit Repository Structure
   property_count: 4
   slug: apigit-repository-structure
 jsonld:
@@ -200,25 +319,29 @@ jsonld:
   property_count: 3
   slug: apigit-context
 layout: provider
-modified: '2026-05-19'
+mcp_servers:
+- description: Remote MCP server at markdown.apigit.com.
+  name: APIGit MCP Server
+  slug: apigit-mcp-yml
+modified: '2026-12-05'
 name: APIGit
 nav: Providers
 network: true
-overview: 'APIGit is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Mocks API, Repositories API, Tests API, and 1 more. Tagged areas include API Design, API Lifecycle, Developer Tools, Documentation, and Version Control.
+overview: 'APIGit is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Mocks API, Repositories API, and APIs API. Tagged areas include API Design, API Lifecycle, Developer Tools, Documentation, and Version Control.
 
 
-  The APIGit catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The APIGit catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  APIGit''s developer surface includes authentication, documentation, pricing, engineering blog, YouTube channel, and 8 more developer resources.'
+  APIGit''s developer surface includes CLI, changelog, getting-started guide, authentication, documentation, pricing, engineering blog, and 28 more developer resources.'
 plans:
-- name: Apigit Plans Pricing
+- name: APIGit Plans Pricing
   plan_count: 3
   slug: apigit-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 5
-  name: Apigit Rate Limits
+  name: APIGit Rate Limits
   slug: apigit-rate-limits
 rules:
 - authorship: generated
@@ -233,6 +356,18 @@ rules:
     warn: 3
   slug: apigit-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: APIGit API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: apigit-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -245,39 +380,58 @@ rules:
     warn: 11
   slug: apigit-spectral-rules
 score:
-  band: emerging
-  composite: 24.4
+  band: developing
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 15.1
+      score: 24.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.46
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 64.5
+    artifact_dirs: 34
+    catalog_earned: 65.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.5
+    catalog_gap: 49.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 13.6
-    contract_quality: 23.6
-    developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 24.4
+    access_clarity: 42.6
+    contract_governance: 31.8
+    contract_quality: 31.1
+    developer_ergonomics: 50.5
+    discoverability: 80.0
+    operational_transparency: 42.9
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
-      derived: 5
+      callable: 100.0
+      derived: 4
       marker_coverage: 100.0
-      total: 5
+      total: 4
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -285,13 +439,13 @@ score:
 screenshot: https://apis.io/screenshots/apigit/apigit-2026-06-20T172238.png
 security:
 - kind: authentication
-  name: Apigit Authentication
+  name: APIGit Authentication
   slug: apigit-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Apigit Domain Security
+  name: APIGit Domain Security
   slug: apigit-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: apigit
 solutions:
 - description: 1 API repository, mock server, and document publication with up to 1,000 mock calls/month.
@@ -309,7 +463,6 @@ tags:
 - Governance
 - Mocking
 - Platform
-- Testing
 use_cases:
 - description: Design APIs visually before implementation using Git-tracked OpenAPI definitions.
   name: Design-First API Development

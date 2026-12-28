@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -50,6 +62,7 @@ api_count: 1
 apis:
 - baseURL: https://tradingapi.bullet.xyz
   baseurl_source: declared
+  conformant_ops: 1
   description: The Account API from Bullet — 8 operation(s) for account.
   name: Bullet Account API
   slug: bullet-account-api
@@ -60,16 +73,19 @@ apis:
   slug: bullet-address-api
 - baseURL: https://tradingapi.bullet.xyz
   baseurl_source: declared
+  conformant_ops: 2
   description: The Health API from Bullet — 4 operation(s) for health.
   name: Bullet Health API
   slug: bullet-health-api
 - baseURL: https://tradingapi.bullet.xyz
   baseurl_source: declared
+  conformant_ops: 9
   description: The Market-Data API from Bullet — 11 operation(s) for market-data.
   name: Bullet Market-Data API
   slug: bullet-market-data-api
 - baseURL: https://tradingapi.bullet.xyz
   baseurl_source: declared
+  conformant_ops: 1
   description: The Rollup API from Bullet — 3 operation(s) for rollup.
   name: Bullet Rollup API
   slug: bullet-rollup-api
@@ -127,6 +143,11 @@ collections:
   name: Bullet Trading Account User Data (Beta) API
   slug: open-bullet-user-data-beta-api
 common:
+- group: other
+  href: https://artifacts.apis.io/bullet/capabilities/bullet-capability-edges.yml
+  title: Bullet Business Capability Map
+  type: CapabilityMap
+  url: capabilities/bullet-capability-edges.yml
 - group: docs
   href: https://artifacts.apis.io/bullet/openapi/_original/bullet-trading-api-openapi.json
   title: ''
@@ -219,7 +240,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/bullet/arazzo/bullet-market-data-snapshot.yml
-  title: ''
+  title: Bullet market-data snapshot
   type: Arazzo
   url: arazzo/bullet-market-data-snapshot.yml
 - group: agent
@@ -277,6 +298,14 @@ common:
   title: ''
   type: Telegram
   url: https://t.me/bullet_xyz
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bulletxyz/bullet-agent-starter
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bulletxyz/bullet-bot-starter
 created: '2026-07-17'
 description: Bullet is Solana's high-performance trading layer — a decentralized exchange offering perpetual futures (derivatives), spot, and lending under one unified margin engine. The Bullet Trading API is a Binance USD-M Futures (FAPI) compatible REST and WebSocket interface for market data, account and position management, and order placement via ed25519-signed transactions, with official Rust and WASM/TypeScript SDKs. Bullet runs as a sovereign rollup settling to Solana mainnet-beta, with a testnet environment for building and testing against mock assets.
 image: https://tradingapi.bullet.xyz/docs/favicon-de23e50b.svg
@@ -285,14 +314,14 @@ modified: '2026-07-18'
 name: Bullet
 nav: Providers
 network: true
-overview: 'Bullet publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Address API, Health API, and 6 more. Tagged areas include Company, DeFi, Solana, Cryptocurrency, and Derivatives.
+overview: 'Bullet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Address API, Health API, and 6 more. Tagged areas include Company, DeFi, Solana, Cryptocurrency, and Derivatives.
 
 
   The Bullet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bullet''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, pricing, and 26 more developer resources.'
-random_paper: 0
+  Bullet''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, pricing, and 29 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -308,9 +337,26 @@ rules:
   slug: bullet-rules
 score:
   band: developing
-  composite: 44.8
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 20.6
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.08
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -318,13 +364,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 44.5
-    developer_ergonomics: 70.8
+    contract_quality: 52.6
+    developer_ergonomics: 69.2
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 44.8
+    operational_transparency: 16.7
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,9 +386,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -361,8 +407,10 @@ skill_count: 2
 skills:
 - name: Monitor a Bullet account
   slug: bullet-account-monitoring
+  url: https://artifacts.apis.io/bullet/skills/bullet-account-monitoring.md
 - name: Pull Bullet market data
   slug: bullet-market-data
+  url: https://artifacts.apis.io/bullet/skills/bullet-market-data.md
 slug: bullet
 tags:
 - Company

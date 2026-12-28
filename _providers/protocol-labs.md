@@ -14,30 +14,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 3.2
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -67,6 +79,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/protocol-labs-domain-security.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/protocol/perun
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/protocol/plaabook
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/protocol/update-in-a-box
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/protocol/DecisionsAI
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/protocol/status-update-kit
 created: '2026-07-17'
 description: Protocol Labs is an open-source research and development company founded in 2014 by Juan Benet, best known for creating foundational decentralized web protocols including IPFS (the InterPlanetary File System), Filecoin (a decentralized storage network), libp2p (a modular peer-to-peer networking stack), and IPLD (a data model for content-addressed systems). Since its founding it has grown into an innovation network connecting more than 750 startups, funds, accelerators, foundations, and open-source projects working across web3, AI, robotics, cryptography, and neurotechnology. Protocol Labs itself (protocol.ai) is a research and venture organization rather than a commercial API provider — it publishes no first-party REST API; its developer surfaces (IPFS HTTP APIs, Filecoin JSON-RPC, libp2p) live in their own separate open-source projects and GitHub organizations.
 image: https://protocol.ai/images/og-default.jpg
@@ -78,11 +110,22 @@ network: true
 overview: 'Protocol Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Decentralized Web, Peer-to-Peer, IPFS, and Filecoin.
 
 
-  Protocol Labs'' developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 1
+  Protocol Labs'' developer surface includes engineering blog and 10 more developer resources.'
+random_paper: 25
 score:
   band: minimal
-  composite: 5.0
+  composite: 6.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 7.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.11
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -95,18 +138,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 5.0
+    operational_transparency: 4.8
+  previous_composite: 6.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

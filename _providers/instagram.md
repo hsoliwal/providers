@@ -19,33 +19,44 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -244,7 +255,7 @@ common:
   url: https://www.instagram.com/
 - group: other
   href: https://artifacts.apis.io/instagram/capabilities/instagram-capability-edges.yml
-  title: ''
+  title: Instagram Business Capability Map
   type: CapabilityMap
   url: capabilities/instagram-capability-edges.yml
 - group: build
@@ -487,6 +498,11 @@ common:
   title: ''
   type: PostmanCollection
   url: collections/instagram-media-api.postman_collection.json
+- group: other
+  href: https://artifacts.apis.io/instagram/privacy/instagram-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/instagram-privacy-policy.yml
 created: '2024-01-01'
 description: Instagram is a photo and video sharing social networking platform owned by Meta. The Instagram APIs allow developers to build integrations with Instagram Business and Creator accounts for content publishing, media management, comment moderation, hashtag discovery, insights and analytics, messaging, and embedding. Available through the Meta Developer Platform with Facebook Login or Instagram Login authentication.
 examples:
@@ -552,10 +568,10 @@ finops:
 - has_sources: true
   method: derived
   name: Instagram Finops
-  primary_unit: ''
+  primary_unit: request
   service_category: ''
   slug: instagram-finops
-  template: true
+  template: false
 image: /assets/icons/instagram.png
 integrations:
 - description: Unified management of Instagram and Facebook content, messaging, and advertising through the Meta platform.
@@ -644,13 +660,13 @@ modified: '2026-08-29'
 name: Instagram
 nav: Providers
 network: true
-overview: 'Instagram publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Hashtags API, Insights API, and 6 more. Tagged areas include Instagram, Meta, Photos, Social Media, and Video.
+overview: 'Instagram publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Comments API, Hashtags API, Insights API, and 6 more. Tagged areas include Instagram, Meta, Photos, Social Media, and Video.
 
 
   The Instagram catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Instagram''s developer surface includes pricing, authentication, developer portal, changelog, support, engineering blog, getting-started guide, and 47 more developer resources.'
+  Instagram''s developer surface includes pricing, authentication, developer portal, changelog, support, engineering blog, getting-started guide, and 48 more developer resources.'
 plans:
 - name: Instagram Plans Pricing
   plan_count: 2
@@ -692,22 +708,39 @@ scopes:
 score:
   band: exemplar
   composite: 69.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.04
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 77.0
+    artifact_dirs: 43
+    catalog_earned: 80.0
     catalog_earned_first_party: 20.0
-    catalog_gap: 38.0
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 45.5
-    contract_quality: 65.1
-    developer_ergonomics: 74.4
+    contract_quality: 65.8
+    developer_ergonomics: 72.7
     discoverability: 73.2
-    operational_transparency: 76.3
-  previous_composite: 67.4
+    operational_transparency: 71.4
+  previous_composite: 69.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -723,9 +756,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -739,7 +772,7 @@ security:
 - kind: domain-security
   name: Instagram Domain Security
   slug: instagram-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Instagram Vulnerability Disclosure
   slug: instagram-vulnerability-disclosure
@@ -748,12 +781,16 @@ skill_count: 4
 skills:
 - name: instagram-embed-content
   slug: instagram-embed-content
+  url: https://artifacts.apis.io/instagram/skills/instagram-embed-content.md
 - name: instagram-moderate-comments
   slug: instagram-moderate-comments
+  url: https://artifacts.apis.io/instagram/skills/instagram-moderate-comments.md
 - name: instagram-publish-media
   slug: instagram-publish-media
+  url: https://artifacts.apis.io/instagram/skills/instagram-publish-media.md
 - name: instagram-read-insights
   slug: instagram-read-insights
+  url: https://artifacts.apis.io/instagram/skills/instagram-read-insights.md
 slug: instagram
 solutions:
 - description: Native Instagram authentication for Business and Creator accounts with full API access.

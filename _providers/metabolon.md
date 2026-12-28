@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - baseURL: https://portal-api.prod.metabolon.com
@@ -48,6 +60,7 @@ apis:
   slug: metabolon-assistant-api
 - baseURL: https://portal-api.prod.metabolon.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Auth API from Metabolon — 10 operation(s) for auth.
   name: Metabolon Auth API
   slug: metabolon-auth-api
@@ -68,6 +81,7 @@ apis:
   slug: metabolon-files-api
 - baseURL: https://portal-api.prod.metabolon.com
   baseurl_source: declared
+  conformant_ops: 4
   description: The Health API from Metabolon — 10 operation(s) for health.
   name: Metabolon Health API
   slug: metabolon-health-api
@@ -135,7 +149,7 @@ artifact_total: 29
 common:
 - group: other
   href: https://artifacts.apis.io/metabolon/capabilities/metabolon-capability-edges.yml
-  title: ''
+  title: Metabolon Business Capability Map
   type: CapabilityMap
   url: capabilities/metabolon-capability-edges.yml
 - group: other
@@ -259,6 +273,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/metabolon/privacy/metabolon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/metabolon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/metabolon/compliance/metabolon-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/metabolon-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/metabolon/eligibility/metabolon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/metabolon-eligibility.yml
 created: '2026-08-25'
 description: Metabolon, Inc. is the metabolomics contract research and software company headquartered in Morrisville, North Carolina. It runs the Global Discovery Panel and a family of targeted and untargeted metabolomics, lipidomics and microbiome panels for pharma, biotech, academic and clinical-research customers, and delivers the resulting biochemical data through MyMetabolon — a customer portal fronting an Integrated Bioinformatics Platform of pathway, heatmap, discovery-panel and multiomics analysis tools. Metabolon publishes no public developer program or API reference, but the portal is a React single-page app backed by four publicly reachable ASP.NET services on *.prod.metabolon.com whose NSwag-generated OpenAPI 3.0 documents are served unauthenticated at /swagger/v1/swagger.json, and customer sign-in runs on a Metabolon-branded Auth0 tenant at auth0.metabolon.com with full OIDC discovery.
 finops:
@@ -275,13 +304,13 @@ modified: '2026-08-25'
 name: Metabolon
 nav: Providers
 network: true
-overview: 'Metabolon publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assistant API, Auth API, Decentralization API, and 15 more. Tagged areas include Company, Metabolomics, Life Sciences, Bioinformatics, and Multiomics.
+overview: 'Metabolon publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Assistant API, Auth API, Decentralization API, and 15 more. Tagged areas include Company, Metabolomics, Life Sciences, Bioinformatics, and Multiomics.
 
 
   The Metabolon catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Metabolon''s developer surface includes documentation, getting-started guide, support, engineering blog, authentication, and 22 more developer resources.'
+  Metabolon''s developer surface includes documentation, getting-started guide, support, engineering blog, authentication, and 25 more developer resources.'
 plans:
 - name: Metabolon Plans Pricing
   plan_count: 0
@@ -311,20 +340,37 @@ scopes:
   summary_line: 14 scopes
 score:
   band: developing
-  composite: 43.2
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 12.1
+      score: 27.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.43
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 43.2
-    developer_ergonomics: 42.3
+    contract_quality: 47.1
+    developer_ergonomics: 41.3
     discoverability: 78.6
     operational_transparency: 0.0
   jurisdiction:
@@ -332,7 +378,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 42.2
+  previous_composite: 44.4
   provenance:
     conformance: first-party
     contracts:
@@ -347,9 +393,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -368,12 +414,16 @@ skill_count: 4
 skills:
 - name: metabolon-build-study-estimate
   slug: metabolon-build-study-estimate
+  url: https://artifacts.apis.io/metabolon/skills/metabolon-build-study-estimate.md
 - name: metabolon-check-service-health
   slug: metabolon-check-service-health
+  url: https://artifacts.apis.io/metabolon/skills/metabolon-check-service-health.md
 - name: metabolon-inspect-sample-sets-and-spectral-data
   slug: metabolon-inspect-sample-sets-and-spectral-data
+  url: https://artifacts.apis.io/metabolon/skills/metabolon-inspect-sample-sets-and-spectral-data.md
 - name: metabolon-retrieve-study-results
   slug: metabolon-retrieve-study-results
+  url: https://artifacts.apis.io/metabolon/skills/metabolon-retrieve-study-results.md
 slug: metabolon
 tags:
 - Company

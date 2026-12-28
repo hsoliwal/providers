@@ -19,61 +19,103 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Machine signup
   name: Geoloods Agent API
+  phrasing_intents:
+  - id: agentSignup
+    intent: Register an agent for an API key
+    question: How do I get an API key without an email or browser?
+  phrasing_ops: 1
   slug: geoloods-agent-api
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Bounding box search
   name: Geoloods Bbox API
+  phrasing_intents:
+  - id: searchBbox
+    intent: Find places inside a bounding box
+    question: Which named places fall inside a rectangle on the map?
+  phrasing_ops: 1
   slug: geoloods-bbox-api
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Country list
   name: Geoloods Countries API
+  phrasing_intents:
+  - id: listCountries
+    intent: List countries with ISO codes
+    question: Which countries are in the Geoloods gazetteer?
+  phrasing_ops: 1
   slug: geoloods-countries-api
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Reverse geocoding. Default filter=smart prefers settlements and excludes HTL/RSRT/MALL. filter=simple is opt-in nearest feature. Hotels via /nearby.
   name: Geoloods Geocode API
+  phrasing_intents:
+  - id: reverseGeocode
+    intent: Find a place name for coordinates
+    question: What is the settlement name for a latitude and longitude?
+  phrasing_ops: 1
   slug: geoloods-geocode-api
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Named places within a radius, including hotels/venues when you want them
   name: Geoloods Nearby API
+  phrasing_intents:
+  - id: searchNearby
+    intent: Find named places near coordinates
+    question: What hotels and restaurants are near a latitude and longitude?
+  phrasing_ops: 1
   slug: geoloods-nearby-api
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Named-place search (gazetteer only; not streets, addresses, or venues)
   name: Geoloods Search API
+  phrasing_intents:
+  - id: searchPlaces
+    intent: Search named places by name
+    question: How do I find a city, town or village by name?
+  phrasing_ops: 1
   slug: geoloods-search-api
 artifact_total: 17
 common:
@@ -83,7 +125,7 @@ common:
   url: https://geoloods.io/blog
 - group: other
   href: https://artifacts.apis.io/geoloods/capabilities/geoloods-capability-edges.yml
-  title: ''
+  title: Geoloods Business Capability Map
   type: CapabilityMap
   url: capabilities/geoloods-capability-edges.yml
 - group: other
@@ -171,6 +213,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/geoloods/terms/geoloods-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/geoloods-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/geoloods/privacy/geoloods-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/geoloods-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/geoloods/eligibility/geoloods-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/geoloods-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/geoloods/ai-preferences/geoloods-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/geoloods-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/geoloods/data-license/geoloods-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/geoloods-data-license.yml
 created: '2026-09-20'
 description: A place-search and geocoding API that resolves named places (cities, towns, villages, parks, landmarks) to coordinates and rich location metadata over JSON/HTTPS. Covers 6.5M+ named places across 195 countries with coordinates, timezone, population, and country metadata. Agent-aware with machine signup and llms.txt index.
 finops:
@@ -190,13 +257,13 @@ modified: '2026-10-06'
 name: Geoloods
 nav: Providers
 network: true
-overview: 'Geoloods publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Bbox API, Countries API, and 3 more. Tagged areas include Geocoding, Place Search, Location, Coordinates, and Mapping.
+overview: 'Geoloods publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Agent API, Bbox API, Countries API, and 3 more. Tagged areas include Geocoding, Place Search, Location, Coordinates, and Mapping.
 
 
   The Geoloods catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Geoloods'' developer surface includes engineering blog, documentation, API reference, pricing, signup flow, support, authentication, and 14 more developer resources.'
+  Geoloods'' developer surface includes engineering blog, documentation, API reference, pricing, signup flow, support, authentication, and 19 more developer resources.'
 plans:
 - name: Geoloods Plans Pricing
   plan_count: 4
@@ -224,23 +291,40 @@ rules:
   slug: geoloods-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.05
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 54.5
     catalog_earned_first_party: 12.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 54.6
-    developer_ergonomics: 33.9
+    contract_quality: 60.5
+    developer_ergonomics: 45.9
     discoverability: 69.6
-    operational_transparency: 7.9
-  previous_composite: 50.4
+    operational_transparency: 0.0
+  previous_composite: 50.0
   provenance:
     conformance: derived
     contracts:
@@ -255,10 +339,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -271,15 +355,18 @@ security:
 - kind: domain-security
   name: Geoloods Domain Security
   slug: geoloods-domain-security
-  summary_line: TLSv1.3 · DNSSEC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: Sign up as an agent and search for a place
   slug: geoloods-agent-signup-and-search
+  url: https://artifacts.apis.io/geoloods/skills/geoloods-agent-signup-and-search.md
 - name: List places in an area
   slug: geoloods-places-in-an-area
+  url: https://artifacts.apis.io/geoloods/skills/geoloods-places-in-an-area.md
 - name: Reverse geocode a coordinate
   slug: geoloods-reverse-geocode-a-coordinate
+  url: https://artifacts.apis.io/geoloods/skills/geoloods-reverse-geocode-a-coordinate.md
 slug: geoloods
 tags:
 - Geocoding
@@ -290,6 +377,6 @@ tags:
 - Geospatial
 - Agents
 - OpenAPI
-- Llms.txt
+- llms.txt
 website: https://geoloods.io
 ---

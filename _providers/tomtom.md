@@ -16,39 +16,52 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 54.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 6
+- acting_count: 5
   human_in_the_loop: 0
-  name: Tomtom Agentic Access
+  name: TomTom Agentic Access
   operation_count: 39
   slug: tomtom-agentic-access
-  summary_line: 39 operations · 6 acting
+  summary_line: 39 operations · 5 acting
 api_count: 4
 apis:
 - description: The TomTom Fuel Prices API provides current fuel price information at specific fueling stations, including price by fuel type.
@@ -67,78 +80,219 @@ apis:
   baseurl_source: declared
   description: The Additional Data API from TomTom — 1 operation(s) for additional data.
   name: TomTom Additional Data API
+  phrasing_intents:
+  - id: getSearchByVersionNumberAdditionalData{ext}
+    intent: Get additional data for geometries
+    question: Can I get additional data for geometries returned by a search?
+  phrasing_ops: 1
   slug: tomtom-additional-data-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: Multiple route requests in a single call
   name: TomTom Batch Routing API
+  phrasing_intents:
+  - id: submitBatchRouting
+    intent: Submit a batch of route requests
+    question: How do I send many route calculations in one batch?
+  phrasing_ops: 1
   slug: tomtom-batch-routing-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: The Copyrights API from TomTom — 4 operation(s) for copyrights.
   name: TomTom Copyrights API
+  phrasing_intents:
+  - id: getMapByVersionNumberCopyrights{format}
+    intent: Get worldwide map copyright information
+    question: Where do I get the copyright notice for the whole world map?
+  - id: getMapByVersionNumberCopyrightsCaption{format}
+    intent: Get map copyright captions
+    question: What copyright captions does the map service use?
+  - id: getMapByVersionNumberCopyrightsByMinLonByMinLatByMaxLonByMaxLat}{format
+    intent: Get copyright info for a bounding box
+    question: Which map copyrights apply to an entire area bounded by latitude and longitude?
+  - id: getMapByVersionNumberCopyrightsByZoomByXByY}{format
+    intent: Get copyright info for a map tile
+    question: What copyright text belongs to one map tile?
+  phrasing_ops: 4
   slug: tomtom-copyrights-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: The Filters API from TomTom — 2 operation(s) for filters.
   name: TomTom Filters API
+  phrasing_intents:
+  - id: getSearchByVersionNumberGeometryFilter{ext}
+    intent: Filter POIs by geometries
+    question: Can I filter POIs within a circle or polygon?
+  - id: postSearchByVersionNumberGeometryFilter{ext}
+    intent: Filter POIs by geometries
+    question: Can I send geometry-filter POI filters in a request body?
+  - id: getSearchByVersionNumberRoutedFilterByPositionByHeading}{ext
+    intent: Filter POIs along a route direction
+    question: Can I see which POIs lie along a route heading from a position?
+  - id: postSearchByVersionNumberRoutedFilterByPositionByHeading}{ext
+    intent: Filter POIs along a route direction
+    question: Can I send POIs along a route heading by post body?
+  phrasing_ops: 4
   slug: tomtom-filters-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: The TomTom Geocoding API converts structured addresses into geographic coordinates and supports reverse geocoding to translate coordinates into human-readable addresses. The Premium Geocoding API adds
   name: TomTom Geocoding API
+  phrasing_intents:
+  - id: getSearchByVersionNumberGeocodeByQuery}{ext
+    intent: Geocode an address or place name
+    question: How do I get a latitude and longitude for a street address or POI?
+  - id: getSearchByVersionNumberStructuredGeocode{ext}
+    intent: Geocode an address from structured fields
+    question: Can I geocode a house number by street and city?
+  phrasing_ops: 2
   slug: tomtom-geocoding-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: The Raster API from TomTom — 2 operation(s) for raster.
   name: TomTom Raster API
+  phrasing_intents:
+  - id: getMapByVersionNumberStaticimage
+    intent: Render a static map image
+    question: Can I render a map image of a city at a given zoom level as a png?
+  - id: getMapByVersionNumberTileByLayerByStyleByZoomByXByY}{format
+    intent: Get a single map raster tile
+    question: How do I fetch one map tile for overlaying on a web map?
+  phrasing_ops: 2
   slug: tomtom-raster-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: Calculate areas reachable within given constraints
   name: TomTom Reachable Range API
+  phrasing_intents:
+  - id: calculateReachableRange
+    intent: Calculate how far a vehicle can drive from an origin
+    question: How far can a car get from a given starting point in 30 minutes?
+  phrasing_ops: 1
   slug: tomtom-reachable-range-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: The Reverse Geocoding API from TomTom — 2 operation(s) for reverse geocoding.
   name: TomTom Reverse Geocoding API
+  phrasing_intents:
+  - id: getSearchByVersionNumberReverseGeocodeCrossStreetByPosition}{ext
+    intent: Find the cross streets at a position
+    question: Which streets cross at a given GPS coordinate?
+  - id: getSearchByVersionNumberReverseGeocodeByPosition}{ext
+    intent: Get address and place details from a position
+    question: What address or place name is located at a latitude and longitude?
+  phrasing_ops: 2
   slug: tomtom-reverse-geocoding-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: Route calculation between locations
   name: TomTom Routing API
+  phrasing_intents:
+  - id: calculateRoute
+    intent: Calculate a route between locations
+    question: How far and how long will it take to drive from London to Manchester?
+  - id: calculateRoutePost
+    intent: Calculate a route with a POST request body
+    question: How do I pass supporting points or avoid areas in a route request?
+  phrasing_ops: 2
   slug: tomtom-routing-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: The Search API from TomTom — 9 operation(s) for search.
   name: TomTom Search API
+  phrasing_intents:
+  - id: getSearchByVersionNumberCSByCategory}{ext
+    intent: Search categories with a short path
+    question: Is there a short-path category search for points of interest?
+  - id: getSearchByVersionNumberCategorySearchByQuery}{ext
+    intent: Search categories by query
+    question: Can I search categories by a query string?
+  - id: getSearchByVersionNumberGeometrySearchByQuery}{ext
+    intent: Search geometry by query
+    question: Can I search geometries with a query and a geometry list?
+  - id: postSearchByVersionNumberGeometrySearchByQuery}{ext
+    intent: Post geometry search
+    question: Can I send a geometry list in a POST geometry search?
+  - id: getSearchByVersionNumberNearbySearch{ext}
+    intent: Find nearby places
+    question: How do I find places near a coordinate?
+  - id: getSearchByVersionNumberPoiSearchByQuery}{ext
+    intent: Search points of interest
+    question: Can I search points of interest by name?
+  - id: getSearchByVersionNumberRoutedSearchByQueryByPositionByHeading}{ext
+    intent: Search along a route from a position
+    question: Can I search POIs along a route from a starting position?
+  - id: getSearchByVersionNumberSByQuery}{ext
+    intent: Run a low-bandwidth search for places
+    question: How do I get coordinates for an address or POI with a lightweight, low-bandwidth search?
+  phrasing_ops: 10
   slug: tomtom-search-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: Real-time traffic speed and flow data
   name: TomTom Traffic Flow API
+  phrasing_intents:
+  - id: getFlowSegmentData
+    intent: Get real-time traffic flow for a point
+    question: How fast is traffic flowing right now on the road nearest my location?
+  phrasing_ops: 1
   slug: tomtom-traffic-flow-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: Real-time traffic incident data
   name: TomTom Traffic Incidents API
+  phrasing_intents:
+  - id: getIncidentDetails
+    intent: Get details of traffic incidents in an area
+    question: How long will each traffic jam or accident in an area be active?
+  - id: getIncidentViewport
+    intent: Get traffic incidents for a map viewport
+    question: Can I overlay traffic incidents on a map at a given zoom level?
+  phrasing_ops: 2
   slug: tomtom-traffic-incidents-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: Raster and vector tiles for map display
   name: TomTom Traffic Tiles API
+  phrasing_intents:
+  - id: getRasterIncidentTile
+    intent: Get a raster tile of traffic incidents
+    question: How do I show traffic jams and accidents on a map as a raster tile?
+  - id: getRasterFlowTile
+    intent: Get a raster tile of traffic flow
+    question: How do I display traffic flow conditions on a map as a raster tile?
+  - id: getVectorFlowTile
+    intent: Get a vector tile of traffic flow
+    question: How do I get traffic flow data as a Protocol Buffer tile?
+  phrasing_ops: 3
   slug: tomtom-traffic-tiles-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: The Vector API from TomTom — 1 operation(s) for vector.
   name: TomTom Vector API
+  phrasing_intents:
+  - id: getMapByVersionNumberTileByLayerByStyleByZoomByX{Y}Pbf
+    intent: Get a vector map tile by coordinates
+    question: How do I fetch a vector tile for a given zoom level and grid position?
+  phrasing_ops: 1
   slug: tomtom-vector-api
 - baseURL: https://api.tomtom.com
   baseurl_source: declared
   description: The WMS / WMTS API from TomTom — 3 operation(s) for wms / wmts.
   name: TomTom WMS / WMTS API
+  phrasing_intents:
+  - id: GetMap
+    intent: Get a WMS map image for a bounding box
+    question: How do I get a raster map image for a specific bounding box from the TomTom WMS service?
+  - id: GetCapabilities
+    intent: Get WMS capabilities for a version
+    question: What WMS calls are available for a version of the map service?
+  - id: getMapByVersionNumberWmtsByKeyByWmtsVersionWMTSCapabilitiesXml
+    intent: Get WMTS capabilities as XML
+    question: Where do I get WMTS tile service metadata for a key?
+  phrasing_ops: 3
   slug: tomtom-wms-wmts-api
-artifact_total: 80
+artifact_total: 87
 collections:
 - collection_type: open
   name: Maps Additional Data API
@@ -198,6 +352,134 @@ collections:
   name: Maps Additional Data WMS / WMTS API
   slug: open-tomtom-wms-wmts-api
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://move.tomtom.com/login
+- group: design
+  href: https://artifacts.apis.io/tomtom/rules/tomtom-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tomtom-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tomtom/rules/tomtom-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tomtom-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tomtom/json-ld/tomtom-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tomtom-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tomtom/vocabulary/tomtom-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tomtom-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tomtom/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tomtom/data-model/tomtom-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tomtom-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/tomtom/changelog/tomtom-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tomtom-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/tomtom/security/tomtom-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/tomtom-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/tomtom/errors/tomtom-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tomtom-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tomtom/conformance/tomtom-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tomtom-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tomtom/overlays/tomtom-additional-data-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tomtom-additional-data-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/tomtom/llms/tomtom-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tomtom-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tomtom/mcp/tomtom-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/tomtom-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/tomtom/well-known/tomtom-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tomtom-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tomtom/hosts/tomtom-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tomtom-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tomtom/integrations/tomtom-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tomtom-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tomtom/vendors/tomtom-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tomtom-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tomtom/packages/tomtom-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/tomtom-packages.yml
+- group: build
+  href: https://artifacts.apis.io/tomtom/packages/tomtom-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tomtom-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.tomtom.com/hc/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.tomtom.com/csm
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tomtom.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.tomtom.com/newsroom/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.tomtom.com/search-api/documentation/product-information/release-notes
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.tomtom.com/navigation/android/getting-started/project-setup
+- group: other
+  href: https://artifacts.apis.io/tomtom/capabilities/tomtom-capability-edges.yml
+  title: TomTom Business Capability Map
+  type: CapabilityMap
+  url: capabilities/tomtom-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -261,10 +543,6 @@ common:
   title: ''
   type: API Explorer
   url: https://developer.tomtom.com/api-explorer-index/documentation/product-information/introduction
-- group: agent
-  title: ''
-  type: MCP Server
-  url: https://developer.tomtom.com/tomtom-mcp-server
 - group: company
   title: ''
   type: Blog
@@ -281,14 +559,50 @@ common:
   title: ''
   type: TermsOfService
   url: https://developer.tomtom.com/terms-and-conditions
+- group: commercial
+  href: https://artifacts.apis.io/tomtom/terms/tomtom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tomtom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tomtom/eligibility/tomtom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tomtom-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tomtom/ai-preferences/tomtom-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tomtom-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tomtom/data-license/tomtom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tomtom-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/tomtom-international/tomtom-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/tomtom-international/tomtom-maps-mcp
+coverage:
+  checked: '2026-12-11'
+  detail: TomTom documentation is served as HTML pages with no machine‑readable OpenAPI or other contract files.
+  evidence:
+  - status: 200
+    url: https://docs.tomtom.com/traffic-api/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-07'
 description: TomTom provides a comprehensive suite of location technology APIs and SDKs including maps, search, routing, traffic, navigation, and automotive data services. The TomTom developer platform is trusted by major automotive manufacturers, logistics companies, and application developers. APIs cover real-time traffic incidents and flow, route calculation, geocoding, points of interest search, geofencing, parking availability, fuel prices, and electric vehicle routing. TomTom also provides an MCP Server for AI integration with location intelligence.
 examples:
 - key_count: 2
-  name: Tomtom Calculate Route Example
+  name: TomTom Calculate Route Example
   slug: tomtom-calculate-route-example
 - key_count: 2
-  name: Tomtom Traffic Incidents Example
+  name: TomTom Traffic Incidents Example
   slug: tomtom-traffic-incidents-example
 features:
 - 'Freemium: 50K tile + 2.5K non-tile requests/day across all APIs'
@@ -310,7 +624,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Tomtom Finops
+  name: TomTom Finops
   primary_unit: subscription
   service_category: ''
   slug: tomtom-finops
@@ -319,10 +633,19 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tomtom.png
 json_schemas:
 - name: BatchResponse
   property_count: 3
+  slug: tomtom-batch-response
+- name: BatchResponse
+  property_count: 3
   slug: tomtom-batchresponse
 - name: FlowSegmentResponse
   property_count: 1
+  slug: tomtom-flow-segment-response
+- name: FlowSegmentResponse
+  property_count: 1
   slug: tomtom-flowsegmentresponse
+- name: IncidentDetailsResponse
+  property_count: 1
+  slug: tomtom-incident-details-response
 - name: Incident
   property_count: 3
   slug: tomtom-incident
@@ -334,10 +657,19 @@ json_schemas:
   slug: tomtom-incidentproperties
 - name: LatLon
   property_count: 2
+  slug: tomtom-lat-lon
+- name: LatLon
+  property_count: 2
   slug: tomtom-latlon
 - name: ReachableRangeResponse
   property_count: 2
+  slug: tomtom-reachable-range-response
+- name: ReachableRangeResponse
+  property_count: 2
   slug: tomtom-reachablerangeresponse
+- name: RouteResponse
+  property_count: 2
+  slug: tomtom-route-response
 - name: TomTom Route
   property_count: 2
   slug: tomtom-route
@@ -351,10 +683,10 @@ json_schemas:
   property_count: 9
   slug: tomtom-routesummary
 json_structures:
-- name: Tomtom Route Structure
+- name: TomTom Route Structure
   property_count: 0
   slug: tomtom-route-structure
-- name: Tomtom Structure
+- name: TomTom Structure
   property_count: 0
   slug: tomtom-structure
 jsonld:
@@ -371,21 +703,21 @@ modified: '2026-05-19'
 name: TomTom
 nav: Providers
 network: true
-overview: 'TomTom publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Additional Data API, Batch Routing API, Copyrights API, and 16 more. Tagged areas include Maps, Traffic, Transportation, Navigation, and Location.
+overview: 'TomTom publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Additional Data API, Batch Routing API, Copyrights API, and 16 more. Tagged areas include Maps, Traffic, Transportation, Navigation, and Location.
 
 
   The TomTom catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TomTom''s developer surface includes authentication, documentation, signup flow, engineering blog, pricing, and 14 more developer resources.'
+  TomTom''s developer surface includes changelog, support, getting-started guide, authentication, documentation, signup flow, engineering blog, and 44 more developer resources.'
 plans:
-- name: Tomtom Plans Pricing
+- name: TomTom Plans Pricing
   plan_count: 4
   slug: tomtom-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 3
-  name: Tomtom Rate Limits
+  name: TomTom Rate Limits
   slug: tomtom-rate-limits
 rules:
 - authorship: generated
@@ -412,40 +744,59 @@ rules:
     warn: 5
   slug: tomtom-rules
 score:
-  band: developing
-  composite: 48.8
+  band: strong
+  composite: 64.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.02
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 75.0
+    artifact_dirs: 44
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
-    contract_governance: 27.3
-    contract_quality: 53.3
-    developer_ergonomics: 32.1
-    discoverability: 73.3
-    operational_transparency: 21.1
-  previous_composite: 48.8
+    access_clarity: 78.7
+    contract_governance: 31.8
+    contract_quality: 64.9
+    developer_ergonomics: 58.7
+    discoverability: 81.7
+    operational_transparency: 50.0
+  previous_composite: 64.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 15
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -453,17 +804,22 @@ score:
 screenshot: https://apis.io/screenshots/tomtom/tomtom-2026-06-20T195447.png
 security:
 - kind: authentication
-  name: Tomtom Authentication
+  name: TomTom Authentication
   slug: tomtom-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Tomtom Domain Security
+  name: TomTom Domain Security
   slug: tomtom-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tomtom Vulnerability Disclosure
+  name: TomTom Vulnerability Disclosure
   slug: tomtom-vulnerability-disclosure
   summary_line: Hackerone
+skill_count: 1
+skills:
+- name: tomtom-calculate-route
+  slug: tomtom-calculate-route
+  url: https://artifacts.apis.io/tomtom/skills/tomtom-calculate-route.md
 slug: tomtom
 tags:
 - Maps

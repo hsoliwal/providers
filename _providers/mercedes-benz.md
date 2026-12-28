@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 18
 apis:
 - description: Use this product to integrate always up-to-date MercedesBenz technical as well as marketing vehicle data into your solution and business model. Try it out.
@@ -134,63 +146,82 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/mercedes-benz_ag
 - group: start
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: Portal
   url: https://developer.mercedes-benz.com/
 - group: other
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: Products
   url: https://developer.mercedes-benz.com/products
+- group: other
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
+  type: UseCases
+  url: https://developer.mercedes-benz.com/success-stories
 - group: company
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: News
   url: https://developer.mercedes-benz.com/news
 - group: start
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: GettingStarted
   url: https://developer.mercedes-benz.com/get-started/what-is-mb-dev/what_we_offer
 - group: operate
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: Support
   url: https://developer.mercedes-benz.com/support
 - group: operate
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: FAQ
   url: https://developer.mercedes-benz.com/support/faq
 - group: operate
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: Contact
   url: https://developer.mercedes-benz.com/support/contact
 - group: start
-  title: ''
+  title: Mercedes me ID login
   type: Login
   url: https://id.mercedes-benz.com/ciam/auth/login
 - group: start
-  title: ''
+  title: Mercedes me ID Registration
   type: Signup
   url: https://id.mercedes-benz.com/ciam/auth/login#/register
 - group: operate
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: StatusPage
   url: https://developer.mercedes-benz.com/status
 - group: commercial
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: TermsOfService
   url: https://developer.mercedes-benz.com/legal/notice
 - group: commercial
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: PrivacyPolicy
   url: https://developer.mercedes-benz.com/legal/privacy
 - group: agent
   title: ''
   type: LlmsText
   url: https://developer.mercedes-benz.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mercedes-benz/terms/mercedes-benz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mercedes-benz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mercedes-benz/privacy/mercedes-benz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mercedes-benz-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/mercedes-benz/data-license/mercedes-benz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mercedes-benz-data-license.yml
 created: '2025-02-08'
 description: Mercedes-Benz is a renowned luxury automobile manufacturer that produces a wide range of vehicles, from sedans and SUVs to sports cars and electric vehicles. Founded in 1926 in Germany, the company is known for its commitment to innovation, quality, and performance. Mercedes-Benz constantly pushes the boundaries of automotive technology, offering cutting-edge features such as advanced driver-assistance systems and state-of-the-art infotainment systems.
 finops:
 - has_sources: false
   method: generated
-  name: Mercedes Benz Finops
+  name: Mercedes-Benz Finops
   primary_unit: request
   service_category: API
   slug: mercedes-benz-finops
@@ -204,21 +235,32 @@ network: true
 overview: 'Mercedes-Benz is listed with 18 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Automobiles, Cars, and Vehicles.
 
 
-  Mercedes-Benz''s developer surface includes developer portal, product news, getting-started guide, support, FAQ, signup flow, and 15 more developer resources.'
+  Mercedes-Benz''s developer surface includes developer portal, product news, getting-started guide, support, FAQ, signup flow, and 19 more developer resources.'
 plans:
-- name: Mercedes Benz Plans Pricing
+- name: Mercedes-Benz Plans Pricing
   plan_count: 3
   slug: mercedes-benz-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 5
-  name: Mercedes Benz Rate Limits
+  name: Mercedes-Benz Rate Limits
   slug: mercedes-benz-rate-limits
 score:
   band: thin
   composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 15.1
+      score: 20.7
+      weight: 0.15
+    base: 28.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.35
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -226,21 +268,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 62.5
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   previous_composite: 29.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -249,11 +292,11 @@ score:
 screenshot: https://apis.io/screenshots/mercedes-benz/mercedes-benz-2026-06-20T185205.png
 security:
 - kind: domain-security
-  name: Mercedes Benz Domain Security
+  name: Mercedes-Benz Domain Security
   slug: mercedes-benz-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mercedes Benz Vulnerability Disclosure
+  name: Mercedes-Benz Vulnerability Disclosure
   slug: mercedes-benz-vulnerability-disclosure
   summary_line: no policy recorded
 slug: mercedes-benz

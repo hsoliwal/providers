@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - baseURL: https://api.sommelier.finance
@@ -47,6 +59,7 @@ apis:
   slug: sommelier-integrations-api
 - baseURL: https://api.sommelier.finance
   baseurl_source: declared
+  conformant_ops: 1
   description: Protocol-wide metrics such as total value locked.
   name: Sommelier Protocol API
   slug: sommelier-protocol-api
@@ -155,9 +168,20 @@ rules:
   slug: sommelier-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 15.1
+      score: 10.2
+      weight: 0.15
+    base: 31.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.67
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 55.5
@@ -167,11 +191,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 43.3
-    developer_ergonomics: 42.3
+    contract_quality: 52.4
+    developer_ergonomics: 41.3
     discoverability: 78.6
     operational_transparency: 0.0
-  previous_composite: 29.6
+  previous_composite: 30.7
   provenance:
     conformance: derived
     contracts:
@@ -186,9 +210,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -208,6 +232,7 @@ skill_count: 1
 skills:
 - name: Track Sommelier vault performance
   slug: sommelier-vault-performance
+  url: https://artifacts.apis.io/sommelier/skills/sommelier-vault-performance.md
 slug: sommelier
 tags:
 - Company

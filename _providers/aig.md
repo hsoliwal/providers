@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: AIG offers commercial and personal insurance products globally including property casualty, cyber insurance, casualty, professional liability, financial lines, specialty risk, and reinsurance. AIG ser
@@ -46,7 +58,7 @@ apis:
 - description: 'AIG''s production API gateway for its commercial broker and producer applications, discovered from the publicly served runtime configuration of the AIG Producer Management Portal. The host is live and '
   name: AIG Commercial API Gateway
   slug: aig-commercial-api-gateway
-artifact_total: 41
+artifact_total: 40
 common:
 - group: commercial
   href: https://artifacts.apis.io/aig/finops/aig-finops.yml
@@ -64,7 +76,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/aig-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: AIG Vulnerability Disclosure Program
   type: Security
   url: https://www.aig.com/home/about/cyber-and-information-security/vulnerability-disclosure
 - group: auth
@@ -127,71 +139,96 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/aig
 - group: company
-  title: ''
+  title: AIG Website
   type: Website
   url: https://www.aig.com
 - group: docs
-  title: ''
+  title: AIG Business Insurance
   type: Documentation
   url: https://www.aig.com/business
 - group: docs
-  title: ''
+  title: AIG Individual Insurance
   type: Documentation
   url: https://www.aig.com/individual
 - group: start
-  title: ''
+  title: myAIG Broker Portal
   type: Portal
   url: https://www.myaig.com
 - group: start
-  title: ''
+  title: AIG Producer Management Portal
   type: Portal
   url: https://www.producermanagementportal.aig.com
 - group: start
-  title: ''
+  title: AIG IntelliRisk
   type: Portal
   url: https://www.aig.com/home/claims/intellirisk
 - group: operate
-  title: ''
+  title: AIG Contact
   type: Support
   url: https://www.aig.com/home/contact
 - group: commercial
-  title: ''
+  title: AIG Privacy Policy
   type: PrivacyPolicy
   url: https://www.aig.com/privacy-policy
 - group: commercial
-  title: ''
+  title: AIG Terms of Use
   type: TermsOfService
   url: https://www.aig.com/terms-of-use
 - group: commercial
-  title: ''
+  title: AIG Legal Notice
   type: Legal
   url: https://www.aig.com/legal-notice
 - group: start
-  title: ''
+  title: AIG Investor Relations
   type: Portal
   url: https://www.aig.com/home/investor-relations
 - group: start
-  title: ''
+  title: AIG Careers
   type: Portal
   url: https://www.aig.com/home/careers
 - group: company
   title: ''
   type: Blog
   url: https://www.aig.com/home/newsroom/stories
+- group: commercial
+  href: https://artifacts.apis.io/aig/terms/aig-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aig-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aig/privacy/aig-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aig-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aig/eligibility/aig-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aig-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aig/ai-preferences/aig-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aig-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aig/data-license/aig-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aig-data-license.yml
 created: '2025-02-17'
 description: American International Group, Inc. (AIG) is a global insurance organization founded in 1919 and operating in over 200 countries and jurisdictions. AIG provides comprehensive risk solutions including property casualty, cyber, professional liability, casualty, specialty insurance, and reinsurance services for individuals and businesses. AIG runs a live, production API gateway at commercial.api.aig.com fronted by an Okta policy proxy, and its Okta identity host serves anonymous OpenID Connect and OAuth 2.0 authorization-server metadata, but AIG publishes no OpenAPI, no public API reference, no SDK and no self-service signup — API credentials are provisioned to appointed brokers, producers and clients through myAIG, the Producer Management Portal and distribution agreements. AIG's own developer portal host, www.developers.aig.com, is still indexed by search engines but refused TCP connections on ports 443 and 80 when probed in August 2026.
 examples:
 - key_count: 9
-  name: Aig Cyber Risk Profile Example
+  name: AIG Cyber Risk Profile Example
   slug: aig-cyber-risk-profile-example
 - key_count: 8
-  name: Aig Insurance Claim Example
+  name: AIG Insurance Claim Example
   slug: aig-insurance-claim-example
 - key_count: 9
-  name: Aig Insurance Policy Example
+  name: AIG Insurance Policy Example
   slug: aig-insurance-policy-example
 - key_count: 7
-  name: Aig Risk Profile Example
+  name: AIG Risk Profile Example
   slug: aig-risk-profile-example
 features:
 - description: Property casualty, financial lines, specialty, and other commercial insurance in 200+ countries.
@@ -213,7 +250,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Aig Finops
+  name: AIG Finops
   primary_unit: ''
   service_category: Insurance
   slug: aig-finops
@@ -244,16 +281,16 @@ json_schemas:
   property_count: 7
   slug: aig-risk-profile
 json_structures:
-- name: Aig Cyber Risk Profile Structure
+- name: AIG Cyber Risk Profile Structure
   property_count: 9
   slug: aig-cyber-risk-profile-structure
-- name: Aig Insurance Claim Structure
+- name: AIG Insurance Claim Structure
   property_count: 8
   slug: aig-insurance-claim-structure
-- name: Aig Insurance Policy Structure
+- name: AIG Insurance Policy Structure
   property_count: 9
   slug: aig-insurance-policy-structure
-- name: Aig Risk Profile Structure
+- name: AIG Risk Profile Structure
   property_count: 7
   slug: aig-risk-profile-structure
 jsonld:
@@ -272,9 +309,9 @@ overview: 'AIG is listed with 2 APIs on the [APIs.io](https://apis.io/) network.
   The AIG catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIG''s developer surface includes authentication, documentation, developer portal, support, legal docs, engineering blog, and 23 more developer resources.'
+  AIG''s developer surface includes authentication, documentation, developer portal, support, legal docs, engineering blog, and 28 more developer resources.'
 plans:
-- name: Aig Plans Pricing
+- name: AIG Plans Pricing
   plan_count: 0
   slug: aig-plans-pricing
 press:
@@ -293,10 +330,10 @@ press:
 - date: ''
   title: AIG Investor Day 2025
   url: https://www.aig.com/home/investor-relations/aig-investor-day-2025
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Aig Rate Limits
+  name: AIG Rate Limits
   slug: aig-rate-limits
 rules:
 - authorship: generated
@@ -310,16 +347,22 @@ rules:
     info: 1
     warn: 4
   slug: aig-jsonschema-spectral-rules
-scopes:
-- name: Aig Scopes
-  scope_count: 0
-  slug: aig-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.5
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.09
+      facet: regulatory
+      mean: 16.6
+      score: 37.2
+      weight: 0.15
+    base: 28.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.11
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 43.3
     catalog_earned_first_party: 0.0
     catalog_gap: 71.8
@@ -327,13 +370,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 28.0
-    contract_quality: 10.7
-    developer_ergonomics: 38.1
+    contract_quality: 12.7
+    developer_ergonomics: 37.2
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 29.5
+    operational_transparency: 9.5
+  previous_composite: 31.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -342,9 +385,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 42.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -353,15 +396,15 @@ score:
 screenshot: https://apis.io/screenshots/aig/aig-2026-06-20T170849.png
 security:
 - kind: authentication
-  name: Aig Authentication
+  name: AIG Authentication
   slug: aig-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Aig Domain Security
+  name: AIG Domain Security
   slug: aig-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aig Vulnerability Disclosure
+  name: AIG Vulnerability Disclosure
   slug: aig-vulnerability-disclosure
   summary_line: Hackerone
 slug: aig

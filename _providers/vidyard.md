@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: quarter
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: The Vidyard Dashboard API provides full CRUD access to your Vidyard account assets including players, videos, chapters, organizations, teams, users, roles, events, campaigns, tags, webhooks, embeds, a
@@ -245,6 +257,15 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.vidyard.com/privacy/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.vidyard.com/integrations/
+- group: other
+  href: https://artifacts.apis.io/vidyard/privacy/vidyard-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vidyard-privacy-policy.yml
 created: '2026-06-12'
 description: Vidyard is a video platform for business that provides REST APIs for managing video libraries, generating sharing links, tracking viewer analytics, and integrating with CRM and marketing tools. The Dashboard API enables programmatic control over players, videos, chapters, organizations, teams, users, events, campaigns, webhooks, and more. The Video Agent API supports AI-powered personalized video creation workflows, and the Analytics Webhook API streams real-time viewer data to external systems.
 finops:
@@ -272,7 +293,7 @@ overview: 'Vidyard is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Vidyard catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 JSON-LD context.
 
 
-  Vidyard''s developer surface includes documentation, GitHub presence, engineering blog, pricing, authentication, changelog, CLI, and 34 more developer resources.'
+  Vidyard''s developer surface includes documentation, GitHub presence, engineering blog, pricing, authentication, changelog, CLI, and 36 more developer resources.'
 plans:
 - name: Vidyard Plans Pricing
   plan_count: 5
@@ -280,16 +301,27 @@ plans:
 - name: Vidyard Price Estimates
   plan_count: 0
   slug: vidyard-price-estimates
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 3
   name: Vidyard Rate Limits
   slug: vidyard-rate-limits
 score:
   band: exemplar
-  composite: 71.1
+  composite: 67.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.66
+      facet: regulatory
+      mean: 17.9
+      score: 35.6
+      weight: 0.15
+    base: 64.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.64
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 78.0
     catalog_earned_first_party: 24.0
     catalog_gap: 37.0
@@ -297,18 +329,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 53.2
-    developer_ergonomics: 76.2
+    developer_ergonomics: 76.7
     discoverability: 78.6
-    operational_transparency: 76.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - canada
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.1
+  previous_composite: 67.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -321,9 +353,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

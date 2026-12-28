@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-26'
 api_count: 8
 apis:
 - baseURL: https://api.ndax.io:8443/AP
@@ -182,7 +194,7 @@ overview: 'NDAX is listed with 8 APIs on the [APIs.io](https://apis.io/) network
 
 
   NDAX''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, legal docs, signup flow, and 12 more developer resources.'
-random_paper: 19
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -198,20 +210,37 @@ rules:
   slug: ndax-rules
 score:
   band: emerging
-  composite: 20.9
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.65
+      facet: regulatory
+      mean: 20.6
+      score: 16.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.92
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 45.8
     catalog_earned_first_party: 0.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 13.4
-    developer_ergonomics: 23.8
+    contract_quality: 17.0
+    developer_ergonomics: 34.9
     discoverability: 78.6
     operational_transparency: 0.0
   jurisdiction:
@@ -221,11 +250,11 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.9
+  previous_composite: 25.9
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 9
       marker_coverage: 100.0
       total: 9
@@ -235,21 +264,21 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/ndax/ndax-2026-11-03T140047.png
 security:
 - kind: authentication
-  name: Ndax Authentication
+  name: NDAX Authentication
   slug: ndax-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Ndax Domain Security
+  name: NDAX Domain Security
   slug: ndax-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ndax

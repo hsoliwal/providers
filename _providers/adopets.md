@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -172,12 +184,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/adopets/arazzo/adopets-create-adoption-payment.yml
-  title: ''
+  title: Create and collect an adoption payment
   type: Arazzo
   url: arazzo/adopets-create-adoption-payment.yml
 - group: design
   href: https://artifacts.apis.io/adopets/arazzo/adopets-refund-transaction.yml
-  title: ''
+  title: Refund an adoption payment transaction
   type: Arazzo
   url: arazzo/adopets-refund-transaction.yml
 created: '2026-07-17'
@@ -195,7 +207,7 @@ overview: 'Adopets is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Adopets'' developer surface includes engineering blog, documentation, API reference, authentication, sandbox, and 16 more developer resources.'
-random_paper: 8
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -211,9 +223,26 @@ rules:
   slug: adopets-rules
 score:
   band: emerging
-  composite: 22.7
+  composite: 22.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 19.5
+      score: 9.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.59
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -223,11 +252,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 14.0
-    developer_ergonomics: 54.2
+    contract_quality: 17.2
+    developer_ergonomics: 52.9
     discoverability: 71.4
-    operational_transparency: 2.6
-  previous_composite: 22.7
+    operational_transparency: 4.8
+  previous_composite: 22.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -243,9 +272,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -264,8 +293,10 @@ skill_count: 2
 skills:
 - name: Collect an adoption payment with Adopets
   slug: adopets-collect-adoption-payment
+  url: https://artifacts.apis.io/adopets/skills/adopets-collect-adoption-payment.md
 - name: Refund an adoption payment with Adopets
   slug: adopets-refund-transaction
+  url: https://artifacts.apis.io/adopets/skills/adopets-refund-transaction.md
 slug: adopets
 tags:
 - Pet Adoption

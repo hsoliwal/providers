@@ -20,30 +20,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: three_quarters
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://cloud.synadia.com/api
@@ -900,7 +912,7 @@ common:
   url: https://www.synadia.com/rss.xml
 - group: other
   href: https://artifacts.apis.io/synadia-communications/capabilities/synadia-communications-capability-edges.yml
-  title: ''
+  title: Synadia Communications Business Capability Map
   type: CapabilityMap
   url: capabilities/synadia-communications-capability-edges.yml
 - group: other
@@ -914,7 +926,7 @@ common:
   type: Overlay
   url: overlays/synadia-communications-http-gateway-overlay.yaml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/synadia-io/control-plane-sdk-go/blob/main/LICENSE
 - group: company
@@ -1075,6 +1087,34 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/synadia-communications-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/synadia-communications/terms/synadia-communications-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/synadia-communications-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/synadia-communications/privacy/synadia-communications-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/synadia-communications-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/synadia-communications/eligibility/synadia-communications-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/synadia-communications-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/synadia-communications/data-license/synadia-communications-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/synadia-communications-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.synadia.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://synadia.com/.well-known/agent-skills/index.json
 created: '2026-08-29'
 description: 'Synadia Communications, Inc. is the creator and primary maintainer of NATS.io, the CNCF connectivity and messaging system, and sells the commercial platform built on it. Its products are Synadia Cloud (fully managed, globally distributed NATS with a REST control-plane API and an HTTP Gateway that exposes NATS key-value, object store, publish, request and subscribe over plain HTTP), Synadia Platform / Control Plane (self-hosted management, security and observability for NATS deployments on Kubernetes or Docker), Synadia Connect (managed connectors bridging NATS to external data systems), Synadia Insights (NATS monitoring and 143 automated audit checks), and Synadia Protect (a policy-enforcing security gateway for NATS traffic). The company positions NATS as the connectivity fabric for agentic AI, edge and distributed systems, and publishes an unusually complete machine-readable surface for agents: an llms.txt site index, Markdown twins of every page, an RFC 9727 API catalog,
   and a registry of provider-authored Agent Skills.'
@@ -1092,13 +1132,13 @@ modified: '2026-10-06'
 name: Synadia Communications
 nav: Providers
 network: true
-overview: 'Synadia Communications publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Admin API, Agent Token API, and 38 more. Tagged areas include Company, Messaging, Event Streaming, NATS, and Distributed Systems.
+overview: 'Synadia Communications publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Account API, Admin API, Agent Token API, and 38 more. Tagged areas include Company, Messaging, Event Streaming, NATS, and Distributed Systems.
 
 
   The Synadia Communications catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Synadia Communications'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Synadia Communications'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Synadia Communications Plans Pricing
   plan_count: 5
@@ -1126,23 +1166,40 @@ rules:
   slug: synadia-communications-rules
 score:
   band: exemplar
-  composite: 72.1
+  composite: 72.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 67.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.36
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 62.1
-    developer_ergonomics: 85.7
-    discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 70.8
+    contract_quality: 63.7
+    developer_ergonomics: 86.0
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 72.4
   provenance:
     conformance: first-party
     contracts:
@@ -1157,9 +1214,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1186,14 +1243,19 @@ skill_count: 5
 skills:
 - name: nats-server-quickstart
   slug: synadia-communications-nats-server-quickstart
+  url: https://artifacts.apis.io/synadia-communications/skills/synadia-communications-nats-server-quickstart.md
 - name: synadia-cloud-onboarding
   slug: synadia-communications-synadia-cloud-onboarding
+  url: https://artifacts.apis.io/synadia-communications/skills/synadia-communications-synadia-cloud-onboarding.md
 - name: synadia-deploy-for-kubernetes
   slug: synadia-communications-synadia-deploy-for-kubernetes
+  url: https://artifacts.apis.io/synadia-communications/skills/synadia-communications-synadia-deploy-for-kubernetes.md
 - name: synadia-insights-setup
   slug: synadia-communications-synadia-insights-setup
+  url: https://artifacts.apis.io/synadia-communications/skills/synadia-communications-synadia-insights-setup.md
 - name: synadia-platform-deployment
   slug: synadia-communications-synadia-platform-deployment
+  url: https://artifacts.apis.io/synadia-communications/skills/synadia-communications-synadia-platform-deployment.md
 slug: synadia-communications
 tags:
 - Company

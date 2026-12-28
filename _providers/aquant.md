@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 42.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -53,56 +65,117 @@ apis:
   baseurl_source: declared
   description: The Agent Data API from Aquant — 1 operation(s) for agent data.
   name: Aquant Agent Data API
+  phrasing_intents:
+  - id: agent_data
+    intent: Find agents and their proficiency scores for an observation
+    question: Which agents have the highest proficiency scores for a given observation name?
+  phrasing_ops: 1
   slug: aquant-agent-data-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Asset Location API from Aquant — 1 operation(s) for asset location.
   name: Aquant Asset Location API
+  phrasing_intents:
+  - id: asset_location
+    intent: Get an asset's location
+    question: Where is a given asset right now?
+  phrasing_ops: 1
   slug: aquant-asset-location-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Health API from Aquant — 3 operation(s) for health.
   name: Aquant Health API
+  phrasing_intents:
+  - id: health_check
+    intent: Check the service is up
+    question: Is the service up and responding?
+  - id: liveness_health_live_get
+    intent: Check the process is running
+    question: Is the process running, regardless of whether it accepts traffic?
+  - id: readiness_health_ready_get
+    intent: Check readiness before accepting traffic
+    question: Is the database and Redis up before the service accepts traffic?
+  phrasing_ops: 3
   slug: aquant-health-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Next Symptom API from Aquant — 1 operation(s) for next symptom.
   name: Aquant Next Symptom API
+  phrasing_intents:
+  - id: next_symptom
+    intent: Predict the next symptom for an asset
+    question: What symptom is most likely to happen next on an asset?
+  phrasing_ops: 1
   slug: aquant-next-symptom-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Observation Existence API from Aquant — 1 operation(s) for observation existence.
   name: Aquant Observation Existence API
+  phrasing_intents:
+  - id: observation_existence
+    intent: Check whether an observation exists
+    question: Has a particular observation already been loaded into the data?
+  phrasing_ops: 1
   slug: aquant-observation-existence-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Part Catalog Lookup API from Aquant — 1 operation(s) for part catalog lookup.
   name: Aquant Part Catalog Lookup API
+  phrasing_intents:
+  - id: part_catalog_lookup
+    intent: Look up a triage product in the part catalog
+    question: What part information is in the catalog for a triage product ID?
+  phrasing_ops: 1
   slug: aquant-part-catalog-lookup-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Part Info API from Aquant — 1 operation(s) for part info.
   name: Aquant Part Info API
+  phrasing_intents:
+  - id: part_info
+    intent: Look up detailed part information
+    question: How do I get detailed specs for a part from its catalog data?
+  phrasing_ops: 1
   slug: aquant-part-info-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Part Sources API from Aquant — 1 operation(s) for part sources.
   name: Aquant Part Sources API
+  phrasing_intents:
+  - id: part_sources
+    intent: Find sources for a part catalog question
+    question: Which sources back a question about a part catalog?
+  phrasing_ops: 1
   slug: aquant-part-sources-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Preventive Maintenance Check List API from Aquant — 1 operation(s) for preventive maintenance check list.
   name: Aquant Preventive Maintenance Check List API
+  phrasing_intents:
+  - id: preventive_maintenance_check_list
+    intent: Generate a preventive maintenance check list
+    question: Can I get a preventive maintenance checklist for a model or asset?
+  phrasing_ops: 1
   slug: aquant-preventive-maintenance-check-list-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Summary Report API from Aquant — 1 operation(s) for summary report.
   name: Aquant Summary Report API
+  phrasing_intents:
+  - id: summary_report
+    intent: Summarize a chat history
+    question: Can I get a short summary of a long chat conversation?
+  phrasing_ops: 1
   slug: aquant-summary-report-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Technician Proximity API from Aquant — 1 operation(s) for technician proximity.
   name: Aquant Technician Proximity API
+  phrasing_intents:
+  - id: technician_proximity
+    intent: Find technicians near an asset location
+    question: Which technicians are closest to an asset location?
+  phrasing_ops: 1
   slug: aquant-technician-proximity-api
 arazzos:
 - description: Confirm a symptom, predict the next symptom, then look up, detail and source the part.
@@ -123,6 +196,11 @@ collections:
   name: FastAPI
   slug: open-aquant-voiceai-api
 common:
+- group: other
+  href: https://artifacts.apis.io/aquant/capabilities/aquant-capability-edges.yml
+  title: Aquant Business Capability Map
+  type: CapabilityMap
+  url: capabilities/aquant-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/aquant/rules/aquant-rules.yml
   title: ''
@@ -297,22 +375,22 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/aquant/arazzo/_index.yml
-  title: ''
+  title: Aquant Arazzo workflows
   type: Arazzo
   url: arazzo/_index.yml
 - group: design
   href: https://artifacts.apis.io/aquant/arazzo/aquant-diagnose-and-source-part.yml
-  title: ''
+  title: Diagnose an asset and source the right replacement part
   type: Arazzo
   url: arazzo/aquant-diagnose-and-source-part.yml
 - group: design
   href: https://artifacts.apis.io/aquant/arazzo/aquant-dispatch-nearest-technician.yml
-  title: ''
+  title: Locate an asset and rank the nearest qualified technician
   type: Arazzo
   url: arazzo/aquant-dispatch-nearest-technician.yml
 - group: design
   href: https://artifacts.apis.io/aquant/arazzo/aquant-preventive-maintenance-visit.yml
-  title: ''
+  title: Run a preventive-maintenance visit and file the summary
   type: Arazzo
   url: arazzo/aquant-preventive-maintenance-visit.yml
 - group: other
@@ -330,6 +408,26 @@ common:
   title: ''
   type: Examples
   url: examples/aquant-mcp-server-examples.yml
+- group: commercial
+  href: https://artifacts.apis.io/aquant/terms/aquant-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aquant-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aquant/privacy/aquant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aquant-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aquant/eligibility/aquant-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aquant-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aquant/data-license/aquant-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aquant-data-license.yml
 created: '2026-07-31'
 description: 'Aquant is an agentic AI platform built for organizations that manufacture, sell, and service complex equipment. It turns a company''s own service content — manuals, service histories, parts and warranty data, case notes — and the tacit expertise in its technicians'' heads into role-specific AI agents for field technicians, call centers, customer self-service, and service leaders. The platform ships a library of prebuilt agents (Troubleshooting, Knowledge, Parts, IoT, Voice AI, Vision AI, Preventive Maintenance) plus an Agent Studio for building custom agents, and delivers them across web, mobile, voice, offline, and API channels into CRM, FSM, and support-portal workflows. Aquant exposes two public machine-readable surfaces: an MCP server at mcp.aquant.ai that publishes eleven service-intelligence tools over both JSON-RPC Streamable HTTP and REST, and the Aquant Conversation Platform (ACP) voice/chat API at voiceai-api.aquant.ai fronted by a first-party browser SDK.'
 image: https://cdn.prod.website-files.com/687529371c5de2d8428c0a4d/6877cd3487c351b4d9032d3b_logo-aquant-light.svg
@@ -351,14 +449,14 @@ modified: '2026-07-31'
 name: Aquant
 nav: Providers
 network: true
-overview: 'Aquant publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Data API, Asset Location API, Health API, and 8 more. Tagged areas include Company, Artificial Intelligence, Agents, Field Service Management, and Service Management.
+overview: 'Aquant publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Agent Data API, Asset Location API, Health API, and 8 more. Tagged areas include Company, Artificial Intelligence, Agents, Field Service Management, and Service Management.
 
 
   The Aquant catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aquant''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 37 more developer resources.'
-random_paper: 2
+  Aquant''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 42 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -379,9 +477,26 @@ scopes:
   summary_line: 7 scopes · authorizationCode/implicit/deviceCode/password/refreshToken
 score:
   band: developing
-  composite: 50.1
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.91
+      facet: regulatory
+      mean: 12.1
+      score: 24.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.99
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 58.4
     catalog_earned_first_party: 0.0
     catalog_gap: 56.6
@@ -389,13 +504,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 19.7
-    contract_quality: 55.2
-    developer_ergonomics: 56.5
+    contract_quality: 62.1
+    developer_ergonomics: 55.2
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 50.1
+    operational_transparency: 28.6
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -421,9 +536,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -446,10 +561,13 @@ skill_count: 3
 skills:
 - name: aquant-diagnose-and-source-part
   slug: aquant-diagnose-and-source-part
+  url: https://artifacts.apis.io/aquant/skills/aquant-diagnose-and-source-part.md
 - name: aquant-dispatch-nearest-technician
   slug: aquant-dispatch-nearest-technician
+  url: https://artifacts.apis.io/aquant/skills/aquant-dispatch-nearest-technician.md
 - name: aquant-preventive-maintenance-visit
   slug: aquant-preventive-maintenance-visit
+  url: https://artifacts.apis.io/aquant/skills/aquant-preventive-maintenance-visit.md
 slug: aquant
 tags:
 - Company

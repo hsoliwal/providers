@@ -21,30 +21,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: documented
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-06'
+  score: 56.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,18 +70,75 @@ apis:
   baseurl_source: declared
   description: The Employees API from Culture Amp — 3 operation(s) for employees.
   name: Culture Amp Employees API
+  phrasing_intents:
+  - id: list-employees
+    intent: List employees
+    question: How do I get every employee record in my account?
+  - id: get-employee
+    intent: Get an employee
+    question: How do I look up one employee's details by their employee identifier?
+  - id: list-demographics-by-employee
+    intent: List an employee's demographics
+    question: Which demographic assignments are set for a given employee?
+  phrasing_ops: 3
   slug: culture-amp-employees-api
 - baseURL: https://api.cultureamp.com
   baseurl_source: declared
   description: The Performance API from Culture Amp — 6 operation(s) for performance.
   name: Culture Amp Performance API
+  phrasing_intents:
+  - id: list-manager-reviews-by-employee
+    intent: List an employee's manager reviews
+    question: How do I see the reviews managers gave one of my employees?
+  - id: list-performance-cycles
+    intent: List performance cycles
+    question: What performance cycles exist in my account?
+  - id: get-performance-cycle
+    intent: Get a performance cycle
+    question: What are the details of one performance cycle?
+  - id: list-manager-reviews-by-performance-cycle
+    intent: List manager reviews in a performance cycle
+    question: Which manager reviews were done in a given performance cycle?
+  - id: list-manager-reviews
+    intent: List all manager reviews
+    question: What manager reviews exist across the whole account?
+  - id: get-manager-review
+    intent: Get a manager review
+    question: What are the details of one manager review?
+  phrasing_ops: 6
   slug: culture-amp-performance-api
 - baseURL: https://api.cultureamp.com
   baseurl_source: declared
   description: The Surveys API from Culture Amp — 10 operation(s) for surveys.
   name: Culture Amp Surveys API
+  phrasing_intents:
+  - id: list-surveys
+    intent: List surveys
+    question: Which surveys are set up in my account?
+  - id: get-survey
+    intent: Get a survey
+    question: What are the details of one survey?
+  - id: list-survey-questions
+    intent: List questions in a survey
+    question: What questions are in a survey?
+  - id: get-survey-question
+    intent: Get a question in a survey
+    question: What does a particular question in a survey ask?
+  - id: list-survey-responses
+    intent: List responses to a survey
+    question: Who has responded to a survey?
+  - id: get-survey-response
+    intent: Get a survey response
+    question: What did one respondent answer on a survey?
+  - id: list-survey-factors
+    intent: List factors in a survey
+    question: What factors does a survey measure?
+  - id: get-survey-factor
+    intent: Get a factor in a survey
+    question: What does a particular factor in a survey measure?
+  phrasing_ops: 10
   slug: culture-amp-surveys-api
-artifact_total: 30
+artifact_total: 36
 collections:
 - collection_type: postman
   name: Culture Amp Public Employees API
@@ -177,22 +246,22 @@ common:
 - group: other
   href: https://artifacts.apis.io/culture-amp/hosts/culture-amp-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/culture-amp-hosts.yml
 - group: build
   href: https://artifacts.apis.io/culture-amp/integrations/culture-amp-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/culture-amp-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/culture-amp/vendors/culture-amp-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/culture-amp-vendors.yml
 - group: other
   href: https://artifacts.apis.io/culture-amp/capabilities/culture-amp-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Culture Amp Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/culture-amp-capability-edges.yml
 - group: build
   title: ''
@@ -324,6 +393,31 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/culture-amp-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/culture-amp/terms/culture-amp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/culture-amp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/culture-amp/privacy/culture-amp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/culture-amp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/culture-amp/eligibility/culture-amp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/culture-amp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/culture-amp/ai-preferences/culture-amp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/culture-amp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/culture-amp/data-license/culture-amp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/culture-amp-data-license.yml
 created: '2026-06-12'
 description: Culture Amp is the leading employee experience platform providing tools for employee engagement surveys, performance management, and people analytics. The Culture Amp Public API is a RESTful, read-only interface that enables organizations to programmatically retrieve their people data—including employee records, demographics, performance cycles, manager reviews, and survey results—for use in external systems and custom analytics. The API uses OAuth 2.0 Client Credentials Flow for authentication and is available to all Culture Amp subscribers at no additional cost as part of standard subscription fees. The platform serves thousands of organizations worldwide and integrates with leading HRIS systems, Slack, Microsoft Teams, and compensation tools like Pave.
 examples:
@@ -340,8 +434,8 @@ examples:
   name: Culture Amp Performance Cycle Example
   slug: culture-amp-performance-cycle-example
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Culture Amp Finops
   primary_unit: ''
   service_category: ''
@@ -358,6 +452,24 @@ json_schemas:
 - name: PerformanceCycle
   property_count: 6
   slug: culture-amp-performance-cycle
+- name: SurveyFactorsResponse
+  property_count: 2
+  slug: culture-amp-survey-factors-response
+- name: SurveyQuestionResponse
+  property_count: 1
+  slug: culture-amp-survey-question-response
+- name: SurveyQuestionsResponse
+  property_count: 2
+  slug: culture-amp-survey-questions-response
+- name: SurveyRespsResponse
+  property_count: 2
+  slug: culture-amp-survey-resps-response
+- name: SurveySectionsResponse
+  property_count: 2
+  slug: culture-amp-survey-sections-response
+- name: SurveysResponse
+  property_count: 2
+  slug: culture-amp-surveys-response
 jsonld:
 - class_count: 52
   name: Culture Amp Context
@@ -368,18 +480,18 @@ modified: '2026-10-20'
 name: Culture Amp
 nav: Providers
 network: true
-overview: 'Culture Amp publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Employees API, Performance API, and Surveys API. Tagged areas include Human Resources, Employee Engagement, Performance Management, People Analytics, and Surveys.
+overview: 'Culture Amp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Employees API, Performance API, and Surveys API. Tagged areas include Human Resources, Employee Engagement, Performance Management, People Analytics, and Surveys.
 
 
   The Culture Amp catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Culture Amp''s developer surface includes changelog, sandbox, authentication, documentation, engineering blog, pricing, API reference, and 44 more developer resources.'
+  Culture Amp''s developer surface includes changelog, sandbox, authentication, documentation, engineering blog, pricing, API reference, and 49 more developer resources.'
 plans:
 - name: Culture Amp Plans Pricing
   plan_count: 2
   slug: culture-amp-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Culture Amp Rate Limits
@@ -397,16 +509,16 @@ rules:
     warn: 3
   slug: culture-amp-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 59
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Culture Amp API Rules
-  rule_count: 18
+  rule_count: 66
   severity_counts:
-    error: 17
+    error: 60
     hint: 0
-    info: 1
-    warn: 0
+    info: 2
+    warn: 4
   slug: culture-amp-rules
 scopes:
 - name: Culture Amp Scopes
@@ -414,23 +526,34 @@ scopes:
   slug: culture-amp-scopes
   summary_line: 4 scopes · clientCredentials
 score:
-  band: strong
-  composite: 60.0
+  band: exemplar
+  composite: 67.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.35
+      facet: regulatory
+      mean: 18.8
+      score: 47.8
+      weight: 0.15
+    base: 63.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.47
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 48
     catalog_earned: 82.0
     catalog_earned_first_party: 16.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 72.3
     contract_governance: 45.5
-    contract_quality: 69.0
-    developer_ergonomics: 39.9
-    discoverability: 74.1
-    operational_transparency: 57.9
+    contract_quality: 77.0
+    developer_ergonomics: 41.3
+    discoverability: 85.7
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -438,7 +561,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 66.6
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -454,10 +577,10 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 40.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 47.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -480,10 +603,13 @@ skill_count: 3
 skills:
 - name: culture-amp-collect-performance-cycle-reviews
   slug: culture-amp-collect-performance-cycle-reviews
+  url: https://artifacts.apis.io/culture-amp/skills/culture-amp-collect-performance-cycle-reviews.md
 - name: culture-amp-export-survey-results
   slug: culture-amp-export-survey-results
+  url: https://artifacts.apis.io/culture-amp/skills/culture-amp-export-survey-results.md
 - name: culture-amp-look-up-an-employee
   slug: culture-amp-look-up-an-employee
+  url: https://artifacts.apis.io/culture-amp/skills/culture-amp-look-up-an-employee.md
 slug: culture-amp
 tags:
 - Human Resources

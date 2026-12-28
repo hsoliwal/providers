@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Agent-facing commerce surface of the ubras.com Shopify storefront: a live storefront MCP endpoint (catalog search, cart, product details, policy FAQs), a Universal Commerce Protocol shopping service w'
@@ -107,6 +119,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/ubras-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/ubras/terms/ubras-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ubras-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ubras/privacy/ubras-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ubras-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ubras/eligibility/ubras-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ubras-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ubras/ai-preferences/ubras-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ubras-ai-preferences.yml
 created: '2026-07-17'
 description: 'Ubras is a Chinese direct-to-consumer intimate apparel brand best known for popularizing sizeless (one-size) wireless bras and skin-layer basics. It sells through its Chinese official site at www.ubras.cn and an international Shopify storefront at ubras.com. The international store publishes a genuinely agent-ready commerce surface: a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, live MCP endpoints for catalog search, cart, and buyer-approved checkout, llms.txt and agents.md agent instructions, and Shopify customer-accounts OIDC discovery. Ubras is a portfolio company of Hongshan (Sequoia Capital China).'
 image: https://ubras.com/cdn/shop/files/20220928-174018.jpg?v=1664358034
@@ -122,13 +154,24 @@ network: true
 overview: 'Ubras is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Retail, E-Commerce, and Apparel.
 
 
-  Ubras'' developer surface includes documentation, support, engineering blog, authentication, and 10 more developer resources.'
-random_paper: 13
+  Ubras'' developer surface includes documentation, support, engineering blog, authentication, and 14 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 22.3
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 23.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.05
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -136,10 +179,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -147,7 +190,7 @@ score:
     countries:
     - china
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 22.3
+  previous_composite: 24.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -156,9 +199,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -1,11 +1,13 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: medium
+  label: Freemium
   onboarding: unknown
-  pricing: unknown
+  pricing: freemium
   public: false
   source:
+  - plans
+  - authentication
   - security
   trial: false
   try_now: false
@@ -13,31 +15,43 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: half
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
-    spec_presence: false
-    well_known_catalog: false
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 16.5
-  scored_at: '2026-11-06'
-api_count: 11
+  score: 27.7
+  scored_at: '2026-12-26'
+api_count: 12
 apis:
 - description: The Agora Video Calling API enables real-time, interactive video communication with sub-200ms global latency. Supports one-to-one calls, group calls, and multi-host scenarios across mobile, web, deskt
   name: Agora Video Calling API
@@ -72,8 +86,103 @@ apis:
 - description: The Agora Analytics API surfaces quality, performance, and usage metrics for all RTC, signaling, chat, and recording sessions. Provides call inspector, real-time dashboards, geographic performance, an
   name: Agora Analytics API
   slug: agora-analytics-api
-artifact_total: 43
+- baseURL: https://dl.agora.io
+  baseurl_source: declared
+  description: Agora API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-06); not the provider's own document.
+  name: Agora API
+  slug: agora-io-api
+artifact_total: 50
 common:
+- group: other
+  href: https://artifacts.apis.io/agora-io/capabilities/agora-io-capability-edges.yml
+  title: Agora Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agora-io-capability-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/agora-io/authentication/agora-io-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/agora-io-authentication.yml
+- group: agent
+  href: https://artifacts.apis.io/agora-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/agora-io/plans/agora-io-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/agora-io-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/agora-io/rules/agora-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agora-io-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agora-io/vocabulary/agora-io-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/agora-io-vocabulary.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.agora.io/
+- group: design
+  href: https://artifacts.apis.io/agora-io/conformance/agora-io-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/agora-io-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/agora-io/llms/agora-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/agora-io-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/agora-io/mcp/agora-io-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/agora-io-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/agora-io/well-known/agora-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/agora-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/agora-io/hosts/agora-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/agora-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/agora-io/integrations/agora-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/agora-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/agora-io/vendors/agora-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/agora-io-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://sso2.agora.io/en/signup?_.appid=new_website
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.agora.io/kr/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.agora.io/en/newsroom/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.agora.io/llms/realtime-media-setup-service-and-credentials.txt
+- group: auth
+  href: https://artifacts.apis.io/agora-io/security/agora-io-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/agora-io-vulnerability-disclosure.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -128,10 +237,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.agora.io/
-- group: operate
-  title: ''
-  type: Support
-  url: https://www.agora.io/en/support/
 - group: company
   title: ''
   type: Blog
@@ -166,16 +271,8 @@ common:
   url: https://stackoverflow.com/questions/tagged/agora.io
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/agora-lab-inc-/
-- group: company
-  title: ''
   type: Twitter
   url: https://twitter.com/AgoraIO
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/c/AgoraIo
 - group: commercial
   title: ''
   type: TermsOfService
@@ -192,10 +289,6 @@ common:
   title: ''
   type: CLI
   url: https://github.com/AgoraIO/cli
-- group: design
-  title: ''
-  type: Webhooks
-  url: https://docs.agora.io/en/video-calling/develop/notifications
 - group: build
   title: ''
   type: SDKs
@@ -244,6 +337,73 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/AgoraIO/Agora-WordPress
+- group: commercial
+  href: https://artifacts.apis.io/agora-io/terms/agora-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agora-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agora-io/privacy/agora-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agora-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agora-io/eligibility/agora-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agora-io-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agoraio/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agoraio/agentic-evals
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agoraio-community/Gemini-Agora-Voice-Agents-Python
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agoraio-community/OpenAI-Agora-Voice-Agents-Python
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agoraio-community/cartesia-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agoraio-community/murf-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agoraio-community/deepgram-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agoraio-community/All-Voice-Agents
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agoraio-extensions/agent-infra
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agoraio-community/convoai-jev-vad
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agoraio-community/Conversational-AI-Demo
+coverage:
+  checked: '2026-12-06'
+  detail: Provider docs are HTML pages without a machine‑readable OpenAPI/AsyncAPI/GraphQL spec; attempts to fetch common spec URLs returned 404.
+  evidence:
+  - status: 404
+    url: https://api.agora.io/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
 description: Agora is a real-time engagement platform providing ultra-low latency voice, video, signaling, chat, interactive whiteboard, cloud recording, real-time speech-to-text, and conversational AI infrastructure for human-to-human and human-to-AI interactions. The platform powers approximately 80 billion communication minutes monthly across 3+ billion devices, serving 1,800+ organizations including Whatnot, The Sandbox, Education First, Talkspace, HTC Vive, and Unity Technologies.
 features:
@@ -292,55 +452,109 @@ modified: '2026-05-25'
 name: Agora
 nav: Providers
 network: true
-overview: 'Agora is listed with 11 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Real-Time Engagement, Voice, Video, Signaling, and Conversational AI.
+overview: 'Agora is listed with 12 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Real-Time Engagement, Voice, Video, Signaling, and Conversational AI.
 
 
-  Agora''s developer surface includes developer portal, documentation, API reference, developer console, signup flow, pricing, authentication, and 35 more developer resources.'
-random_paper: 15
+  The Agora catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Agora''s developer surface includes authentication, signup flow, getting-started guide, developer portal, documentation, API reference, developer console, and 64 more developer resources.'
+plans:
+- name: Agora Plans Pricing
+  plan_count: 19
+  slug: agora-io-plans-pricing
+random_paper: 23
+rules:
+- authorship: generated
+  effective_rule_count: 76
+  extends:
+  - spectral:oas
+  name: Agora API Rules
+  rule_count: 35
+  severity_counts:
+    error: 32
+    hint: 0
+    info: 1
+    warn: 2
+  slug: agora-io-rules
 score:
-  band: thin
-  composite: 38.2
+  band: strong
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 17.9
+      score: 36.7
+      weight: 0.15
+    base: 53.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.0
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 40.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 75.0
+    artifact_dirs: 25
+    catalog_earned: 57.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.9
+  delta: 0.0
   facets:
-    access_clarity: 52.6
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 71.4
-    discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 30.3
+    access_clarity: 85.1
+    contract_governance: 22.0
+    contract_quality: 10.7
+    developer_ergonomics: 85.5
+    discoverability: 81.7
+    operational_transparency: 42.9
+  previous_composite: 56.0
   provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/agora-io/agora-io-2026-06-20T170349.png
 security:
+- kind: authentication
+  name: Agora Authentication
+  slug: agora-io-authentication
+  summary_line: 2 schemes
 - kind: domain-security
-  name: Agora Io Domain Security
+  name: Agora Domain Security
   slug: agora-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Agora Vulnerability Disclosure
+  slug: agora-io-vulnerability-disclosure
+  summary_line: no policy recorded
 - kind: trust-center
-  name: Agora Io Trust Center
+  name: Agora Trust Center
   slug: agora-io-trust-center
-  summary_line: SOC 2, ISO 27017, ISO 27018
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018
+skill_count: 2
+skills:
+- name: agora-io-create-group-and-add-members
+  slug: agora-io-create-group-and-add-members
+  url: https://artifacts.apis.io/agora-io/skills/agora-io-create-group-and-add-members.md
+- name: agora-io-webhooks-reset-and-stream
+  slug: agora-io-webhooks-reset-and-stream
+  url: https://artifacts.apis.io/agora-io/skills/agora-io-webhooks-reset-and-stream.md
 slug: agora-io
 solutions:
 - description: Unified voice, video, signaling, chat, recording, and analytics for any human-to-human interactive experience.

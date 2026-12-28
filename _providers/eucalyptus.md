@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -78,6 +90,11 @@ common:
   title: ''
   type: Security
   url: https://www.eucalyptus.health/vulnerability-disclosure
+- group: other
+  href: https://artifacts.apis.io/eucalyptus/privacy/eucalyptus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eucalyptus-privacy-policy.yml
 created: '2026-07-17'
 description: 'Eucalyptus (eucalyptus.health) is a global digital healthcare company founded in 2019 and headquartered in Sydney, Australia, that builds and operates patient-first telehealth clinics. It runs four consumer digital-health brands — Juniper (women''s weight management and menopause), Pilot (men''s health, hair loss, sexual health and weight), Software (clinical-grade skincare and dermatology) and Kin (reproductive, fertility and postpartum care) — across Australia, the United Kingdom, Germany, Japan and Canada, pairing licensed practitioners with technology and connected-care tooling. Eucalyptus was acquired by Hims & Hers Health in June 2026. This profile is a consumer-facing healthtech company: it publishes no public developer API, developer portal, or OpenAPI at this time, so enrichment is limited to verified corporate identity, published website properties, a responsible-disclosure program, and probed domain-security posture.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/eucalyptus.png
@@ -89,13 +106,24 @@ network: true
 overview: 'Eucalyptus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health Tech, Telehealth, Digital Health, and Weight Management.
 
 
-  Eucalyptus'' developer surface includes engineering blog, support, and 7 more developer resources.'
+  Eucalyptus'' developer surface includes engineering blog, support, and 8 more developer resources.'
 random_paper: 23
 score:
   band: minimal
-  composite: 9.8
+  composite: 10.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 12.1
+      score: 12.8
+      weight: 0.15
+    base: 10.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.12
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,12 +131,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -116,15 +144,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 9.8
+  previous_composite: 10.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

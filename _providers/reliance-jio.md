@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -51,15 +63,67 @@ apis:
 - description: In-app purchase and digital content payment API for applications published on the Jio set-top box, distributed by Jio Platforms as a downloadable PDF API specification (v1.1) from the JioDevelopers se
   name: JioPayments Set-Top-Box API
   slug: jiopayments-stb-api
-- baseURL: https://jiomeetpro.jio.com
-  baseurl_source: declared
+- baseURL: https://jioevents.com
+  baseurl_source: contract
   description: The JioEventsCpaasPlatform API from Reliance Jio — 6 operation(s) for jioeventscpaasplatform.
   name: Reliance Jio Events Cpaas Platform API
+  phrasing_intents:
+  - id: postApiPlatformV1MeetingInvite
+    intent: Invite a participant to a meeting
+    question: How do I invite a colleague to a scheduled webinar?
+  - id: deleteApiPlatformV1SessionsByMeetingIdBySessionId
+    intent: Delete a session from a meeting
+    question: How do I remove a session from a webinar?
+  - id: postApiPlatformV1SessionsByMeetingId
+    intent: Add a session to a meeting
+    question: How do I add a session to a webinar?
+  - id: getApiPlatformV1SessionsByMeetingId
+    intent: List a meeting's sessions
+    question: What sessions are scheduled for a meeting?
+  - id: deleteApiPlatformV1MeetingInviteByMeetingId
+    intent: Delete meeting invites
+    question: How do I remove specific invitees from a meeting?
+  - id: getApiPlatformV1MeetingInviteByMeetingId
+    intent: List invites for a meeting
+    question: Who has been invited to a meeting?
+  - id: deleteApiPlatformV1ScheduleWebinar
+    intent: Delete a scheduled webinar
+    question: How do I cancel a scheduled webinar?
+  - id: putApiPlatformV1ScheduleWebinar
+    intent: Update a scheduled webinar
+    question: How do I change the start and end time of a scheduled webinar?
+  phrasing_ops: 11
   slug: reliance-jio-jioeventscpaasplatform-api
 - baseURL: https://jiomeetpro.jio.com
   baseurl_source: declared
   description: The JioMeetCpaasPlatform API from Reliance Jio — 14 operation(s) for jiomeetcpaasplatform.
   name: Reliance Jio Meet Cpaas Platform API
+  phrasing_intents:
+  - id: getApiMeetingMeetingDetailsByMeetingId
+    intent: Get details of a scheduled meeting
+    question: How do I fetch the details of a scheduled meeting by its ID?
+  - id: putApiMeetingMeetingDetailsByMeetingId
+    intent: Update a scheduled meeting
+    question: Can I change the start time of a scheduled meeting?
+  - id: postApiMeeting
+    intent: Create a scheduled meeting
+    question: How do I schedule a meeting that lasts a set time?
+  - id: postApiOauth2V2Token
+    intent: Get access and refresh tokens
+    question: How do I exchange an authorization code for an access token?
+  - id: getApiMeetingByUserId
+    intent: List a user's scheduled meetings
+    question: Which meetings are scheduled for a user?
+  - id: getApiMyProfile
+    intent: Get my user profile
+    question: What profile information is stored for the signed-in user?
+  - id: postApiMeetingCancelByMeetingId
+    intent: Cancel a scheduled meeting
+    question: How do I cancel a scheduled meeting?
+  - id: postApiPlatformV1RecordingsStart
+    intent: Start recording a meeting
+    question: How do I start recording a meeting once it has started?
+  phrasing_ops: 18
   slug: reliance-jio-jiomeetcpaasplatform-api
 artifact_total: 15
 collections:
@@ -282,6 +346,26 @@ common:
   title: ''
   type: HelpCenter
   url: https://www.jio.com/help/
+- group: commercial
+  href: https://artifacts.apis.io/reliance-jio/terms/reliance-jio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reliance-jio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reliance-jio/compliance/reliance-jio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/reliance-jio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/reliance-jio/eligibility/reliance-jio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reliance-jio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/reliance-jio/data-license/reliance-jio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reliance-jio-data-license.yml
 created: '2026-07-25'
 description: Reliance Jio Infocomm, the telecom arm of Jio Platforms Limited and Reliance Industries, is India's largest mobile network operator, serving roughly half a billion subscribers on an all-IP 4G/5G network from its home market of India, alongside JioFiber broadband, JioAirFiber fixed wireless, IoT connectivity, and an enterprise CPaaS business branded JioCX. Jio sits at the network-operator layer of the telecom value chain and its API posture is split in two. Its BSS/OSS side is unusually standards-forward - Jio was the first communications service provider to reach TM Forum Open API Platinum conformance, with more than twenty certified Open APIs - but those interfaces are internal supplier-integration contracts, not a public developer product. Its network APIs are genuinely live, since Jio launched the CAMARA SIM Swap API alongside Bharti Airtel and Vodafone Idea under GSMA Open Gateway, and Jio is one of the twelve carrier equity owners of Aduna, the Ericsson-led network-API
   joint venture. There is, however, no first-party Open Gateway developer portal - opengateway.jio.com and developers.opengateway.jio.com do not resolve - so those network APIs are partner-gated and reachable only through the Aduna aggregation channel, the GSMA federated hub, and CPaaS partners rather than directly from Jio. What Jio does publish self-serve is a real developer portal for its SaaS products at dev.jiomeet.com, covering the JioMeet and JioEvents platform REST APIs with JWT and OAuth 2.0 auth and thirty-four public client SDK repositories, plus a set-top-box app developer programme at developer.jio.com. Jio serves no downloadable OpenAPI or Swagger document anywhere across those surfaces, but the dev.jiomeet.com reference is generated by the docusaurus-openapi-docs plugin and its build embeds the real OpenAPI operation objects - method, path, servers, parameters, request bodies, responses and security schemes - which API Evangelist harvested into three OpenAPI 3.0.3 documents
@@ -298,7 +382,7 @@ overview: 'Reliance Jio publishes 3 API contracts indexed on the [APIs.io](https
   The Reliance Jio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Reliance Jio''s developer surface includes authentication, code examples, documentation, signup flow, support, getting-started guide, API reference, and 39 more developer resources.'
+  Reliance Jio''s developer surface includes authentication, code examples, documentation, signup flow, support, getting-started guide, API reference, and 43 more developer resources.'
 random_paper: 2
 rules:
 - authorship: generated
@@ -320,9 +404,26 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.1
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.37
+      facet: regulatory
+      mean: 20.4
+      score: 49.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.47
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -330,12 +431,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 52.8
-    developer_ergonomics: 63.7
+    contract_quality: 57.5
+    developer_ergonomics: 62.2
     discoverability: 69.6
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -343,7 +444,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 52.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -359,9 +466,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 60.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 49.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -384,10 +491,13 @@ skill_count: 3
 skills:
 - name: Create and record a JioMeet meeting
   slug: reliance-jio-create-and-record-a-meeting
+  url: https://artifacts.apis.io/reliance-jio/skills/reliance-jio-create-and-record-a-meeting.md
 - name: Manage a JioMeet user's meetings with OAuth
   slug: reliance-jio-manage-user-meetings-with-oauth
+  url: https://artifacts.apis.io/reliance-jio/skills/reliance-jio-manage-user-meetings-with-oauth.md
 - name: Run a JioEvents webinar end to end
   slug: reliance-jio-run-a-jioevents-webinar
+  url: https://artifacts.apis.io/reliance-jio/skills/reliance-jio-run-a-jioevents-webinar.md
 slug: reliance-jio
 tags:
 - Telecommunications

@@ -19,60 +19,93 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: verified
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.7
-  scored_at: '2026-11-06'
+  score: 63.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Firmtape Com Agentic Access
-  operation_count: 1
+  name: FirmTape Agentic Access
+  operation_count: 5
   slug: firmtape-com-agentic-access
-  summary_line: 1 operation
+  summary_line: 5 operations
 api_count: 2
 apis:
 - baseURL: https://firmtape.com
   baseurl_source: declared
   description: The Levels API from firmtape-com — 1 operation(s) for levels.
   name: firmtape-com Levels API
+  phrasing_intents:
+  - id: getLevels
+    intent: Get SPX and futures gamma and interest levels
+    question: What is the call wall and put wall for SPX and ES right now?
+  phrasing_ops: 1
   slug: firmtape-com-levels-api
 - baseURL: https://firmtape.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Days API from FirmTape — 1 operation(s) for days.
   name: FirmTape Days API
+  phrasing_intents:
+  - id: listDays
+    intent: List archived SPX trading sessions
+    question: What SPX trading sessions are available to backtest ideas against?
+  phrasing_ops: 1
   slug: firmtape-com-days-api
 - baseURL: https://firmtape.com
   baseurl_source: declared
   description: The Session API from FirmTape — 1 operation(s) for session.
   name: FirmTape Session API
+  phrasing_intents:
+  - id: getArchivedSession
+    intent: Get the SPX session's closing summary
+    question: What did the SPX session close at for a given day?
+  phrasing_ops: 1
   slug: firmtape-com-session-api
-artifact_total: 14
+artifact_total: 15
 asyncapis:
 - description: ''
   name: Firmtape Com Webhooks
   slug: firmtape-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/firmtape-com/capabilities/firmtape-com-capability-edges.yml
+  title: FirmTape Business Capability Map
+  type: CapabilityMap
+  url: capabilities/firmtape-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/firmtape-com/asyncapi/firmtape-com-webhooks.yml
   title: ''
@@ -236,8 +269,40 @@ common:
   title: ''
   type: GettingStarted
   url: https://firmtape.com/docs
+- group: commercial
+  href: https://artifacts.apis.io/firmtape-com/terms/firmtape-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/firmtape-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/firmtape-com/privacy/firmtape-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/firmtape-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/firmtape-com/eligibility/firmtape-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/firmtape-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/firmtape-com/ai-preferences/firmtape-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/firmtape-com-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://firmtape.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: Dealer gamma, vanna, charm and the flip, rebuilt from the options tape every second, plus gamma levels for 100+ indexes, ETFs and stocks. LIVE stream paid, REPLAY of 1,000+ finished sessions free, LAB backtests with honest verdicts, MCP for AI assistants. FirmTape provides live dealer gamma (GEX) data for the S&P 500 and over 100 other ETFs, indexes and stocks, delivering second‑by‑second gamma, vanna, charm and wall information. Users can stream live data, replay historic sessions, and back‑test strategies using the Lab. The service offers free delayed data, paid live subscriptions, and a credit‑based Lab for AI assistants.
+finops:
+- has_sources: true
+  method: derived
+  name: FirmTape Finops
+  primary_unit: ''
+  service_category: ''
+  slug: firmtape-com-finops
+  template: true
 image: https://firmtape.com/og.png
 json_schemas:
 - name: LiveLevel
@@ -252,21 +317,21 @@ modified: '2026-10-30'
 name: FirmTape
 nav: Providers
 network: true
-overview: 'FirmTape publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: firmtape-com Levels API, Days API, and Session API. Tagged areas include Finance, Data, Analytics, Options, and Gamma.
+overview: 'FirmTape publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: firmtape-com Levels API, Days API, and Session API. Tagged areas include Finance, Data, Analytics, Options, and Gamma.
 
 
   The FirmTape catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  FirmTape''s developer surface includes changelog, authentication, API reference, documentation, pricing, getting-started guide, and 29 more developer resources.'
+  FirmTape''s developer surface includes changelog, authentication, API reference, documentation, pricing, getting-started guide, and 35 more developer resources.'
 plans:
-- name: Firmtape Com Plans Pricing
+- name: FirmTape Plans Pricing
   plan_count: 19
   slug: firmtape-com-plans-pricing
 random_paper: 20
 rate_limits:
 - limit_count: 9
-  name: Firmtape Com Rate Limits
+  name: FirmTape Rate Limits
   slug: firmtape-com-rate-limits
 rules:
 - authorship: generated
@@ -282,24 +347,35 @@ rules:
     warn: 1
   slug: firmtape-com-rules
 score:
-  band: developing
-  composite: 47.3
+  band: strong
+  composite: 64.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 62.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.76
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 60.2
-    catalog_earned_first_party: 12.0
-    catalog_gap: 39.9
-    catalog_max: 100.0
+    artifact_dirs: 37
+    catalog_earned: 72.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 42.9
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 56.6
-    developer_ergonomics: 37.4
-    discoverability: 65.0
-    operational_transparency: 69.7
-  previous_composite: 53.8
+    contract_quality: 59.2
+    developer_ergonomics: 55.1
+    discoverability: 85.0
+    operational_transparency: 81.0
+  previous_composite: 64.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -315,10 +391,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -326,21 +402,22 @@ score:
 screenshot: https://apis.io/screenshots/firmtape-com/firmtape-com-2026-11-03T132051.png
 security:
 - kind: authentication
-  name: Firmtape Com Authentication
+  name: FirmTape Authentication
   slug: firmtape-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Firmtape Com Domain Security
+  name: FirmTape Domain Security
   slug: firmtape-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Firmtape Com Vulnerability Disclosure
+  name: FirmTape Vulnerability Disclosure
   slug: firmtape-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: get-levels
   slug: firmtape-com-get-levels
+  url: https://artifacts.apis.io/firmtape-com/skills/firmtape-com-get-levels.md
 slug: firmtape-com
 tags:
 - Finance

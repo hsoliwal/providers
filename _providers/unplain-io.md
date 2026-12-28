@@ -19,34 +19,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
-  name: Unplain Io Agentic Access
+  name: unplain-io Agentic Access
   operation_count: 20
   slug: unplain-io-agentic-access
   summary_line: 20 operations · 10 acting · 2 human-in-the-loop
@@ -54,21 +66,64 @@ api_count: 1
 apis:
 - baseURL: https://app.unplain.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Machine-readable descriptions of this API.
   name: unplain-io Discovery API
+  phrasing_intents:
+  - id: getOpenApiDocument
+    intent: Get the OpenAPI document
+    question: Where is the OpenAPI document served?
+  - id: getMcpManifest
+    intent: Get the MCP server manifest
+    question: What does the MCP server manifest contain?
+  phrasing_ops: 2
   slug: unplain-io-discovery-api
 - baseURL: https://app.unplain.io
   baseurl_source: declared
+  conformant_ops: 2
   description: The public, anonymous feature-request leaderboard.
   name: unplain-io Feature requests API
+  phrasing_intents:
+  - id: listFeatureRequests
+    intent: List feature requests
+    question: What feature requests are most popular right now?
+  - id: submitFeatureRequest
+    intent: Submit a feature request
+    question: How do I suggest a new feature to the product team?
+  - id: findSimilarFeatureRequests
+    intent: Find similar feature requests
+    question: Has anyone else already asked for the feature I'm thinking of?
+  - id: castFeatureVote
+    intent: Vote for a feature request
+    question: How do I upvote a feature request?
+  - id: removeFeatureVote
+    intent: Remove my vote from a feature request
+    question: How do I take back my vote on a feature request?
+  phrasing_ops: 5
   slug: unplain-io-feature-requests-api
 - baseURL: https://app.unplain.io
   baseurl_source: declared
   description: Model Context Protocol endpoint. One multiplexed JSON-RPC path, API key required.
   name: unplain-io MCP API
+  phrasing_intents:
+  - id: mcpRpc
+    intent: Send a JSON-RPC message over MCP
+    question: Can I send a JSON-RPC request over MCP?
+  - id: mcpStream
+    intent: Open an event stream over MCP
+    question: How do I open a server-sent event stream over MCP?
+  - id: mcpEndSession
+    intent: Close an MCP session
+    question: Does MCP keep a session I need to end?
+  phrasing_ops: 3
   slug: unplain-io-mcp-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/unplain-io/capabilities/unplain-io-capability-edges.yml
+  title: unplain-io Business Capability Map
+  type: CapabilityMap
+  url: capabilities/unplain-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/unplain-io/agentic-access/unplain-io-agentic-access.yml
   title: ''
@@ -175,6 +230,26 @@ common:
   title: ''
   type: Support
   url: https://unplain.io/contact
+- group: commercial
+  href: https://artifacts.apis.io/unplain-io/terms/unplain-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unplain-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unplain-io/privacy/unplain-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unplain-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unplain-io/eligibility/unplain-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unplain-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unplain-io/data-license/unplain-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unplain-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -190,6 +265,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Unplain turns docs, AI drafts and web pages (text, Markdown, Word, or a link to a public page) into publish‑ready PDFs (ebooks, lead magnets, reports and guides) in minutes, with consistent layouts and no manual formatting. It separates writing from design, letting users upload a finished document and automatically generating cover, contents, pagination, branding, and a call‑to‑action page. The service is aimed at marketers, agencies, creators and anyone who wants professional PDFs without a design sprint, offering a free tier and paid plans with unlimited exports and AI image generation.
+finops:
+- has_sources: true
+  method: derived
+  name: unplain-io Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: unplain-io-finops
+  template: false
 image: https://unplain.io/og-v3.png
 json_schemas:
 - name: FeatureListResult
@@ -220,21 +303,21 @@ modified: '2026-10-31'
 name: unplain-io
 nav: Providers
 network: true
-overview: 'unplain-io publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Discovery API, Feature requests API, and MCP API. Tagged areas include Company, PDF, Artificial Intelligence, Marketing, and Software-as-a-Service.
+overview: 'unplain-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Discovery API, Feature requests API, and MCP API. Tagged areas include Company, PDF, Artificial Intelligence, Marketing, and Software-as-a-Service.
 
 
   The unplain-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  unplain-io''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, and 17 more developer resources.'
+  unplain-io''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, and 22 more developer resources.'
 plans:
-- name: Unplain Io Plans Pricing
+- name: unplain-io Plans Pricing
   plan_count: 3
   slug: unplain-io-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Unplain Io Rate Limits
+  name: unplain-io Rate Limits
   slug: unplain-io-rate-limits
 rules:
 - authorship: generated
@@ -249,30 +332,48 @@ rules:
     info: 1
     warn: 1
   slug: unplain-io-rules
-scopes:
-- name: Unplain Io Scopes
-  scope_count: 0
-  slug: unplain-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.3
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.42
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 74.8
+    artifact_dirs: 43
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 65.1
-    developer_ergonomics: 30.2
-    discoverability: 66.1
+    contract_quality: 73.0
+    developer_ergonomics: 41.2
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 51.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -288,28 +389,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/unplain-io/unplain-io-2026-11-03T145451.png
 security:
 - kind: authentication
-  name: Unplain Io Authentication
+  name: unplain-io Authentication
   slug: unplain-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Unplain Io Domain Security
+  name: unplain-io Domain Security
   slug: unplain-io-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1
 skills:
 - name: feature-requests
   slug: unplain-io-feature-requests
+  url: https://artifacts.apis.io/unplain-io/skills/unplain-io-feature-requests.md
 slug: unplain-io
 tags:
 - Company

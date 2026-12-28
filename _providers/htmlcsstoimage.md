@@ -16,39 +16,52 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 8
+- acting_count: 23
   human_in_the_loop: 0
-  name: Htmlcsstoimage Agentic Access
-  operation_count: 14
+  name: HTML/CSS to Image Agentic Access
+  operation_count: 40
   slug: htmlcsstoimage-agentic-access
-  summary_line: 14 operations · 8 acting
+  summary_line: 40 operations · 23 acting
 api_count: 1
 apis:
 - baseURL: https://hcti.io/v1
@@ -106,6 +119,11 @@ collections:
   name: HTML/CSS to Image API
   slug: open-htmlcsstoimage
 common:
+- group: other
+  href: https://artifacts.apis.io/htmlcsstoimage/capabilities/htmlcsstoimage-capability-edges.yml
+  title: HTML/CSS to Image Business Capability Map
+  type: CapabilityMap
+  url: capabilities/htmlcsstoimage-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -160,12 +178,16 @@ common:
   title: ''
   type: FinOps
   url: finops/htmlcsstoimage-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/htmlcsstoimage/agent-plugins
 created: '2026-06-20'
 description: HTML/CSS to Image (HCTI) is a REST API that renders HTML, CSS, and JavaScript into high quality images (PNG, JPG, WebP, PDF). Send markup or a URL to the API and receive a permanent, hosted image URL. It supports reusable templates with variable substitution and HMAC-signed URLs for generating images from a simple GET request.
 finops:
 - has_sources: true
   method: generated
-  name: Htmlcsstoimage Finops
+  name: HTML/CSS to Image Finops
   primary_unit: ''
   service_category: Media and Content
   slug: htmlcsstoimage-finops
@@ -176,21 +198,21 @@ modified: '2026-10-06'
 name: HTML/CSS to Image
 nav: Providers
 network: true
-overview: 'HTML/CSS to Image publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Templates API, API Keys API, Feedback API, and 5 more. Tagged areas include Image Generation, HTML to Image, CSS to Image, Rendering, and Screenshots.
+overview: 'HTML/CSS to Image publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Templates API, API Keys API, Feedback API, and 5 more. Tagged areas include Image Generation, HTML to Image, CSS to Image, Rendering, and Screenshots.
 
 
   The HTML/CSS to Image catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HTML/CSS to Image''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
+  HTML/CSS to Image''s developer surface includes engineering blog, authentication, documentation, and 11 more developer resources.'
 plans:
-- name: Htmlcsstoimage Plans Pricing
+- name: HTML/CSS to Image Plans Pricing
   plan_count: 12
   slug: htmlcsstoimage-plans-pricing
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 3
-  name: Htmlcsstoimage Rate Limits
+  name: HTML/CSS to Image Rate Limits
   slug: htmlcsstoimage-rate-limits
 rules:
 - authorship: generated
@@ -207,38 +229,55 @@ rules:
   slug: htmlcsstoimage-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.84
+      facet: regulatory
+      mean: 17.9
+      score: 5.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.07
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 57.4
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 29.4
+    contract_quality: 65.2
+    developer_ergonomics: 37.7
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
-      total: 12
+      marker_coverage: 100.0
+      total: 8
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -246,13 +285,13 @@ score:
 screenshot: https://apis.io/screenshots/htmlcsstoimage/htmlcsstoimage-2026-06-20T182903.png
 security:
 - kind: authentication
-  name: Htmlcsstoimage Authentication
+  name: HTML/CSS to Image Authentication
   slug: htmlcsstoimage-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Htmlcsstoimage Domain Security
+  name: HTML/CSS to Image Domain Security
   slug: htmlcsstoimage-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: htmlcsstoimage
 tags:
 - Image Generation

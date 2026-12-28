@@ -20,30 +20,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -63,41 +75,156 @@ apis:
   baseurl_source: declared
   description: Comment resources for reading and managing comments attached to content entities in Drupal.
   name: drupal Comments API
+  phrasing_intents:
+  - id: getComment
+    intent: Get a comment by ID
+    question: How do I read a single comment by its numeric ID?
+  - id: updateComment
+    intent: Edit an existing comment
+    question: How do I edit a comment I already posted?
+  - id: deleteComment
+    intent: Delete a comment by ID
+    question: How do I permanently delete a comment?
+  - id: createComment
+    intent: Post a comment on an entity
+    question: How do I post a comment on a node or other entity?
+  phrasing_ops: 4
   slug: drupal-comments-api
 - baseURL: https://example.com
   baseurl_source: declared
   description: JSON:API endpoints for file entities and file upload operations.
   name: drupal Files API
+  phrasing_intents:
+  - id: listFiles
+    intent: List uploaded files
+    question: Which files have been uploaded to my Drupal site?
+  - id: getFile
+    intent: Get a file by UUID
+    question: How do I fetch a file's metadata using its UUID?
+  - id: deleteFile
+    intent: Delete a file by UUID
+    question: Can I permanently delete a file from storage using its UUID?
+  - id: getFileById
+    intent: Get a Drupal file entity by ID
+    question: How do I get metadata about a file I uploaded to Drupal?
+  - id: deleteFileById
+    intent: Delete a file entity permanently
+    question: Can I permanently remove a file entity from the file system?
+  phrasing_ops: 5
   slug: drupal-files-api
 - baseURL: https://example.com
   baseurl_source: declared
   description: JSON:API endpoints for article content nodes. The bundle slug varies by Drupal installation; article is shown as an example bundle name.
   name: drupal Node Articles API
+  phrasing_intents:
+  - id: listNodeArticles
+    intent: List articles
+    question: How do I list all articles on my Drupal site?
+  - id: createNodeArticle
+    intent: Create an article
+    question: How do I publish a new article through the JSON:API?
+  - id: getNodeArticle
+    intent: Get an article
+    question: How do I fetch one article by its UUID?
+  - id: updateNodeArticle
+    intent: Update an article
+    question: How do I edit an existing article's title or body?
+  - id: deleteNodeArticle
+    intent: Delete an article
+    question: How do I permanently remove an article?
+  phrasing_ops: 5
   slug: drupal-node-articles-api
 - baseURL: https://example.com
   baseurl_source: declared
   description: JSON:API endpoints for basic page content nodes. The bundle slug varies by Drupal installation.
   name: drupal Node Pages API
+  phrasing_intents:
+  - id: listNodePages
+    intent: List basic page nodes
+    question: Which basic pages are published on my site?
+  - id: getNodePage
+    intent: Get a basic page node
+    question: How do I fetch one basic page by its UUID?
+  phrasing_ops: 2
   slug: drupal-node-pages-api
 - baseURL: https://example.com
   baseurl_source: declared
   description: Content node resources representing structured content items of any type (article, page, etc.) stored in Drupal's content management system.
   name: drupal Nodes API
+  phrasing_intents:
+  - id: getNode
+    intent: Get a content node
+    question: How do I fetch a Drupal article or page by its ID?
+  - id: updateNode
+    intent: Update a content node
+    question: How do I edit an existing article's body or title?
+  - id: deleteNode
+    intent: Delete a content node
+    question: How do I permanently remove a Drupal article?
+  - id: createNode
+    intent: Create a content node
+    question: How do I add a new article or page to Drupal?
+  phrasing_ops: 4
   slug: drupal-nodes-api
 - baseURL: https://example.com
   baseurl_source: declared
   description: JSON:API endpoints for taxonomy term entities across all configured vocabularies.
   name: drupal Taxonomy Terms API
+  phrasing_intents:
+  - id: listTaxonomyTerms
+    intent: List terms in a vocabulary
+    question: How do I list all tags in a vocabulary?
+  - id: getTaxonomyTerm
+    intent: Get a taxonomy term by UUID
+    question: How do I fetch a taxonomy term when I have its UUID?
+  - id: getTaxonomyTermById
+    intent: Get a taxonomy term by numeric ID
+    question: How do I fetch a taxonomy term when I only have its numeric ID?
+  - id: updateTaxonomyTerm
+    intent: Update a taxonomy term
+    question: How do I rename an existing taxonomy term?
+  - id: deleteTaxonomyTerm
+    intent: Delete a taxonomy term
+    question: How do I permanently remove a taxonomy term?
+  - id: createTaxonomyTerm
+    intent: Create a taxonomy term
+    question: How do I add a new tag to a vocabulary?
+  phrasing_ops: 6
   slug: drupal-taxonomy-terms-api
 - baseURL: https://example.com
   baseurl_source: declared
   description: Taxonomy vocabulary resources representing the container configurations that organize sets of taxonomy terms.
   name: drupal Taxonomy Vocabularies API
+  phrasing_intents:
+  - id: getTaxonomyVocabulary
+    intent: Get a taxonomy vocabulary
+    question: How do I look up a taxonomy vocabulary by its machine name?
+  phrasing_ops: 1
   slug: drupal-taxonomy-vocabularies-api
 - baseURL: https://example.com
   baseurl_source: declared
   description: JSON:API endpoints for Drupal user entities. Config entities are read-only via JSON:API and require authentication.
   name: drupal Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users
+    question: Who are the users in my Drupal site?
+  - id: getUser
+    intent: Get a user by UUID
+    question: How do I look up a user when I only have their UUID?
+  - id: updateUser
+    intent: Update a user by UUID
+    question: How do I change a user's email address using their UUID?
+  - id: getUserById
+    intent: Retrieve a user by numeric ID
+    question: How do I look up a Drupal user account from its numeric ID?
+  - id: patchUserById
+    intent: Update a user by numeric ID
+    question: How do I deactivate a user account by its numeric ID?
+  - id: deleteUser
+    intent: Delete a user by numeric ID
+    question: How do I permanently remove a user account?
+  phrasing_ops: 6
   slug: drupal-users-api
 artifact_total: 38
 collections:
@@ -134,7 +261,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/drupal/capabilities/drupal-capability-edges.yml
-  title: ''
+  title: Drupal Business Capability Map
   type: CapabilityMap
   url: capabilities/drupal-capability-edges.yml
 - group: commercial
@@ -327,7 +454,7 @@ common:
   type: Overlay
   url: overlays/drupal-node-articles-api-overlay.yaml
 - group: commercial
-  title: ''
+  title: GPL-2.0
   type: License
   url: https://www.drupal.org/about/licensing
 created: '2026-05-04'
@@ -366,7 +493,7 @@ modified: '2026-10-06'
 name: Drupal
 nav: Providers
 network: true
-overview: 'Drupal publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Files API, Node Articles API, and 7 more. Tagged areas include Content Management, CMS, Open Source, JSON:API, and GraphQL.
+overview: 'Drupal publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Comments API, Files API, Node Articles API, and 7 more. Tagged areas include Content Management, CMS, Open Source, JSON:API, and GraphQL.
 
 
   The Drupal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -377,7 +504,7 @@ plans:
 - name: Drupal Plans Pricing
   plan_count: 0
   slug: drupal-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Drupal Rate Limits
@@ -401,9 +528,26 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.9
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.17
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 61.7
     catalog_earned_first_party: 8.0
     catalog_gap: 53.4
@@ -411,13 +555,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 14.4
-    contract_quality: 60.5
-    developer_ergonomics: 66.1
+    contract_quality: 69.0
+    developer_ergonomics: 66.9
     discoverability: 68.3
-    operational_transparency: 57.9
-  previous_composite: 55.9
+    operational_transparency: 54.8
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -434,8 +578,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -458,12 +602,16 @@ skill_count: 4
 skills:
 - name: drupal-moderate-comments
   slug: drupal-moderate-comments
+  url: https://artifacts.apis.io/drupal/skills/drupal-moderate-comments.md
 - name: drupal-publish-article
   slug: drupal-publish-article
+  url: https://artifacts.apis.io/drupal/skills/drupal-publish-article.md
 - name: drupal-retire-content-safely
   slug: drupal-retire-content-safely
+  url: https://artifacts.apis.io/drupal/skills/drupal-retire-content-safely.md
 - name: drupal-tag-content
   slug: drupal-tag-content
+  url: https://artifacts.apis.io/drupal/skills/drupal-tag-content.md
 slug: drupal
 tags:
 - Content Management

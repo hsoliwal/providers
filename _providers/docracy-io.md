@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-06'
+  score: 17.8
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Public API documented on the Docracy developer portal, but no machine‑readable contract was found.
@@ -48,7 +63,7 @@ apis:
   description: 'Docracy API as documented publicly: 9 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
   name: Docracy API
   slug: docracy-io-api
-artifact_total: 14
+artifact_total: 15
 common:
 - group: commercial
   href: https://artifacts.apis.io/docracy-io/plans/docracy-io-plans-pricing.yml
@@ -174,6 +189,14 @@ coverage:
   state: unreadable
 created: '2026-11-05'
 description: Docracy provides free, no‑signup e‑signature services for quick, low‑stakes agreements. Built by RELACON GmbH, it lets users create, send, and sign documents without an account, offering features like WhatsApp payments and a marketplace of templates.
+finops:
+- has_sources: true
+  method: derived
+  name: Docracy Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: docracy-io-finops
+  template: false
 image: https://docracy.io/og-image.png
 json_schemas:
 - name: PostApiEmbedApiTokenSessionsRequest
@@ -204,7 +227,7 @@ modified: '2026-11-05'
 name: Docracy
 nav: Providers
 network: true
-overview: 'Docracy is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Signature, Free, and Document Automation.
+overview: 'Docracy is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Signature, Free, No Sign Up, and Document Automation.
 
 
   The Docracy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -212,10 +235,10 @@ overview: 'Docracy is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
   Docracy''s developer surface includes pricing, documentation, engineering blog, and 22 more developer resources.'
 plans:
-- name: Docracy Io Plans Pricing
+- name: Docracy Plans Pricing
   plan_count: 3
   slug: docracy-io-plans-pricing
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -230,22 +253,35 @@ rules:
     warn: 1
   slug: docracy-io-rules
 score:
-  band: developing
-  composite: 40.6
+  band: thin
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 15.1
+      score: 27.6
+      weight: 0.15
+    base: 32.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.44
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 64.8
+    artifact_dirs: 22
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 24.8
-    developer_ergonomics: 21.4
-    discoverability: 48.2
-    operational_transparency: 15.8
+    contract_quality: 27.6
+    developer_ergonomics: 11.6
+    discoverability: 75.0
+    operational_transparency: 0.0
+  previous_composite: 34.4
   provenance:
     conformance: derived
     contracts:
@@ -259,24 +295,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Docracy Io Domain Security
+  name: Docracy Domain Security
   slug: docracy-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Docracy Io Vulnerability Disclosure
+  name: Docracy Vulnerability Disclosure
   slug: docracy-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Docracy Io Trust Center
+  name: Docracy Trust Center
   slug: docracy-io-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: docracy-io
@@ -284,6 +321,7 @@ tags:
 - Company
 - E-Signature
 - Free
+- No Sign Up
 - Document Automation
 website: https://docracy.io/
 ---

@@ -16,37 +16,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 272
-  human_in_the_loop: 1
+  human_in_the_loop: 0
   name: Horizon Blockchain Games Agentic Access
   operation_count: 302
   slug: horizon-blockchain-games-agentic-access
-  summary_line: 302 operations · 272 acting · 1 human-in-the-loop
+  summary_line: 302 operations · 272 acting
 api_count: 7
 apis:
 - baseURL: https://mainnet-indexer.sequence.app
@@ -58,21 +70,125 @@ apis:
   baseurl_source: declared
   description: The Marketplace API from Horizon Blockchain Games — 34 operation(s) for marketplace.
   name: Horizon Blockchain Games Marketplace API
+  phrasing_intents:
+  - id: postRpcMarketplaceListCurrencies
+    intent: List currencies supported by the marketplace
+    question: Which payment currencies does the marketplace accept?
+  - id: postRpcMarketplaceGetCollectionDetail
+    intent: Get a marketplace collection's details
+    question: What is the description and traits of a marketplace collection?
+  - id: postRpcMarketplaceGetCollectible
+    intent: Get a marketplace collectible
+    question: How do I fetch one NFT's metadata from a marketplace collection?
+  - id: postRpcMarketplaceGetLowestPriceOfferForCollectible
+    intent: Find the cheapest offer for a collectible
+    question: What is the lowest offer someone has made on a collectible?
+  - id: postRpcMarketplaceGetHighestPriceOfferForCollectible
+    intent: Find the most expensive offer for a collectible
+    question: What is the highest offer someone has made on a collectible?
+  - id: postRpcMarketplaceGetLowestPriceListingForCollectible
+    intent: Find the cheapest listing for a collectible
+    question: What is the lowest price a collectible is listed for?
+  - id: postRpcMarketplaceGetHighestPriceListingForCollectible
+    intent: Find the most expensive listing for a collectible
+    question: What is the highest price a collectible is listed for?
+  - id: postRpcMarketplaceListListingsForCollectible
+    intent: List all listings for a collectible
+    question: Which NFTs are listed for sale on a collectible?
+  phrasing_ops: 34
   slug: horizon-blockchain-games-marketplace-api
 - baseURL: https://mainnet-indexer.sequence.app
   baseurl_source: declared
   description: Endpoints accessible by passing your project-access-key in the header. This is injected whenever you login automatically.
   name: Horizon Blockchain Games Public API
+  phrasing_intents:
+  - id: postRpcIndexerGetNativeTokenBalance
+    intent: Get an account's native token balance
+    question: How much ETH or POL does a wallet hold on Sepolia?
+  - id: postRpcIndexerGetTokenBalancesSummary
+    intent: Summarize an account's token balances
+    question: What tokens does an account own, with balances?
+  - id: postRpcIndexerGetTokenBalancesDetails
+    intent: List an account's token balances with details
+    question: Which tokens does an account hold, and how much of each?
+  - id: postRpcIndexerGetTokenBalancesByContract
+    intent: List balances of tokens from one contract
+    question: What does an account hold in a single token contract?
+  - id: postRpcIndexerGetTokenBalances
+    intent: Get an account's balance in a specific token
+    question: How much of a particular token does an account hold?
+  - id: postRpcIndexerGetTokenSupplies
+    intent: Get token supplies for a contract
+    question: What are the minted token supplies for a contract?
+  - id: postRpcIndexerGetTokenSuppliesMap
+    intent: Get minted token supplies per contract and token ID
+    question: What are the minted token supplies for a contract and token ID on Sepolia Mainnet?
+  - id: postRpcIndexerGetBalanceUpdates
+    intent: Get balance updates for a contract
+    question: How has a contract's balance changed since a block?
+  phrasing_ops: 28
   slug: horizon-blockchain-games-public-api
 - baseURL: https://mainnet-indexer.sequence.app
   baseurl_source: declared
   description: The Rpc API from Horizon Blockchain Games — 32 operation(s) for rpc.
   name: Horizon Blockchain Games Rpc API
+  phrasing_intents:
+  - id: postRpcBuilderGetContract
+    intent: Get a smart contract from the Builder
+    question: How do I fetch the source of a smart contract built in Builder?
+  - id: postRpcBuilderListContracts
+    intent: List contracts in a Builder project
+    question: Which smart contracts are deployed in my Builder project?
+  - id: postRpcBuilderListContractSources
+    intent: List sources of contracts in a Builder project
+    question: What source files make up the contracts in my Builder project?
+  - id: postRpcBuilderListAudiences
+    intent: List audiences in a Builder project
+    question: Which audiences exist in my Builder project?
+  - id: postRpcBuilderGetAudience
+    intent: Get an audience in a Builder project
+    question: How do I look up one audience by id?
+  - id: postRpcBuilderCreateAudience
+    intent: Create an audience in a Builder project
+    question: How do I create a new audience for targeting?
+  - id: postRpcBuilderUpdateAudience
+    intent: Rename an audience in a Builder project
+    question: How do I rename an audience I already have?
+  - id: postRpcBuilderDeleteAudience
+    intent: Delete an audience in a Builder project
+    question: How do I remove an audience I no longer need?
+  phrasing_ops: 32
   slug: horizon-blockchain-games-rpc-api
 - baseURL: https://mainnet-indexer.sequence.app
   baseurl_source: declared
   description: Endpoints that require a Sequence service token intended to be secret. You can manually generate one on Sequence Builder and pass it as a Bearer Token.
   name: Horizon Blockchain Games Secret API
+  phrasing_intents:
+  - id: postRpcIndexerGetOrderbookOrders
+    intent: List orderbook orders
+    question: How do I see all orders on an orderbook contract?
+  - id: postRpcIndexerGetTopOrders
+    intent: List top orders for a collection
+    question: What are the highest-priced orders for a given NFT collection?
+  - id: postRpcIndexerGetAllWebhookListeners
+    intent: List webhook listeners for a project
+    question: Which webhook listeners are set up for my project?
+  - id: postRpcIndexerGetWebhookListener
+    intent: Get one webhook listener
+    question: How do I look up a single webhook listener by ID?
+  - id: postRpcIndexerAddWebhookListener
+    intent: Add a webhook listener
+    question: How do I get notified when orders change by adding a webhook?
+  - id: postRpcIndexerUpdateWebhookListener
+    intent: Update a metadata webhook listener
+    question: How do I change where a metadata webhook listener delivers messages?
+  - id: postRpcIndexerRemoveWebhookListener
+    intent: Remove a webhook listener
+    question: How do I stop a webhook listener from receiving notifications?
+  - id: postRpcIndexerToggleWebhookListener
+    intent: Pause or resume a webhook listener
+    question: How do I temporarily pause a webhook listener without deleting it?
+  phrasing_ops: 31
   slug: horizon-blockchain-games-secret-api
 artifact_total: 18
 asyncapis:
@@ -251,14 +367,14 @@ modified: '2026-07-19'
 name: Horizon Blockchain Games
 nav: Providers
 network: true
-overview: 'Horizon Blockchain Games publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Marketplace API, Public API, and 2 more. Tagged areas include Company, Consumer, Blockchain, Web3, and Gaming.
+overview: 'Horizon Blockchain Games publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Analytics API, Marketplace API, Public API, and 2 more. Tagged areas include Company, Consumer, Blockchain, Web3, and Gaming.
 
 
   The Horizon Blockchain Games catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Horizon Blockchain Games'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
-random_paper: 6
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -274,9 +390,26 @@ rules:
   slug: horizon-blockchain-games-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.05
+      facet: regulatory
+      mean: 19.5
+      score: 19.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.92
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -284,13 +417,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 53.7
-    developer_ergonomics: 63.7
+    contract_quality: 55.3
+    developer_ergonomics: 62.2
     discoverability: 78.6
-    operational_transparency: 42.1
-  previous_composite: 47.7
+    operational_transparency: 40.5
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -306,9 +439,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -322,15 +455,18 @@ security:
 - kind: domain-security
   name: Horizon Blockchain Games Domain Security
   slug: horizon-blockchain-games-domain-security
-  summary_line: TLSv1.2 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Browse marketplace listings and offers (Sequence Marketplace)
   slug: horizon-blockchain-games-browse-marketplace
+  url: https://artifacts.apis.io/horizon-blockchain-games/skills/horizon-blockchain-games-browse-marketplace.md
 - name: Fetch token and contract metadata (Sequence Metadata)
   slug: horizon-blockchain-games-fetch-nft-metadata
+  url: https://artifacts.apis.io/horizon-blockchain-games/skills/horizon-blockchain-games-fetch-nft-metadata.md
 - name: Query wallet token balances and history (Sequence Indexer)
   slug: horizon-blockchain-games-query-token-balances
+  url: https://artifacts.apis.io/horizon-blockchain-games/skills/horizon-blockchain-games-query-token-balances.md
 slug: horizon-blockchain-games
 tags:
 - Company

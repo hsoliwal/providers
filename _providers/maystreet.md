@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Low-latency, near-time market data query API delivered as a streaming WebSockets service so clients can process arbitrarily-sized result sets frame-by-frame without pagination. Publicly documented onl
@@ -109,10 +121,21 @@ overview: 'MayStreet is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   MayStreet''s developer surface includes authentication, sandbox, and 8 more developer resources.'
-random_paper: 6
+random_paper: 30
 score:
   band: minimal
-  composite: 10.3
+  composite: 10.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.83
+      facet: regulatory
+      mean: 20.6
+      score: 8.4
+      weight: 0.15
+    base: 11.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.08
   coverage:
     artifact_dirs: 11
     catalog_earned: 32.0
@@ -125,18 +148,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 10.3
+    operational_transparency: 4.8
+  previous_composite: 10.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 11.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -145,13 +169,13 @@ score:
 screenshot: https://apis.io/screenshots/maystreet/maystreet-2026-07-22T202504.png
 security:
 - kind: authentication
-  name: Maystreet Authentication
+  name: MayStreet Authentication
   slug: maystreet-authentication
   summary_line: http-bearer/custom-header · 2 schemes
 - kind: domain-security
-  name: Maystreet Domain Security
+  name: MayStreet Domain Security
   slug: maystreet-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: maystreet
 tags:
 - Finance

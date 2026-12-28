@@ -7,36 +7,49 @@ access_model:
   public: false
   source:
   - plans
+  - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: documented
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: true
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: full
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: true
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 67.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://www.socialcrawl.dev/v1
@@ -329,8 +342,13 @@ apis:
   description: Tiktokshop endpoints
   name: SocialCrawl tiktok shop API
   slug: socialcrawl-tiktok-shop-api
-artifact_total: 62
+artifact_total: 63
 common:
+- group: auth
+  href: https://artifacts.apis.io/socialcrawl/security/socialcrawl-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/socialcrawl-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/socialcrawl/plans/socialcrawl-plans-pricing.yml
   title: ''
@@ -338,7 +356,7 @@ common:
   url: plans/socialcrawl-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/socialcrawl/capabilities/socialcrawl-capability-edges.yml
-  title: ''
+  title: SocialCrawl Business Capability Map
   type: CapabilityMap
   url: capabilities/socialcrawl-capability-edges.yml
 - group: other
@@ -396,12 +414,45 @@ common:
   title: ''
   type: BlogFeed
   url: https://www.socialcrawl.dev/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/socialcrawl/terms/socialcrawl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/socialcrawl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/socialcrawl/privacy/socialcrawl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/socialcrawl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/socialcrawl/eligibility/socialcrawl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/socialcrawl-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/socialcrawl/ai-preferences/socialcrawl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/socialcrawl-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/socialcrawl/data-license/socialcrawl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/socialcrawl-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.socialcrawl.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://socialcrawl.dev/.well-known/agent-skills/index.json
 created: '2026-08-25'
 description: 'SocialCrawl is a unified social, commerce and research data API: one key, one response schema, 50 platforms and roughly 400 endpoints, plus a cross-platform search that fans out across 17 sources in a single call. The social side covers TikTok, Instagram, YouTube, X, LinkedIn, Reddit, Threads, Pinterest, Facebook, Snapchat, Twitch, Truth Social and Kick; the non-social side covers Amazon, Polymarket, Hacker News, GitHub, Google Search, Perplexity and Tavily. Responses are normalised to one shape regardless of source. The published contract is an OpenAPI 3.1 document of 403 paths and 411 operations across 58 tags, with a free tier of 100 credits and no card required.'
 finops:
 - has_sources: true
   method: derived
-  name: Socialcrawl Finops
+  name: SocialCrawl Finops
   primary_unit: credit pack
   service_category: ''
   slug: socialcrawl-finops
@@ -415,18 +466,18 @@ modified: '2026-08-25'
 name: SocialCrawl
 nav: Providers
 network: true
-overview: 'SocialCrawl publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Search API, Amazon API, App Store API, and 55 more. Tagged areas include social media scraping, Unified API, Data Extraction, and cross-platform search.
+overview: 'SocialCrawl publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including AI Search API, Amazon API, App Store API, and 55 more. Tagged areas include social media scraping, Unified API, Data Extraction, and cross-platform search.
 
 
   The SocialCrawl catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SocialCrawl''s developer surface includes changelog, support, engineering blog, and 12 more developer resources.'
+  SocialCrawl''s developer surface includes changelog, support, engineering blog, and 20 more developer resources.'
 plans:
-- name: Socialcrawl Plans Pricing
+- name: SocialCrawl Plans Pricing
   plan_count: 5
   slug: socialcrawl-plans-pricing
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 121
@@ -441,10 +492,27 @@ rules:
     warn: 14
   slug: socialcrawl-rules
 score:
-  band: developing
-  composite: 51.6
+  band: strong
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 15.1
+      score: 14.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 52.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.9
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 27
     catalog_earned: 49.5
     catalog_earned_first_party: 12.0
     catalog_gap: 65.5
@@ -452,13 +520,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 13.6
-    contract_quality: 52.2
-    developer_ergonomics: 57.1
-    discoverability: 63.3
-    operational_transparency: 31.6
-  previous_composite: 51.6
+    contract_quality: 58.9
+    developer_ergonomics: 62.1
+    discoverability: 70.0
+    operational_transparency: 33.3
+  previous_composite: 55.9
   provenance:
     contracts:
       callable: 100.0
@@ -471,14 +539,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/socialcrawl/socialcrawl-2026-09-02T160037.png
+security:
+- kind: domain-security
+  name: SocialCrawl Domain Security
+  slug: socialcrawl-domain-security
+  summary_line: TLSv1.3 · HSTS
 slug: socialcrawl
 tags:
 - social media scraping

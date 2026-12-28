@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Vev REST API (api.vev.design) for API-key introspection and platform integration, authenticated with an x-vev-key header. Complemented by a publish webhook and a React component SDK/CLI toolchain.
@@ -150,6 +162,10 @@ common:
   title: ''
   type: Blog
   url: https://www.vev.design/blog/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.vev.design/features/integrations/
 - group: commercial
   title: ''
   type: Pricing
@@ -174,6 +190,26 @@ common:
   title: ''
   type: Website
   url: https://www.vev.design/
+- group: commercial
+  href: https://artifacts.apis.io/vev/terms/vev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vev/privacy/vev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vev/compliance/vev-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vev-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vev/eligibility/vev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vev-eligibility.yml
 created: '2026-07-17'
 description: 'Vev is a no-code web design and publishing platform for enterprise teams, letting designers and marketers build interactive content, landing pages, and high-performing marketing materials in a visual Design Editor (trusted by brands like Experian and Pfizer). Its developer surface extends the platform with code: a REST API at api.vev.design authenticated with an x-vev-key API key, a publish webhook that delivers server-rendered HTML/CSS/JS to your own host on every publish, a React component SDK (@vev/react + registerVevComponent) for building custom drag-and-drop widgets, a CLI (@vev/cli) for local development and deployment, and CMS integration via client-side or server-side (Mustache) rendering.'
 finops:
@@ -196,17 +232,28 @@ overview: 'Vev is listed with 1 API on the [APIs.io](https://apis.io/) network. 
   The Vev catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Vev''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, support, engineering blog, and 21 more developer resources.'
+  Vev''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, support, engineering blog, and 26 more developer resources.'
 plans:
 - name: Vev Plans Pricing
   plan_count: 4
   slug: vev-plans-pricing
-random_paper: 1
+random_paper: 17
 score:
   band: developing
-  composite: 47.8
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.01
+      facet: regulatory
+      mean: 15.1
+      score: 28.5
+      weight: 0.15
+    base: 45.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.62
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -214,21 +261,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 53.5
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 47.8
+    operational_transparency: 35.7
+  previous_composite: 47.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -13,33 +13,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -47,7 +59,7 @@ agentic_access:
   operation_count: 29
   slug: looker-agentic-access
   summary_line: 29 operations · 13 acting
-api_count: 1
+api_count: 6
 apis:
 - description: API for programmatically managing LookML projects, models, and views.
   name: LookML API
@@ -64,32 +76,38 @@ apis:
 - description: The Looker (Google Cloud core) REST API provides management capabilities for Looker instances running on Google Cloud, including instance lifecycle management, backups, and operations.
   name: Looker (Google Cloud core) API
   slug: google-cloud-core
-- baseURL: https://your-instance.looker.com:19999/api/4.0
+- baseURL: https://looker.googleapis.com
   baseurl_source: declared
-  description: Authentication endpoints for obtaining and managing API access tokens using client credentials.
-  name: Looker Auth API
-  slug: looker-auth-api
-- baseURL: https://your-instance.looker.com:19999/api/4.0
-  baseurl_source: declared
-  description: Manage dashboards, which are collections of tiles displaying visualizations from queries. Dashboards support filters, layouts, and can be shared across the organization.
-  name: Looker Dashboard API
-  slug: looker-dashboard-api
-- baseURL: https://your-instance.looker.com:19999/api/4.0
-  baseurl_source: declared
-  description: Manage Looks, which are saved queries with visualizations. A Look contains a query definition and visualization configuration that can be shared, scheduled, and embedded.
-  name: Looker Look API
-  slug: looker-look-api
-- baseURL: https://your-instance.looker.com:19999/api/4.0
-  baseurl_source: declared
-  description: Create and run queries against your Looker models. Queries define the fields, filters, sorts, and limits used to retrieve data from the underlying database through LookML models.
-  name: Looker Query API
-  slug: looker-query-api
-- baseURL: https://your-instance.looker.com:19999/api/4.0
-  baseurl_source: declared
-  description: Manage Looker users including creating, updating, and retrieving user accounts, credentials, roles, and sessions.
-  name: Looker User API
-  slug: looker-user-api
-artifact_total: 135
+  description: The Projects API from Looker — 14 operation(s) for projects.
+  name: Looker Projects API
+  phrasing_intents:
+  - id: looker.projects.locations.get
+    intent: Get a Looker location
+    question: What details are available for one Looker location?
+  - id: looker.projects.locations.list
+    intent: List Looker locations
+    question: Which Looker locations are available in my project?
+  - id: looker.projects.locations.operations.get
+    intent: Get a long-running operation
+    question: Has my long-running Looker operation finished?
+  - id: looker.projects.locations.operations.delete
+    intent: Delete a long-running operation
+    question: Can I delete a Looker operation record I no longer care about?
+  - id: looker.projects.locations.operations.cancel
+    intent: Cancel a long-running operation
+    question: Can I cancel a Looker operation that is still running?
+  - id: looker.projects.locations.operations.list
+    intent: List long-running operations
+    question: What long-running operations are in progress for my Looker instance?
+  - id: looker.projects.locations.instances.get
+    intent: Get a Looker instance
+    question: What are the details of one Looker instance?
+  - id: looker.projects.locations.instances.delete
+    intent: Delete a Looker instance
+    question: Can I delete a Looker instance?
+  phrasing_ops: 20
+  slug: looker-projects-api
+artifact_total: 140
 collections:
 - collection_type: postman
   name: Looker Auth API
@@ -125,6 +143,97 @@ collections:
   name: Looker Auth User API
   slug: open-looker-user-api
 common:
+- group: operate
+  title: ''
+  type: Support
+  url: https://cloud.google.com/support
+- group: design
+  href: https://artifacts.apis.io/looker/rules/looker-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/looker-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/looker/rules/looker-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/looker-rules.yml
+- group: design
+  href: https://artifacts.apis.io/looker/rules/looker-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/looker-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/looker/vocabulary/looker-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/looker-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/looker/data-model/looker-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/looker-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/looker/conventions/looker-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/looker-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.cloud.google.com/looker/docs/api-3x-deprecation
+- group: design
+  href: https://artifacts.apis.io/looker/lifecycle/looker-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/looker-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/looker/errors/looker-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/looker-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/looker/conformance/looker-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/looker-conformance.yml
+- group: build
+  href: https://artifacts.apis.io/looker/mcp/looker-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/looker-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/looker/mcp/looker-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/looker-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/looker/hosts/looker-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/looker-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/looker/integrations/looker-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/looker-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/looker/packages/looker-packages.yml
+  title: ''
+  type: Packages
+  url: packages/looker-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://cloud.google.com/security/products/iam
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.cloud.google.com/looker/docs/reference/available-apis
+- group: auth
+  href: https://artifacts.apis.io/looker/scopes/looker-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/looker-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/looker/finops/looker-finops.yml
   title: ''
@@ -150,7 +259,7 @@ common:
   url: https://looker.com
 - group: other
   href: https://artifacts.apis.io/looker/capabilities/looker-capability-edges.yml
-  title: ''
+  title: Looker Business Capability Map
   type: CapabilityMap
   url: capabilities/looker-capability-edges.yml
 - group: operate
@@ -166,7 +275,7 @@ common:
   type: ContributionGuide
   url: https://github.com/looker-open-source/actions/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/looker-open-source/actions/blob/master/LICENSE
 - group: build
@@ -200,10 +309,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/looker-open-source
-- group: operate
-  title: ''
-  type: Support
-  url: https://cloud.google.com/looker/docs/support
 - group: operate
   title: ''
   type: StatusPage
@@ -254,6 +359,31 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/looker-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/looker/privacy/looker-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/looker-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/looker/terms/looker-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/looker-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/looker/eligibility/looker-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/looker-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/looker/ai-preferences/looker-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/looker-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/looker/data-license/looker-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/looker-data-license.yml
 created: '2024-01-01'
 description: Looker is a business intelligence and data analytics platform that enables organizations to explore, analyze, and share real-time business analytics.
 examples:
@@ -419,6 +549,21 @@ json_schemas:
 - name: FolderBase
   property_count: 7
   slug: looker-folderbase
+- name: InstanceBackup
+  property_count: 5
+  slug: looker-instance-backup
+- name: Instance
+  property_count: 41
+  slug: looker-instance
+- name: ListInstanceBackupsResponse
+  property_count: 3
+  slug: looker-list-instance-backups-response
+- name: ListOperationsResponse
+  property_count: 3
+  slug: looker-list-operations-response
+- name: Location
+  property_count: 5
+  slug: looker-location
 - name: LookModel
   property_count: 2
   slug: looker-look-model
@@ -434,6 +579,9 @@ json_schemas:
 - name: ModelSet
   property_count: 6
   slug: looker-modelset
+- name: Operation
+  property_count: 5
+  slug: looker-operation
 - name: PermissionSet
   property_count: 6
   slug: looker-permission-set
@@ -561,17 +709,21 @@ jsonld:
   property_count: 0
   slug: looker-context
 layout: provider
+mcp_servers:
+- description: Looker-managed MCP server built into Looker-hosted Looker (original) and Looker (Google Cloud core) instances; an admin enables tools on the Admin > Platform > MCP page and registers AI clients as OAu
+  name: Looker-managed MCP server
+  slug: looker-managed-mcp-server
 modified: '2026-10-06'
 name: Looker
 nav: Providers
 network: true
-overview: 'Looker publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Dashboard API, Look API, and 7 more. Tagged areas include Analytics, BI Platform, Business Intelligence, Data Analytics, and Data Visualization.
+overview: 'Looker is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Projects API, and 5 more. Tagged areas include Analytics, BI Platform, Business Intelligence, Data Analytics, and Data Visualization.
 
 
-  The Looker catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Looker catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Looker''s developer surface includes engineering blog, authentication, support, changelog, release notes, pricing, getting-started guide, and 23 more developer resources.'
+  Looker''s developer surface includes support, API reference, engineering blog, authentication, changelog, release notes, pricing, and 46 more developer resources.'
 plans:
 - name: Looker Plans Pricing
   plan_count: 5
@@ -579,7 +731,7 @@ plans:
 - name: Looker Price Estimates
   plan_count: 0
   slug: looker-price-estimates
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Looker Rate Limits
@@ -597,6 +749,18 @@ rules:
     warn: 4
   slug: looker-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Looker API Rules
+  rule_count: 64
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 4
+  slug: looker-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -608,43 +772,72 @@ rules:
     info: 0
     warn: 8
   slug: looker-spectral-rules
+scopes:
+- name: Looker Scopes
+  scope_count: 1
+  slug: looker-scopes
+  summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 49.9
+  band: strong
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 15.1
+      score: 27.2
+      weight: 0.15
+    - against: base
+      contribution: -2.21
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.98
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 68.5
+    artifact_dirs: 46
+    catalog_earned: 85.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
-    contract_governance: 13.6
-    contract_quality: 62.7
-    developer_ergonomics: 54.8
-    discoverability: 57.1
-    operational_transparency: 57.9
+    access_clarity: 55.3
+    contract_governance: 31.8
+    contract_quality: 82.2
+    developer_ergonomics: 57.7
+    discoverability: 58.3
+    operational_transparency: 71.4
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 49.9
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 5
+      marker_coverage: 100.0
+      total: 1
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -654,7 +847,7 @@ security:
 - kind: authentication
   name: Looker Authentication
   slug: looker-authentication
-  summary_line: http · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Looker Domain Security
   slug: looker-domain-security

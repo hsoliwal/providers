@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The EZR 开放平台 integration surface — 236 documented interfaces across 11 business domains (base data, member master data, loyalty points, coupons, sales data, WeChat mall, external mall distribution, me
@@ -57,31 +69,31 @@ common:
   type: Website
   url: https://www.ezrpro.com/
 - group: start
-  title: ''
+  title: EZR开放平台 (EZR Open Platform)
   type: DeveloperPortal
   url: https://open.ezrpro.com/
 - group: docs
-  title: ''
+  title: API Reference (文档中心)
   type: Documentation
   url: https://open.ezrpro.com/#/apiFile
 - group: docs
-  title: ''
+  title: Interface Reference (接口文档)
   type: APIReference
   url: https://open.ezrpro.com/#/apiFile
 - group: start
-  title: ''
+  title: Developer Guide (开发指南)
   type: GettingStarted
   url: https://open.ezrpro.com/#/apiFile/guide/00001
 - group: company
-  title: ''
+  title: News Center (新闻中心)
   type: Blog
   url: https://www.ezrpro.com/about/news
 - group: operate
-  title: ''
+  title: Contact (联系方式)
   type: Support
   url: https://www.ezrpro.com/contact
 - group: commercial
-  title: ''
+  title: Privacy Policy (隐私政策)
   type: PrivacyPolicy
   url: http://www.ezrpro.com/privacy.html
 - group: auth
@@ -136,7 +148,7 @@ common:
   url: changelog/ezr-changelog.yml
 - group: agent
   href: https://artifacts.apis.io/ezr/skills/_index.yml
-  title: ''
+  title: ezr-openapi-creator (published by EZR)
   type: AgentSkill
   url: skills/_index.yml
 - group: build
@@ -159,13 +171,18 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ezr-llms.txt
+- group: other
+  href: https://artifacts.apis.io/ezr/privacy/ezr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ezr-privacy-policy.yml
 created: '2026-07-17'
 description: EZR (上海驿氪 / Shanghai EasyRetailPro) is a Shanghai-based retail marketing technology company founded in 2015 that builds SCRM and new-retail CRM software for multi-store and chain brands. Its platform combines a Marketing Cloud and in-store CRM to deliver omnichannel member management, WeChat mini-program malls, guide (导购) distribution and full-staff sales tools, live-streaming commerce, points malls, and campaign automation. EZR serves 800+ brands across fashion, beauty, home goods, food, and pharmacy, and is backed by Tencent, JD.com, DCM, and Lenovo Star. The EZR Open Platform (开放平台) at open.ezrpro.com publishes a reference for 236 interfaces across 11 business domains — stores and staff, member master data, loyalty points, coupons, sales receipts, WeChat mall, gift cards, messaging and third-party platform binding — of which 31 are EZR-to-integrator push callbacks. Every interface is an HTTP POST with a form-encoded, SHA1/MD5-signed envelope carrying the business payload
   as a JSON string; there is no OpenAPI, no OAuth, no versioning scheme and no self-service onboarding. EZR does publish a packaged Agent Skill for generating integration code.
 finops:
 - has_sources: true
   method: derived
-  name: Ezr Finops
+  name: EZR Finops
   primary_unit: ''
   service_category: ''
   slug: ezr-finops
@@ -182,21 +199,32 @@ overview: 'EZR is listed with 2 APIs on the [APIs.io](https://apis.io/) network.
   The EZR catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  EZR''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 16 more developer resources.'
+  EZR''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 17 more developer resources.'
 plans:
-- name: Ezr Plans Pricing
+- name: EZR Plans Pricing
   plan_count: 0
   slug: ezr-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Ezr Rate Limits
+  name: EZR Rate Limits
   slug: ezr-rate-limits
 score:
   band: developing
-  composite: 39.9
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    base: 39.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.38
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -204,12 +232,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 71.4
-    discoverability: 66.1
-    operational_transparency: 44.7
+    developer_ergonomics: 69.8
+    discoverability: 73.2
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -217,7 +245,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 39.9
+  previous_composite: 39.4
   provenance:
     conformance: derived
     mcp: derived
@@ -227,9 +255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -238,17 +266,18 @@ score:
 screenshot: https://apis.io/screenshots/ezr/ezr-2026-07-25T214058.png
 security:
 - kind: authentication
-  name: Ezr Authentication
+  name: EZR Authentication
   slug: ezr-authentication
   summary_line: signedRequest · 1 scheme
 - kind: domain-security
-  name: Ezr Domain Security
+  name: EZR Domain Security
   slug: ezr-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1
 skills:
 - name: ezr-openapi-creator
   slug: ezr-openapi-creator
+  url: https://artifacts.apis.io/ezr/skills/ezr-openapi-creator.md
 slug: ezr
 tags:
 - Company

@@ -17,54 +17,71 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
-- group: company
-  title: ''
-  type: Website
-  url: http://www.kiwilogic.com/
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/kiwilogic-com
-- group: company
-  title: ''
-  type: Investor
-  url: https://earlybird.com/companies/kiwilogic-com-ag
-- group: design
-  href: https://artifacts.apis.io/kiwilogic/lifecycle/kiwilogic-lifecycle.yml
-  title: ''
-  type: Lifecycle
-  url: lifecycle/kiwilogic-lifecycle.yml
 - group: auth
   href: https://artifacts.apis.io/kiwilogic/security/kiwilogic-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/kiwilogic-domain-security.yml
+- group: company
+  title: Kiwilogic website (302 redirect to Teneo.ai)
+  type: Website
+  url: http://www.kiwilogic.com/
+- group: company
+  title: Kiwilogic on LinkedIn
+  type: LinkedIn
+  url: https://www.linkedin.com/company/kiwilogic-com
+- group: company
+  title: Earlybird Venture Capital portfolio profile
+  type: Investor
+  url: https://earlybird.com/companies/kiwilogic-com-ag
+- group: design
+  href: https://artifacts.apis.io/kiwilogic/lifecycle/kiwilogic-lifecycle.yml
+  title: Company and product lifecycle
+  type: Lifecycle
+  url: lifecycle/kiwilogic-lifecycle.yml
+- group: auth
+  href: https://artifacts.apis.io/kiwilogic/security/kiwilogic-domain-security.yml
+  title: Domain security probe
+  type: DomainSecurity
+  url: security/kiwilogic-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/kiwilogic/llms/kiwilogic-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/kiwilogic-llms.txt
 created: '2026-07-17'
@@ -80,7 +97,18 @@ overview: Kiwilogic is profiled on the [APIs.io](https://apis.io/) network. Tagg
 random_paper: 2
 score:
   band: minimal
-  composite: 3.7
+  composite: 3.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.48
+      facet: regulatory
+      mean: 17.9
+      score: 1.4
+      weight: 0.15
+    base: 5.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.07
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -104,15 +132,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 3.7
+  previous_composite: 3.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

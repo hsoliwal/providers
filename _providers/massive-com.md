@@ -17,30 +17,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
-    pagination_ratio: paginated
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 59.9
-  scored_at: '2026-11-06'
+  score: 52.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -48,7 +60,7 @@ agentic_access:
   operation_count: 175
   slug: polygon-agentic-access
   summary_line: 175 operations
-api_count: 70
+api_count: 72
 apis:
 - baseURL: wss://socket.polygon.io
   baseurl_source: declared
@@ -85,339 +97,6 @@ apis:
   description: Real-time and historical futures market data including aggregates, trades, quotes, and snapshots.
   name: Polygon.io Futures API
   slug: polygonio-futures-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The benzinga API from Massive (formerly Polygon.io) — 9 operation(s) for benzinga.
-  name: Massive (formerly Polygon.io) Benzinga API
-  phrasing_intents:
-  - id: get_benzinga_v1_analyst-insights
-    intent: Browse analyst insights and rating calls
-    question: Where can I read analyst insights behind recent rating calls on a stock?
-  - id: get_benzinga_v1_analysts
-    intent: Look up financial analysts and their track records
-    question: Which analysts work at a particular research firm, and how accurate are they?
-  - id: get_benzinga_v1_bulls-bears-say
-    intent: Get bull and bear case summaries for a stock
-    question: What are the bullish and bearish arguments analysts make about a stock?
-  - id: get_benzinga_v1_consensus-ratings_ticker
-    intent: Get a stock's consensus analyst rating
-    question: What is the Wall Street consensus rating and average price target for a stock?
-  - id: get_benzinga_v1_earnings
-    intent: Get company earnings results and estimates
-    question: When does a company report earnings and what EPS is expected?
-  - id: get_benzinga_v1_firms
-    intent: List financial research firms
-    question: Which brokerage and research firms are covered in the analyst ratings data?
-  - id: get_benzinga_v1_guidance
-    intent: Get company earnings and revenue guidance
-    question: What EPS and revenue guidance has a company given for the coming fiscal year?
-  - id: get_benzinga_v1_ratings
-    intent: Track analyst upgrades, downgrades and price targets
-    question: Which analysts upgraded or downgraded a stock this week?
-  phrasing_ops: 9
-  slug: massive-com-benzinga-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The crypto:aggregates API from Massive (formerly Polygon.io) — 7 operation(s) for crypto:aggregates.
-  name: Massive (formerly Polygon.io) Crypto:aggregates API
-  phrasing_intents:
-  - id: CryptoEMA
-    intent: Get the exponential moving average of a crypto pair
-    question: What is the exponential moving average of Bitcoin over the last few weeks?
-  - id: CryptoMACD
-    intent: Get MACD for a crypto pair
-    question: Is MACD showing a bullish crossover on Ethereum?
-  - id: CryptoRSI
-    intent: Get the relative strength index of a crypto pair
-    question: Is a cryptocurrency overbought or oversold according to RSI?
-  - id: CryptoSMA
-    intent: Get the simple moving average of a crypto pair
-    question: What's the 50-day simple moving average of a crypto pair?
-  - id: GetGroupedCryptoAggregates
-    intent: Get daily OHLC for every crypto pair
-    question: Can I get the open, high, low and close for the whole crypto market on one day?
-  - id: GetPreviousCryptoAggregates
-    intent: Get a crypto pair's previous-day OHLC
-    question: What was yesterday's open, high, low and close for a crypto pair?
-  - id: GetCryptoAggregates
-    intent: Get crypto price bars over a date range
-    question: Can I get 5-minute candles for a crypto pair across a date range?
-  phrasing_ops: 7
-  slug: massive-com-crypto-aggregates-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The crypto:last:trade API from Massive (formerly Polygon.io) — 1 operation(s) for crypto:last:trade.
-  name: Massive (formerly Polygon.io) Crypto:last:trade API
-  phrasing_intents:
-  - id: LastTradeCrypto
-    intent: Get the last trade for a crypto pair
-    question: What was the most recent trade price for Bitcoin in US dollars?
-  phrasing_ops: 1
-  slug: massive-com-crypto-last-trade-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The crypto:open-close API from Massive (formerly Polygon.io) — 1 operation(s) for crypto:open-close.
-  name: Massive (formerly Polygon.io) Crypto:open Close API
-  phrasing_intents:
-  - id: GetCryptoOpenClose
-    intent: Get a crypto pair's open and close for a day
-    question: What were a cryptocurrency's opening and closing prices on a specific day?
-  phrasing_ops: 1
-  slug: massive-com-crypto-open-close-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The crypto:snapshot API from Massive (formerly Polygon.io) — 4 operation(s) for crypto:snapshot.
-  name: Massive (formerly Polygon.io) Crypto:snapshot API
-  phrasing_intents:
-  - id: GetCryptoSnapshotTickers
-    intent: Snapshot all traded crypto tickers
-    question: Can I get current prices for every traded cryptocurrency in one call?
-  - id: GetCryptoSnapshotTicker
-    intent: Snapshot a single crypto ticker
-    question: What's the current day bar, last trade and quote for one crypto ticker?
-  - id: DeprecatedGetCryptoSnapshotTickerBook
-    intent: Get the level 2 order book for a crypto ticker
-    question: Can I see the full L2 order book combined across exchanges for a crypto ticker?
-  - id: GetCryptoSnapshotDirection
-    intent: Get today's top crypto gainers or losers
-    question: Which cryptocurrencies are up the most today?
-  phrasing_ops: 4
-  slug: massive-com-crypto-snapshot-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The crypto:trades API from Massive (formerly Polygon.io) — 2 operation(s) for crypto:trades.
-  name: Massive (formerly Polygon.io) Crypto:trades API
-  phrasing_intents:
-  - id: DeprecatedGetHistoricCryptoTrades
-    intent: Get a crypto pair's trades on one day (legacy)
-    question: Can I pull historic trade ticks for a crypto pair on a single date with the older v1 endpoint?
-  - id: TradesCrypto
-    intent: Get crypto trades over a time range
-    question: What trades printed for a crypto ticker between two timestamps?
-  phrasing_ops: 2
-  slug: massive-com-crypto-trades-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The etfglobal API from Massive (formerly Polygon.io) — 5 operation(s) for etfglobal.
-  name: Massive (formerly Polygon.io) Etfglobal API
-  phrasing_intents:
-  - id: get_etf-global_v1_analytics
-    intent: Get ETF risk, reward and quant scores
-    question: How risky is an ETF according to its quantitative risk score?
-  - id: get_etf-global_v1_constituents
-    intent: List the holdings inside an ETF
-    question: What stocks does an ETF hold and at what weights?
-  - id: get_etf-global_v1_fund-flows
-    intent: Get ETF fund flows and NAV
-    question: Is money flowing into or out of an ETF?
-  - id: get_etf-global_v1_profiles
-    intent: Get an ETF's profile and metadata
-    question: What are an ETF's key financial and operational details, like issuer and exposure?
-  - id: get_etf-global_v1_taxonomies
-    intent: Get an ETF's strategy classification
-    question: How is an ETF classified by investment strategy and methodology?
-  phrasing_ops: 5
-  slug: massive-com-etfglobal-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The fable API from Massive (formerly Polygon.io) — 2 operation(s) for fable.
-  name: Massive (formerly Polygon.io) Fable API
-  phrasing_intents:
-  - id: get_consumer-spending_eu_v1_merchant-aggregates
-    intent: Get European consumer spending by merchant
-    question: How much are European consumers spending at a given merchant each day?
-  - id: get_consumer-spending_eu_v1_merchant-hierarchy
-    intent: Map European merchants to parent companies
-    question: Which parent company and stock ticker does a European merchant belong to?
-  phrasing_ops: 2
-  slug: massive-com-fable-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The fed API from Massive (formerly Polygon.io) — 4 operation(s) for fed.
-  name: Massive (formerly Polygon.io) Fed API
-  phrasing_intents:
-  - id: get_fed_v1_inflation
-    intent: Get CPI and PCE inflation data
-    question: What is the latest CPI inflation reading?
-  - id: get_fed_v1_inflation-expectations
-    intent: Get market and model inflation expectations
-    question: What do markets expect inflation to be over the next five or ten years?
-  - id: get_fed_v1_labor-market
-    intent: Get labor market indicators
-    question: What's the current US unemployment rate?
-  - id: get_fed_v1_treasury-yields
-    intent: Get US Treasury yields by maturity
-    question: What's the 10-year Treasury yield today?
-  phrasing_ops: 4
-  slug: massive-com-fed-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The financials API from Massive (formerly Polygon.io) — 4 operation(s) for financials.
-  name: Massive (formerly Polygon.io) Financials API
-  phrasing_intents:
-  - id: get_stocks_financials_v1_balance-sheets
-    intent: Get a company's balance sheets
-    question: What are a company's total assets, liabilities and equity?
-  - id: get_stocks_financials_v1_cash-flow-statements
-    intent: Get a company's cash flow statements
-    question: How much operating cash flow did a company generate?
-  - id: get_stocks_financials_v1_income-statements
-    intent: Get a company's income statements
-    question: What were a company's revenue and net income last quarter?
-  - id: get_stocks_financials_v1_ratios
-    intent: Screen stocks by financial ratios
-    question: What is a stock's P/E, price-to-book and debt-to-equity ratio?
-  phrasing_ops: 4
-  slug: massive-com-financials-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The futures:aggregates API from Massive (formerly Polygon.io) — 1 operation(s) for futures:aggregates.
-  name: Massive (formerly Polygon.io) Futures:aggregates API
-  phrasing_intents:
-  - id: AggregatesV1
-    intent: Get price bars for a futures contract
-    question: Can I get OHLC bars for a futures contract over a time window?
-  phrasing_ops: 1
-  slug: massive-com-futures-aggregates-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The fx:aggregates API from Massive (formerly Polygon.io) — 7 operation(s) for fx:aggregates.
-  name: Massive (formerly Polygon.io) Fx:aggregates API
-  phrasing_intents:
-  - id: ForexEMA
-    intent: Get the exponential moving average of a forex pair
-    question: What's the exponential moving average of EUR/USD on hourly bars?
-  - id: ForexMACD
-    intent: Get MACD for a forex pair
-    question: Is the MACD histogram turning positive on a currency pair?
-  - id: ForexRSI
-    intent: Get the relative strength index of a forex pair
-    question: Is a currency pair overbought on the RSI?
-  - id: ForexSMA
-    intent: Get the simple moving average of a forex pair
-    question: What's the 200-day simple moving average for a currency pair?
-  - id: GetGroupedForexAggregates
-    intent: Get daily OHLC for every forex pair
-    question: Can I download one day's open, high, low and close for all currency pairs?
-  - id: GetPreviousForexAggregates
-    intent: Get a forex pair's previous-day OHLC
-    question: Where did a currency pair close yesterday?
-  - id: GetForexAggregates
-    intent: Get forex price bars over a date range
-    question: Can I get 15-minute candles for a currency pair across a date range?
-  phrasing_ops: 7
-  slug: massive-com-fx-aggregates-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The fx:conversion API from Massive (formerly Polygon.io) — 1 operation(s) for fx:conversion.
-  name: Massive (formerly Polygon.io) Fx:conversion API
-  phrasing_intents:
-  - id: RealTimeCurrencyConversion
-    intent: Convert an amount between two currencies
-    question: How many Canadian dollars is 100 US dollars right now?
-  phrasing_ops: 1
-  slug: massive-com-fx-conversion-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The fx:last:quote API from Massive (formerly Polygon.io) — 1 operation(s) for fx:last:quote.
-  name: Massive (formerly Polygon.io) Fx:last:quote API
-  phrasing_intents:
-  - id: LastQuoteCurrencies
-    intent: Get the latest quote for a currency pair
-    question: What's the current bid and ask for EUR/USD?
-  phrasing_ops: 1
-  slug: massive-com-fx-last-quote-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The fx:quotes API from Massive (formerly Polygon.io) — 1 operation(s) for fx:quotes.
-  name: Massive (formerly Polygon.io) Fx:quotes API
-  phrasing_intents:
-  - id: QuotesFx
-    intent: Get forex BBO quotes over a time range
-    question: Can I get the best bid and offer history for a currency pair?
-  phrasing_ops: 1
-  slug: massive-com-fx-quotes-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The fx:snapshot API from Massive (formerly Polygon.io) — 3 operation(s) for fx:snapshot.
-  name: Massive (formerly Polygon.io) Fx:snapshot API
-  phrasing_intents:
-  - id: GetForexSnapshotTickers
-    intent: Snapshot all traded forex pairs
-    question: Can I get the latest price for every currency pair at once?
-  - id: GetForexSnapshotTicker
-    intent: Snapshot a single forex pair
-    question: What's the current day bar and last quote for one currency pair?
-  - id: GetForexSnapshotDirection
-    intent: Get today's top forex gainers or losers
-    question: Which currency pairs have gained the most today?
-  phrasing_ops: 3
-  slug: massive-com-fx-snapshot-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The fx:trades API from Massive (formerly Polygon.io) — 1 operation(s) for fx:trades.
-  name: Massive (formerly Polygon.io) Fx:trades API
-  phrasing_intents:
-  - id: DeprecatedGetHistoricForexQuotes
-    intent: Get historic forex ticks for a day (legacy)
-    question: Can I pull a currency pair's historic ticks for one date from the older v1 endpoint?
-  phrasing_ops: 1
-  slug: massive-com-fx-trades-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The global_crypto API from Massive (formerly Polygon.io) — 1 operation(s) for global_crypto.
-  name: Massive (formerly Polygon.io) Global Crypto API
-  phrasing_intents:
-  - id: get_crypto_v1_exchanges
-    intent: List global crypto exchanges
-    question: Which cryptocurrency exchanges are covered in the market data?
-  phrasing_ops: 1
-  slug: massive-com-global-crypto-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The global_forex API from Massive (formerly Polygon.io) — 1 operation(s) for global_forex.
-  name: Massive (formerly Polygon.io) Global Forex API
-  phrasing_intents:
-  - id: get_forex_v1_exchanges
-    intent: List global forex trading venues
-    question: Which foreign exchange trading venues supply currency data?
-  phrasing_ops: 1
-  slug: massive-com-global-forex-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The indices:aggregates API from Massive (formerly Polygon.io) — 6 operation(s) for indices:aggregates.
-  name: Massive (formerly Polygon.io) Indices:aggregates API
-  phrasing_intents:
-  - id: IndicesEMA
-    intent: Get the exponential moving average of an index
-    question: What's the exponential moving average of the S&P 500 index?
-  - id: IndicesMACD
-    intent: Get MACD for an index
-    question: Is MACD signaling a trend change on the Nasdaq-100 index?
-  - id: IndicesRSI
-    intent: Get the relative strength index of an index
-    question: Is the broad market index overbought on RSI?
-  - id: IndicesSMA
-    intent: Get the simple moving average of an index
-    question: Is an index trading above its 200-day simple moving average?
-  - id: GetPreviousIndicesAggregates
-    intent: Get an index's previous-day OHLC
-    question: Where did an index close on the prior trading day?
-  - id: GetIndicesAggregates
-    intent: Get index value bars over a date range
-    question: Can I get hourly bars for an index across a date range?
-  phrasing_ops: 6
-  slug: massive-com-indices-aggregates-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The indices:snapshot API from Massive (formerly Polygon.io) — 1 operation(s) for indices:snapshot.
-  name: Massive (formerly Polygon.io) Indices:snapshot API
-  phrasing_intents:
-  - id: IndicesSnapshot
-    intent: Snapshot current index values
-    question: What's the current value of the major market indices?
-  phrasing_ops: 1
-  slug: massive-com-indices-snapshot-api
 - baseURL: https://api.polygon.io
   baseurl_source: declared
   description: Markets, exchanges, holidays, and status.
@@ -449,7 +128,379 @@ apis:
   slug: massive-com-news-api
 - baseURL: wss://socket.polygon.io
   baseurl_source: declared
-  description: The options:aggregates API from Massive (formerly Polygon.io) — 6 operation(s) for options:aggregates.
+  description: The Summaries API from Massive (formerly Polygon.io) — 1 operation(s) for summaries.
+  name: Massive (formerly Polygon.io) Summaries API
+  phrasing_intents:
+  - id: SnapshotSummary
+    intent: Get price summaries for a list of tickers
+    question: Can I get everything needed to chart the tick-by-tick movement of several tickers?
+  phrasing_ops: 1
+  slug: massive-com-summaries-api
+- baseURL: https://api.polygon.io
+  baseurl_source: declared
+  description: Ticker reference and metadata.
+  name: Massive (formerly Polygon.io) Tickers API
+  phrasing_intents:
+  - id: listTickers
+    intent: List supported ticker symbols
+    question: Which ticker symbols are supported across asset classes?
+  - id: getTickerDetails
+    intent: Get reference details for one ticker
+    question: What reference information is available for a single ticker symbol?
+  - id: listTickerTypes
+    intent: List the kinds of ticker types
+    question: What ticker types exist, such as common stock or ETF?
+  phrasing_ops: 3
+  slug: massive-com-tickers-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The benzinga API from Massive (formerly Polygon.io), for benzinga.
+  name: Massive (formerly Polygon.io) Benzinga API
+  phrasing_intents:
+  - id: get_benzinga_v1_analyst-insights
+    intent: Browse analyst insights and rating calls
+    question: Where can I read analyst insights behind recent rating calls on a stock?
+  - id: get_benzinga_v1_analysts
+    intent: Look up financial analysts and their track records
+    question: Which analysts work at a particular research firm, and how accurate are they?
+  - id: get_benzinga_v1_bulls-bears-say
+    intent: Get bull and bear case summaries for a stock
+    question: What are the bullish and bearish arguments analysts make about a stock?
+  - id: get_benzinga_v1_consensus-ratings_ticker
+    intent: Get a stock's consensus analyst rating
+    question: What is the Wall Street consensus rating and average price target for a stock?
+  - id: get_benzinga_v1_earnings
+    intent: Get company earnings results and estimates
+    question: When does a company report earnings and what EPS is expected?
+  - id: get_benzinga_v1_firms
+    intent: List financial research firms
+    question: Which brokerage and research firms are covered in the analyst ratings data?
+  - id: get_benzinga_v1_guidance
+    intent: Get company earnings and revenue guidance
+    question: What EPS and revenue guidance has a company given for the coming fiscal year?
+  - id: get_benzinga_v1_ratings
+    intent: Track analyst upgrades, downgrades and price targets
+    question: Which analysts upgraded or downgraded a stock this week?
+  phrasing_ops: 9
+  slug: massive-com-benzinga-api
+- baseURL: https://api.polygon.io
+  baseurl_source: declared
+  description: Stock splits and dividends.
+  name: Massive (formerly Polygon.io) Corporate Actions API
+  phrasing_intents:
+  - id: listStockSplits
+    intent: List stock splits
+    question: Has a company ever split its stock, and when?
+  - id: listDividends
+    intent: List stock dividends
+    question: What dividends has a company paid historically?
+  phrasing_ops: 2
+  slug: massive-com-corporate-actions-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The crypto:aggregates API from Massive (formerly Polygon.io), for crypto:aggregates.
+  name: Massive (formerly Polygon.io) Crypto:aggregates API
+  phrasing_intents:
+  - id: CryptoEMA
+    intent: Get the exponential moving average of a crypto pair
+    question: What is the exponential moving average of Bitcoin over the last few weeks?
+  - id: CryptoMACD
+    intent: Get MACD for a crypto pair
+    question: Is MACD showing a bullish crossover on Ethereum?
+  - id: CryptoRSI
+    intent: Get the relative strength index of a crypto pair
+    question: Is a cryptocurrency overbought or oversold according to RSI?
+  - id: CryptoSMA
+    intent: Get the simple moving average of a crypto pair
+    question: What's the 50-day simple moving average of a crypto pair?
+  - id: GetGroupedCryptoAggregates
+    intent: Get daily OHLC for every crypto pair
+    question: Can I get the open, high, low and close for the whole crypto market on one day?
+  - id: GetPreviousCryptoAggregates
+    intent: Get a crypto pair's previous-day OHLC
+    question: What was yesterday's open, high, low and close for a crypto pair?
+  - id: GetCryptoAggregates
+    intent: Get crypto price bars over a date range
+    question: Can I get 5-minute candles for a crypto pair across a date range?
+  phrasing_ops: 7
+  slug: massive-com-crypto-aggregates-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The crypto:last:trade API from Massive (formerly Polygon.io), for crypto:last:trade.
+  name: Massive (formerly Polygon.io) Crypto:last:trade API
+  phrasing_intents:
+  - id: LastTradeCrypto
+    intent: Get the last trade for a crypto pair
+    question: What was the most recent trade price for Bitcoin in US dollars?
+  phrasing_ops: 1
+  slug: massive-com-crypto-last-trade-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The crypto:open-close API from Massive (formerly Polygon.io), for crypto:open-close.
+  name: Massive (formerly Polygon.io) Crypto:open Close API
+  phrasing_intents:
+  - id: GetCryptoOpenClose
+    intent: Get a crypto pair's open and close for a day
+    question: What were a cryptocurrency's opening and closing prices on a specific day?
+  phrasing_ops: 1
+  slug: massive-com-crypto-open-close-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The crypto:snapshot API from Massive (formerly Polygon.io), for crypto:snapshot.
+  name: Massive (formerly Polygon.io) Crypto:snapshot API
+  phrasing_intents:
+  - id: GetCryptoSnapshotTickers
+    intent: Snapshot all traded crypto tickers
+    question: Can I get current prices for every traded cryptocurrency in one call?
+  - id: GetCryptoSnapshotTicker
+    intent: Snapshot a single crypto ticker
+    question: What's the current day bar, last trade and quote for one crypto ticker?
+  - id: DeprecatedGetCryptoSnapshotTickerBook
+    intent: Get the level 2 order book for a crypto ticker
+    question: Can I see the full L2 order book combined across exchanges for a crypto ticker?
+  - id: GetCryptoSnapshotDirection
+    intent: Get today's top crypto gainers or losers
+    question: Which cryptocurrencies are up the most today?
+  phrasing_ops: 4
+  slug: massive-com-crypto-snapshot-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The crypto:trades API from Massive (formerly Polygon.io), for crypto:trades.
+  name: Massive (formerly Polygon.io) Crypto:trades API
+  phrasing_intents:
+  - id: DeprecatedGetHistoricCryptoTrades
+    intent: Get a crypto pair's trades on one day (legacy)
+    question: Can I pull historic trade ticks for a crypto pair on a single date with the older v1 endpoint?
+  - id: TradesCrypto
+    intent: Get crypto trades over a time range
+    question: What trades printed for a crypto ticker between two timestamps?
+  phrasing_ops: 2
+  slug: massive-com-crypto-trades-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The etfglobal API from Massive (formerly Polygon.io), for etfglobal.
+  name: Massive (formerly Polygon.io) Etfglobal API
+  phrasing_intents:
+  - id: get_etf-global_v1_analytics
+    intent: Get ETF risk, reward and quant scores
+    question: How risky is an ETF according to its quantitative risk score?
+  - id: get_etf-global_v1_constituents
+    intent: List the holdings inside an ETF
+    question: What stocks does an ETF hold and at what weights?
+  - id: get_etf-global_v1_fund-flows
+    intent: Get ETF fund flows and NAV
+    question: Is money flowing into or out of an ETF?
+  - id: get_etf-global_v1_profiles
+    intent: Get an ETF's profile and metadata
+    question: What are an ETF's key financial and operational details, like issuer and exposure?
+  - id: get_etf-global_v1_taxonomies
+    intent: Get an ETF's strategy classification
+    question: How is an ETF classified by investment strategy and methodology?
+  phrasing_ops: 5
+  slug: massive-com-etfglobal-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The fable API from Massive (formerly Polygon.io), for fable.
+  name: Massive (formerly Polygon.io) Fable API
+  phrasing_intents:
+  - id: get_consumer-spending_eu_v1_merchant-aggregates
+    intent: Get European consumer spending by merchant
+    question: How much are European consumers spending at a given merchant each day?
+  - id: get_consumer-spending_eu_v1_merchant-hierarchy
+    intent: Map European merchants to parent companies
+    question: Which parent company and stock ticker does a European merchant belong to?
+  phrasing_ops: 2
+  slug: massive-com-fable-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The fed API from Massive (formerly Polygon.io), for fed.
+  name: Massive (formerly Polygon.io) Fed API
+  phrasing_intents:
+  - id: get_fed_v1_inflation
+    intent: Get CPI and PCE inflation data
+    question: What is the latest CPI inflation reading?
+  - id: get_fed_v1_inflation-expectations
+    intent: Get market and model inflation expectations
+    question: What do markets expect inflation to be over the next five or ten years?
+  - id: get_fed_v1_labor-market
+    intent: Get labor market indicators
+    question: What's the current US unemployment rate?
+  - id: get_fed_v1_treasury-yields
+    intent: Get US Treasury yields by maturity
+    question: What's the 10-year Treasury yield today?
+  phrasing_ops: 4
+  slug: massive-com-fed-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The Financials API from Massive (formerly Polygon.io), for financials.
+  name: Massive (formerly Polygon.io) Financials API
+  phrasing_intents:
+  - id: get_stocks_financials_v1_balance-sheets
+    intent: Get a company's balance sheets
+    question: What are a company's total assets, liabilities and equity?
+  - id: get_stocks_financials_v1_cash-flow-statements
+    intent: Get a company's cash flow statements
+    question: How much operating cash flow did a company generate?
+  - id: get_stocks_financials_v1_income-statements
+    intent: Get a company's income statements
+    question: What were a company's revenue and net income last quarter?
+  - id: get_stocks_financials_v1_ratios
+    intent: Screen stocks by financial ratios
+    question: What is a stock's P/E, price-to-book and debt-to-equity ratio?
+  phrasing_ops: 4
+  slug: massive-com-financials-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The futures:aggregates API from Massive (formerly Polygon.io), for futures:aggregates.
+  name: Massive (formerly Polygon.io) Futures:aggregates API
+  phrasing_intents:
+  - id: AggregatesV1
+    intent: Get price bars for a futures contract
+    question: Can I get OHLC bars for a futures contract over a time window?
+  phrasing_ops: 1
+  slug: massive-com-futures-aggregates-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The fx:aggregates API from Massive (formerly Polygon.io), for fx:aggregates.
+  name: Massive (formerly Polygon.io) Fx:aggregates API
+  phrasing_intents:
+  - id: ForexEMA
+    intent: Get the exponential moving average of a forex pair
+    question: What's the exponential moving average of EUR/USD on hourly bars?
+  - id: ForexMACD
+    intent: Get MACD for a forex pair
+    question: Is the MACD histogram turning positive on a currency pair?
+  - id: ForexRSI
+    intent: Get the relative strength index of a forex pair
+    question: Is a currency pair overbought on the RSI?
+  - id: ForexSMA
+    intent: Get the simple moving average of a forex pair
+    question: What's the 200-day simple moving average for a currency pair?
+  - id: GetGroupedForexAggregates
+    intent: Get daily OHLC for every forex pair
+    question: Can I download one day's open, high, low and close for all currency pairs?
+  - id: GetPreviousForexAggregates
+    intent: Get a forex pair's previous-day OHLC
+    question: Where did a currency pair close yesterday?
+  - id: GetForexAggregates
+    intent: Get forex price bars over a date range
+    question: Can I get 15-minute candles for a currency pair across a date range?
+  phrasing_ops: 7
+  slug: massive-com-fx-aggregates-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The fx:conversion API from Massive (formerly Polygon.io), for fx:conversion.
+  name: Massive (formerly Polygon.io) Fx:conversion API
+  phrasing_intents:
+  - id: RealTimeCurrencyConversion
+    intent: Convert an amount between two currencies
+    question: How many Canadian dollars is 100 US dollars right now?
+  phrasing_ops: 1
+  slug: massive-com-fx-conversion-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The fx:last:quote API from Massive (formerly Polygon.io), for fx:last:quote.
+  name: Massive (formerly Polygon.io) Fx:last:quote API
+  phrasing_intents:
+  - id: LastQuoteCurrencies
+    intent: Get the latest quote for a currency pair
+    question: What's the current bid and ask for EUR/USD?
+  phrasing_ops: 1
+  slug: massive-com-fx-last-quote-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The fx:quotes API from Massive (formerly Polygon.io), for fx:quotes.
+  name: Massive (formerly Polygon.io) Fx:quotes API
+  phrasing_intents:
+  - id: QuotesFx
+    intent: Get forex BBO quotes over a time range
+    question: Can I get the best bid and offer history for a currency pair?
+  phrasing_ops: 1
+  slug: massive-com-fx-quotes-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The fx:snapshot API from Massive (formerly Polygon.io), for fx:snapshot.
+  name: Massive (formerly Polygon.io) Fx:snapshot API
+  phrasing_intents:
+  - id: GetForexSnapshotTickers
+    intent: Snapshot all traded forex pairs
+    question: Can I get the latest price for every currency pair at once?
+  - id: GetForexSnapshotTicker
+    intent: Snapshot a single forex pair
+    question: What's the current day bar and last quote for one currency pair?
+  - id: GetForexSnapshotDirection
+    intent: Get today's top forex gainers or losers
+    question: Which currency pairs have gained the most today?
+  phrasing_ops: 3
+  slug: massive-com-fx-snapshot-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The fx:trades API from Massive (formerly Polygon.io), for fx:trades.
+  name: Massive (formerly Polygon.io) Fx:trades API
+  phrasing_intents:
+  - id: DeprecatedGetHistoricForexQuotes
+    intent: Get historic forex ticks for a day (legacy)
+    question: Can I pull a currency pair's historic ticks for one date from the older v1 endpoint?
+  phrasing_ops: 1
+  slug: massive-com-fx-trades-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The global_crypto API from Massive (formerly Polygon.io), for global_crypto.
+  name: Massive (formerly Polygon.io) Global Crypto API
+  phrasing_intents:
+  - id: get_crypto_v1_exchanges
+    intent: List global crypto exchanges
+    question: Which cryptocurrency exchanges are covered in the market data?
+  phrasing_ops: 1
+  slug: massive-com-global-crypto-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The global_forex API from Massive (formerly Polygon.io), for global_forex.
+  name: Massive (formerly Polygon.io) Global Forex API
+  phrasing_intents:
+  - id: get_forex_v1_exchanges
+    intent: List global forex trading venues
+    question: Which foreign exchange trading venues supply currency data?
+  phrasing_ops: 1
+  slug: massive-com-global-forex-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The indices:aggregates API from Massive (formerly Polygon.io), for indices:aggregates.
+  name: Massive (formerly Polygon.io) Indices:aggregates API
+  phrasing_intents:
+  - id: IndicesEMA
+    intent: Get the exponential moving average of an index
+    question: What's the exponential moving average of the S&P 500 index?
+  - id: IndicesMACD
+    intent: Get MACD for an index
+    question: Is MACD signaling a trend change on the Nasdaq-100 index?
+  - id: IndicesRSI
+    intent: Get the relative strength index of an index
+    question: Is the broad market index overbought on RSI?
+  - id: IndicesSMA
+    intent: Get the simple moving average of an index
+    question: Is an index trading above its 200-day simple moving average?
+  - id: GetPreviousIndicesAggregates
+    intent: Get an index's previous-day OHLC
+    question: Where did an index close on the prior trading day?
+  - id: GetIndicesAggregates
+    intent: Get index value bars over a date range
+    question: Can I get hourly bars for an index across a date range?
+  phrasing_ops: 6
+  slug: massive-com-indices-aggregates-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The indices:snapshot API from Massive (formerly Polygon.io), for indices:snapshot.
+  name: Massive (formerly Polygon.io) Indices:snapshot API
+  phrasing_intents:
+  - id: IndicesSnapshot
+    intent: Snapshot current index values
+    question: What's the current value of the major market indices?
+  phrasing_ops: 1
+  slug: massive-com-indices-snapshot-api
+- baseURL: https://api.massive.com
+  baseurl_source: declared
+  description: The options:aggregates API from Massive (formerly Polygon.io), for options:aggregates.
   name: Massive (formerly Polygon.io) Options:aggregates API
   phrasing_intents:
   - id: OptionsEMA
@@ -472,9 +523,9 @@ apis:
     question: Can I get minute bars for an option contract across several days?
   phrasing_ops: 6
   slug: massive-com-options-aggregates-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The options:last:trade API from Massive (formerly Polygon.io) — 1 operation(s) for options:last:trade.
+  description: The options:last:trade API from Massive (formerly Polygon.io), for options:last:trade.
   name: Massive (formerly Polygon.io) Options:last:trade API
   phrasing_intents:
   - id: LastTradeOptions
@@ -482,9 +533,9 @@ apis:
     question: What was the most recent trade price for an options contract?
   phrasing_ops: 1
   slug: massive-com-options-last-trade-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The options:open-close API from Massive (formerly Polygon.io) — 1 operation(s) for options:open-close.
+  description: The options:open-close API from Massive (formerly Polygon.io), for options:open-close.
   name: Massive (formerly Polygon.io) Options:open Close API
   phrasing_intents:
   - id: GetOptionsOpenClose
@@ -492,9 +543,9 @@ apis:
     question: What were an options contract's open and close prices on a past date?
   phrasing_ops: 1
   slug: massive-com-options-open-close-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The options:quotes API from Massive (formerly Polygon.io) — 1 operation(s) for options:quotes.
+  description: The options:quotes API from Massive (formerly Polygon.io), for options:quotes.
   name: Massive (formerly Polygon.io) Options:quotes API
   phrasing_intents:
   - id: QuotesOptions
@@ -502,9 +553,9 @@ apis:
     question: What bid and ask quotes did an options contract have during the day?
   phrasing_ops: 1
   slug: massive-com-options-quotes-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The options:snapshot API from Massive (formerly Polygon.io) — 2 operation(s) for options:snapshot.
+  description: The options:snapshot API from Massive (formerly Polygon.io), for options:snapshot.
   name: Massive (formerly Polygon.io) Options:snapshot API
   phrasing_intents:
   - id: OptionsChain
@@ -515,9 +566,9 @@ apis:
     question: What does the latest market snapshot show for one specific option contract?
   phrasing_ops: 2
   slug: massive-com-options-snapshot-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The options:trades API from Massive (formerly Polygon.io) — 1 operation(s) for options:trades.
+  description: The options:trades API from Massive (formerly Polygon.io), for options:trades.
   name: Massive (formerly Polygon.io) Options:trades API
   phrasing_intents:
   - id: TradesOptions
@@ -525,7 +576,7 @@ apis:
     question: What trades printed for an options contract today?
   phrasing_ops: 1
   slug: massive-com-options-trades-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
   description: Reference API
   name: Massive (formerly Polygon.io) Reference API
@@ -556,9 +607,9 @@ apis:
     question: Where can I find links to every SEC filing a company has made?
   phrasing_ops: 14
   slug: massive-com-reference-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:conditions API from Massive (formerly Polygon.io) — 1 operation(s) for reference:conditions.
+  description: The reference:conditions API from Massive (formerly Polygon.io), for reference:conditions.
   name: Massive (formerly Polygon.io) Reference:conditions API
   phrasing_intents:
   - id: ListConditions
@@ -566,9 +617,9 @@ apis:
     question: What does a trade condition code on a tick mean?
   phrasing_ops: 1
   slug: massive-com-reference-conditions-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:dividends API from Massive (formerly Polygon.io) — 1 operation(s) for reference:dividends.
+  description: The reference:dividends API from Massive (formerly Polygon.io), for reference:dividends.
   name: Massive (formerly Polygon.io) Reference:dividends API
   phrasing_intents:
   - id: ListDividends
@@ -576,9 +627,9 @@ apis:
     question: What dividends has a stock paid, and when was each ex-dividend date?
   phrasing_ops: 1
   slug: massive-com-reference-dividends-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:exchanges API from Massive (formerly Polygon.io) — 1 operation(s) for reference:exchanges.
+  description: The reference:exchanges API from Massive (formerly Polygon.io), for reference:exchanges.
   name: Massive (formerly Polygon.io) Reference:exchanges API
   phrasing_intents:
   - id: ListExchanges
@@ -586,9 +637,9 @@ apis:
     question: Which exchanges does the market data cover?
   phrasing_ops: 1
   slug: massive-com-reference-exchanges-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:news API from Massive (formerly Polygon.io) — 1 operation(s) for reference:news.
+  description: The reference:news API from Massive (formerly Polygon.io), for reference:news.
   name: Massive (formerly Polygon.io) Reference:news API
   phrasing_intents:
   - id: ListNews
@@ -596,9 +647,9 @@ apis:
     question: What are the most recent news stories about a company?
   phrasing_ops: 1
   slug: massive-com-reference-news-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:options:contract API from Massive (formerly Polygon.io) — 1 operation(s) for reference:options:contract.
+  description: The reference:options:contract API from Massive (formerly Polygon.io), for reference:options:contract.
   name: Massive (formerly Polygon.io) Reference:options:contract API
   phrasing_intents:
   - id: GetOptionsContract
@@ -606,9 +657,9 @@ apis:
     question: What are the strike, expiration and type of a specific options contract?
   phrasing_ops: 1
   slug: massive-com-reference-options-contract-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:options:contracts:list API from Massive (formerly Polygon.io) — 1 operation(s) for reference:options:contracts:list.
+  description: The reference:options:contracts:list API from Massive (formerly Polygon.io), for reference:options:contracts:list.
   name: Massive (formerly Polygon.io) Reference:options:contracts:list API
   phrasing_intents:
   - id: ListOptionsContracts
@@ -616,9 +667,9 @@ apis:
     question: Which options contracts exist on a stock, including expired ones?
   phrasing_ops: 1
   slug: massive-com-reference-options-contracts-list-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:related:companies API from Massive (formerly Polygon.io) — 1 operation(s) for reference:related:companies.
+  description: The reference:related:companies API from Massive (formerly Polygon.io), for reference:related:companies.
   name: Massive (formerly Polygon.io) Reference:related:companies API
   phrasing_intents:
   - id: GetRelatedCompanies
@@ -626,9 +677,9 @@ apis:
     question: Which companies are related to a stock based on news and returns?
   phrasing_ops: 1
   slug: massive-com-reference-related-companies-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:sec:filing API from Massive (formerly Polygon.io) — 1 operation(s) for reference:sec:filing.
+  description: The reference:sec:filing API from Massive (formerly Polygon.io), for reference:sec:filing.
   name: Massive (formerly Polygon.io) Reference:sec:filing API
   phrasing_intents:
   - id: GetFiling
@@ -636,9 +687,9 @@ apis:
     question: Can I look up a single SEC filing by its ID?
   phrasing_ops: 1
   slug: massive-com-reference-sec-filing-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:sec:filing:file API from Massive (formerly Polygon.io) — 1 operation(s) for reference:sec:filing:file.
+  description: The reference:sec:filing:file API from Massive (formerly Polygon.io), for reference:sec:filing:file.
   name: Massive (formerly Polygon.io) Reference:sec:filing:file API
   phrasing_intents:
   - id: GetFilingFile
@@ -646,9 +697,9 @@ apis:
     question: Can I fetch a specific document attached to an SEC filing?
   phrasing_ops: 1
   slug: massive-com-reference-sec-filing-file-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:sec:filing:files API from Massive (formerly Polygon.io) — 1 operation(s) for reference:sec:filing:files.
+  description: The reference:sec:filing:files API from Massive (formerly Polygon.io), for reference:sec:filing:files.
   name: Massive (formerly Polygon.io) Reference:sec:filing:files API
   phrasing_intents:
   - id: ListFilingFiles
@@ -656,9 +707,9 @@ apis:
     question: What documents are included in an SEC filing?
   phrasing_ops: 1
   slug: massive-com-reference-sec-filing-files-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:sec:filings API from Massive (formerly Polygon.io) — 1 operation(s) for reference:sec:filings.
+  description: The reference:sec:filings API from Massive (formerly Polygon.io), for reference:sec:filings.
   name: Massive (formerly Polygon.io) Reference:sec:filings API
   phrasing_intents:
   - id: ListFilings
@@ -666,9 +717,9 @@ apis:
     question: Which SEC filings has a company submitted recently?
   phrasing_ops: 1
   slug: massive-com-reference-sec-filings-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:stocks API from Massive (formerly Polygon.io) — 2 operation(s) for reference:stocks.
+  description: The reference:stocks API from Massive (formerly Polygon.io), for reference:stocks.
   name: Massive (formerly Polygon.io) Reference:stocks API
   phrasing_intents:
   - id: ListStockSplits
@@ -679,9 +730,9 @@ apis:
     question: What financial statements did a company report in its SEC filings?
   phrasing_ops: 2
   slug: massive-com-reference-stocks-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:stocks:ipos API from Massive (formerly Polygon.io) — 1 operation(s) for reference:stocks:ipos.
+  description: The reference:stocks:ipos API from Massive (formerly Polygon.io), for reference:stocks:ipos.
   name: Massive (formerly Polygon.io) Reference:stocks:ipos API
   phrasing_intents:
   - id: ListIPOs
@@ -689,9 +740,9 @@ apis:
     question: Which companies are going public soon?
   phrasing_ops: 1
   slug: massive-com-reference-stocks-ipos-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:stocks:market API from Massive (formerly Polygon.io) — 2 operation(s) for reference:stocks:market.
+  description: The reference:stocks:market API from Massive (formerly Polygon.io), for reference:stocks:market.
   name: Massive (formerly Polygon.io) Reference:stocks:market API
   phrasing_intents:
   - id: GetMarketStatus
@@ -702,9 +753,9 @@ apis:
     question: When is the market closed next for a holiday?
   phrasing_ops: 2
   slug: massive-com-reference-stocks-market-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:tickers:get API from Massive (formerly Polygon.io) — 2 operation(s) for reference:tickers:get.
+  description: The reference:tickers:get API from Massive (formerly Polygon.io), for reference:tickers:get.
   name: Massive (formerly Polygon.io) Reference:tickers:get API
   phrasing_intents:
   - id: GetTicker
@@ -715,9 +766,9 @@ apis:
     question: Has a company changed its ticker symbol over time?
   phrasing_ops: 2
   slug: massive-com-reference-tickers-get-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:tickers:list API from Massive (formerly Polygon.io) — 1 operation(s) for reference:tickers:list.
+  description: The reference:tickers:list API from Massive (formerly Polygon.io), for reference:tickers:list.
   name: Massive (formerly Polygon.io) Reference:tickers:list API
   phrasing_intents:
   - id: ListTickers
@@ -725,9 +776,9 @@ apis:
     question: What ticker symbols are available for stocks, indices, forex and crypto?
   phrasing_ops: 1
   slug: massive-com-reference-tickers-list-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The reference:tickers:types API from Massive (formerly Polygon.io) — 1 operation(s) for reference:tickers:types.
+  description: The reference:tickers:types API from Massive (formerly Polygon.io), for reference:tickers:types.
   name: Massive (formerly Polygon.io) Reference:tickers:types API
   phrasing_intents:
   - id: ListTickerTypes
@@ -735,9 +786,9 @@ apis:
     question: What types of tickers are there, like common stock, ETF or warrant?
   phrasing_ops: 1
   slug: massive-com-reference-tickers-types-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The Snapshot API from Massive (formerly Polygon.io) — 1 operation(s) for snapshot.
+  description: The Snapshot API from Massive (formerly Polygon.io), for snapshot.
   name: Massive (formerly Polygon.io) Snapshot API
   phrasing_intents:
   - id: Snapshots
@@ -745,9 +796,9 @@ apis:
     question: Can I get snapshots for stocks, options, forex and crypto in one request?
   phrasing_ops: 1
   slug: massive-com-snapshot-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The stocks:aggregates API from Massive (formerly Polygon.io) — 7 operation(s) for stocks:aggregates.
+  description: The stocks:aggregates API from Massive (formerly Polygon.io), for stocks:aggregates.
   name: Massive (formerly Polygon.io) Stocks:aggregates API
   phrasing_intents:
   - id: EMA
@@ -773,9 +824,9 @@ apis:
     question: Can I get 5-minute candles for a stock across a date range?
   phrasing_ops: 7
   slug: massive-com-stocks-aggregates-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The stocks:last:quote API from Massive (formerly Polygon.io) — 1 operation(s) for stocks:last:quote.
+  description: The stocks:last:quote API from Massive (formerly Polygon.io), for stocks:last:quote.
   name: Massive (formerly Polygon.io) Stocks:last:quote API
   phrasing_intents:
   - id: LastQuote
@@ -783,9 +834,9 @@ apis:
     question: What's the current national best bid and offer for a stock?
   phrasing_ops: 1
   slug: massive-com-stocks-last-quote-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The stocks:last:trade API from Massive (formerly Polygon.io) — 1 operation(s) for stocks:last:trade.
+  description: The stocks:last:trade API from Massive (formerly Polygon.io), for stocks:last:trade.
   name: Massive (formerly Polygon.io) Stocks:last:trade API
   phrasing_intents:
   - id: LastTrade
@@ -793,9 +844,9 @@ apis:
     question: What price did a stock last trade at?
   phrasing_ops: 1
   slug: massive-com-stocks-last-trade-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The stocks:open-close API from Massive (formerly Polygon.io) — 2 operation(s) for stocks:open-close.
+  description: The stocks:open-close API from Massive (formerly Polygon.io), for stocks:open-close.
   name: Massive (formerly Polygon.io) Stocks:open Close API
   phrasing_intents:
   - id: GetIndicesOpenClose
@@ -806,9 +857,9 @@ apis:
     question: What were a stock's opening and closing prices on a given day?
   phrasing_ops: 2
   slug: massive-com-stocks-open-close-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The stocks:quotes API from Massive (formerly Polygon.io) — 2 operation(s) for stocks:quotes.
+  description: The stocks:quotes API from Massive (formerly Polygon.io), for stocks:quotes.
   name: Massive (formerly Polygon.io) Stocks:quotes API
   phrasing_intents:
   - id: DeprecatedGetHistoricStocksQuotes
@@ -819,9 +870,9 @@ apis:
     question: What were a stock's best bid and offer quotes between two timestamps?
   phrasing_ops: 2
   slug: massive-com-stocks-quotes-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The stocks:snapshot API from Massive (formerly Polygon.io) — 3 operation(s) for stocks:snapshot.
+  description: The stocks:snapshot API from Massive (formerly Polygon.io), for stocks:snapshot.
   name: Massive (formerly Polygon.io) Stocks:snapshot API
   phrasing_intents:
   - id: GetStocksSnapshotTickers
@@ -835,9 +886,9 @@ apis:
     question: Which stocks are the biggest gainers today?
   phrasing_ops: 3
   slug: massive-com-stocks-snapshot-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The stocks:trades API from Massive (formerly Polygon.io) — 2 operation(s) for stocks:trades.
+  description: The stocks:trades API from Massive (formerly Polygon.io), for stocks:trades.
   name: Massive (formerly Polygon.io) Stocks:trades API
   phrasing_intents:
   - id: DeprecatedGetHistoricStocksTrades
@@ -848,35 +899,9 @@ apis:
     question: What trades printed in a stock between two timestamps?
   phrasing_ops: 2
   slug: massive-com-stocks-trades-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The Summaries API from Massive (formerly Polygon.io) — 1 operation(s) for summaries.
-  name: Massive (formerly Polygon.io) Summaries API
-  phrasing_intents:
-  - id: SnapshotSummary
-    intent: Get price summaries for a list of tickers
-    question: Can I get everything needed to chart the tick-by-tick movement of several tickers?
-  phrasing_ops: 1
-  slug: massive-com-summaries-api
-- baseURL: https://api.polygon.io
-  baseurl_source: declared
-  description: Ticker reference and metadata.
-  name: Massive (formerly Polygon.io) Tickers API
-  phrasing_intents:
-  - id: listTickers
-    intent: List supported ticker symbols
-    question: Which ticker symbols are supported across asset classes?
-  - id: getTickerDetails
-    intent: Get reference details for one ticker
-    question: What reference information is available for a single ticker symbol?
-  - id: listTickerTypes
-    intent: List the kinds of ticker types
-    question: What ticker types exist, such as common stock or ETF?
-  phrasing_ops: 3
-  slug: massive-com-tickers-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: The tmx API from Massive (formerly Polygon.io) — 1 operation(s) for tmx.
+  description: The tmx API from Massive (formerly Polygon.io), for tmx.
   name: Massive (formerly Polygon.io) Tmx API
   phrasing_intents:
   - id: get_tmx_v1_corporate-events
@@ -884,9 +909,9 @@ apis:
     question: When is a company's next earnings release or investor conference?
   phrasing_ops: 1
   slug: massive-com-tmx-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The us_futures API from Massive (formerly Polygon.io) — 8 operation(s) for us_futures.
+  description: The us_futures API from Massive (formerly Polygon.io), for us_futures.
   name: Massive (formerly Polygon.io) Us Futures API
   phrasing_intents:
   - id: get_futures_v1_contracts
@@ -915,9 +940,9 @@ apis:
     question: What trades executed in a futures contract over a time range?
   phrasing_ops: 8
   slug: massive-com-us-futures-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The us_options API from Massive (formerly Polygon.io) — 3 operation(s) for us_options.
+  description: The us_options API from Massive (formerly Polygon.io), for us_options.
   name: Massive (formerly Polygon.io) Us Options API
   phrasing_intents:
   - id: get_options_v1_exchanges
@@ -931,9 +956,9 @@ apis:
     question: What individual trades executed in an options contract?
   phrasing_ops: 3
   slug: massive-com-us-options-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The us_stocks_all API from Massive (formerly Polygon.io) — 2 operation(s) for us_stocks_all.
+  description: The us_stocks_all API from Massive (formerly Polygon.io), for us_stocks_all.
   name: Massive (formerly Polygon.io) Us Stocks All API
   phrasing_intents:
   - id: get_stocks_dev_trades_ticker
@@ -944,9 +969,9 @@ apis:
     question: Which US stock exchanges, TRFs and SIPs are covered?
   phrasing_ops: 2
   slug: massive-com-us-stocks-all-api
-- baseURL: wss://socket.polygon.io
+- baseURL: https://api.massive.com
   baseurl_source: declared
-  description: The us_stocks_reference API from Massive (formerly Polygon.io) — 3 operation(s) for us_stocks_reference.
+  description: The us_stocks_reference API from Massive (formerly Polygon.io), for us_stocks_reference.
   name: Massive (formerly Polygon.io) Us Stocks Reference API
   phrasing_intents:
   - id: get_stocks_v1_dividends
@@ -960,19 +985,6 @@ apis:
     question: Which US companies have pending IPOs or direct listings?
   phrasing_ops: 3
   slug: massive-com-us-stocks-reference-api
-- baseURL: wss://socket.polygon.io
-  baseurl_source: declared
-  description: Stock splits and dividends.
-  name: Massive (formerly Polygon.io) Corporate Actions API
-  phrasing_intents:
-  - id: listStockSplits
-    intent: List stock splits
-    question: Has a company ever split its stock, and when?
-  - id: listDividends
-    intent: List stock dividends
-    question: What dividends has a company paid historically?
-  phrasing_ops: 2
-  slug: massive-com-corporate-actions-api
 arazzos:
 - description: Resolve a ticker, then list its stock splits and dividends history.
   name: Polygon Corporate Actions Review
@@ -1010,7 +1022,7 @@ arazzos:
 - description: Resolve a ticker's details, pull recent news, and read its previous close.
   name: Polygon Ticker News Context
   slug: polygon-ticker-news-context-workflow
-artifact_total: 165
+artifact_total: 172
 asyncapis:
 - description: 'Streaming WebSocket APIs from Polygon.io (now operating as Massive) for real-time and delayed US Stocks, Options, Forex, Crypto, Indices, and Futures market data. Clients connect to a market-specific '
   name: Polygon.io WebSocket APIs
@@ -1125,13 +1137,103 @@ collections:
   name: Polygon Crypto REST Aggregates Tickers API
   slug: open-polygon-tickers-api
 common:
+- group: build
+  href: https://artifacts.apis.io/massive-com/mcp/massive-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/massive-com-tool-crosswalk.yml
+- group: auth
+  href: https://artifacts.apis.io/massive-com/authentication/massive-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/massive-com-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/massive-com/plans/massive-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/massive-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/massive-com/rules/polygon-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/polygon-rules.yml
+- group: design
+  href: https://artifacts.apis.io/massive-com/rules/polygon-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/polygon-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/massive-com/rules/polygon-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/polygon-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/massive-com/rules/massive-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/massive-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/massive-com/json-ld/massive-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/massive-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/massive-com/vocabulary/massive-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/massive-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/massive-com/data-model/massive-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/massive-com-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/massive-com/lifecycle/polygon-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/polygon-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/massive-com/errors/massive-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/massive-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/massive-com/conformance/massive-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/massive-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/massive-com/llms/massive-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/massive-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/massive-com/hosts/massive-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/massive-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/massive-com/integrations/massive-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/massive-com-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/massive-com/security/massive-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/massive-com-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/massive-com/capabilities/massive-com-capability-edges.yml
+  title: Massive (formerly Polygon.io) Business Capability Map
+  type: CapabilityMap
+  url: capabilities/massive-com-capability-edges.yml
 - group: company
   title: ''
   type: Website
   url: https://massive.com
 - group: docs
   href: https://artifacts.apis.io/massive-com/openapi/_original/polygon-openapi-original.json
-  title: ''
+  title: Official Massive (Polygon.io) OpenAPI 3.0.3 — 146 operations, harvested from https://api.polygon.io/openapi
   type: OpenAPI
   url: openapi/_original/polygon-openapi-original.json
 - group: other
@@ -1141,7 +1243,7 @@ common:
   url: overlays/polygon-openapi-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/massive-com/mcp/polygon-mcp.yml
-  title: ''
+  title: Massive MCP server — remote https://mcp.massive.com (OAuth) + open-source mcp_massive (stdio)
   type: MCPServer
   url: mcp/polygon-mcp.yml
 - group: build
@@ -1230,62 +1332,62 @@ common:
   url: https://www.postman.com/kinlaneapi/polygon/overview
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-corporate-actions-workflow.yml
-  title: ''
+  title: Polygon Corporate Actions Review
   type: Arazzo
   url: arazzo/polygon-corporate-actions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-crypto-daily-comparison-workflow.yml
-  title: ''
+  title: Polygon Crypto Daily Comparison
   type: Arazzo
   url: arazzo/polygon-crypto-daily-comparison-workflow.yml
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-crypto-pair-analysis-workflow.yml
-  title: ''
+  title: Polygon Crypto Pair Analysis
   type: Arazzo
   url: arazzo/polygon-crypto-pair-analysis-workflow.yml
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-forex-pair-analysis-workflow.yml
-  title: ''
+  title: Polygon Forex Pair Analysis
   type: Arazzo
   url: arazzo/polygon-forex-pair-analysis-workflow.yml
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-grouped-market-scan-workflow.yml
-  title: ''
+  title: Polygon Grouped Market Scan
   type: Arazzo
   url: arazzo/polygon-grouped-market-scan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-index-analysis-workflow.yml
-  title: ''
+  title: Polygon Index Analysis
   type: Arazzo
   url: arazzo/polygon-index-analysis-workflow.yml
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-market-gated-stock-daily-workflow.yml
-  title: ''
+  title: Polygon Market-Gated Stock Daily Snapshot
   type: Arazzo
   url: arazzo/polygon-market-gated-stock-daily-workflow.yml
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-options-chain-scan-workflow.yml
-  title: ''
+  title: Polygon Options Chain Scan
   type: Arazzo
   url: arazzo/polygon-options-chain-scan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-options-contract-deep-dive-workflow.yml
-  title: ''
+  title: Polygon Options Contract Deep Dive
   type: Arazzo
   url: arazzo/polygon-options-contract-deep-dive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-stock-research-workflow.yml
-  title: ''
+  title: Polygon Stock Research
   type: Arazzo
   url: arazzo/polygon-stock-research-workflow.yml
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-ticker-discovery-workflow.yml
-  title: ''
+  title: Polygon Ticker Discovery and Profile
   type: Arazzo
   url: arazzo/polygon-ticker-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/massive-com/arazzo/polygon-ticker-news-context-workflow.yml
-  title: ''
+  title: Polygon Ticker News Context
   type: Arazzo
   url: arazzo/polygon-ticker-news-context-workflow.yml
 - group: start
@@ -1398,6 +1500,16 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/polygon-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/massive-com/privacy/massive-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/massive-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/massive-com/eligibility/massive-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/massive-com-eligibility.yml
 created: '2026-05-28'
 description: Polygon (Polygon.io, rebranded as Massive in early 2026) provides real-time and historical market data APIs across US stocks, options, indices, forex, cryptocurrencies, and futures. Coverage is delivered through REST endpoints and WebSocket streams under a single api.polygon.io surface plus an S3 flat files product, with tiered subscription plans for retail developers and Business contracts for redistribution and exchange-licensed data.
 examples:
@@ -1446,6 +1558,12 @@ integrations:
 - description: WebSocket feeds bridge into Kafka, Redpanda, and Kinesis for downstream processing.
   name: Kafka and streaming platforms
 json_schemas:
+- name: DividendsResponse
+  property_count: 4
+  slug: massive-com-dividends-response
+- name: StockSplitsResponse
+  property_count: 4
+  slug: massive-com-stock-splits-response
 - name: Polygon Aggregate Bar
   property_count: 9
   slug: polygon-aggregate-bar
@@ -1472,6 +1590,10 @@ json_structures:
   property_count: 12
   slug: polygon-ticker-structure
 jsonld:
+- class_count: 78
+  name: Massive Com Context
+  property_count: 256
+  slug: massive-com-context
 - class_count: 10
   name: Polygon Context
   property_count: 40
@@ -1485,26 +1607,41 @@ modified: '2026-09-16'
 name: Massive (formerly Polygon.io)
 nav: Providers
 network: true
-overview: 'Massive (formerly Polygon.io) publishes 70 API contracts indexed on the [APIs.io](https://apis.io/) network, including Polygon WebSocket API, Polygon.io Stocks API, Polygon.io Options API, and 67 more. Tagged areas include Finance, Fintech, Market Data, Stocks, and Options.
+overview: 'Massive (formerly Polygon.io) publishes 72 API contracts, indexed on the [APIs.io](https://apis.io/) network as 70 APIs, including Polygon WebSocket API, Polygon.io Stocks API, Polygon.io Options API, and 67 more. Tagged areas include Finance, Fintech, Market Data, Stocks, and Options.
 
 
-  The Massive (formerly Polygon.io) catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Massive (formerly Polygon.io) catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Massive (formerly Polygon.io)''s developer surface includes changelog, authentication, developer portal, documentation, API reference, getting-started guide, signup flow, and 52 more developer resources.'
+  Massive (formerly Polygon.io)''s developer surface includes authentication, changelog, developer portal, documentation, API reference, getting-started guide, signup flow, and 72 more developer resources.'
 plans:
-- name: Massive Com Price Estimates
+- name: Massive (formerly Polygon.io) Plans Pricing
+  plan_count: 7
+  slug: massive-com-plans-pricing
+- name: Massive (formerly Polygon.io) Price Estimates
   plan_count: 0
   slug: massive-com-price-estimates
 - name: Polygon Plans Pricing
   plan_count: 7
   slug: polygon-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 6
   name: Polygon Rate Limits
   slug: polygon-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Massive (formerly Polygon.io) API Rules
+  rule_count: 58
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 2
+    warn: 15
+  slug: massive-com-rules
 - authorship: generated
   effective_rule_count: 32
   extends:
@@ -1546,29 +1683,40 @@ scopes:
   slug: polygon-scopes
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
-  band: strong
-  composite: 58.7
+  band: exemplar
+  composite: 69.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 20.6
+      score: 33.9
+      weight: 0.15
+    base: 67.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.35
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 75.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 40.0
+    artifact_dirs: 49
+    catalog_earned: 83.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 46.1
-    contract_governance: 31.8
-    contract_quality: 77.6
-    developer_ergonomics: 56.1
-    discoverability: 80.0
-    operational_transparency: 34.2
+    access_clarity: 74.5
+    contract_governance: 22.0
+    contract_quality: 79.8
+    developer_ergonomics: 78.0
+    discoverability: 90.0
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.9
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1577,17 +1725,17 @@ score:
       derived: 0
       marker_coverage: 98.4
       total: 63
-    mcp: first-party
+    mcp: derived
     skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -1595,21 +1743,32 @@ score:
 screenshot: https://apis.io/screenshots/massive-com/polygon-2026-06-20T191902.png
 security:
 - kind: authentication
+  name: Massive (formerly Polygon.io) Authentication
+  slug: massive-com-authentication
+  summary_line: 1 scheme
+- kind: authentication
   name: Polygon Authentication
   slug: polygon-authentication
   summary_line: apiKey/http · 2 schemes
+- kind: domain-security
+  name: Massive (formerly Polygon.io) Domain Security
+  slug: massive-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: domain-security
   name: Polygon Domain Security
   slug: polygon-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Market-aware daily scan with Massive (Polygon.io)
+- name: market-aware-daily-scan-with-massive-polygon-io
   slug: polygon-market-status-scan
-- name: Analyze an options chain with Massive (Polygon.io)
+  url: https://artifacts.apis.io/massive-com/skills/polygon-market-status-scan.md
+- name: analyze-an-options-chain-with-massive-polygon-io
   slug: polygon-options-chain-analysis
-- name: Research a stock with Massive (Polygon.io)
+  url: https://artifacts.apis.io/massive-com/skills/polygon-options-chain-analysis.md
+- name: research-a-stock-with-massive-polygon-io
   slug: polygon-stock-research
+  url: https://artifacts.apis.io/massive-com/skills/polygon-stock-research.md
 slug: massive-com
 solutions:
 - description: Tiered plans for consumer-facing investing apps and personal-finance tools.

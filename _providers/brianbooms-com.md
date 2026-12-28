@@ -16,32 +16,44 @@ agent_readiness:
     agent_card: conformant
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: full
     protected_resource_metadata: documented
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Brianbooms Com Agentic Access
+  name: Brian Booms Agentic Access
   operation_count: 114
   slug: brianbooms-com-agentic-access
   summary_line: 114 operations · 18 acting
@@ -49,6 +61,7 @@ api_count: 2
 apis:
 - baseURL: https://pay.brianbooms.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ascendency API from Brian Booms — 2 operation(s) for ascendency.
   name: Brian Booms Ascendency API
   slug: brianbooms-com-ascendency-api
@@ -64,6 +77,7 @@ apis:
   slug: brianbooms-com-buy-api
 - baseURL: https://pay.brianbooms.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Catalog API from Brian Booms — 1 operation(s) for catalog.
   name: Brian Booms Catalog API
   slug: brianbooms-com-catalog-api
@@ -79,6 +93,7 @@ apis:
   slug: brianbooms-com-data-api
 - baseURL: https://pay.brianbooms.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Brian Booms — 1 operation(s) for health.
   name: Brian Booms Health API
   slug: brianbooms-com-health-api
@@ -99,6 +114,7 @@ apis:
   slug: brianbooms-com-lyrics-api
 - baseURL: https://pay.brianbooms.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Merch Kit API from Brian Booms — 1 operation(s) for merch kit.
   name: Brian Booms Merch Kit API
   slug: brianbooms-com-merch-kit-api
@@ -109,11 +125,13 @@ apis:
   slug: brianbooms-com-playlist-api
 - baseURL: https://pay.brianbooms.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Press Kit API from Brian Booms — 1 operation(s) for press kit.
   name: Brian Booms Press Kit API
   slug: brianbooms-com-press-kit-api
 - baseURL: https://pay.brianbooms.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Rail API from Brian Booms — 1 operation(s) for rail.
   name: Brian Booms Rail API
   slug: brianbooms-com-rail-api
@@ -144,6 +162,11 @@ apis:
   slug: brianbooms-com-tools-api
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/brianbooms-com/capabilities/brianbooms-com-capability-edges.yml
+  title: Brian Booms Business Capability Map
+  type: CapabilityMap
+  url: capabilities/brianbooms-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/brianbooms-com/agentic-access/brianbooms-com-agentic-access.yml
   title: ''
@@ -249,6 +272,31 @@ common:
   title: ''
   type: Blog
   url: https://brianbooms.com/blog/
+- group: commercial
+  href: https://artifacts.apis.io/brianbooms-com/terms/brianbooms-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brianbooms-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brianbooms-com/privacy/brianbooms-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brianbooms-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brianbooms-com/eligibility/brianbooms-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brianbooms-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brianbooms-com/ai-preferences/brianbooms-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brianbooms-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brianbooms-com/data-license/brianbooms-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brianbooms-com-data-license.yml
 created: '2026-11-03'
 description: Brian Booms creates ambient music for sleep, meditation, focus and calm, offering a 24/7 ambient radio station, free sleep‑music downloads, and digital products. The site also provides x402 pay‑per‑call data endpoints for AI agents and follows the Steward trust standard, positioning the brand as an AI‑assisted artist and content creator.
 image: https://here.now/og/orchid-shrine-b493.jpg
@@ -257,14 +305,14 @@ modified: '2026-11-03'
 name: Brian Booms
 nav: Providers
 network: true
-overview: 'Brian Booms publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ascendency API, Btc API, Buy API, and 16 more. Tagged areas include Music, Ambient, Sleep, Meditation, and Artificial Intelligence.
+overview: 'Brian Booms publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Ascendency API, Btc API, Buy API, and 16 more. Tagged areas include Music, Ambient, Sleep, Meditation, and Artificial Intelligence.
 
 
   The Brian Booms catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Brian Booms'' developer surface includes authentication, documentation, getting-started guide, API reference, engineering blog, and 18 more developer resources.'
-random_paper: 16
+  Brian Booms'' developer surface includes authentication, documentation, getting-started guide, API reference, engineering blog, and 24 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -279,22 +327,47 @@ rules:
     warn: 5
   slug: brianbooms-com-rules
 score:
-  band: thin
-  composite: 31.3
+  band: developing
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 15.1
+      score: 28.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.16
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 46.7
-    developer_ergonomics: 27.4
-    discoverability: 67.0
-    operational_transparency: 13.2
+    contract_quality: 52.8
+    developer_ergonomics: 41.9
+    discoverability: 85.7
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,24 +382,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Brianbooms Com Authentication
+  name: Brian Booms Authentication
   slug: brianbooms-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Brianbooms Com Domain Security
+  name: Brian Booms Domain Security
   slug: brianbooms-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Brianbooms Com Vulnerability Disclosure
+  name: Brian Booms Vulnerability Disclosure
   slug: brianbooms-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: brianbooms-com

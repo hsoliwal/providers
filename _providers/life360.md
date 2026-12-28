@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,8 +68,13 @@ apis:
   description: Life360's public, unauthenticated product-catalog API ("Life360 WEB API" v0.1), advertised by the agent-facing manifest at https://www.life360.com/.well-known/ai-plugin.json — 4 GET operations under /
   name: Life360 Product API
   slug: life360-product-api
-artifact_total: 12
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/life360/capabilities/life360-capability-edges.yml
+  title: Life360 Business Capability Map
+  type: CapabilityMap
+  url: capabilities/life360-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/life360/skills/_index.yml
   title: ''
@@ -210,9 +227,45 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/life360
+- group: commercial
+  href: https://artifacts.apis.io/life360/terms/life360-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/life360-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/life360/privacy/life360-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/life360-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/life360/eligibility/life360-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/life360-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/life360/data-license/life360-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/life360-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://life360.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.life360.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Life360 is a family safety platform built around a location-sharing mobile app for iOS and Android, offering real-time member location, Place Alerts, location history, driving safety scores and trip history, crash detection, SOS alerts and emergency dispatch, plus digital safety features such as identity theft protection and dark web monitoring. Its hardware line, following the acquisitions of Tile and Jiobit, spans Tile Mate, Pro, Slim and Sticker Bluetooth item trackers and a cellular GPS pet tracker, sold direct and through Amazon, Best Buy, Target and Walmart. The service is sold as Free, Silver, Gold and Platinum membership tiers. Life360 publishes no developer portal, no SDKs and no partner/location API — its only machine-readable surface is an agent-facing one (llms.txt, an ai-plugin manifest whose advertised OpenAPI (a 4-operation product-catalog spec at www.life360.com/openapi-spec.json) resolves, and Content-Signal directives in robots.txt). This profile is maintained
   in the API Evangelist network for company discovery and monitoring.
+finops:
+- has_sources: true
+  method: derived
+  name: Life360 Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: life360-finops
+  template: false
 image: https://www.life360.com/svgs/life360-logo-dark.svg
 json_schemas:
 - name: Product
@@ -228,18 +281,18 @@ modified: '2026-10-20'
 name: Life360
 nav: Providers
 network: true
-overview: 'Life360 publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Product API. Tagged areas include Company, Consumer, Family Safety, Location, and GPS Tracking.
+overview: 'Life360 publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Product API. Tagged areas include Company, Consumer, Family Safety, Location, and GPS Tracking.
 
 
   The Life360 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Life360''s developer surface includes support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Life360''s developer surface includes support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Life360 Plans Pricing
   plan_count: 4
   slug: life360-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Life360 Rate Limits
@@ -259,23 +312,34 @@ rules:
   slug: life360-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 15.1
+      score: 27.6
+      weight: 0.15
+    base: 46.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.77
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 70.4
+    artifact_dirs: 40
+    catalog_earned: 73.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 44.6
+    catalog_gap: 41.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 80.9
     contract_governance: 33.3
-    contract_quality: 51.6
-    developer_ergonomics: 8.9
-    discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 45.0
+    contract_quality: 56.8
+    developer_ergonomics: 8.7
+    discoverability: 76.8
+    operational_transparency: 23.8
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -291,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -317,8 +381,10 @@ skill_count: 2
 skills:
 - name: life360-explore-product-variants
   slug: life360-explore-product-variants
+  url: https://artifacts.apis.io/life360/skills/life360-explore-product-variants.md
 - name: life360-find-and-check-a-product
   slug: life360-find-and-check-a-product
+  url: https://artifacts.apis.io/life360/skills/life360-find-and-check-a-product.md
 slug: life360
 tags:
 - Company

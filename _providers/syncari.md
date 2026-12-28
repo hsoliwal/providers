@@ -25,26 +25,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.0
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: REST API for embedding and automating Syncari. Covers instance provisioning, synapse create/test/activate, entity and field pipeline authoring, validation and publishing, Quick Start install, schema (
@@ -53,7 +65,7 @@ apis:
 - description: Hosted remote MCP server that connects Claude (web and desktop) and ChatGPT to a customer's unified Syncari data. Documented capabilities include listing the datasets in an instance, running analytica
   name: Syncari MCP Server
   slug: syncari-mcp-server
-artifact_total: 11
+artifact_total: 10
 asyncapis:
 - description: ''
   name: Syncari Notifications Webhooks
@@ -213,6 +225,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/syncari-notifications-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/syncari/terms/syncari-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/syncari-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/syncari/privacy/syncari-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/syncari-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/syncari/compliance/syncari-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/syncari-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/syncari/eligibility/syncari-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/syncari-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/syncari/data-license/syncari-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/syncari-data-license.yml
 created: '2026-08-29'
 description: 'Syncari is an agentic master data management (MDM) and data unification platform that syncs, cleans, governs and activates business data across CRM, marketing, finance, support and warehouse systems from a single unified data model. Its multidirectional stateful sync engine connects 50+ prebuilt "Synapse" connectors plus a Python custom connector SDK, and orchestrates data through no-code entity and field pipelines, schema studio, merge/dedupe, reference datasets and insights. Syncari exposes two public developer surfaces: the Syncari Embed REST API (https://api.syncari.com/api/v1) for programmatically provisioning instances, synapses, pipelines, entities, datasets, users and roles inside an embedding product, and a hosted remote MCP server at https://mcp.syncari.com/mcp that lets Claude and ChatGPT query a customer''s unified data and trigger Syncari actions over OAuth.'
 finops:
@@ -233,32 +270,38 @@ modified: '2026-10-06'
 name: Syncari
 nav: Providers
 network: true
-overview: 'Syncari is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Master Data Management, data-unification, Data Integration, and iPaaS.
+overview: 'Syncari is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Master Data Management, Data Unification, Data Integration, and iPaaS.
 
 
   The Syncari catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Syncari''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Syncari''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Syncari Plans Pricing
   plan_count: 1
   slug: syncari-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Syncari Rate Limits
   slug: syncari-rate-limits
-scopes:
-- name: Syncari Scopes
-  scope_count: 0
-  slug: syncari-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 58.2
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    base: 53.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.65
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 53.0
     catalog_earned_first_party: 16.0
     catalog_gap: 62.0
@@ -266,13 +309,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 75.0
-    operational_transparency: 60.5
-  previous_composite: 58.2
+    operational_transparency: 54.8
+  previous_composite: 56.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -281,9 +324,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -307,7 +350,7 @@ slug: syncari
 tags:
 - Company
 - Master Data Management
-- data-unification
+- Data Unification
 - Data Integration
 - iPaaS
 - Data Quality

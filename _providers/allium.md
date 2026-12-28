@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.5
-  scored_at: '2026-11-06'
+  score: 42.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -53,16 +65,46 @@ apis:
   baseurl_source: declared
   description: The Explorer API from Allium — 6 operation(s) for explorer.
   name: Allium Explorer API
+  phrasing_intents:
+  - id: execute_query_api_v1_explorer_queries__query_id__run_post
+    intent: Run an explorer query
+    question: Can I execute a saved query through the explorer?
+  - id: execute_query_async_api_v1_explorer_queries__query_id__run_async_post
+    intent: Run a saved query in the background
+    question: Can I kick off a long-running query and check back later?
+  - id: get_latest_query_run_handler_api_v1_explorer_query_runs_get
+    intent: Get the latest query run for a query
+    question: What was the most recent run of a saved query?
+  - id: get_query_run_status_api_v1_explorer_query_runs__run_id__status_get
+    intent: Check the status of a query run
+    question: Has my query run finished yet?
+  - id: get_query_run_results_api_v1_explorer_query_runs__run_id__results_get
+    intent: Get the results of a query run
+    question: What did my query return when it ran?
+  - id: cancel_query_run_api_v1_explorer_query_runs__run_id__cancel_post
+    intent: Cancel a running query run
+    question: How do I stop a query that is still running?
+  phrasing_ops: 6
   slug: allium-explorer-api
 - baseURL: https://api.allium.so
   baseurl_source: declared
   description: The ping API from Allium — 1 operation(s) for ping.
   name: Allium Ping API
+  phrasing_intents:
+  - id: ping_ping_get
+    intent: Ping the Allium service
+    question: Is the Allium service up and responding?
+  phrasing_ops: 1
   slug: allium-ping-api
 - baseURL: https://api.allium.so
   baseurl_source: declared
   description: The Polygon API from Allium — 1 operation(s) for polygon.
   name: Allium Polygon API
+  phrasing_intents:
+  - id: get_polygon_nfts_api_v1_polygon_nfts__get
+    intent: List Polygon NFTs minted in a time range
+    question: Which Polygon NFTs were minted between two timestamps?
+  phrasing_ops: 1
   slug: allium-polygon-api
 artifact_total: 16
 asyncapis:
@@ -82,7 +124,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/allium/capabilities/allium-capability-edges.yml
-  title: ''
+  title: Allium Business Capability Map
   type: CapabilityMap
   url: capabilities/allium-capability-edges.yml
 - group: commercial
@@ -235,6 +277,36 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/allium-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/allium/terms/allium-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allium-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allium/privacy/allium-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allium-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allium/compliance/allium-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/allium-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/allium/eligibility/allium-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allium-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/allium/ai-preferences/allium-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/allium-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/allium/data-license/allium-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allium-data-license.yml
 created: '2026-07-17'
 description: 'Allium is an enterprise blockchain data platform that transforms raw on-chain data from 150+ blockchains into verified, decision-grade intelligence for institutional finance. It indexes and decodes activity across 10,000+ protocols and exposes it through Realtime REST APIs (sub-second wallet balances, holdings, PnL, DeFi positions, NFTs, DEX trades and Hyperliquid data), Datastreams (Kafka/Pub-Sub/SNS/websocket event feeds), Beam custom pipelines, the Explorer/Datashares historical layer, and Allium Terminal for research. It also ships an AI layer: a hosted MCP server, packaged Agent Skills, and x402 machine-payment endpoints. Customers include Visa, Grayscale, Phantom, MetaMask, MoonPay and the Federal Reserve. Backed by Amplify Partners, Kleiner Perkins and Theory Ventures.'
 finops:
@@ -255,18 +327,18 @@ modified: '2026-10-06'
 name: Allium
 nav: Providers
 network: true
-overview: 'Allium publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Explorer API, Ping API, and Polygon API. Tagged areas include Company, Data Analytics, Blockchain, Cryptocurrency, and Web3.
+overview: 'Allium publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Explorer API, Ping API, and Polygon API. Tagged areas include Company, Data Analytics, Blockchain, Cryptocurrency, and Web3.
 
 
   The Allium catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Allium''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, support, pricing, and 27 more developer resources.'
+  Allium''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, support, pricing, and 33 more developer resources.'
 plans:
 - name: Allium Plans Pricing
   plan_count: 8
   slug: allium-plans-pricing
-random_paper: 20
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -282,9 +354,26 @@ rules:
   slug: allium-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 61.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.43
+      facet: regulatory
+      mean: 19.5
+      score: 22.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.17
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -294,11 +383,11 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 51.5
-    developer_ergonomics: 64.3
+    contract_quality: 51.7
+    developer_ergonomics: 62.8
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 62.6
+    operational_transparency: 35.7
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -314,9 +403,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -339,6 +428,7 @@ skill_count: 1
 skills:
 - name: Run an Allium Explorer query and fetch results
   slug: allium-run-explorer-query
+  url: https://artifacts.apis.io/allium/skills/allium-run-explorer-query.md
 slug: allium
 tags:
 - Company

@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Terminal Shop Agentic Access
+  name: Terminal Agentic Access
   operation_count: 37
   slug: terminal-shop-agentic-access
   summary_line: 37 operations · 20 acting
@@ -83,6 +95,7 @@ apis:
   slug: terminal-shop-order-api
 - baseURL: https://api.terminal.shop
   baseurl_source: declared
+  conformant_ops: 2
   description: The Product API from Terminal — 2 operation(s) for product.
   name: Terminal Product API
   slug: terminal-shop-product-api
@@ -147,7 +160,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/terminal-shop/capabilities/terminal-shop-capability-edges.yml
-  title: ''
+  title: Terminal Business Capability Map
   type: CapabilityMap
   url: capabilities/terminal-shop-capability-edges.yml
 - group: agent
@@ -201,7 +214,7 @@ description: Terminal is a developer-focused coffee company with an API-first, S
 finops:
 - has_sources: true
   method: generated
-  name: Terminal Shop Finops
+  name: Terminal Finops
   primary_unit: ''
   service_category: E-Commerce and Retail
   slug: terminal-shop-finops
@@ -212,7 +225,7 @@ modified: '2026-06-20'
 name: Terminal
 nav: Providers
 network: true
-overview: 'Terminal publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, App API, Card API, and 8 more. Tagged areas include Coffee, E-Commerce, Developers, SSH, and Ordering.
+overview: 'Terminal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Address API, App API, Card API, and 8 more. Tagged areas include Coffee, E-Commerce, Developers, SSH, and Ordering.
 
 
   The Terminal catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -220,13 +233,13 @@ overview: 'Terminal publishes 11 API contracts indexed on the [APIs.io](https://
 
   Terminal''s developer surface includes authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Terminal Shop Plans Pricing
+- name: Terminal Plans Pricing
   plan_count: 3
   slug: terminal-shop-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 2
-  name: Terminal Shop Rate Limits
+  name: Terminal Rate Limits
   slug: terminal-shop-rate-limits
 rules:
 - authorship: generated
@@ -243,9 +256,26 @@ rules:
   slug: terminal-shop-rules
 score:
   band: thin
-  composite: 30.2
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 30.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.45
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -253,13 +283,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 49.4
-    developer_ergonomics: 29.8
+    contract_quality: 53.8
+    developer_ergonomics: 29.1
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 30.2
+    operational_transparency: 9.5
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     contracts:
@@ -272,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -282,11 +312,11 @@ score:
 screenshot: https://apis.io/screenshots/terminal-shop/terminal-shop-2026-06-20T195128.png
 security:
 - kind: authentication
-  name: Terminal Shop Authentication
+  name: Terminal Authentication
   slug: terminal-shop-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Terminal Shop Domain Security
+  name: Terminal Domain Security
   slug: terminal-shop-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: terminal-shop

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: API reference for DoneThat platform
@@ -48,7 +60,7 @@ apis:
   description: 'DoneThat API as documented publicly: 19 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
   name: DoneThat API
   slug: donethat-ai-api
-artifact_total: 12
+artifact_total: 13
 common:
 - group: commercial
   href: https://artifacts.apis.io/donethat-ai/plans/donethat-ai-plans-pricing.yml
@@ -185,6 +197,14 @@ coverage:
   state: unreadable
 created: '2026-11-05'
 description: DoneThat provides automatic AI-powered time tracking for remote workers, capturing activity privately without timers or meetings. The platform offers AI summaries, coaching, and integrates with tools like Slack, helping teams stay focused, visible, and trusted while respecting privacy.
+finops:
+- has_sources: true
+  method: derived
+  name: DoneThat Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: donethat-ai-finops
+  template: false
 image: https://donethat.ai/og/pages/home.png
 json_schemas:
 - name: GetProjectsIdResponse
@@ -217,7 +237,7 @@ overview: 'DoneThat is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
   DoneThat''s developer surface includes support, pricing, engineering blog, API reference, getting-started guide, and 22 more developer resources.'
 plans:
-- name: Donethat Ai Plans Pricing
+- name: DoneThat Plans Pricing
   plan_count: 6
   slug: donethat-ai-plans-pricing
 random_paper: 22
@@ -236,21 +256,40 @@ rules:
   slug: donethat-ai-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.02
+      facet: regulatory
+      mean: 15.1
+      score: 35.2
+      weight: 0.15
+    base: 40.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.1
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 69.8
+    artifact_dirs: 24
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 25.2
-    developer_ergonomics: 35.7
-    discoverability: 57.1
-    operational_transparency: 10.5
+    contract_quality: 28.0
+    developer_ergonomics: 30.2
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.1
   provenance:
     conformance: first-party
     contracts:
@@ -268,24 +307,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Donethat Ai Domain Security
+  name: DoneThat Domain Security
   slug: donethat-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Donethat Ai Vulnerability Disclosure
+  name: DoneThat Vulnerability Disclosure
   slug: donethat-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Donethat Ai Trust Center
+  name: DoneThat Trust Center
   slug: donethat-ai-trust-center
   summary_line: SOC 2, GDPR
 slug: donethat-ai

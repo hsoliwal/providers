@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Client-side browser API exposed by the Digioh widget runtime once the Digioh JavaScript tag is installed on a site. Documented calls include DIGIOH_API.LIGHTBOX.loadLightbox(guid) to manually trigger '
@@ -117,13 +129,17 @@ common:
   title: ''
   type: Compliance
   url: https://help.digioh.com/knowledgebase/security-and-compliance/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.digioh.com/integrations
 - group: operate
   title: ''
   type: ChangeLog
   url: https://www.digioh.com/blog-categories/product-updates
 - group: operate
   href: https://artifacts.apis.io/digioh/changelog/digioh-changelog.yml
-  title: ''
+  title: Digioh product updates (captured)
   type: ChangeLog
   url: changelog/digioh-changelog.yml
 - group: build
@@ -186,6 +202,26 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/digioh-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/digioh/terms/digioh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/digioh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/digioh/privacy/digioh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digioh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/digioh/compliance/digioh-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/digioh-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/digioh/eligibility/digioh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/digioh-eligibility.yml
 created: '2026-08-12'
 description: Digioh is a US-based onsite personalization and zero-party data platform for ecommerce brands. It ships product recommendation quizzes, pop-ups, banners, sidebars, inline embeds, landing pages, email/SMS preference centers and post-purchase surveys as a JavaScript widget layer installed on a merchant's storefront, plus Digioh Passport for cross-session visitor identification and Digioh Pipelines for routing form submissions into ESP/CRM destinations such as Klaviyo, Iterable, Braze, Attentive, Ometria, HubSpot and Salesforce. Its developer surface is client-side rather than server-side - a documented browser JavaScript API (DIGIOH_API.LIGHTBOX), an outbound "API Form POST" webhook integration that posts submission JSON to a customer-controlled endpoint, iOS and Android embed SDKs, and a WordPress plugin and Shopify app. Digioh publishes no public inbound REST API, no OpenAPI definition and no developer portal.
 finops:
@@ -208,7 +244,7 @@ overview: 'Digioh is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Digioh catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Digioh''s developer surface includes documentation, getting-started guide, API reference, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  Digioh''s developer surface includes documentation, getting-started guide, API reference, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
 - name: Digioh Plans Pricing
   plan_count: 1
@@ -216,16 +252,27 @@ plans:
 - name: Digioh Price Estimates
   plan_count: 0
   slug: digioh-price-estimates
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Digioh Rate Limits
   slug: digioh-rate-limits
 score:
   band: strong
-  composite: 55.6
+  composite: 54.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    base: 52.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.37
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -233,13 +280,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 60.5
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 55.6
+    operational_transparency: 40.5
+  previous_composite: 54.4
   provenance:
     conformance: first-party
   regulatory:
@@ -253,9 +300,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

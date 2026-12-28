@@ -22,34 +22,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.1
-  scored_at: '2026-11-06'
+  score: 57.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Rudderstack Agentic Access
+  name: RudderStack Agentic Access
   operation_count: 12
   slug: rudderstack-agentic-access
   summary_line: 12 operations · 12 acting
@@ -140,7 +152,7 @@ apis:
     question: Where do internal batch requests go, separate from the public batch call?
   phrasing_ops: 5
   slug: rudderstack-internal-api-api
-artifact_total: 54
+artifact_total: 53
 asyncapis:
 - description: AsyncAPI 2.6 specification describing RudderStack's event-streaming surfaces over HTTP. RudderStack ingests customer events server-side via the HTTP Tracking API (identify, track, page, screen, group,
   name: RudderStack Event Streaming API
@@ -164,7 +176,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/rudderstack/capabilities/rudderstack-capability-edges.yml
-  title: ''
+  title: RudderStack Business Capability Map
   type: CapabilityMap
   url: capabilities/rudderstack-capability-edges.yml
 - group: build
@@ -309,6 +321,10 @@ common:
   title: ''
   type: FinOps
   url: finops/rudderstack-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.rudderstack.com/partners/
 - group: operate
   href: https://artifacts.apis.io/rudderstack/changelog/rudderstack-changelog.yml
   title: ''
@@ -450,12 +466,42 @@ common:
   title: ''
   type: MCPDocs
   url: https://www.rudderstack.com/docs/ai-features/rudderstack-mcp/
+- group: commercial
+  href: https://artifacts.apis.io/rudderstack/terms/rudderstack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rudderstack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rudderstack/privacy/rudderstack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rudderstack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rudderstack/compliance/rudderstack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rudderstack-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rudderstack/eligibility/rudderstack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rudderstack-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rudderstack/ai-preferences/rudderstack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rudderstack-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rudderstack/data-license/rudderstack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rudderstack-data-license.yml
 created: '2026-05-08'
 description: RudderStack is a warehouse-native customer data platform (CDP) for developers, with open-source data plane SDKs (rudder-server) and a managed control plane. The platform exposes an HTTP Tracking (Event Stream) API for ingest, a Config Backend API for managing sources/destinations/connections, a Transformations API for in-flight event transforms, a Tracking Plan API for schema governance, a Profiles API for identity resolution and audiences, and a Reverse ETL API for warehouse-to-SaaS sync.
 finops:
 - has_sources: true
   method: derived
-  name: Rudderstack Finops
+  name: RudderStack Finops
   primary_unit: events
   service_category: ''
   slug: rudderstack-finops
@@ -470,24 +516,24 @@ modified: '2026-09-16'
 name: RudderStack
 nav: Providers
 network: true
-overview: 'RudderStack publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhook Source API, HTTP API, Internal API, and 10 more. Tagged areas include Customer Data Platform, CDP, Data Pipeline, Open Source, and Event Streaming.
+overview: 'RudderStack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Webhook Source API, HTTP API, Internal API, and 10 more. Tagged areas include Customer Data Platform, CDP, Data Pipeline, Open Source, and Event Streaming.
 
 
   The RudderStack catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  RudderStack''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 58 more developer resources.'
+  RudderStack''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 65 more developer resources.'
 plans:
-- name: Rudderstack Plans Pricing
+- name: RudderStack Plans Pricing
   plan_count: 3
   slug: rudderstack-plans-pricing
-- name: Rudderstack Price Estimates
+- name: RudderStack Price Estimates
   plan_count: 0
   slug: rudderstack-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Rudderstack Rate Limits
+  name: RudderStack Rate Limits
   slug: rudderstack-rate-limits
 rules:
 - authorship: generated
@@ -502,16 +548,28 @@ rules:
     info: 1
     warn: 6
   slug: rudderstack-asyncapi-spectral-rules
-scopes:
-- name: Rudderstack Scopes
-  scope_count: 0
-  slug: rudderstack-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 78.5
+  composite: 77.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.7
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 63.5
     catalog_earned_first_party: 24.0
     catalog_gap: 51.5
@@ -519,13 +577,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 58.5
     developer_ergonomics: 100.0
     discoverability: 66.7
-    operational_transparency: 84.2
-  previous_composite: 78.5
+    operational_transparency: 78.6
+  previous_composite: 77.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -547,9 +605,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -557,69 +615,92 @@ score:
 screenshot: https://apis.io/screenshots/rudderstack/rudderstack-2026-06-20T193249.png
 security:
 - kind: authentication
-  name: Rudderstack Authentication
+  name: RudderStack Authentication
   slug: rudderstack-authentication
   summary_line: http/oauth2 · 5 schemes
 - kind: domain-security
-  name: Rudderstack Domain Security
+  name: RudderStack Domain Security
   slug: rudderstack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Rudderstack Vulnerability Disclosure
+  name: RudderStack Vulnerability Disclosure
   slug: rudderstack-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Rudderstack Trust Center
+  name: RudderStack Trust Center
   slug: rudderstack-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 skill_count: 23
 skills:
 - name: rudder-cli-setup
   slug: rudderstack-rudder-cli-setup
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-cli-setup.md
 - name: rudder-cli-workflow
   slug: rudderstack-rudder-cli-workflow
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-cli-workflow.md
 - name: rudder-code-first-instrumentation
   slug: rudderstack-rudder-code-first-instrumentation
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-code-first-instrumentation.md
 - name: rudder-data-catalog
   slug: rudderstack-rudder-data-catalog
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-data-catalog.md
 - name: rudder-data-graphs
   slug: rudderstack-rudder-data-graphs
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-data-graphs.md
 - name: rudder-design-first-instrumentation
   slug: rudderstack-rudder-design-first-instrumentation
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-design-first-instrumentation.md
 - name: rudder-destination-debugging
   slug: rudderstack-rudder-destination-debugging
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-destination-debugging.md
 - name: rudder-environment-check
   slug: rudderstack-rudder-environment-check
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-environment-check.md
 - name: rudder-import-and-evolve
   slug: rudderstack-rudder-import-and-evolve
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-import-and-evolve.md
 - name: rudder-instrumentation-debugging
   slug: rudderstack-rudder-instrumentation-debugging
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-instrumentation-debugging.md
 - name: rudder-instrumentation-planning
   slug: rudderstack-rudder-instrumentation-planning
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-instrumentation-planning.md
 - name: rudder-mcp-setup
   slug: rudderstack-rudder-mcp-setup
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-mcp-setup.md
 - name: rudder-mcp-workflow
   slug: rudderstack-rudder-mcp-workflow
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-mcp-workflow.md
 - name: rudder-profiles-debug
   slug: rudderstack-rudder-profiles-debug
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-profiles-debug.md
 - name: rudder-profiles-project
   slug: rudderstack-rudder-profiles-project
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-profiles-project.md
 - name: rudder-profiles-setup
   slug: rudderstack-rudder-profiles-setup
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-profiles-setup.md
 - name: rudder-profiles-understand
   slug: rudderstack-rudder-profiles-understand
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-profiles-understand.md
 - name: rudder-profiles-update
   slug: rudderstack-rudder-profiles-update
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-profiles-update.md
 - name: rudder-terraform-setup
   slug: rudderstack-rudder-terraform-setup
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-terraform-setup.md
 - name: rudder-terraform-workflow
   slug: rudderstack-rudder-terraform-workflow
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-terraform-workflow.md
 - name: rudder-tracking-plans
   slug: rudderstack-rudder-tracking-plans
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-tracking-plans.md
 - name: rudder-transformations
   slug: rudderstack-rudder-transformations
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-transformations.md
 - name: rudder-typer-workflow
   slug: rudderstack-rudder-typer-workflow
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-typer-workflow.md
 slug: rudderstack
 tags:
 - Customer Data Platform

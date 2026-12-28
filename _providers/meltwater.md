@@ -18,30 +18,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.1
-  scored_at: '2026-11-06'
+  score: 59.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -402,7 +414,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/meltwater/capabilities/meltwater-capability-edges.yml
-  title: ''
+  title: Meltwater Business Capability Map
   type: CapabilityMap
   url: capabilities/meltwater-capability-edges.yml
 - group: other
@@ -629,8 +641,22 @@ common:
   url: https://developer.meltwater.com/tools/overview
 - group: build
   title: ''
+  type: Integrations
+  url: https://developer.meltwater.com/guides/integrations/overview
+- group: build
+  title: ''
   type: GitHubOrganization
   url: https://github.com/meltwater
+- group: other
+  href: https://artifacts.apis.io/meltwater/privacy/meltwater-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/meltwater-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/meltwater/compliance/meltwater-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/meltwater-compliance.yml
 created: '2026-06-13'
 description: Meltwater is a media intelligence platform providing REST APIs for media monitoring, social listening, journalist outreach, PR analytics, and brand reputation management. The API enables programmatic access to billions of editorial, blog, and social media conversations across news sources and social networks, with capabilities for searching, exporting, streaming, and analyzing mentions, as well as fetching owned social account analytics.
 examples:
@@ -664,13 +690,13 @@ modified: '2026-09-16'
 name: Meltwater
 nav: Providers
 network: true
-overview: 'Meltwater publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Management API, Bring Your Own Content (BYOC) API, Explore+ Analytics API, and 13 more. Tagged areas include Media Monitoring, Social Listening, PR Analytics, Brand Intelligence, and News API.
+overview: 'Meltwater publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account Management API, Bring Your Own Content (BYOC) API, Explore+ Analytics API, and 13 more. Tagged areas include Media Monitoring, Social Listening, PR Analytics, Brand Intelligence, and News API.
 
 
   The Meltwater catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Meltwater''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, sandbox, code examples, and 43 more developer resources.'
+  Meltwater''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, sandbox, code examples, and 46 more developer resources.'
 plans:
 - name: Meltwater Plans Pricing
   plan_count: 0
@@ -699,9 +725,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 64.9
+  composite: 65.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.0
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 41
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
@@ -709,18 +752,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 51.1
     contract_governance: 28.0
-    contract_quality: 67.6
-    developer_ergonomics: 66.1
+    contract_quality: 68.2
+    developer_ergonomics: 64.5
     discoverability: 75.0
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.9
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -736,9 +779,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -765,14 +808,19 @@ skill_count: 5
 skills:
 - name: Analyze a saved search
   slug: meltwater-analyze-a-saved-search
+  url: https://artifacts.apis.io/meltwater/skills/meltwater-analyze-a-saved-search.md
 - name: Export earned media for a saved search
   slug: meltwater-export-earned-media
+  url: https://artifacts.apis.io/meltwater/skills/meltwater-export-earned-media.md
 - name: Stream mentions to a webhook
   slug: meltwater-stream-mentions-to-a-webhook
+  url: https://artifacts.apis.io/meltwater/skills/meltwater-stream-mentions-to-a-webhook.md
 - name: Tag and search earned media documents
   slug: meltwater-tag-earned-media
+  url: https://artifacts.apis.io/meltwater/skills/meltwater-tag-earned-media.md
 - name: Track brand visibility in AI assistants (v4)
   slug: meltwater-track-ai-visibility
+  url: https://artifacts.apis.io/meltwater/skills/meltwater-track-ai-visibility.md
 slug: meltwater
 tags:
 - Media Monitoring

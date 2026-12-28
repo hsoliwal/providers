@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    cli: na
+    consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: OpenAI-wire-compatible REST API for chat completions, responses-style requests and the model catalog, authenticated with a bearer API key in the Authorization header. Three endpoints are documented (P
@@ -166,17 +178,28 @@ overview: 'WeaveAPI - OpenAI-compatible AI API Gateway is listed with 2 APIs on 
 
   WeaveAPI - OpenAI-compatible AI API Gateway''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 16 more developer resources.'
 plans:
-- name: Weaveapi Plans Pricing
+- name: WeaveAPI - OpenAI-compatible AI API Gateway Plans Pricing
   plan_count: 2
   slug: weaveapi-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Weaveapi Rate Limits
+  name: WeaveAPI - OpenAI-compatible AI API Gateway Rate Limits
   slug: weaveapi-rate-limits
 score:
   band: thin
-  composite: 34.1
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    base: 30.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.63
   coverage:
     artifact_dirs: 13
     catalog_earned: 45.0
@@ -186,13 +209,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 34.1
+  previous_composite: 30.6
   provenance:
     conformance: first-party
   regulatory:
@@ -200,9 +223,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -211,13 +234,13 @@ score:
 screenshot: https://apis.io/screenshots/weaveapi/weaveapi-2026-09-02T170527.png
 security:
 - kind: authentication
-  name: Weaveapi Authentication
+  name: WeaveAPI - OpenAI-compatible AI API Gateway Authentication
   slug: weaveapi-authentication
   summary_line: apiKey · 0 schemes
 - kind: domain-security
-  name: Weaveapi Domain Security
+  name: WeaveAPI - OpenAI-compatible AI API Gateway Domain Security
   slug: weaveapi-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: weaveapi
 tags:
 - Artificial Intelligence

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: MultiLynq's single normalized API for electronic fixed income trading across every major and emerging U.S. venue. It abstracts each venue's native messaging and trading protocol — RFQ negotiation, por
@@ -125,17 +137,28 @@ overview: 'MultiLynq is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   MultiLynq''s developer surface includes support and 10 more developer resources.'
 plans:
-- name: Multilynq Plans Pricing
+- name: MultiLynq Plans Pricing
   plan_count: 0
   slug: multilynq-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Multilynq Rate Limits
+  name: MultiLynq Rate Limits
   slug: multilynq-rate-limits
 score:
   band: minimal
-  composite: 6.7
+  composite: 5.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.49
+      facet: regulatory
+      mean: 20.6
+      score: 10.7
+      weight: 0.15
+    base: 7.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.89
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -148,7 +171,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -156,7 +179,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 6.7
+  previous_composite: 5.9
   provenance:
     conformance: first-party
   regulatory:
@@ -164,9 +187,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -175,7 +198,7 @@ score:
 screenshot: https://apis.io/screenshots/multilynq/multilynq-2026-09-02T150652.png
 security:
 - kind: domain-security
-  name: Multilynq Domain Security
+  name: MultiLynq Domain Security
   slug: multilynq-domain-security
   summary_line: TLSv1.3
 slug: multilynq

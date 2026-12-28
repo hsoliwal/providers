@@ -22,33 +22,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 2
-  human_in_the_loop: 0
+- acting_count: 52
+  human_in_the_loop: 5
   name: Firebolt Agentic Access
-  operation_count: 4
+  operation_count: 96
   slug: firebolt-agentic-access
-  summary_line: 4 operations · 2 acting
+  summary_line: 96 operations · 52 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - description: The Firebolt REST API issues SQL queries against running engines and manages account, engine, and database resources. Authentication is OAuth 2.0 client_credentials against `https://id.app.firebolt.io
@@ -189,7 +201,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/firebolt/capabilities/firebolt-capability-edges.yml
-  title: ''
+  title: Firebolt Business Capability Map
   type: CapabilityMap
   url: capabilities/firebolt-capability-edges.yml
 - group: agent
@@ -252,6 +264,10 @@ common:
   title: ''
   type: FinOps
   url: finops/firebolt-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.firebolt.io/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -260,6 +276,11 @@ common:
   title: ''
   type: Blog
   url: https://www.firebolt.io/blog
+- group: other
+  href: https://artifacts.apis.io/firebolt/compliance/firebolt-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/firebolt-compliance.yml
 created: '2026-05-08'
 description: Firebolt is a cloud data warehouse with elastic engines and consumption-based pricing. It exposes a REST API for issuing SQL queries and managing engines/databases, plus language SDKs (Python, Node.js, Java, .NET) and an OAuth service-account flow.
 finops:
@@ -280,13 +301,13 @@ modified: '2026-09-16'
 name: Firebolt
 nav: Providers
 network: true
-overview: 'Firebolt publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth.v1 API, Aws.v2.credits API, Aws.v2.instance Types API, and 21 more. Tagged areas include Data Warehouse, Cloud, SQL, and Analytics.
+overview: 'Firebolt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Auth.v1 API, Aws.v2.credits API, Aws.v2.instance Types API, and 21 more. Tagged areas include Data Warehouse, Cloud, SQL, and Analytics.
 
 
   The Firebolt catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Firebolt''s developer surface includes authentication, developer portal, pricing, engineering blog, and 12 more developer resources.'
+  Firebolt''s developer surface includes authentication, developer portal, pricing, engineering blog, and 14 more developer resources.'
 plans:
 - name: Firebolt Plans Pricing
   plan_count: 3
@@ -311,39 +332,56 @@ rules:
   slug: firebolt-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 15.1
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.15
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 38.0
-    developer_ergonomics: 40.5
+    contract_quality: 41.4
+    developer_ergonomics: 39.5
     discoverability: 66.7
-    operational_transparency: 21.1
-  previous_composite: 33.6
+    operational_transparency: 21.4
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     contracts:
-      callable: 17.9
+      callable: 0.0
       derived: 0
-      marker_coverage: 82.1
-      total: 28
+      marker_coverage: 100.0
+      total: 23
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

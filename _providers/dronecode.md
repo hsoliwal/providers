@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: PX4 is the open source flight control firmware the Dronecode Foundation stewards — the software running on the vehicle that MAVLink and MAVSDK talk to. It exposes no network API of its own; its progra
@@ -59,27 +71,27 @@ common:
   type: Website
   url: https://www.dronecode.org/
 - group: start
-  title: ''
+  title: Dronecode Projects
   type: DeveloperPortal
   url: https://dronecode.org/projects/
 - group: docs
-  title: ''
+  title: PX4 User and Developer Guide
   type: Documentation
   url: https://docs.px4.io/
 - group: docs
-  title: ''
+  title: MAVSDK API Reference
   type: APIReference
   url: https://mavsdk.mavlink.io/main/en/cpp/api_reference/index.html
 - group: start
-  title: ''
+  title: MAVSDK Python Quickstart
   type: Quickstart
   url: https://mavsdk.mavlink.io/main/en/python/quickstart.html
 - group: operate
-  title: ''
+  title: Dronecode Forum
   type: Support
   url: https://discuss.px4.io/
 - group: operate
-  title: ''
+  title: Dronecode mailing lists
   type: Community
   url: https://lists.dronecode.org/groups
 - group: company
@@ -87,15 +99,15 @@ common:
   type: Blog
   url: https://dronecode.org/feed/
 - group: build
-  title: ''
+  title: Dronecode Foundation GitHub
   type: GitHubOrg
   url: https://github.com/Dronecode
 - group: build
-  title: ''
+  title: MAVLink / MAVSDK / QGroundControl GitHub
   type: GitHubOrganization
   url: https://github.com/mavlink
 - group: build
-  title: ''
+  title: PX4 GitHub organisation
   type: GitHubRepository
   url: https://github.com/PX4
 - group: company
@@ -103,11 +115,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/dronecode-foundation
 - group: commercial
-  title: ''
+  title: Dronecode membership
   type: Pricing
   url: https://dronecode.org/membership/
 - group: start
-  title: ''
+  title: Dronecode Forum signup
   type: SignUp
   url: https://discuss.px4.io/signup
 - group: commercial
@@ -145,7 +157,7 @@ common:
   url: security/dronecode-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/dronecode/security/dronecode-vulnerability-disclosure.yml
-  title: ''
+  title: PX4 security policy
   type: Security
   url: security/dronecode-vulnerability-disclosure.yml
 - group: build
@@ -155,12 +167,12 @@ common:
   url: packages/dronecode-packages.yml
 - group: build
   href: https://artifacts.apis.io/dronecode/packages/dronecode-packages.yml
-  title: ''
+  title: First-party MAVSDK clients
   type: SDKs
   url: packages/dronecode-packages.yml
 - group: other
   href: https://artifacts.apis.io/dronecode/grpc/_index.yml
-  title: ''
+  title: MAVSDK protobuf contract
   type: Protobuf
   url: grpc/_index.yml
 - group: design
@@ -195,7 +207,7 @@ common:
   url: lifecycle/dronecode-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/dronecode/lifecycle/dronecode-lifecycle.yml
-  title: ''
+  title: MAVLink deprecation mechanism
   type: Deprecation
   url: lifecycle/dronecode-lifecycle.yml
 - group: operate
@@ -205,12 +217,12 @@ common:
   url: changelog/dronecode-changelog.yml
 - group: start
   href: https://artifacts.apis.io/dronecode/sandbox/dronecode-sandbox.yml
-  title: ''
+  title: PX4 SITL
   type: Sandbox
   url: sandbox/dronecode-sandbox.yml
 - group: agent
   href: https://artifacts.apis.io/dronecode/mcp/dronecode-mcp.yml
-  title: ''
+  title: MCP candidate (no server published)
   type: MCPServer
   url: mcp/dronecode-mcp.yml
 - group: agent
@@ -220,7 +232,7 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/dronecode/llms/dronecode-llms.txt
-  title: ''
+  title: dronecode.org llms.txt
   type: LLMsTxt
   url: llms/dronecode-llms.txt
 - group: agent
@@ -230,15 +242,38 @@ common:
   url: well-known/dronecode-well-known.yml
 - group: other
   href: https://artifacts.apis.io/dronecode/well-known/dronecode-api-catalog.json
-  title: ''
+  title: RFC 9727 api-catalog
   type: APICatalog
   url: well-known/dronecode-api-catalog.json
+- group: commercial
+  href: https://artifacts.apis.io/dronecode/terms/dronecode-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dronecode-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dronecode/privacy/dronecode-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dronecode-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dronecode/eligibility/dronecode-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dronecode-eligibility.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.dronecode.org/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://dronecode.org/.well-known/agent-skills/index.json
 created: '2026-03-16'
 description: 'The Dronecode Foundation is a vendor-neutral Linux Foundation collaborative project and the home of the open source flight stack the drone industry runs on: PX4 Autopilot, the MAVLink communication protocol, MAVSDK, QGroundControl and the Pixhawk hardware standards. Its machine-readable surface is a gRPC one — MAVSDK-Proto publishes 38 protobuf services and 387 RPCs covering arming, takeoff, missions, geofencing, telemetry, camera, gimbal and parameter control — alongside the MAVLink dialect XML and the component-metadata JSON Schemas that define how vehicles describe themselves. Nothing is hosted: the consumer runs mavsdk_server themselves, and every contract, SDK and firmware is free and open source.'
 finops:
 - has_sources: true
   method: derived
-  name: Dronecode Finops
+  name: Dronecode Foundation Finops
   primary_unit: ''
   service_category: ''
   slug: dronecode-finops
@@ -272,21 +307,32 @@ network: true
 overview: 'Dronecode Foundation is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Drones, UAV, Robotics, MAVLink, and PX4.
 
 
-  Dronecode Foundation''s developer surface includes documentation, API reference, quickstart, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Dronecode Foundation''s developer surface includes documentation, API reference, quickstart, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
-- name: Dronecode Plans Pricing
+- name: Dronecode Foundation Plans Pricing
   plan_count: 0
   slug: dronecode-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 0
-  name: Dronecode Rate Limits
+  name: Dronecode Foundation Rate Limits
   slug: dronecode-rate-limits
 score:
   band: developing
-  composite: 46.6
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 46.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.08
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -294,13 +340,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 4.5
-    contract_quality: 36.0
-    developer_ergonomics: 73.2
-    discoverability: 60.7
-    operational_transparency: 39.5
-  previous_composite: 46.6
+    contract_quality: 42.9
+    developer_ergonomics: 71.5
+    discoverability: 71.4
+    operational_transparency: 35.7
+  previous_composite: 49.1
   provenance:
     conformance: derived
     mcp: derived
@@ -310,9 +356,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -321,25 +367,28 @@ score:
 screenshot: https://apis.io/screenshots/dronecode/dronecode-2026-06-20T180242.png
 security:
 - kind: authentication
-  name: Dronecode Authentication
+  name: Dronecode Foundation Authentication
   slug: dronecode-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Dronecode Domain Security
+  name: Dronecode Foundation Domain Security
   slug: dronecode-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dronecode Vulnerability Disclosure
+  name: Dronecode Foundation Vulnerability Disclosure
   slug: dronecode-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 3
 skills:
 - name: dronecode-preflight-arm-takeoff-land
   slug: dronecode-preflight-arm-takeoff-land
+  url: https://artifacts.apis.io/dronecode/skills/dronecode-preflight-arm-takeoff-land.md
 - name: dronecode-stream-telemetry
   slug: dronecode-stream-telemetry
+  url: https://artifacts.apis.io/dronecode/skills/dronecode-stream-telemetry.md
 - name: dronecode-upload-and-run-mission
   slug: dronecode-upload-and-run-mission
+  url: https://artifacts.apis.io/dronecode/skills/dronecode-upload-and-run-mission.md
 slug: dronecode
 tags:
 - Drones

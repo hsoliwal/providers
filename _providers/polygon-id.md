@@ -15,37 +15,49 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 2
-  name: Polygon Id Agentic Access
+  name: Polygon ID Agentic Access
   operation_count: 71
   slug: polygon-id-agentic-access
   summary_line: 71 operations · 37 acting · 2 human-in-the-loop
@@ -192,7 +204,7 @@ common:
   url: finops/finops.yml
 - group: other
   href: https://artifacts.apis.io/polygon-id/capabilities/polygon-id-capability-edges.yml
-  title: ''
+  title: Polygon ID Business Capability Map
   type: CapabilityMap
   url: capabilities/polygon-id-capability-edges.yml
 - group: operate
@@ -588,11 +600,11 @@ jsonld:
   property_count: 26
   slug: polygon-id-context
 layout: provider
-modified: 2026-06-14
+modified: '2026-06-14'
 name: Polygon ID
 nav: Providers
 network: true
-overview: 'Polygon ID publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Auth API, Config API, and 14 more. Tagged areas include Identity, Verifiable Credentials, Zero-Knowledge Proofs, Self-Sovereign Identity, and Decentralized Identity.
+overview: 'Polygon ID publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Agent API, Auth API, Config API, and 14 more. Tagged areas include Identity, Verifiable Credentials, Zero-Knowledge Proofs, Self-Sovereign Identity, and Decentralized Identity.
 
 
   The Polygon ID catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -603,7 +615,7 @@ plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -622,7 +634,24 @@ rules:
   slug: polygon-id-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.62
   coverage:
     artifact_dirs: 19
     catalog_earned: 48.3
@@ -632,13 +661,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 51.6
-    developer_ergonomics: 23.8
+    contract_quality: 53.4
+    developer_ergonomics: 23.3
     discoverability: 67.9
-    operational_transparency: 18.4
-  previous_composite: 29.1
+    operational_transparency: 19.0
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     contracts:
@@ -651,9 +680,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -661,11 +690,11 @@ score:
 screenshot: https://apis.io/screenshots/polygon-id/polygon-id-2026-06-20T191901.png
 security:
 - kind: authentication
-  name: Polygon Id Authentication
+  name: Polygon ID Authentication
   slug: polygon-id-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Polygon Id Domain Security
+  name: Polygon ID Domain Security
   slug: polygon-id-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: polygon-id

@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
-    mcp_server: documented
+    idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Agentconnectors Dev Agentic Access
+  name: Agent Connectors Agentic Access
   operation_count: 3
   slug: agentconnectors-dev-agentic-access
   summary_line: 3 operations
@@ -142,6 +154,11 @@ common:
   title: ''
   type: Contact
   url: https://agentconnectors.dev/contact
+- group: commercial
+  href: https://artifacts.apis.io/agentconnectors-dev/terms/agentconnectors-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentconnectors-dev-terms-of-service.yml
 created: '2026-11-01'
 description: Agent Connectors is an independent public directory of Model Context Protocol (MCP) servers and AI agent connectors. It provides a searchable listing of MCP servers, each with source citations, and offers JSON and Markdown representations for agents. The site also runs a free read‑only MCP server for querying listings. It is not a connector platform and does not host or run connectors itself.
 image: https://agentconnectors.dev/opengraph-image?b34e10c01bcb3d0f
@@ -156,12 +173,12 @@ overview: 'Agent Connectors is listed with 1 API on the [APIs.io](https://apis.i
   The Agent Connectors catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agent Connectors'' developer surface includes changelog, documentation, API reference, pricing, and 16 more developer resources.'
+  Agent Connectors'' developer surface includes changelog, documentation, API reference, pricing, and 17 more developer resources.'
 plans:
-- name: Agentconnectors Dev Plans Pricing
+- name: Agent Connectors Plans Pricing
   plan_count: 4
   slug: agentconnectors-dev-plans-pricing
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -176,24 +193,35 @@ rules:
     warn: 1
   slug: agentconnectors-dev-rules
 score:
-  band: thin
-  composite: 32.7
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.4
+      facet: regulatory
+      mean: 13.3
+      score: 16.0
+      weight: 0.15
+    base: 39.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.3
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 38.6
-    developer_ergonomics: 13.1
-    discoverability: 67.0
-    operational_transparency: 13.2
-  previous_composite: 39.2
+    contract_quality: 44.0
+    developer_ergonomics: 25.6
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 40.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -212,17 +240,18 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+screenshot: https://apis.io/screenshots/agentconnectors-dev/agentconnectors-dev-2026-12-08T091618.png
 security:
 - kind: domain-security
-  name: Agentconnectors Dev Domain Security
+  name: Agent Connectors Domain Security
   slug: agentconnectors-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: agentconnectors-dev

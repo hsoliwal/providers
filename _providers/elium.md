@@ -20,30 +20,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Elium's single GraphQL endpoint, served per tenant at https://{platform}.elium.com/graphql. 17 queries, 206 mutations and 18 subscriptions over 1128 type definitions, covering stories (content), space
@@ -207,6 +219,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/elium-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/elium/privacy/elium-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elium-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elium/compliance/elium-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elium-compliance.yml
 created: '2026-08-17'
 description: 'Elium is a European enterprise knowledge-management SaaS platform, founded in 2007 as Knowledge Plaza and renamed Elium in 2017, headquartered in Louvain-la-Neuve, Belgium. Teams capture, validate and govern company knowledge as structured articles - which Elium calls "stories" - inside spaces, using templates, multi-step approval, expiration management, duplicate and gap detection, and in-place multilingual translation. The same governed corpus is then served to people and to AI agents through AI search, smart assistants, external portals and integrations. Programmatically Elium is a GraphQL provider, not a REST one: each customer platform serves its own per-tenant GraphQL endpoint with 17 queries, 206 mutations and 18 subscriptions, documented in a fully published SpectaQL reference, secured with OAuth 2.0 on a single apiv1 scope. In June 2026 Elium added a per-tenant remote Model Context Protocol server exposing three read-only knowledge tools to ChatGPT, Claude and custom
   agents. API and MCP access are Enterprise-plan only. Elium is ISO/IEC 27001:2022 certified and SecNumCloud-qualified, with EU-default and sovereign French hosting options.'
@@ -234,7 +256,7 @@ overview: 'Elium is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Elium catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Elium''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  Elium''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
 - name: Elium Plans Pricing
   plan_count: 3
@@ -242,7 +264,7 @@ plans:
 - name: Elium Price Estimates
   plan_count: 0
   slug: elium-price-estimates
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Elium Rate Limits
@@ -253,10 +275,21 @@ scopes:
   slug: elium-scopes
   summary_line: 1 scope · authorizationCode/password
 score:
-  band: strong
-  composite: 55.5
+  band: developing
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.95
+      facet: regulatory
+      mean: 15.1
+      score: 48.1
+      weight: 0.15
+    base: 47.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.49
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -264,12 +297,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 33.9
+    developer_ergonomics: 29.7
     discoverability: 68.3
-    operational_transparency: 42.1
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -277,7 +310,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 55.5
+  previous_composite: 52.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -287,9 +320,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 48.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -317,10 +350,13 @@ skill_count: 3
 skills:
 - name: Connect an AI assistant to Elium over MCP
   slug: elium-connect-an-ai-assistant
+  url: https://artifacts.apis.io/elium/skills/elium-connect-an-ai-assistant.md
 - name: Publish and update an Elium story
   slug: elium-publish-a-story
+  url: https://artifacts.apis.io/elium/skills/elium-publish-a-story.md
 - name: Search the Elium knowledge base and read an article
   slug: elium-search-knowledge-base
+  url: https://artifacts.apis.io/elium/skills/elium-search-knowledge-base.md
 slug: elium
 tags:
 - Company

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The CNCF Cloud Native Interactive Landscape is the canonical map of the cloud-native ecosystem. The landscape is generated daily from landscape.yml and enriched with data from Crunchbase and GitHub. T
@@ -73,39 +85,39 @@ common:
   type: Website
   url: https://www.cncf.io/
 - group: other
-  title: ''
+  title: CNCF Cloud Native Landscape
   type: Landscape
   url: https://landscape.cncf.io/
 - group: other
-  title: ''
+  title: Graduated and Incubating Projects
   type: Catalog
   url: https://www.cncf.io/projects/
 - group: company
-  title: ''
+  title: CNCF Blog
   type: Blog
   url: https://www.cncf.io/blog/
 - group: build
-  title: ''
+  title: CNCF on GitHub
   type: GitHubOrganization
   url: https://github.com/cncf
 - group: company
-  title: ''
+  title: All CNCF Sites
   type: About
   url: https://www.cncf.io/all-cncf/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.linuxfoundation.org/privacy/
 - group: other
-  title: ''
+  title: CNCF on X
   type: X
   url: https://twitter.com/CloudNativeFdn
 - group: company
-  title: ''
+  title: CNCF on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/cloud-native-computing-foundation/
 - group: learn
-  title: ''
+  title: CNCF on YouTube
   type: YouTube
   url: https://www.youtube.com/c/cloudnativefdn
 created: '2025-01-01'
@@ -113,7 +125,7 @@ description: The Cloud Native Computing Foundation (CNCF) is part of the Linux F
 finops:
 - has_sources: false
   method: generated
-  name: Cncf Finops
+  name: CNCF Finops
   primary_unit: request
   service_category: API
   slug: cncf-finops
@@ -129,17 +141,28 @@ overview: 'CNCF is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
   CNCF''s developer surface includes engineering blog, YouTube channel, and 12 more developer resources.'
 plans:
-- name: Cncf Plans Pricing
+- name: CNCF Plans Pricing
   plan_count: 3
   slug: cncf-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Cncf Rate Limits
+  name: CNCF Rate Limits
   slug: cncf-rate-limits
 score:
   band: emerging
-  composite: 12.7
+  composite: 12.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 15.1
+      score: 7.0
+      weight: 0.15
+    base: 13.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.06
   coverage:
     artifact_dirs: 9
     catalog_earned: 38.0
@@ -149,21 +172,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 12.7
+    developer_ergonomics: 11.6
+    discoverability: 64.3
+    operational_transparency: 11.9
+  previous_composite: 12.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -172,7 +196,7 @@ score:
 screenshot: https://apis.io/screenshots/cncf/cncf-2026-06-20T174634.png
 security:
 - kind: domain-security
-  name: Cncf Domain Security
+  name: CNCF Domain Security
   slug: cncf-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cncf

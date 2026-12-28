@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Developer APIs for the KGeN Esports and Loyalty protocols — sessions, tournaments, leaderboards, wallets (KCash), rewards, and rewardable events for game developers.
@@ -135,10 +147,21 @@ overview: 'KGeN is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   KGeN''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 10 more developer resources.'
-random_paper: 13
+random_paper: 21
 score:
   band: emerging
-  composite: 19.7
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 19.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.79
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.0
@@ -151,10 +174,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 19.7
+  previous_composite: 18.8
   provenance:
     mcp: derived
   regulatory:
@@ -162,9 +185,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -173,11 +196,11 @@ score:
 screenshot: https://apis.io/screenshots/kgen/kgen-2026-07-25T223702.png
 security:
 - kind: authentication
-  name: Kgen Authentication
+  name: KGeN Authentication
   slug: kgen-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Kgen Domain Security
+  name: KGeN Domain Security
   slug: kgen-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: kgen

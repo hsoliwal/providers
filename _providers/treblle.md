@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -79,31 +91,79 @@ apis:
   baseurl_source: declared
   description: Retrieve performance metrics, usage statistics, error rates, and geographic distribution data for monitored APIs.
   name: Treblle Analytics API
+  phrasing_intents:
+  - id: getProjectAnalytics
+    intent: Get aggregated analytics for a project
+    question: What is the error rate and average response time for my project?
+  phrasing_ops: 1
   slug: treblle-analytics-api
 - baseURL: https://app.treblle.com/api/v1
   baseurl_source: declared
   description: View auto-discovered endpoints detected by Treblle from live traffic, including documentation and schema data.
   name: Treblle Endpoints API
+  phrasing_intents:
+  - id: listEndpoints
+    intent: List endpoints discovered in a project
+    question: Which endpoints has Treblle auto-discovered from my API traffic?
+  phrasing_ops: 1
   slug: treblle-endpoints-api
 - baseURL: https://app.treblle.com/api/v1
   baseurl_source: declared
   description: Run automated API governance checks against OpenAPI specifications, scoring APIs on design, security, and performance dimensions.
   name: Treblle Governance API
+  phrasing_intents:
+  - id: runGovernanceCheck
+    intent: Score an OpenAPI spec against governance rules
+    question: How do I check an OpenAPI spec against Treblle's governance rules?
+  phrasing_ops: 1
   slug: treblle-governance-api
 - baseURL: https://app.treblle.com/api/v1
   baseurl_source: declared
   description: Manage project team members and access permissions.
   name: Treblle Members API
+  phrasing_intents:
+  - id: listMembers
+    intent: List members of a project
+    question: Who has access to my project?
+  - id: inviteMember
+    intent: Invite a member to a project
+    question: How do I add a teammate to a project?
+  phrasing_ops: 2
   slug: treblle-members-api
 - baseURL: https://app.treblle.com/api/v1
   baseurl_source: declared
   description: Create and manage Treblle API projects. Each project corresponds to a monitored API and generates an API ID and SDK token.
   name: Treblle Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List API projects in the workspace
+    question: Which API projects are monitored in my Treblle workspace?
+  - id: createProject
+    intent: Create an API project
+    question: How do I start monitoring a new API in Treblle?
+  - id: getProject
+    intent: Get an API project's details
+    question: What configuration and monitoring stats does one project have?
+  - id: updateProject
+    intent: Update an API project's configuration
+    question: Can I rename an existing API project or change its environment?
+  - id: deleteProject
+    intent: Delete an API project
+    question: How do I delete a project and its data?
+  phrasing_ops: 5
   slug: treblle-projects-api
 - baseURL: https://app.treblle.com/api/v1
   baseurl_source: declared
   description: Access real-time API request and response logs captured by Treblle SDK instrumentation across all monitored APIs.
   name: Treblle Requests API
+  phrasing_intents:
+  - id: listRequests
+    intent: List API requests captured for a project
+    question: Which requests did my API capture in a date range?
+  - id: getRequest
+    intent: Get a captured API request
+    question: What headers, body and response did one captured request include?
+  phrasing_ops: 2
   slug: treblle-requests-api
 arazzos:
 - description: List workspace projects, select the first one, and retrieve its analytics over a date range.
@@ -159,7 +219,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/treblle/capabilities/treblle-capability-edges.yml
-  title: ''
+  title: Treblle Business Capability Map
   type: CapabilityMap
   url: capabilities/treblle-capability-edges.yml
 - group: operate
@@ -275,117 +335,150 @@ common:
   url: https://www.postman.com/kinlaneapi/treblle/overview
 - group: design
   href: https://artifacts.apis.io/treblle/arazzo/treblle-find-project-and-analytics-workflow.yml
-  title: ''
+  title: Treblle Find a Project and Pull Its Analytics
   type: Arazzo
   url: arazzo/treblle-find-project-and-analytics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/treblle/arazzo/treblle-governance-scorecard-workflow.yml
-  title: ''
+  title: Treblle Governance Scorecard
   type: Arazzo
   url: arazzo/treblle-governance-scorecard-workflow.yml
 - group: design
   href: https://artifacts.apis.io/treblle/arazzo/treblle-onboard-project-and-team-workflow.yml
-  title: ''
+  title: Treblle Onboard a Project and Its Team
   type: Arazzo
   url: arazzo/treblle-onboard-project-and-team-workflow.yml
 - group: design
   href: https://artifacts.apis.io/treblle/arazzo/treblle-project-health-snapshot-workflow.yml
-  title: ''
+  title: Treblle Project Health Snapshot
   type: Arazzo
   url: arazzo/treblle-project-health-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/treblle/arazzo/treblle-project-recent-requests-workflow.yml
-  title: ''
+  title: Treblle Inspect a Project's Recent Requests
   type: Arazzo
   url: arazzo/treblle-project-recent-requests-workflow.yml
 - group: design
   href: https://artifacts.apis.io/treblle/arazzo/treblle-provision-project-workflow.yml
-  title: ''
+  title: Treblle Provision a Monitoring Project
   type: Arazzo
   url: arazzo/treblle-provision-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/treblle/arazzo/treblle-triage-error-requests-workflow.yml
-  title: ''
+  title: Treblle Triage Failing API Requests
   type: Arazzo
   url: arazzo/treblle-triage-error-requests-workflow.yml
 - group: design
   href: https://artifacts.apis.io/treblle/arazzo/treblle-update-project-environment-workflow.yml
-  title: ''
+  title: Treblle Promote a Project's Environment
   type: Arazzo
   url: arazzo/treblle-update-project-environment-workflow.yml
 - group: commercial
-  title: ''
+  title: Pricing - Treblle
   type: Pricing
   url: https://treblle.com/pricing
 - group: docs
-  title: ''
+  title: Getting Started with Treblle
   type: Documentation
   url: https://docs.treblle.com/guides/getting-started/
+- group: build
+  title: Integrations - Treblle
+  type: Integrations
+  url: https://docs.treblle.com/integrations/
 - group: start
-  title: ''
+  title: Getting Started with Treblle
   type: GettingStarted
   url: https://docs.treblle.com/guides/getting-started/
 - group: other
-  title: ''
+  title: Customers - Treblle
   type: Customers
   url: https://treblle.com/customers
 - group: operate
-  title: ''
+  title: Treblle Status Page
   type: StatusPage
   url: https://status.treblle.com/
 - group: company
-  title: ''
+  title: Treblle Blog
   type: Blog
   url: https://blog.treblle.com/
 - group: auth
-  title: ''
+  title: Data Security - Treblle
   type: Security
   url: https://treblle.com/security
 - group: commercial
-  title: ''
+  title: Terms of Service - Treblle
   type: TermsOfService
   url: https://treblle.com/terms-of-service
 - group: commercial
-  title: ''
+  title: Privacy Policy - Treblle
   type: PrivacyPolicy
   url: https://treblle.com/privacy-policy
 - group: operate
-  title: ''
+  title: Support - Treblle
   type: Support
   url: https://treblle.com/contact
 - group: company
-  title: ''
+  title: About Us - Treblle
   type: About
   url: https://treblle.com/about-us
 - group: other
-  title: ''
+  title: Treblle Enterprise Platform
   type: Enterprise
   url: https://treblle.com/enterprise
 - group: build
-  title: ''
+  title: Treblle GitHub Organization
   type: GitHubOrg
   url: https://github.com/treblle
 - group: company
-  title: ''
+  title: Treblle on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/treblle
 - group: company
-  title: ''
+  title: Treblle on Twitter
   type: Twitter
   url: https://twitter.com/treblleapi
 - group: start
-  title: ''
+  title: Treblle Sign Up
   type: Signup
   url: https://identity.treblle.com/register
 - group: start
-  title: ''
+  title: Treblle Login
   type: Login
   url: https://identity.treblle.com/login
 - group: design
   href: https://artifacts.apis.io/treblle/vocabulary/treblle-vocabulary.yml
-  title: ''
+  title: Treblle Vocabulary
   type: Vocabulary
   url: vocabulary/treblle-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/treblle/terms/treblle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/treblle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/treblle/privacy/treblle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/treblle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/treblle/eligibility/treblle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/treblle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/treblle/ai-preferences/treblle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/treblle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/treblle/data-license/treblle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/treblle-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/treblle/treblle-mcp-plugin
 coverage:
   checked: '2026-10-04'
   detail: Documentation at docs.treblle.com is rendered via Nextra and provides no machine‑readable OpenAPI spec.
@@ -472,13 +565,13 @@ modified: '2026-05-19'
 name: Treblle
 nav: Providers
 network: true
-overview: 'Treblle publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Endpoints API, Governance API, and 12 more. Tagged areas include Analytics, Artificial Intelligence, Developer Experience, Documentation, and Governance.
+overview: 'Treblle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Analytics API, Endpoints API, Governance API, and 12 more. Tagged areas include Analytics, Artificial Intelligence, Developer Experience, Documentation, and Governance.
 
 
   The Treblle catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Treblle''s developer surface includes changelog, authentication, pricing, documentation, getting-started guide, engineering blog, support, and 43 more developer resources.'
+  Treblle''s developer surface includes changelog, authentication, pricing, documentation, getting-started guide, engineering blog, support, and 50 more developer resources.'
 plans:
 - name: Treblle Plans Pricing
   plan_count: 3
@@ -486,7 +579,7 @@ plans:
 - name: Treblle Price Estimates
   plan_count: 0
   slug: treblle-price-estimates
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 3
   name: Treblle Rate Limits
@@ -517,23 +610,40 @@ rules:
   slug: treblle-rules
 score:
   band: exemplar
-  composite: 66.8
+  composite: 69.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.09
+      facet: regulatory
+      mean: 15.1
+      score: 29.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.4
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
-    access_clarity: 96.1
+    access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 69.7
-    developer_ergonomics: 60.1
+    contract_quality: 77.9
+    developer_ergonomics: 58.7
     discoverability: 57.1
-    operational_transparency: 47.4
-  previous_composite: 68.9
+    operational_transparency: 50.0
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -557,9 +667,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -582,8 +692,10 @@ skill_count: 2
 skills:
 - name: treblle-create-and-get-project
   slug: treblle-create-and-get-project
+  url: https://artifacts.apis.io/treblle/skills/treblle-create-and-get-project.md
 - name: treblle-list-and-invite-members
   slug: treblle-list-and-invite-members
+  url: https://artifacts.apis.io/treblle/skills/treblle-list-and-invite-members.md
 slug: treblle
 tags:
 - Analytics
@@ -596,5 +708,10 @@ tags:
 - Platform
 - Security
 - Testing
+- API Analytics
+- API Documentation
+- API Governance
+- API Observability
+- API Security
 website: https://www.treblle.com/
 ---

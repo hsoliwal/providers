@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://portal.tcs.taranawireless.com/northbound
@@ -207,6 +219,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tarana-wireless-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/tarana-wireless/terms/tarana-wireless-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tarana-wireless-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tarana-wireless/privacy/tarana-wireless-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tarana-wireless-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tarana-wireless/eligibility/tarana-wireless-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tarana-wireless-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tarana-wireless/data-license/tarana-wireless-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tarana-wireless-data-license.yml
 created: '2026-08-29'
 description: 'Tarana Wireless is a Milpitas, California broadband equipment company and the creator of next-generation fixed wireless access (ngFWA), a physical-layer approach that uses distributed multi-user MIMO and interference cancellation to deliver fiber-class performance over 3 GHz CBRS, 5 GHz and 6 GHz spectrum in non-line-of-sight conditions. Its G1 platform pairs base nodes and remote nodes with the Tarana Cloud Suite (TCS), a multi-tenant SaaS that operators use to plan, install, provision, monitor and troubleshoot their radio networks. TCS is the company''s software and API surface: it exposes a REST northbound API for device inventory, network topology and geo-mapping, subscriber provisioning and billing integration into operator OSS/BSS systems, a configurable webhook and alert notification channel, CBRS SAS and 6 GHz AFC domain-proxy integrations, and dial-out streaming telemetry from the radios. The northbound API reference is published as a Swagger UI inside the operator
   portal and requires an authenticated TCS tenant, so the machine-readable contract is not publicly retrievable.'
@@ -230,21 +262,32 @@ overview: 'Tarana Wireless is listed with 1 API on the [APIs.io](https://apis.io
   The Tarana Wireless catalog on APIs.io includes 2 event-driven AsyncAPI specifications.
 
 
-  Tarana Wireless'' developer surface includes engineering blog, documentation, API reference, support, product news, FAQ, training material, and 27 more developer resources.'
+  Tarana Wireless'' developer surface includes engineering blog, documentation, API reference, support, product news, FAQ, training material, and 31 more developer resources.'
 plans:
 - name: Tarana Wireless Plans Pricing
   plan_count: 0
   slug: tarana-wireless-plans-pricing
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: Tarana Wireless Rate Limits
   slug: tarana-wireless-rate-limits
 score:
   band: developing
-  composite: 41.6
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 20.4
+      score: 26.5
+      weight: 0.15
+    base: 43.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.19
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -252,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 39.6
-    developer_ergonomics: 38.1
-    discoverability: 74.1
-    operational_transparency: 52.6
-  previous_composite: 41.6
+    contract_quality: 44.8
+    developer_ergonomics: 33.7
+    discoverability: 85.7
+    operational_transparency: 50.0
+  previous_composite: 44.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -267,9 +310,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

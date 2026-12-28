@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -108,7 +120,7 @@ apis:
   description: Guest authentication and token issuance.
   name: Paytronix O Auth API
   slug: paytronix-oauth-api
-artifact_total: 186
+artifact_total: 216
 collections:
 - collection_type: open
   name: Paytronix Online Ordering Check API
@@ -153,6 +165,84 @@ collections:
   name: Paytronix Online Ordering Check Transaction API
   slug: open-paytronix-transaction-api
 common:
+- group: design
+  href: https://artifacts.apis.io/paytronix/rules/paytronix-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paytronix-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paytronix/rules/paytronix-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paytronix-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paytronix/rules/paytronix-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paytronix-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paytronix/json-ld/paytronix-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/paytronix-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/paytronix/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/paytronix/data-model/paytronix-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/paytronix-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/paytronix/changelog/paytronix-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/paytronix-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/paytronix/lifecycle/paytronix-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/paytronix-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/paytronix/errors/paytronix-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/paytronix-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/paytronix/conformance/paytronix-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/paytronix-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/paytronix/llms/paytronix-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/paytronix-llms.txt
+- group: other
+  href: https://artifacts.apis.io/paytronix/hosts/paytronix-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/paytronix-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/paytronix/integrations/paytronix-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/paytronix-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/paytronix/vendors/paytronix-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/paytronix-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.paytronix.com/terms-and-conditions/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.paytronix.com/privacy-policy/
 - group: agent
   href: https://artifacts.apis.io/paytronix/agentic-access/paytronix-agentic-access.yml
   title: ''
@@ -225,6 +315,14 @@ common:
   title: ''
   type: FinOps
   url: finops/paytronix-finops.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Developer documentation is provided as HTML pages without any published OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://developers.paytronix.com/paytronix_api_primer/index.html
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-02'
 description: Paytronix is a cloud-based digital guest engagement platform for restaurants and convenience stores, providing loyalty programs, gift and stored-value cards, online ordering, branded mobile apps, messaging, and analytics to more than 1,800 brands. Paytronix publishes extensive public integration documentation describing a REST-based Server API with 40-plus services spanning guests, enrollment, transactions, checks, payments, gift, messaging, campaigns, stores, and mobile wallet passes. Authentication supports OAuth, client credentials (integration identifier and secret via HTTP Basic), and B2B flows. A separate Online Ordering API is documented for ordering integrations, making Paytronix a developer-friendly guest engagement provider.
 examples:
@@ -430,6 +528,87 @@ json_schemas:
 - name: RestaurantSearchResults
   property_count: 3
   slug: online-ordering-api-restaurant-search-results
+- name: AccountQueryReply
+  property_count: 2
+  slug: paytronix-account-query-reply
+- name: AccountQueryRequest
+  property_count: 3
+  slug: paytronix-account-query-request
+- name: ActivateAndRegisterRequest
+  property_count: 5
+  slug: paytronix-activate-and-register-request
+- name: AddRedeemReply
+  property_count: 3
+  slug: paytronix-add-redeem-reply
+- name: AddRedeemRequest
+  property_count: 4
+  slug: paytronix-add-redeem-request
+- name: ChargeResponse
+  property_count: 6
+  slug: paytronix-charge-response
+- name: ComputeRewardsReply
+  property_count: 8
+  slug: paytronix-compute-rewards-reply
+- name: ComputeRewardsRequest
+  property_count: 7
+  slug: paytronix-compute-rewards-request
+- name: CreateAndRegisterRequest
+  property_count: 7
+  slug: paytronix-create-and-register-request
+- name: EnrollmentConfigReply
+  property_count: 2
+  slug: paytronix-enrollment-config-reply
+- name: EnrollmentReply
+  property_count: 6
+  slug: paytronix-enrollment-reply
+- name: GiftBalanceRequest
+  property_count: 3
+  slug: paytronix-gift-balance-request
+- name: GiftRedeemRequest
+  property_count: 9
+  slug: paytronix-gift-redeem-request
+- name: GiftReply
+  property_count: 6
+  slug: paytronix-gift-reply
+- name: GiftRequest
+  property_count: 8
+  slug: paytronix-gift-request
+- name: GuestTokenRequest
+  property_count: 6
+  slug: paytronix-guest-token-request
+- name: GuestTokenResponse
+  property_count: 6
+  slug: paytronix-guest-token-response
+- name: LocationsReply
+  property_count: 2
+  slug: paytronix-locations-reply
+- name: MenuItem
+  property_count: 6
+  slug: paytronix-menu-item
+- name: MenuItemSearchResults
+  property_count: 3
+  slug: paytronix-menu-item-search-results
+- name: PostAndAccrueRequest
+  property_count: 8
+  slug: paytronix-post-and-accrue-request
+- name: RechargeRequest
+  property_count: 5
+  slug: paytronix-recharge-request
+- name: Restaurant
+  property_count: 13
+  slug: paytronix-restaurant
+- name: RestaurantSearchResults
+  property_count: 3
+  slug: paytronix-restaurant-search-results
+- name: SavedPaymentMethodsReply
+  property_count: 2
+  slug: paytronix-saved-payment-methods-reply
+- name: TransactionReply
+  property_count: 5
+  slug: paytronix-transaction-reply
+- name: TransactionRequest
+  property_count: 3
+  slug: paytronix-transaction-request
 - name: AccountInformationReply
   property_count: 10
   slug: server-api-account-information-reply
@@ -669,6 +848,10 @@ json_structures:
   property_count: 3
   slug: server-api-wallet-content-structure
 jsonld:
+- class_count: 45
+  name: Paytronix Context
+  property_count: 122
+  slug: paytronix-context
 - class_count: 11
   name: Paytronix Online Ordering Api Context
   property_count: 37
@@ -685,15 +868,15 @@ network: true
 overview: 'Paytronix is listed with 12 APIs on the [APIs.io](https://apis.io/) network, including Check API, Enrollment API, Gift API, and 9 more. Tagged areas include Restaurant, Loyalty, Gift Cards, Online Ordering, and Guest Engagement.
 
 
-  The Paytronix catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Paytronix catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Paytronix''s developer surface includes authentication, documentation, API reference, pricing, support, engineering blog, and 10 more developer resources.'
+  Paytronix''s developer surface includes changelog, authentication, documentation, API reference, pricing, support, engineering blog, and 25 more developer resources.'
 plans:
 - name: Paytronix Plans Pricing
   plan_count: 2
   slug: paytronix-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Paytronix Rate Limits
@@ -711,6 +894,18 @@ rules:
     warn: 3
   slug: paytronix-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Paytronix API Rules
+  rule_count: 64
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 7
+  slug: paytronix-rules
+- authorship: generated
   effective_rule_count: 80
   extends:
   - spectral:oas
@@ -724,38 +919,58 @@ rules:
   slug: paytronix-spectral-rules
 score:
   band: thin
-  composite: 30.2
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.32
+      facet: regulatory
+      mean: 19.5
+      score: 17.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.97
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 36
     catalog_earned: 73.0
     catalog_earned_first_party: 0.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 15.8
-    contract_governance: 27.3
-    contract_quality: 29.7
-    developer_ergonomics: 47.6
-    discoverability: 71.4
-    operational_transparency: 7.9
-  previous_composite: 30.2
+    access_clarity: 29.8
+    contract_governance: 31.8
+    contract_quality: 34.4
+    developer_ergonomics: 48.3
+    discoverability: 78.6
+    operational_transparency: 23.8
+  previous_composite: 37.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 64.3
       derived: 14
       marker_coverage: 100.0
       total: 14
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -770,6 +985,11 @@ security:
   name: Paytronix Domain Security
   slug: paytronix-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: paytronix-enrollment-flow
+  slug: paytronix-enrollment-flow
+  url: https://artifacts.apis.io/paytronix/skills/paytronix-enrollment-flow.md
 slug: paytronix
 tags:
 - Restaurant

@@ -16,39 +16,52 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 339
-  human_in_the_loop: 15
+- acting_count: 367
+  human_in_the_loop: 16
   name: Dokploy Agentic Access
-  operation_count: 526
+  operation_count: 583
   slug: dokploy-agentic-access
-  summary_line: 526 operations · 339 acting · 15 human-in-the-loop
+  summary_line: 583 operations · 367 acting · 16 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://your-dokploy-instance.com/api
@@ -328,15 +341,65 @@ apis:
   slug: dokploy-vaultprovider-api
 - baseURL: https://your-dokploy-instance.com/api
   baseurl_source: declared
-  description: The Audit Log API from Dokploy — 1 operation(s) for audit log.
+  description: The azureDevops API from Dokploy, for azuredevops.
+  name: Dokploy Azure Devops API
+  slug: dokploy-azuredevops-api
+- baseURL: https://your-dokploy-instance.com/api
+  baseurl_source: declared
+  description: The cloudServer API from Dokploy, for cloudserver.
+  name: Dokploy Cloud Server API
+  slug: dokploy-cloudserver-api
+- baseURL: https://your-dokploy-instance.com/api
+  baseurl_source: declared
+  description: The mcp API from Dokploy, for mcp.
+  name: Dokploy MCP API
+  slug: dokploy-mcp-api
+- baseURL: https://your-dokploy-instance.com/api
+  baseurl_source: declared
+  description: The ownershipTransfer API from Dokploy, for ownershiptransfer.
+  name: Dokploy Ownership Transfer API
+  slug: dokploy-ownershiptransfer-api
+- baseURL: https://your-dokploy-instance.com/api
+  baseurl_source: declared
+  description: The projectExportImport API from Dokploy, for projectexportimport.
+  name: Dokploy Project Export Import API
+  slug: dokploy-projectexportimport-api
+- baseURL: https://your-dokploy-instance.com/api
+  baseurl_source: declared
+  description: The resourceLimitProfile API from Dokploy, for resourcelimitprofile.
+  name: Dokploy Resource Limit Profile API
+  slug: dokploy-resourcelimitprofile-api
+- baseURL: https://your-dokploy-instance.com/api
+  baseurl_source: declared
+  description: The sandbox API from Dokploy, for sandbox.
+  name: Dokploy Sandbox API
+  slug: dokploy-sandbox-api
+- baseURL: https://your-dokploy-instance.com/api
+  baseurl_source: declared
+  description: The sensitiveAction API from Dokploy, for sensitiveaction.
+  name: Dokploy Sensitive Action API
+  slug: dokploy-sensitiveaction-api
+- baseURL: https://your-dokploy-instance.com/api
+  baseurl_source: declared
+  description: The serverSecurity API from Dokploy, for serversecurity.
+  name: Dokploy Server Security API
+  slug: dokploy-serversecurity-api
+- baseURL: https://your-dokploy-instance.com/api
+  baseurl_source: declared
+  description: The telemetryProvider API from Dokploy, for telemetryprovider.
+  name: Dokploy Telemetry Provider API
+  slug: dokploy-telemetryprovider-api
+- baseURL: https://your-dokploy-instance.com/api
+  baseurl_source: declared
+  description: The Audit Log API from Dokploy, for audit log.
   name: Dokploy Audit Log API
   slug: dokploy-audit-log-api
 - baseURL: https://your-dokploy-instance.com/api
   baseurl_source: declared
-  description: The SSH Key API from Dokploy — 7 operation(s) for ssh key.
+  description: The SSH Key API from Dokploy, for ssh key.
   name: Dokploy SSH Key API
   slug: dokploy-ssh-key-api
-artifact_total: 114
+artifact_total: 131
 collections:
 - collection_type: open
   name: Dokploy admin API
@@ -483,16 +546,110 @@ collections:
   name: Dokploy API
   slug: open-dokploy
 common:
+- group: design
+  href: https://artifacts.apis.io/dokploy/rules/dokploy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dokploy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dokploy/json-ld/dokploy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dokploy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dokploy/vocabulary/dokploy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dokploy-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/dokploy/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/dokploy/data-model/dokploy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dokploy-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/dokploy/cli/dokploy-cli.yml
+  title: ''
+  type: CLI
+  url: cli/dokploy-cli.yml
+- group: design
+  href: https://artifacts.apis.io/dokploy/conventions/dokploy-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/dokploy-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://dokploy.com/security
+- group: design
+  href: https://artifacts.apis.io/dokploy/lifecycle/dokploy-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/dokploy-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/dokploy/errors/dokploy-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/dokploy-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/dokploy/conformance/dokploy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/dokploy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/dokploy/overlays/dokploy-admin-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/dokploy-admin-api-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/dokploy/llms/dokploy-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/dokploy-llms.txt
+- group: build
+  href: https://artifacts.apis.io/dokploy/mcp/dokploy-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/dokploy-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/dokploy/hosts/dokploy-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/dokploy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dokploy/integrations/dokploy-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/dokploy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dokploy/vendors/dokploy-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/dokploy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/dokploy/packages/dokploy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/dokploy-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/dokploy/security/dokploy-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/dokploy-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/dokploy/security/dokploy-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/dokploy-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/dokploy/plans/dokploy-plans-pricing.yml
   title: ''
   type: Plans
   url: plans/dokploy-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/dokploy/rate-limits/dokploy-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/dokploy-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/dokploy/finops/dokploy-finops.yml
   title: ''
@@ -500,8 +657,8 @@ common:
   url: finops/dokploy-finops.yml
 - group: other
   href: https://artifacts.apis.io/dokploy/capabilities/dokploy-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Dokploy Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/dokploy-capability-edges.yml
 - group: operate
   title: ''
@@ -545,14 +702,58 @@ common:
 - group: docs
   title: ''
   type: APIReference
+  url: https://docs.dokploy.com/docs/api
+- group: docs
+  title: ''
+  type: OpenAPISource
   url: https://github.com/Dokploy/sdk/blob/main/openapi.json
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.dokploy.com/docs/core
 - group: commercial
   title: ''
   type: Pricing
   url: https://dokploy.com/pricing
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.dokploy.com/register
+- group: start
+  title: ''
+  type: Login
+  url: https://app.dokploy.com/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.dokploy.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://dokploy.com/security
+- group: operate
+  title: ''
+  type: Contact
+  url: https://dokploy.com/contact
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://dokploy.com/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://dokploy.com/privacy
+- group: company
+  title: ''
+  type: Blog
+  url: https://dokploy.com/blog
+- group: company
+  title: ''
+  type: Twitter
+  url: https://x.com/getdokploy
 - group: build
   title: ''
-  type: GitHubOrg
+  type: GitHubOrganization
   url: https://github.com/Dokploy
 - group: build
   title: ''
@@ -586,10 +787,19 @@ common:
   title: ''
   type: License
   url: https://github.com/Dokploy/dokploy/blob/canary/LICENSE.MD
-- group: company
+- group: other
   title: ''
-  type: Blog
+  type: RSS
   url: https://dokploy.com/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/dokploy/data-license/dokploy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dokploy-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dokploy/dokploy
 created: '2026-05-25'
 description: Dokploy is an open-source, self-hostable Platform-as-a-Service (PaaS) — an alternative to Heroku, Vercel, and Netlify — that deploys applications, Docker Compose stacks, and managed databases across one or many servers using Docker and Docker Swarm, with Traefik handling routing and TLS.
 finops:
@@ -601,32 +811,37 @@ finops:
   slug: dokploy-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dokploy.png
+jsonld:
+- class_count: 5
+  name: Dokploy Context
+  property_count: 3
+  slug: dokploy-context
 layout: provider
 mcp_servers:
 - description: ''
   name: Dokploy MCP Server
   slug: mcp
-modified: '2026-05-25'
+modified: '2026-12-24'
 name: Dokploy
 nav: Providers
 network: true
-overview: 'Dokploy publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, AI API, Application API, and 54 more. Tagged areas include Platform-as-a-Service, Self-Hosted, Open Source, Docker, and Docker Swarm.
+overview: 'Dokploy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 67 APIs, including Admin API, AI API, Application API, and 64 more. Tagged areas include Platform-as-a-Service, Self-Hosted, Open Source, Docker, and Docker Swarm.
 
 
-  The Dokploy catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Dokploy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dokploy''s developer surface includes authentication, documentation, API reference, pricing, CLI, code examples, engineering blog, and 18 more developer resources.'
+  Dokploy''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 50 more developer resources.'
 plans:
 - name: Dokploy Plans Pricing
-  plan_count: 3
+  plan_count: 6
   slug: dokploy-plans-pricing
 - name: Dokploy Price Estimates
   plan_count: 0
   slug: dokploy-price-estimates
-random_paper: 2
+random_paper: 10
 rate_limits:
-- limit_count: 4
+- limit_count: 0
   name: Dokploy Rate Limits
   slug: dokploy-rate-limits
 rules:
@@ -643,40 +858,66 @@ rules:
     warn: 3
   slug: dokploy-rules
 score:
-  band: developing
-  composite: 46.9
+  band: strong
+  composite: 64.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.89
+      facet: regulatory
+      mean: 15.1
+      score: 34.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.76
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 59.5
+    artifact_dirs: 40
+    catalog_earned: 65.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.1
   facets:
-    access_clarity: 50.0
-    contract_governance: 13.6
-    contract_quality: 49.8
-    developer_ergonomics: 61.9
-    discoverability: 65.0
-    operational_transparency: 39.5
-  previous_composite: 46.9
+    access_clarity: 83.0
+    contract_governance: 35.6
+    contract_quality: 64.2
+    developer_ergonomics: 64.5
+    discoverability: 71.7
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 106
+      total: 67
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 34.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -685,11 +926,33 @@ security:
 - kind: authentication
   name: Dokploy Authentication
   slug: dokploy-authentication
-  summary_line: apiKey · 1 scheme
+  summary_line: apiKey · 2 schemes
 - kind: domain-security
   name: Dokploy Domain Security
   slug: dokploy-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Dokploy Vulnerability Disclosure
+  slug: dokploy-vulnerability-disclosure
+  summary_line: no policy recorded
+- kind: trust-center
+  name: Dokploy Trust Center
+  slug: dokploy-trust-center
+  summary_line: SOC 2, GDPR
+skill_count: 4
+skills:
+- name: deploy-a-compose-template
+  slug: dokploy-deploy-a-compose-template
+  url: https://artifacts.apis.io/dokploy/skills/dokploy-deploy-a-compose-template.md
+- name: deploy-a-docker-image-application
+  slug: dokploy-deploy-a-docker-image-application
+  url: https://artifacts.apis.io/dokploy/skills/dokploy-deploy-a-docker-image-application.md
+- name: provision-a-postgres-database
+  slug: dokploy-provision-a-postgres-database
+  url: https://artifacts.apis.io/dokploy/skills/dokploy-provision-a-postgres-database.md
+- name: schedule-a-postgres-backup
+  slug: dokploy-schedule-a-postgres-backup
+  url: https://artifacts.apis.io/dokploy/skills/dokploy-schedule-a-postgres-backup.md
 slug: dokploy
 tags:
 - Platform-as-a-Service

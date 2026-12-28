@@ -14,37 +14,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 458
-  human_in_the_loop: 1
-  name: Moodys Rms Agentic Access
+- acting_count: 452
+  human_in_the_loop: 0
+  name: Moody's RMS Agentic Access
   operation_count: 780
   slug: moodys-rms-agentic-access
-  summary_line: 780 operations · 458 acting · 1 human-in-the-loop
+  summary_line: 780 operations · 452 acting
 api_count: 3
 apis:
 - description: A collection of REST APIs that let Intelligent Risk Platform tenants automate portfolio management, underwriting, and risk-transfer workflows across Risk Modeler, UnderwriteIQ, TreatyIQ, ExposureIQ, a
@@ -301,12 +313,12 @@ collections:
   slug: open-moodys-rms-risk-modeler
 common:
 - group: other
-  title: ''
+  title: Moody's
   type: ParentCompany
   url: https://apis.io/providers/moodys/
 - group: other
   href: https://artifacts.apis.io/moodys-rms/capabilities/moodys-rms-capability-edges.yml
-  title: ''
+  title: Moody's RMS Business Capability Map
   type: CapabilityMap
   url: capabilities/moodys-rms-capability-edges.yml
 - group: other
@@ -446,6 +458,36 @@ common:
   title: ''
   type: APIReference
   url: https://developer.rms.com/platform/reference
+- group: commercial
+  href: https://artifacts.apis.io/moodys-rms/terms/moodys-rms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moodys-rms-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moodys-rms/privacy/moodys-rms-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moodys-rms-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/moodys-rms/deprecation/moodys-rms-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/moodys-rms-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moodys-rms/eligibility/moodys-rms-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moodys-rms-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moodys-rms/ai-preferences/moodys-rms-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moodys-rms-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moodys-rms/data-license/moodys-rms-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moodys-rms-data-license.yml
 created: '2026-07-25'
 description: 'Moody''s RMS is the catastrophe risk modeling and risk-data business of Moody''s Corporation, headquartered in Newark, California in its home market of the United States and serving property and casualty insurers, reinsurers, brokers, and capital-market participants worldwide. Founded at Stanford in 1988 as Risk Management Solutions and acquired by Moody''s in 2021, the company sells peril models (hurricane, earthquake, flood, wildfire, severe convective storm, terror, cyber, pandemic) and the exposure data infrastructure that carriers use to price, accumulate, and transfer catastrophe risk. Its products run on the cloud-native Intelligent Risk Platform, which fronts Risk Modeler, ExposureIQ, UnderwriteIQ, TreatyIQ, and Risk Data Exchange. Unlike most of the US insurance sector, Moody''s RMS is genuinely API-forward: it operates a public, self-serve ReadMe developer portal at developer.rms.com covering Platform APIs, Risk Modeler, Data Bridge, Location Intelligence, and Climate
   On Demand, publishes downloadable OpenAPI 3.0 definitions and public Postman collections from its own rms-developers GitHub repository, and exposes live REST hosts at api-use1.rms.com and api-euw1.rms.com. Reference documentation is readable without a login, but the APIs themselves are tenant-scoped: keys are issued only to licensed Intelligent Risk Platform tenants, so there is no self-serve signup and no sandbox. Its data-standards posture is cat-risk rather than ACORD — the exchange formats are the RMS EDM/RDM databases, the Risk Data Open Standard (RDOS), and interoperability with CEDE and OED; ACORD appears only as a geocoding-resolution code mapping inside the Location Intelligence API. These are risk-data and analytics APIs, not policy APIs: no quote, bind, issue, or FNOL surface is published.'
@@ -459,14 +501,14 @@ modified: '2026-07-25'
 name: Moody's RMS
 nav: Providers
 network: true
-overview: 'Moody''s RMS publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Platform APIs, Climate On Demand API, Account V1 API, and 47 more. Tagged areas include Insurance, United States, Property and Casualty, Reinsurance, and Risk Data.
+overview: 'Moody''s RMS publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Platform APIs, Climate On Demand API, Account V1 API, and 47 more. Tagged areas include Insurance, United States, Property and Casualty, Reinsurance, and Risk Data.
 
 
   The Moody''s RMS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Moody''s RMS''s developer surface includes changelog, getting-started guide, support, authentication, documentation, API reference, and 26 more developer resources.'
-random_paper: 18
+  Moody''s RMS''s developer surface includes changelog, getting-started guide, support, authentication, documentation, API reference, and 32 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -481,23 +523,40 @@ rules:
     warn: 16
   slug: moodys-rms-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 16.6
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.11
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 43.1
-    developer_ergonomics: 49.4
+    contract_quality: 50.6
+    developer_ergonomics: 57.6
     discoverability: 71.7
-    operational_transparency: 34.2
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -505,12 +564,12 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.1
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 47
@@ -521,9 +580,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -531,25 +590,30 @@ score:
 screenshot: https://apis.io/screenshots/moodys-rms/moodys-rms-2026-08-07T184230.png
 security:
 - kind: authentication
-  name: Moodys Rms Authentication
+  name: Moody's RMS Authentication
   slug: moodys-rms-authentication
   summary_line: apiKey/accessToken · 1 scheme
 - kind: domain-security
-  name: Moodys Rms Domain Security
+  name: Moody's RMS Domain Security
   slug: moodys-rms-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5
 skills:
 - name: Connect an agent to the Platform MCP Server
   slug: moodys-rms-connect-agent-to-platform-mcp
+  url: https://artifacts.apis.io/moodys-rms/skills/moodys-rms-connect-agent-to-platform-mcp.md
 - name: Geocode an address and look up peril hazard
   slug: moodys-rms-geocode-and-look-up-hazard
+  url: https://artifacts.apis.io/moodys-rms/skills/moodys-rms-geocode-and-look-up-hazard.md
 - name: Import and geocode exposure into an EDM
   slug: moodys-rms-import-and-geocode-exposure
+  url: https://artifacts.apis.io/moodys-rms/skills/moodys-rms-import-and-geocode-exposure.md
 - name: Move EDM and RDM databases with Data Bridge
   slug: moodys-rms-move-databases-with-data-bridge
+  url: https://artifacts.apis.io/moodys-rms/skills/moodys-rms-move-databases-with-data-bridge.md
 - name: Run a catastrophe analysis and read the results
   slug: moodys-rms-run-catastrophe-analysis
+  url: https://artifacts.apis.io/moodys-rms/skills/moodys-rms-run-catastrophe-analysis.md
 slug: moodys-rms
 tags:
 - Insurance

@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,21 +64,53 @@ apis:
   baseurl_source: declared
   description: Spotter device discovery
   name: Sofar Ocean Devices API
+  phrasing_intents:
+  - id: getDevices
+    intent: List my Spotter buoys
+    question: Which Spotter buoys are registered to my account?
+  phrasing_ops: 1
   slug: sofar-ocean-devices-api
 - baseURL: https://api.sofarocean.com
   baseurl_source: declared
   description: Data collected by Smart Mooring subsurface sensors
   name: Sofar Ocean Smart Mooring API
+  phrasing_intents:
+  - id: getSensorData
+    intent: Get Smart Mooring sensor data
+    question: How do I get wave and wind data from a Spotter's Smart Mooring sensors?
+  - id: getSensorConfigurationHistory
+    intent: Get Smart Mooring sensor configuration history
+    question: What sensor configurations has a Spotter had over a time window?
+  phrasing_ops: 2
   slug: sofar-ocean-smart-mooring-api
 - baseURL: https://api.sofarocean.com
   baseurl_source: declared
   description: Data collected by onboard Spotter sensors
   name: Sofar Ocean Spotter Data API
+  phrasing_intents:
+  - id: getLatestData
+    intent: Get a Spotter's latest data
+    question: What did my Spotter buoy report most recently?
+  - id: getWaveData
+    intent: Get historical wave and sensor data
+    question: How do I pull wave and wind data from a Spotter over a date range?
+  - id: searchData
+    intent: Search Spotter data in an area
+    question: Can I find all Spotter data within a circle or bounding box over a date range?
+  phrasing_ops: 3
   slug: sofar-ocean-spotter-data-api
 - baseURL: https://api.sofarocean.com
   baseurl_source: declared
   description: Sofar Operational WaveWatch III wave spectra forecast
   name: Sofar Ocean Wave Spectra API
+  phrasing_intents:
+  - id: listWaveSpectraLocations
+    intent: List wave spectra forecast locations
+    question: Which grid points can I request the operational wave spectra forecast for?
+  - id: getWaveSpectra
+    intent: Get wave spectra forecast for a grid point
+    question: How do I download the wave spectra forecast for a single grid point?
+  phrasing_ops: 2
   slug: sofar-ocean-wave-spectra-api
 artifact_total: 16
 asyncapis:
@@ -215,6 +259,26 @@ common:
   title: ''
   type: Website
   url: https://www.sofarocean.com
+- group: commercial
+  href: https://artifacts.apis.io/sofar-ocean/terms/sofar-ocean-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sofar-ocean-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sofar-ocean/privacy/sofar-ocean-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sofar-ocean-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sofar-ocean/eligibility/sofar-ocean-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sofar-ocean-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sofar-ocean/data-license/sofar-ocean-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sofar-ocean-data-license.yml
 created: '2026-07-17'
 description: Sofar Ocean operates one of the world's largest privately owned networks of real-time ocean weather sensors. Its Spotter buoys and Smart Mooring subsurface sensors stream wave, wind, sea-surface temperature, barometric pressure, and acoustic data via cellular and satellite telemetry, and the Wayfinder platform turns that data into maritime voyage optimization. The Sofar API (Spotter & Smart Mooring plus the Operational Wave Spectra forecast) gives developers token-authenticated access to device telemetry, historical and geospatial data queries, subsurface sensor readings, NetCDF wave-spectra forecasts, and outbound data-forwarding webhooks.
 image: https://cdn.prod.website-files.com/64d14310c4accecbf82f0e9f/67eb3186e1334d183e9d2b0e_meta%20image%20sofar%20site-min.jpg
@@ -223,13 +287,13 @@ modified: '2026-07-21'
 name: Sofar Ocean
 nav: Providers
 network: true
-overview: 'Sofar Ocean publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Devices API, Smart Mooring API, Spotter Data API, and 1 more. Tagged areas include Company, Climate, Ocean Data, Weather, and Maritime.
+overview: 'Sofar Ocean publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Devices API, Smart Mooring API, Spotter Data API, and 1 more. Tagged areas include Company, Climate, Ocean Data, Weather, and Maritime.
 
 
   The Sofar Ocean catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sofar Ocean''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, engineering blog, and 21 more developer resources.'
+  Sofar Ocean''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, engineering blog, and 25 more developer resources.'
 random_paper: 22
 rules:
 - authorship: generated
@@ -246,9 +310,20 @@ rules:
   slug: sofar-ocean-rules
 score:
   band: developing
-  composite: 48.4
+  composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 49.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.17
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -256,13 +331,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 57.4
-    developer_ergonomics: 70.8
+    contract_quality: 59.2
+    developer_ergonomics: 69.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 48.4
+    operational_transparency: 26.2
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -278,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -300,10 +375,13 @@ skill_count: 3
 skills:
 - name: Fetch latest Spotter data
   slug: sofar-ocean-fetch-spotter-data
+  url: https://artifacts.apis.io/sofar-ocean/skills/sofar-ocean-fetch-spotter-data.md
 - name: Query historical and area-based Spotter data
   slug: sofar-ocean-historical-and-area-search
+  url: https://artifacts.apis.io/sofar-ocean/skills/sofar-ocean-historical-and-area-search.md
 - name: Read Smart Mooring subsurface sensor data
   slug: sofar-ocean-smart-mooring-sensors
+  url: https://artifacts.apis.io/sofar-ocean/skills/sofar-ocean-smart-mooring-sensors.md
 slug: sofar-ocean
 tags:
 - Company

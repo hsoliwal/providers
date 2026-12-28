@@ -12,11 +12,11 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: IBM
   type: ParentCompany
   url: https://apis.io/providers/ibm/
 - group: other
-  title: ''
+  title: Celequest domain redirect target (IBM Cognos Now!)
   type: Acquisition
   url: https://www.ibm.com/software/data/cognos/products/now/
 created: '2026-07-17'

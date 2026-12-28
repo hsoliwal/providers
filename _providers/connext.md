@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.everclear.org
@@ -221,14 +233,14 @@ modified: '2026-09-15'
 name: Everclear
 nav: Providers
 network: true
-overview: 'Everclear publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batched Intents API, Configs API, History API, and 5 more. Tagged areas include Company, Blockchain, Cryptocurrency, Web3, and Interoperability.
+overview: 'Everclear publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Batched Intents API, Configs API, History API, and 5 more. Tagged areas include Company, Blockchain, Cryptocurrency, Web3, and Interoperability.
 
 
   The Everclear catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Everclear''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 16 more developer resources.'
-random_paper: 23
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -246,7 +258,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -274,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -284,11 +296,11 @@ score:
 screenshot: https://apis.io/screenshots/connext/connext-2026-09-02T145135.png
 security:
 - kind: authentication
-  name: Connext Authentication
+  name: Everclear Authentication
   slug: connext-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Connext Domain Security
+  name: Everclear Domain Security
   slug: connext-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: connext

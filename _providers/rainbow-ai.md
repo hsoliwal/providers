@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Rainbow Ai Agentic Access
+  name: Rainbow.AI Agentic Access
   operation_count: 5
   slug: rainbow-ai-agentic-access
   summary_line: 5 operations
@@ -52,21 +64,44 @@ apis:
   baseurl_source: declared
   description: Minute-by-minute precipitation forecasting operations
   name: Rainbow.AI Nowcast API
+  phrasing_intents:
+  - id: getNowcast
+    intent: Get a 4-hour precipitation nowcast
+    question: What is the minute-by-minute rainfall forecast for the next four hours at a location?
+  phrasing_ops: 1
   slug: rainbow-ai-nowcast-api
 - baseURL: https://api.rainbow.ai/v1
   baseurl_source: declared
   description: Real-time radar data operations
   name: Rainbow.AI Radar API
+  phrasing_intents:
+  - id: getRadarData
+    intent: Get radar precipitation data for a location
+    question: What is the current precipitation intensity and type at a given latitude and longitude?
+  phrasing_ops: 1
   slug: rainbow-ai-radar-api
 - baseURL: https://api.rainbow.ai/v1
   baseurl_source: declared
   description: Map snapshot and static image operations
   name: Rainbow.AI Snapshots API
+  phrasing_intents:
+  - id: getMapSnapshot
+    intent: Get a weather map preview for a bounding box
+    question: Can I get a static weather map thumbnail for a bounding box?
+  phrasing_ops: 1
   slug: rainbow-ai-snapshots-api
 - baseURL: https://api.rainbow.ai/v1
   baseurl_source: declared
   description: Weather map tile retrieval operations
   name: Rainbow.AI Tiles API
+  phrasing_intents:
+  - id: getMapTile
+    intent: Get a weather map tile
+    question: How do I get a precipitation map tile for a zoom level and tile coordinates?
+  - id: getAvailableTimestamps
+    intent: List available weather tile timestamps
+    question: Which timestamps have weather map tiles available for an animation slider?
+  phrasing_ops: 2
   slug: rainbow-ai-tiles-api
 artifact_total: 29
 collections:
@@ -182,22 +217,37 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/rainbow-ai-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/rainbow-ai/terms/rainbow-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rainbow-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rainbow-ai/eligibility/rainbow-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rainbow-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rainbow-ai/data-license/rainbow-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rainbow-ai-data-license.yml
 created: '2025-02-06'
 description: Rainbow.AI provides hyperlocal precipitation forecasting APIs that deliver minute-by-minute rain and snow predictions at 1 km resolution, helping businesses and developers optimize weather-sensitive operations with accurate nowcast and map tile data globally.
 examples:
 - key_count: 2
-  name: Rainbow Ai Get Map Tile Example
+  name: Rainbow.AI Get Map Tile Example
   slug: rainbow-ai-get-map-tile-example
 - key_count: 2
-  name: Rainbow Ai Get Nowcast Example
+  name: Rainbow.AI Get Nowcast Example
   slug: rainbow-ai-get-nowcast-example
 - key_count: 2
-  name: Rainbow Ai Get Radar Data Example
+  name: Rainbow.AI Get Radar Data Example
   slug: rainbow-ai-get-radar-data-example
 finops:
 - has_sources: true
   method: derived
-  name: Rainbow Ai Finops
+  name: Rainbow.AI Finops
   primary_unit: 1k calls
   service_category: ''
   slug: rainbow-ai-finops
@@ -208,7 +258,7 @@ json_schemas:
   property_count: 3
   slug: rainbow-ai-nowcast-response
 json_structures:
-- name: Rainbow Ai Nowcast Structure
+- name: Rainbow.AI Nowcast Structure
   property_count: 0
   slug: rainbow-ai-nowcast-structure
 jsonld:
@@ -221,24 +271,24 @@ modified: '2026-05-19'
 name: Rainbow.AI
 nav: Providers
 network: true
-overview: 'Rainbow.AI publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Nowcast API, Radar API, Snapshots API, and 1 more. Tagged areas include Weather, Precipitation, Forecasting, Nowcast, and Radar.
+overview: 'Rainbow.AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Nowcast API, Radar API, Snapshots API, and 1 more. Tagged areas include Weather, Precipitation, Forecasting, Nowcast, and Radar.
 
 
   The Rainbow.AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Rainbow.AI''s developer surface includes authentication, documentation, signup flow, pricing, and 14 more developer resources.'
+  Rainbow.AI''s developer surface includes authentication, documentation, signup flow, pricing, and 17 more developer resources.'
 plans:
-- name: Rainbow Ai Plans Pricing
+- name: Rainbow.AI Plans Pricing
   plan_count: 6
   slug: rainbow-ai-plans-pricing
-- name: Rainbow Ai Price Estimates
+- name: Rainbow.AI Price Estimates
   plan_count: 0
   slug: rainbow-ai-price-estimates
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Rainbow Ai Rate Limits
+  name: Rainbow.AI Rate Limits
   slug: rainbow-ai-rate-limits
 rules:
 - authorship: generated
@@ -266,9 +316,20 @@ rules:
   slug: rainbow-ai-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    base: 48.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.97
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 80.4
     catalog_earned_first_party: 12.0
     catalog_gap: 34.6
@@ -276,13 +337,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 68.1
     contract_governance: 27.3
-    contract_quality: 59.5
-    developer_ergonomics: 22.6
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 48.3
+    contract_quality: 67.1
+    developer_ergonomics: 22.1
+    discoverability: 73.2
+    operational_transparency: 26.2
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     contracts:
@@ -295,9 +356,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -306,13 +367,13 @@ score:
 screenshot: https://apis.io/screenshots/rainbow-ai/rainbow-ai-2026-06-20T192610.png
 security:
 - kind: authentication
-  name: Rainbow Ai Authentication
+  name: Rainbow.AI Authentication
   slug: rainbow-ai-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Rainbow Ai Domain Security
+  name: Rainbow.AI Domain Security
   slug: rainbow-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: rainbow-ai
 tags:
 - Weather

@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-12-26'
 api_count: 18
 apis:
 - baseURL: https://api.antavo.com
@@ -596,7 +608,7 @@ common:
   url: https://antavo.com/feed/
 - group: other
   href: https://artifacts.apis.io/antavo/capabilities/antavo-capability-edges.yml
-  title: ''
+  title: Antavo Business Capability Map
   type: CapabilityMap
   url: capabilities/antavo-capability-edges.yml
 - group: other
@@ -763,7 +775,7 @@ common:
   type: PrivacyPolicy
   url: https://antavo.com/legals/privacy/
 - group: build
-  title: ''
+  title: Antavo APIs Postman collection
   type: Postman
   url: https://documenter.getpostman.com/view/31303107/2sAYdmkTFm
 - group: agent
@@ -855,24 +867,34 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/antavo/skills/antavo-submit-loyalty-event.md
-  title: ''
+  title: Submit a loyalty event to Antavo
   type: AgentSkill
   url: skills/antavo-submit-loyalty-event.md
 - group: agent
   href: https://artifacts.apis.io/antavo/skills/antavo-async-event-ingestion.md
-  title: ''
+  title: Ingest events asynchronously with an Antavo OAuth token
   type: AgentSkill
   url: skills/antavo-async-event-ingestion.md
 - group: agent
   href: https://artifacts.apis.io/antavo/skills/antavo-member-experience-and-reward-claim.md
-  title: ''
+  title: Build a headless member experience and claim a reward
   type: AgentSkill
   url: skills/antavo-member-experience-and-reward-claim.md
 - group: agent
   href: https://artifacts.apis.io/antavo/skills/antavo-cart-promotions-and-points-preview.md
-  title: ''
+  title: Preview points and apply cart promotions at checkout
   type: AgentSkill
   url: skills/antavo-cart-promotions-and-points-preview.md
+- group: other
+  href: https://artifacts.apis.io/antavo/privacy/antavo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/antavo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/antavo/compliance/antavo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/antavo-compliance.yml
 created: '2026-07-10'
 description: Antavo is an enterprise loyalty management platform - the Antavo AI Loyalty Cloud - that lets brands build and run omnichannel, multi-brand, multi-country loyalty programs. Its API-first, headless Loyalty Engine exposes a comprehensive REST API covering customer events, customer profiles, the headless Display surface for loyalty experiences, configurable entities (rewards, challenges, stores, products, transactions), coupons, offers, leaderboards, clubs, promotions, and bulk operations. Requests use standard HTTP verbs with JSON, secured by API key/secret with optional request signing, IP filtering, and token-based auth. API access is provisioned per Antavo environment for enterprise customers, while the developer documentation is fully public.
 finops:
@@ -889,18 +911,18 @@ modified: '2026-10-06'
 name: Antavo
 nav: Providers
 network: true
-overview: 'Antavo publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Async Events API, Authentication API, and 26 more. Tagged areas include Loyalty, Customer Loyalty, Rewards, Enterprise, and Headless.
+overview: 'Antavo publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Activities API, Async Events API, Authentication API, and 26 more. Tagged areas include Loyalty, Customer Loyalty, Rewards, Enterprise, and Headless.
 
 
   The Antavo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Antavo''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, pricing, and 53 more developer resources.'
+  Antavo''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, pricing, and 55 more developer resources.'
 plans:
 - name: Antavo Plans Pricing
   plan_count: 2
   slug: antavo-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: Antavo Rate Limits
@@ -925,23 +947,40 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 71.1
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.9
+      facet: regulatory
+      mean: 15.1
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.61
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 57.0
-    developer_ergonomics: 78.0
+    contract_quality: 57.2
+    developer_ergonomics: 76.2
     discoverability: 78.6
-    operational_transparency: 92.1
-  previous_composite: 68.4
+    operational_transparency: 85.7
+  previous_composite: 66.6
   provenance:
     conformance: first-party
     contracts:
@@ -956,13 +995,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/antavo/antavo-2026-07-25T200404.png
 security:
 - kind: authentication
@@ -985,12 +1024,16 @@ skill_count: 4
 skills:
 - name: Ingest events asynchronously with an Antavo OAuth token
   slug: antavo-async-event-ingestion
+  url: https://artifacts.apis.io/antavo/skills/antavo-async-event-ingestion.md
 - name: Preview points and apply cart promotions at checkout
   slug: antavo-cart-promotions-and-points-preview
+  url: https://artifacts.apis.io/antavo/skills/antavo-cart-promotions-and-points-preview.md
 - name: Build a headless member experience and claim a reward
   slug: antavo-member-experience-and-reward-claim
+  url: https://artifacts.apis.io/antavo/skills/antavo-member-experience-and-reward-claim.md
 - name: Submit a loyalty event to Antavo
   slug: antavo-submit-loyalty-event
+  url: https://artifacts.apis.io/antavo/skills/antavo-submit-loyalty-event.md
 slug: antavo
 tags:
 - Loyalty

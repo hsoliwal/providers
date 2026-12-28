@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -168,52 +180,52 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/toornament
 - group: company
-  title: ''
+  title: Toornament Website
   type: Website
   url: https://www.toornament.com/
 - group: docs
-  title: ''
+  title: Toornament Developer Documentation
   type: Documentation
   url: https://developer.toornament.com/
 - group: start
-  title: ''
+  title: Getting Started Guide
   type: GettingStarted
   url: https://developer.toornament.com/v2/overview/get-started
 - group: start
-  title: ''
+  title: Toornament Sign Up
   type: Signup
   url: https://www.toornament.com/signup/
 - group: start
-  title: ''
+  title: Toornament Login
   type: Login
   url: https://app.toornament.com/
 - group: commercial
-  title: ''
+  title: API Pricing
   type: Pricing
   url: https://www.toornament.com/en_US/p/tournament-api
 - group: design
   href: https://artifacts.apis.io/toornament/json-ld/toornament-context.jsonld
-  title: ''
+  title: Toornament JSON-LD Context
   type: JSONLD
   url: json-ld/toornament-context.jsonld
 - group: docs
   href: https://artifacts.apis.io/toornament/json-schema/toornament-tournament-schema.json
-  title: ''
+  title: Toornament Tournament Schema
   type: JSONSchema
   url: json-schema/toornament-tournament-schema.json
 - group: design
   href: https://artifacts.apis.io/toornament/json-structure/toornament-tournament-structure.json
-  title: ''
+  title: Toornament Tournament Structure
   type: JSONStructure
   url: json-structure/toornament-tournament-structure.json
 - group: design
   href: https://artifacts.apis.io/toornament/rules/toornament-rules.yml
-  title: ''
+  title: Toornament Spectral Rules
   type: SpectralRules
   url: rules/toornament-rules.yml
 - group: design
   href: https://artifacts.apis.io/toornament/vocabulary/toornament-vocabulary.yml
-  title: ''
+  title: Toornament Vocabulary
   type: Vocabulary
   url: vocabulary/toornament-vocabulary.yml
 - group: company
@@ -276,7 +288,7 @@ modified: '2026-05-19'
 name: Toornament
 nav: Providers
 network: true
-overview: 'Toornament publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Disciplines API, Matches API, Participants API, and 6 more. Tagged areas include Esports, Gaming, Tournaments, Brackets, and Competitions.
+overview: 'Toornament publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Disciplines API, Matches API, Participants API, and 6 more. Tagged areas include Esports, Gaming, Tournaments, Brackets, and Competitions.
 
 
   The Toornament catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -322,8 +334,25 @@ scopes:
   slug: toornament-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.58
   coverage:
     artifact_dirs: 20
     catalog_earned: 57.0
@@ -333,13 +362,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 58.2
-    developer_ergonomics: 36.9
+    contract_quality: 65.4
+    developer_ergonomics: 36.0
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 38.8
+    operational_transparency: 7.1
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     contracts:
@@ -352,9 +381,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -19,98 +19,210 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 9
+- acting_count: 7
   human_in_the_loop: 0
-  name: Abstract Api Agentic Access
+  name: Abstract API Agentic Access
   operation_count: 25
   slug: abstract-api-agentic-access
-  summary_line: 25 operations · 9 acting
+  summary_line: 25 operations · 7 acting
 api_count: 13
 apis:
 - baseURL: https://vat.abstractapi.com/v1/
   baseurl_source: declared
   description: VAT number validation and rate lookup
   name: Abstract API VAT Validation API
+  phrasing_intents:
+  - id: validateVATNumber
+    intent: Validate a VAT number and company
+    question: Is this VAT number valid and which company does it belong to?
+  - id: getVATRates
+    intent: Look up a country's VAT rates
+    question: What VAT rates apply in a given country?
+  - id: calculateVAT
+    intent: Calculate VAT-inclusive or VAT-exclusive price
+    question: How much is a given amount including VAT in a country?
+  phrasing_ops: 3
   slug: abstract-api-vat-validation-api
 - baseURL: https://avatars.abstractapi.com/v1/
   baseurl_source: declared
   description: The Abstract Avatars API API from Abstract API — 1 operation(s) for abstract avatars api.
   name: Abstract API Abstract Avatars API
+  phrasing_intents:
+  - id: getAvatar
+    intent: Generate an avatar image from a name
+    question: How do I get a square avatar image with someone's initials?
+  - id: postAvatar
+    intent: Generate an avatar image from a name (POST)
+    question: Can I send the name in a POST body instead of the query string?
+  phrasing_ops: 2
   slug: abstract-api-abstract-avatars-api-api
-- baseURL: https://avatars.abstractapi.com/v1/
-  baseurl_source: declared
+- baseURL: https://vat.abstractapi.com/v1
+  baseurl_source: contract
   description: The Calculate API from Abstract API — 1 operation(s) for calculate.
   name: Abstract API Calculate API
+  phrasing_intents:
+  - id: getCalculateVat
+    intent: Calculate VAT for an amount (GET)
+    question: How much VAT applies to a price in a given country?
+  - id: postCalculateVat
+    intent: Calculate VAT for an amount (POST)
+    question: Can I send VAT calculation parameters in a JSON body?
+  phrasing_ops: 2
   slug: abstract-api-calculate-api
-- baseURL: https://avatars.abstractapi.com/v1/
-  baseurl_source: declared
+- baseURL: https://vat.abstractapi.com/v1
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Categories API from Abstract API — 1 operation(s) for categories.
   name: Abstract API Categories API
+  phrasing_intents:
+  - id: getVatCategories
+    intent: List VAT rates and categories for a country
+    question: What VAT rates apply in a given country?
+  - id: postVatCategories
+    intent: List VAT rates and categories for a country (POST)
+    question: Can I POST the country code to get VAT categories?
+  phrasing_ops: 2
   slug: abstract-api-categories-api
-- baseURL: https://avatars.abstractapi.com/v1/
-  baseurl_source: declared
+- baseURL: https://exchange-rates.abstractapi.com/v1
+  baseurl_source: contract
   description: The Convert API from Abstract API — 1 operation(s) for convert.
   name: Abstract API Convert API
+  phrasing_intents:
+  - id: getConvertExchangeRate
+    intent: Convert an amount between currencies
+    question: How many US dollars is 100 euros worth today?
+  - id: postConvertExchangeRate
+    intent: Convert an amount between currencies (POST)
+    question: Can I send a currency conversion request in a JSON body?
+  phrasing_ops: 2
   slug: abstract-api-convert-api
-- baseURL: https://avatars.abstractapi.com/v1/
-  baseurl_source: declared
+- baseURL: https://timezone.abstractapi.com/v1
+  baseurl_source: contract
   description: The Convert Time API from Abstract API — 1 operation(s) for convert time.
   name: Abstract API Convert Time API
+  phrasing_intents:
+  - id: getConvertTime
+    intent: Convert a time between two locations (GET)
+    question: What time is it in Paris right now compared with New York?
+  - id: postConvertTime
+    intent: Convert a time between two locations (POST)
+    question: Can I post a time conversion request instead of using query parameters?
+  phrasing_ops: 2
   slug: abstract-api-convert-time-api
-- baseURL: https://avatars.abstractapi.com/v1/
-  baseurl_source: declared
+- baseURL: https://timezone.abstractapi.com/v1
+  baseurl_source: contract
   description: The Current Time API from Abstract API — 1 operation(s) for current time.
   name: Abstract API Current Time API
+  phrasing_intents:
+  - id: getCurrentTime
+    intent: Get the current time and timezone for a location
+    question: What time is it right now in a city or country?
+  - id: postCurrentTime
+    intent: Get the current time and timezone for a location (POST)
+    question: Can I send a location in a JSON body to get its current time?
+  phrasing_ops: 2
   slug: abstract-api-current-time-api
-- baseURL: https://avatars.abstractapi.com/v1/
-  baseurl_source: declared
+- baseURL: https://exchange-rates.abstractapi.com/v1
+  baseurl_source: contract
   description: The Historical API from Abstract API — 1 operation(s) for historical.
   name: Abstract API Historical API
+  phrasing_intents:
+  - id: getHistoricalExchangeRates
+    intent: Get historical exchange rates for a base currency
+    question: What were the exchange rates for USD on a past date?
+  - id: postHistoricalExchangeRates
+    intent: Get historical exchange rates via POST
+    question: Can I send a historical rate request in a JSON body?
+  phrasing_ops: 2
   slug: abstract-api-historical-api
-- baseURL: https://avatars.abstractapi.com/v1/
-  baseurl_source: declared
+- baseURL: https://exchange-rates.abstractapi.com/v1
+  baseurl_source: contract
   description: The Live API from Abstract API — 1 operation(s) for live.
   name: Abstract API Live API
+  phrasing_intents:
+  - id: getLiveExchangeRates
+    intent: Get live exchange rates for a base currency
+    question: What is the latest exchange rate from USD to EUR?
+  - id: postLiveExchangeRates
+    intent: Post a base currency for live exchange rates
+    question: Can I send a base currency in a JSON body to get live rates?
+  phrasing_ops: 2
   slug: abstract-api-live-api
-- baseURL: https://avatars.abstractapi.com/v1/
-  baseurl_source: declared
+- baseURL: https://images.abstractapi.com/v1
+  baseurl_source: contract
   description: The Upload API from Abstract API — 1 operation(s) for upload.
   name: Abstract API Upload API
+  phrasing_intents:
+  - id: getImageUploadOptions
+    intent: Get image upload processing options
+    question: What compression and quality options does the image upload endpoint accept?
+  - id: postImageUpload
+    intent: Compress, convert and resize an uploaded image
+    question: How do I compress and resize an image in one upload request?
+  phrasing_ops: 2
   slug: abstract-api-upload-api
-- baseURL: https://avatars.abstractapi.com/v1/
-  baseurl_source: declared
+- baseURL: https://images.abstractapi.com/v1
+  baseurl_source: contract
   description: The Url API from Abstract API — 1 operation(s) for url.
   name: Abstract API URL API
+  phrasing_intents:
+  - id: getImageFromUrl
+    intent: Compress and convert an image from a URL
+    question: How do I compress an image hosted on a public URL?
+  - id: postImageFromUrl
+    intent: Resize, compress and convert an image from a URL
+    question: How do I resize an image from a URL in one request?
+  phrasing_ops: 2
   slug: abstract-api-url-api
-- baseURL: https://avatars.abstractapi.com/v1/
-  baseurl_source: declared
+- baseURL: https://vat.abstractapi.com/v1
+  baseurl_source: contract
   description: The Validate API from Abstract API — 1 operation(s) for validate.
   name: Abstract API Validate API
+  phrasing_intents:
+  - id: getValidateVat
+    intent: Validate a VAT number
+    question: Is this VAT number valid?
+  - id: postValidateVat
+    intent: Validate a VAT number (POST)
+    question: Can I send a VAT number to validate in a POST body?
+  phrasing_ops: 2
   slug: abstract-api-validate-api
 arazzos:
 - description: Enrich a company by domain, screenshot its site, and generate a name avatar.
@@ -316,52 +428,52 @@ common:
   url: https://www.postman.com/kinlaneapi/abstract-api/overview
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-company-to-screenshot-and-avatar-workflow.yml
-  title: ''
+  title: Abstract API Company Enrichment to Screenshot and Avatar
   type: Arazzo
   url: arazzo/abstract-api-company-to-screenshot-and-avatar-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-currency-live-and-convert-workflow.yml
-  title: ''
+  title: Abstract API Live Exchange Rate and Conversion
   type: Arazzo
   url: arazzo/abstract-api-currency-live-and-convert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-email-to-company-enrichment-workflow.yml
-  title: ''
+  title: Abstract API Email to Company Enrichment
   type: Arazzo
   url: arazzo/abstract-api-email-to-company-enrichment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-iban-and-company-verification-workflow.yml
-  title: ''
+  title: Abstract API IBAN and Company Verification
   type: Arazzo
   url: arazzo/abstract-api-iban-and-company-verification-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-ip-geolocation-to-currency-conversion-workflow.yml
-  title: ''
+  title: Abstract API IP Geolocation to Currency Conversion
   type: Arazzo
   url: arazzo/abstract-api-ip-geolocation-to-currency-conversion-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-ip-geolocation-to-timezone-holidays-workflow.yml
-  title: ''
+  title: Abstract API IP Geolocation to Timezone and Holidays
   type: Arazzo
   url: arazzo/abstract-api-ip-geolocation-to-timezone-holidays-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-ip-security-and-geolocation-workflow.yml
-  title: ''
+  title: Abstract API IP Security and Geolocation
   type: Arazzo
   url: arazzo/abstract-api-ip-security-and-geolocation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-phone-to-timezone-workflow.yml
-  title: ''
+  title: Abstract API Phone Validation to Local Time
   type: Arazzo
   url: arazzo/abstract-api-phone-to-timezone-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-screenshot-scrape-and-process-workflow.yml
-  title: ''
+  title: Abstract API Screenshot, Scrape, and Image Processing
   type: Arazzo
   url: arazzo/abstract-api-screenshot-scrape-and-process-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-vat-validation-to-rates-and-calculation-workflow.yml
-  title: ''
+  title: Abstract API VAT Validation to Rates and Calculation
   type: Arazzo
   url: arazzo/abstract-api-vat-validation-to-rates-and-calculation-workflow.yml
 - group: company
@@ -410,6 +522,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/abstract-api-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.abstractapi.com/integrations
 - group: other
   href: https://artifacts.apis.io/abstract-api/a2a/abstract-api-a2a.yml
   title: ''
@@ -531,59 +647,84 @@ common:
   title: ''
   type: Contact
   url: mailto:team@abstractapi.com
+- group: commercial
+  href: https://artifacts.apis.io/abstract-api/terms/abstract-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abstract-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abstract-api/privacy/abstract-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abstract-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abstract-api/eligibility/abstract-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/abstract-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/abstract-api/ai-preferences/abstract-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/abstract-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/abstract-api/data-license/abstract-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/abstract-api-data-license.yml
 created: '2025-02-24'
 description: Abstract API is a platform that offers a wide range of API services for developers to easily integrate various functionalities into their applications. Services include IP geolocation, IP intelligence, email validation, phone validation, currency exchange, website screenshots, image processing, web scraping, company enrichment, public holidays, timezone lookup, VAT validation, IBAN validation, and user avatar generation. Abstract API provides a seamless way for developers to access powerful features without having to build them from scratch.
 examples:
 - key_count: 6
-  name: Abstract Api Calculatevat Example
+  name: Abstract API Calculatevat Example
   slug: abstract-api-calculatevat-example
 - key_count: 6
-  name: Abstract Api Convertcurrency Example
+  name: Abstract API Convertcurrency Example
   slug: abstract-api-convertcurrency-example
 - key_count: 6
-  name: Abstract Api Converttime Example
+  name: Abstract API Converttime Example
   slug: abstract-api-converttime-example
 - key_count: 6
-  name: Abstract Api Getcompanyenrichment Example
+  name: Abstract API Getcompanyenrichment Example
   slug: abstract-api-getcompanyenrichment-example
 - key_count: 6
-  name: Abstract Api Getcurrenttime Example
+  name: Abstract API Getcurrenttime Example
   slug: abstract-api-getcurrenttime-example
 - key_count: 6
-  name: Abstract Api Getemailreputation Example
+  name: Abstract API Getemailreputation Example
   slug: abstract-api-getemailreputation-example
 - key_count: 6
-  name: Abstract Api Gethistoricalexchangerates Example
+  name: Abstract API Gethistoricalexchangerates Example
   slug: abstract-api-gethistoricalexchangerates-example
 - key_count: 6
-  name: Abstract Api Getipgeolocation Example
+  name: Abstract API Getipgeolocation Example
   slug: abstract-api-getipgeolocation-example
 - key_count: 6
-  name: Abstract Api Getipintelligence Example
+  name: Abstract API Getipintelligence Example
   slug: abstract-api-getipintelligence-example
 - key_count: 6
-  name: Abstract Api Getliveexchangerates Example
+  name: Abstract API Getliveexchangerates Example
   slug: abstract-api-getliveexchangerates-example
 - key_count: 6
-  name: Abstract Api Getphoneintelligence Example
+  name: Abstract API Getphoneintelligence Example
   slug: abstract-api-getphoneintelligence-example
 - key_count: 6
-  name: Abstract Api Getpublicholidays Example
+  name: Abstract API Getpublicholidays Example
   slug: abstract-api-getpublicholidays-example
 - key_count: 6
-  name: Abstract Api Getvatrates Example
+  name: Abstract API Getvatrates Example
   slug: abstract-api-getvatrates-example
 - key_count: 6
-  name: Abstract Api Processimagebyurl Example
+  name: Abstract API Processimagebyurl Example
   slug: abstract-api-processimagebyurl-example
 - key_count: 6
-  name: Abstract Api Scrapewebpage Example
+  name: Abstract API Scrapewebpage Example
   slug: abstract-api-scrapewebpage-example
 - key_count: 6
-  name: Abstract Api Validateiban Example
+  name: Abstract API Validateiban Example
   slug: abstract-api-validateiban-example
 - key_count: 6
-  name: Abstract Api Validatevatnumber Example
+  name: Abstract API Validatevatnumber Example
   slug: abstract-api-validatevatnumber-example
 - key_count: 11
   name: Company Enrichment Company Enrichment Response Example
@@ -693,7 +834,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Abstract Api Finops
+  name: Abstract API Finops
   primary_unit: requests
   service_category: ''
   slug: abstract-api-finops
@@ -905,7 +1046,7 @@ json_schemas:
   property_count: 3
   slug: web-scraping-web-scraping-response
 json_structures:
-- name: Abstract Api Structure
+- name: Abstract API Structure
   property_count: 0
   slug: abstract-api-structure
 - name: Company Enrichment Company Enrichment Response Structure
@@ -1075,24 +1216,24 @@ modified: '2026-08-29'
 name: Abstract API
 nav: Providers
 network: true
-overview: 'Abstract API publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including VAT Validation API, Abstract Avatars API, Calculate API, and 9 more. Tagged areas include Avatars, Company Enrichment, Contacts, Currency, and Email Verification.
+overview: 'Abstract API publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including VAT Validation API, Abstract Avatars API, Calculate API, and 9 more. Tagged areas include Avatars, Company Enrichment, Contacts, Currency, and Email Verification.
 
 
   The Abstract API catalog on APIs.io includes 13 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Abstract API''s developer surface includes authentication, developer portal, signup flow, documentation, getting-started guide, API reference, support, and 57 more developer resources.'
+  Abstract API''s developer surface includes authentication, developer portal, signup flow, documentation, getting-started guide, API reference, support, and 63 more developer resources.'
 plans:
-- name: Abstract Api Plans Pricing
+- name: Abstract API Plans Pricing
   plan_count: 5
   slug: abstract-api-plans-pricing
-- name: Abstract Api Price Estimates
+- name: Abstract API Price Estimates
   plan_count: 0
   slug: abstract-api-price-estimates
 random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Abstract Api Rate Limits
+  name: Abstract API Rate Limits
   slug: abstract-api-rate-limits
 rules:
 - authorship: generated
@@ -1120,23 +1261,46 @@ rules:
   slug: abstract-api-spectral-rules
 score:
   band: strong
-  composite: 63.8
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 15.1
+      score: 22.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.03
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 45.5
-    contract_quality: 47.3
-    developer_ergonomics: 72.6
+    contract_quality: 52.1
+    developer_ergonomics: 70.9
     discoverability: 80.0
-    operational_transparency: 42.1
-  previous_composite: 63.2
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1152,9 +1316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1162,17 +1326,18 @@ score:
 screenshot: https://apis.io/screenshots/abstract-api/abstract-api-2026-06-20T163436.png
 security:
 - kind: authentication
-  name: Abstract Api Authentication
+  name: Abstract API Authentication
   slug: abstract-api-authentication
   summary_line: apiKey/http · 1 scheme
 - kind: domain-security
-  name: Abstract Api Domain Security
+  name: Abstract API Domain Security
   slug: abstract-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: Abstractapi
   slug: abstract-api-abstractapi
+  url: https://artifacts.apis.io/abstract-api/skills/abstract-api-abstractapi.md
 slug: abstract-api
 tags:
 - Avatars

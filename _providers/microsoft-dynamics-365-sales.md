@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,30 +22,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.6
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -310,7 +322,7 @@ common:
   url: https://news.microsoft.com/leadership
 - group: other
   href: https://artifacts.apis.io/microsoft-dynamics-365-sales/capabilities/microsoft-dynamics-365-sales-capability-edges.yml
-  title: ''
+  title: Microsoft Dynamics 365 Sales Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-dynamics-365-sales-capability-edges.yml
 - group: other
@@ -527,6 +539,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/microsoft-dynamics-365-sales-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-dynamics-365-sales/terms/microsoft-dynamics-365-sales-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-dynamics-365-sales-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-dynamics-365-sales/deprecation/microsoft-dynamics-365-sales-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-dynamics-365-sales-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-dynamics-365-sales/eligibility/microsoft-dynamics-365-sales-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-dynamics-365-sales-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-dynamics-365-sales/ai-preferences/microsoft-dynamics-365-sales-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-dynamics-365-sales-ai-preferences.yml
 created: '2026-05-11'
 description: Microsoft Dynamics 365 Sales is Microsoft's enterprise CRM application for managing leads, opportunities, accounts, contacts, sales pipelines, forecasts, and customer relationships, built on the Microsoft Dataverse platform and integrated with Microsoft 365, Teams, Copilot, and Power Platform. Developers programmatically interact with Dynamics 365 Sales data through the Dataverse Web API, an OData v4.0 RESTful interface that exposes every table, action, and function in a Sales environment. The Dataverse Web API uses OAuth 2.0 (Microsoft Entra ID) Bearer token authentication and is reached at a per-environment endpoint such as https://{org}.api.crm.dynamics.com/api/data/v9.2/.
 finops:
@@ -559,13 +591,13 @@ modified: '2026-08-13'
 name: Microsoft Dynamics 365 Sales
 nav: Providers
 network: true
-overview: 'Microsoft Dynamics 365 Sales publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, $batch API, Contacts API, and 9 more. Tagged areas include CRM, Sales, Dynamics 365, Microsoft, and Dataverse.
+overview: 'Microsoft Dynamics 365 Sales publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Accounts API, $batch API, Contacts API, and 9 more. Tagged areas include CRM, Sales, Dynamics 365, Microsoft, and Dataverse.
 
 
   The Microsoft Dynamics 365 Sales catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Microsoft Dynamics 365 Sales'' developer surface includes authentication, documentation, pricing, signup flow, engineering blog, API reference, getting-started guide, and 50 more developer resources.'
+  Microsoft Dynamics 365 Sales'' developer surface includes authentication, documentation, pricing, signup flow, engineering blog, API reference, getting-started guide, and 54 more developer resources.'
 plans:
 - name: Microsoft Dynamics 365 Sales Plans Pricing
   plan_count: 5
@@ -573,7 +605,7 @@ plans:
 - name: Microsoft Dynamics 365 Sales Price Estimates
   plan_count: 0
   slug: microsoft-dynamics-365-sales-price-estimates
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: Microsoft Dynamics 365 Sales Rate Limits
@@ -598,23 +630,40 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 77.5
+  composite: 76.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.71
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 46
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 66.8
-    developer_ergonomics: 80.4
-    discoverability: 76.7
-    operational_transparency: 89.5
-  previous_composite: 74.0
+    contract_quality: 68.7
+    developer_ergonomics: 80.8
+    discoverability: 80.0
+    operational_transparency: 88.1
+  previous_composite: 76.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -630,9 +679,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -659,12 +708,16 @@ skill_count: 4
 skills:
 - name: microsoft-dynamics-365-sales-bulk-sync
   slug: microsoft-dynamics-365-sales-bulk-sync
+  url: https://artifacts.apis.io/microsoft-dynamics-365-sales/skills/microsoft-dynamics-365-sales-bulk-sync.md
 - name: microsoft-dynamics-365-sales-lead-to-opportunity
   slug: microsoft-dynamics-365-sales-lead-to-opportunity
+  url: https://artifacts.apis.io/microsoft-dynamics-365-sales/skills/microsoft-dynamics-365-sales-lead-to-opportunity.md
 - name: microsoft-dynamics-365-sales-mcp-sales-insights
   slug: microsoft-dynamics-365-sales-mcp-sales-insights
+  url: https://artifacts.apis.io/microsoft-dynamics-365-sales/skills/microsoft-dynamics-365-sales-mcp-sales-insights.md
 - name: microsoft-dynamics-365-sales-quote-to-invoice
   slug: microsoft-dynamics-365-sales-quote-to-invoice
+  url: https://artifacts.apis.io/microsoft-dynamics-365-sales/skills/microsoft-dynamics-365-sales-quote-to-invoice.md
 slug: microsoft-dynamics-365-sales
 tags:
 - CRM

@@ -21,32 +21,44 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: API reference for Myst (no machine-readable spec found)
   name: Myst API
   slug: myst-api
-artifact_total: 5
+artifact_total: 4
 common:
 - group: agent
   href: https://artifacts.apis.io/myst/llms/myst-llms.txt
@@ -89,15 +101,21 @@ plans:
 - name: Myst Plans Pricing
   plan_count: 0
   slug: myst-plans-pricing
-random_paper: 5
-scopes:
-- name: Myst Scopes
-  scope_count: 0
-  slug: myst-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+random_paper: 21
 score:
   band: minimal
-  composite: 5.8
+  composite: 3.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 5.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.59
   coverage:
     artifact_dirs: 19
     catalog_earned: 20.0
@@ -110,10 +128,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 42.9
     operational_transparency: 0.0
-  previous_composite: 5.8
+  previous_composite: 3.6
   provenance:
     conformance: unknown
     mcp: unknown
@@ -122,9 +140,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

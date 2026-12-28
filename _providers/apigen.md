@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
-  name: Apigen Agentic Access
+  name: APIGen Agentic Access
   operation_count: 39
   slug: apigen-agentic-access
   summary_line: 39 operations · 23 acting · 1 human-in-the-loop
@@ -138,7 +150,7 @@ common:
   url: finops/apigen-finops.yml
 - group: other
   href: https://artifacts.apis.io/apigen/capabilities/apigen-capability-edges.yml
-  title: ''
+  title: APIGen Business Capability Map
   type: CapabilityMap
   url: capabilities/apigen-capability-edges.yml
 - group: company
@@ -188,16 +200,16 @@ created: '2025-01-08'
 description: ApiGen is an open source PHP API documentation generator that automatically produces smart and simple documentation from PHP source code. It supports PHP 7.1+ including all PHP 8.3 features like enums, union types, readonly classes, and intersection types. ApiGen is maintained by the ApiGen GitHub organization and can be installed via Docker, Phar binary, or Composer.
 examples:
 - key_count: 4
-  name: Apigen Api Example
+  name: APIGen Api Example
   slug: apigen-api-example
 - key_count: 5
-  name: Apigen Deployment Example
+  name: APIGen Deployment Example
   slug: apigen-deployment-example
 - key_count: 5
-  name: Apigen Endpoint Example
+  name: APIGen Endpoint Example
   slug: apigen-endpoint-example
 - key_count: 4
-  name: Apigen Project Example
+  name: APIGen Project Example
   slug: apigen-project-example
 features:
 - description: Automatically generates API documentation from PHP source code with phpDoc support.
@@ -213,7 +225,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apigen Finops
+  name: APIGen Finops
   primary_unit: request
   service_category: API
   slug: apigen-finops
@@ -242,16 +254,16 @@ json_schemas:
   property_count: 9
   slug: apigen-project
 json_structures:
-- name: Apigen Api Structure
+- name: APIGen Api Structure
   property_count: 14
   slug: apigen-api-structure
-- name: Apigen Deployment Structure
+- name: APIGen Deployment Structure
   property_count: 13
   slug: apigen-deployment-structure
-- name: Apigen Endpoint Structure
+- name: APIGen Endpoint Structure
   property_count: 13
   slug: apigen-endpoint-structure
-- name: Apigen Project Structure
+- name: APIGen Project Structure
   property_count: 9
   slug: apigen-project-structure
 jsonld:
@@ -264,7 +276,7 @@ modified: '2026-09-16'
 name: APIGen
 nav: Providers
 network: true
-overview: 'APIGen publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connectors API, Deployments API, Endpoints API, and 5 more. Tagged areas include Code, Documentation, Generation, Open Source, and PHP.
+overview: 'APIGen publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Connectors API, Deployments API, Endpoints API, and 5 more. Tagged areas include Code, Documentation, Generation, Open Source, and PHP.
 
 
   The APIGen catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -272,13 +284,13 @@ overview: 'APIGen publishes 8 API contracts indexed on the [APIs.io](https://api
 
   APIGen''s developer surface includes authentication and 13 more developer resources.'
 plans:
-- name: Apigen Plans Pricing
+- name: APIGen Plans Pricing
   plan_count: 3
   slug: apigen-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 5
-  name: Apigen Rate Limits
+  name: APIGen Rate Limits
   slug: apigen-rate-limits
 rules:
 - authorship: generated
@@ -306,9 +318,26 @@ rules:
   slug: apigen-spectral-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.62
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 67.5
     catalog_earned_first_party: 0.0
     catalog_gap: 47.5
@@ -316,13 +345,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 68.9
-    developer_ergonomics: 19.0
+    contract_quality: 77.0
+    developer_ergonomics: 18.6
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 34.1
+    operational_transparency: 26.2
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     contracts:
@@ -335,9 +364,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -345,11 +374,11 @@ score:
 screenshot: https://apis.io/screenshots/apigen/apigen-2026-06-20T172236.png
 security:
 - kind: authentication
-  name: Apigen Authentication
+  name: APIGen Authentication
   slug: apigen-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Apigen Domain Security
+  name: APIGen Domain Security
   slug: apigen-domain-security
   summary_line: TLSv1.3
 slug: apigen

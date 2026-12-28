@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - plans
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -17,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 1
@@ -86,7 +99,7 @@ apis:
   description: Absences, time-off requests, types, statuses, and balances.
   name: Kenjo Time Off API
   slug: kenjo-time-off-api
-artifact_total: 22
+artifact_total: 23
 collections:
 - collection_type: open
   name: Kenjo Attendance API
@@ -116,9 +129,14 @@ collections:
   name: Kenjo API
   slug: open-kenjo
 common:
+- group: auth
+  href: https://artifacts.apis.io/kenjo/security/kenjo-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kenjo-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/kenjo/capabilities/kenjo-capability-edges.yml
-  title: ''
+  title: Kenjo Business Capability Map
   type: CapabilityMap
   url: capabilities/kenjo-capability-edges.yml
 - group: agent
@@ -177,18 +195,18 @@ modified: '2026-07-11'
 name: Kenjo
 nav: Providers
 network: true
-overview: 'Kenjo publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attendance API, Authentication API, Compensation API, and 5 more. Tagged areas include Human Resources, HRIS, Employee Management, HR Software, and Time Tracking.
+overview: 'Kenjo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Attendance API, Authentication API, Compensation API, and 5 more. Tagged areas include Human Resources, HRIS, Employee Management, HR Software, and Time Tracking.
 
 
   The Kenjo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kenjo''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
+  Kenjo''s developer surface includes documentation, engineering blog, and 9 more developer resources.'
 plans:
 - name: Kenjo Plans Pricing
   plan_count: 3
   slug: kenjo-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Kenjo Rate Limits
@@ -207,10 +225,27 @@ rules:
     warn: 3
   slug: kenjo-rules
 score:
-  band: thin
-  composite: 27.0
+  band: emerging
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.66
+      facet: regulatory
+      mean: 18.8
+      score: 1.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.07
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -218,13 +253,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 51.5
-    developer_ergonomics: 20.2
+    contract_quality: 56.1
+    developer_ergonomics: 19.8
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 27.0
+    operational_transparency: 7.1
+  previous_composite: 25.1
   provenance:
     agentic_access: derived
     contracts:
@@ -237,14 +272,19 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/kenjo/kenjo-2026-07-25T223611.png
+security:
+- kind: domain-security
+  name: Kenjo Domain Security
+  slug: kenjo-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: kenjo
 tags:
 - Human Resources

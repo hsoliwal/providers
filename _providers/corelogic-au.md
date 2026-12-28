@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-26'
 api_count: 26
 apis:
 - baseURL: https://access.api.cotality.com.au
@@ -147,6 +159,20 @@ asyncapis:
   name: Corelogic Au Psx Webhooks
   slug: corelogic-au-psx-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/corelogic-au/hosts/corelogic-au-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/corelogic-au-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/corelogic-au/vendors/corelogic-au-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/corelogic-au-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.cotality.com/au/newsroom
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/mcp/corelogic-au-mcp.yml
   title: ''
@@ -305,11 +331,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/corelogic-au-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/corelogic-au/packages/corelogic-au-packages.yml
-  title: ''
-  type: Packages
-  url: packages/corelogic-au-packages.yml
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/llms/corelogic-au-llms.txt
   title: ''
@@ -336,22 +357,22 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-authenticate-and-call.md
-  title: ''
+  title: Authenticate against the Cotality Australia APIs and make a first call
   type: AgentSkill
   url: skills/corelogic-au-authenticate-and-call.md
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-address-to-property-record.md
-  title: ''
+  title: Resolve an Australian address to a CoreLogic property record
   type: AgentSkill
   url: skills/corelogic-au-address-to-property-record.md
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-value-a-property.md
-  title: ''
+  title: Value an Australian property with IntelliVal and back it with comparables
   type: AgentSkill
   url: skills/corelogic-au-value-a-property.md
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-auction-clearance-and-market-trends.md
-  title: ''
+  title: Pull Australian auction clearance rates and suburb market trends
   type: AgentSkill
   url: skills/corelogic-au-auction-clearance-and-market-trends.md
 - group: company
@@ -389,35 +410,46 @@ overview: 'CoreLogic Australia is listed with 26 APIs on the [APIs.io](https://a
   The CoreLogic Australia catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  CoreLogic Australia''s developer surface includes documentation, getting-started guide, signup flow, authentication, sandbox, support, FAQ, and 43 more developer resources.'
+  CoreLogic Australia''s developer surface includes documentation, getting-started guide, signup flow, authentication, sandbox, support, FAQ, and 45 more developer resources.'
 random_paper: 10
 rate_limits:
-- limit_count: 0
-  name: Corelogic Au Rate Limits
+- limit_count: 3
+  name: CoreLogic Australia Rate Limits
   slug: corelogic-au-rate-limits
 scopes:
-- name: Corelogic Au Scopes
+- name: CoreLogic Australia Scopes
   scope_count: 5
   slug: corelogic-au-scopes
   summary_line: 5 scopes · authorizationCode/clientCredentials/implicit
 score:
   band: thin
-  composite: 29.3
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.65
+      facet: regulatory
+      mean: 15.1
+      score: 32.8
+      weight: 0.15
+    base: 29.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.49
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 35.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 80.0
+    artifact_dirs: 24
+    catalog_earned: 47.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 18.5
-    discoverability: 73.2
-    operational_transparency: 18.4
+    developer_ergonomics: 22.6
+    discoverability: 75.0
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -425,19 +457,19 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 29.3
+  previous_composite: 32.5
   provenance:
     conformance: first-party
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -446,27 +478,31 @@ score:
 screenshot: https://apis.io/screenshots/corelogic-au/corelogic-au-2026-07-27T125335.png
 security:
 - kind: authentication
-  name: Corelogic Au Authentication
+  name: CoreLogic Australia Authentication
   slug: corelogic-au-authentication
   summary_line: oauth2/openIdConnect/http · 5 schemes
 - kind: domain-security
-  name: Corelogic Au Domain Security
+  name: CoreLogic Australia Domain Security
   slug: corelogic-au-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Corelogic Au Vulnerability Disclosure
+  name: CoreLogic Australia Vulnerability Disclosure
   slug: corelogic-au-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 4
 skills:
-- name: Resolve an Australian address to a CoreLogic property record
+- name: resolve-an-australian-address-to-a-corelogic-property-record
   slug: corelogic-au-address-to-property-record
-- name: Pull Australian auction clearance rates and suburb market trends
+  url: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-address-to-property-record.md
+- name: pull-australian-auction-clearance-rates-and-suburb-market-trends
   slug: corelogic-au-auction-clearance-and-market-trends
-- name: Authenticate against the Cotality Australia APIs and make a first call
+  url: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-auction-clearance-and-market-trends.md
+- name: authenticate-against-the-cotality-australia-apis-and-make-a-firs
   slug: corelogic-au-authenticate-and-call
-- name: Value an Australian property with IntelliVal and back it with comparables
+  url: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-authenticate-and-call.md
+- name: value-an-australian-property-with-intellival-and-back-it-with-co
   slug: corelogic-au-value-a-property
+  url: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-value-a-property.md
 slug: corelogic-au
 tags:
 - Real Estate

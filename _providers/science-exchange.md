@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-12-26'
 api_count: 23
 apis:
 - baseURL: https://www.scienceexchange.com/api/providers/v1
@@ -354,6 +366,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/science-exchange/privacy/science-exchange-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/science-exchange-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/science-exchange/compliance/science-exchange-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/science-exchange-compliance.yml
 created: '2026-07-17'
 description: Science Exchange is an R&D supplier orchestration and procurement platform for life-sciences organizations. It runs a marketplace of 3,800+ pre-qualified scientific service providers under a single master service agreement, and streamlines supplier sourcing, onboarding, contracting, compliance, and payment. The platform integrates with ERP (SAP, Oracle, Workday), P2P (Ariba, Coupa), and SSO/SAML identity systems, and exposes a read-only Providers REST API (v1) that lets scientific-service suppliers pull their RFQs, quotes, services, facilities, line items, ratings, tags, and users. Founded in 2011 and headquartered in Palo Alto, California; backed by a16z, Index Ventures, and Union Square Ventures.
 image: https://avatars.githubusercontent.com/scienceexchange
@@ -368,8 +390,8 @@ overview: 'Science Exchange is listed with 23 APIs on the [APIs.io](https://apis
   The Science Exchange catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Science Exchange''s developer surface includes documentation, API reference, engineering blog, signup flow, authentication, and 23 more developer resources.'
-random_paper: 2
+  Science Exchange''s developer surface includes documentation, API reference, engineering blog, signup flow, authentication, and 25 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -385,9 +407,20 @@ rules:
   slug: science-exchange-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 12.1
+      score: 21.5
+      weight: 0.15
+    base: 33.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.71
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -395,12 +428,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 13.8
-    developer_ergonomics: 36.3
+    contract_quality: 16.5
+    developer_ergonomics: 35.5
     discoverability: 78.6
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -408,7 +441,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.0
+  previous_composite: 34.7
   provenance:
     conformance: first-party
     contracts:
@@ -429,9 +462,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -455,8 +488,10 @@ skill_count: 2
 skills:
 - name: Audit a provider's facilities, services, and ratings
   slug: science-exchange-manage-facility-catalog
+  url: https://artifacts.apis.io/science-exchange/skills/science-exchange-manage-facility-catalog.md
 - name: Review incoming RFQs and their quotes
   slug: science-exchange-review-rfqs-and-quotes
+  url: https://artifacts.apis.io/science-exchange/skills/science-exchange-review-rfqs-and-quotes.md
 slug: science-exchange
 tags:
 - Company

@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.1
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Elixir Medical website at elixirmedical.com: the route index of the site''s content management system, catalogued as one site surface rather than as separ'
@@ -50,6 +62,11 @@ collections:
   name: Elixir Medical Website Content API (WordPress REST wp/v2)
   slug: open-elixir-medical-wordpress-content
 common:
+- group: other
+  href: https://artifacts.apis.io/elixir-medical/capabilities/elixir-medical-capability-edges.yml
+  title: Elixir Medical Business Capability Map
+  type: CapabilityMap
+  url: capabilities/elixir-medical-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/elixir-medical/overlays/elixir-medical-wordpress-content-overlay.yaml
   title: ''
@@ -85,7 +102,7 @@ common:
   type: TermsOfService
   url: https://elixirmedical.com/us/terms-of-use/
 - group: other
-  title: ''
+  title: Forge Global secondary-market listing
   type: SecondaryMarket
   url: https://forgeglobal.com/elixir-medical_stock/
 - group: agent
@@ -138,6 +155,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/elixir-medical/terms/elixir-medical-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elixir-medical-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elixir-medical/privacy/elixir-medical-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elixir-medical-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/elixir-medical/data-license/elixir-medical-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elixir-medical-data-license.yml
 created: '2026-08-12'
 description: Elixir Medical Corporation is a privately held medical device company headquartered in Milpitas, California, developing implant and interventional platforms for coronary and peripheral artery disease. Its DynamX sirolimus-eluting coronary bioadaptor is designed to restore vessel pulsatility and compliance rather than permanently cage the artery, and holds a European CE mark, Japanese PMDA approval and a U.S. FDA Breakthrough Device designation; the LithiX Hertz Contact intravascular lithotripsy system and the DESyne family of drug-eluting stents round out the portfolio. Elixir Medical operates no developer program and publishes no product, device or clinical API. The only machine-readable surface it serves is the default WordPress REST API of its corporate marketing site, alongside an SEO-plugin-generated llms.txt.
 image: https://elixirmedical.com/wp-content/uploads/2023/09/New-Elixir-Logo.png
@@ -146,35 +178,46 @@ modified: '2026-08-12'
 name: Elixir Medical
 nav: Providers
 network: true
-overview: 'Elixir Medical publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Medical Devices, Health, Cardiovascular, and Coronary Intervention.
+overview: 'Elixir Medical publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Medical Devices, Health, Cardiovascular, and Coronary Intervention.
 
 
-  Elixir Medical''s developer surface includes support, engineering blog, authentication, and 16 more developer resources.'
+  Elixir Medical''s developer surface includes support, engineering blog, authentication, and 20 more developer resources.'
 plans:
 - name: Elixir Medical Plans Pricing
   plan_count: 0
   slug: elixir-medical-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Elixir Medical Rate Limits
   slug: elixir-medical-rate-limits
 score:
   band: emerging
-  composite: 17.8
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 12.1
+      score: 15.1
+      weight: 0.15
+    base: 18.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.4
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
+    contract_quality: 2.0
+    developer_ergonomics: 29.7
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -184,7 +227,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.8
+  previous_composite: 19.4
   provenance:
     conformance: derived
     contracts:
@@ -198,9 +241,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -220,8 +263,10 @@ skill_count: 2
 skills:
 - name: Map the Elixir Medical content surface before querying it
   slug: elixir-medical-map-content-surface
+  url: https://artifacts.apis.io/elixir-medical/skills/elixir-medical-map-content-surface.md
 - name: Track Elixir Medical clinical and corporate news
   slug: elixir-medical-track-clinical-news
+  url: https://artifacts.apis.io/elixir-medical/skills/elixir-medical-track-clinical-news.md
 slug: elixir-medical
 tags:
 - Company

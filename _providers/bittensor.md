@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.1
-  scored_at: '2026-11-06'
+  score: 11.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 0
@@ -167,10 +179,21 @@ overview: 'Bittensor is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Bittensor''s developer surface includes documentation, getting-started guide, API reference, engineering blog, CLI, authentication, and 16 more developer resources.'
-random_paper: 2
+random_paper: 26
 score:
   band: emerging
-  composite: 22.0
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    base: 22.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.8
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -183,10 +206,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 68.5
+    developer_ergonomics: 69.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 22.0
+    operational_transparency: 4.8
+  previous_composite: 21.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -197,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -219,10 +242,13 @@ skill_count: 3
 skills:
 - name: Register a hotkey and start mining
   slug: bittensor-register-and-mine
+  url: https://artifacts.apis.io/bittensor/skills/bittensor-register-and-mine.md
 - name: Create and tune a subnet
   slug: bittensor-run-a-subnet
+  url: https://artifacts.apis.io/bittensor/skills/bittensor-run-a-subnet.md
 - name: Stake TAO to a validator
   slug: bittensor-stake-tao
+  url: https://artifacts.apis.io/bittensor/skills/bittensor-stake-tao.md
 slug: bittensor
 tags:
 - Company

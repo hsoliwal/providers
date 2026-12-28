@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-06'
+  score: 9.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Public domain diagnostics and private workspace ASM operations API.
@@ -180,27 +192,40 @@ overview: 'DechoNet is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
   DechoNet''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, and 19 more developer resources.'
 plans:
-- name: Dechonet Com Plans Pricing
+- name: DechoNet Plans Pricing
   plan_count: 6
   slug: dechonet-com-plans-pricing
 random_paper: 6
 score:
   band: thin
-  composite: 36.3
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    base: 33.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.7
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 58.8
-    discoverability: 56.7
-    operational_transparency: 26.3
+    developer_ergonomics: 57.4
+    discoverability: 76.7
+    operational_transparency: 23.8
+  previous_composite: 35.7
   provenance:
     conformance: derived
     mcp: first-party
@@ -210,24 +235,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dechonet Com Authentication
+  name: DechoNet Authentication
   slug: dechonet-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Dechonet Com Domain Security
+  name: DechoNet Domain Security
   slug: dechonet-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dechonet Com Vulnerability Disclosure
+  name: DechoNet Vulnerability Disclosure
   slug: dechonet-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: dechonet-com

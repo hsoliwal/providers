@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: API for Soundcheck Live platform, providing endpoints for crew management, scheduling, and event operations.
@@ -51,7 +63,7 @@ apis:
 - description: 'soundchecklive-io API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: soundchecklive-io API
   slug: soundchecklive-io-api
-artifact_total: 12
+artifact_total: 11
 common:
 - group: commercial
   href: https://artifacts.apis.io/soundchecklive-io/plans/soundchecklive-io-plans-pricing.yml
@@ -179,6 +191,34 @@ common:
   title: ''
   type: SignUp
   url: https://docs.soundchecklive.io/getting-started/signup-and-org-setup.md
+- group: commercial
+  href: https://artifacts.apis.io/soundchecklive-io/terms/soundchecklive-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/soundchecklive-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/soundchecklive-io/privacy/soundchecklive-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/soundchecklive-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/soundchecklive-io/eligibility/soundchecklive-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/soundchecklive-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/soundchecklive-io/ai-preferences/soundchecklive-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/soundchecklive-io-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.soundchecklive.io/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.soundchecklive.io/.well-known/skills/index.json
 coverage:
   checked: '2026-10-30'
   detail: The public documentation is readable but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -217,15 +257,15 @@ overview: 'soundchecklive-io is listed with 2 APIs on the [APIs.io](https://apis
   The soundchecklive-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  soundchecklive-io''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
+  soundchecklive-io''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Soundchecklive Io Plans Pricing
+- name: soundchecklive-io Plans Pricing
   plan_count: 4
   slug: soundchecklive-io-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 0
-  name: Soundchecklive Io Rate Limits
+  name: soundchecklive-io Rate Limits
   slug: soundchecklive-io-rate-limits
 rules:
 - authorship: generated
@@ -240,36 +280,42 @@ rules:
     info: 1
     warn: 1
   slug: soundchecklive-io-rules
-scopes:
-- name: Soundchecklive Io Scopes
-  scope_count: 0
-  slug: soundchecklive-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.8
+  band: developing
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 43.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.17
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 18.9
-    developer_ergonomics: 17.9
-    discoverability: 67.5
-    operational_transparency: 21.1
+    contract_quality: 21.1
+    developer_ergonomics: 41.2
+    discoverability: 68.3
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.2
+  previous_composite: 45.2
   provenance:
     conformance: derived
     contracts:
@@ -283,21 +329,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/soundchecklive-io/soundchecklive-io-2026-11-03T143546.png
 security:
 - kind: authentication
-  name: Soundchecklive Io Authentication
+  name: soundchecklive-io Authentication
   slug: soundchecklive-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Soundchecklive Io Domain Security
+  name: soundchecklive-io Domain Security
   slug: soundchecklive-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: soundchecklive-io

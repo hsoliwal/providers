@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Marine Traffic Agentic Access
+  name: MarineTraffic Agentic Access
   operation_count: 78
   slug: marine-traffic-agentic-access
   summary_line: 78 operations · 2 acting
@@ -190,6 +202,84 @@ collections:
   name: MarineTraffic AIS Data API
   slug: open-marine-traffic
 common:
+- group: design
+  href: https://artifacts.apis.io/marine-traffic/lifecycle/marine-traffic-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/marine-traffic-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/marine-traffic/rules/marine-traffic-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/marine-traffic-rules.yml
+- group: design
+  href: https://artifacts.apis.io/marine-traffic/rules/marine-traffic-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/marine-traffic-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/marine-traffic/data-model/marine-traffic-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/marine-traffic-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/marine-traffic/changelog/marine-traffic-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/marine-traffic-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/marine-traffic/errors/marine-traffic-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/marine-traffic-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/marine-traffic/conformance/marine-traffic-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/marine-traffic-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/marine-traffic/llms/marine-traffic-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/marine-traffic-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/marine-traffic/well-known/marine-traffic-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/marine-traffic-support-security.txt
+- group: agent
+  href: https://artifacts.apis.io/marine-traffic/well-known/marine-traffic-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/marine-traffic-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/marine-traffic/hosts/marine-traffic-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/marine-traffic-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/marine-traffic/vendors/marine-traffic-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/marine-traffic-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/marine-traffic/packages/marine-traffic-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/marine-traffic-packages.yml
+- group: build
+  href: https://artifacts.apis.io/marine-traffic/packages/marine-traffic-packages.yml
+  title: ''
+  type: Packages
+  url: packages/marine-traffic-packages.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.marinetraffic.com/en/online-services/plans
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://support.marinetraffic.com/en/articles/15971431-11-september-2026-getting-started-with-the-terminal-activity-tab
 - group: company
   title: ''
   type: Website
@@ -213,7 +303,7 @@ common:
   url: https://raw.githubusercontent.com/api-evangelist/marinetraffic/refs/heads/main/json-ld/marinetraffic-context.jsonld
 - group: other
   href: https://artifacts.apis.io/marine-traffic/capabilities/marine-traffic-capability-edges.yml
-  title: ''
+  title: MarineTraffic Business Capability Map
   type: CapabilityMap
   url: capabilities/marine-traffic-capability-edges.yml
 - group: agent
@@ -227,60 +317,60 @@ common:
   type: DomainSecurity
   url: security/marine-traffic-domain-security.yml
 - group: start
-  title: ''
+  title: MarineTraffic
   type: Portal
   url: https://www.marinetraffic.com/
 - group: docs
-  title: ''
+  title: AIS Data API Reference
   type: Documentation
   url: https://servicedocs.marinetraffic.com/
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://servicedocs.marinetraffic.com/
 - group: start
-  title: ''
+  title: Kpler / MarineTraffic Maritime Data Services
   type: Portal
   url: https://www.kpler.com/product/maritime/data-services
 - group: operate
-  title: ''
+  title: API Services — Common Problems and Solutions
   type: Support
   url: https://support.marinetraffic.com/en/articles/9552659-api-services
 - group: design
-  title: ''
+  title: API Most Common Response Error Codes
   type: ErrorCodes
   url: https://support.marinetraffic.com/en/articles/9552800-api-most-common-response-error-codes
 - group: docs
-  title: ''
+  title: What Kind of Information is AIS Transmitted
   type: Documentation
   url: https://support.marinetraffic.com/en/articles/9552860-what-kind-of-information-is-ais-transmitted
 - group: operate
-  title: ''
+  title: MarineTraffic Support Center
   type: Support
   url: https://support.marinetraffic.com/
 - group: start
-  title: ''
+  title: MarineTraffic Live Map
   type: Sandbox
   url: https://www.marinetraffic.com/en/ais/home
 - group: build
-  title: ''
+  title: MarineTraffic on GitHub
   type: GitHubOrganization
   url: https://github.com/marinetraffic
 - group: build
-  title: ''
+  title: mt-ais-toolbox — AIS Density Map Toolbox
   type: Tools
   url: https://github.com/marinetraffic/mt-ais-toolbox
 - group: company
-  title: ''
+  title: MarineTraffic on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/marinetraffic
 - group: company
-  title: ''
+  title: MarineTraffic on Twitter / X
   type: Twitter
   url: https://twitter.com/MarineTraffic
 - group: docs
   href: https://artifacts.apis.io/marine-traffic/openapi/_original/marine-traffic-openapi.yml
-  title: ''
+  title: Combined MarineTraffic AIS Data API (all surfaces)
   type: OpenAPI
   url: openapi/_original/marine-traffic-openapi.yml
 - group: design
@@ -313,17 +403,37 @@ common:
   title: ''
   type: FinOps
   url: finops/marine-traffic-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/marine-traffic/terms/marine-traffic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/marine-traffic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/marine-traffic/eligibility/marine-traffic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/marine-traffic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/marine-traffic/ai-preferences/marine-traffic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/marine-traffic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/marine-traffic/data-license/marine-traffic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/marine-traffic-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: MarineTraffic is the leading maritime intelligence and AIS ship-tracking platform — now part of Kpler. The MarineTraffic AIS Data API exposes the same live + historical vessel positions, port calls, berth calls, vessel master data, voyage forecasts, predictive arrivals, port-congestion analytics, sea-lane routing, reverse geocoding, and fleet management endpoints that power the public marinetraffic.com map and the Kpler maritime data services. Data is sourced from 13,000+ terrestrial AIS receivers plus satellite AIS, served as REST/JSON (with CSV / XML / JSONO alternatives), authenticated via a per-key prepaid credit balance, and metered in credits per response row with per-service refresh-interval caching.
 examples:
 - key_count: 20
-  name: Marine Traffic Port Call Example
+  name: MarineTraffic Port Call Example
   slug: marine-traffic-port-call-example
 - key_count: 28
-  name: Marine Traffic Vessel Position Example
+  name: MarineTraffic Vessel Position Example
   slug: marine-traffic-vessel-position-example
 - key_count: 13
-  name: Marine Traffic Voyage Forecast Example
+  name: MarineTraffic Voyage Forecast Example
   slug: marine-traffic-voyage-forecast-example
 features:
 - description: Vessel positions sourced from 13,000+ terrestrial AIS receivers and satellite AIS, accessible by single vessel, fleet, area of interest, port, or bounding box. Default delay 1 hour; real-time access via enterprise contract.
@@ -369,7 +479,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Marine Traffic Finops
+  name: MarineTraffic Finops
   primary_unit: credit
   service_category: Maritime Data and Analytics
   slug: marine-traffic-finops
@@ -412,21 +522,21 @@ modified: '2026-09-16'
 name: MarineTraffic
 nav: Providers
 network: true
-overview: 'MarineTraffic publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including AIS API, Balances API, Fleets API, and 11 more. Tagged areas include AIS, Maritime, Vessel Tracking, Shipping, and Ports.
+overview: 'MarineTraffic publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including AIS API, Balances API, Fleets API, and 11 more. Tagged areas include AIS, Maritime, Vessel Tracking, Shipping, and Ports.
 
 
   The MarineTraffic catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  MarineTraffic''s developer surface includes authentication, developer portal, documentation, API reference, support, sandbox, tooling, and 21 more developer resources.'
+  MarineTraffic''s developer surface includes changelog, pricing, getting-started guide, authentication, developer portal, documentation, API reference, and 41 more developer resources.'
 plans:
-- name: Marine Traffic Plans Pricing
+- name: MarineTraffic Plans Pricing
   plan_count: 2
   slug: marine-traffic-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Marine Traffic Rate Limits
+  name: MarineTraffic Rate Limits
   slug: marine-traffic-rate-limits
 rules:
 - authorship: generated
@@ -454,38 +564,57 @@ rules:
   slug: marine-traffic-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.13
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 40
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 23.7
-    contract_governance: 27.3
-    contract_quality: 61.7
-    developer_ergonomics: 50.0
-    discoverability: 62.5
-    operational_transparency: 5.3
-  previous_composite: 40.5
+    access_clarity: 38.3
+    contract_governance: 31.8
+    contract_quality: 67.4
+    developer_ergonomics: 67.4
+    discoverability: 80.4
+    operational_transparency: 28.6
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 14
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -493,11 +622,11 @@ score:
 screenshot: https://apis.io/screenshots/marine-traffic/marine-traffic-2026-06-20T184946.png
 security:
 - kind: authentication
-  name: Marine Traffic Authentication
+  name: MarineTraffic Authentication
   slug: marine-traffic-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Marine Traffic Domain Security
+  name: MarineTraffic Domain Security
   slug: marine-traffic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: marine-traffic

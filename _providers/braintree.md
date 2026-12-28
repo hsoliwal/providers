@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.0
-  scored_at: '2026-11-06'
+  score: 56.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -72,46 +84,139 @@ apis:
   baseurl_source: declared
   description: Operations for retrieving add-on definitions that can be applied to subscriptions to increase their price.
   name: braintree Add-Ons API
+  phrasing_intents:
+  - id: listAddOns
+    intent: List subscription add-on definitions
+    question: What add-ons are defined for my subscriptions?
+  phrasing_ops: 1
   slug: braintree-add-ons-api
 - baseURL: https://api.braintreegateway.com
   baseurl_source: declared
   description: Operations for generating client tokens used to initialize Braintree client SDKs on web and mobile.
   name: braintree Client Tokens API
+  phrasing_intents:
+  - id: generateClientToken
+    intent: Generate a client token for the SDK
+    question: How does a web or mobile app get a client token to initialize the Braintree SDK?
+  phrasing_ops: 1
   slug: braintree-client-tokens-api
 - baseURL: https://api.braintreegateway.com
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and deleting customer records in the Braintree Vault.
   name: braintree Customers API
+  phrasing_intents:
+  - id: createCustomer
+    intent: Create a customer record
+    question: How do I add a new customer to the Braintree Vault?
+  - id: getCustomer
+    intent: Get a customer and their vaulted payment methods
+    question: What payment methods are on file for a customer?
+  - id: updateCustomer
+    intent: Update a customer record
+    question: How do I change a customer's email or phone number?
+  - id: deleteCustomer
+    intent: Delete a customer and their vaulted records
+    question: How do I permanently remove a customer from the Vault?
+  phrasing_ops: 4
   slug: braintree-customers-api
 - baseURL: https://api.braintreegateway.com
   baseurl_source: declared
   description: Operations for retrieving discount definitions that can be applied to subscriptions to reduce their price.
   name: braintree Discounts API
+  phrasing_intents:
+  - id: listDiscounts
+    intent: List subscription discounts
+    question: What price reductions are configured for my subscriptions?
+  phrasing_ops: 1
   slug: braintree-discounts-api
 - baseURL: https://api.braintreegateway.com
   baseurl_source: declared
   description: Operations for retrieving and managing payment disputes and chargebacks.
   name: braintree Disputes API
+  phrasing_intents:
+  - id: listDisputes
+    intent: List chargeback disputes
+    question: Which disputes has a cardholder opened against my transactions?
+  - id: getDispute
+    intent: Get a dispute
+    question: What evidence has been submitted in a specific dispute?
+  - id: acceptDispute
+    intent: Accept a dispute
+    question: How do I surrender disputed funds without contesting a chargeback?
+  phrasing_ops: 3
   slug: braintree-disputes-api
 - baseURL: https://api.braintreegateway.com
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and deleting vaulted payment methods associated with customers.
   name: braintree Payment Methods API
+  phrasing_intents:
+  - id: createPaymentMethod
+    intent: Vault a customer's card
+    question: How do I save a customer's card for future charges?
+  - id: getPaymentMethod
+    intent: Look up a vaulted payment method
+    question: What card is stored for a customer?
+  - id: updatePaymentMethod
+    intent: Update a vaulted payment method
+    question: Can I change the billing address on a saved card?
+  - id: deletePaymentMethod
+    intent: Remove a vaulted payment method
+    question: How do I remove a saved card from a customer?
+  phrasing_ops: 4
   slug: braintree-payment-methods-api
 - baseURL: https://api.braintreegateway.com
   baseurl_source: declared
   description: Operations for retrieving billing plan definitions configured in the Braintree Control Panel.
   name: braintree Plans API
+  phrasing_intents:
+  - id: listPlans
+    intent: List subscription billing plans
+    question: What recurring billing plans are set up for my merchant account?
+  phrasing_ops: 1
   slug: braintree-plans-api
 - baseURL: https://api.braintreegateway.com
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, canceling, and retrying customer subscriptions to recurring billing plans.
   name: braintree Subscriptions API
+  phrasing_intents:
+  - id: createSubscription
+    intent: Subscribe a customer to a plan
+    question: How do I set up a recurring subscription for a customer?
+  - id: getSubscription
+    intent: Get a subscription's details
+    question: What is the status of a subscription?
+  - id: updateSubscription
+    intent: Change a subscription's plan or payment method
+    question: How do I switch a customer to a different plan?
+  - id: cancelSubscription
+    intent: Cancel a subscription immediately
+    question: How do I stop a customer's recurring billing right away?
+  - id: retrySubscriptionCharge
+    intent: Retry a failed subscription charge
+    question: How do I collect a failed subscription payment manually?
+  phrasing_ops: 5
   slug: braintree-subscriptions-api
 - baseURL: https://api.braintreegateway.com
   baseurl_source: declared
   description: Operations for creating, capturing, voiding, refunding, and retrieving payment transactions.
   name: braintree Transactions API
+  phrasing_intents:
+  - id: createTransaction
+    intent: Charge a customer's card
+    question: How do I charge a customer's card through Braintree?
+  - id: getTransaction
+    intent: Get a transaction's details
+    question: What is the status and payment method of a transaction?
+  - id: submitTransactionForSettlement
+    intent: Submit an authorized transaction for settlement
+    question: How do I move an authorized transaction into settlement?
+  - id: voidTransaction
+    intent: Void an authorized transaction
+    question: Can I cancel a charge before it settles?
+  - id: refundTransaction
+    intent: Refund a settled transaction
+    question: How do I refund a customer after a sale settles?
+  phrasing_ops: 5
   slug: braintree-transactions-api
 artifact_total: 72
 asyncapis:
@@ -197,11 +302,6 @@ common:
   type: Conformance
   url: conformance/braintree-conformance.yml
 - group: agent
-  href: https://artifacts.apis.io/braintree/mcp/braintree-mcp.yml
-  title: ''
-  type: MCPServer
-  url: mcp/braintree-mcp.yml
-- group: agent
   href: https://artifacts.apis.io/braintree/well-known/braintree-well-known.yml
   title: ''
   type: WellKnown
@@ -238,7 +338,7 @@ common:
   url: finops/braintree-finops.yml
 - group: other
   href: https://artifacts.apis.io/braintree/capabilities/braintree-capability-edges.yml
-  title: ''
+  title: Braintree Business Capability Map
   type: CapabilityMap
   url: capabilities/braintree-capability-edges.yml
 - group: agent
@@ -452,18 +552,18 @@ modified: '2026-09-16'
 name: Braintree
 nav: Providers
 network: true
-overview: 'Braintree publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Add-Ons API, Client Tokens API, and 11 more. Tagged areas include Payments, Transaction, Mobile, Subscription, and Payment Processing.
+overview: 'Braintree publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Webhooks, Add-Ons API, Client Tokens API, and 11 more. Tagged areas include Payments, Transaction, Mobile, Subscription, and Payment Processing.
 
 
   The Braintree catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Braintree''s developer surface includes sandbox, changelog, authentication, and 33 more developer resources.'
+  Braintree''s developer surface includes sandbox, changelog, authentication, and 32 more developer resources.'
 plans:
 - name: Braintree Plans Pricing
   plan_count: 6
   slug: braintree-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 3
   name: Braintree Rate Limits
@@ -511,23 +611,40 @@ scopes:
   summary_line: 40 scopes
 score:
   band: developing
-  composite: 46.2
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 19.5
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.61
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 41
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.1
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 70.3
-    developer_ergonomics: 28.6
+    contract_quality: 72.9
+    developer_ergonomics: 27.9
     discoverability: 55.0
-    operational_transparency: 44.7
-  previous_composite: 40.1
+    operational_transparency: 42.9
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -542,10 +659,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 36.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 23.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Sahara Ai Agentic Access
+  name: Sahara AI Agentic Access
   operation_count: 4
   slug: sahara-ai-agentic-access
   summary_line: 4 operations · 1 acting
@@ -73,7 +85,7 @@ common:
   url: plans/sahara-ai-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/sahara-ai/capabilities/sahara-ai-capability-edges.yml
-  title: ''
+  title: Sahara AI Business Capability Map
   type: CapabilityMap
   url: capabilities/sahara-ai-capability-edges.yml
 - group: other
@@ -174,12 +186,37 @@ common:
   title: ''
   type: Authentication
   url: authentication/sahara-ai-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/sahara-ai/terms/sahara-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sahara-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sahara-ai/privacy/sahara-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sahara-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sahara-ai/eligibility/sahara-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sahara-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sahara-ai/ai-preferences/sahara-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sahara-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sahara-ai/data-license/sahara-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sahara-ai-data-license.yml
 created: '2026-07-17'
 description: 'Sahara AI is a decentralized AI platform (backed by Pantera Capital) building infrastructure for the agentic economy: an AI Developer Platform for building agents, managing datasets, and accessing compute; an AI Marketplace for publishing and monetizing AI solutions; a Data Services Platform for collecting, labeling, and validating training data; consumer agents such as Sorin (autonomous trading); and the Sahara blockchain with the $SAHARA token for settlement and governance. Its developer-facing surface is an OpenAI-compatible Compute API that routes inference across multiple upstream providers (OpenAI, Lepton, Together, and others) alongside model- and provider-discovery endpoints, authenticated with an API key.'
 finops:
 - has_sources: true
   method: derived
-  name: Sahara Ai Finops
+  name: Sahara AI Finops
   primary_unit: ''
   service_category: ''
   slug: sahara-ai-finops
@@ -190,18 +227,18 @@ modified: '2026-07-21'
 name: Sahara AI
 nav: Providers
 network: true
-overview: 'Sahara AI publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Discovery API and Inference API. Tagged areas include Company, Cryptocurrency, Artificial Intelligence, Machine Learning, and Agents.
+overview: 'Sahara AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Discovery API and Inference API. Tagged areas include Company, Cryptocurrency, Artificial Intelligence, Machine Learning, and Agents.
 
 
   The Sahara AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sahara AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 17 more developer resources.'
+  Sahara AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 22 more developer resources.'
 plans:
-- name: Sahara Ai Plans Pricing
+- name: Sahara AI Plans Pricing
   plan_count: 0
   slug: sahara-ai-plans-pricing
-random_paper: 7
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -217,9 +254,26 @@ rules:
   slug: sahara-ai-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 46.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.41
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -227,13 +281,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 52.3
-    developer_ergonomics: 58.9
+    contract_quality: 59.0
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 44.1
+    operational_transparency: 4.8
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -249,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -259,17 +313,18 @@ score:
 screenshot: https://apis.io/screenshots/sahara-ai/sahara-ai-2026-08-17T081711.png
 security:
 - kind: authentication
-  name: Sahara Ai Authentication
+  name: Sahara AI Authentication
   slug: sahara-ai-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Sahara Ai Domain Security
+  name: Sahara AI Domain Security
   slug: sahara-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: Run OpenAI-compatible inference on Sahara AI
   slug: sahara-ai-run-inference
+  url: https://artifacts.apis.io/sahara-ai/skills/sahara-ai-run-inference.md
 slug: sahara-ai
 tags:
 - Company

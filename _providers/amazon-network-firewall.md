@@ -15,85 +15,272 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 31
+- acting_count: 71
   human_in_the_loop: 0
   name: Amazon Network Firewall Agentic Access
-  operation_count: 36
+  operation_count: 85
   slug: amazon-network-firewall-agentic-access
-  summary_line: 36 operations · 31 acting
-api_count: 1
+  summary_line: 85 operations · 71 acting
+api_count: 10
 apis:
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The AWS Network Firewall API from Amazon Network Firewall — 36 operation(s) for aws network firewall.
   name: Amazon Network Firewall AWS Network Firewall API
+  phrasing_intents:
+  - id: post#AssociateFirewallPolicy
+    intent: Attach a firewall policy to a firewall
+    question: How do I attach a firewall policy to an existing firewall?
+  - id: post#CreateFirewallPolicy
+    intent: Create a firewall policy
+    question: How do I define the inspection behavior of a firewall with a firewall policy?
+  - id: post#DeleteFirewallPolicy
+    intent: Delete a firewall policy
+    question: How do I delete a firewall policy I no longer use?
+  - id: post#DescribeFirewallPolicy
+    intent: Get a firewall policy's settings
+    question: What rule groups and settings make up a firewall policy?
+  - id: post#ListFirewallPolicies
+    intent: List firewall policies
+    question: Which firewall policies have I defined in Network Firewall?
+  - id: post#UpdateFirewallPolicy
+    intent: Update a firewall policy
+    question: How do I change the rule groups in an existing firewall policy?
+  - id: post#AssociateSubnets
+    intent: Add subnets to a firewall
+    question: How do I enable a firewall by associating it with VPC subnets?
+  - id: post#DisassociateSubnets
+    intent: Remove subnets from a firewall
+    question: How do I stop a firewall from protecting a subnet?
+  phrasing_ops: 36
   slug: amazon-network-firewall-aws-network-firewall-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Network Firewall Transit Gateway Attachment API from Amazon Network Firewall — 3 operation(s) for network firewall network firewall transit gateway attachment.
   name: Amazon Network Firewall Network Firewall Network Firewall Transit Gateway Attachment API
+  phrasing_intents:
+  - id: AcceptNetworkFirewallTransitGatewayAttachment
+    intent: Accept a transit gateway attachment to a firewall
+    question: How do I accept a transit gateway attachment request so traffic flows through my firewall?
+  - id: DeleteNetworkFirewallTransitGatewayAttachment
+    intent: Delete a transit gateway attachment from a firewall
+    question: How do I remove a transit gateway attachment from my firewall?
+  - id: RejectNetworkFirewallTransitGatewayAttachment
+    intent: Reject a transit gateway attachment to a firewall
+    question: How do I reject a transit gateway attachment request for a firewall?
+  phrasing_ops: 3
   slug: amazon-network-firewall-network-firewall-transit-gateway-attachment-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Container Association API from Amazon Network Firewall — 5 operation(s) for network firewall container association.
   name: Amazon Network Firewall Network Firewall Container Association API
+  phrasing_intents:
+  - id: CreateContainerAssociation
+    intent: Monitor containers for firewall rules
+    question: How do I get Network Firewall to monitor my Amazon ECS or EKS containers?
+  - id: DeleteContainerAssociation
+    intent: Delete a container association
+    question: How do I stop monitoring a container association?
+  - id: DescribeContainerAssociation
+    intent: Get a container association's status
+    question: Is my container association still monitoring containers?
+  - id: ListContainerAssociations
+    intent: List container associations
+    question: Which container associations exist in my account?
+  - id: UpdateContainerAssociation
+    intent: Update a container association's monitoring
+    question: How do I change which clusters a container association monitors?
+  phrasing_ops: 5
   slug: amazon-network-firewall-container-association-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Operations API from Amazon Network Firewall — 19 operation(s) for network firewall operations.
   name: Amazon Network Firewall Network Firewall Operations API
+  phrasing_intents:
+  - id: AssociateAvailabilityZones
+    intent: Add Availability Zones to a transit gateway firewall
+    question: How do I deploy a Network Firewall into new Availability Zones on my transit gateway?
+  - id: DisassociateAvailabilityZones
+    intent: Remove Availability Zones from a transit gateway firewall
+    question: How do I take a transit gateway firewall out of an Availability Zone?
+  - id: AttachRuleGroupsToProxyConfiguration
+    intent: Attach rule groups to a proxy configuration
+    question: How do I add proxy rule groups to a proxy configuration?
+  - id: DetachRuleGroupsFromProxyConfiguration
+    intent: Detach rule groups from a proxy configuration
+    question: How do I remove proxy rule groups from a proxy configuration?
+  - id: DescribeFirewallMetadata
+    intent: Get a firewall's metadata and AZ usage
+    question: Which Availability Zones is my Network Firewall currently deployed in?
+  - id: DescribeFlowOperation
+    intent: Describe a flow operation
+    question: What is the status of a flow operation I started?
+  - id: ListFlowOperations
+    intent: List flow operations on a firewall
+    question: What flow operations have been run on my firewall recently?
+  - id: DescribeRuleGroupSummary
+    intent: Summarize a stateful rule group
+    question: What protections does a stateful rule group enable?
+  phrasing_ops: 20
   slug: amazon-network-firewall-operations-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Proxy API from Amazon Network Firewall — 5 operation(s) for network firewall proxy.
   name: Amazon Network Firewall Network Firewall Proxy API
+  phrasing_intents:
+  - id: CreateProxy
+    intent: Attach a proxy configuration to a NAT gateway
+    question: How do I attach a proxy configuration to a NAT gateway?
+  - id: DeleteProxy
+    intent: Detach a proxy from a NAT gateway
+    question: How do I detach a proxy configuration from a NAT gateway?
+  - id: DescribeProxy
+    intent: Get a proxy's configuration
+    question: What TLS intercept and listener settings does a proxy have?
+  - id: ListProxies
+    intent: List proxies
+    question: What proxies have I set up in Network Firewall?
+  - id: UpdateProxy
+    intent: Update a proxy's settings
+    question: How do I change the TLS intercept settings of an existing proxy?
+  phrasing_ops: 5
   slug: amazon-network-firewall-proxy-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Proxy Configuration API from Amazon Network Firewall — 5 operation(s) for network firewall proxy configuration.
   name: Amazon Network Firewall Network Firewall Proxy Configuration API
+  phrasing_intents:
+  - id: CreateProxyConfiguration
+    intent: Create a proxy configuration
+    question: How do I define monitoring and protection behavior for a proxy?
+  - id: DeleteProxyConfiguration
+    intent: Delete a proxy configuration
+    question: How do I remove a proxy configuration?
+  - id: DescribeProxyConfiguration
+    intent: Describe a proxy configuration
+    question: What rule groups and actions are in a proxy configuration?
+  - id: ListProxyConfigurations
+    intent: List proxy configurations
+    question: Which proxy configurations have I defined?
+  - id: UpdateProxyConfiguration
+    intent: Update a proxy configuration
+    question: How do I change the default actions on a proxy configuration?
+  phrasing_ops: 5
   slug: amazon-network-firewall-proxy-configuration-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Proxy Rule API from Amazon Network Firewall — 4 operation(s) for network firewall proxy rule.
   name: Amazon Network Firewall Network Firewall Proxy Rule API
+  phrasing_intents:
+  - id: CreateProxyRules
+    intent: Add proxy rules to a proxy rule group
+    question: How do I add new proxy rules to a proxy rule group?
+  - id: DeleteProxyRules
+    intent: Remove proxy rules from a proxy rule group
+    question: How do I remove proxy rules from a proxy rule group?
+  - id: DescribeProxyRule
+    intent: Get a proxy rule in a proxy rule group
+    question: What action and conditions does a specific proxy rule have?
+  - id: UpdateProxyRule
+    intent: Update a proxy rule's action or conditions
+    question: How do I change the action or conditions of an existing proxy rule?
+  phrasing_ops: 4
   slug: amazon-network-firewall-proxy-rule-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Proxy Rule Group API from Amazon Network Firewall — 4 operation(s) for network firewall proxy rule group.
   name: Amazon Network Firewall Network Firewall Proxy Rule Group API
+  phrasing_intents:
+  - id: CreateProxyRuleGroup
+    intent: Create a proxy rule group
+    question: How do I group proxy filtering rules together for reuse?
+  - id: DeleteProxyRuleGroup
+    intent: Delete a proxy rule group
+    question: How do I delete a proxy rule group?
+  - id: DescribeProxyRuleGroup
+    intent: Describe a proxy rule group
+    question: What rules are in a proxy rule group?
+  - id: ListProxyRuleGroups
+    intent: List proxy rule groups
+    question: Which proxy rule groups have I defined?
+  phrasing_ops: 4
   slug: amazon-network-firewall-proxy-rule-group-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
   description: The Network Firewall Vpc Endpoint Association API from Amazon Network Firewall — 4 operation(s) for network firewall vpc endpoint association.
   name: Amazon Network Firewall Network Firewall Vpc Endpoint Association API
+  phrasing_intents:
+  - id: CreateVpcEndpointAssociation
+    intent: Associate a VPC with a firewall endpoint
+    question: How do I attach a VPC to a Network Firewall for traffic inspection?
+  - id: DeleteVpcEndpointAssociation
+    intent: Delete a VPC endpoint association
+    question: How do I remove a VPC endpoint association from a firewall?
+  - id: DescribeVpcEndpointAssociation
+    intent: Get a VPC endpoint association
+    question: What subnets and VPC does a given endpoint association use?
+  - id: ListVpcEndpointAssociations
+    intent: List VPC endpoint associations
+    question: Which VPCs have endpoint associations with my firewall?
+  phrasing_ops: 4
   slug: amazon-network-firewall-vpc-endpoint-association-api
-artifact_total: 781
+- baseURL: https://network-firewall.amazonaws.com
+  baseurl_source: declared
+  description: The Network Firewall Firewall Policy V2 API from Amazon Network Firewall — 4 operation(s) for network firewall firewall policy v2.
+  name: Amazon Network Firewall Network Firewall Firewall Policy V2 API
+  phrasing_intents:
+  - id: CreateFirewallPolicyV2
+    intent: Create a Next Generation firewall policy
+    question: How do I create a Next Generation firewall policy with engine and IPS rule groups?
+  - id: DeleteFirewallPolicyV2
+    intent: Delete a Next Generation firewall policy
+    question: How do I delete a Next Generation firewall policy I no longer use?
+  - id: DescribeFirewallPolicyV2
+    intent: Describe a Next Generation firewall policy
+    question: What rule groups and settings make up a Next Generation firewall policy?
+  - id: UpdateFirewallPolicyV2
+    intent: Update a Next Generation firewall policy
+    question: How do I change the rule groups in a Next Generation firewall policy?
+  phrasing_ops: 4
+  slug: amazon-network-firewall-firewall-policy-v2-api
+artifact_total: 846
 collections:
 - collection_type: postman
   name: 'AWS Network Firewall #X Amz Target=NetworkFirewall 20201112.AssociateFirewallPolicy #X Amz Target=NetworkFirewall 20201112.AssociateFirewallPolicy #X Amz Target=NetworkFirewall 20201112.AssociateFirewallPolicy API'
@@ -315,6 +502,122 @@ collections:
   name: AWS Network Firewall
   slug: open-amazon-network-firewall
 common:
+- group: other
+  href: https://artifacts.apis.io/amazon-network-firewall/overlays/amazon-network-firewall-aws-network-firewall-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amazon-network-firewall-aws-network-firewall-api-phrasing-overlay.yaml
+- group: design
+  href: https://artifacts.apis.io/amazon-network-firewall/rules/amazon-network-firewall-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-network-firewall-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-network-firewall/rules/amazon-network-firewall-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-network-firewall-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-network-firewall/rules/amazon-network-firewall-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-network-firewall-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-network-firewall/json-ld/amazon-network-firewall-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-network-firewall-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-network-firewall/vocabulary/amazon-network-firewall-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-network-firewall-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-network-firewall/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-network-firewall/data-model/amazon-network-firewall-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-network-firewall-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-network-firewall/cli/amazon-network-firewall-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-network-firewall-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-network-firewall/conventions/amazon-network-firewall-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-network-firewall-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-network-firewall/lifecycle/amazon-network-firewall-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-network-firewall-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-network-firewall/errors/amazon-network-firewall-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-network-firewall-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-network-firewall/conformance/amazon-network-firewall-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-network-firewall-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-network-firewall/llms/amazon-network-firewall-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-network-firewall-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-network-firewall/well-known/amazon-network-firewall-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-network-firewall-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-network-firewall/well-known/amazon-network-firewall-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-network-firewall-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-network-firewall/hosts/amazon-network-firewall-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/amazon-network-firewall-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-network-firewall/vendors/amazon-network-firewall-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/amazon-network-firewall-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-network-firewall/packages/amazon-network-firewall-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-network-firewall-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-network-firewall/packages/amazon-network-firewall-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-network-firewall-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-network-firewall/plans/amazon-network-firewall-plans-pricing.yml
   title: ''
@@ -332,8 +635,8 @@ common:
   url: finops/amazon-network-firewall-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-network-firewall/capabilities/amazon-network-firewall-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Amazon Network Firewall Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/amazon-network-firewall-capability-edges.yml
 - group: build
   title: ''
@@ -456,6 +759,35 @@ common:
   title: Openapi Addresses
   type: JSONSchema
   url: json-schema/openapi-addresses-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-network-firewall/terms/amazon-network-firewall-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-network-firewall-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-network-firewall/privacy/amazon-network-firewall-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-network-firewall-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-network-firewall/compliance/amazon-network-firewall-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-network-firewall-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-network-firewall/eligibility/amazon-network-firewall-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-network-firewall-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-network-firewall/ai-preferences/amazon-network-firewall-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-network-firewall-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Network Firewall is a stateful, managed, network firewall and intrusion detection and prevention service for your virtual private cloud (VPC). It enables you to filter traffic at the perimeter of your VPC with a flexible rules engine with support for thousands of custom rules.
 examples:
@@ -1093,6 +1425,186 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-network-firewall.png
 json_schemas:
+- name: AcceptNetworkFirewallTransitGatewayAttachmentRequest
+  property_count: 1
+  slug: amazon-network-firewall-accept-network-firewall-transit-gateway-attachment-request
+- name: AcceptNetworkFirewallTransitGatewayAttachmentResponse
+  property_count: 2
+  slug: amazon-network-firewall-accept-network-firewall-transit-gateway-attachment-response
+- name: CreateContainerAssociationRequest
+  property_count: 5
+  slug: amazon-network-firewall-create-container-association-request
+- name: CreateContainerAssociationResponse
+  property_count: 8
+  slug: amazon-network-firewall-create-container-association-response
+- name: CreateFirewallPolicyV2Request
+  property_count: 6
+  slug: amazon-network-firewall-create-firewall-policy-v2-request
+- name: CreateFirewallPolicyV2Response
+  property_count: 2
+  slug: amazon-network-firewall-create-firewall-policy-v2-response
+- name: CreateFirewallRequest
+  property_count: 18
+  slug: amazon-network-firewall-create-firewall-request
+- name: CreateProxyConfigurationRequest
+  property_count: 6
+  slug: amazon-network-firewall-create-proxy-configuration-request
+- name: CreateProxyConfigurationResponse
+  property_count: 2
+  slug: amazon-network-firewall-create-proxy-configuration-response
+- name: CreateProxyRequest
+  property_count: 7
+  slug: amazon-network-firewall-create-proxy-request
+- name: CreateProxyResponse
+  property_count: 2
+  slug: amazon-network-firewall-create-proxy-response
+- name: CreateProxyRuleGroupRequest
+  property_count: 4
+  slug: amazon-network-firewall-create-proxy-rule-group-request
+- name: CreateProxyRuleGroupResponse
+  property_count: 2
+  slug: amazon-network-firewall-create-proxy-rule-group-response
+- name: CreateProxyRulesResponse
+  property_count: 2
+  slug: amazon-network-firewall-create-proxy-rules-response
+- name: CreateRuleGroupRequest
+  property_count: 14
+  slug: amazon-network-firewall-create-rule-group-request
+- name: CreateVpcEndpointAssociationRequest
+  property_count: 5
+  slug: amazon-network-firewall-create-vpc-endpoint-association-request
+- name: CreateVpcEndpointAssociationResponse
+  property_count: 2
+  slug: amazon-network-firewall-create-vpc-endpoint-association-response
+- name: DeleteNetworkFirewallTransitGatewayAttachmentRequest
+  property_count: 1
+  slug: amazon-network-firewall-delete-network-firewall-transit-gateway-attachment-request
+- name: DeleteNetworkFirewallTransitGatewayAttachmentResponse
+  property_count: 2
+  slug: amazon-network-firewall-delete-network-firewall-transit-gateway-attachment-response
+- name: DeleteProxyRuleGroupRequest
+  property_count: 2
+  slug: amazon-network-firewall-delete-proxy-rule-group-request
+- name: DeleteProxyRulesRequest
+  property_count: 3
+  slug: amazon-network-firewall-delete-proxy-rules-request
+- name: DeleteVpcEndpointAssociationResponse
+  property_count: 2
+  slug: amazon-network-firewall-delete-vpc-endpoint-association-response
+- name: DescribeContainerAssociationResponse
+  property_count: 10
+  slug: amazon-network-firewall-describe-container-association-response
+- name: DescribeFirewallPolicyV2Request
+  property_count: 3
+  slug: amazon-network-firewall-describe-firewall-policy-v2-request
+- name: DescribeFirewallPolicyV2Response
+  property_count: 3
+  slug: amazon-network-firewall-describe-firewall-policy-v2-response
+- name: DescribeFlowOperationResponse
+  property_count: 11
+  slug: amazon-network-firewall-describe-flow-operation-response
+- name: DescribeProxyConfigurationResponse
+  property_count: 2
+  slug: amazon-network-firewall-describe-proxy-configuration-response
+- name: DescribeProxyResponse
+  property_count: 2
+  slug: amazon-network-firewall-describe-proxy-response
+- name: DescribeProxyRuleGroupResponse
+  property_count: 2
+  slug: amazon-network-firewall-describe-proxy-rule-group-response
+- name: DescribeProxyRuleRequest
+  property_count: 3
+  slug: amazon-network-firewall-describe-proxy-rule-request
+- name: DescribeProxyRuleResponse
+  property_count: 2
+  slug: amazon-network-firewall-describe-proxy-rule-response
+- name: DescribeRuleGroupMetadataResponse
+  property_count: 10
+  slug: amazon-network-firewall-describe-rule-group-metadata-response
+- name: DescribeRuleGroupRequest
+  property_count: 5
+  slug: amazon-network-firewall-describe-rule-group-request
+- name: DescribeVpcEndpointAssociationResponse
+  property_count: 2
+  slug: amazon-network-firewall-describe-vpc-endpoint-association-response
+- name: ListContainerAssociationsRequest
+  property_count: 2
+  slug: amazon-network-firewall-list-container-associations-request
+- name: ListFlowOperationResultsRequest
+  property_count: 8
+  slug: amazon-network-firewall-list-flow-operation-results-request
+- name: ListFlowOperationResultsResponse
+  property_count: 11
+  slug: amazon-network-firewall-list-flow-operation-results-response
+- name: ListFlowOperationsRequest
+  property_count: 8
+  slug: amazon-network-firewall-list-flow-operations-request
+- name: ListProxiesRequest
+  property_count: 2
+  slug: amazon-network-firewall-list-proxies-request
+- name: ListProxyConfigurationsRequest
+  property_count: 2
+  slug: amazon-network-firewall-list-proxy-configurations-request
+- name: ListProxyRuleGroupsRequest
+  property_count: 2
+  slug: amazon-network-firewall-list-proxy-rule-groups-request
+- name: ListProxyRuleGroupsResponse
+  property_count: 2
+  slug: amazon-network-firewall-list-proxy-rule-groups-response
+- name: ListVpcEndpointAssociationsRequest
+  property_count: 3
+  slug: amazon-network-firewall-list-vpc-endpoint-associations-request
+- name: ListVpcEndpointAssociationsResponse
+  property_count: 2
+  slug: amazon-network-firewall-list-vpc-endpoint-associations-response
+- name: RejectNetworkFirewallTransitGatewayAttachmentRequest
+  property_count: 1
+  slug: amazon-network-firewall-reject-network-firewall-transit-gateway-attachment-request
+- name: RejectNetworkFirewallTransitGatewayAttachmentResponse
+  property_count: 2
+  slug: amazon-network-firewall-reject-network-firewall-transit-gateway-attachment-response
+- name: StartFlowCaptureRequest
+  property_count: 7
+  slug: amazon-network-firewall-start-flow-capture-request
+- name: UpdateContainerAssociationRequest
+  property_count: 7
+  slug: amazon-network-firewall-update-container-association-request
+- name: UpdateContainerAssociationResponse
+  property_count: 8
+  slug: amazon-network-firewall-update-container-association-response
+- name: UpdateFirewallPolicyRequest
+  property_count: 7
+  slug: amazon-network-firewall-update-firewall-policy-request
+- name: UpdateFirewallPolicyV2Request
+  property_count: 7
+  slug: amazon-network-firewall-update-firewall-policy-v2-request
+- name: UpdateFirewallPolicyV2Response
+  property_count: 2
+  slug: amazon-network-firewall-update-firewall-policy-v2-response
+- name: UpdateProxyConfigurationRequest
+  property_count: 4
+  slug: amazon-network-firewall-update-proxy-configuration-request
+- name: UpdateProxyConfigurationResponse
+  property_count: 2
+  slug: amazon-network-firewall-update-proxy-configuration-response
+- name: UpdateProxyRequest
+  property_count: 7
+  slug: amazon-network-firewall-update-proxy-request
+- name: UpdateProxyResponse
+  property_count: 2
+  slug: amazon-network-firewall-update-proxy-response
+- name: UpdateProxyRulePrioritiesRequest
+  property_count: 5
+  slug: amazon-network-firewall-update-proxy-rule-priorities-request
+- name: UpdateProxyRuleRequest
+  property_count: 8
+  slug: amazon-network-firewall-update-proxy-rule-request
+- name: UpdateProxyRuleResponse
+  property_count: 3
+  slug: amazon-network-firewall-update-proxy-rule-response
+- name: UpdateRuleGroupRequest
+  property_count: 14
+  slug: amazon-network-firewall-update-rule-group-request
 - name: ActionDefinition
   property_count: 1
   slug: openapi-action-definition
@@ -2535,6 +3047,10 @@ json_structures:
   property_count: 0
   slug: openapi-vpc-ids-structure
 jsonld:
+- class_count: 120
+  name: Amazon Network Firewall Context
+  property_count: 156
+  slug: amazon-network-firewall-context
 - class_count: 170
   name: Amazon Network Firewall Openapi Context
   property_count: 147
@@ -2544,18 +3060,18 @@ modified: '2026-05-19'
 name: Amazon Network Firewall
 nav: Providers
 network: true
-overview: 'Amazon Network Firewall publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including AWS Network Firewall API, Network Firewall Network Firewall Transit Gateway Attachment API, Network Firewall Container Association API, and 6 more. Tagged areas include Amazon Web Services, Firewall, Intrusion Detection, Network Security, and VPC.
+overview: 'Amazon Network Firewall is listed with 10 APIs on the [APIs.io](https://apis.io/) network, including AWS Network Firewall API, Network Firewall Network Firewall Transit Gateway Attachment API, Network Firewall Container Association API, and 7 more. Tagged areas include Amazon Web Services, Firewall, Intrusion Detection, Network Security, and VPC.
 
 
-  The Amazon Network Firewall catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Network Firewall catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Network Firewall''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 24 more developer resources.'
+  Amazon Network Firewall''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 54 more developer resources.'
 plans:
 - name: Amazon Network Firewall Plans Pricing
   plan_count: 6
   slug: amazon-network-firewall-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Amazon Network Firewall Rate Limits
@@ -2573,6 +3089,18 @@ rules:
     warn: 4
   slug: amazon-network-firewall-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon Network Firewall API Rules
+  rule_count: 64
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-network-firewall-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -2585,39 +3113,59 @@ rules:
     warn: 15
   slug: amazon-network-firewall-spectral-rules
 score:
-  band: strong
-  composite: 61.9
+  band: exemplar
+  composite: 75.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.76
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
+    artifact_dirs: 48
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.7
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 64.5
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 59.7
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 84.3
+    developer_ergonomics: 75.0
+    discoverability: 91.1
+    operational_transparency: 35.7
+  previous_composite: 75.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 88.9
-      total: 9
+      marker_coverage: 90.0
+      total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2639,7 +3187,15 @@ security:
 - kind: trust-center
   name: Amazon Network Firewall Trust Center
   slug: amazon-network-firewall-trust-center
-  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+  summary_line: trust center published
+skill_count: 2
+skills:
+- name: inspect-network-firewall
+  slug: amazon-network-firewall-inspect-firewall
+  url: https://artifacts.apis.io/amazon-network-firewall/skills/amazon-network-firewall-inspect-firewall.md
+- name: update-network-firewall-rule-group
+  slug: amazon-network-firewall-update-rule-group
+  url: https://artifacts.apis.io/amazon-network-firewall/skills/amazon-network-firewall-update-rule-group.md
 slug: amazon-network-firewall
 tags:
 - Amazon Web Services

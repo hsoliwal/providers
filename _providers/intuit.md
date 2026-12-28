@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,37 +11,52 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
-    idempotency: false
+    error_semantics: verified
+    event_surface_described: verified
+    idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 48.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -72,25 +87,93 @@ apis:
 - description: The QuickBooks Sales Tax API is a premium API that provides programmatic access to the automated sales tax calculation capabilities within QuickBooks Online. It enables developers to leverage QuickBoo
   name: QuickBooks Sales Tax API
   slug: quickbooks-sales-tax
-- baseURL_template: https://quickbooks.api.intuit.com/v3/company/{realmId}
-  baseurl_source: spec_template
+- baseURL: https://quickbooks.api.intuit.com/v3/company/{realmId}
+  baseurl_source: declared
   description: A Customer object represents a consumer of the service or product that the business offers. The Customer entity allows you to categorize customers into jobs and sub-customers.
   name: Intuit Customers API
+  phrasing_intents:
+  - id: queryEntities
+    intent: Run a SQL-like query over customers
+    question: How do I find customers whose balance is over a certain amount?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to QuickBooks Online?
+  - id: readCustomer
+    intent: Get a customer's details
+    question: How do I look up one customer by ID?
+  - id: updateCustomer
+    intent: Update a customer
+    question: How do I change a customer's email address?
+  phrasing_ops: 4
   slug: intuit-customers-api
-- baseURL_template: https://quickbooks.api.intuit.com/v3/company/{realmId}
-  baseurl_source: spec_template
+- baseURL: https://quickbooks.api.intuit.com/v3/company/{realmId}
+  baseurl_source: declared
   description: An Invoice represents a sales form where the customer pays for a product or service later. QuickBooks records an accounts receivable transaction for each invoice.
   name: Intuit Invoices API
+  phrasing_intents:
+  - id: createInvoice
+    intent: Create an invoice
+    question: How do I create an invoice for a customer with line items?
+  - id: readInvoice
+    intent: Get an invoice
+    question: What are the line items and totals on a specific invoice?
+  - id: updateInvoice
+    intent: Update an invoice
+    question: How do I change the due date or line items on an existing invoice?
+  - id: sendInvoice
+    intent: Email an invoice to the customer
+    question: How do I email an invoice to the customer?
+  - id: voidInvoice
+    intent: Void an invoice
+    question: How do I void an invoice instead of deleting it?
+  - id: getInvoicePdf
+    intent: Download an invoice as PDF
+    question: Can I download an invoice as a PDF?
+  - id: queryEntities
+    intent: Search invoices with a query
+    question: How do I find invoices over a certain amount?
+  phrasing_ops: 7
   slug: intuit-invoices-api
-- baseURL_template: https://quickbooks.api.intuit.com/v3/company/{realmId}
-  baseurl_source: spec_template
+- baseURL: https://quickbooks.api.intuit.com/v3/company/{realmId}
+  baseurl_source: declared
   description: An Item represents a product or service that a company buys, sells, or re-sells, such as products, shipping charges, discount, and sales tax (if applicable). Items are used in line items on invoices a
   name: Intuit Items API
+  phrasing_intents:
+  - id: queryEntities
+    intent: Run a SQL-like query over entities
+    question: How do I find every inventory item with a price over $100?
+  - id: createItem
+    intent: Create a product or service item
+    question: How do I add a new product to my QuickBooks Online catalog?
+  - id: readItem
+    intent: Get an item's details
+    question: What price and account references does a particular item have?
+  - id: updateItem
+    intent: Update an existing item
+    question: How do I change the price of an item I already created?
+  phrasing_ops: 4
   slug: intuit-items-api
-- baseURL_template: https://quickbooks.api.intuit.com/v3/company/{realmId}
-  baseurl_source: spec_template
+- baseURL: https://quickbooks.api.intuit.com/v3/company/{realmId}
+  baseurl_source: declared
   description: A Payment object records a payment received from a customer against one or more invoices or credit memos. Payments can be applied to specific invoices or left as unapplied credits.
   name: Intuit Payments API
+  phrasing_intents:
+  - id: queryEntities
+    intent: Run a SQL-like query against QuickBooks Online entities
+    question: How do I find all invoices over a certain amount?
+  - id: createPayment
+    intent: Record a payment received from a customer
+    question: How do I record a customer's payment against their outstanding invoices?
+  - id: readPayment
+    intent: Get a payment's details
+    question: What amount and date were recorded for a specific payment?
+  - id: updatePayment
+    intent: Change an existing payment
+    question: Can I change which invoices an existing payment is applied to?
+  - id: voidPayment
+    intent: Void a payment
+    question: How do I cancel a payment that was recorded by mistake?
+  phrasing_ops: 5
   slug: intuit-payments-api
 arazzos:
 - description: Create an item, create a customer, then invoice them for that item.
@@ -141,7 +224,7 @@ arazzos:
 - description: Read a payment for its SyncToken and then void it.
   name: Intuit Void Payment Safely
   slug: intuit-void-payment-safely-workflow
-artifact_total: 128
+artifact_total: 135
 asyncapis:
 - description: QuickBooks Online Webhooks provide near real-time notifications when data changes in a QuickBooks Online company. When an entity is created, updated, merged, deleted, or voided, Intuit sends an HTTP P
   name: QuickBooks Online Webhooks
@@ -166,6 +249,149 @@ collections:
   name: QuickBooks Online Accounting API
   slug: open-quickbooks-accounting
 common:
+- group: operate
+  href: https://artifacts.apis.io/intuit/rate-limits/intuit-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/intuit-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/rules/intuit-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/intuit-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/rules/intuit-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/intuit-rules.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/rules/intuit-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/intuit-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/rules/intuit-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/intuit-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/json-ld/quickbooks-accounting-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/quickbooks-accounting-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/intuit/vocabulary/intuit-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/intuit-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/intuit/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/asyncapi/quickbooks-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/quickbooks-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/data-model/intuit-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/intuit-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/conventions/intuit-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/intuit-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/conventions/intuit-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/intuit-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.intuit.com/compliance/
+- group: operate
+  href: https://artifacts.apis.io/intuit/lifecycle/intuit-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/intuit-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/lifecycle/intuit-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/intuit-lifecycle.yml
+- group: build
+  href: https://artifacts.apis.io/intuit/errors/intuit-decline-codes.yml
+  title: ''
+  type: DeclineCodes
+  url: errors/intuit-decline-codes.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/errors/intuit-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/intuit-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/errors/intuit-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/intuit-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/intuit/conformance/intuit-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/intuit-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/intuit/overlays/intuit-customers-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/intuit-customers-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/intuit/llms/intuit-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/intuit-llms.txt
+- group: build
+  href: https://artifacts.apis.io/intuit/mcp/intuit-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/intuit-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/intuit/well-known/intuit-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/intuit-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/intuit/hosts/intuit-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/intuit-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/intuit/integrations/intuit-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/intuit-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/intuit/vendors/intuit-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/intuit-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/intuit/packages/intuit-packages.yml
+  title: ''
+  type: Packages
+  url: packages/intuit-packages.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.intuit.com/
+- group: auth
+  href: https://artifacts.apis.io/intuit/security/intuit-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/intuit-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/intuit/plans/intuit-plans-pricing.yml
   title: ''
@@ -179,10 +405,10 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://intuit.com
+  url: https://www.intuit.com/
 - group: other
   href: https://artifacts.apis.io/intuit/capabilities/intuit-capability-edges.yml
-  title: ''
+  title: Intuit Business Capability Map
   type: CapabilityMap
   url: capabilities/intuit-capability-edges.yml
 - group: agent
@@ -211,96 +437,92 @@ common:
   url: https://www.postman.com/kinlaneapi/intuit/overview
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-catalog-and-bill-customer-workflow.yml
-  title: ''
+  title: Intuit Catalog and Bill Customer
   type: Arazzo
   url: arazzo/intuit-catalog-and-bill-customer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-create-and-send-invoice-workflow.yml
-  title: ''
+  title: Intuit Create and Send Invoice
   type: Arazzo
   url: arazzo/intuit-create-and-send-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-create-and-void-invoice-workflow.yml
-  title: ''
+  title: Intuit Create and Void Invoice
   type: Arazzo
   url: arazzo/intuit-create-and-void-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-create-customer-and-invoice-workflow.yml
-  title: ''
+  title: Intuit Create Customer and Invoice
   type: Arazzo
   url: arazzo/intuit-create-customer-and-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-create-item-and-invoice-workflow.yml
-  title: ''
+  title: Intuit Create Item and Invoice
   type: Arazzo
   url: arazzo/intuit-create-item-and-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-customer-invoice-payment-workflow.yml
-  title: ''
+  title: Intuit Customer Invoice Payment Cycle
   type: Arazzo
   url: arazzo/intuit-customer-invoice-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-find-or-create-customer-workflow.yml
-  title: ''
+  title: Intuit Find or Create Customer
   type: Arazzo
   url: arazzo/intuit-find-or-create-customer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-invoice-and-collect-payment-workflow.yml
-  title: ''
+  title: Intuit Invoice and Collect Payment
   type: Arazzo
   url: arazzo/intuit-invoice-and-collect-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-invoice-to-pdf-workflow.yml
-  title: ''
+  title: Intuit Invoice to PDF
   type: Arazzo
   url: arazzo/intuit-invoice-to-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-pay-customer-open-invoice-workflow.yml
-  title: ''
+  title: Intuit Pay Customer Open Invoice
   type: Arazzo
   url: arazzo/intuit-pay-customer-open-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-query-and-void-invoice-workflow.yml
-  title: ''
+  title: Intuit Query and Void Invoice
   type: Arazzo
   url: arazzo/intuit-query-and-void-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-remind-overdue-invoice-workflow.yml
-  title: ''
+  title: Intuit Remind Overdue Invoice
   type: Arazzo
   url: arazzo/intuit-remind-overdue-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-reprice-item-workflow.yml
-  title: ''
+  title: Intuit Reprice Item
   type: Arazzo
   url: arazzo/intuit-reprice-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-update-customer-by-query-workflow.yml
-  title: ''
+  title: Intuit Update Customer by Query
   type: Arazzo
   url: arazzo/intuit-update-customer-by-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-update-payment-amount-workflow.yml
-  title: ''
+  title: Intuit Update Payment Amount
   type: Arazzo
   url: arazzo/intuit-update-payment-amount-workflow.yml
 - group: design
   href: https://artifacts.apis.io/intuit/arazzo/intuit-void-payment-safely-workflow.yml
-  title: ''
+  title: Intuit Void Payment Safely
   type: Arazzo
   url: arazzo/intuit-void-payment-safely-workflow.yml
 - group: start
   title: ''
   type: DeveloperPortal
   url: https://developer.intuit.com
-- group: start
-  title: ''
-  type: Signup
-  url: https://developer.intuit.com/app/developer/appcard/overview
 - group: company
-  title: ''
+  title: Intuit Developer Blog
   type: Blog
-  url: https://developer.intuit.com/app/developer/blog
+  url: https://medium.com/intuitdev
 - group: operate
   title: ''
   type: Support
@@ -367,10 +589,6 @@ common:
   url: https://developer.intuit.com/app/developer/qbo/docs/develop/sdks-and-samples-collections/python
 - group: operate
   title: ''
-  type: ChangeLog
-  url: https://blogs.intuit.com/
-- group: operate
-  title: ''
   type: ReleaseNotes
   url: https://developer.intuit.com/app/developer/qbo/docs/release-notes/platform-release-notes
 - group: operate
@@ -402,11 +620,44 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/intuit-developer
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/intuit/quickbooks-online-mcp-server
+- group: other
+  href: https://artifacts.apis.io/intuit/privacy/intuit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/intuit-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/intuit/mcp-readiness-audit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/intuit/arch-skills-kit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/intuit/NightFalcon
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/intuit/intuit-plugins-official
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/intuit/quickbooks-claude-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/intuit/infigraph
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/intuit/foresight-rl-core
 created: '2025-03-01'
-description: Collection of APIs offered by Intuit for financial and business management services.
+description: Intuit Inc. is the global financial technology platform behind TurboTax, Credit Karma, QuickBooks and Mailchimp. Through the Intuit Developer portal it publishes APIs for QuickBooks Online accounting (customers, invoices, items, payments, sales tax, custom fields, projects), QuickBooks Payments, Payroll and Time, and QuickBooks Desktop, secured with OAuth 2.0, with sandbox companies, SDKs, webhooks and an App Partner Program for third-party apps.
 examples:
 - key_count: 4
   name: Quickbooks Accounting Custom Field Example
@@ -486,13 +737,13 @@ features:
   name: Custom Fields
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Intuit Finops
-  primary_unit: ''
-  service_category: Accounting and Financial Software
+  primary_unit: subscription
+  service_category: ''
   slug: intuit-finops
   template: false
-image: https://developer.intuit.com/app/developer/common/imgs/IntuitDev_Logo.svg
+image: https://www.intuit.com/oidam/intuit/ic/en_us/images/h-z/intuit-twitter-card-logo-icom-20220825-800x418.jpg
 integrations:
 - description: Sync e-commerce orders, inventory, and payments between Shopify stores and QuickBooks for automated bookkeeping.
   name: Shopify
@@ -652,20 +903,20 @@ mcp_servers:
 - description: ''
   name: MCP Server
   slug: mcp-server
-modified: '2026-09-16'
+modified: '2026-11-12'
 name: Intuit
 nav: Providers
 network: true
-overview: 'Intuit publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customers API, Invoices API, Items API, and 8 more. Tagged areas include Accounting, Custom Fields, Finance, Financial Services, and Invoicing.
+overview: 'Intuit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Customers API, Invoices API, Items API, and 8 more. Tagged areas include Accounting, Custom Fields, Finance, Financial Services, and Invoicing.
 
 
-  The Intuit catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Intuit catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Intuit''s developer surface includes authentication, signup flow, engineering blog, support, sandbox, developer console, FAQ, and 47 more developer resources.'
+  Intuit''s developer surface includes documentation, authentication, engineering blog, support, sandbox, developer console, FAQ, and 82 more developer resources.'
 plans:
 - name: Intuit Plans Pricing
-  plan_count: 3
+  plan_count: 4
   slug: intuit-plans-pricing
 press:
 - date: ''
@@ -683,9 +934,9 @@ press:
 - date: ''
   title: Intuit and OpenAI Join Forces to Revolutionize Financial ...
   url: https://investors.intuit.com/news-events/press-releases/detail/1284/intuit-and-openai-join-forces-to-revolutionize-financial-intelligence-powering-every-person-business-and-dream-with-personalized-experiences
-random_paper: 21
+random_paper: 29
 rate_limits:
-- limit_count: 5
+- limit_count: 14
   name: Intuit Rate Limits
   slug: intuit-rate-limits
 rules:
@@ -713,6 +964,18 @@ rules:
     warn: 5
   slug: intuit-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 119
+  extends:
+  - spectral:oas
+  name: Intuit API Rules
+  rule_count: 78
+  severity_counts:
+    error: 71
+    hint: 0
+    info: 2
+    warn: 5
+  slug: intuit-rules
+- authorship: generated
   effective_rule_count: 60
   extends:
   - spectral:oas
@@ -726,48 +989,68 @@ rules:
   slug: intuit-spectral-rules
 scopes:
 - name: Intuit Scopes
-  scope_count: 1
+  scope_count: 12
   slug: intuit-scopes
-  summary_line: 1 scope · authorizationCode
+  summary_line: 12 scopes · authorizationCode
 score:
-  band: strong
-  composite: 57.7
+  band: exemplar
+  composite: 73.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.61
+      facet: regulatory
+      mean: 19.5
+      score: 36.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.99
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 51.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 63.5
+    artifact_dirs: 51
+    catalog_earned: 82.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
-    contract_governance: 13.6
-    contract_quality: 72.4
-    developer_ergonomics: 82.1
-    discoverability: 48.3
-    operational_transparency: 55.3
+    access_clarity: 66.0
+    contract_governance: 45.5
+    contract_quality: 74.2
+    developer_ergonomics: 82.0
+    discoverability: 63.3
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.7
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -777,11 +1060,32 @@ security:
 - kind: authentication
   name: Intuit Authentication
   slug: intuit-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
   name: Intuit Domain Security
   slug: intuit-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · DMARC
+- kind: trust-center
+  name: Intuit Trust Center
+  slug: intuit-trust-center
+  summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
+skill_count: 5
+skills:
+- name: create-customer-and-invoice
+  slug: intuit-create-customer-and-invoice
+  url: https://artifacts.apis.io/intuit/skills/intuit-create-customer-and-invoice.md
+- name: invoice-and-collect-payment
+  slug: intuit-invoice-and-collect-payment
+  url: https://artifacts.apis.io/intuit/skills/intuit-invoice-and-collect-payment.md
+- name: invoice-to-pdf
+  slug: intuit-invoice-to-pdf
+  url: https://artifacts.apis.io/intuit/skills/intuit-invoice-to-pdf.md
+- name: reprice-item
+  slug: intuit-reprice-item
+  url: https://artifacts.apis.io/intuit/skills/intuit-reprice-item.md
+- name: void-payment-safely
+  slug: intuit-void-payment-safely
+  url: https://artifacts.apis.io/intuit/skills/intuit-void-payment-safely.md
 slug: intuit
 tags:
 - Accounting
@@ -809,5 +1113,5 @@ use_cases:
   name: Tax Compliance
 - description: Build custom financial reports and dashboards by querying QuickBooks accounting data programmatically.
   name: Financial Reporting
-website: https://intuit.com
+website: https://www.intuit.com/
 ---

@@ -17,30 +17,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 46.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -208,6 +220,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/freight-waves/terms/freight-waves-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/freight-waves-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/freight-waves/eligibility/freight-waves-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/freight-waves-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/freight-waves/ai-preferences/freight-waves-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/freight-waves-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/freight-waves/data-license/freight-waves-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/freight-waves-data-license.yml
 created: '2026-07-17'
 description: FreightWaves is a supply-chain, logistics, and transportation news and market- intelligence company based in Chattanooga, TN, and backed by 8vc. Its SONAR platform delivers freight-market data — rate indexes, tender volumes and rejection indexes, capacity and pricing signals — by market, lane, and national geography over a REST API at api.freightwaves.com. Access uses a bearer token obtained from the Credential authenticate endpoint (valid one year); data calls are billable while lookup calls (indexes, qualifiers, levels, lanes, zip3, latest) are free, and a global 100 requests/minute rate limit applies. FreightWaves also operates a hosted, OAuth-protected MCP server (api.freightwaves.com/mcp, scope mcp:read) exposing SONAR data to agents.
 image: https://www.freightwaves.com/wp-content/uploads/2020/01/FreightWaves-1.png
@@ -226,7 +258,7 @@ overview: 'Freight Waves is listed with 3 APIs on the [APIs.io](https://apis.io/
   The Freight Waves catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Freight Waves'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 22 more developer resources.'
+  Freight Waves'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 26 more developer resources.'
 random_paper: 20
 rate_limits:
 - limit_count: 1
@@ -251,10 +283,27 @@ scopes:
   slug: freight-waves-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 20.6
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.46
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -262,13 +311,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 14.5
-    developer_ergonomics: 58.9
+    contract_quality: 17.3
+    developer_ergonomics: 57.6
     discoverability: 80.0
-    operational_transparency: 23.7
-  previous_composite: 38.7
+    operational_transparency: 23.8
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -284,9 +333,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -305,6 +354,7 @@ skill_count: 1
 skills:
 - name: Fetch SONAR freight-market index data
   slug: freight-waves-fetch-index-data
+  url: https://artifacts.apis.io/freight-waves/skills/freight-waves-fetch-index-data.md
 slug: freight-waves
 tags:
 - Company

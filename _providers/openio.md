@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Amazon S3-compatible object storage gateway exposed by OpenIO SDS, with an OpenStack Swift-compatible gateway alongside. Self-hosted software, so the API base URL is deployment-specific.
@@ -46,7 +58,7 @@ apis:
 artifact_total: 3
 common:
 - group: other
-  title: ''
+  title: OVHcloud
   type: ParentCompany
   url: https://apis.io/providers/ovh-cloud/
 - group: company
@@ -126,10 +138,21 @@ overview: 'OpenIO is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   OpenIO''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, and 10 more developer resources.'
-random_paper: 2
+random_paper: 10
 score:
   band: emerging
-  composite: 17.3
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    base: 17.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.09
   coverage:
     artifact_dirs: 12
     catalog_earned: 32.0
@@ -142,10 +165,10 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 41.9
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 17.3
+    operational_transparency: 4.8
+  previous_composite: 17.1
   provenance:
     conformance: first-party
   regulatory:
@@ -153,9 +176,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -163,11 +186,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Openio Authentication
+  name: OpenIO Authentication
   slug: openio-authentication
   summary_line: awsSignature/swiftAuth · 2 schemes
 - kind: domain-security
-  name: Openio Domain Security
+  name: OpenIO Domain Security
   slug: openio-domain-security
   summary_line: no transport/DNS hardening detected
 slug: openio

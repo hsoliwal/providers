@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 17.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Ivoyant API as documented publicly: 10 operations. Contract generated from the documentation by API Evangelist (2026-10-18); not the provider''s own document.'
@@ -49,6 +61,11 @@ apis:
   slug: koodisi-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/koodisi/capabilities/koodisi-capability-edges.yml
+  title: Ivoyant Business Capability Map
+  type: CapabilityMap
+  url: capabilities/koodisi-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/koodisi/plans/koodisi-plans-pricing.yml
   title: ''
@@ -159,6 +176,16 @@ common:
   title: ''
   type: Support
   url: https://koodisi.com/contact
+- group: other
+  href: https://artifacts.apis.io/koodisi/privacy/koodisi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/koodisi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/koodisi/compliance/koodisi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/koodisi-compliance.yml
 coverage:
   checked: '2026-10-18'
   detail: Documentation site renders via JavaScript, no machine‑readable spec found.
@@ -190,12 +217,12 @@ overview: 'Ivoyant is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Ivoyant catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ivoyant''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, and 18 more developer resources.'
+  Ivoyant''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, and 21 more developer resources.'
 plans:
-- name: Koodisi Plans Pricing
+- name: Ivoyant Plans Pricing
   plan_count: 1
   slug: koodisi-plans-pricing
-random_paper: 10
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -211,23 +238,34 @@ rules:
   slug: koodisi-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.52
+      facet: regulatory
+      mean: 15.1
+      score: 25.2
+      weight: 0.15
+    base: 34.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.2
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 55.4
     catalog_earned_first_party: 8.0
     catalog_gap: 59.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 46.8
     contract_governance: 19.7
-    contract_quality: 16.4
-    developer_ergonomics: 31.0
+    contract_quality: 18.4
+    developer_ergonomics: 48.8
     discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 37.7
+    operational_transparency: 16.7
+  previous_composite: 36.2
   provenance:
     conformance: derived
     contracts:
@@ -241,25 +279,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/koodisi/koodisi-2026-11-03T134516.png
 security:
 - kind: authentication
-  name: Koodisi Authentication
+  name: Ivoyant Authentication
   slug: koodisi-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Koodisi Domain Security
+  name: Ivoyant Domain Security
   slug: koodisi-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: trust-center
-  name: Koodisi Trust Center
+  name: Ivoyant Trust Center
   slug: koodisi-trust-center
   summary_line: SOC 2, ISO 27001
 slug: koodisi

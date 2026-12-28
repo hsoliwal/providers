@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
-  name: Opensearch Agentic Access
+  name: OpenSearch Agentic Access
   operation_count: 47
   slug: opensearch-agentic-access
   summary_line: 47 operations · 27 acting
@@ -189,7 +201,7 @@ common:
   url: finops/opensearch-finops.yml
 - group: other
   href: https://artifacts.apis.io/opensearch/capabilities/opensearch-capability-edges.yml
-  title: ''
+  title: OpenSearch Business Capability Map
   type: CapabilityMap
   url: capabilities/opensearch-capability-edges.yml
 - group: agent
@@ -212,71 +224,87 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/opensearch-project
 - group: company
-  title: ''
+  title: OpenSearch
   type: Website
   url: https://opensearch.org/
 - group: start
-  title: ''
+  title: Documentation Portal
   type: Portal
   url: https://docs.opensearch.org/
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://docs.opensearch.org/latest/api-reference/
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.opensearch.org/latest/getting-started/
 - group: operate
-  title: ''
+  title: Community
   type: Community
   url: https://opensearch.org/community/
 - group: operate
-  title: ''
+  title: Discussion Forum
   type: Forums
   url: https://forum.opensearch.org/
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://opensearch.org/blog/
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/opensearch-project
 - group: build
-  title: ''
+  title: Security Plugin Source
   type: GitHubRepository
   url: https://github.com/opensearch-project/security
 - group: build
-  title: ''
+  title: OpenSearch Core Source
   type: GitHubRepository
   url: https://github.com/opensearch-project/OpenSearch
 - group: other
-  title: ''
+  title: Downloads
   type: Download
   url: https://opensearch.org/downloads/
 - group: commercial
-  title: ''
+  title: License (Apache 2.0)
   type: License
   url: https://opensearch.org/license.html
 - group: auth
-  title: ''
+  title: Security Advisories
   type: Security
   url: https://opensearch.org/security
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/opensearch-project/opensearch-mcp-server-py
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/opensearch-project/opensearch-agent-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/opensearch-project/opensearch-prometheus-exporter
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/opensearch-project/observability-stack
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/opensearch-project/agent-health
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/opensearch-project/opensearch-agent-server
 created: '2025-01-08'
 description: OpenSearch is the open source, community-driven search, analytics, and observability suite (forked from Elasticsearch and Kibana) maintained under the Linux Foundation's OpenSearch Software Foundation. The platform exposes REST APIs across the search engine, the OpenSearch Dashboards UI, and a set of plugins. The Security plugin REST API lets administrators programmatically create and manage internal users, roles, role mappings, action groups, tenants, security configuration, audit log configuration, and SSL certificates.
 finops:
 - has_sources: false
   method: generated
-  name: Opensearch Finops
+  name: OpenSearch Finops
   primary_unit: request
   service_category: API
   slug: opensearch-finops
@@ -300,21 +328,21 @@ modified: '2026-05-19'
 name: OpenSearch
 nav: Providers
 network: true
-overview: 'OpenSearch publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Action Groups API, Allowlist API, and 12 more. Tagged areas include OpenSearch, Search, Analytics, Observability, and Open Source.
+overview: 'OpenSearch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Account API, Action Groups API, Allowlist API, and 12 more. Tagged areas include OpenSearch, Search, Analytics, Observability, and Open Source.
 
 
   The OpenSearch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenSearch''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 18 more developer resources.'
+  OpenSearch''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 22 more developer resources.'
 plans:
-- name: Opensearch Plans Pricing
+- name: OpenSearch Plans Pricing
   plan_count: 3
   slug: opensearch-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Opensearch Rate Limits
+  name: OpenSearch Rate Limits
   slug: opensearch-rate-limits
 rules:
 - authorship: generated
@@ -330,7 +358,24 @@ rules:
   slug: opensearch-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 15.1
+      score: 16.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 36.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.68
   coverage:
     artifact_dirs: 20
     catalog_earned: 56.7
@@ -340,13 +385,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 49.3
-    developer_ergonomics: 54.0
-    discoverability: 65.0
-    operational_transparency: 23.7
-  previous_composite: 37.2
+    contract_quality: 55.7
+    developer_ergonomics: 52.8
+    discoverability: 71.7
+    operational_transparency: 21.4
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     contracts:
@@ -359,9 +404,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -369,11 +414,11 @@ score:
 screenshot: https://apis.io/screenshots/opensearch/opensearch-2026-06-20T191032.png
 security:
 - kind: authentication
-  name: Opensearch Authentication
+  name: OpenSearch Authentication
   slug: opensearch-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Opensearch Domain Security
+  name: OpenSearch Domain Security
   slug: opensearch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 10

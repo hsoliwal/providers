@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Landbase cloud gateway that landbase-cli calls in platform mode. It backs natural-language audience search and agent runs, dataset upload/lineage/download, record match, synchronous person/company
@@ -186,6 +198,40 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/landbase-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/landbase/terms/landbase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/landbase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/landbase/privacy/landbase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/landbase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/landbase/compliance/landbase-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/landbase-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/landbase/eligibility/landbase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/landbase-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/landbase/ai-preferences/landbase-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/landbase-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/landbase/data-license/landbase-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/landbase-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/landbaseapp/landbase-agent-plugins
 created: '2026-08-23'
 description: 'Landbase is a Palo Alto, California go-to-market (GTM) data and agentic-AI company whose platform builds, qualifies, enriches and activates B2B audiences from natural-language requests. Its GTM-1/GTM-2 Omni models sit behind a B2B database of 300M+ contacts with 1,500+ enrichment fields, an agentic search surface, lookalike expansion, AI lead qualification, and email/LinkedIn outbound campaign execution. Landbase''s programmable surface is deliberately agent-first rather than REST-first: the documented client is `landbase-cli`, a self-updating binary distributed from cli.landbase.com that talks to the cloud gateway at api.landbase.com, returns JSON on stdout and stable error codes on stderr, and ships a library of provider-authored Agent Skills for Claude Code and Codex. No OpenAPI description of the gateway is published; the gateway itself sits behind a Cloudflare bot challenge on every path except /.well-known/.'
 finops:
@@ -205,7 +251,7 @@ network: true
 overview: 'Landbase is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Go-To-Market, Sales, Marketing, and B2B Data.
 
 
-  Landbase''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 23 more developer resources.'
+  Landbase''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Landbase Plans Pricing
   plan_count: 5
@@ -213,30 +259,41 @@ plans:
 - name: Landbase Price Estimates
   plan_count: 0
   slug: landbase-price-estimates
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 4
   name: Landbase Rate Limits
   slug: landbase-rate-limits
 score:
   band: developing
-  composite: 48.3
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    base: 46.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.8
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 47.4
+    operational_transparency: 47.6
+  previous_composite: 47.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -246,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 71.3
-  scored_at: '2026-11-06'
+  score: 69.1
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.onesignal.com
@@ -188,7 +200,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/onesignal/capabilities/onesignal-capability-edges.yml
-  title: ''
+  title: OneSignal Business Capability Map
   type: CapabilityMap
   url: capabilities/onesignal-capability-edges.yml
 - group: auth
@@ -233,6 +245,10 @@ common:
   title: ''
   type: FinOps
   url: finops/onesignal-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://onesignal.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -404,12 +420,44 @@ common:
   title: ''
   type: PostmanCollection
   url: collections/onesignal.postman_collection.json
+- group: commercial
+  href: https://artifacts.apis.io/onesignal/terms/onesignal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onesignal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onesignal/compliance/onesignal-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onesignal-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/onesignal/eligibility/onesignal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onesignal-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/onesignal/data-license/onesignal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/onesignal-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/onesignal/onesignal-ai-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/onesignal/onesignal-agent-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/onesignal/onesignal-cursor-plugin
 created: '2026-05-08'
 description: OneSignal is a lifecycle customer engagement platform for mobile push, web push, email, SMS/RCS, in-app messaging and iOS Live Activities, orchestrated through Journeys, segments and a single REST API at api.onesignal.com. It reports 1.3 trillion messages a year across 200k apps and 1.5 billion monthly active users. The developer surface is a published OpenAPI 3.1 contract, a full set of first-party server and client SDKs, a hosted OAuth-authenticated MCP server, an A2A agent card and six provider-published Agent Skills.
 finops:
 - has_sources: true
   method: derived
-  name: Onesignal Finops
+  name: OneSignal Finops
   primary_unit: subscription
   service_category: ''
   slug: onesignal-finops
@@ -424,24 +472,24 @@ modified: '2026-08-13'
 name: OneSignal
 nav: Providers
 network: true
-overview: 'OneSignal publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Notifications API, Players API, and 3 more. Tagged areas include Notification, Push, Email, SMS, and Mobile.
+overview: 'OneSignal publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Apps API, Notifications API, Players API, and 3 more. Tagged areas include Notification, Push, Email, SMS, and Mobile.
 
 
   The OneSignal catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OneSignal''s developer surface includes authentication, engineering blog, changelog, CLI, documentation, API reference, getting-started guide, and 40 more developer resources.'
+  OneSignal''s developer surface includes authentication, engineering blog, changelog, CLI, documentation, API reference, getting-started guide, and 48 more developer resources.'
 plans:
-- name: Onesignal Plans Pricing
+- name: OneSignal Plans Pricing
   plan_count: 4
   slug: onesignal-plans-pricing
-- name: Onesignal Price Estimates
+- name: OneSignal Price Estimates
   plan_count: 0
   slug: onesignal-price-estimates
 random_paper: 0
 rate_limits:
 - limit_count: 6
-  name: Onesignal Rate Limits
+  name: OneSignal Rate Limits
   slug: onesignal-rate-limits
 rules:
 - authorship: generated
@@ -458,9 +506,26 @@ rules:
   slug: onesignal-rules
 score:
   band: exemplar
-  composite: 78.0
+  composite: 77.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 20.4
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 70.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.35
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -468,18 +533,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 62.4
-    developer_ergonomics: 81.0
-    discoverability: 75.0
-    operational_transparency: 84.2
+    contract_quality: 63.0
+    developer_ergonomics: 81.4
+    discoverability: 85.0
+    operational_transparency: 83.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.0
+  previous_composite: 77.3
   provenance:
     conformance: derived
     contracts:
@@ -491,12 +556,18 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -504,35 +575,41 @@ score:
 screenshot: https://apis.io/screenshots/onesignal/onesignal-2026-06-20T190717.png
 security:
 - kind: authentication
-  name: Onesignal Authentication
+  name: OneSignal Authentication
   slug: onesignal-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Onesignal Domain Security
+  name: OneSignal Domain Security
   slug: onesignal-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Onesignal Vulnerability Disclosure
+  name: OneSignal Vulnerability Disclosure
   slug: onesignal-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Onesignal Trust Center
+  name: OneSignal Trust Center
   slug: onesignal-trust-center
   summary_line: SOC 2 Type II, ISO 27001, ISO 27701, EU-U.S. Data Privacy Framework
 skill_count: 6
 skills:
 - name: onesignal-iam-html-composer
   slug: onesignal-iam-html-composer
+  url: https://artifacts.apis.io/onesignal/skills/onesignal-iam-html-composer.md
 - name: onesignal-journeys
   slug: onesignal-journeys
+  url: https://artifacts.apis.io/onesignal/skills/onesignal-journeys.md
 - name: onesignal-mobile-sdk-setup
   slug: onesignal-mobile-sdk-setup
+  url: https://artifacts.apis.io/onesignal/skills/onesignal-mobile-sdk-setup.md
 - name: Onesignal
   slug: onesignal-platform
+  url: https://artifacts.apis.io/onesignal/skills/onesignal-platform.md
 - name: onesignal-segments
   slug: onesignal-segments
+  url: https://artifacts.apis.io/onesignal/skills/onesignal-segments.md
 - name: onesignal-skill-creator
   slug: onesignal-skill-creator
+  url: https://artifacts.apis.io/onesignal/skills/onesignal-skill-creator.md
 slug: onesignal
 tags:
 - Notification
@@ -550,7 +627,6 @@ tags:
 - Journeys
 - Lifecycle Marketing
 - MCP
-- Agent Ready
 - A2A
 website: https://onesignal.com/
 ---

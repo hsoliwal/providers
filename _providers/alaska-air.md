@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Alaska Air Agentic Access
+  name: Alaska Airlines Agentic Access
   operation_count: 11
   slug: alaska-air-agentic-access
   summary_line: 11 operations · 2 acting
@@ -88,7 +100,7 @@ apis:
   description: Mile earn and redemption transaction history
   name: Alaska Airlines Transactions API
   slug: alaska-air-transactions-api
-artifact_total: 111
+artifact_total: 126
 collections:
 - collection_type: open
   name: Alaska Air Cargo Airports API
@@ -115,6 +127,72 @@ collections:
   name: Alaska Air Cargo Airports Transactions API
   slug: open-alaska-air-transactions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/alaska-air/rules/alaska-air-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alaska-air-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/rules/alaska-air-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alaska-air-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/rules/alaska-air-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alaska-air-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/vocabulary/alaska-air-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/alaska-air-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/data-model/alaska-air-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/alaska-air-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/errors/alaska-air-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/alaska-air-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/alaska-air/conformance/alaska-air-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/alaska-air-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/alaska-air/hosts/alaska-air-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/alaska-air-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/alaska-air/integrations/alaska-air-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/alaska-air-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/alaska-air/vendors/alaska-air-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/alaska-air-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.alaskaair.com/content/easybiz/help/terms
+- group: start
+  title: ''
+  type: SignUp
+  url: https://news.alaskaair.com/signup/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.alaskaair.com/content/legal/privacy-policy
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.alaskaair.com/press-center/leadership/
 - group: commercial
   href: https://artifacts.apis.io/alaska-air/plans/alaska-air-plans-pricing.yml
   title: ''
@@ -193,74 +271,82 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/alaska-air-context.jsonld
+coverage:
+  checked: '2026-12-07'
+  detail: Developer portal redirects to a sign‑in page, blocking access to any public API specification.
+  evidence:
+  - status: 302
+    url: https://developers.alaskaair.com/apis
+  reason: auth-required
+  state: gated
 created: '2024-01-01'
 description: Alaska Air Group is the parent company of Alaska Airlines and Horizon Air, providing passenger and cargo air transportation throughout the United States, Mexico, Canada, Costa Rica, and Belize. Alaska Airlines offers a developer portal at developers.alaskaair.com for accessing flight status, schedules, and other APIs, and operates Alaska Air Cargo serving 115+ destinations worldwide with dedicated cargo aircraft.
 examples:
 - key_count: 4
-  name: Alaska Air Cargo Dimensions Example
+  name: Alaska Airlines Cargo Dimensions Example
   slug: alaska-air-cargo-dimensions-example
 - key_count: 6
-  name: Alaska Air Cargo Rate Request Example
+  name: Alaska Airlines Cargo Rate Request Example
   slug: alaska-air-cargo-rate-request-example
 - key_count: 8
-  name: Alaska Air Cargo Rate Response Example
+  name: Alaska Airlines Cargo Rate Response Example
   slug: alaska-air-cargo-rate-response-example
 - key_count: 8
-  name: Alaska Air Cargo Shipment Example
+  name: Alaska Airlines Cargo Shipment Example
   slug: alaska-air-cargo-shipment-example
 - key_count: 2
-  name: Alaska Air Cargo Shipment List Example
+  name: Alaska Airlines Cargo Shipment List Example
   slug: alaska-air-cargo-shipment-list-example
 - key_count: 9
-  name: Alaska Air Cargo Shipment Request Example
+  name: Alaska Airlines Cargo Shipment Request Example
   slug: alaska-air-cargo-shipment-request-example
 - key_count: 7
-  name: Alaska Air Cargo Shipment Tracking Example
+  name: Alaska Airlines Cargo Shipment Tracking Example
   slug: alaska-air-cargo-shipment-tracking-example
 - key_count: 4
-  name: Alaska Air Cargo Tracking Event Example
+  name: Alaska Airlines Cargo Tracking Event Example
   slug: alaska-air-cargo-tracking-event-example
 - key_count: 8
-  name: Alaska Air Flight Schedules Airport Info Example
+  name: Alaska Airlines Flight Schedules Airport Info Example
   slug: alaska-air-flight-schedules-airport-info-example
 - key_count: 2
-  name: Alaska Air Flight Schedules Airport List Example
+  name: Alaska Airlines Flight Schedules Airport List Example
   slug: alaska-air-flight-schedules-airport-list-example
 - key_count: 9
-  name: Alaska Air Flight Schedules Schedule Example
+  name: Alaska Airlines Flight Schedules Schedule Example
   slug: alaska-air-flight-schedules-schedule-example
 - key_count: 4
-  name: Alaska Air Flight Schedules Schedule Response Example
+  name: Alaska Airlines Flight Schedules Schedule Response Example
   slug: alaska-air-flight-schedules-schedule-response-example
 - key_count: 2
-  name: Alaska Air Flight Status Aircraft Example
+  name: Alaska Airlines Flight Status Aircraft Example
   slug: alaska-air-flight-status-aircraft-example
 - key_count: 8
-  name: Alaska Air Flight Status Airport Example
+  name: Alaska Airlines Flight Status Airport Example
   slug: alaska-air-flight-status-airport-example
 - key_count: 4
-  name: Alaska Air Flight Status Flight List Example
+  name: Alaska Airlines Flight Status Flight List Example
   slug: alaska-air-flight-status-flight-list-example
 - key_count: 9
-  name: Alaska Air Flight Status Flight Status Example
+  name: Alaska Airlines Flight Status Flight Status Example
   slug: alaska-air-flight-status-flight-status-example
 - key_count: 6
-  name: Alaska Air Flight Status Flight Summary Example
+  name: Alaska Airlines Flight Status Flight Summary Example
   slug: alaska-air-flight-status-flight-summary-example
 - key_count: 8
-  name: Alaska Air Mileage Plan Member Example
+  name: Alaska Airlines Mileage Plan Member Example
   slug: alaska-air-mileage-plan-member-example
 - key_count: 8
-  name: Alaska Air Mileage Plan Partner Miles Request Example
+  name: Alaska Airlines Mileage Plan Partner Miles Request Example
   slug: alaska-air-mileage-plan-partner-miles-request-example
 - key_count: 5
-  name: Alaska Air Mileage Plan Partner Miles Response Example
+  name: Alaska Airlines Mileage Plan Partner Miles Response Example
   slug: alaska-air-mileage-plan-partner-miles-response-example
 - key_count: 6
-  name: Alaska Air Mileage Plan Transaction Example
+  name: Alaska Airlines Mileage Plan Transaction Example
   slug: alaska-air-mileage-plan-transaction-example
 - key_count: 3
-  name: Alaska Air Mileage Plan Transaction List Example
+  name: Alaska Airlines Mileage Plan Transaction List Example
   slug: alaska-air-mileage-plan-transaction-list-example
 features:
 - description: Track live flight status, departure and arrival times, gate assignments, and delay information for Alaska Airlines and Horizon Air flights.
@@ -282,7 +368,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Alaska Air Finops
+  name: Alaska Airlines Finops
   primary_unit: ''
   service_category: Travel & Transportation
   slug: alaska-air-finops
@@ -300,6 +386,9 @@ integrations:
 - description: Customer service platform integration for Alaska Air Cargo live chat and support operations.
   name: Five9
 json_schemas:
+- name: AirportList
+  property_count: 2
+  slug: alaska-air-airport-list
 - name: Dimensions
   property_count: 4
   slug: alaska-air-cargo-dimensions
@@ -324,6 +413,9 @@ json_schemas:
 - name: TrackingEvent
   property_count: 4
   slug: alaska-air-cargo-tracking-event
+- name: FlightList
+  property_count: 4
+  slug: alaska-air-flight-list
 - name: AirportInfo
   property_count: 8
   slug: alaska-air-flight-schedules-airport-info
@@ -351,6 +443,12 @@ json_schemas:
 - name: FlightSummary
   property_count: 6
   slug: alaska-air-flight-status-flight-summary
+- name: FlightStatus
+  property_count: 9
+  slug: alaska-air-flight-status
+- name: Member
+  property_count: 8
+  slug: alaska-air-member
 - name: Member
   property_count: 8
   slug: alaska-air-mileage-plan-member
@@ -366,71 +464,101 @@ json_schemas:
 - name: Transaction
   property_count: 6
   slug: alaska-air-mileage-plan-transaction
+- name: PartnerMilesRequest
+  property_count: 8
+  slug: alaska-air-partner-miles-request
+- name: PartnerMilesResponse
+  property_count: 5
+  slug: alaska-air-partner-miles-response
+- name: RateRequest
+  property_count: 6
+  slug: alaska-air-rate-request
+- name: RateResponse
+  property_count: 8
+  slug: alaska-air-rate-response
+- name: ScheduleResponse
+  property_count: 4
+  slug: alaska-air-schedule-response
+- name: ShipmentList
+  property_count: 2
+  slug: alaska-air-shipment-list
+- name: ShipmentRequest
+  property_count: 9
+  slug: alaska-air-shipment-request
+- name: Shipment
+  property_count: 8
+  slug: alaska-air-shipment
+- name: ShipmentTracking
+  property_count: 7
+  slug: alaska-air-shipment-tracking
+- name: TransactionList
+  property_count: 3
+  slug: alaska-air-transaction-list
 json_structures:
-- name: Alaska Air Cargo Dimensions Structure
+- name: Alaska Airlines Cargo Dimensions Structure
   property_count: 4
   slug: alaska-air-cargo-dimensions-structure
-- name: Alaska Air Cargo Rate Request Structure
+- name: Alaska Airlines Cargo Rate Request Structure
   property_count: 6
   slug: alaska-air-cargo-rate-request-structure
-- name: Alaska Air Cargo Rate Response Structure
+- name: Alaska Airlines Cargo Rate Response Structure
   property_count: 8
   slug: alaska-air-cargo-rate-response-structure
-- name: Alaska Air Cargo Shipment List Structure
+- name: Alaska Airlines Cargo Shipment List Structure
   property_count: 2
   slug: alaska-air-cargo-shipment-list-structure
-- name: Alaska Air Cargo Shipment Request Structure
+- name: Alaska Airlines Cargo Shipment Request Structure
   property_count: 9
   slug: alaska-air-cargo-shipment-request-structure
-- name: Alaska Air Cargo Shipment Structure
+- name: Alaska Airlines Cargo Shipment Structure
   property_count: 8
   slug: alaska-air-cargo-shipment-structure
-- name: Alaska Air Cargo Shipment Tracking Structure
+- name: Alaska Airlines Cargo Shipment Tracking Structure
   property_count: 7
   slug: alaska-air-cargo-shipment-tracking-structure
-- name: Alaska Air Cargo Tracking Event Structure
+- name: Alaska Airlines Cargo Tracking Event Structure
   property_count: 4
   slug: alaska-air-cargo-tracking-event-structure
-- name: Alaska Air Flight Schedules Airport Info Structure
+- name: Alaska Airlines Flight Schedules Airport Info Structure
   property_count: 8
   slug: alaska-air-flight-schedules-airport-info-structure
-- name: Alaska Air Flight Schedules Airport List Structure
+- name: Alaska Airlines Flight Schedules Airport List Structure
   property_count: 2
   slug: alaska-air-flight-schedules-airport-list-structure
-- name: Alaska Air Flight Schedules Schedule Response Structure
+- name: Alaska Airlines Flight Schedules Schedule Response Structure
   property_count: 4
   slug: alaska-air-flight-schedules-schedule-response-structure
-- name: Alaska Air Flight Schedules Schedule Structure
+- name: Alaska Airlines Flight Schedules Schedule Structure
   property_count: 9
   slug: alaska-air-flight-schedules-schedule-structure
-- name: Alaska Air Flight Status Aircraft Structure
+- name: Alaska Airlines Flight Status Aircraft Structure
   property_count: 2
   slug: alaska-air-flight-status-aircraft-structure
-- name: Alaska Air Flight Status Airport Structure
+- name: Alaska Airlines Flight Status Airport Structure
   property_count: 8
   slug: alaska-air-flight-status-airport-structure
-- name: Alaska Air Flight Status Flight List Structure
+- name: Alaska Airlines Flight Status Flight List Structure
   property_count: 4
   slug: alaska-air-flight-status-flight-list-structure
-- name: Alaska Air Flight Status Flight Status Structure
+- name: Alaska Airlines Flight Status Flight Status Structure
   property_count: 9
   slug: alaska-air-flight-status-flight-status-structure
-- name: Alaska Air Flight Status Flight Summary Structure
+- name: Alaska Airlines Flight Status Flight Summary Structure
   property_count: 6
   slug: alaska-air-flight-status-flight-summary-structure
-- name: Alaska Air Mileage Plan Member Structure
+- name: Alaska Airlines Mileage Plan Member Structure
   property_count: 8
   slug: alaska-air-mileage-plan-member-structure
-- name: Alaska Air Mileage Plan Partner Miles Request Structure
+- name: Alaska Airlines Mileage Plan Partner Miles Request Structure
   property_count: 8
   slug: alaska-air-mileage-plan-partner-miles-request-structure
-- name: Alaska Air Mileage Plan Partner Miles Response Structure
+- name: Alaska Airlines Mileage Plan Partner Miles Response Structure
   property_count: 5
   slug: alaska-air-mileage-plan-partner-miles-response-structure
-- name: Alaska Air Mileage Plan Transaction List Structure
+- name: Alaska Airlines Mileage Plan Transaction List Structure
   property_count: 3
   slug: alaska-air-mileage-plan-transaction-list-structure
-- name: Alaska Air Mileage Plan Transaction Structure
+- name: Alaska Airlines Mileage Plan Transaction Structure
   property_count: 6
   slug: alaska-air-mileage-plan-transaction-structure
 jsonld:
@@ -446,12 +574,12 @@ network: true
 overview: 'Alaska Airlines is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Airports API, Flight Status API, Members API, and 5 more. Tagged areas include Airlines, Aviation, Travel, Cargo, and Loyalty.
 
 
-  The Alaska Airlines catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Alaska Airlines catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Alaska Airlines'' developer surface includes authentication, developer portal, engineering blog, support, documentation, and 12 more developer resources.'
+  Alaska Airlines'' developer surface includes signup flow, authentication, developer portal, engineering blog, support, documentation, and 25 more developer resources.'
 plans:
-- name: Alaska Air Plans Pricing
+- name: Alaska Airlines Plans Pricing
   plan_count: 1
   slug: alaska-air-plans-pricing
 press:
@@ -473,7 +601,7 @@ press:
 random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Alaska Air Rate Limits
+  name: Alaska Airlines Rate Limits
   slug: alaska-air-rate-limits
 rules:
 - authorship: generated
@@ -488,6 +616,18 @@ rules:
     warn: 3
   slug: alaska-air-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Alaska Airlines API Rules
+  rule_count: 72
+  severity_counts:
+    error: 70
+    hint: 0
+    info: 1
+    warn: 1
+  slug: alaska-air-rules
+- authorship: generated
   effective_rule_count: 77
   extends:
   - spectral:oas
@@ -500,44 +640,63 @@ rules:
     warn: 18
   slug: alaska-air-spectral-rules
 scopes:
-- name: Alaska Air Scopes
+- name: Alaska Airlines Scopes
   scope_count: 2
   slug: alaska-air-scopes
   summary_line: 2 scopes · clientCredentials
 score:
   band: thin
-  composite: 26.6
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 15.1
+      score: 30.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.7
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 64.0
+    artifact_dirs: 32
+    catalog_earned: 73.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.0
+    catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 27.3
-    contract_quality: 21.7
-    developer_ergonomics: 38.1
-    discoverability: 71.4
-    operational_transparency: 7.9
-  previous_composite: 26.6
+    access_clarity: 31.9
+    contract_governance: 31.8
+    contract_quality: 31.8
+    developer_ergonomics: 37.2
+    discoverability: 73.2
+    operational_transparency: 9.5
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 12
       marker_coverage: 100.0
       total: 12
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -545,11 +704,11 @@ score:
 screenshot: https://apis.io/screenshots/alaska-air/alaska-air-2026-06-20T171459.png
 security:
 - kind: authentication
-  name: Alaska Air Authentication
+  name: Alaska Airlines Authentication
   slug: alaska-air-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Alaska Air Domain Security
+  name: Alaska Airlines Domain Security
   slug: alaska-air-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: alaska-air

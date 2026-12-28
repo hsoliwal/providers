@@ -16,41 +16,87 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - baseURL: https://api.monetate.net/api/data/v1/{retailerShortname}/production
   baseurl_source: declared
   description: Create and manage data schemas and send customer, product and catalog data into Monetate in real time for use by the decision engine. Covers schema CRUD, schema types, upload history, row-level data P
   name: Monetate Data API
+  phrasing_intents:
+  - id: getDataExampleSchema
+    intent: Get an example data record
+    question: How do I look up one example data record by id?
+  - id: postDataExampleSchema
+    intent: Create or update example_schema records
+    question: How do I send new data into the example_schema table?
+  phrasing_ops: 2
   slug: monetate-data-api
 - baseURL: https://api.monetate.net/api/metadata/v1/{retailerShortname}/production
   baseurl_source: declared
   description: Read-only API returning metadata about a Monetate account so that experience, page-event and custom-target identifiers seen in engine responses and analytics exports can be resolved to human-interpret
   name: Monetate Metadata API
+  phrasing_intents:
+  - id: getMetadataCustomtarget
+    intent: List custom targets
+    question: What custom targets are configured in my account?
+  - id: getMetadataCustomtargetByCustomtargetId
+    intent: Get a custom target
+    question: What details are stored for one custom target?
+  - id: getMetadataPageevent
+    intent: List page events
+    question: What page events have been recorded for my site?
+  - id: getMetadataPageeventByPageeventId
+    intent: Get a page event
+    question: What information is stored for one page event?
+  - id: getMetadataVariant
+    intent: List experience details
+    question: What experiences are configured in my account?
+  - id: getMetadataVariantByVariantId
+    intent: Get an experience
+    question: What are the details of one experience?
+  - id: getMetadataExperienceSummary
+    intent: List experience summaries
+    question: What experience summaries exist in my account?
+  - id: getMetadataExperienceSummaryByExperienceSummaryId
+    intent: Get an experience summary
+    question: What summary information is stored for one experience?
+  phrasing_ops: 10
   slug: monetate-metadata-api
 - description: Hosted Model Context Protocol server published on the monetate.com marketing site, advertised through RFC 8414 OAuth authorization-server metadata and RFC 9728 protected-resource metadata. Provided by
   name: Monetate Website MCP Server
@@ -59,26 +105,72 @@ apis:
   baseurl_source: declared
   description: The Decision API from Monetate — 1 operation(s) for decision.
   name: Monetate Decision API
+  phrasing_intents:
+  - id: decide
+    intent: Request a personalization decision for a device
+    question: How do I ask the engine for personalized actions when a user visits my site?
+  phrasing_ops: 1
   slug: monetate-decision-api
 - baseURL: https://engine.monetate.net/api/engine/v1
   baseurl_source: declared
   description: Product Catalog related endpoints.
   name: Monetate Product Catalog API
+  phrasing_intents:
+  - id: getDefaultcatalog
+    intent: List default catalogs for an account
+    question: Which default catalog is set for my account?
+  - id: postDefaultcatalog
+    intent: Set a default catalog for an account
+    question: How do I set a default catalog for an account?
+  - id: postBulkDefaultcatalog
+    intent: Set default catalogs for several accounts
+    question: Can I set default catalogs for many accounts at once?
+  phrasing_ops: 3
   slug: monetate-product-catalog-api
 - baseURL: https://engine.monetate.net/api/engine/v1
   baseurl_source: declared
   description: Schema related endpoints.
   name: Monetate Schema API
+  phrasing_intents:
+  - id: getSchema
+    intent: List active schemas for decisioning
+    question: Which schemas are currently active for targeting?
+  - id: postSchema
+    intent: Create a schema for sending data
+    question: How do I send data to Monetate?
+  - id: getSchemaBySchemaName
+    intent: Get a schema's details
+    question: What fields does a particular schema have?
+  - id: patchSchemaBySchemaName
+    intent: Update a data schema
+    question: How do I add new columns to an existing data schema?
+  - id: getSchematype
+    intent: List schema types and specs
+    question: What schema types does Monetate support?
+  - id: getSchematypeBySchemaType
+    intent: Get a schema type's details
+    question: What fields does the event schema type require?
+  phrasing_ops: 6
   slug: monetate-schema-api
-- baseURL: https://engine.monetate.net/api/engine/v1
-  baseurl_source: declared
+- baseURL: https://api.monetate.net/api/auth/v0
+  baseurl_source: contract
   description: API methods for manipulating tokens.
   name: Monetate Token API
+  phrasing_intents:
+  - id: getRefresh
+    intent: Request a refreshed token
+    question: How do I get a new token to use for authenticated requests?
+  phrasing_ops: 1
   slug: monetate-token-api
 - baseURL: https://engine.monetate.net/api/engine/v1
   baseurl_source: declared
   description: File upload related endpoints.
   name: Monetate Upload API
+  phrasing_intents:
+  - id: getUploadBySchemaName
+    intent: Get upload history for a schema
+    question: What is the status of the most recent upload for a given schema?
+  phrasing_ops: 1
   slug: monetate-upload-api
 artifact_total: 25
 collections:
@@ -261,6 +353,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/monetate/terms/monetate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/monetate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/monetate/privacy/monetate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/monetate-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/monetate/data-license/monetate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/monetate-data-license.yml
 created: '2026-08-12'
 description: Monetate is an enterprise experience-optimization and personalization platform for ecommerce and digital businesses, delivering A/B and multivariate testing, automated 1:1 personalization, product and content recommendations, personalized search, dynamic bundles, social proof and product badging across web, mobile, email and in-store channels. Its decision engine is exposed to developers through four public REST APIs — the Engine API (real-time decision requests), the Data API (schema definition, customer/product data ingestion and default catalog management), the Metadata API (accounts, experiences, page events and custom targets) and the Auth API (bearer-token issue and refresh) — plus a browser JavaScript API and native SDKs for iOS, Android, React Web and React Native. Monetate operates as part of Kibo Commerce.
 finops:
@@ -281,13 +388,13 @@ modified: '2026-10-06'
 name: Monetate
 nav: Providers
 network: true
-overview: 'Monetate publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Metadata API, Decision API, and 5 more. Tagged areas include Company, Personalization, Experience Optimization, A/B Testing, and E-Commerce.
+overview: 'Monetate publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Data API, Metadata API, Decision API, and 5 more. Tagged areas include Company, Personalization, Experience Optimization, A/B Testing, and E-Commerce.
 
 
   The Monetate catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Monetate''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 30 more developer resources.'
+  Monetate''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 33 more developer resources.'
 plans:
 - name: Monetate Plans Pricing
   plan_count: 0
@@ -311,10 +418,27 @@ rules:
     warn: 9
   slug: monetate-rules
 score:
-  band: strong
-  composite: 55.1
+  band: developing
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.65
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -322,13 +446,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 49.9
-    developer_ergonomics: 66.1
+    contract_quality: 56.4
+    developer_ergonomics: 64.5
     discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 55.1
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.7
   provenance:
     conformance: derived
     contracts:
@@ -343,9 +473,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -372,12 +502,16 @@ skill_count: 4
 skills:
 - name: monetate-load-customer-data
   slug: monetate-load-customer-data
+  url: https://artifacts.apis.io/monetate/skills/monetate-load-customer-data.md
 - name: monetate-mint-api-token
   slug: monetate-mint-api-token
+  url: https://artifacts.apis.io/monetate/skills/monetate-mint-api-token.md
 - name: monetate-request-decisions
   slug: monetate-request-decisions
+  url: https://artifacts.apis.io/monetate/skills/monetate-request-decisions.md
 - name: monetate-resolve-experience-metadata
   slug: monetate-resolve-experience-metadata
+  url: https://artifacts.apis.io/monetate/skills/monetate-resolve-experience-metadata.md
 slug: monetate
 tags:
 - Company

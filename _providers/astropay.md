@@ -6,37 +6,58 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.3
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 116
+  human_in_the_loop: 2
+  name: AstroPay Agentic Access
+  operation_count: 233
+  slug: astropay-agentic-access
+  summary_line: 233 operations · 116 acting · 2 human-in-the-loop
 api_count: 20
 apis:
 - description: Core Payments API on the AstroPay platform for creating, retrieving, and managing payment transactions across the AstroPay wallet network and supported local payment methods. Backs merchant pay-in flo
@@ -99,8 +120,104 @@ apis:
 - description: Pre-built integrations that drop AstroPay acceptance into popular e-commerce platforms without custom development. Shopify is the first supported platform, with additional plugins in development.
   name: AstroPay E-Commerce Plugins
   slug: astropay-ecommerce-plugins
-artifact_total: 48
+artifact_total: 57
+asyncapis:
+- description: ''
+  name: Astropay Webhooks
+  slug: astropay-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/astropay/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: start
+  href: https://artifacts.apis.io/astropay/sandbox/astropay-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/astropay-sandbox.yml
+- group: build
+  href: https://artifacts.apis.io/astropay/packages/astropay-packages.yml
+  title: ''
+  type: Packages
+  url: packages/astropay-packages.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.astropay.com/
+- group: agent
+  href: https://artifacts.apis.io/astropay/agentic-access/astropay-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/astropay-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/astropay/rules/astropay-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/astropay-rules.yml
+- group: design
+  href: https://artifacts.apis.io/astropay/json-ld/astropay-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/astropay-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/astropay/vocabulary/astropay-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/astropay-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/astropay/asyncapi/astropay-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/astropay-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/astropay/data-model/astropay-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/astropay-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/astropay/errors/astropay-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/astropay-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/astropay/conformance/astropay-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/astropay-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/astropay/llms/astropay-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/astropay-llms.txt
+- group: other
+  href: https://artifacts.apis.io/astropay/hosts/astropay-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/astropay-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/astropay/integrations/astropay-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/astropay-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/astropay/vendors/astropay-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/astropay-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.astropay.com/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.astropay.com/privacy-policy
+- group: auth
+  href: https://artifacts.apis.io/astropay/authentication/astropay-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/astropay-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/astropay/security/astropay-domain-security.yml
   title: ''
@@ -160,10 +277,6 @@ common:
   url: https://business.astropay.com
 - group: other
   title: ''
-  type: Personal
-  url: https://www.astropay.com/personal
-- group: other
-  title: ''
   type: Business
   url: https://www.astropay.com/business
 - group: company
@@ -180,42 +293,30 @@ common:
   url: https://github.com/astropay
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/astropay
-- group: company
-  title: ''
-  type: Twitter
-  url: https://twitter.com/astropayglobal
-- group: company
-  title: ''
   type: Facebook
   url: https://www.facebook.com/AstroPayGlobal
 - group: company
   title: ''
   type: Instagram
   url: https://www.instagram.com/astropayglobal/
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/astropay
 - group: other
   title: ''
   type: TikTok
   url: https://www.tiktok.com/@astropayglobal
 - group: build
-  title: ''
+  title: iOS Tokenizer SDK
   type: SDKs
   url: https://developers.astropay.com/docs/platform/tokenizer/ios-sdk/getting-started
 - group: build
-  title: ''
+  title: Android Tokenizer SDK
   type: SDKs
   url: https://developers.astropay.com/docs/platform/tokenizer/android-sdk/getting-started
 - group: build
-  title: ''
+  title: Payments React Native Library
   type: SDKs
   url: https://developers.astropay.com/docs/accept-astropay/checkout/private/payments-lib-react-native/getting-started
 - group: build
-  title: ''
+  title: Shopify Plugin
   type: Plugins
   url: https://developers.astropay.com/docs/accept-astropay/ecommerce-plugins/shopify
 created: '2026-05-24'
@@ -241,6 +342,11 @@ features:
 - Regulated as an EMI in the UK, Denmark, Isle of Man, and Brazil
 - 24/7 multilingual support and bank-grade encryption
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/astropay.png
+jsonld:
+- class_count: 120
+  name: Astropay Context
+  property_count: 72
+  slug: astropay-context
 layout: provider
 modified: '2026-05-24'
 name: AstroPay
@@ -249,26 +355,53 @@ network: true
 overview: 'AstroPay is listed with 20 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Payment Processing, Payouts, Wallets, and Digital Wallet.
 
 
-  AstroPay''s developer surface includes developer portal, documentation, getting-started guide, authentication, changelog, support, signup flow, and 22 more developer resources.'
-random_paper: 19
+  The AstroPay catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+
+
+  AstroPay''s developer surface includes sandbox, API reference, authentication, developer portal, documentation, getting-started guide, changelog, and 37 more developer resources.'
+random_paper: 3
+rules:
+- authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: AstroPay API Rules
+  rule_count: 66
+  severity_counts:
+    error: 44
+    hint: 0
+    info: 6
+    warn: 16
+  slug: astropay-rules
 score:
-  band: emerging
-  composite: 16.6
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 19.5
+      score: 18.1
+      weight: 0.15
+    base: 40.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.36
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 35.0
+    artifact_dirs: 29
+    catalog_earned: 51.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 80.0
+    catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 33.3
-    discoverability: 62.5
-    operational_transparency: 18.4
+    access_clarity: 27.7
+    contract_governance: 22.0
+    contract_quality: 53.2
+    developer_ergonomics: 48.3
+    discoverability: 69.6
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -282,15 +415,20 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 16.6
+  previous_composite: 40.4
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -298,10 +436,28 @@ score:
     reason: no_specs
 screenshot: https://apis.io/screenshots/astropay/astropay-2026-06-20T172512.png
 security:
+- kind: authentication
+  name: AstroPay Authentication
+  slug: astropay-authentication
+  summary_line: http · 2 schemes
 - kind: domain-security
-  name: Astropay Domain Security
+  name: AstroPay Domain Security
   slug: astropay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: astropay-calendar-events-search
+  slug: astropay-calendar-events-search
+  url: https://artifacts.apis.io/astropay/skills/astropay-calendar-events-search.md
+- name: astropay-employers-search-and-list-employees
+  slug: astropay-employers-search-and-list-employees
+  url: https://artifacts.apis.io/astropay/skills/astropay-employers-search-and-list-employees.md
+- name: astropay-manage-lms-training-content
+  slug: astropay-manage-lms-training-content
+  url: https://artifacts.apis.io/astropay/skills/astropay-manage-lms-training-content.md
+- name: astropay-search-applications
+  slug: astropay-search-applications
+  url: https://artifacts.apis.io/astropay/skills/astropay-search-applications.md
 slug: astropay
 solutions:
 - Gaming and iGaming payments — deposits and withdrawals via local methods and AstroPay wallet

@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
@@ -95,6 +107,11 @@ apis:
   slug: open-mobility-foundation-vehicles-api
 artifact_total: 48
 common:
+- group: other
+  href: https://artifacts.apis.io/open-mobility-foundation/capabilities/open-mobility-foundation-capability-edges.yml
+  title: Open Mobility Foundation Business Capability Map
+  type: CapabilityMap
+  url: capabilities/open-mobility-foundation-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/open-mobility-foundation/agentic-access/open-mobility-foundation-agentic-access.yml
   title: ''
@@ -225,6 +242,21 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/openmobilityfoundation/mds-openapi/blob/0c07bc3d294237dd41c6273f059efb11b8149c66/.spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/open-mobility-foundation/terms/open-mobility-foundation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/open-mobility-foundation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/open-mobility-foundation/privacy/open-mobility-foundation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/open-mobility-foundation-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/open-mobility-foundation/deprecation/open-mobility-foundation-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/open-mobility-foundation-deprecation-policy.yml
 created: '2026-10-09'
 description: The Open Mobility Foundation (OMF) is a city-governed, open source foundation that stewards open data standards such as the Mobility Data Specification (MDS) and the Curb Data Specification (CDS), used by cities and their technology partners to manage shared mobility (scooters, bike share, car share, taxis, TNCs, AVs, delivery robots) and digitize public space and curbs. It brings together public and private sector stakeholders to develop the standards, OpenAPI definitions and tools for the public right-of-way.
 image: https://www.openmobilityfoundation.org/wp-content/uploads/2022/03/OMF-Logo-Final-R.png
@@ -299,18 +331,18 @@ modified: '2026-10-09'
 name: Open Mobility Foundation
 nav: Providers
 network: true
-overview: 'Open Mobility Foundation publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Geographies API, Geographies.json API, and 12 more. Tagged areas include Company, Mobility, Open Source, Open Standard, and Transportation.
+overview: 'Open Mobility Foundation publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Events API, Geographies API, Geographies.json API, and 12 more. Tagged areas include Company, Mobility, Open Source, Open Standard, and Transportation.
 
 
   The Open Mobility Foundation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Open Mobility Foundation''s developer surface includes changelog, authentication, documentation, engineering blog, support, and 23 more developer resources.'
+  Open Mobility Foundation''s developer surface includes changelog, authentication, documentation, engineering blog, support, and 27 more developer resources.'
 plans:
 - name: Open Mobility Foundation Plans Pricing
   plan_count: 0
   slug: open-mobility-foundation-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Open Mobility Foundation Rate Limits
@@ -346,24 +378,41 @@ scopes:
   slug: open-mobility-foundation-scopes
   summary_line: 2 scopes
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 15.1
+      score: 28.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.1
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 35.6
-    contract_quality: 58.7
-    developer_ergonomics: 22.0
-    discoverability: 63.4
-    operational_transparency: 22.4
-  previous_composite: 41.6
+    contract_quality: 68.4
+    developer_ergonomics: 29.7
+    discoverability: 64.3
+    operational_transparency: 31.0
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -379,10 +428,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -400,12 +449,16 @@ skill_count: 4
 skills:
 - name: open-mobility-foundation-discover-policy-requirements
   slug: open-mobility-foundation-discover-policy-requirements
+  url: https://artifacts.apis.io/open-mobility-foundation/skills/open-mobility-foundation-discover-policy-requirements.md
 - name: open-mobility-foundation-pull-hourly-provider-data
   slug: open-mobility-foundation-pull-hourly-provider-data
+  url: https://artifacts.apis.io/open-mobility-foundation/skills/open-mobility-foundation-pull-hourly-provider-data.md
 - name: open-mobility-foundation-query-mobility-metrics
   slug: open-mobility-foundation-query-mobility-metrics
+  url: https://artifacts.apis.io/open-mobility-foundation/skills/open-mobility-foundation-query-mobility-metrics.md
 - name: open-mobility-foundation-register-vehicles-and-report-activity
   slug: open-mobility-foundation-register-vehicles-and-report-activity
+  url: https://artifacts.apis.io/open-mobility-foundation/skills/open-mobility-foundation-register-vehicles-and-report-activity.md
 slug: open-mobility-foundation
 tags:
 - Company

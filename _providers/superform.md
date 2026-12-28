@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -269,14 +281,14 @@ modified: '2026-10-06'
 name: Superform
 nav: Providers
 network: true
-overview: 'Superform publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auxiliary API, Balances API, Contract Checker API, and 12 more. Tagged areas include Company, Defi Yield, DeFi, Vault, and Yield Aggregation.
+overview: 'Superform publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Auxiliary API, Balances API, Contract Checker API, and 12 more. Tagged areas include Company, Defi Yield, DeFi, Vault, and Yield Aggregation.
 
 
   The Superform catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Superform''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 14 more developer resources.'
-random_paper: 11
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -292,9 +304,26 @@ rules:
   slug: superform-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.1
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -304,11 +333,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 48.5
-    developer_ergonomics: 56.5
+    contract_quality: 59.5
+    developer_ergonomics: 55.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 32.8
+    operational_transparency: 4.8
+  previous_composite: 35.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -345,8 +374,10 @@ skill_count: 2
 skills:
 - name: Deposit into a Superform vault
   slug: superform-deposit-into-vault
+  url: https://artifacts.apis.io/superform/skills/superform-deposit-into-vault.md
 - name: Track a wallet's Superform portfolio and rewards
   slug: superform-track-portfolio-and-rewards
+  url: https://artifacts.apis.io/superform/skills/superform-track-portfolio-and-rewards.md
 slug: superform
 tags:
 - Company

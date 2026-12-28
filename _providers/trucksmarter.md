@@ -11,37 +11,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Trucksmarter Agentic Access
+  name: TruckSmarter Agentic Access
   operation_count: 2
   slug: trucksmarter-agentic-access
   summary_line: 2 operations · 2 acting
@@ -123,7 +135,7 @@ common:
   url: llms/trucksmarter-llms.txt
 - group: agent
   href: https://artifacts.apis.io/trucksmarter/mcp/trucksmarter-mcp.yml
-  title: ''
+  title: TruckSmarter MCP server (candidate, derived — none published)
   type: X-MCPServerCandidate
   url: mcp/trucksmarter-mcp.yml
 - group: design
@@ -168,7 +180,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/trucksmarter/arazzo/trucksmarter-post-and-remove-loads.yml
-  title: ''
+  title: Post loads to TruckSmarter and remove them once covered
   type: Arazzo
   url: arazzo/trucksmarter-post-and-remove-loads.yml
 - group: agent
@@ -181,6 +193,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/trucksmarter-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/trucksmarter/terms/trucksmarter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trucksmarter-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trucksmarter/privacy/trucksmarter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trucksmarter-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trucksmarter/eligibility/trucksmarter-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trucksmarter-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trucksmarter/ai-preferences/trucksmarter-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trucksmarter-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trucksmarter/data-license/trucksmarter-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trucksmarter-data-license.yml
 created: '2026-07-17'
 description: TruckSmarter is a free load board and AI dispatch platform for truck drivers and owner operators, surfacing 100K+ daily available loads with no subscription fees, alongside fuel savings and factoring services and a chat-based AI dispatcher (Dispatch). Brokers post loads and book carriers through a broker portal, CSV/Excel upload, or the partner Load Posting API, which lets partners programmatically create, update, and remove freight loads using a Bearer API key.
 image: https://framerusercontent.com/images/NWzlselGeh333d7PEqt7C8Ap9Mg.png
@@ -195,8 +232,8 @@ overview: 'TruckSmarter publishes 1 API contract indexed on the [APIs.io](https:
   The TruckSmarter catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TruckSmarter''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 19 more developer resources.'
-random_paper: 23
+  TruckSmarter''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 24 more developer resources.'
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -212,9 +249,26 @@ rules:
   slug: trucksmarter-rules
 score:
   band: thin
-  composite: 30.8
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.34
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -222,13 +276,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 15.1
-    developer_ergonomics: 37.5
+    contract_quality: 16.5
+    developer_ergonomics: 28.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 30.8
+    operational_transparency: 4.8
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -244,9 +298,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -254,17 +308,18 @@ score:
 screenshot: https://apis.io/screenshots/trucksmarter/trucksmarter-2026-08-17T082446.png
 security:
 - kind: authentication
-  name: Trucksmarter Authentication
+  name: TruckSmarter Authentication
   slug: trucksmarter-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Trucksmarter Domain Security
+  name: TruckSmarter Domain Security
   slug: trucksmarter-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: Post and manage loads on TruckSmarter
   slug: trucksmarter-post-and-manage-loads
+  url: https://artifacts.apis.io/trucksmarter/skills/trucksmarter-post-and-manage-loads.md
 slug: trucksmarter
 tags:
 - Trucking

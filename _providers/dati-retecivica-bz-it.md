@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: CKAN Action API for South Tyrol Retecivica Data, ~938 datasets.
@@ -44,6 +56,14 @@ apis:
   slug: catalog
 artifact_total: 5
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://doc.bz.it/it/privacy-cookie-policy/
+- group: start
+  title: ''
+  type: Login
+  url: https://dati.retecivica.bz.it/user/login
 - group: auth
   href: https://artifacts.apis.io/dati-retecivica-bz-it/security/dati-retecivica-bz-it-domain-security.yml
   title: ''
@@ -82,7 +102,7 @@ description: South Tyrol Retecivica Data is a regional government open-data port
 finops:
 - has_sources: false
   method: generated
-  name: Dati Retecivica Bz It Finops
+  name: South Tyrol Retecivica Data Finops
   primary_unit: ''
   service_category: ''
   slug: dati-retecivica-bz-it-finops
@@ -96,19 +116,30 @@ network: true
 overview: 'South Tyrol Retecivica Data is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, CKAN, Data Catalog, DCAT, and Government Data.
 
 
-  South Tyrol Retecivica Data''s developer surface includes documentation and 6 more developer resources.'
+  South Tyrol Retecivica Data''s developer surface includes documentation and 8 more developer resources.'
 plans:
-- name: Dati Retecivica Bz It Plans Pricing
+- name: South Tyrol Retecivica Data Plans Pricing
   plan_count: 0
   slug: dati-retecivica-bz-it-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Dati Retecivica Bz It Rate Limits
+  name: South Tyrol Retecivica Data Rate Limits
   slug: dati-retecivica-bz-it-rate-limits
 score:
   band: minimal
-  composite: 6.5
+  composite: 8.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.28
+      facet: regulatory
+      mean: 13.3
+      score: 4.8
+      weight: 0.15
+    base: 9.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.0
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -118,10 +149,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -132,15 +163,16 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 6.5
+  previous_composite: 8.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +181,7 @@ score:
 screenshot: https://apis.io/screenshots/dati-retecivica-bz-it/dati-retecivica-bz-it-2026-06-20T175704.png
 security:
 - kind: domain-security
-  name: Dati Retecivica Bz It Domain Security
+  name: South Tyrol Retecivica Data Domain Security
   slug: dati-retecivica-bz-it-domain-security
   summary_line: TLSv1.2
 slug: dati-retecivica-bz-it

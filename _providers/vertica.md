@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bound
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 1
@@ -136,14 +148,14 @@ modified: '2026-05-11'
 name: Vertica
 nav: Providers
 network: true
-overview: 'Vertica publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Lifecycle API, and 1 more. Tagged areas include Database, Analytics Database, Data Warehouse, Data Lakehouse, and Columnar Database.
+overview: 'Vertica publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Health API, Lifecycle API, and 1 more. Tagged areas include Database, Analytics Database, Data Warehouse, Data Lakehouse, and Columnar Database.
 
 
   The Vertica catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Vertica''s developer surface includes authentication, documentation, support, and 10 more developer resources.'
-random_paper: 6
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -159,9 +171,26 @@ rules:
   slug: vertica-rules
 score:
   band: emerging
-  composite: 23.5
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.57
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -171,11 +200,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 43.5
-    developer_ergonomics: 26.2
+    contract_quality: 49.3
+    developer_ergonomics: 20.9
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 23.5
+    operational_transparency: 4.8
+  previous_composite: 23.6
   provenance:
     agentic_access: derived
     contracts:
@@ -188,9 +217,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -204,7 +233,7 @@ security:
 - kind: domain-security
   name: Vertica Domain Security
   slug: vertica-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: vertica
 tags:
 - Database

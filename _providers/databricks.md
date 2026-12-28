@@ -11,34 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: true
+    dynamic_client_registration: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 58.9
-  scored_at: '2026-11-06'
+  score: 61.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 2
@@ -214,16 +225,88 @@ apis:
   baseurl_source: spec_template
   description: Manage Databricks clusters for running data engineering and data science workloads on Apache Spark.
   name: Databricks Clusters API
+  phrasing_intents:
+  - id: createCluster
+    intent: Create a Spark cluster
+    question: How do I spin up a new Spark cluster with a given runtime and node type?
+  - id: listClusters
+    intent: List all clusters in the workspace
+    question: Which clusters exist in my Databricks workspace, including ones that were terminated?
+  - id: getCluster
+    intent: Get a cluster's details
+    question: What is the current state and configuration of a specific cluster?
+  - id: startCluster
+    intent: Start a terminated cluster
+    question: How do I bring a terminated cluster back up without recreating it?
+  - id: restartCluster
+    intent: Restart a running cluster
+    question: How do I restart a Spark cluster to reload its configuration?
+  - id: terminateCluster
+    intent: Terminate a cluster
+    question: How do I shut down a Spark cluster and remove it?
+  - id: permanentDeleteCluster
+    intent: Permanently delete a cluster
+    question: How do I permanently remove a cluster's configuration and resources?
+  - id: editCluster
+    intent: Edit a cluster's configuration
+    question: How do I change the node type or number of workers on an existing cluster?
+  phrasing_ops: 9
   slug: databricks-clusters-api
 - baseURL_template: https://{workspace_host}/api
   baseurl_source: spec_template
   description: Create and manage automated workloads including notebooks, JARs, Python scripts, and multi-task workflows.
   name: Databricks Jobs API
+  phrasing_intents:
+  - id: createJob
+    intent: Create a scheduled or triggered job
+    question: How do I schedule a notebook or Python script to run on a schedule?
+  - id: listJobs
+    intent: List jobs in the workspace
+    question: Which jobs are defined in my Databricks workspace?
+  - id: getJob
+    intent: Get a job's settings and run history
+    question: What settings does a particular job have?
+  - id: updateJob
+    intent: Partially update a job's settings
+    question: How do I change just one setting on an existing job?
+  - id: deleteJob
+    intent: Delete a job and all its runs
+    question: How do I permanently remove a job?
+  - id: runJobNow
+    intent: Trigger a job run immediately
+    question: How do I kick off a job right now instead of waiting for its schedule?
+  - id: listJobRuns
+    intent: List a job's runs
+    question: What runs has a job had recently?
+  - id: getJobRun
+    intent: Get a job run's status and task details
+    question: Did a specific run succeed or fail?
+  phrasing_ops: 10
   slug: databricks-jobs-api
 - baseURL_template: https://{workspace_host}/api
   baseurl_source: spec_template
   description: Manage workspace objects such as notebooks, folders, and libraries.
   name: Databricks Workspace API
+  phrasing_intents:
+  - id: listWorkspaceObjects
+    intent: List objects in a workspace directory
+    question: What is in a directory in my Databricks workspace?
+  - id: getWorkspaceObjectStatus
+    intent: Get the status of a workspace object
+    question: Is a notebook or directory in my workspace still there?
+  - id: exportWorkspaceObject
+    intent: Export a notebook or directory
+    question: How do I download a notebook from my workspace?
+  - id: importWorkspaceObject
+    intent: Import a notebook or directory
+    question: How do I upload a notebook into my workspace?
+  - id: deleteWorkspaceObject
+    intent: Delete a workspace object or directory
+    question: How do I delete a notebook from my workspace?
+  - id: createWorkspaceDirectory
+    intent: Create a directory in the workspace
+    question: How do I create a new folder in my Databricks workspace?
+  phrasing_ops: 6
   slug: databricks-workspace-api
 arazzos:
 - description: Resolve a cluster's current state, then pull its recent lifecycle events.
@@ -295,7 +378,7 @@ arazzos:
 - description: Read a job, partially update its settings, then trigger a fresh run.
   name: Databricks Update Job Settings and Re-Run
   slug: databricks-update-job-and-rerun-workflow
-artifact_total: 268
+artifact_total: 273
 asyncapis:
 - description: ''
   name: Databricks Webhooks
@@ -337,7 +420,7 @@ common:
   url: https://www.databricks.com/
 - group: other
   href: https://artifacts.apis.io/databricks/capabilities/databricks-capability-edges.yml
-  title: ''
+  title: Databricks Business Capability Map
   type: CapabilityMap
   url: capabilities/databricks-capability-edges.yml
 - group: agent
@@ -361,7 +444,7 @@ common:
   type: Authentication
   url: authentication/databricks-authentication.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://docs.databricks.com/aws/en/generative-ai/mcp/
 - group: build
@@ -370,117 +453,117 @@ common:
   url: https://www.postman.com/kinlaneapi/databricks/overview
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-audit-cluster-events-workflow.yml
-  title: ''
+  title: Databricks Audit Cluster Lifecycle Events
   type: Arazzo
   url: arazzo/databricks-audit-cluster-events-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-cancel-all-active-runs-workflow.yml
-  title: ''
+  title: Databricks Cancel a Job's Active Run
   type: Arazzo
   url: arazzo/databricks-cancel-all-active-runs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-cancel-run-and-confirm-workflow.yml
-  title: ''
+  title: Databricks Cancel Job Run and Confirm Terminal
   type: Arazzo
   url: arazzo/databricks-cancel-run-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-cleanup-workspace-directory-workflow.yml
-  title: ''
+  title: Databricks Inspect and Recursively Delete a Directory
   type: Arazzo
   url: arazzo/databricks-cleanup-workspace-directory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-clone-job-settings-workflow.yml
-  title: ''
+  title: Databricks Clone a Job From an Existing One
   type: Arazzo
   url: arazzo/databricks-clone-job-settings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-create-and-run-job-workflow.yml
-  title: ''
+  title: Databricks Create Job and Trigger First Run
   type: Arazzo
   url: arazzo/databricks-create-and-run-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-delete-job-and-cleanup-runs-workflow.yml
-  title: ''
+  title: Databricks Drain Active Runs Then Delete Job
   type: Arazzo
   url: arazzo/databricks-delete-job-and-cleanup-runs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-edit-cluster-and-verify-workflow.yml
-  title: ''
+  title: Databricks Edit Cluster Configuration and Verify
   type: Arazzo
   url: arazzo/databricks-edit-cluster-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-export-and-reimport-notebook-workflow.yml
-  title: ''
+  title: Databricks Export a Notebook and Re-Import as a Copy
   type: Arazzo
   url: arazzo/databricks-export-and-reimport-notebook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-find-cluster-and-start-workflow.yml
-  title: ''
+  title: Databricks Find Terminated Cluster by Name and Start It
   type: Arazzo
   url: arazzo/databricks-find-cluster-and-start-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-find-job-and-run-workflow.yml
-  title: ''
+  title: Databricks Find Job by Name and Run It
   type: Arazzo
   url: arazzo/databricks-find-job-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-import-notebook-and-verify-workflow.yml
-  title: ''
+  title: Databricks Create Directory and Import Notebook
   type: Arazzo
   url: arazzo/databricks-import-notebook-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-latest-run-output-workflow.yml
-  title: ''
+  title: Databricks Fetch Latest Completed Run Output for a Job
   type: Arazzo
   url: arazzo/databricks-latest-run-output-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-provision-cluster-and-create-job-workflow.yml
-  title: ''
+  title: Databricks Provision Cluster Then Create Job On It
   type: Arazzo
   url: arazzo/databricks-provision-cluster-and-create-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-provision-cluster-workflow.yml
-  title: ''
+  title: Databricks Provision Cluster and Wait Until Running
   type: Arazzo
   url: arazzo/databricks-provision-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-restart-cluster-and-verify-workflow.yml
-  title: ''
+  title: Databricks Restart Cluster and Verify Running
   type: Arazzo
   url: arazzo/databricks-restart-cluster-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-run-job-and-export-notebook-workflow.yml
-  title: ''
+  title: Databricks Run Job, Wait, Then Export the Notebook
   type: Arazzo
   url: arazzo/databricks-run-job-and-export-notebook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-run-job-and-wait-workflow.yml
-  title: ''
+  title: Databricks Trigger Job Run and Wait for Output
   type: Arazzo
   url: arazzo/databricks-run-job-and-wait-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-run-job-on-failure-export-output-workflow.yml
-  title: ''
+  title: Databricks Run Job and Branch on Success or Failure
   type: Arazzo
   url: arazzo/databricks-run-job-on-failure-export-output-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-stage-notebook-and-create-job-workflow.yml
-  title: ''
+  title: Databricks Stage Notebook Then Create and Run a Job
   type: Arazzo
   url: arazzo/databricks-stage-notebook-and-create-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-start-cluster-and-run-job-workflow.yml
-  title: ''
+  title: Databricks Start Cluster Then Run Job
   type: Arazzo
   url: arazzo/databricks-start-cluster-and-run-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-terminate-and-delete-cluster-workflow.yml
-  title: ''
+  title: Databricks Terminate Then Permanently Delete Cluster
   type: Arazzo
   url: arazzo/databricks-terminate-and-delete-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-update-job-and-rerun-workflow.yml
-  title: ''
+  title: Databricks Update Job Settings and Re-Run
   type: Arazzo
   url: arazzo/databricks-update-job-and-rerun-workflow.yml
 - group: auth
@@ -644,14 +727,51 @@ common:
   title: ''
   type: SpectralRules
   url: rules/databricks-spectral-rules.yml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://docs.databricks.com/aws/en/integrations
+- group: agent
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/databricks/databricks-agent-skills
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.databricks.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/databricks/terms/databricks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/databricks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/databricks/privacy/databricks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/databricks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/databricks/eligibility/databricks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/databricks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/databricks/ai-preferences/databricks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/databricks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/databricks/data-license/databricks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/databricks-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/databricks/appkit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/databricks/databricks-ai-bridge
 created: '2025-01-14'
 description: Collection of Databricks REST APIs for managing workspaces, clusters, jobs, and data operations.
 examples:
@@ -831,6 +951,17 @@ finops:
   slug: databricks-finops
   template: true
 image: https://www.databricks.com/en-website-assets/static/f9f2b15ae456c41f7d2e5b303c8c6c6e/databricks-logo.svg
+integrations:
+- description: Native integration with Apache Spark for distributed data processing at scale.
+  name: Apache Spark
+- description: Built on Delta Lake open format for ACID transactions and time travel on data lakes.
+  name: Delta Lake
+- description: Open-source platform for managing the complete machine learning lifecycle.
+  name: MLflow
+- description: Infrastructure-as-code provider for automating Databricks workspace provisioning.
+  name: Terraform
+- description: Integration with dbt for SQL-based data transformation workflows.
+  name: dbt
 json_schemas:
 - name: AccessControlRequest
   property_count: 4
@@ -1072,18 +1203,18 @@ modified: '2026-05-19'
 name: Databricks
 nav: Providers
 network: true
-overview: 'Databricks publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Jobs API, Workspace API, and 54 more. Tagged areas include Cleanroom, Databricks, Artificial Intelligence, Analytics, and Apache Spark.
+overview: 'Databricks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Clusters API, Jobs API, Workspace API, and 54 more. Tagged areas include Cleanroom, Databricks, Artificial Intelligence, Analytics, and Apache Spark.
 
 
   The Databricks catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Databricks'' developer surface includes pricing, authentication, getting-started guide, support, API reference, documentation, signup flow, and 68 more developer resources.'
+  Databricks'' developer surface includes pricing, authentication, getting-started guide, support, API reference, documentation, signup flow, and 76 more developer resources.'
 plans:
 - name: Databricks Plans Pricing
   plan_count: 0
   slug: databricks-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Databricks Rate Limits
@@ -1126,9 +1257,26 @@ rules:
   slug: databricks-spectral-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 15.1
+      score: 31.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 57.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.56
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 47
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -1136,23 +1284,23 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 62.8
-    developer_ergonomics: 74.4
-    discoverability: 58.3
-    operational_transparency: 55.3
+    contract_quality: 67.6
+    developer_ergonomics: 75.0
+    discoverability: 68.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.1
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
@@ -1163,9 +1311,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

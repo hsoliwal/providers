@@ -16,39 +16,52 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 44.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 23
+- acting_count: 24
   human_in_the_loop: 0
   name: Workday Recruiting Agentic Access
-  operation_count: 47
+  operation_count: 49
   slug: workday-recruiting-agentic-access
-  summary_line: 47 operations · 23 acting
+  summary_line: 49 operations · 24 acting
 api_count: 1
 apis:
 - description: SOAP-based web service providing comprehensive access to Workday Recruiting business services data for integration with talent management and applicant tracking systems. Includes over 120 operations c
@@ -58,61 +71,226 @@ apis:
   baseurl_source: declared
   description: To view and maintain Agent Definitions with the Agent System of Record.
   name: Workday Recruiting Agent Definition API
+  phrasing_intents:
+  - id: getAgentDefinition
+    intent: Get a recruiter agent definition
+    question: What Skills and Tools does a recruiter Agent Definition include?
+  - id: postAgentDefinition
+    intent: Create or update an agent definition
+    question: How do I register an agent with Workday?
+  phrasing_ops: 2
   slug: workday-recruiting-agentdefinition-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Retrieve and manage pre-hire and applicant records, including high-volume applicant import operations.
   name: Workday Recruiting Applicants API
+  phrasing_intents:
+  - id: listApplicants
+    intent: List pre-hire applicants
+    question: Which applicants have gone through the recruiting pipeline?
+  - id: importApplicants
+    intent: Import applicants in bulk
+    question: How do I load many applicants from an external system at once?
+  phrasing_ops: 2
   slug: workday-recruiting-applicants-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Submit and retrieve background check results and manage background check packages for candidate screening.
   name: Workday Recruiting Background Checks API
+  phrasing_intents:
+  - id: listBackgroundChecks
+    intent: List background check results for candidates
+    question: What background check results have been returned for a candidate?
+  - id: submitBackgroundCheck
+    intent: Submit a background check result
+    question: How do I load a background check result from an external provider into Workday?
+  - id: listBackgroundCheckPackages
+    intent: List background check packages
+    question: Which background check packages can I assign to a job requisition?
+  phrasing_ops: 3
   slug: workday-recruiting-background-checks-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Create, retrieve, and update candidate profiles including personal information, attachments, photos, and assessment data.
   name: Workday Recruiting Candidates API
+  phrasing_intents:
+  - id: listCandidates
+    intent: List candidates
+    question: Who has applied for a job in Workday Recruiting?
+  - id: createCandidate
+    intent: Add a candidate
+    question: How do I add a new candidate to Workday Recruiting?
+  - id: getCandidate
+    intent: Get a candidate
+    question: What contact details and applications are on file for a candidate?
+  - id: updateCandidate
+    intent: Update a candidate
+    question: Can I correct a candidate's phone number or address?
+  - id: listCandidateAttachments
+    intent: List a candidate's attachments
+    question: What resume or cover letter has a candidate uploaded?
+  - id: addCandidateAttachment
+    intent: Upload a candidate attachment
+    question: How do I upload a candidate's resume?
+  - id: getCandidatePhoto
+    intent: Get a candidate's photo
+    question: Can I download the photo a candidate uploaded?
+  - id: updateCandidatePhoto
+    intent: Upload or replace a candidate photo
+    question: How do I replace a candidate's profile photo?
+  phrasing_ops: 10
   slug: workday-recruiting-candidates-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Manage recruiting configuration settings including questionnaires, assessment categories, veteran statuses, site brands, and regions.
   name: Workday Recruiting Configuration API
+  phrasing_intents:
+  - id: listJobPostingSites
+    intent: List job posting sites
+    question: Which internal and external job boards are configured for posting jobs?
+  - id: listQuestionnaires
+    intent: List recruiting questionnaires
+    question: What screening questionnaires are set up for applicants?
+  - id: listVeteranStatuses
+    intent: List veteran status reference values
+    question: What veteran status values are used for EEO reporting?
+  phrasing_ops: 3
   slug: workday-recruiting-configuration-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Manage evergreen requisitions used for ongoing hiring needs without a specific number of openings or close date.
   name: Workday Recruiting Evergreen Requisitions API
+  phrasing_intents:
+  - id: listEvergreenRequisitions
+    intent: List evergreen requisitions
+    question: Which requisitions are open for ongoing hiring without a set number of openings?
+  - id: createEvergreenRequisition
+    intent: Create an evergreen requisition
+    question: How do I open a requisition for a role I keep hiring for?
+  - id: getEvergreenRequisition
+    intent: Get an evergreen requisition
+    question: What job profile and hiring manager does an evergreen requisition have?
+  - id: closeEvergreenRequisition
+    intent: Close an evergreen requisition
+    question: How do I close an evergreen requisition that has no pending events?
+  phrasing_ops: 4
   slug: workday-recruiting-evergreen-requisitions-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Schedule interviews, submit interview feedback, manage interview settings, and configure self-schedule calendars.
   name: Workday Recruiting Interviews API
+  phrasing_intents:
+  - id: listInterviews
+    intent: List scheduled interviews
+    question: Which interviews are scheduled for a particular job application?
+  - id: scheduleInterview
+    intent: Schedule an interview
+    question: How do I schedule an interview for a candidate?
+  - id: getInterview
+    intent: Get an interview
+    question: What are the details of a scheduled interview?
+  - id: listInterviewFeedback
+    intent: List feedback on an interview
+    question: What did interviewers write as feedback on an interview?
+  - id: submitInterviewFeedback
+    intent: Submit interview feedback
+    question: How do I rate a candidate after an interview?
+  phrasing_ops: 5
   slug: workday-recruiting-interviews-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Manage the lifecycle of job applications from submission through disposition, including stage movement and offer initiation.
   name: Workday Recruiting Job Applications API
+  phrasing_intents:
+  - id: listJobApplications
+    intent: List job applications
+    question: Which candidates have applied to a particular job requisition?
+  - id: getJobApplication
+    intent: Get a job application
+    question: What stage is a specific candidate's application in?
+  - id: moveCandidateStage
+    intent: Move a candidate to another stage
+    question: How do I advance a candidate to the next recruiting stage?
+  - id: initiateOffer
+    intent: Initiate an offer for a candidate
+    question: How do I make an offer to a candidate who passed the interview?
+  phrasing_ops: 4
   slug: workday-recruiting-job-applications-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Post, update, and unpost jobs to internal and external career sites, and manage job posting site configurations.
   name: Workday Recruiting Job Postings API
+  phrasing_intents:
+  - id: listJobPostings
+    intent: List job postings
+    question: Which jobs are posted on our career sites right now?
+  - id: getJobPosting
+    intent: Get a job posting
+    question: What qualifications and location does a particular job posting require?
+  - id: updateJobPosting
+    intent: Change a job posting's dates
+    question: How do I extend the end date of a job posting?
+  - id: postJob
+    intent: Post a job to career sites
+    question: How do I publish a job to our career sites?
+  - id: unpostJob
+    intent: Remove a job posting from career sites
+    question: How do I take a job off our career sites without deleting it?
+  phrasing_ops: 5
   slug: workday-recruiting-job-postings-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Create, retrieve, edit, close, freeze, and manage job requisitions for open positions within Workday recruiting workflows.
   name: Workday Recruiting Job Requisitions API
+  phrasing_intents:
+  - id: listJobRequisitions
+    intent: List job requisitions
+    question: Which job requisitions are open for a given supervisory organization?
+  - id: createJobRequisition
+    intent: Create a job requisition
+    question: How do I open a new requisition for a job profile?
+  - id: getJobRequisition
+    intent: Get a job requisition
+    question: What are the hiring manager and recruiting status of a requisition?
+  - id: editJobRequisition
+    intent: Edit an open job requisition
+    question: Can I change the number of openings on a requisition that is still open?
+  - id: closeJobRequisition
+    intent: Close a job requisition
+    question: How do I close a requisition so no more applications come in?
+  - id: manageJobRequisitionFreeze
+    intent: Freeze or unfreeze a requisition
+    question: Can I pause recruiting on a requisition without closing it?
+  phrasing_ops: 6
   slug: workday-recruiting-job-requisitions-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Create and manage positions and position restrictions within the position management staffing model.
   name: Workday Recruiting Positions API
+  phrasing_intents:
+  - id: listPositions
+    intent: List positions and job requisitions
+    question: Which positions are open and associated with job requisitions?
+  - id: createPosition
+    intent: Open a new position
+    question: How do I open a new position for recruiting?
+  phrasing_ops: 2
   slug: workday-recruiting-positions-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Manage recruiting agency relationships, agency users, and agency candidate submissions.
   name: Workday Recruiting Agencies API
+  phrasing_intents:
+  - id: listRecruitingAgencies
+    intent: List recruiting agencies
+    question: Which recruiting agencies are set up for external sourcing?
+  - id: getRecruitingAgency
+    intent: Get a recruiting agency
+    question: What contact details and fee structure does a recruiting agency have?
+  - id: submitAgencyCandidate
+    intent: Submit a candidate from an agency
+    question: How do I submit a candidate from a recruiting agency for a requisition?
+  phrasing_ops: 3
   slug: workday-recruiting-recruiting-agencies-api
 arazzos:
 - description: Resolve a recruiting agency, submit one of its candidates to a requisition, and confirm the application.
@@ -139,7 +317,7 @@ arazzos:
 - description: Find an application in review for a requisition, inspect it, and move it forward.
   name: Workday Recruiting Screen and Advance a Job Application
   slug: workday-recruiting-screen-and-advance-application-workflow
-artifact_total: 170
+artifact_total: 178
 collections:
 - collection_type: postman
   name: Workday Recruiting REST API
@@ -184,6 +362,100 @@ collections:
   name: Workday Recruiting REST API
   slug: open-workday-recruiting-rest-api
 common:
+- group: other
+  href: https://artifacts.apis.io/workday-recruiting/wsdl/Recruiting.wsdl
+  title: ''
+  type: WSDL
+  url: wsdl/Recruiting.wsdl
+- group: operate
+  href: https://artifacts.apis.io/workday-recruiting/rate-limits/workday-recruiting-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/workday-recruiting-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/rules/workday-recruiting-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-recruiting-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/rules/workday-recruiting-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-recruiting-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/rules/workday-recruiting-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-recruiting-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/json-ld/workday-recruiting-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/workday-recruiting-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/vocabulary/workday-recruiting-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/workday-recruiting-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/workday-recruiting/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/data-model/workday-recruiting-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/workday-recruiting-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/conventions/workday-recruiting-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/workday-recruiting-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/errors/workday-recruiting-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/workday-recruiting-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/conformance/workday-recruiting-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/workday-recruiting-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/workday-recruiting/overlays/workday-recruiting-agentdefinition-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/workday-recruiting-agentdefinition-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/workday-recruiting/llms/workday-recruiting-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/workday-recruiting-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/workday-recruiting/well-known/workday-recruiting-explore-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/workday-recruiting-explore-security.txt
+- group: agent
+  href: https://artifacts.apis.io/workday-recruiting/well-known/workday-recruiting-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/workday-recruiting-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/workday-recruiting/hosts/workday-recruiting-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/workday-recruiting-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/workday-recruiting/vendors/workday-recruiting-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/workday-recruiting-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://signin.resourcecenter.workday.com/login/login.htm?fromURI=%2Fapp%2Fworkdayciam_workdaycommunity_1%2Fexk1lccolxpyQ8feC4x7%2Fsso%2Fsaml%3FSAMLRequest%3DfVJNb%252BIwEL3zKyrfiePwbQFSFna3SBRooXvYCzLO0FqN7dTjFPj3NUk%252FtiuVkQ%252Be8bznec8eotB5wdPSP5o7eC4BfeMqxFHnBnl1OCKlM9wKVMiN0IDcS75Ob%252BY8iWJeOOuttDn5D3YZJRDBeWVNDZtNR2S5%252BDlf%252Fp4ttoOk1Rr0uiBER7JYZp1OexD3xK4jEyZkfz%252FYtVg36bMa%252BgccBp4RCbSkUbMhljAz6IXxoR4n3SZLwtrEXd7u81bvbw2dBrHKCF%252FBH70vkFOK6sEoEzlAWzoJEowHFx2se8rEKZJWU1EU9C2XSujt%252B95qXRrlT1tG4fjEchlcORan2%252F4eJu1jjyJaenamvnz15tsPZTJlHi7btaubkF9vNqvmarne1CTpu40Ta7DU4NbgXpSE%252B7v5p6KPwb6oOE9ChUQyrpiG55xXzrnxReSQ%252Ftv6CS74Isw9m65sruSpqp%252Fjl3Va%252BO%252FlsYhVFZU191UrBy1UnmZZeAIkHzxpntvDxIHwMCLelUCu6LhRD%252FP1%252F45fAQ%253D%253D%26RelayState%3Dhttps%253A%252F%252Fcommunity.workday.com%252Ftrust%252Fstatus
 - group: commercial
   href: https://artifacts.apis.io/workday-recruiting/plans/workday-recruiting-plans-pricing.yml
   title: ''
@@ -229,52 +501,48 @@ common:
   url: https://www.postman.com/kinlaneapi/workday-recruiting/overview
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-agency-candidate-submission-workflow.yml
-  title: ''
+  title: Workday Recruiting Agency Candidate Submission
   type: Arazzo
   url: arazzo/workday-recruiting-agency-candidate-submission-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-bulk-applicant-import-workflow.yml
-  title: ''
+  title: Workday Recruiting Bulk Applicant Import
   type: Arazzo
   url: arazzo/workday-recruiting-bulk-applicant-import-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-close-requisition-and-unpost-workflow.yml
-  title: ''
+  title: Workday Recruiting Close a Requisition and Unpost Its Jobs
   type: Arazzo
   url: arazzo/workday-recruiting-close-requisition-and-unpost-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-employee-referral-workflow.yml
-  title: ''
+  title: Workday Recruiting Employee Referral
   type: Arazzo
   url: arazzo/workday-recruiting-employee-referral-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-interview-to-offer-workflow.yml
-  title: ''
+  title: Workday Recruiting Interview to Offer
   type: Arazzo
   url: arazzo/workday-recruiting-interview-to-offer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-onboard-candidate-with-resume-workflow.yml
-  title: ''
+  title: Workday Recruiting Onboard a Candidate with Resume and Assessment
   type: Arazzo
   url: arazzo/workday-recruiting-onboard-candidate-with-resume-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-post-and-source-requisition-workflow.yml
-  title: ''
+  title: Workday Recruiting Create and Source a Job Requisition
   type: Arazzo
   url: arazzo/workday-recruiting-post-and-source-requisition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-screen-and-advance-application-workflow.yml
-  title: ''
+  title: Workday Recruiting Screen and Advance a Job Application
   type: Arazzo
   url: arazzo/workday-recruiting-screen-and-advance-application-workflow.yml
 - group: start
   title: ''
   type: Portal
   url: https://community.workday.com
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://community.workday.com/api-start
 - group: docs
   title: ''
   type: Documentation
@@ -311,14 +579,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.workday.com/en-us/privacy.html
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://community.workday.com/articles/16827
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://community.workday.com/api-versions
 - group: build
   title: ''
   type: GitHubOrganization
@@ -353,6 +613,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/workday-recruiting-vocabulary.yaml
+- group: other
+  href: https://artifacts.apis.io/workday-recruiting/privacy/workday-recruiting-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-recruiting-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-recruiting/compliance/workday-recruiting-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-recruiting-compliance.yml
 created: '2024-01-01'
 description: APIs for Workday's cloud-based recruiting and talent acquisition solution, providing programmatic access to job requisitions, candidate management, applications, interviews, job postings, and hiring workflows.
 examples:
@@ -584,6 +854,9 @@ json_schemas:
 - name: VeteranStatus
   property_count: 3
   slug: recruiting-rest-api-veteran-status
+- name: agentCardAndTools_a5967cb3b88b10001f7a6900b0d90000
+  property_count: 18
+  slug: workday-recruiting-agent-card-and-tools-a5967cb3b88b10001f7a6900b0d90000
 json_structures:
 - name: Recruiting Rest Api Applicant Import Structure
   property_count: 6
@@ -671,6 +944,10 @@ json_structures:
   slug: recruiting-rest-api-veteran-status-structure
 jsonld:
 - class_count: 31
+  name: Workday Recruiting Context
+  property_count: 93
+  slug: workday-recruiting-context
+- class_count: 31
   name: Workday Recruiting Rest Api Context
   property_count: 99
   slug: workday-recruiting-rest-api-context
@@ -679,18 +956,18 @@ modified: '2026-09-16'
 name: Workday Recruiting
 nav: Providers
 network: true
-overview: 'Workday Recruiting publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Definition API, Applicants API, Background Checks API, and 10 more. Tagged areas include HCM, Human Resources, Recruiting, Software-as-a-Service, and Talent Acquisition.
+overview: 'Workday Recruiting publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Agent Definition API, Applicants API, Background Checks API, and 10 more. Tagged areas include HCM, Human Resources, Recruiting, Software-as-a-Service, and Talent Acquisition.
 
 
-  The Workday Recruiting catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Workday Recruiting catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Workday Recruiting''s developer surface includes authentication, developer portal, getting-started guide, documentation, developer console, engineering blog, support, and 31 more developer resources.'
+  Workday Recruiting''s developer surface includes authentication, developer portal, documentation, developer console, engineering blog, support, signup flow, and 49 more developer resources.'
 plans:
 - name: Workday Recruiting Plans Pricing
   plan_count: 3
   slug: workday-recruiting-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Workday Recruiting Rate Limits
@@ -707,6 +984,18 @@ rules:
     info: 2
     warn: 3
   slug: workday-recruiting-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Workday Recruiting API Rules
+  rule_count: 72
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 2
+    warn: 14
+  slug: workday-recruiting-rules
 - authorship: generated
   effective_rule_count: 114
   extends:
@@ -726,38 +1015,58 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 43.0
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.26
+      facet: regulatory
+      mean: 18.8
+      score: 47.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.6
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 44
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 50.0
-    contract_governance: 27.3
-    contract_quality: 30.9
-    developer_ergonomics: 46.4
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 43.0
+    access_clarity: 48.9
+    contract_governance: 45.5
+    contract_quality: 33.7
+    developer_ergonomics: 47.1
+    discoverability: 73.2
+    operational_transparency: 35.7
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 12
       marker_coverage: 92.3
       total: 13
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -771,11 +1080,28 @@ security:
 - kind: domain-security
   name: Workday Recruiting Domain Security
   slug: workday-recruiting-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Workday Recruiting Trust Center
   slug: workday-recruiting-trust-center
-  summary_line: SOC 2, ISO 27001, FedRAMP, GDPR
+  summary_line: trust center published
+skill_count: 5
+skills:
+- name: workday-recruiting-create-assess-candidate
+  slug: workday-recruiting-create-assess-candidate
+  url: https://artifacts.apis.io/workday-recruiting/skills/workday-recruiting-create-assess-candidate.md
+- name: workday-recruiting-create-job-requisition
+  slug: workday-recruiting-create-job-requisition
+  url: https://artifacts.apis.io/workday-recruiting/skills/workday-recruiting-create-job-requisition.md
+- name: workday-recruiting-interview-scheduling-and-feedback
+  slug: workday-recruiting-interview-scheduling-and-feedback
+  url: https://artifacts.apis.io/workday-recruiting/skills/workday-recruiting-interview-scheduling-and-feedback.md
+- name: workday-recruiting-post-job
+  slug: workday-recruiting-post-job
+  url: https://artifacts.apis.io/workday-recruiting/skills/workday-recruiting-post-job.md
+- name: workday-recruiting-process-job-application
+  slug: workday-recruiting-process-job-application
+  url: https://artifacts.apis.io/workday-recruiting/skills/workday-recruiting-process-job-application.md
 slug: workday-recruiting
 solutions:
 - description: End-to-end recruiting solution from sourcing through hire, unifying recruiting with the broader Workday HCM platform.

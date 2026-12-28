@@ -21,34 +21,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
-    dry_run_mode: true
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 188
   human_in_the_loop: 3
-  name: Activecampaign Agentic Access
+  name: ActiveCampaign Agentic Access
   operation_count: 368
   slug: activecampaign-agentic-access
   summary_line: 368 operations · 188 acting · 3 human-in-the-loop
@@ -1259,7 +1271,7 @@ arazzos:
 - description: Apply a tag to an existing contact then enroll it in an automation.
   name: ActiveCampaign Tag a Contact and Enroll in Automation
   slug: activecampaign-tag-contact-and-enroll-automation-workflow
-artifact_total: 274
+artifact_total: 279
 asyncapis:
 - description: AsyncAPI description of ActiveCampaign's outbound webhook surface. When a webhook is configured (via the dashboard or the REST API at POST /api/3/webhooks), ActiveCampaign delivers events as HTTP POST
   name: ActiveCampaign Webhooks
@@ -1389,6 +1401,11 @@ collections:
   name: WhatsApp API
   slug: open-activecampaign-whatsapp-api
 common:
+- group: other
+  href: https://artifacts.apis.io/activecampaign/capabilities/activecampaign-capability-edges.yml
+  title: ActiveCampaign Business Capability Map
+  type: CapabilityMap
+  url: capabilities/activecampaign-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/rules/activecampaign-spectral-rules.yml
   title: ''
@@ -1506,7 +1523,7 @@ common:
   url: https://www.activecampaign.com/signup/
 - group: other
   href: https://artifacts.apis.io/activecampaign/a2a/activecampaign-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/activecampaign-a2a.yml
 - group: agent
@@ -1526,107 +1543,107 @@ common:
   url: authentication/activecampaign-authentication.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-account-add-contact-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Account and Associate a Contact
   type: Arazzo
   url: arazzo/activecampaign-create-account-add-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-account-add-note-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Account and Add a Note
   type: Arazzo
   url: arazzo/activecampaign-create-account-add-note-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-contact-add-to-automation-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Contact and Enroll in Automation
   type: Arazzo
   url: arazzo/activecampaign-create-contact-add-to-automation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-contact-add-to-list-tag-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Contact, Subscribe to List, and Tag
   type: Arazzo
   url: arazzo/activecampaign-create-contact-add-to-list-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-contact-associate-account-by-name-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Contact and Associate to an Account by Name
   type: Arazzo
   url: arazzo/activecampaign-create-contact-associate-account-by-name-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-contact-set-custom-field-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Contact and Set Custom Field Value
   type: Arazzo
   url: arazzo/activecampaign-create-contact-set-custom-field-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-custom-field-set-on-contact-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Contact Custom Field and Set Its Value
   type: Arazzo
   url: arazzo/activecampaign-create-custom-field-set-on-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-deal-add-note-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Deal and Add a Note
   type: Arazzo
   url: arazzo/activecampaign-create-deal-add-note-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-deal-add-task-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Deal and Schedule a Task
   type: Arazzo
   url: arazzo/activecampaign-create-deal-add-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-deal-for-contact-by-email-workflow.yml
-  title: ''
+  title: ActiveCampaign Find Contact by Email and Create a Deal
   type: Arazzo
   url: arazzo/activecampaign-create-deal-for-contact-by-email-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-deal-set-custom-field-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Deal and Set Custom Field Value
   type: Arazzo
   url: arazzo/activecampaign-create-deal-set-custom-field-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-list-add-contact-workflow.yml
-  title: ''
+  title: ActiveCampaign Create List and Subscribe a Contact
   type: Arazzo
   url: arazzo/activecampaign-create-list-add-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-pipeline-stage-deal-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Pipeline, Stage, and First Deal
   type: Arazzo
   url: arazzo/activecampaign-create-pipeline-stage-deal-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-enroll-contact-in-automation-by-name-workflow.yml
-  title: ''
+  title: ActiveCampaign Resolve Automation by Name and Enroll Contact
   type: Arazzo
   url: arazzo/activecampaign-enroll-contact-in-automation-by-name-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-find-deal-add-note-workflow.yml
-  title: ''
+  title: ActiveCampaign Find a Deal by Title and Add a Note
   type: Arazzo
   url: arazzo/activecampaign-find-deal-add-note-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-find-or-create-contact-tag-workflow.yml
-  title: ''
+  title: ActiveCampaign Find or Create Contact, Then Tag
   type: Arazzo
   url: arazzo/activecampaign-find-or-create-contact-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-find-or-create-tag-and-apply-workflow.yml
-  title: ''
+  title: ActiveCampaign Find or Create Tag, Then Apply to Contact
   type: Arazzo
   url: arazzo/activecampaign-find-or-create-tag-and-apply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-subscribe-contact-to-list-by-name-workflow.yml
-  title: ''
+  title: ActiveCampaign Subscribe Contact to a List Resolved by Name
   type: Arazzo
   url: arazzo/activecampaign-subscribe-contact-to-list-by-name-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-sync-contact-add-to-list-workflow.yml
-  title: ''
+  title: ActiveCampaign Sync Contact and Subscribe to List
   type: Arazzo
   url: arazzo/activecampaign-sync-contact-add-to-list-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-sync-contact-set-custom-field-tag-workflow.yml
-  title: ''
+  title: ActiveCampaign Sync Contact, Set Custom Field, and Tag
   type: Arazzo
   url: arazzo/activecampaign-sync-contact-set-custom-field-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-tag-contact-and-enroll-automation-workflow.yml
-  title: ''
+  title: ActiveCampaign Tag a Contact and Enroll in Automation
   type: Arazzo
   url: arazzo/activecampaign-tag-contact-and-enroll-automation-workflow.yml
 - group: company
@@ -1698,11 +1715,11 @@ common:
   url: json-ld/activecampaign-sms-context.jsonld
 - group: agent
   href: https://artifacts.apis.io/activecampaign/mcp/activecampaign-mcp.yml
-  title: ''
+  title: ActiveCampaign Remote MCP Server
   type: MCPServer
   url: mcp/activecampaign-mcp.yml
 - group: agent
-  title: ''
+  title: ActiveCampaign Plugin for Claude
   type: AgentSkills
   url: https://github.com/ActiveCampaign/activecampaign-plugin
 - group: agent
@@ -1711,195 +1728,237 @@ common:
   url: https://developers.activecampaign.com/llms.txt
 - group: agent
   href: https://artifacts.apis.io/activecampaign/well-known/activecampaign-well-known.yml
-  title: ''
+  title: Well-Known Discovery Probe
   type: WellKnown
   url: well-known/activecampaign-well-known.yml
 - group: other
-  title: ''
+  title: RFC 9727 API Catalog
   type: APICatalog
   url: https://developers.activecampaign.com/.well-known/api-catalog
 - group: build
   href: https://artifacts.apis.io/activecampaign/mcp/activecampaign-tool-crosswalk.yml
-  title: ''
+  title: MCP Tool to REST Operation Crosswalk
   type: ToolCrosswalk
   url: mcp/activecampaign-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/activecampaign/llms/activecampaign-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/activecampaign-llms.txt
 - group: build
   href: https://artifacts.apis.io/activecampaign/packages/activecampaign-packages.yml
-  title: ''
+  title: Client Libraries
   type: Packages
   url: packages/activecampaign-packages.yml
 - group: build
   href: https://artifacts.apis.io/activecampaign/packages/activecampaign-packages.yml
-  title: ''
+  title: SDKs
   type: SDKs
   url: packages/activecampaign-packages.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/conformance/activecampaign-conformance.yml
-  title: ''
+  title: Standards Conformance
   type: Conformance
   url: conformance/activecampaign-conformance.yml
 - group: auth
-  title: ''
+  title: Security and Compliance
   type: Compliance
   url: https://www.activecampaign.com/security
 - group: auth
-  title: ''
+  title: Security Page
   type: TrustCenter
   url: https://www.activecampaign.com/security
 - group: design
   href: https://artifacts.apis.io/activecampaign/errors/activecampaign-problem-types.yml
-  title: ''
+  title: Error Catalog
   type: ErrorCatalog
   url: errors/activecampaign-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/lifecycle/activecampaign-lifecycle.yml
-  title: ''
+  title: API Lifecycle
   type: Lifecycle
   url: lifecycle/activecampaign-lifecycle.yml
 - group: start
   href: https://artifacts.apis.io/activecampaign/sandbox/activecampaign-sandbox.yml
-  title: ''
+  title: Developer Sandbox
   type: Sandbox
   url: sandbox/activecampaign-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/conventions/activecampaign-conventions.yml
-  title: ''
+  title: API Conventions
   type: Conventions
   url: conventions/activecampaign-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/activecampaign/changelog/activecampaign-changelog.yml
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: changelog/activecampaign-changelog.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/data-model/activecampaign-data-model.yml
-  title: ''
+  title: Data Model
   type: DataModel
   url: data-model/activecampaign-data-model.yml
 - group: commercial
   href: https://artifacts.apis.io/activecampaign/plans/activecampaign-plans-pricing.yml
-  title: ''
+  title: Plans and Pricing
   type: Plans
   url: plans/activecampaign-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/activecampaign/rate-limits/activecampaign-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/activecampaign-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/activecampaign/finops/activecampaign-finops.yml
-  title: ''
+  title: FinOps
   type: FinOps
   url: finops/activecampaign-finops.yml
 - group: agent
   href: https://artifacts.apis.io/activecampaign/skills/_index.yml
-  title: ''
+  title: Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: auth
   href: https://artifacts.apis.io/activecampaign/security/activecampaign-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability Disclosure
   type: VulnerabilityDisclosure
   url: security/activecampaign-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Security Disclosure Program
   type: Security
   url: https://hackerone.com/activecampaign
 - group: design
   href: https://artifacts.apis.io/activecampaign/asyncapi/activecampaign-webhooks-asyncapi.yml
-  title: ''
+  title: Webhooks
   type: Webhooks
   url: asyncapi/activecampaign-webhooks-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/activecampaign/asyncapi/activecampaign-webhooks-asyncapi.yml
-  title: ''
+  title: Webhooks AsyncAPI
   type: AsyncAPI
   url: asyncapi/activecampaign-webhooks-asyncapi.yml
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.activecampaign.com/legal/terms-of-service
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.activecampaign.com/privacy-policy
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://developers.activecampaign.com/reference/overview
 - group: start
-  title: ''
+  title: Developer Portal
   type: DeveloperPortal
   url: https://developers.activecampaign.com/
 - group: build
-  title: ''
+  title: Postman Workspace
   type: Postman
   url: https://www.postman.com/acdevrel/activecampaign-developer-relations/overview
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://developers.activecampaign.com/reference/overview
+- group: commercial
+  href: https://artifacts.apis.io/activecampaign/terms/activecampaign-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/activecampaign-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/activecampaign/privacy/activecampaign-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/activecampaign-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/activecampaign/compliance/activecampaign-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/activecampaign-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/activecampaign/eligibility/activecampaign-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/activecampaign-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/activecampaign/ai-preferences/activecampaign-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/activecampaign-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/activecampaign/data-license/activecampaign-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/activecampaign-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/activecampaign/activecampaign-plugin
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://activecampaign.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.activecampaign.com/.well-known/agent-skills/index.json
 created: '2025-02-17'
 description: 'ActiveCampaign is a marketing automation and customer experience platform used by more than 180,000 businesses for email marketing, marketing automation, CRM and sales automation. Its developer surface is unusually broad: nine published OpenAPI documents discoverable through a real RFC 9727 /.well-known/api-catalog, covering the v3 REST API, SMS Broadcast, WhatsApp messaging, Segments V2 and asynchronous segment matching, a reseller Partners API, trackcmp event ingest and a surviving v2 operation. It also ships an Ecommerce GraphQL API, an outbound webhook surface, a first-party remote MCP server with a published tool index, an A2A agent card, and an MIT-licensed Claude plugin of first-party Agent Skills. Authentication is a single unscoped Api-Token header; the base URL is per account.'
 examples:
 - key_count: 3
-  name: Activecampaign Sms Ai Broadcast Request Example
+  name: ActiveCampaign Sms Ai Broadcast Request Example
   slug: activecampaign-sms-ai-broadcast-request-example
 - key_count: 1
-  name: Activecampaign Sms Ai Broadcast Response Example
+  name: ActiveCampaign Sms Ai Broadcast Response Example
   slug: activecampaign-sms-ai-broadcast-response-example
 - key_count: 3
-  name: Activecampaign Sms Ai Broadcast Status Example
+  name: ActiveCampaign Sms Ai Broadcast Status Example
   slug: activecampaign-sms-ai-broadcast-status-example
 - key_count: 4
-  name: Activecampaign Sms Ai Broadcast Update Request Example
+  name: ActiveCampaign Sms Ai Broadcast Update Request Example
   slug: activecampaign-sms-ai-broadcast-update-request-example
 - key_count: 13
-  name: Activecampaign Sms Broadcast Create Request Example
+  name: ActiveCampaign Sms Broadcast Create Request Example
   slug: activecampaign-sms-broadcast-create-request-example
 - key_count: 3
-  name: Activecampaign Sms Broadcast List Example
+  name: ActiveCampaign Sms Broadcast List Example
   slug: activecampaign-sms-broadcast-list-example
 - key_count: 2
-  name: Activecampaign Sms Broadcast List Response Example
+  name: ActiveCampaign Sms Broadcast List Response Example
   slug: activecampaign-sms-broadcast-list-response-example
 - key_count: 2
-  name: Activecampaign Sms Broadcast Lists Response Example
+  name: ActiveCampaign Sms Broadcast Lists Response Example
   slug: activecampaign-sms-broadcast-lists-response-example
 - key_count: 25
-  name: Activecampaign Sms Broadcast Message Example
+  name: ActiveCampaign Sms Broadcast Message Example
   slug: activecampaign-sms-broadcast-message-example
 - key_count: 7
-  name: Activecampaign Sms Broadcast Metrics Example
+  name: ActiveCampaign Sms Broadcast Metrics Example
   slug: activecampaign-sms-broadcast-metrics-example
 - key_count: 1
-  name: Activecampaign Sms Broadcast Metrics Response Example
+  name: ActiveCampaign Sms Broadcast Metrics Response Example
   slug: activecampaign-sms-broadcast-metrics-response-example
 - key_count: 14
-  name: Activecampaign Sms Broadcast Update Request Example
+  name: ActiveCampaign Sms Broadcast Update Request Example
   slug: activecampaign-sms-broadcast-update-request-example
 - key_count: 1
-  name: Activecampaign Sms Credits Response Example
+  name: ActiveCampaign Sms Credits Response Example
   slug: activecampaign-sms-credits-response-example
 - key_count: 3
-  name: Activecampaign Sms Failure Detail Example
+  name: ActiveCampaign Sms Failure Detail Example
   slug: activecampaign-sms-failure-detail-example
 - key_count: 1
-  name: Activecampaign Sms Failure Details Response Example
+  name: ActiveCampaign Sms Failure Details Response Example
   slug: activecampaign-sms-failure-details-response-example
 - key_count: 9
-  name: Activecampaign Sms Recipient Example
+  name: ActiveCampaign Sms Recipient Example
   slug: activecampaign-sms-recipient-example
 - key_count: 2
-  name: Activecampaign Sms Recipients Response Example
+  name: ActiveCampaign Sms Recipients Response Example
   slug: activecampaign-sms-recipients-response-example
 - key_count: 1
-  name: Activecampaign Sms Snapshot Response Example
+  name: ActiveCampaign Sms Snapshot Response Example
   slug: activecampaign-sms-snapshot-response-example
 features:
 - description: Create and send conversion-focused email campaigns with personalization and segmentation.
@@ -1929,7 +1988,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Activecampaign Finops
+  name: ActiveCampaign Finops
   primary_unit: subscription
   service_category: ''
   slug: activecampaign-finops
@@ -1998,6 +2057,9 @@ json_schemas:
 - name: DocumentDownloadUrlResponse
   property_count: 2
   slug: activecampaign-document-download-url-response
+- name: FailureDetailsResponse
+  property_count: 1
+  slug: activecampaign-failure-details-response
 - name: FlowExecutionContactReadDetail
   property_count: 13
   slug: activecampaign-flow-execution-contact-read-detail
@@ -2037,6 +2099,9 @@ json_schemas:
 - name: PaginatedFlowExecutionListList
   property_count: 4
   slug: activecampaign-paginated-flow-execution-list-list
+- name: PaginatedWhatsAppTemplateSimpleReadList
+  property_count: 4
+  slug: activecampaign-paginated-whats-app-template-simple-read-list
 - name: PatchedConversationEdit
   property_count: 9
   slug: activecampaign-patched-conversation-edit
@@ -2154,59 +2219,68 @@ json_schemas:
 - name: UpsertPipelineSyncRequest
   property_count: 2
   slug: activecampaign-upsert-pipeline-sync-request
+- name: WhatsAppTemplateRead
+  property_count: 11
+  slug: activecampaign-whats-app-template-read
+- name: WhatsAppTemplateSendPublicResponse
+  property_count: 2
+  slug: activecampaign-whats-app-template-send-public-response
+- name: WhatsAppTemplateSend
+  property_count: 2
+  slug: activecampaign-whats-app-template-send
 json_structures:
-- name: Activecampaign Sms Ai Broadcast Request Structure
+- name: ActiveCampaign Sms Ai Broadcast Request Structure
   property_count: 3
   slug: activecampaign-sms-ai-broadcast-request-structure
-- name: Activecampaign Sms Ai Broadcast Response Structure
+- name: ActiveCampaign Sms Ai Broadcast Response Structure
   property_count: 1
   slug: activecampaign-sms-ai-broadcast-response-structure
-- name: Activecampaign Sms Ai Broadcast Status Structure
+- name: ActiveCampaign Sms Ai Broadcast Status Structure
   property_count: 3
   slug: activecampaign-sms-ai-broadcast-status-structure
-- name: Activecampaign Sms Ai Broadcast Update Request Structure
+- name: ActiveCampaign Sms Ai Broadcast Update Request Structure
   property_count: 4
   slug: activecampaign-sms-ai-broadcast-update-request-structure
-- name: Activecampaign Sms Broadcast Create Request Structure
+- name: ActiveCampaign Sms Broadcast Create Request Structure
   property_count: 13
   slug: activecampaign-sms-broadcast-create-request-structure
-- name: Activecampaign Sms Broadcast List Response Structure
+- name: ActiveCampaign Sms Broadcast List Response Structure
   property_count: 2
   slug: activecampaign-sms-broadcast-list-response-structure
-- name: Activecampaign Sms Broadcast List Structure
+- name: ActiveCampaign Sms Broadcast List Structure
   property_count: 3
   slug: activecampaign-sms-broadcast-list-structure
-- name: Activecampaign Sms Broadcast Lists Response Structure
+- name: ActiveCampaign Sms Broadcast Lists Response Structure
   property_count: 2
   slug: activecampaign-sms-broadcast-lists-response-structure
-- name: Activecampaign Sms Broadcast Message Structure
+- name: ActiveCampaign Sms Broadcast Message Structure
   property_count: 25
   slug: activecampaign-sms-broadcast-message-structure
-- name: Activecampaign Sms Broadcast Metrics Response Structure
+- name: ActiveCampaign Sms Broadcast Metrics Response Structure
   property_count: 1
   slug: activecampaign-sms-broadcast-metrics-response-structure
-- name: Activecampaign Sms Broadcast Metrics Structure
+- name: ActiveCampaign Sms Broadcast Metrics Structure
   property_count: 7
   slug: activecampaign-sms-broadcast-metrics-structure
-- name: Activecampaign Sms Broadcast Update Request Structure
+- name: ActiveCampaign Sms Broadcast Update Request Structure
   property_count: 14
   slug: activecampaign-sms-broadcast-update-request-structure
-- name: Activecampaign Sms Credits Response Structure
+- name: ActiveCampaign Sms Credits Response Structure
   property_count: 1
   slug: activecampaign-sms-credits-response-structure
-- name: Activecampaign Sms Failure Detail Structure
+- name: ActiveCampaign Sms Failure Detail Structure
   property_count: 3
   slug: activecampaign-sms-failure-detail-structure
-- name: Activecampaign Sms Failure Details Response Structure
+- name: ActiveCampaign Sms Failure Details Response Structure
   property_count: 1
   slug: activecampaign-sms-failure-details-response-structure
-- name: Activecampaign Sms Recipient Structure
+- name: ActiveCampaign Sms Recipient Structure
   property_count: 9
   slug: activecampaign-sms-recipient-structure
-- name: Activecampaign Sms Recipients Response Structure
+- name: ActiveCampaign Sms Recipients Response Structure
   property_count: 2
   slug: activecampaign-sms-recipients-response-structure
-- name: Activecampaign Sms Snapshot Response Structure
+- name: ActiveCampaign Sms Snapshot Response Structure
   property_count: 1
   slug: activecampaign-sms-snapshot-response-structure
 jsonld:
@@ -2227,24 +2301,24 @@ modified: '2026-08-13'
 name: ActiveCampaign
 nav: Providers
 network: true
-overview: 'ActiveCampaign publishes 55 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Addresses API, AI API, and 52 more. Tagged areas include Marketing Automation, Email Marketing, CRM, Sales Automation, and Customer Experience.
+overview: 'ActiveCampaign publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 55 APIs, including Accounts API, Addresses API, AI API, and 52 more. Tagged areas include Marketing Automation, Email Marketing, CRM, Sales Automation, and Customer Experience.
 
 
   The ActiveCampaign catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  ActiveCampaign''s developer surface includes documentation, support, signup flow, authentication, developer portal, getting-started guide, pricing, and 90 more developer resources.'
+  ActiveCampaign''s developer surface includes documentation, support, signup flow, authentication, developer portal, getting-started guide, pricing, and 100 more developer resources.'
 plans:
-- name: Activecampaign Plans Pricing
+- name: ActiveCampaign Plans Pricing
   plan_count: 4
   slug: activecampaign-plans-pricing
-- name: Activecampaign Price Estimates
+- name: ActiveCampaign Price Estimates
   plan_count: 0
   slug: activecampaign-price-estimates
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 2
-  name: Activecampaign Rate Limits
+  name: ActiveCampaign Rate Limits
   slug: activecampaign-rate-limits
 rules:
 - authorship: generated
@@ -2295,28 +2369,45 @@ rules:
   slug: activecampaign-spectral-rules
 score:
   band: exemplar
-  composite: 82.0
+  composite: 80.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 73.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 80.79
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 50
     catalog_earned: 92.0
     catalog_earned_first_party: 20.0
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 57.6
-    developer_ergonomics: 90.5
-    discoverability: 84.2
-    operational_transparency: 76.3
+    contract_quality: 57.8
+    developer_ergonomics: 88.4
+    discoverability: 85.0
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.2
+  previous_composite: 80.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2338,9 +2429,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2348,19 +2439,19 @@ score:
 screenshot: https://apis.io/screenshots/activecampaign/activecampaign-2026-06-20T164212.png
 security:
 - kind: authentication
-  name: Activecampaign Authentication
+  name: ActiveCampaign Authentication
   slug: activecampaign-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Activecampaign Domain Security
+  name: ActiveCampaign Domain Security
   slug: activecampaign-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Activecampaign Vulnerability Disclosure
+  name: ActiveCampaign Vulnerability Disclosure
   slug: activecampaign-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Activecampaign Trust Center
+  name: ActiveCampaign Trust Center
   slug: activecampaign-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 skill_count: 6

@@ -13,30 +13,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.9
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,8 +69,32 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bytedance-domain-security.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bytedance/lynx-miniapp-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bytedance/deer-flow
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bytedance/agentkit-samples
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bytedance/flowgram.ai
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bytedance/comfyui-lumi-batcher
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bytedance/vArmor
 created: '2026-07-17'
-description: ByteDance is a global technology company founded in 2012 and headquartered in Beijing, operating across roughly 120 cities with more than 150,000 employees. It builds content, creativity, and productivity platforms powered by machine learning, including TikTok and Douyin (short-form video), Toutiao (news aggregation), CapCut (video editing), Lark/Feishu (enterprise collaboration), Pico (virtual reality), and the Volcano Engine cloud and AI platform. ByteDance maintains an active open source presence on GitHub with 400+ public repositories spanning AI agent frameworks, infrastructure, and media tooling. It was surfaced in the API Evangelist network as a portfolio company of altimeter-capital, coatue, ggv-capital, hongshan, idg-capital, softbank-vision-fund, and tiger-global.
+description: ByteDance is a global technology company founded in 2012 and headquartered in Beijing, operating across roughly 120 cities with more than 150,000 employees. It builds content, creativity, and productivity platforms powered by machine learning, including TikTok and Douyin (short-form video), Toutiao (news aggregation), CapCut (video editing), Lark/Feishu (enterprise collaboration), Pico (virtual reality), and the Volcano Engine cloud and AI platform. ByteDance maintains an active open source presence on GitHub with 400+ public repositories spanning AI agent frameworks, infrastructure, and media tooling. It was surfaced in the API Evangelist network as a portfolio company of altimeter-capital, coatue, ggv-capital, HSG, idg-capital, softbank-vision-fund, and tiger-global.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bytedance.png
 layout: provider
 modified: '2026-10-06'
@@ -68,11 +104,22 @@ network: true
 overview: 'ByteDance is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Internet, Social Media, Video, and Artificial Intelligence.
 
 
-  ByteDance''s developer surface includes engineering blog and 3 more developer resources.'
-random_paper: 7
+  ByteDance''s developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 23
 score:
   band: minimal
-  composite: 4.2
+  composite: 5.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.8
+      facet: regulatory
+      mean: 15.1
+      score: 3.1
+      weight: 0.15
+    base: 7.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.36
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -85,9 +132,9 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -95,15 +142,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 4.2
+  previous_composite: 5.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -112,7 +160,7 @@ score:
 screenshot: https://apis.io/screenshots/bytedance/bytedance-2026-07-25T204143.png
 security:
 - kind: domain-security
-  name: Bytedance Domain Security
+  name: ByteDance Domain Security
   slug: bytedance-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bytedance

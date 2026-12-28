@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.agrology.ag/v2
@@ -119,6 +131,11 @@ apis:
   slug: agrology-weather-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/agrology/capabilities/agrology-capability-edges.yml
+  title: Agrology Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agrology-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/agrology/plans/agrology-plans-pricing.yml
   title: ''
@@ -190,6 +207,10 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/agrology-llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agrology/multi-review
 created: '2026-09-13'
 description: Agrology is a Delaware Public Benefit Corporation building a predictive agriculture platform for specialty crops, vineyards and regenerative row-crop operations. Its patented in-field sensor nodes capture ground-truth agronomic telemetry — soil moisture and tension, soil and air temperature, humidity, vapor pressure deficit, barometric pressure, total VOCs, CO2 and nitrous-oxide flux — and feed machine-learning models that produce microclimate predictions, synthetic metrics and threshold alerts for frost, extreme heat, irrigation and smoke taint. The company publishes a first-party Agrology Public API v2 (OpenAPI 3.0.1, 90 operations at https://api.agrology.ag/v2) from its own GitHub organization, covering site and node topology, GeoJSON geometry, historical ground-truth and weather data, microclimate and weather predictions, alerts, reports, dashboards, charts and field experiments.
 image: https://avatars.githubusercontent.com/u/55110899?v=4
@@ -198,18 +219,18 @@ modified: '2026-09-13'
 name: Agrology
 nav: Providers
 network: true
-overview: 'Agrology publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Charts API, Dashboards API, and 12 more. Tagged areas include Company, Agriculture, AgTech, Climate, and Sensors.
+overview: 'Agrology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Alerts API, Charts API, Dashboards API, and 12 more. Tagged areas include Company, Agriculture, AgTech, Climate, and Sensors.
 
 
   The Agrology catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agrology''s developer surface includes documentation, API reference, engineering blog, support, and 12 more developer resources.'
+  Agrology''s developer surface includes documentation, API reference, engineering blog, support, and 14 more developer resources.'
 plans:
 - name: Agrology Plans Pricing
   plan_count: 0
   slug: agrology-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Agrology Rate Limits
@@ -234,23 +255,40 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 29.7
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.92
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 49.8
-    developer_ergonomics: 30.4
+    contract_quality: 54.2
+    developer_ergonomics: 29.7
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 28.5
+    operational_transparency: 4.8
+  previous_composite: 30.9
   provenance:
     conformance: derived
     contracts:
@@ -265,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -286,12 +324,16 @@ skill_count: 4
 skills:
 - name: agrology-frost-and-heat-watch
   slug: agrology-frost-and-heat-watch
+  url: https://artifacts.apis.io/agrology/skills/agrology-frost-and-heat-watch.md
 - name: agrology-manage-experiments
   slug: agrology-manage-experiments
+  url: https://artifacts.apis.io/agrology/skills/agrology-manage-experiments.md
 - name: agrology-map-fields-geojson
   slug: agrology-map-fields-geojson
+  url: https://artifacts.apis.io/agrology/skills/agrology-map-fields-geojson.md
 - name: agrology-pull-field-telemetry
   slug: agrology-pull-field-telemetry
+  url: https://artifacts.apis.io/agrology/skills/agrology-pull-field-telemetry.md
 slug: agrology
 tags:
 - Company

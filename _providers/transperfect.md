@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: quarter
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.9
-  scored_at: '2026-11-06'
+  score: 3.2
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'REST API (formerly Applanga) for mobile app and software string localization, supporting upload/download of source and translated entries, tags, screenshots, projects, branches, orders, and webhooks, '
@@ -144,7 +156,7 @@ json_schemas:
   property_count: 14
   slug: transperfect-translation-entry
 json_structures:
-- name: Transperfect Translation Entry Structure
+- name: TransPerfect Translation Entry Structure
   property_count: 0
   slug: transperfect-translation-entry-structure
 jsonld:
@@ -164,7 +176,7 @@ overview: 'TransPerfect is listed with 2 APIs on the [APIs.io](https://apis.io/)
 
 
   TransPerfect''s developer surface includes engineering blog, product news, GitHub presence, YouTube channel, and 17 more developer resources.'
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -179,7 +191,18 @@ rules:
   slug: transperfect-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 22.5
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 15.1
+      score: 8.0
+      weight: 0.15
+    base: 23.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.14
   coverage:
     artifact_dirs: 11
     catalog_earned: 44.8
@@ -192,18 +215,19 @@ score:
     access_clarity: 0.0
     contract_governance: 23.5
     contract_quality: 10.4
-    developer_ergonomics: 42.9
-    discoverability: 53.6
-    operational_transparency: 28.9
-  previous_composite: 22.5
+    developer_ergonomics: 44.2
+    discoverability: 55.4
+    operational_transparency: 26.2
+  previous_composite: 22.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -212,7 +236,7 @@ score:
 screenshot: https://apis.io/screenshots/transperfect/transperfect-2026-06-20T195557.png
 security:
 - kind: domain-security
-  name: Transperfect Domain Security
+  name: TransPerfect Domain Security
   slug: transperfect-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: transperfect

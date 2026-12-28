@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: IAG runs an Apigee gateway with brand virtual hosts api.iag.com.au, api.cgu.com.au, api.nrma.com.au and api.wfi.com.au (plus the non-production test-api.iag.com.au). Each answers every path, including
@@ -93,7 +105,7 @@ common:
   type: DomainSecurity
   url: security/iag-domain-security.yml
 - group: auth
-  title: ''
+  title: Vulnerability disclosure policy (HackerOne)
   type: Security
   url: https://hackerone.com/iag
 - group: auth
@@ -115,7 +127,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/InsuranceAustraliaGroup
 - group: build
-  title: ''
+  title: IAG Customer Labs
   type: GitHubOrganization
   url: https://github.com/iagcl
 - group: company
@@ -139,7 +151,7 @@ common:
   type: Contact
   url: https://www.iag.com.au/contact-us
 - group: other
-  title: ''
+  title: Codes and policies
   type: CorporateGovernance
   url: https://www.iag.com.au/about-us/corporate-governance/codes-and-policies
 - group: company
@@ -169,13 +181,13 @@ overview: 'Insurance Australia Group is listed with 1 API on the [APIs.io](https
 
   Insurance Australia Group''s developer surface includes getting-started guide and 21 more developer resources.'
 plans:
-- name: Iag Plans Pricing
+- name: Insurance Australia Group Plans Pricing
   plan_count: 0
   slug: iag-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Iag Rate Limits
+  name: Insurance Australia Group Rate Limits
   slug: iag-rate-limits
 rules:
 - authorship: generated
@@ -192,7 +204,18 @@ rules:
   slug: iag-rules
 score:
   band: emerging
-  composite: 16.4
+  composite: 18.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 16.6
+      score: 16.2
+      weight: 0.15
+    base: 18.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.63
   coverage:
     artifact_dirs: 21
     catalog_earned: 53.8
@@ -200,14 +223,14 @@ score:
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 14.7
-    developer_ergonomics: 6.0
-    discoverability: 74.1
-    operational_transparency: 13.2
+    contract_quality: 17.5
+    developer_ergonomics: 11.6
+    discoverability: 75.0
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -216,7 +239,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 17.6
+  previous_composite: 18.6
   provenance:
     conformance: derived
     mcp: derived
@@ -225,9 +248,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -236,15 +259,15 @@ score:
 screenshot: https://apis.io/screenshots/iag/iag-2026-07-25T221946.png
 security:
 - kind: authentication
-  name: Iag Authentication
+  name: Insurance Australia Group Authentication
   slug: iag-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Iag Domain Security
+  name: Insurance Australia Group Domain Security
   slug: iag-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Iag Vulnerability Disclosure
+  name: Insurance Australia Group Vulnerability Disclosure
   slug: iag-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: iag

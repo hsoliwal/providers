@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: quarter
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 17.0
-  scored_at: '2026-11-06'
+  score: 13.9
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: This specification describes the Unikraft Cloud Platform API, which provides mechanisms to interact with Unikraft Cloud metros.
@@ -168,6 +180,21 @@ common:
   title: ''
   type: Blog
   url: https://unikraft.org/blog
+- group: commercial
+  href: https://artifacts.apis.io/unikraft/terms/unikraft-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unikraft-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unikraft/eligibility/unikraft-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unikraft-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/unikraft/ai-preferences/unikraft-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/unikraft-ai-preferences.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -188,18 +215,18 @@ modified: '2026-10-29'
 name: Unikraft
 nav: Providers
 network: true
-overview: 'Unikraft publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Unikernel, Open Source, Cloud-Native, and Performance.
+overview: 'Unikraft publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Unikernel, Open Source, Cloud-Native, and Performance.
 
 
   The Unikraft catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Unikraft''s developer surface includes CLI, authentication, pricing, changelog, getting-started guide, documentation, engineering blog, and 19 more developer resources.'
+  Unikraft''s developer surface includes CLI, authentication, pricing, changelog, getting-started guide, documentation, engineering blog, and 22 more developer resources.'
 plans:
 - name: Unikraft Plans Pricing
   plan_count: 4
   slug: unikraft-plans-pricing
-random_paper: 4
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -214,24 +241,41 @@ rules:
     warn: 3
   slug: unikraft-rules
 score:
-  band: thin
-  composite: 35.1
+  band: developing
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 41.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.47
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 21.3
-    developer_ergonomics: 37.5
+    contract_quality: 17.5
+    developer_ergonomics: 55.2
     discoverability: 69.6
-    operational_transparency: 15.8
-  previous_composite: 45.7
+    operational_transparency: 28.6
+  previous_composite: 42.5
   provenance:
     conformance: derived
     mcp: derived
@@ -241,10 +285,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
@@ -262,12 +306,16 @@ skill_count: 4
 skills:
 - name: unikraft-autoscale-create-with-policy
   slug: unikraft-autoscale-create-with-policy
+  url: https://artifacts.apis.io/unikraft/skills/unikraft-autoscale-create-with-policy.md
 - name: unikraft-create-and-attach-volume
   slug: unikraft-create-and-attach-volume
+  url: https://artifacts.apis.io/unikraft/skills/unikraft-create-and-attach-volume.md
 - name: unikraft-create-and-retrieve-service-group
   slug: unikraft-create-and-retrieve-service-group
+  url: https://artifacts.apis.io/unikraft/skills/unikraft-create-and-retrieve-service-group.md
 - name: unikraft-create-start-stop-instance
   slug: unikraft-create-start-stop-instance
+  url: https://artifacts.apis.io/unikraft/skills/unikraft-create-start-stop-instance.md
 slug: unikraft
 tags:
 - Company

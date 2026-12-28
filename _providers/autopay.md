@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 3
@@ -80,51 +92,161 @@ apis:
   baseurl_source: declared
   description: Invoice export for accounting and ERP reconciliation
   name: Autopay Accounting API
+  phrasing_intents:
+  - id: getAccountingV1Invoices
+    intent: List invoices
+    question: Can I pull invoices issued between two dates?
+  phrasing_ops: 1
   slug: autopay-accounting-api
 - baseURL: https://api.autopay.io
   baseurl_source: declared
   description: Permit booking creation, modification, status, and availability
   name: Autopay Booking API
+  phrasing_intents:
+  - id: getBookingV3PermitDefinitions
+    intent: List permit definitions for parking
+    question: What permit types can I offer for parking bookings?
+  - id: getBookingV3Availability
+    intent: Check parking spot availability
+    question: Are parking spots available for a given date and time?
+  - id: getBookingV3ByIdStatus
+    intent: Get a booking's status
+    question: Is my parking booking confirmed or still pending?
+  - id: postBookingV3
+    intent: Create a parking booking
+    question: How do I book a parking spot for a customer?
+  - id: putBookingV3ById
+    intent: Modify an existing parking booking
+    question: Can I change the dates or details of an existing parking booking?
+  - id: deleteBookingV3ById
+    intent: Cancel an unused parking booking
+    question: How do I cancel a parking booking I no longer need?
+  phrasing_ops: 6
   slug: autopay-booking-api
 - baseURL: https://api.autopay.io
   baseurl_source: declared
   description: Customer club membership management
   name: Autopay Customer Club API
+  phrasing_intents:
+  - id: postCustomerClubV2Join
+    intent: Add a vehicle to a customer club
+    question: How do I add a car to a customer club membership?
+  - id: getCustomerClubV2StatusByRegistrationId
+    intent: Check a customer club membership status
+    question: Is my car registered in a customer club?
+  - id: deleteCustomerClubV2LeaveByRegistrationId
+    intent: Cancel a customer club membership
+    question: How do I cancel a customer club membership?
+  phrasing_ops: 3
   slug: autopay-customer-club-api
 - baseURL: https://api.autopay.io
   baseurl_source: declared
   description: Fleet vehicle management and parking/toll service retrieval
   name: Autopay Fleet API
+  phrasing_intents:
+  - id: getFleetV2Vehicles
+    intent: List fleet vehicles
+    question: Which vehicles are registered in our fleet?
+  - id: postFleetV2Vehicles
+    intent: Add a vehicle to the fleet
+    question: How do I add a new car to our fleet?
+  - id: deleteFleetV2Vehicles
+    intent: Remove a vehicle from the fleet
+    question: How do I remove a car from our fleet?
+  - id: postFleetV2VehiclesDetach
+    intent: Detach a vehicle from all user profiles
+    question: How do I unlink a vehicle from every user profile?
+  - id: getFleetV2Services
+    intent: List fleet parkings and toll road passings
+    question: What parkings and toll road passings are recorded for the fleet?
+  - id: getFleetV2ServicesByUpdatedAt
+    intent: List fleet services by last update time
+    question: Which fleet services were recently changed or added, ordered by their update timestamp?
+  - id: getFleetV2VehiclesServices
+    intent: List fleet services for one vehicle
+    question: What parkings and toll road passings has a specific vehicle had?
+  - id: postFleetV2VehiclesDisablePayments
+    intent: Lock payments for a vehicle's unpaid services
+    question: How do I stop payments on a vehicle with unpaid services?
+  phrasing_ops: 8
   slug: autopay-fleet-api
 - baseURL: https://api.autopay.io
   baseurl_source: declared
   description: Parking session product changes
   name: Autopay Parking API
+  phrasing_intents:
+  - id: putParkingProductByParkingSessionId
+    intent: Change the product on an active parking session
+    question: Can I change the parking product on a session that is already running?
+  phrasing_ops: 1
   slug: autopay-parking-api
 - baseURL: https://api.autopay.io
   baseurl_source: declared
   description: External payment registration and parking connection
   name: Autopay Payment API
+  phrasing_intents:
+  - id: postPaymentV1ConnectParking
+    intent: Register an external payment and connect it to parking
+    question: How do I record a payment made outside the system against a parking session?
+  - id: postPaymentV1ManualStop
+    intent: Request manual stopping of parking
+    question: How do I stop a parking session manually?
+  phrasing_ops: 2
   slug: autopay-payment-api
 - baseURL: https://api.autopay.io
   baseurl_source: declared
   description: Tenant permit allocations and end-user permit lifecycle
   name: Autopay Permit API
+  phrasing_intents:
+  - id: getPermitV3TenantPermitAllocations
+    intent: List a tenant's permit allocations
+    question: How many parking permits does my tenant have available?
+  - id: getPermitV3TenantIssuedPermits
+    intent: List permits issued to end users
+    question: Which permits has my tenant issued to end users?
+  - id: postPermitV3EndUserPermit
+    intent: Issue a permit to an end user
+    question: How do I issue a parking permit to an end user?
+  - id: putPermitV3EndUserPermitByPermitId
+    intent: Change a permit's validity dates
+    question: Can I extend the validity of an existing permit?
+  - id: deletePermitV3EndUserPermitByPermitId
+    intent: Revoke a permit
+    question: How do I revoke a permit that was issued by mistake?
+  phrasing_ops: 5
   slug: autopay-permit-api
 - baseURL: https://api.autopay.io
   baseurl_source: declared
   description: Parking statistics export
   name: Autopay Statistics API
+  phrasing_intents:
+  - id: getStatisticsV1Parking
+    intent: Export parking statistics
+    question: How many parking sessions happened in a zone over a date range?
+  phrasing_ops: 1
   slug: autopay-statistics-api
 - baseURL: https://api.autopay.io
   baseurl_source: declared
   description: Zone availability and detailed parking session status
   name: Autopay Status API
+  phrasing_intents:
+  - id: getStatusV1ZoneByZoneCode
+    intent: Get available spaces and active sessions in a zone
+    question: How many spaces are free in a parking zone right now?
+  - id: getStatusV1ZoneDetailsByZoneCode
+    intent: List detailed parking sessions in a zone
+    question: Which vehicles are currently parked in a zone and how long have they been there?
+  phrasing_ops: 2
   slug: autopay-status-api
 - baseURL: https://api.autopay.io
   baseurl_source: declared
   description: Vehicle permit and session lookups
   name: Autopay Vehicle API
+  phrasing_intents:
+  - id: getVehicleV1Permit
+    intent: Look up a vehicle's permit and session in a zone
+    question: Does a car have an active permit and session in a zone?
+  phrasing_ops: 1
   slug: autopay-vehicle-api
 artifact_total: 58
 asyncapis:
@@ -168,7 +290,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/autopay/capabilities/autopay-capability-edges.yml
-  title: ''
+  title: Autopay Business Capability Map
   type: CapabilityMap
   url: capabilities/autopay-capability-edges.yml
 - group: agent
@@ -341,6 +463,26 @@ common:
   title: ''
   type: FinOps
   url: finops/autopay-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/autopay/terms/autopay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/autopay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/autopay/privacy/autopay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/autopay-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/autopay/deprecation/autopay-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/autopay-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/autopay/compliance/autopay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/autopay-compliance.yml
 created: '2025-02-08'
 description: Autopay is a Norwegian parking payment and management platform that provides APIs for parking operators, landlords, fleet managers, and third-party integrators. The platform enables automated parking permit management, payment processing, fleet tracking, and parking statistics with 13+ distinct API endpoints. All integrators must accept the Autopay API Usage Agreement before accessing the APIs.
 features:
@@ -375,18 +517,18 @@ modified: '2026-09-06'
 name: Autopay
 nav: Providers
 network: true
-overview: 'Autopay publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Booking API, Customer Club API, and 16 more. Tagged areas include Parking, Parking Payments, Fleet Management, Permits, and Parking Operators.
+overview: 'Autopay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Accounting API, Booking API, Customer Club API, and 16 more. Tagged areas include Parking, Parking Payments, Fleet Management, Permits, and Parking Operators.
 
 
   The Autopay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Autopay''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
+  Autopay''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 35 more developer resources.'
 plans:
 - name: Autopay Plans Pricing
   plan_count: 0
   slug: autopay-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Autopay Rate Limits
@@ -410,23 +552,40 @@ scopes:
   slug: autopay-scopes
   summary_line: 3 scopes · clientCredentials
 score:
-  band: developing
-  composite: 53.1
+  band: strong
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.14
+      facet: regulatory
+      mean: 19.5
+      score: 47.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.69
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 53.5
-    developer_ergonomics: 58.9
-    discoverability: 73.2
-    operational_transparency: 47.4
+    contract_quality: 55.3
+    developer_ergonomics: 57.6
+    discoverability: 83.9
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -435,7 +594,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 52.2
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -448,12 +607,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 46.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -467,7 +630,7 @@ security:
 - kind: domain-security
   name: Autopay Domain Security
   slug: autopay-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Autopay Vulnerability Disclosure
   slug: autopay-vulnerability-disclosure
@@ -480,14 +643,19 @@ skill_count: 5
 skills:
 - name: autopay-authenticate
   slug: autopay-authenticate
+  url: https://artifacts.apis.io/autopay/skills/autopay-authenticate.md
 - name: autopay-book-a-parking-permit
   slug: autopay-book-a-parking-permit
+  url: https://artifacts.apis.io/autopay/skills/autopay-book-a-parking-permit.md
 - name: autopay-consume-parking-webhooks
   slug: autopay-consume-parking-webhooks
+  url: https://artifacts.apis.io/autopay/skills/autopay-consume-parking-webhooks.md
 - name: autopay-export-invoices-and-statistics
   slug: autopay-export-invoices-and-statistics
+  url: https://artifacts.apis.io/autopay/skills/autopay-export-invoices-and-statistics.md
 - name: autopay-take-payment-responsibility
   slug: autopay-take-payment-responsibility
+  url: https://artifacts.apis.io/autopay/skills/autopay-take-payment-responsibility.md
 slug: autopay
 tags:
 - Parking

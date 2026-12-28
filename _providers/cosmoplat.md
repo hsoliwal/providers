@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: mqtt://iot-mqtt.cosmoplat.com:11883
@@ -161,6 +173,10 @@ common:
   title: ''
   type: Products
   url: https://www.cosmoplat.com/product
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.cosmoplat.com/solution
 - group: design
   href: https://artifacts.apis.io/cosmoplat/asyncapi/cosmoplat-event-surface.yml
   title: ''
@@ -240,13 +256,13 @@ modified: '2026-08-11'
 name: Cosmoplat
 nav: Providers
 network: true
-overview: 'Cosmoplat publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including IoT Telemetry (MQTT), Alarm Records API, Alarm Rules API, and 7 more. Tagged areas include Company, Industrial Internet, Industrial IoT, IoT, and Manufacturing.
+overview: 'Cosmoplat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including IoT Telemetry (MQTT), Alarm Records API, Alarm Rules API, and 7 more. Tagged areas include Company, Industrial Internet, Industrial IoT, IoT, and Manufacturing.
 
 
   The Cosmoplat catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Cosmoplat''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, product news, authentication, and 21 more developer resources.'
+  Cosmoplat''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, product news, authentication, and 22 more developer resources.'
 plans:
 - name: Cosmoplat Plans Pricing
   plan_count: 0
@@ -271,22 +287,39 @@ rules:
   slug: cosmoplat-rules
 score:
   band: thin
-  composite: 32.7
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.01
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 22.6
-    developer_ergonomics: 53.0
-    discoverability: 67.0
-    operational_transparency: 10.5
+    contract_quality: 26.6
+    developer_ergonomics: 27.3
+    discoverability: 67.9
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -294,7 +327,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 30.6
+  previous_composite: 28.0
   provenance:
     conformance: derived
     contracts:
@@ -309,9 +342,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -330,10 +363,13 @@ skill_count: 3
 skills:
 - name: Dispatch a command to a COSMOPlat device
   slug: cosmoplat-dispatch-device-command
+  url: https://artifacts.apis.io/cosmoplat/skills/cosmoplat-dispatch-device-command.md
 - name: Monitor COSMOPlat device telemetry and work the alarm queue
   slug: cosmoplat-monitor-telemetry-and-alarms
+  url: https://artifacts.apis.io/cosmoplat/skills/cosmoplat-monitor-telemetry-and-alarms.md
 - name: Onboard a COSMOPlat product and its first device
   slug: cosmoplat-onboard-product-and-device
+  url: https://artifacts.apis.io/cosmoplat/skills/cosmoplat-onboard-product-and-device.md
 slug: cosmoplat
 tags:
 - Company

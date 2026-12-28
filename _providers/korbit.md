@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -71,11 +83,13 @@ apis:
   slug: korbit-deposit-withdrawal-krw-api
 - baseURL: https://api.korbit.co.kr
   baseurl_source: declared
+  conformant_ops: 4
   description: The Other API from Korbit — 8 operation(s) for other.
   name: Korbit Other API
   slug: korbit-other-api
 - baseURL: https://api.korbit.co.kr
   baseurl_source: declared
+  conformant_ops: 2
   description: The Quotation API from Korbit — 6 operation(s) for quotation.
   name: Korbit Quotation API
   slug: korbit-quotation-api
@@ -119,7 +133,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/korbit/capabilities/korbit-capability-edges.yml
-  title: ''
+  title: Korbit Business Capability Map
   type: CapabilityMap
   url: capabilities/korbit-capability-edges.yml
 - group: auth
@@ -276,14 +290,14 @@ modified: '2026-07-19'
 name: Korbit
 nav: Providers
 network: true
-overview: 'Korbit publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Open API v2 WebSocket, Asset API, Deposit (Crypto) API, and 5 more. Tagged areas include Company, Cryptocurrency, Cryptocurrency Exchange, Digital Assets, and Trading.
+overview: 'Korbit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Open API v2 WebSocket, Asset API, Deposit (Crypto) API, and 5 more. Tagged areas include Company, Cryptocurrency, Cryptocurrency Exchange, Digital Assets, and Trading.
 
 
   The Korbit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Korbit''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, CLI, and 24 more developer resources.'
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Korbit Rate Limits
@@ -303,9 +317,26 @@ rules:
   slug: korbit-rules
 score:
   band: thin
-  composite: 38.4
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.32
+      facet: regulatory
+      mean: 20.6
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.01
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -315,10 +346,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 60.6
-    developer_ergonomics: 49.4
+    contract_quality: 65.2
+    developer_ergonomics: 50.6
     discoverability: 71.7
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -326,7 +357,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 38.4
+  previous_composite: 39.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -342,9 +373,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -363,14 +394,19 @@ skill_count: 5
 skills:
 - name: Fund a Korbit account and withdraw
   slug: korbit-fund-and-withdraw
+  url: https://artifacts.apis.io/korbit/skills/korbit-fund-and-withdraw.md
 - name: Read Korbit market data
   slug: korbit-market-data
+  url: https://artifacts.apis.io/korbit/skills/korbit-market-data.md
 - name: Monitor Korbit orders, fills and balances
   slug: korbit-monitor-orders-and-fills
+  url: https://artifacts.apis.io/korbit/skills/korbit-monitor-orders-and-fills.md
 - name: Place a Korbit order safely
   slug: korbit-place-order-safely
+  url: https://artifacts.apis.io/korbit/skills/korbit-place-order-safely.md
 - name: Stream Korbit market and account state over WebSocket
   slug: korbit-stream-account-state
+  url: https://artifacts.apis.io/korbit/skills/korbit-stream-account-state.md
 slug: korbit
 tags:
 - Company

@@ -15,34 +15,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Metalend Agentic Access
+  name: MetaLend Agentic Access
   operation_count: 17
   slug: metalend-agentic-access
   summary_line: 17 operations · 5 acting
@@ -52,51 +64,122 @@ apis:
   baseurl_source: declared
   description: Machine-readable flow guide for AI agents — signing formats, wizard flows, and integration gotchas
   name: MetaLend AI Agent Guide API
+  phrasing_intents:
+  - id: getSkillMd
+    intent: Read the AI agent flow guide
+    question: What authentication flow and signing formats does MetaLend expect for AI agents?
+  phrasing_ops: 1
   slug: metalend-ai-agent-guide-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Get challenge / verify challenge authentication
   name: MetaLend Auth API
+  phrasing_intents:
+  - id: createAuthChallenge
+    intent: Issue a wallet challenge for SIWE signing
+    question: How does a user sign in to MetaLend by signing a SIWE challenge?
+  - id: verifyAuthChallenge
+    intent: Verify a signed wallet challenge and issue a JWT
+    question: How do I turn a signed SIWE challenge into a JWT?
+  phrasing_ops: 2
   slug: metalend-auth-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Balance queries across pools and protocols
   name: MetaLend Balances API
+  phrasing_intents:
+  - id: getRebalancerBalances
+    intent: Get rebalancer balances across protocols
+    question: How much does my MetaLend rebalancer wallet hold across all protocols?
+  - id: getBridgeBalances
+    intent: Get bridge balances for a wallet
+    question: What balances are sitting in the bridge for my wallet?
+  phrasing_ops: 2
   slug: metalend-balances-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Deposit operations for rebalancing
   name: MetaLend Deposits API
+  phrasing_intents:
+  - id: createDeposit
+    intent: Deposit funds into a DeFi protocol
+    question: How do I move my funds into the best DeFi protocol on a given chain?
+  - id: getDepositStatus
+    intent: Check a deposit's status
+    question: Has my deposit been processed yet?
+  phrasing_ops: 2
   slug: metalend-deposits-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Protocol and pool information
   name: MetaLend Pools API
+  phrasing_intents:
+  - id: getPools
+    intent: List DeFi rebalancing pools and yields
+    question: Which DeFi protocols and tokens does MetaLend support for rebalancing?
+  phrasing_ops: 1
   slug: metalend-pools-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Reward aggregation and claim data
   name: MetaLend Rewards API
+  phrasing_intents:
+  - id: getRewards
+    intent: Get cross-protocol rewards for a wallet
+    question: How much rebalancing reward is owed to my wallet?
+  phrasing_ops: 1
   slug: metalend-rewards-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: The Services API from MetaLend — 1 operation(s) for services.
   name: MetaLend Services API
+  phrasing_intents:
+  - id: getV1Services
+    intent: List MetaLend API services
+    question: Which MetaLend API services are available and where are their docs?
+  phrasing_ops: 1
   slug: metalend-services-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Transaction cost queries
   name: MetaLend Transaction Costs API
+  phrasing_intents:
+  - id: getTransactionCosts
+    intent: Get gas and deposit costs per chain
+    question: What is the gas fee and minimum deposit for a token on each chain?
+  phrasing_ops: 1
   slug: metalend-transaction-costs-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: User rebalancer configuration management
   name: MetaLend User Configuration API
+  phrasing_intents:
+  - id: updateConfig
+    intent: Configure rebalancing for a token
+    question: How do I set up rebalancing for a token across Aave, Morpho and Euler?
+  - id: getConfig
+    intent: Get rebalancing config for a wallet
+    question: What rebalancing configuration is set for my wallet?
+  - id: getDefaultConfig
+    intent: Get default pool config for a token
+    question: What pools does the rebalancer default to for a token?
+  phrasing_ops: 3
   slug: metalend-user-configuration-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Withdrawal operations from pools
   name: MetaLend Withdrawals API
+  phrasing_intents:
+  - id: createWithdrawal
+    intent: Withdraw rebalancer-held funds to my wallet
+    question: How do I pull tokens back from my rebalancer contract to my wallet?
+  - id: getV1WithdrawalsByTrackingId
+    intent: Check a withdrawal's status
+    question: Has my rebalancer withdrawal gone through yet?
+  - id: getWithdrawalVersion
+    intent: Get the rebalancing withdrawal contract version
+    question: Which version of the rebalancer contract do I need to sign withdrawals against?
+  phrasing_ops: 3
   slug: metalend-withdrawals-api
 artifact_total: 24
 collections:
@@ -252,6 +335,11 @@ common:
   title: ''
   type: Website
   url: https://metalend.tech/
+- group: other
+  href: https://artifacts.apis.io/metalend/compliance/metalend-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/metalend-compliance.yml
 created: '2026-07-17'
 description: 'MetaLend is a DeFi "earn and spend" platform that aggregates lending pools across protocols (Aave, Morpho, Euler) and chains (Base, Ethereum, Polygon, Arbitrum, Linea) behind a single cross-chain Rebalancing API. It continuously repositions user-approved, self-custodied capital into the best-yielding pools while keeping funds instantly spendable via a debit card. The API is notably agent-native: it serves an AI agent flow guide at GET /SKILL.md, ships SIWE challenge/verify JWT auth with EIP-191/EIP-712/EIP-3009 wallet signing, and gates its services directory behind an x402 (HTTP 402) micropayment in USDC on Base. Smart contracts are audited by Sherlock. Backed by Pantera Capital.'
 image: https://d26nkljutfj8pz.cloudfront.net/images/metalend-share.png
@@ -260,13 +348,13 @@ modified: '2026-07-20'
 name: MetaLend
 nav: Providers
 network: true
-overview: 'MetaLend publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Agent Guide API, Auth API, Balances API, and 7 more. Tagged areas include Company, Cryptocurrency, DeFi, Lending, and Yield.
+overview: 'MetaLend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including AI Agent Guide API, Auth API, Balances API, and 7 more. Tagged areas include Company, Cryptocurrency, DeFi, Lending, and Yield.
 
 
   The MetaLend catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MetaLend''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, support, and 20 more developer resources.'
+  MetaLend''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, support, and 21 more developer resources.'
 random_paper: 2
 rules:
 - authorship: generated
@@ -283,23 +371,40 @@ rules:
   slug: metalend-rules
 score:
   band: developing
-  composite: 51.9
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.43
+      facet: regulatory
+      mean: 19.5
+      score: 22.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.36
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 59.5
-    developer_ergonomics: 71.4
+    contract_quality: 65.0
+    developer_ergonomics: 41.9
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 50.4
+    operational_transparency: 4.8
+  previous_composite: 43.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -315,9 +420,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -325,11 +430,11 @@ score:
 screenshot: https://apis.io/screenshots/metalend/metalend-2026-08-07T172645.png
 security:
 - kind: authentication
-  name: Metalend Authentication
+  name: MetaLend Authentication
   slug: metalend-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Metalend Domain Security
+  name: MetaLend Domain Security
   slug: metalend-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: metalend

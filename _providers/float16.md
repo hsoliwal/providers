@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - baseURL: https://proxy-instance.float16.cloud
@@ -167,6 +179,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.vultureprime.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/float16/terms/float16-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/float16-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/float16/compliance/float16-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/float16-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/float16/eligibility/float16-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/float16-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/float16/ai-preferences/float16-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/float16-ai-preferences.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -211,12 +243,12 @@ overview: 'Float16 is listed with 5 APIs on the [APIs.io](https://apis.io/) netw
   The Float16 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Float16''s developer surface includes API reference, getting-started guide, documentation, engineering blog, and 18 more developer resources.'
+  Float16''s developer surface includes API reference, getting-started guide, documentation, engineering blog, and 22 more developer resources.'
 plans:
 - name: Float16 Plans Pricing
   plan_count: 4
   slug: float16-plans-pricing
-random_paper: 13
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -232,23 +264,40 @@ rules:
   slug: float16-rules
 score:
   band: thin
-  composite: 29.5
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 15.1
+      score: 19.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.54
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 23.7
-    developer_ergonomics: 15.5
+    contract_quality: 27.0
+    developer_ergonomics: 30.2
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 37.4
+    operational_transparency: 14.3
+  previous_composite: 36.5
   provenance:
     conformance: derived
     contracts:
@@ -262,10 +311,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -14,37 +14,49 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
   name: Coursera Agentic Access
-  operation_count: 4
+  operation_count: 5
   slug: coursera-agentic-access
-  summary_line: 4 operations
+  summary_line: 5 operations
 api_count: 1
 apis:
 - description: Public REST API for browsing Coursera's catalog of courses, specializations, instructors, partners, and categories. Verified live at api.coursera.org/api/courses.v1 with 21,000+ courses.
@@ -55,10 +67,16 @@ apis:
   slug: affiliate-api
 - baseURL: https://api.coursera.org
   baseurl_source: declared
+  conformant_ops: 0
   description: Public catalog browsing
   name: Coursera Catalog API
   slug: coursera-catalog-api
-artifact_total: 11
+- baseURL: https://www.coursera.org
+  baseurl_source: declared
+  description: The search-v1-controller API from Coursera — 1 operation(s) for search-v1-controller.
+  name: Coursera Search V1 Controller API
+  slug: coursera-search-v1-controller-api
+artifact_total: 12
 collections:
 - collection_type: open
   name: Coursera Catalog API
@@ -69,7 +87,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/coursera/capabilities/coursera-capability-edges.yml
-  title: ''
+  title: Coursera Business Capability Map
   type: CapabilityMap
   url: capabilities/coursera-capability-edges.yml
 - group: agent
@@ -113,10 +131,18 @@ common:
   title: ''
   type: FinOps
   url: finops/coursera-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.coursera.org/partners
 - group: company
   title: ''
   type: Blog
   url: https://blog.coursera.org/feed/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coursera/skills
 created: '2026-05-08'
 description: Coursera is a global online learning platform offering courses, specializations, professional certificates, and degrees. The Catalog API provides public, read-only access to courses, instructors, partners, and categories; the Affiliate API supports partner programs.
 finops:
@@ -133,18 +159,18 @@ modified: '2026-05-08'
 name: Coursera
 nav: Providers
 network: true
-overview: 'Coursera publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, and 2 more. Tagged areas include EdTech, E-Learning, Catalog, and MOOC.
+overview: 'Coursera publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Catalog API, Search V1 Controller API, and 2 more. Tagged areas include EdTech, E-Learning, Catalog, and MOOC.
 
 
   The Coursera catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Coursera''s developer surface includes engineering blog and 10 more developer resources.'
+  Coursera''s developer surface includes engineering blog and 12 more developer resources.'
 plans:
 - name: Coursera Plans Pricing
   plan_count: 2
   slug: coursera-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: Coursera Rate Limits
@@ -164,7 +190,18 @@ rules:
   slug: coursera-rules
 score:
   band: emerging
-  composite: 16.7
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.43
+      facet: regulatory
+      mean: 18.4
+      score: 2.2
+      weight: 0.15
+    base: 25.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.74
   coverage:
     artifact_dirs: 16
     catalog_earned: 35.5
@@ -172,30 +209,36 @@ score:
     catalog_gap: 79.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 30.8
-    developer_ergonomics: 11.9
-    discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 16.5
+    contract_quality: 49.3
+    developer_ergonomics: 17.9
+    discoverability: 55.4
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 22.7
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 25.0
-      total: 4
+      marker_coverage: 50.0
+      total: 2
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

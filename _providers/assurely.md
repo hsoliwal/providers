@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -45,19 +57,24 @@ common:
   title: ''
   type: DomainSecurity
   url: security/assurely-domain-security.yml
+- group: auth
+  href: https://artifacts.apis.io/assurely/security/assurely-domain-security.yml
+  title: Assurely domain security posture (probed)
+  type: DomainSecurity
+  url: security/assurely-domain-security.yml
 - group: design
   href: https://artifacts.apis.io/assurely/lifecycle/assurely-lifecycle.yml
-  title: ''
+  title: Assurely lifecycle and public-estate status
   type: Lifecycle
   url: lifecycle/assurely-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/assurely/conformance/assurely-conformance.yml
-  title: ''
+  title: Assurely standards conformance (cross-cutting + US P&C insurance)
   type: Conformance
   url: conformance/assurely-conformance.yml
 - group: agent
   href: https://artifacts.apis.io/assurely/llms/assurely-llms.txt
-  title: ''
+  title: Assurely llms.txt
   type: LLMsTxt
   url: llms/assurely-llms.txt
 - group: company
@@ -78,12 +95,23 @@ name: Assurely
 nav: Providers
 network: true
 overview: Assurely is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United States, Insurtech, Embedded Insurance, and Managing General Agent.
-random_paper: 0
+random_paper: 8
 score:
   band: minimal
-  composite: 4.5
+  composite: 3.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.71
+      facet: regulatory
+      mean: 16.6
+      score: 5.2
+      weight: 0.15
+    base: 5.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.83
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -104,7 +132,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 4.5
+  previous_composite: 3.8
   provenance:
     conformance: derived
   regulatory:
@@ -112,19 +140,20 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 9.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/assurely/assurely-2026-12-08T193055.png
 security:
 - kind: domain-security
   name: Assurely Domain Security
   slug: assurely-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3
 slug: assurely
 tags:
 - Insurance

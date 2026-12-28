@@ -6,44 +6,22 @@ access_model:
   pricing: unknown
   public: false
   source:
-  - '{''url'': ''https://graft.com'', ''status'': 301, ''note'': ''declared website redirects to https://introvert.com/?domain=graft.com — a different registrable domain (graft.com -> introvert.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
+  - security
   trial: false
   try_now: false
-agent_readiness:
-  band: human-only
-  dimensions:
-    agent_card: false
-    agent_skills: false
-    agentic_access: false
-    agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
-    idempotency: false
-    mcp_server: false
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
-    well_known_catalog: false
-  schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
-- group: company
+- group: other
+  href: https://artifacts.apis.io/graft/hosts/graft-hosts.yml
   title: ''
-  type: Website
-  url: https://graft.com
+  type: X-Hosts
+  url: hosts/graft-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/graft/security/graft-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/graft-domain-security.yml
 - group: other
   title: ''
   type: Acquisition
@@ -52,6 +30,14 @@ common:
   title: ''
   type: Crunchbase
   url: https://www.crunchbase.com/organization/graft-13a7
+coverage:
+  checked: '2026-12-20'
+  detail: 'Marked dead 2026-12-20: graft.com is a parked domain for sale; Graft was acquired by You.com.'
+  evidence:
+  - status: redirects to a domain-sale page
+    url: https://graft.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Graft was a San Francisco-based AI platform company founded in 2021 by Adam Oliner (former Head of Machine Learning at Slack and Splunk) and Eric Schkufza. Its "Intelligence Layer" operationalized foundation models — LLMs and multimodal models over text, images, audio, video and graphs — connecting internal documents, databases and knowledge bases so organizations could build production-grade generative, predictive and structured-analytics solutions without deep machine-learning expertise or infrastructure. Graft raised a $4.5M pre-seed led by GV (2022) and a $10M seed led by Radical Ventures (2023). In October 2025 the Graft team and technology were acquired by You.com, with Adam Oliner joining as Field CTO; the graft.com domain is no longer operated by the company and no public API, developer portal, or documentation surface remains.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/graft.png
@@ -61,53 +47,13 @@ name: Graft
 nav: Providers
 network: true
 overview: Graft is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Foundation Models, and LLM.
-random_paper: 4
-score:
-  band: minimal
-  composite: 2.1
-  coverage:
-    artifact_dirs: 2
-    catalog_earned: 27.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
-  facets:
-    access_clarity: 0.0
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 48.2
-    operational_transparency: 0.0
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - united-states
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-    regions:
-    - north-america
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
-  previous_composite: 2.1
-  regulatory:
-    applies: true
-    matched_via: residual_tags
-    regime: AI & Biometrics
-    regime_id: ai_biometrics
-    score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+random_paper: 12
 screenshot: https://apis.io/screenshots/graft/graft-2026-07-25T220206.png
+security:
+- kind: domain-security
+  name: Graft Domain Security
+  slug: graft-domain-security
+  summary_line: TLSv1.3 · DMARC
 slug: graft
 tags:
 - Company
@@ -118,5 +64,4 @@ tags:
 - Multi-Modal
 - Enterprise AI
 - Acquired
-website: https://graft.com
 ---

@@ -1,12 +1,11 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
+  confidence: low
+  label: Unknown
   onboarding: unknown
-  pricing: paid
+  pricing: unknown
   public: false
   source:
-  - finops
   - authentication
   - security
   trial: false
@@ -15,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 107
   human_in_the_loop: 7
@@ -206,7 +217,7 @@ apis:
   description: A Zone represents a [Domain Name System (DNS) zone](https://wikipedia.org/wiki/DNS_zone) managed by Hetzner authoritative nameservers. Please see [Hetzner Docs](https://docs.hetzner.com/dns-console/dn
   name: Hetzner Zones API
   slug: hetzner-zones-api
-artifact_total: 72
+artifact_total: 75
 collections:
 - collection_type: open
   name: Hetzner Cloud Actions API
@@ -305,6 +316,82 @@ collections:
   name: Hetzner Cloud API
   slug: open-hetzner
 common:
+- group: agent
+  href: https://artifacts.apis.io/hetzner/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/hetzner/conventions/hetzner-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/hetzner-conventions.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.hetzner.cloud/reference/hetzner
+- group: design
+  href: https://artifacts.apis.io/hetzner/rules/hetzner-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hetzner-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hetzner/vocabulary/hetzner-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hetzner-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/hetzner/security/hetzner-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/hetzner-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/hetzner/errors/hetzner-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hetzner-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hetzner/conformance/hetzner-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hetzner-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/hetzner/llms/hetzner-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hetzner-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/hetzner/well-known/hetzner-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hetzner-security.txt
+- group: agent
+  href: https://artifacts.apis.io/hetzner/well-known/hetzner-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/hetzner-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/hetzner/hosts/hetzner-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hetzner-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hetzner/integrations/hetzner-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hetzner-integration-edges.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.hetzner.com/de/news/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.hetzner.com/cloud/servers/getting-started/creating-a-server/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.hetzner.cloud
 - group: operate
   href: https://artifacts.apis.io/hetzner/rate-limits/hetzner-rate-limits.yml
   title: ''
@@ -322,7 +409,7 @@ common:
   url: plans/hetzner-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/hetzner/capabilities/hetzner-capability-edges.yml
-  title: ''
+  title: Hetzner Business Capability Map
   type: CapabilityMap
   url: capabilities/hetzner-capability-edges.yml
 - group: agent
@@ -393,14 +480,34 @@ common:
   title: ''
   type: Blog
   url: https://www.hetzner.com/blog/
+- group: commercial
+  href: https://artifacts.apis.io/hetzner/terms/hetzner-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hetzner-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hetzner/privacy/hetzner-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hetzner-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hetzner/eligibility/hetzner-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hetzner-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hetzner/data-license/hetzner-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hetzner-data-license.yml
 created: '2025-02-09'
-description: Hetzner Online is a German hosting provider offering cloud servers, dedicated servers, and domain services. Hetzner provides a Cloud API for programmatic management of cloud resources, as well as a DNS API for managing DNS zones and records.
+description: Hetzner Online GmbH is a leading German provider of cloud infrastructure, dedicated servers, and domain services, operating from its headquarters in Gunzenhausen, Germany. The company offers a comprehensive suite of programmable interfaces, including a Cloud API for managing virtual machines, networks, storage, and load balancers, as well as a DNS API for full control over DNS zones and records. These APIs enable developers and enterprises to automate provisioning, scaling, and configuration of resources, supporting modern DevOps workflows and self‑service cloud environments. Hetzner emphasizes data sovereignty, high performance, and cost‑effective solutions for a global customer base.
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Hetzner Finops
-  primary_unit: request
-  service_category: API
+  primary_unit: ''
+  service_category: ''
   slug: hetzner-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hetzner.png
@@ -409,18 +516,18 @@ modified: '2026-05-19'
 name: Hetzner
 nav: Providers
 network: true
-overview: 'Hetzner publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Certificate Actions API, Certificates API, and 29 more. Tagged areas include Cloud Hosting, DNS, Infrastructure, and Servers.
+overview: 'Hetzner publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Actions API, Certificate Actions API, Certificates API, and 29 more. Tagged areas include Cloud Hosting, DNS, Infrastructure, Servers, and Dedicated Servers.
 
 
   The Hetzner catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hetzner''s developer surface includes authentication, documentation, signup flow, support, pricing, engineering blog, and 14 more developer resources.'
+  Hetzner''s developer surface includes API reference, getting-started guide, authentication, documentation, signup flow, support, pricing, and 33 more developer resources.'
 plans:
 - name: Hetzner Plans Pricing
   plan_count: 0
   slug: hetzner-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Hetzner Rate Limits
@@ -440,43 +547,63 @@ rules:
   slug: hetzner-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 48.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.03
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 39.5
+    artifact_dirs: 37
+    catalog_earned: 45.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.5
+    catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
-    contract_governance: 13.6
-    contract_quality: 53.6
-    developer_ergonomics: 22.6
-    discoverability: 57.1
-    operational_transparency: 36.8
+    access_clarity: 48.9
+    contract_governance: 22.0
+    contract_quality: 58.4
+    developer_ergonomics: 40.1
+    discoverability: 85.7
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 39.7
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 31
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -495,11 +622,29 @@ security:
   name: Hetzner Vulnerability Disclosure
   slug: hetzner-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: hetzner-create-and-retrieve-network
+  slug: hetzner-create-and-retrieve-network
+  url: https://artifacts.apis.io/hetzner/skills/hetzner-create-and-retrieve-network.md
+- name: hetzner-create-configure-load-balancer
+  slug: hetzner-create-configure-load-balancer
+  url: https://artifacts.apis.io/hetzner/skills/hetzner-create-configure-load-balancer.md
+- name: hetzner-manage-server-lifecycle
+  slug: hetzner-manage-server-lifecycle
+  url: https://artifacts.apis.io/hetzner/skills/hetzner-manage-server-lifecycle.md
 slug: hetzner
 tags:
 - Cloud Hosting
 - DNS
 - Infrastructure
 - Servers
+- Dedicated Servers
+- Managed Services
+- Web Hosting
+- Storage
+- Domain Registration
+- AI Inference API
+- Custom Solutions - Cloud Hosting - DNS - Infrastructure - Servers
 website: https://www.hetzner.com/
 ---

@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -154,7 +166,7 @@ common:
   url: rate-limits/julep-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/julep/capabilities/julep-capability-edges.yml
-  title: ''
+  title: Julep Business Capability Map
   type: CapabilityMap
   url: capabilities/julep-capability-edges.yml
 - group: company
@@ -180,7 +192,7 @@ common:
   type: ContributionGuide
   url: https://github.com/julep-ai/julep/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/julep-ai/julep/blob/main/LICENSE
 - group: auth
@@ -247,6 +259,10 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/julep-ai/mem-plugins
 created: '2026-07-17'
 description: Julep is an open-source platform for building stateful AI agents that remember past interactions and execute long-running, multi-step tasks. Its cloud API and self-hostable server expose agents, sessions, tasks, executions, documents (RAG), tools, users, projects, secrets, and files, along with a task-workflow engine that supports decisions, loops, parallel branches, and integrations to external tools and APIs. Official Python and TypeScript SDKs and a command-line interface wrap the REST API; authentication is via API key. Julep is Apache-2.0 licensed and backed by Version One Ventures.
 image: https://avatars.githubusercontent.com/u/112750682?v=4
@@ -255,14 +271,14 @@ modified: '2026-07-19'
 name: Julep
 nav: Providers
 network: true
-overview: 'Julep publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Docs API, Embed API, and 9 more. Tagged areas include Company, AI Agents, LLM, Agents, and Workflows.
+overview: 'Julep publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Agents API, Docs API, Embed API, and 9 more. Tagged areas include Company, AI Agents, LLM, Agents, and Workflows.
 
 
   The Julep catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Julep''s developer surface includes documentation, API reference, getting-started guide, CLI, changelog, and 17 more developer resources.'
-random_paper: 16
+  Julep''s developer surface includes documentation, API reference, getting-started guide, CLI, changelog, and 18 more developer resources.'
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Julep Rate Limits
@@ -282,9 +298,31 @@ rules:
   slug: julep-rules
 score:
   band: thin
-  composite: 38.5
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: base
+      contribution: -1.47
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 39.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.18
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -294,14 +332,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 52.5
-    developer_ergonomics: 66.1
+    contract_quality: 57.2
+    developer_ergonomics: 66.9
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 38.5
+  previous_composite: 39.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -317,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -338,10 +376,13 @@ skill_count: 3
 skills:
 - name: Chat with a Julep agent
   slug: julep-chat-with-an-agent
+  url: https://artifacts.apis.io/julep/skills/julep-chat-with-an-agent.md
 - name: Create and run a Julep task
   slug: julep-create-and-run-task
+  url: https://artifacts.apis.io/julep/skills/julep-create-and-run-task.md
 - name: Ground a Julep agent with documents (RAG)
   slug: julep-rag-search-docs
+  url: https://artifacts.apis.io/julep/skills/julep-rag-search-docs.md
 slug: julep
 tags:
 - Company

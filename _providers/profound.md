@@ -15,30 +15,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.2
-  scored_at: '2026-11-06'
+  score: 55.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 0
@@ -364,7 +376,7 @@ artifact_total: 29
 common:
 - group: other
   href: https://artifacts.apis.io/profound/capabilities/profound-capability-edges.yml
-  title: ''
+  title: Profound Business Capability Map
   type: CapabilityMap
   url: capabilities/profound-capability-edges.yml
 - group: agent
@@ -428,6 +440,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.tryprofound.com/legal/privacy-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.tryprofound.com/integrations
 - group: docs
   href: https://artifacts.apis.io/profound/openapi/_original/profound-external-api-openapi.json
   title: ''
@@ -568,6 +584,21 @@ common:
   title: ''
   type: Contact
   url: mailto:team@tryprofound.com
+- group: other
+  href: https://artifacts.apis.io/profound/privacy/profound-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/profound-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/profound/deprecation/profound-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/profound-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/profound/compliance/profound-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/profound-compliance.yml
 created: '2026-07-17'
 description: Profound is a marketing platform for the AI era and a leading platform for Answer Engine Optimization (AEO). Operated by Cooper Square Technologies Inc. (dba Profound) in New York, it helps brands measure and improve how they are represented across AI answer engines and assistants — ChatGPT, Perplexity, Claude, Gemini, Google AI Overviews and AI Mode, Copilot, and Grok — through answer-engine insights, agent analytics, prompt volumes, shopping visibility, and content optimization. Profound publishes a 125-operation OpenAPI 3.1 for its External API at api.tryprofound.com, runs a separate Agent Analytics Ingestion API, ships official Python and TypeScript SDKs, and operates a hosted remote MCP server at mcp.tryprofound.com with OAuth 2.1 and a conformant A2A agent card. API access is included on the Enterprise plan on request. Profound is SOC 2 and HIPAA aligned and publishes a responsible-disclosure policy. Backed by Kleiner Perkins.
 finops:
@@ -588,13 +619,13 @@ modified: '2026-09-16'
 name: Profound
 nav: Providers
 network: true
-overview: 'Profound publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Beta API, Bot Traffic Reports API, and 13 more. Tagged areas include Company, Artificial Intelligence, Answer Engine Optimization, AI Search, and Generative Engine Optimization.
+overview: 'Profound publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Agents API, Beta API, Bot Traffic Reports API, and 13 more. Tagged areas include Company, Artificial Intelligence, Answer Engine Optimization, AI Search, and Generative Engine Optimization.
 
 
   The Profound catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Profound''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
+  Profound''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
 plans:
 - name: Profound Plans Pricing
   plan_count: 3
@@ -602,7 +633,7 @@ plans:
 - name: Profound Price Estimates
   plan_count: 0
   slug: profound-price-estimates
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 1
   name: Profound Rate Limits
@@ -627,23 +658,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode/refreshToken
 score:
   band: exemplar
-  composite: 71.3
+  composite: 70.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.78
+      facet: regulatory
+      mean: 15.1
+      score: 40.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 63.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.45
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 54.7
-    developer_ergonomics: 81.0
+    contract_quality: 62.4
+    developer_ergonomics: 74.4
     discoverability: 75.0
-    operational_transparency: 65.8
-  previous_composite: 70.0
+    operational_transparency: 71.4
+  previous_composite: 70.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -659,9 +707,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -688,6 +736,7 @@ skill_count: 1
 skills:
 - name: Profound
   slug: profound-profound-skill
+  url: https://artifacts.apis.io/profound/skills/profound-profound-skill.md
 slug: profound
 tags:
 - Company

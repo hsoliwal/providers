@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -100,7 +112,7 @@ common:
   url: finops/falco-finops.yml
 - group: other
   href: https://artifacts.apis.io/falco/capabilities/falco-capability-edges.yml
-  title: ''
+  title: Falco Business Capability Map
   type: CapabilityMap
   url: capabilities/falco-capability-edges.yml
 - group: operate
@@ -120,7 +132,7 @@ common:
   type: ContributionGuide
   url: https://github.com/falcosecurity/.github/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/falcosecurity/plugin-sdk-go/blob/main/LICENSE
 - group: agent
@@ -174,6 +186,25 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/falco-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/falco/terms/falco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/falco-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/falco/deprecation/falco-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/falco-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/falco/data-license/falco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/falco-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/falcosecurity/prempti
 created: '2025-01-01'
 description: Falco is a cloud-native runtime security tool that detects unexpected application behavior and alerts on threats at runtime using eBPF. It is a CNCF graduated project that continuously monitors Linux kernel syscalls and compares them against configurable security rules to detect intrusions, privilege escalation, and other suspicious behaviors.
 finops:
@@ -202,18 +233,18 @@ modified: '2026-05-19'
 name: Falco
 nav: Providers
 network: true
-overview: 'Falco publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Rules API, Version API, and 2 more. Tagged areas include Cloud-Native, eBPF, Runtime Security, Security, and Threat Detection.
+overview: 'Falco publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Health API, Rules API, Version API, and 2 more. Tagged areas include Cloud-Native, eBPF, Runtime Security, Security, and Threat Detection.
 
 
   The Falco catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Falco''s developer surface includes documentation, engineering blog, getting-started guide, changelog, and 17 more developer resources.'
+  Falco''s developer surface includes documentation, engineering blog, getting-started guide, changelog, and 21 more developer resources.'
 plans:
 - name: Falco Plans Pricing
   plan_count: 3
   slug: falco-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 5
   name: Falco Rate Limits
@@ -232,9 +263,31 @@ rules:
   slug: falco-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    - against: base
+      contribution: 2.75
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.15
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 61.3
     catalog_earned_first_party: 0.0
     catalog_gap: 53.8
@@ -242,16 +295,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 53.4
-    developer_ergonomics: 33.3
-    discoverability: 64.3
-    operational_transparency: 34.2
+    contract_quality: 59.5
+    developer_ergonomics: 41.2
+    discoverability: 57.1
+    operational_transparency: 38.1
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 35.4
+  previous_composite: 38.1
   provenance:
     agentic_access: derived
     contracts:
@@ -264,9 +317,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

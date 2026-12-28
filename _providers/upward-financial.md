@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.upwardli.com/v2
@@ -191,7 +203,7 @@ common:
   url: https://www.upwardli.com/press
 - group: other
   href: https://artifacts.apis.io/upward-financial/capabilities/upward-financial-capability-edges.yml
-  title: ''
+  title: Upward Financial Business Capability Map
   type: CapabilityMap
   url: capabilities/upward-financial-capability-edges.yml
 - group: company
@@ -319,6 +331,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/upward-financial-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/upward-financial/terms/upward-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upward-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upward-financial/privacy/upward-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upward-financial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upward-financial/eligibility/upward-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upward-financial-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/upward-financial/ai-preferences/upward-financial-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/upward-financial-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/upward-financial/data-license/upward-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upward-financial-data-license.yml
 created: '2026-07-17'
 description: Upward Financial (Upwardli) is a Techstars-backed embedded-finance platform that lets banks, fintechs, and gig platforms launch credit products for their customers without building the stack themselves. Its Credit Suite API and embeddable UI components cover credit builder cards and credit lines, bill payments and bureau bill reporting, direct payouts, money movement (ACH, AFT/OCT, instant, P2P, book transfers), cashback rewards, statements, and credit insights, with OAuth 2.0 machine-to-machine auth, RFC 8693 token exchange for consumer-scoped client tokens, an HMAC-signed webhook event catalog, an isolated sandbox with reserved SSN test cases and transaction simulators, a published OpenAPI 3.1, llms.txt, and a hosted docs MCP server.
 image: https://avatars.githubusercontent.com/u/87385560?v=4
@@ -331,14 +368,14 @@ modified: '2026-10-06'
 name: Upward Financial
 nav: Providers
 network: true
-overview: 'Upward Financial publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Auth API, Bill Reporting API, and 14 more. Tagged areas include Company, Fintech, Credit, Credit Building, and Payments.
+overview: 'Upward Financial publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Accounts API, Auth API, Bill Reporting API, and 14 more. Tagged areas include Company, Fintech, Credit, Credit Building, and Payments.
 
 
   The Upward Financial catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Upward Financial''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 22 more developer resources.'
-random_paper: 5
+  Upward Financial''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 27 more developer resources.'
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -359,9 +396,26 @@ scopes:
   summary_line: 9 scopes · clientCredentials/token-exchange (urn:ietf:params:oauth:grant-type:token-exchange)
 score:
   band: developing
-  composite: 50.0
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 19.5
+      score: 26.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 47.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.6
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -369,13 +423,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 51.6
-    developer_ergonomics: 66.1
+    contract_quality: 53.4
+    developer_ergonomics: 64.5
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 50.0
+    operational_transparency: 26.2
+  previous_composite: 51.6
   provenance:
     conformance: first-party
     contracts:
@@ -390,9 +444,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -406,15 +460,18 @@ security:
 - kind: domain-security
   name: Upward Financial Domain Security
   slug: upward-financial-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Manage a credit builder card and simulate transactions in sandbox
   slug: upward-financial-manage-card-in-sandbox
+  url: https://artifacts.apis.io/upward-financial/skills/upward-financial-manage-card-in-sandbox.md
 - name: Onboard a consumer onto an Upward credit product
   slug: upward-financial-onboard-consumer
+  url: https://artifacts.apis.io/upward-financial/skills/upward-financial-onboard-consumer.md
 - name: Pay a bill and report it to the credit bureaus
   slug: upward-financial-pay-and-report-bill
+  url: https://artifacts.apis.io/upward-financial/skills/upward-financial-pay-and-report-bill.md
 slug: upward-financial
 tags:
 - Company

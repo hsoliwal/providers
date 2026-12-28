@@ -15,31 +15,65 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: false
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 4.4
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.essity.com/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.essity.com/privacy-policy
+- group: agent
+  href: https://artifacts.apis.io/essity/well-known/essity-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/essity-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/essity/hosts/essity-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/essity-hosts.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.essity.com/company/corporate-governance/management
 - group: company
   title: ''
   type: Blog
@@ -53,10 +87,6 @@ common:
   title: ''
   type: Website
   url: https://www.essity.com
-- group: company
-  title: ''
-  type: AboutUs
-  url: https://www.essity.com/this-is-essity/
 - group: other
   title: ''
   type: Brands
@@ -89,22 +119,6 @@ common:
   title: ''
   type: Innovation
   url: https://www.essity.com/innovation/
-- group: other
-  title: ''
-  type: Suppliers
-  url: https://www.essity.com/suppliers/
-- group: operate
-  title: ''
-  type: ContactUs
-  url: https://www.essity.com/contact/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.essity.com/cookies-and-privacy-policy/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.essity.com/legal-information/
 - group: company
   title: ''
   type: LinkedIn
@@ -114,125 +128,137 @@ common:
   type: GitHubOrganization
   url: https://github.com/essity
 - group: other
-  title: ''
+  title: TENA (Incontinence Care)
   type: BrandSite
   url: https://www.tena.com
 - group: other
-  title: ''
+  title: Tork (Professional Hygiene)
   type: BrandSite
   url: https://www.tork.com
 - group: other
-  title: ''
+  title: Tork Vision Cleaning (Connected Washroom Data Platform)
   type: BrandSite
   url: https://www.tork.com/visioncleaning
 - group: other
-  title: ''
+  title: Libero (Baby Care)
   type: BrandSite
   url: https://www.libero.se
 - group: other
-  title: ''
+  title: Libresse (Feminine Care)
   type: BrandSite
   url: https://www.libresse.com
 - group: other
-  title: ''
+  title: Bodyform (Feminine Care, UK)
   type: BrandSite
   url: https://www.bodyform.co.uk
 - group: other
-  title: ''
+  title: Modibodi (Period Underwear)
   type: BrandSite
   url: https://www.modibodi.com
 - group: other
-  title: ''
+  title: Knix (Period Underwear)
   type: BrandSite
   url: https://knix.com
 - group: other
-  title: ''
+  title: JOBST (Compression Hosiery)
   type: BrandSite
   url: https://www.jobst.com
 - group: other
-  title: ''
+  title: Leukoplast (Adhesive Bandages)
   type: BrandSite
   url: https://www.leukoplast.com
 - group: other
-  title: ''
+  title: Cutimed (Wound Care)
   type: BrandSite
   url: https://www.cutimed.com
 - group: other
-  title: ''
+  title: Actimove (Orthopedic Supports)
   type: BrandSite
   url: https://www.actimove.com
 - group: other
-  title: ''
+  title: Sorbact (Antimicrobial Wound Care)
   type: BrandSite
   url: https://www.sorbact.com
 - group: other
-  title: ''
+  title: Hydrofera (Advanced Wound Care)
   type: BrandSite
   url: https://www.hydrofera.com
 - group: other
-  title: ''
+  title: Delta-Cast (Orthopedic Casting)
   type: BrandSite
   url: https://www.bsnmedical.com
 - group: other
-  title: ''
+  title: Lotus (Consumer Tissue, France)
   type: BrandSite
   url: https://www.lotus.fr
 - group: other
-  title: ''
+  title: Zewa (Consumer Tissue, DACH)
   type: BrandSite
   url: https://www.zewa.net
 - group: other
-  title: ''
+  title: Tempo (Facial Tissue)
   type: BrandSite
   url: https://www.tempo-tissues.com
 - group: other
-  title: ''
+  title: Cushelle (UK Toilet Tissue)
   type: BrandSite
   url: https://www.cushelle.com
 - group: other
-  title: ''
+  title: Plenty (Paper Towels)
   type: BrandSite
   url: https://www.plentykitchenroll.co.uk
 - group: other
-  title: ''
+  title: Velvet (Premium Tissue)
   type: BrandSite
   url: https://www.velvettissue.co.uk
 - group: other
-  title: ''
+  title: Regio (Mexican Tissue)
   type: BrandSite
   url: https://www.regio.mx
 - group: other
-  title: ''
+  title: Sorbent (Australia Tissue)
   type: BrandSite
   url: https://www.sorbent.com.au
 - group: other
-  title: ''
+  title: Purex (New Zealand Tissue)
   type: BrandSite
   url: https://www.purex.co.nz
 - group: other
-  title: ''
+  title: Saba (Mexico Feminine Care)
   type: BrandSite
   url: https://www.saba.com.mx
 - group: other
-  title: ''
+  title: Nosotras (Colombia Feminine Care)
   type: BrandSite
   url: https://www.nosotrasonline.com.co
 - group: other
-  title: ''
+  title: Nana (France Feminine Care)
   type: BrandSite
   url: https://www.nana.fr
 - group: other
-  title: ''
+  title: Nuvenia (Italy Feminine Care)
   type: BrandSite
   url: https://www.nuvenia.it
 - group: other
-  title: ''
+  title: Libra (Australia Feminine Care)
   type: BrandSite
   url: https://www.libragirl.com.au
 - group: other
-  title: ''
+  title: TOM Organic (Organic Period Care)
   type: BrandSite
   url: https://www.tomorganic.com.au
+coverage:
+  checked: '2026-12-08'
+  detail: No public OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found despite probing known API hosts and the documented Modibodi API page returned 404.
+  evidence:
+  - status: 200
+    url: https://api.co.uk/openapi.json
+  - status: 503
+    url: https://api.essity.com/openapi.json
+  - status: 404
+    url: https://www.modibodi.com/api
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: 'Essity is a Swedish-headquartered global hygiene and health company operating across four business areas: Health & Medical, Personal Care, Consumer Tissue, and Professional Hygiene. The company is listed on Nasdaq Stockholm (ESSITY) and owns roughly 40 brands including TENA (incontinence care), Tork (professional hygiene), Libero (baby diapers), Libresse / Bodyform / Nana / Saba / Nuvenia / Libra (feminine care), Modibodi and Knix (period underwear), JOBST (compression hosiery), Leukoplast (adhesive bandages), Cutimed, Sorbact, Hydrofera and Actimove (wound care, sports medicine, orthopedic supports), Delta-Cast (casting), and consumer tissue brands Lotus, Zewa, Tempo, Cushelle, Plenty, Velvet, Regio, Sorbent and Purex. No public developer-facing APIs or developer portal have been identified for Essity; this repository tracks corporate, brand, sustainability, investor, and integration surfaces for ongoing API discovery. The company''s Tork brand ships a connected washroom data
   platform — Tork Vision Cleaning — which is the closest thing to a public data surface in the portfolio.'
@@ -246,12 +272,23 @@ overview: 'Essity is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Essity''s developer surface includes engineering blog, product news, and 46 more developer resources.'
-random_paper: 1
+random_paper: 33
 score:
   band: minimal
-  composite: 4.6
+  composite: 4.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.54
+      facet: regulatory
+      mean: 12.1
+      score: 1.8
+      weight: 0.15
+    base: 6.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.72
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -262,9 +299,9 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 2.6
+    developer_ergonomics: 2.3
+    discoverability: 51.8
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -273,15 +310,17 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 4.6
+  previous_composite: 4.7
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

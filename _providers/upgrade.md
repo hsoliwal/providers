@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - baseURL: https://partner.upgrade.com/api/flexpay
@@ -77,7 +89,7 @@ common:
   url: https://www.postman.com/kinlaneapi/upgrade/overview
 - group: other
   href: https://artifacts.apis.io/upgrade/capabilities/upgrade-capability-edges.yml
-  title: ''
+  title: Upgrade Business Capability Map
   type: CapabilityMap
   url: capabilities/upgrade-capability-edges.yml
 - group: other
@@ -218,6 +230,31 @@ common:
   title: ''
   type: Login
   url: https://www.upgrade.com/portal/
+- group: commercial
+  href: https://artifacts.apis.io/upgrade/terms/upgrade-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upgrade-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upgrade/privacy/upgrade-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upgrade-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upgrade/eligibility/upgrade-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upgrade-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/upgrade/ai-preferences/upgrade-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/upgrade-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/upgrade/data-license/upgrade-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upgrade-data-license.yml
 created: '2026-07-17'
 description: 'Upgrade is a San Francisco-based consumer fintech offering personal loans, the Upgrade Card, Rewards Checking, savings accounts, and Flex Pay — the buy now, pay later platform formerly known as Uplift, serving travel and retail merchants in the US and Canada. Upgrade is a financial technology company, not a bank; products are offered through bank partners. Its developer surface is the Flex Pay partner platform: OAuth 2.0-secured Marketing Offers, Checkout Orders, and Transactions REST APIs, an embeddable up.js checkout with the up-from-pricing web component, and iOS/Android SDKs, documented at docs.uplift.com.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/upgrade.png
@@ -232,8 +269,8 @@ overview: 'Upgrade is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Upgrade catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Upgrade''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 26 more developer resources.'
-random_paper: 0
+  Upgrade''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 31 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -250,8 +287,25 @@ rules:
 score:
   band: developing
   composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.27
+      facet: regulatory
+      mean: 19.5
+      score: 34.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.45
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -259,12 +313,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 13.2
-    developer_ergonomics: 72.0
+    contract_quality: 16.0
+    developer_ergonomics: 70.3
     discoverability: 78.6
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -287,13 +341,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/upgrade/upgrade-2026-08-17T082636.png
 security:
 - kind: authentication
@@ -303,7 +357,7 @@ security:
 - kind: domain-security
   name: Upgrade Domain Security
   slug: upgrade-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Upgrade Vulnerability Disclosure
   slug: upgrade-vulnerability-disclosure
@@ -316,10 +370,13 @@ skill_count: 3
 skills:
 - name: Create, confirm, and get paid for a Flex Pay order
   slug: upgrade-checkout-order-and-payout
+  url: https://artifacts.apis.io/upgrade/skills/upgrade-checkout-order-and-payout.md
 - name: Direct Settle transactions (authorize, capture, void, refund)
   slug: upgrade-direct-settle-transactions
+  url: https://artifacts.apis.io/upgrade/skills/upgrade-direct-settle-transactions.md
 - name: Show Flex Pay monthly pricing with the Marketing Offers API
   slug: upgrade-marketing-offers
+  url: https://artifacts.apis.io/upgrade/skills/upgrade-marketing-offers.md
 slug: upgrade
 tags:
 - Company

@@ -12,36 +12,49 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 47.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Llmintel Ai Agentic Access
+  name: llmintel-ai Agentic Access
   operation_count: 6
   slug: llmintel-ai-agentic-access
   summary_line: 6 operations · 1 acting
@@ -51,29 +64,70 @@ apis:
   baseurl_source: declared
   description: Side-by-side comparison of models across cost, performance, and lifecycle.
   name: llmintel-ai Compare API
+  phrasing_intents:
+  - id: compareModels
+    intent: Compare models side by side
+    question: How do I compare the lifecycle, cost and performance of several models?
+  phrasing_ops: 1
   slug: llmintel-ai-compare-api
 - baseURL: https://llmintel.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Lifecycle change events for incremental polling.
   name: llmintel-ai Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List lifecycle change events
+    question: What lifecycle events have happened to my resources?
+  phrasing_ops: 1
   slug: llmintel-ai-events-api
 - baseURL: https://llmintel.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Tracked models and their current canonical lifecycle state.
   name: llmintel-ai Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List tracked models
+    question: Which models are tracked and what state are they in?
+  - id: getModel
+    intent: Get a model's record
+    question: What is the migration payload for a model?
+  phrasing_ops: 2
   slug: llmintel-ai-models-api
 - baseURL: https://llmintel.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Public freshness / SLA transparency signal.
   name: llmintel-ai Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check freshness and SLA status
+    question: Is the Llmintel service fresh or stale right now?
+  phrasing_ops: 1
   slug: llmintel-ai-status-api
 - baseURL: https://llmintel.ai
   baseurl_source: declared
   description: Ingest runtime model usage for cost analysis and model discovery.
   name: llmintel-ai Telemetry API
+  phrasing_intents:
+  - id: ingestTelemetry
+    intent: Send model usage telemetry
+    question: How do I send model usage telemetry without sending prompts or responses?
+  phrasing_ops: 1
   slug: llmintel-ai-telemetry-api
-artifact_total: 25
+artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/llmintel-ai/capabilities/llmintel-ai-capability-edges.yml
+  title: llmintel-ai Business Capability Map
+  type: CapabilityMap
+  url: capabilities/llmintel-ai-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/llmintel-ai/mcp/llmintel-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/llmintel-ai-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/llmintel-ai/agentic-access/llmintel-ai-agentic-access.yml
   title: ''
@@ -213,6 +267,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://llmintel.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/llmintel-ai/terms/llmintel-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/llmintel-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/llmintel-ai/privacy/llmintel-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/llmintel-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/llmintel-ai/compliance/llmintel-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/llmintel-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/llmintel-ai/eligibility/llmintel-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/llmintel-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/llmintel-ai/ai-preferences/llmintel-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/llmintel-ai-ai-preferences.yml
 created: '2026-10-30'
 description: LLMIntel provides runtime telemetry for large language model (LLM) cost, usage, and optimization. It meters every model call across OpenAI, Anthropic, Azure, AWS Bedrock, and Google, showing real spend by app, environment, and key. It flags cheaper on‑par alternatives and warns before model deprecation. Free under $300/mo of tracked spend, with paid plans scaling with usage.
 image: https://llmintel.ai/opengraph-image?a0ab1b6b7a9530c6
@@ -245,14 +324,14 @@ modified: '2026-10-30'
 name: llmintel-ai
 nav: Providers
 network: true
-overview: 'llmintel-ai publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Compare API, Events API, Models API, and 2 more. Tagged areas include Artificial Intelligence, Cost, Observability, Telemetry, and Generative AI.
+overview: 'llmintel-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Compare API, Events API, Models API, and 2 more. Tagged areas include Artificial Intelligence, Cost, Observability, Telemetry, and Generative AI.
 
 
   The llmintel-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  llmintel-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 23 more developer resources.'
-random_paper: 8
+  llmintel-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 30 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 60
@@ -266,36 +345,48 @@ rules:
     info: 2
     warn: 1
   slug: llmintel-ai-rules
-scopes:
-- name: Llmintel Ai Scopes
-  scope_count: 0
-  slug: llmintel-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 46.0
+  band: strong
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.28
+      facet: regulatory
+      mean: 17.9
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 55.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.35
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 65.6
-    developer_ergonomics: 46.9
-    discoverability: 66.1
-    operational_transparency: 18.4
+    contract_quality: 74.8
+    developer_ergonomics: 66.7
+    discoverability: 68.3
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.2
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,52 +395,58 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 5
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/llmintel-ai/llmintel-ai-2026-11-03T134957.png
 security:
 - kind: authentication
-  name: Llmintel Ai Authentication
+  name: llmintel-ai Authentication
   slug: llmintel-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Llmintel Ai Domain Security
+  name: llmintel-ai Domain Security
   slug: llmintel-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Llmintel Ai Vulnerability Disclosure
+  name: llmintel-ai Vulnerability Disclosure
   slug: llmintel-ai-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Llmintel Ai Trust Center
+  name: llmintel-ai Trust Center
   slug: llmintel-ai-trust-center
   summary_line: SOC 2, PCI DSS, GDPR
 skill_count: 6
 skills:
 - name: compare-models
   slug: compare-models
+  url: https://artifacts.apis.io/llmintel-ai/skills/compare-models.md
 - name: get-model
   slug: get-model
+  url: https://artifacts.apis.io/llmintel-ai/skills/get-model.md
 - name: get-status
   slug: get-status
+  url: https://artifacts.apis.io/llmintel-ai/skills/get-status.md
 - name: ingest-telemetry
   slug: ingest-telemetry
+  url: https://artifacts.apis.io/llmintel-ai/skills/ingest-telemetry.md
 - name: list-events
   slug: list-events
+  url: https://artifacts.apis.io/llmintel-ai/skills/list-events.md
 - name: list-models
   slug: list-models
+  url: https://artifacts.apis.io/llmintel-ai/skills/list-models.md
 slug: llmintel-ai
 tags:
 - Artificial Intelligence

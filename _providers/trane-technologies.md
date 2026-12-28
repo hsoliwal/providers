@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 8
 apis:
 - description: 'Partner-facing developer portal hosted at developer.devops.chvac.trane.com for Trane Commercial HVAC ("CHVAC") cloud and controls APIs. The portal is gated and surfaces API design, documentation, and '
@@ -66,6 +78,47 @@ apis:
   slug: brainbox-ai
 artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/trane-technologies/llms/trane-technologies-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/trane-technologies-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/trane-technologies/well-known/trane-technologies-brainboxai-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/trane-technologies-brainboxai-security.txt
+- group: agent
+  href: https://artifacts.apis.io/trane-technologies/well-known/trane-technologies-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/trane-technologies-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/trane-technologies/hosts/trane-technologies-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trane-technologies-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/trane-technologies/vendors/trane-technologies-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trane-technologies-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.tranetechnologies.com/en/index/terms-of-use.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tranetechnologies.com/en/index/privacy-policy.html
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.tranetechnologies.com/en/index/news/events.html
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.tranetechnologies.com/en/index/company/leadership/chris-kuehn.html
 - group: auth
   href: https://artifacts.apis.io/trane-technologies/security/trane-technologies-domain-security.yml
   title: ''
@@ -76,27 +129,27 @@ common:
   type: Website
   url: https://www.tranetechnologies.com/
 - group: other
-  title: ''
+  title: Trane Commercial
   type: CommercialSite
   url: https://www.trane.com/commercial/
 - group: other
-  title: ''
+  title: Trane Residential
   type: ResidentialSite
   url: https://www.trane.com/residential/
 - group: other
-  title: ''
+  title: Thermo King
   type: BrandSite
   url: https://www.thermoking.com/na/en.html
 - group: other
-  title: ''
+  title: American Standard
   type: BrandSite
   url: https://www.americanstandardair.com/
 - group: start
-  title: ''
+  title: Trane Developer Portal
   type: DeveloperPortal
   url: https://developer.devops.chvac.trane.com/
 - group: docs
-  title: ''
+  title: Trane Connectivity and Cloud Services
   type: Documentation
   url: https://www.trane.com/commercial/north-america/us/en/services/operate-maintain-repair/connectivity-and-cloud-services.html
 - group: build
@@ -104,7 +157,7 @@ common:
   type: SystemsIntegration
   url: https://www.trane.com/commercial/north-america/us/en/services/operate-maintain-repair/connectivity-and-cloud-services/systems-integration.html
 - group: build
-  title: ''
+  title: Trane Technologies eLibrary
   type: ELibrary
   url: https://elibrary.tranetechnologies.com/
 - group: other
@@ -117,20 +170,8 @@ common:
   url: https://github.com/Trane-Technologies
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/trane-technologies/
-- group: company
-  title: ''
   type: Twitter
   url: https://twitter.com/TraneTech
-- group: company
-  title: ''
-  type: NewsRoom
-  url: https://www.tranetechnologies.com/en/index/news-and-events.html
-- group: company
-  title: ''
-  type: InvestorRelations
-  url: https://www.tranetechnologies.com/en/index/investor-relations.html
 - group: other
   title: ''
   type: Sustainability
@@ -172,6 +213,14 @@ common:
   title: ''
   type: Blog
   url: https://www.tranetechnologies.com/en/index/blog.html
+coverage:
+  checked: '2026-12-11'
+  detail: Provider documentation pages are JavaScript-rendered and no machine-readable OpenAPI spec could be retrieved.
+  evidence:
+  - status: 200
+    url: https://www.trane.com/commercial/north-america/us/en/products-systems/smart-building-technology/building-controls-solutions/tracer-sc-plus.html
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: 'Trane Technologies plc (NYSE: TT) is an Ireland-domiciled global climate innovator that designs, manufactures, sells, and services heating, ventilation, air conditioning (HVAC), transport refrigeration, and building-automation systems. The company operates through two reportable segments — the Americas and EMEA / Asia Pacific — under the Trane, Thermo King, and American Standard Heating & Air Conditioning brands. Spun off from Ingersoll-Rand in 2020, Trane Technologies reported approximately US$23.9B in 2025 revenue, ~45,000 employees, and operations across 61 countries. Its digital surface centers on Trane Connect (cloud building portal), Tracer SC+ / Symbio controllers for commercial building automation, and the Thermo King TracKing / ConnectedSuite telematics platform for transport refrigeration.'
 finops:
@@ -199,21 +248,32 @@ overview: 'Trane Technologies is listed with 8 APIs on the [APIs.io](https://api
   The Trane Technologies catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Trane Technologies'' developer surface includes documentation, engineering blog, and 23 more developer resources.'
+  Trane Technologies'' developer surface includes documentation, engineering blog, and 29 more developer resources.'
 plans:
 - name: Trane Technologies Plans Pricing
   plan_count: 4
   slug: trane-technologies-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 3
   name: Trane Technologies Rate Limits
   slug: trane-technologies-rate-limits
 score:
-  band: emerging
-  composite: 20.5
+  band: thin
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 28.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.69
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 16
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
@@ -221,21 +281,23 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 10.7
-    developer_ergonomics: 21.4
-    discoverability: 62.5
-    operational_transparency: 26.3
-  previous_composite: 20.5
+    contract_quality: 12.7
+    developer_ergonomics: 20.9
+    discoverability: 83.9
+    operational_transparency: 35.7
+  previous_composite: 29.7
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

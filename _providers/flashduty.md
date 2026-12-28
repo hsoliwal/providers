@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Flashduty API as documented publicly: 62 operations. Contract generated from the documentation by API Evangelist (2026-10-27); not the provider''s own document.'
@@ -49,6 +61,11 @@ asyncapis:
   name: Flashduty Webhooks
   slug: flashduty-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/flashduty/capabilities/flashduty-capability-edges.yml
+  title: Flashduty Business Capability Map
+  type: CapabilityMap
+  url: capabilities/flashduty-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/flashduty/plans/flashduty-plans-pricing.yml
   title: ''
@@ -168,6 +185,29 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.flashduty.com/en/ai-sre/quickstart
+- group: commercial
+  href: https://artifacts.apis.io/flashduty/terms/flashduty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flashduty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flashduty/privacy/flashduty-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flashduty-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/flashduty/data-license/flashduty-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flashduty-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.flashduty.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.flashduty.com/.well-known/skills/index.json
 coverage:
   checked: '2026-10-27'
   detail: Documentation pages are JavaScript‑rendered and no machine‑readable OpenAPI spec was found.
@@ -214,7 +254,7 @@ overview: 'Flashduty is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Flashduty catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Flashduty''s developer surface includes CLI, changelog, documentation, API reference, pricing, engineering blog, getting-started guide, and 19 more developer resources.'
+  Flashduty''s developer surface includes CLI, changelog, documentation, API reference, pricing, engineering blog, getting-started guide, and 25 more developer resources.'
 plans:
 - name: Flashduty Plans Pricing
   plan_count: 3
@@ -234,24 +274,35 @@ rules:
     warn: 0
   slug: flashduty-rules
 score:
-  band: thin
-  composite: 35.9
+  band: developing
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    base: 43.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.36
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 19.7
-    contract_quality: 35.0
-    developer_ergonomics: 22.6
+    contract_quality: 35.7
+    developer_ergonomics: 45.8
     discoverability: 64.3
-    operational_transparency: 23.7
-  previous_composite: 44.8
+    operational_transparency: 35.7
+  previous_composite: 44.4
   provenance:
     conformance: derived
     contracts:
@@ -265,13 +316,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 22.2
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/flashduty/flashduty-2026-11-03T132124.png
 security:
 - kind: domain-security

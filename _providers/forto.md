@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -125,7 +137,7 @@ common:
   url: finops/forto-finops.yml
 - group: other
   href: https://artifacts.apis.io/forto/capabilities/forto-capability-edges.yml
-  title: ''
+  title: Forto Business Capability Map
   type: CapabilityMap
   url: capabilities/forto-capability-edges.yml
 - group: agent
@@ -196,6 +208,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://forto.com/en/terms-and-conditions/
+- group: other
+  href: https://artifacts.apis.io/forto/privacy/forto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/forto-privacy-policy.yml
 created: '2026-05-23'
 description: Forto is a digital freight forwarder and supply chain platform that combines technology with logistics expertise to provide sea, air, and rail freight services across 100+ countries. The platform offers a public REST API for booking management, shipment tracking, transport plans, document handling, and webhook subscriptions, enabling shippers, enterprises, and partners to integrate Forto freight operations directly into their ERP, TMS, and supply chain systems via standard HTTPS APIs, EDI, or fully customized integrations.
 features:
@@ -236,18 +253,18 @@ modified: '2026-05-23'
 name: Forto
 nav: Providers
 network: true
-overview: 'Forto publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bookings API, Documents API, Shipments API, and 4 more. Tagged areas include Freight, Logistics, Supply Chain, Shipping, and Freight Forwarding.
+overview: 'Forto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Bookings API, Documents API, Shipments API, and 4 more. Tagged areas include Freight, Logistics, Supply Chain, Shipping, and Freight Forwarding.
 
 
   The Forto catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Forto''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, and 14 more developer resources.'
+  Forto''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, and 15 more developer resources.'
 plans:
 - name: Forto Plans Pricing
   plan_count: 1
   slug: forto-plans-pricing
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 2
   name: Forto Rate Limits
@@ -266,24 +283,41 @@ rules:
     warn: 1
   slug: forto-rules
 score:
-  band: emerging
-  composite: 22.2
+  band: thin
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.73
+      facet: regulatory
+      mean: 15.1
+      score: 26.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.17
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 25.5
     contract_governance: 13.6
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 21.0
+    operational_transparency: 14.3
+  previous_composite: 27.2
   provenance:
     agentic_access: derived
     contracts:
@@ -296,9 +330,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -325,6 +359,12 @@ tags:
 - Shipping
 - Freight Forwarding
 - EDI
+- Ocean Freight
+- Air Freight
+- Rail Freight
+- Sustainability
+- Artificial Intelligence
+- Platform
 use_cases:
 - description: Connect Forto shipments and bookings directly into SAP, Oracle, Infor Nexus, and other enterprise systems
   name: ERP / TMS Integration

@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -50,23 +62,52 @@ api_count: 1
 apis:
 - baseURL: https://api.central.ballerina.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Public read API for the Ballerina Central package registry — list or search packages by keyword and organization, run a full-text search with suggestions and field highlighting, and list the published
   name: Ballerina Packages API
+  phrasing_intents:
+  - id: searchPackages
+    intent: Search or list packages
+    question: How do I find a Ballerina package by name or keyword?
+  - id: fullTextSearchPackages
+    intent: Full-text search published packages
+    question: How do I search published Ballerina packages with full-text matching?
+  - id: listPackageVersions
+    intent: List published versions of a package
+    question: What versions of a package have been published?
+  phrasing_ops: 3
   slug: ballerina-packages-api
 - baseURL: https://api.central.ballerina.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Search the connector clients declared inside packages published to Ballerina Central — the outbound integration half of the registry, covering the 727 WSO2-maintained ballerinax connector packages. Ea
   name: Ballerina Connectors API
+  phrasing_intents:
+  - id: searchConnectors
+    intent: Search connector clients in the registry
+    question: Which connector clients are available in Ballerina Central?
+  phrasing_ops: 1
   slug: ballerina-connectors-api
 - baseURL: https://api.central.ballerina.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Search the event triggers and listeners declared inside packages published to Ballerina Central — the inbound, event-driven half of the registry, paired with the connector index. Each hit embeds the f
   name: Ballerina Triggers API
+  phrasing_intents:
+  - id: searchTriggers
+    intent: Search event triggers declared by packages
+    question: Which packages declare event triggers I can listen for?
+  phrasing_ops: 1
   slug: ballerina-triggers-api
 - baseURL: https://api.central.ballerina.io
   baseurl_source: declared
   description: Retrieve the complete generated API documentation model for one published package version — every module, client, function, record, type, constant, error, listener, annotation and enum, in both a nest
   name: Ballerina Docs API
+  phrasing_intents:
+  - id: getPackageApiDocs
+    intent: Get the API docs for a package version
+    question: What does the generated API documentation look like for one version of a package?
+  phrasing_ops: 1
   slug: ballerina-docs-api
 artifact_total: 89
 collections:
@@ -85,7 +126,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/ballerina/capabilities/ballerina-capability-edges.yml
-  title: ''
+  title: Ballerina Business Capability Map
   type: CapabilityMap
   url: capabilities/ballerina-capability-edges.yml
 - group: commercial
@@ -112,47 +153,47 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/showcase/ballerinalang
 - group: company
-  title: ''
+  title: The Ballerina programming language
   type: Website
   url: https://ballerina.io/
 - group: other
-  title: ''
+  title: Ballerina case studies - The Ballerina programming language
   type: CaseStudies
   url: https://ballerina.io/case-studies/
 - group: learn
-  title: ''
+  title: Learn - The Ballerina programming language
   type: Learning
   url: https://ballerina.io/learn/
 - group: other
-  title: ''
+  title: Events - The Ballerina programming language
   type: Events
   url: https://ballerina.io/community/events/
 - group: company
-  title: ''
+  title: Community - The Ballerina programming language
   type: Newsletter
   url: https://ballerina.io/community/#subscribe-to-our-newsletter
 - group: commercial
-  title: ''
+  title: Terms of service - The Ballerina programming language
   type: TermsOfService
   url: https://ballerina.io/terms-of-service/
 - group: commercial
-  title: ''
+  title: Privacy policy - The Ballerina programming language
   type: PrivacyPolicy
   url: https://ballerina.io/privacy-policy/
 - group: auth
-  title: ''
+  title: Security policy - The Ballerina programming language
   type: Security
   url: https://ballerina.io/security-policy/
 - group: other
-  title: ''
+  title: Ballerina trademark usage policy - The Ballerina programming language
   type: Trademark
   url: https://ballerina.io/trademark-usage-policy/
 - group: company
-  title: ''
+  title: Blog - The Ballerina programming language
   type: Blog
   url: https://blog.ballerina.io/
 - group: build
-  title: ''
+  title: Ballerina library - Ballerina Central
   type: Libraries
   url: https://central.ballerina.io/ballerina-library
 - group: design
@@ -166,27 +207,27 @@ common:
   type: Vocabulary
   url: vocabulary/ballerina-vocabulary.yaml
 - group: docs
-  title: ''
+  title: Learn - The Ballerina programming language
   type: Documentation
   url: https://ballerina.io/learn/
 - group: start
-  title: ''
+  title: Get started with Ballerina
   type: GettingStarted
   url: https://ballerina.io/learn/get-started/
 - group: docs
-  title: ''
+  title: Ballerina library API documentation
   type: APIReference
   url: https://lib.ballerina.io/
 - group: start
-  title: ''
+  title: Ballerina Central
   type: DeveloperPortal
   url: https://central.ballerina.io/
 - group: start
-  title: ''
+  title: Sign in to Ballerina Central to obtain a publishing token
   type: SignUp
   url: https://central.ballerina.io/
 - group: operate
-  title: ''
+  title: Ballerina community Discord
   type: Support
   url: https://discord.gg/ballerinalang
 - group: build
@@ -279,6 +320,39 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/central-api-package-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/ballerina/terms/ballerina-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ballerina-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ballerina/privacy/ballerina-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ballerina-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ballerina/eligibility/ballerina-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ballerina-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ballerina/ai-preferences/ballerina-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ballerina-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ballerina/data-license/ballerina-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ballerina-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ballerina-platform/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ballerina-platform/ballerina-vscode
 created: '2025-06-05'
 description: 'Ballerina is an open-source programming language for the cloud, created and maintained by WSO2, whose type system, syntax and tooling are built around network interaction: services, clients, data transformation and integration are language constructs rather than framework add-ons. It ships first-party generators for OpenAPI, AsyncAPI, GraphQL, gRPC, WSDL, EDI and FHIR, a package registry called Ballerina Central with a public read API, and a first-party MCP server and Agent Skills for coding agents.'
 examples:
@@ -428,18 +502,18 @@ modified: '2026-09-04'
 name: Ballerina
 nav: Providers
 network: true
-overview: 'Ballerina publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Packages API, Connectors API, Triggers API, and 1 more. Tagged areas include Integration, Orchestration, Open Source, Programming Language, and Package Registry.
+overview: 'Ballerina publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Packages API, Connectors API, Triggers API, and 1 more. Tagged areas include Integration, Orchestration, Open Source, Programming Language, and Package Registry.
 
 
   The Ballerina catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ballerina''s developer surface includes engineering blog, documentation, getting-started guide, API reference, signup flow, support, CLI, and 36 more developer resources.'
+  Ballerina''s developer surface includes engineering blog, documentation, getting-started guide, API reference, signup flow, support, CLI, and 43 more developer resources.'
 plans:
 - name: Ballerina Plans Pricing
   plan_count: 0
   slug: ballerina-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Ballerina Rate Limits
@@ -469,24 +543,35 @@ rules:
     warn: 9
   slug: ballerina-spectral-rules
 score:
-  band: developing
-  composite: 52.6
+  band: strong
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    base: 54.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.75
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 65.0
-    developer_ergonomics: 71.4
+    contract_quality: 73.0
+    developer_ergonomics: 72.1
     discoverability: 65.0
-    operational_transparency: 28.9
-  previous_composite: 51.2
+    operational_transparency: 28.6
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -502,9 +587,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -528,12 +613,16 @@ skill_count: 4
 skills:
 - name: ballerina
   slug: ballerina-ballerina-language
+  url: https://artifacts.apis.io/ballerina/skills/ballerina-ballerina-language.md
 - name: generate-connector-docs
   slug: ballerina-generate-connector-docs
+  url: https://artifacts.apis.io/ballerina/skills/ballerina-generate-connector-docs.md
 - name: generating-connectors
   slug: ballerina-generating-connectors
+  url: https://artifacts.apis.io/ballerina/skills/ballerina-generating-connectors.md
 - name: making-graalvm-compatible
   slug: ballerina-making-graalvm-compatible
+  url: https://artifacts.apis.io/ballerina/skills/ballerina-making-graalvm-compatible.md
 slug: ballerina
 tags:
 - Integration

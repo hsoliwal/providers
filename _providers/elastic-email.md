@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-06'
+  score: 46.6
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Elastic Email REST API for sending emails, managing contacts, campaigns, and more.
@@ -49,21 +61,47 @@ apis:
   baseurl_source: declared
   description: The Elastic Email API API from Elastic Email — 1 operation(s) for elastic email api.
   name: Elastic Email Elastic Email API
+  phrasing_intents:
+  - id: post
+    intent: Send a test email
+    question: Can I send a test email to check my API key works?
+  phrasing_ops: 1
   slug: elastic-email-elastic-email-api-api
 - baseURL: https://api.elasticemail.com/v4
   baseurl_source: declared
   description: The Emails API from Elastic Email — 1 operation(s) for emails.
   name: Elastic Email Emails API
+  phrasing_intents:
+  - id: post_emails
+    intent: Send an email over a channel
+    question: Can I send an email through a named channel?
+  phrasing_ops: 1
   slug: elastic-email-emails-api
 - baseURL: https://api.elasticemail.com/v4
   baseurl_source: declared
   description: The Hooks API from Elastic Email — 1 operation(s) for hooks.
   name: Elastic Email Hooks API
+  phrasing_intents:
+  - id: post_hooks_elastic
+    intent: Verify and accept Elastic Email webhook requests
+    question: How do I verify a webhook signature Elastic Email sends me?
+  phrasing_ops: 1
   slug: elastic-email-hooks-api
 - baseURL: https://api.elasticemail.com/v4
   baseurl_source: declared
   description: The Webhook API from Elastic Email — 3 operation(s) for webhook.
   name: Elastic Email Webhook API
+  phrasing_intents:
+  - id: post_v4_webhook
+    intent: Add a webhook endpoint
+    question: How do I get Elastic Email to send delivery notifications to my own URL?
+  - id: put_v4_webhook_id
+    intent: Update a webhook
+    question: How do I change the URL a webhook posts to?
+  - id: post_v4_webhook_id_secret_rotate
+    intent: Rotate a webhook secret
+    question: How do I rotate the secret on an existing webhook?
+  phrasing_ops: 3
   slug: elastic-email-webhook-api
 artifact_total: 20
 asyncapis:
@@ -221,6 +259,34 @@ common:
   title: ''
   type: TermsOfService
   url: https://elasticemail.com/resources/usage-policies/terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/elastic-email/terms/elastic-email-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elastic-email-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elastic-email/privacy/elastic-email-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elastic-email-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elastic-email/eligibility/elastic-email-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elastic-email-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elastic-email/ai-preferences/elastic-email-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elastic-email-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/elasticemail/elasticemail-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/elasticemail/elasticemail-examples
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -278,7 +344,7 @@ overview: 'Elastic Email is listed with 5 APIs on the [APIs.io](https://apis.io/
   The Elastic Email catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Elastic Email''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  Elastic Email''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Elastic Email Plans Pricing
   plan_count: 1
@@ -286,7 +352,7 @@ plans:
 - name: Elastic Email Price Estimates
   plan_count: 0
   slug: elastic-email-price-estimates
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: Elastic Email Rate Limits
@@ -306,23 +372,40 @@ rules:
   slug: elastic-email-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 15.1
+      score: 27.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.44
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 79.8
     catalog_earned_first_party: 16.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.2
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 32.3
-    developer_ergonomics: 29.8
-    discoverability: 71.7
-    operational_transparency: 40.8
-  previous_composite: 51.7
+    contract_quality: 33.6
+    developer_ergonomics: 57.4
+    discoverability: 81.7
+    operational_transparency: 54.8
+  previous_composite: 53.4
   provenance:
     conformance: derived
     contracts:
@@ -336,10 +419,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -12,37 +12,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Agl Energy Agentic Access
+  name: AGL Energy Agentic Access
   operation_count: 27
   slug: agl-energy-agentic-access
   summary_line: 27 operations
@@ -337,7 +349,7 @@ modified: '2026-10-20'
 name: AGL Energy
 nav: Providers
 network: true
-overview: 'AGL Energy publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Holder Customers API, Data Holder Operations API, Distributed Energy Resources API, and 6 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Gas.
+overview: 'AGL Energy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Data Holder Customers API, Data Holder Operations API, Distributed Energy Resources API, and 6 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Gas.
 
 
   The AGL Energy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -345,13 +357,13 @@ overview: 'AGL Energy publishes 9 API contracts indexed on the [APIs.io](https:/
 
   AGL Energy''s developer surface includes authentication, changelog, API reference, documentation, support, and 30 more developer resources.'
 plans:
-- name: Agl Energy Plans Pricing
+- name: AGL Energy Plans Pricing
   plan_count: 0
   slug: agl-energy-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 7
-  name: Agl Energy Rate Limits
+  name: AGL Energy Rate Limits
   slug: agl-energy-rate-limits
 rules:
 - authorship: generated
@@ -367,15 +379,26 @@ rules:
     warn: 0
   slug: agl-energy-rules
 scopes:
-- name: Agl Energy Scopes
+- name: AGL Energy Scopes
   scope_count: 11
   slug: agl-energy-scopes
   summary_line: 11 scopes
 score:
   band: developing
-  composite: 44.8
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 13.2
+      score: 34.8
+      weight: 0.15
+    base: 40.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.31
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 32
     catalog_earned: 74.0
     catalog_earned_first_party: 12.0
     catalog_gap: 41.0
@@ -383,12 +406,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 33.3
-    contract_quality: 26.0
-    developer_ergonomics: 35.1
+    contract_quality: 28.3
+    developer_ergonomics: 34.3
     discoverability: 73.2
-    operational_transparency: 76.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -396,7 +419,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 44.8
+  previous_composite: 43.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -409,39 +432,48 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: AU
+      standard: consumer-data-standards
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Agl Energy Authentication
+  name: AGL Energy Authentication
   slug: agl-energy-authentication
   summary_line: oauth2/openIdConnect/mutualTLS/none · 3 schemes
 - kind: domain-security
-  name: Agl Energy Domain Security
+  name: AGL Energy Domain Security
   slug: agl-energy-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Agl Energy Vulnerability Disclosure
+  name: AGL Energy Vulnerability Disclosure
   slug: agl-energy-vulnerability-disclosure
   summary_line: Hackerone · security.txt
 skill_count: 4
 skills:
 - name: agl-energy-account-billing-review
   slug: agl-energy-account-billing-review
+  url: https://artifacts.apis.io/agl-energy/skills/agl-energy-account-billing-review.md
 - name: agl-energy-check-cdr-availability
   slug: agl-energy-check-cdr-availability
+  url: https://artifacts.apis.io/agl-energy/skills/agl-energy-check-cdr-availability.md
 - name: agl-energy-compare-retail-plans
   slug: agl-energy-compare-retail-plans
+  url: https://artifacts.apis.io/agl-energy/skills/agl-energy-compare-retail-plans.md
 - name: agl-energy-consumer-usage-and-der
   slug: agl-energy-consumer-usage-and-der
+  url: https://artifacts.apis.io/agl-energy/skills/agl-energy-consumer-usage-and-der.md
 slug: agl-energy
 tags:
 - Energy

@@ -18,60 +18,106 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
-api_count: 6
+  score: 18.7
+  scored_at: '2026-12-26'
+api_count: 5
 apis:
-- baseURL: https://api.adjust.com
-  baseurl_source: spec
-  description: Adjust mobile measurement and fraud prevention API documentation
-  name: Adjust API
-  slug: adjust-api
 - baseURL: https://api.adjust.com
   baseurl_source: declared
   description: The Cost API from Adjust — 1 operation(s) for cost.
   name: Adjust Cost API
+  phrasing_intents:
+  - id: post_cost
+    intent: Record a cost
+    question: How do I log a cost for a campaign?
+  phrasing_ops: 1
   slug: adjust-cost-api
 - baseURL: https://api.adjust.com
   baseurl_source: declared
   description: The Dashboard API from Adjust — 2 operation(s) for dashboard.
   name: Adjust Dashboard API
+  phrasing_intents:
+  - id: post_dashboard_api_trackers
+    intent: Create a tracker
+    question: How do I create a new tracker for my dashboard?
+  - id: post_dashboard_api_trackers_linkToken_blacklist
+    intent: Block a tracker link
+    question: How do I stop a tracker from recording engagements?
+  phrasing_ops: 2
   slug: adjust-dashboard-api
 - baseURL: https://api.adjust.com
   baseurl_source: declared
   description: The Device Service API from Adjust — 3 operation(s) for device service.
   name: Adjust Device Service API
+  phrasing_intents:
+  - id: post_device_service_api_v1_forget_device
+    intent: Forget a device from the device service
+    question: How do I erase a device's record from the device service so it can no longer be inspected?
+  - id: get_device_service_api_v1_inspect_device
+    intent: Inspect a device (v1)
+    question: How do I look up a device's link information on the v1 endpoint?
+  - id: get_device_service_api_v2_inspect_device
+    intent: Inspect a device
+    question: Can I check a device's status through the v2 device service?
+  phrasing_ops: 3
   slug: adjust-device-service-api
 - baseURL: https://api.adjust.com
   baseurl_source: declared
   description: The Public API from Adjust — 1 operation(s) for public.
   name: Adjust Public API
+  phrasing_intents:
+  - id: get_public_v2_partners
+    intent: List public partners
+    question: Which partners are available through the public partner list?
+  phrasing_ops: 1
   slug: adjust-public-api
 - baseURL: https://api.adjust.com
   baseurl_source: declared
   description: The Reports Service API from Adjust — 1 operation(s) for reports service.
   name: Adjust Reports Service API
+  phrasing_intents:
+  - id: get_reports_service_reportsserviceid
+    intent: Get a report service report
+    question: How do I fetch a report service report by its ID?
+  phrasing_ops: 1
   slug: adjust-reports-service-api
-artifact_total: 16
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/adjust/capabilities/adjust-capability-edges.yml
+  title: Adjust Business Capability Map
+  type: CapabilityMap
+  url: capabilities/adjust-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/adjust/rate-limits/adjust-rate-limits.yml
   title: ''
@@ -222,14 +268,14 @@ modified: '2026-10-13'
 name: Adjust
 nav: Providers
 network: true
-overview: 'Adjust is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Cost API, Dashboard API, and 4 more. Tagged areas include Measurements, Analytics, Attribution, Deep Linking, and Fraud Prevention.
+overview: 'Adjust is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Cost API, Dashboard API, Device Service API, and 2 more. Tagged areas include Measurements, Analytics, Attribution, Deep Linking, and Fraud Prevention.
 
 
   The Adjust catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Adjust''s developer surface includes support, getting-started guide, documentation, pricing, engineering blog, and 19 more developer resources.'
-random_paper: 3
+  Adjust''s developer surface includes support, getting-started guide, documentation, pricing, engineering blog, and 20 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Adjust Rate Limits
@@ -248,24 +294,41 @@ rules:
     warn: 1
   slug: adjust-rules
 score:
-  band: emerging
-  composite: 24.9
+  band: thin
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.96
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 68.8
+    artifact_dirs: 23
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 46.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 21.4
-    discoverability: 69.6
-    operational_transparency: 36.8
-  previous_composite: 30.8
+    contract_quality: 29.3
+    developer_ergonomics: 33.7
+    discoverability: 89.3
+    operational_transparency: 42.9
+  previous_composite: 31.0
   provenance:
     conformance: derived
     contracts:
@@ -279,10 +342,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -291,7 +354,7 @@ security:
 - kind: domain-security
   name: Adjust Domain Security
   slug: adjust-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: adjust
 tags:
 - Measurements
@@ -300,7 +363,6 @@ tags:
 - Deep Linking
 - Fraud Prevention
 - Mobile Marketing
-- AI Solutions
 - Gaming
 website: https://www.adjust.com
 ---

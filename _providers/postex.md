@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.postex.pk/services/integration/api/order
@@ -110,14 +122,14 @@ modified: '2026-10-06'
 name: PostEx
 nav: Providers
 network: true
-overview: 'PostEx publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Orders API and Reference API. Tagged areas include Company, Logistics, Couriers, Shipping, and E-Commerce.
+overview: 'PostEx publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Orders API and Reference API. Tagged areas include Company, Logistics, Couriers, Shipping, and E-Commerce.
 
 
   The PostEx catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   PostEx''s developer surface includes engineering blog, authentication, and 7 more developer resources.'
-random_paper: 3
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -133,9 +145,26 @@ rules:
   slug: postex-rules
 score:
   band: emerging
-  composite: 23.2
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 19.5
+      score: 11.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.34
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -145,8 +174,8 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 50.2
-    developer_ergonomics: 16.1
+    contract_quality: 57.3
+    developer_ergonomics: 15.7
     discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
@@ -156,7 +185,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 23.2
+  previous_composite: 24.3
   provenance:
     conformance: derived
     contracts:
@@ -171,9 +200,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -181,17 +210,18 @@ score:
 screenshot: https://apis.io/screenshots/postex/postex-2026-09-02T151830.png
 security:
 - kind: authentication
-  name: Postex Authentication
+  name: PostEx Authentication
   slug: postex-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Postex Domain Security
+  name: PostEx Domain Security
   slug: postex-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1
 skills:
 - name: Book and track a PostEx shipment
   slug: postex-book-and-track-order
+  url: https://artifacts.apis.io/postex/skills/postex-book-and-track-order.md
 slug: postex
 tags:
 - Company

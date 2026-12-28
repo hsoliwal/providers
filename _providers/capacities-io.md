@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Paid · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
   pricing: paid
   public: false
@@ -13,8 +13,8 @@ access_model:
   - authentication
   - rate-limits
   - security
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -24,30 +24,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Capacities Io Agentic Access
+  name: Capacities Agentic Access
   operation_count: 22
   slug: capacities-io-agentic-access
   summary_line: 22 operations · 14 acting
@@ -73,8 +85,13 @@ apis:
   description: Space related operations
   name: Capacities Space API
   slug: capacities-io-space-api
-artifact_total: 17
+artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/capacities-io/capabilities/capacities-io-capability-edges.yml
+  title: Capacities Business Capability Map
+  type: CapabilityMap
+  url: capabilities/capacities-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/capacities-io/agentic-access/capacities-io-agentic-access.yml
   title: ''
@@ -211,6 +228,11 @@ common:
   title: ''
   type: Pricing
   url: https://capacities.io/pricing
+- group: other
+  href: https://artifacts.apis.io/capacities-io/privacy/capacities-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/capacities-io-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -224,6 +246,14 @@ coverage:
   state: gated
 created: '2026-11-04'
 description: Capacities is a note‑taking and knowledge‑management app that organizes ideas as connected objects instead of traditional files and folders. It offers a free tier across macOS, Windows, Linux, iOS, and Android, focusing on linking thoughts, visualizing relationships, and enhancing personal knowledge workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: Capacities Finops
+  primary_unit: ''
+  service_category: ''
+  slug: capacities-io-finops
+  template: true
 image: https://capacities.io/thumbnail/thumbnail_index.png
 json_schemas:
 - name: ApiBlock
@@ -254,21 +284,21 @@ modified: '2026-11-04'
 name: Capacities
 nav: Providers
 network: true
-overview: 'Capacities publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blocks API, Object API, Objects API, and 1 more. Tagged areas include Knowledge Management, Note Taking, Productivity, Cross-Platform, and Collaboration.
+overview: 'Capacities publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Blocks API, Object API, Objects API, and 1 more. Tagged areas include Knowledge Management, Note Taking, Productivity, Cross-Platform, and Collaboration.
 
 
   The Capacities catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Capacities'' developer surface includes authentication, support, changelog, API reference, documentation, engineering blog, pricing, and 23 more developer resources.'
+  Capacities'' developer surface includes authentication, support, changelog, API reference, documentation, engineering blog, pricing, and 25 more developer resources.'
 plans:
-- name: Capacities Io Plans Pricing
+- name: Capacities Plans Pricing
   plan_count: 3
   slug: capacities-io-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 3
-  name: Capacities Io Rate Limits
+  name: Capacities Rate Limits
   slug: capacities-io-rate-limits
 rules:
 - authorship: generated
@@ -284,22 +314,41 @@ rules:
     warn: 4
   slug: capacities-io-rules
 score:
-  band: developing
-  composite: 50.7
+  band: strong
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.04
+      facet: regulatory
+      mean: 15.1
+      score: 22.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.8
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 31
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 55.3
     contract_governance: 35.6
-    contract_quality: 61.8
-    developer_ergonomics: 35.7
-    discoverability: 67.0
-    operational_transparency: 52.6
+    contract_quality: 68.5
+    developer_ergonomics: 44.2
+    discoverability: 75.0
+    operational_transparency: 66.7
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -318,22 +367,23 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/capacities-io/capacities-io-2026-12-08T195332.png
 security:
 - kind: authentication
-  name: Capacities Io Authentication
+  name: Capacities Authentication
   slug: capacities-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Capacities Io Domain Security
+  name: Capacities Domain Security
   slug: capacities-io-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: capacities-io
 tags:
 - Knowledge Management

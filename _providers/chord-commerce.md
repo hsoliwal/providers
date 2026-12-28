@@ -17,30 +17,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Chord's hosted Model Context Protocol server — a remote, OAuth-protected, read-only window into a customer's Chord data warehouse. Fourteen documented tools cover schema search, saved views, prior que
@@ -59,7 +71,7 @@ asyncapis:
   slug: chord-commerce-events
 common:
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/chordcommerce/chord-copilot/blob/main/LICENSE
 - group: auth
@@ -225,6 +237,10 @@ common:
   title: ''
   type: CaseStudies
   url: https://www.chordcommerce.com/resources/case-studies
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.chordcommerce.com/integrations
 - group: company
   title: ''
   type: About
@@ -277,6 +293,35 @@ common:
   title: ''
   type: Crunchbase
   url: https://www.crunchbase.com/organization/arfa
+- group: commercial
+  href: https://artifacts.apis.io/chord-commerce/terms/chord-commerce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chord-commerce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chord-commerce/privacy/chord-commerce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chord-commerce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chord-commerce/eligibility/chord-commerce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chord-commerce-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chord-commerce/ai-preferences/chord-commerce-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chord-commerce-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chord-commerce/data-license/chord-commerce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chord-commerce-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chordcommerce/community-skills
 created: '2026-05-25'
 description: 'Chord is a New York / Santa Barbara-based commerce data and AI platform founded in 2021 by Bryan Mahoney (CEO) and Henry Davis (President & Chairman), both former Glossier executives. Chord began as a headless commerce backbone built on top of Solidus — the open-source Spree Commerce fork written in Ruby on Rails — and has since evolved into an AI-native commerce data platform with three layers: a Data Foundation that unifies sources such as Shopify, ad platforms, and CDPs; a Context Stack that grounds AI in store-specific business context; and a set of Agents that take action across the commerce stack. Its current product surface includes Chord OMS (a Solidus-based order management system covering orders, products, promotions, subscriptions, affiliates, gift cards, returns, shipping, tax, and digital products documented at chord.stoplight.io), Chord CDP (customer data platform with identity resolution, RFM scoring, customer lifetime revenue, and destination activations), Chord
   Event Tracking (client- and server-side eventing with Shopify Web Pixel integration and consent management via OneTrust and Shopify Customer Privacy API), Chord Data Platform (analytics, predictive modeling, attribution, recommendations, Fivetran ingestion, GA4 compatibility), and Chord AI / Copilot Chat, powered by Anthropic Claude (Opus 4.5 for SQL generation, Haiku 4.5 for response generation and classification) with charts, monitors, context modeling, and natural-language data querying. Chord''s GitHub org (github.com/chordcommerce) maintains a fleet of Solidus extensions (solidus_stripe, solidus_braintree, solidus_paypal_braintree, solidus_subscriptions, solidus_virtual_gift_card, solidus_importer, solidus_avatax_certified), a consent-manager TypeScript library, a Jitsu fork for event ingestion, and example repos for eventing and analytics. Notable customers include Sonos, Blue Bottle Coffee, Rodan + Fields, MrBeast, and Ritual. Funding has come from M13 Ventures, Equal Ventures,
@@ -284,7 +329,7 @@ description: 'Chord is a New York / Santa Barbara-based commerce data and AI pla
 finops:
 - has_sources: true
   method: derived
-  name: Chord Commerce Finops
+  name: Chord Finops
   primary_unit: ''
   service_category: ''
   slug: chord-commerce-finops
@@ -305,26 +350,37 @@ overview: 'Chord is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
   The Chord catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Chord''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, release notes, engineering blog, and 43 more developer resources.'
+  Chord''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, release notes, engineering blog, and 50 more developer resources.'
 plans:
-- name: Chord Commerce Plans Pricing
+- name: Chord Plans Pricing
   plan_count: 0
   slug: chord-commerce-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Chord Commerce Rate Limits
+  name: Chord Rate Limits
   slug: chord-commerce-rate-limits
 scopes:
-- name: Chord Commerce Scopes
+- name: Chord Scopes
   scope_count: 5
   slug: chord-commerce-scopes
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 48.9
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 15.1
+      score: 33.9
+      weight: 0.15
+    base: 43.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.3
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -332,13 +388,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 48.8
     discoverability: 80.0
-    operational_transparency: 42.1
-  previous_composite: 48.9
+    operational_transparency: 40.5
+  previous_composite: 46.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -348,9 +404,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -359,23 +415,27 @@ score:
 screenshot: https://apis.io/screenshots/chord-commerce/chord-commerce-2026-06-20T174322.png
 security:
 - kind: authentication
-  name: Chord Commerce Authentication
+  name: Chord Authentication
   slug: chord-commerce-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Chord Commerce Domain Security
+  name: Chord Domain Security
   slug: chord-commerce-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
 skills:
 - name: chord-activation-health
   slug: chord-commerce-activation-health
+  url: https://artifacts.apis.io/chord-commerce/skills/chord-commerce-activation-health.md
 - name: chord-copilot
   slug: chord-commerce-copilot
+  url: https://artifacts.apis.io/chord-commerce/skills/chord-commerce-copilot.md
 - name: chord-daily-insights
   slug: chord-commerce-daily-insights
+  url: https://artifacts.apis.io/chord-commerce/skills/chord-commerce-daily-insights.md
 - name: chord-metric-verify
   slug: chord-commerce-metric-verify
+  url: https://artifacts.apis.io/chord-commerce/skills/chord-commerce-metric-verify.md
 slug: chord-commerce
 tags:
 - Commerce

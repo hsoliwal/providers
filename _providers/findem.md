@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 6.8
+  scored_at: '2026-12-26'
 api_count: 11
 apis:
 - description: Assistive AI product that searches Findem's enriched people graph using natural-language attribute queries, returning ranked candidate lists with contact data and outreach workflows.
@@ -119,6 +131,14 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/findemai/
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.findem.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://findem.ai/.well-known/agent-skills/index.json
 created: '2026-05-23'
 description: Findem is an AI Talent Intelligence platform that blends assistive AI for sourcing, marketing, executive search, and analytics with agentic AI workers for intelligent job posting, application boost, screening, and scheduling. The company also exposes Embedded AI building blocks (AI Job Board, Sourcing Copilot, Labeling Engine, Agents, and MCP) for partners to ship branded AI hiring experiences. Findem is sold enterprise-direct; ATS, HRIS, and partner integrations are gated rather than offered through a public self-serve developer portal.
 finops:
@@ -138,19 +158,30 @@ network: true
 overview: 'Findem is listed with 11 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Talent Intelligence, AI Sourcing, Talent Analytics, AI Agents, and Embedded AI.
 
 
-  Findem''s developer surface includes engineering blog and 9 more developer resources.'
+  Findem''s developer surface includes engineering blog and 11 more developer resources.'
 plans:
 - name: Findem Plans Pricing
   plan_count: 1
   slug: findem-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: Findem Rate Limits
   slug: findem-rate-limits
 score:
   band: minimal
-  composite: 9.3
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.49
+      facet: regulatory
+      mean: 18.8
+      score: 2.2
+      weight: 0.15
+    base: 12.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.43
   coverage:
     artifact_dirs: 9
     catalog_earned: 44.0
@@ -160,21 +191,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 71.4
-    operational_transparency: 5.3
-  previous_composite: 9.3
+    developer_ergonomics: 17.9
+    discoverability: 78.6
+    operational_transparency: 4.8
+  previous_composite: 10.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

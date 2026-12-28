@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-06'
+  score: 17.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Public GraphQL API maintained by the LAOS Foundation for Bridgeless Minting and Evolution of NFTs. Create collections, mint up to 700 NFTs atomically, evolve assets, broadcast to marketplaces, and run
@@ -173,7 +185,18 @@ overview: 'Freeverse is listed with 1 API on the [APIs.io](https://apis.io/) net
 random_paper: 7
 score:
   band: thin
-  composite: 33.0
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    base: 34.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.5
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -185,11 +208,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
-    contract_quality: 40.3
-    developer_ergonomics: 58.9
+    contract_quality: 46.2
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 33.0
+    operational_transparency: 23.8
+  previous_composite: 33.5
   provenance:
     conformance: derived
     mcp: derived
@@ -199,9 +222,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -221,8 +244,10 @@ skill_count: 2
 skills:
 - name: Create a LAOS collection and mint NFTs
   slug: freeverse-create-collection-and-mint
+  url: https://artifacts.apis.io/freeverse/skills/freeverse-create-collection-and-mint.md
 - name: Evolve LAOS assets and broadcast to marketplaces
   slug: freeverse-evolve-and-broadcast
+  url: https://artifacts.apis.io/freeverse/skills/freeverse-evolve-and-broadcast.md
 slug: freeverse
 tags:
 - Company

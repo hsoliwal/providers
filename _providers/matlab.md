@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-12-26'
 api_count: 13
 apis:
 - description: Call MATLAB from Python, allowing Python programs to start MATLAB, execute MATLAB functions, and exchange data between Python and MATLAB.
@@ -170,6 +182,18 @@ common:
   title: ''
   type: Login
   url: https://www.mathworks.com/login
+- group: other
+  title: ''
+  type: Features
+  url: https://www.mathworks.com/products/matlab.html
+- group: other
+  title: ''
+  type: UseCases
+  url: https://www.mathworks.com/solutions.html
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.mathworks.com/products/connections.html
 - group: build
   href: https://artifacts.apis.io/matlab/packages/matlab-packages.yml
   title: ''
@@ -297,7 +321,7 @@ description: 'MATLAB is the MathWorks programming platform for engineers and sci
 finops:
 - has_sources: true
   method: derived
-  name: Matlab Finops
+  name: MATLAB Finops
   primary_unit: subscription
   service_category: ''
   slug: matlab-finops
@@ -318,21 +342,32 @@ overview: 'MATLAB is listed with 13 APIs on the [APIs.io](https://apis.io/) netw
   The MATLAB catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  MATLAB''s developer surface includes developer portal, documentation, pricing, engineering blog, support, authentication, changelog, and 37 more developer resources.'
+  MATLAB''s developer surface includes developer portal, documentation, pricing, engineering blog, support, authentication, changelog, and 40 more developer resources.'
 plans:
-- name: Matlab Plans Pricing
+- name: MATLAB Plans Pricing
   plan_count: 12
   slug: matlab-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 11
-  name: Matlab Rate Limits
+  name: MATLAB Rate Limits
   slug: matlab-rate-limits
 score:
   band: exemplar
-  composite: 72.4
+  composite: 68.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    base: 65.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.24
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
@@ -340,25 +375,29 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 80.9
     contract_governance: 4.5
     contract_quality: 45.3
-    developer_ergonomics: 88.1
-    discoverability: 83.3
-    operational_transparency: 92.1
-  previous_composite: 72.4
+    developer_ergonomics: 88.4
+    discoverability: 86.7
+    operational_transparency: 85.7
+  previous_composite: 68.2
   provenance:
     conformance: derived
     mcp: first-party
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -367,19 +406,19 @@ score:
 screenshot: https://apis.io/screenshots/matlab/matlab-2026-06-20T185035.png
 security:
 - kind: authentication
-  name: Matlab Authentication
+  name: MATLAB Authentication
   slug: matlab-authentication
   summary_line: 7 schemes
 - kind: domain-security
-  name: Matlab Domain Security
+  name: MATLAB Domain Security
   slug: matlab-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Matlab Vulnerability Disclosure
+  name: MATLAB Vulnerability Disclosure
   slug: matlab-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Matlab Trust Center
+  name: MATLAB Trust Center
   slug: matlab-trust-center
   summary_line: SOC 3, SOC 2 Type II, ISO 27001
 slug: matlab

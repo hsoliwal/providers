@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 8.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: JSON-RPC 2.0 wallet backend for the MobileCoin network - manage accounts and addresses, build and submit transactions, read balances, and query the ledger and network status. Self-hosted; runs locally
@@ -202,10 +214,21 @@ overview: 'Mobilecoin is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Mobilecoin''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, authentication, and 24 more developer resources.'
-random_paper: 1
+random_paper: 17
 score:
   band: thin
-  composite: 34.2
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 19.5
+      score: 29.3
+      weight: 0.15
+    base: 32.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.53
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -215,13 +238,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 34.2
+    operational_transparency: 35.7
+  previous_composite: 33.5
   provenance:
     conformance: derived
     mcp: derived
@@ -231,9 +254,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -257,8 +280,10 @@ skill_count: 2
 skills:
 - name: Create an account and receive MobileCoin
   slug: mobilecoin-create-account-and-receive
+  url: https://artifacts.apis.io/mobilecoin/skills/mobilecoin-create-account-and-receive.md
 - name: Send a MobileCoin payment
   slug: mobilecoin-send-payment
+  url: https://artifacts.apis.io/mobilecoin/skills/mobilecoin-send-payment.md
 slug: mobilecoin
 tags:
 - Company

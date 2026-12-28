@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -18,133 +19,378 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 12
-  human_in_the_loop: 0
+- acting_count: 57
+  human_in_the_loop: 2
   name: Amazon Rekognition Agentic Access
-  operation_count: 15
+  operation_count: 80
   slug: amazon-rekognition-agentic-access
-  summary_line: 15 operations · 12 acting
-api_count: 19
+  summary_line: 80 operations · 57 acting · 2 human-in-the-loop
+api_count: 1
 apis:
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Identify celebrities in images and videos.
   name: Amazon Rekognition Celebrity Recognition API
+  phrasing_intents:
+  - id: recognizeCelebrities
+    intent: Recognize celebrities in an image
+    question: Which celebrities are in this photo?
+  - id: GetCelebrityRecognition
+    intent: Get celebrity recognition results for a video
+    question: How do I get the celebrities detected in a celebrity recognition video analysis?
+  - id: StartCelebrityRecognition
+    intent: Start celebrity recognition on a video
+    question: How do I detect celebrities in a stored video?
+  phrasing_ops: 3
   slug: amazon-rekognition-celebrity-recognition-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Detect inappropriate or explicit content.
   name: Amazon Rekognition Content Moderation API
+  phrasing_intents:
+  - id: detectModerationLabels
+    intent: Detect unsafe content in an image
+    question: Can I check a single image for nudity or suggestive content?
+  - id: GetContentModeration
+    intent: Get a video's moderation results
+    question: Has the inappropriate content analysis on my video finished?
+  - id: StartContentModeration
+    intent: Start video content moderation
+    question: How do I moderate a stored video for inappropriate content?
+  phrasing_ops: 3
   slug: amazon-rekognition-content-moderation-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Train and use custom image classifiers.
   name: Amazon Rekognition Custom Labels API
+  phrasing_intents:
+  - id: detectCustomLabels
+    intent: Detect custom labels in an image
+    question: How do I detect custom labels in a photo with my Rekognition Custom Labels model?
+  phrasing_ops: 1
   slug: amazon-rekognition-custom-labels-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Create and manage searchable face collections.
   name: Amazon Rekognition Face Collections API
+  phrasing_intents:
+  - id: createCollection
+    intent: Create a face collection
+    question: How do I create a new collection to store faces for a user?
+  - id: listCollections
+    intent: List face collections
+    question: Which face collections exist in my account?
+  - id: indexFaces
+    intent: Add faces to a collection
+    question: How do I add detected faces from an image to a Rekognition collection?
+  phrasing_ops: 3
   slug: amazon-rekognition-face-collections-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Verify that a user is physically present during identity verification.
   name: Amazon Rekognition Face Liveness API
+  phrasing_intents:
+  - id: createFaceLivenessSession
+    intent: Start a face liveness session
+    question: How do I start a face liveness session for identity verification?
+  - id: getFaceLivenessSessionResults
+    intent: Get the results of a face liveness session
+    question: What was the liveness confidence score for a session?
+  phrasing_ops: 2
   slug: amazon-rekognition-face-liveness-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Search for matching faces within collections.
   name: Amazon Rekognition Face Search API
+  phrasing_intents:
+  - id: searchFacesByImage
+    intent: Find faces in a collection from an image
+    question: How do I find people in a collection whose faces match the largest face in an image?
+  - id: GetFaceSearch
+    intent: Get results of a face search in a video
+    question: How do I get the faces found in a video that match people in my collection?
+  - id: StartFaceSearch
+    intent: Search a video for faces in a collection
+    question: How do I find people in a stored video by matching them against my face collection?
+  phrasing_ops: 3
   slug: amazon-rekognition-face-search-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Detect and analyze faces with detailed attributes.
   name: Amazon Rekognition Facial Analysis API
+  phrasing_intents:
+  - id: detectFaces
+    intent: Detect faces in an image
+    question: How do I detect the faces in an image?
+  - id: compareFaces
+    intent: Compare faces between two images
+    question: Can I compare a face in one image to faces in another?
+  phrasing_ops: 2
   slug: amazon-rekognition-facial-analysis-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Detect labels, objects, scenes, and concepts in images.
   name: Amazon Rekognition Image Analysis API
+  phrasing_intents:
+  - id: detectLabels
+    intent: Detect labels in an image
+    question: What objects, people and events does Rekognition see in my image?
+  phrasing_ops: 1
   slug: amazon-rekognition-image-analysis-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Asynchronous analysis of videos stored in Amazon S3.
   name: Amazon Rekognition Stored Video Analysis API
+  phrasing_intents:
+  - id: startLabelDetection
+    intent: Detect labels in a stored video
+    question: How do I detect labels in a video stored in S3?
+  - id: getLabelDetection
+    intent: Get label detection results for a video
+    question: How do I get the labels detected in a video after starting label detection?
+  phrasing_ops: 2
   slug: amazon-rekognition-stored-video-analysis-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Detect and extract text from images and videos.
   name: Amazon Rekognition Text Detection API
+  phrasing_intents:
+  - id: detectText
+    intent: Detect text in an image
+    question: How do I extract the text that appears in a photo?
+  - id: GetTextDetection
+    intent: Get text detection results from a video job
+    question: How do I get the text detected in a video after the job finishes?
+  - id: StartTextDetection
+    intent: Start text detection on a stored video
+    question: How do I detect text in a video stored in my S3 bucket?
+  phrasing_ops: 3
   slug: amazon-rekognition-text-detection-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Rekognition Dataset API from Amazon Rekognition — 3 operation(s) for rekognition dataset.
   name: Amazon Rekognition Rekognition Dataset API
+  phrasing_intents:
+  - id: CreateDataset
+    intent: Create a Custom Labels dataset
+    question: How do I create a training dataset for a Custom Labels project?
+  - id: DeleteDataset
+    intent: Delete a Custom Labels dataset
+    question: How do I delete a Custom Labels dataset?
+  - id: DescribeDataset
+    intent: Describe a Custom Labels dataset
+    question: What is the status and statistics of a Custom Labels dataset?
+  phrasing_ops: 3
   slug: amazon-rekognition-dataset-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Rekognition Face API from Amazon Rekognition — 6 operation(s) for rekognition face.
   name: Amazon Rekognition Rekognition Face API
+  phrasing_intents:
+  - id: AssociateFaces
+    intent: Associate faces with a user ID
+    question: How do I link a face to a user ID so I can identify them later?
+  - id: DeleteFaces
+    intent: Delete faces from a collection
+    question: How do I remove specific faces from a collection?
+  - id: DisassociateFaces
+    intent: Remove faces from a user ID
+    question: How do I unlink a face from a user ID?
+  - id: ListFaces
+    intent: List faces in a collection
+    question: Which faces are stored in my collection?
+  - id: SearchFaces
+    intent: Find faces matching a face ID
+    question: How do I find which faces in a collection match a given face ID?
+  phrasing_ops: 5
   slug: amazon-rekognition-face-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Rekognition Media Analysis Job API from Amazon Rekognition — 3 operation(s) for rekognition media analysis job.
   name: Amazon Rekognition Rekognition Media Analysis Job API
+  phrasing_intents:
+  - id: GetMediaAnalysisJob
+    intent: Get results of a media analysis job
+    question: How do I get the results of a media analysis job?
+  - id: ListMediaAnalysisJobs
+    intent: List media analysis jobs
+    question: Which media analysis jobs have I started?
+  - id: StartMediaAnalysisJob
+    intent: Start a media analysis job
+    question: How do I start a media analysis job on a manifest file?
+  phrasing_ops: 3
   slug: amazon-rekognition-media-analysis-job-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Rekognition Operations API from Amazon Rekognition — 21 operation(s) for rekognition operations.
   name: Amazon Rekognition Rekognition Operations API
+  phrasing_intents:
+  - id: CopyProjectVersion
+    intent: Copy a Custom Labels model version
+    question: How do I copy a trained Custom Labels model version to another project?
+  - id: DetectProtectiveEquipment
+    intent: Detect PPE worn by people in an image
+    question: How do I check whether people in a photo are wearing face masks or gloves?
+  - id: DistributeDatasetEntries
+    intent: Split a Custom Labels training dataset
+    question: How do I move 20% of my training dataset images into the test dataset?
+  - id: DeleteCollection
+    intent: Delete a face collection
+    question: How do I delete a collection and all the faces it contains?
+  - id: DescribeCollection
+    intent: Describe a face collection
+    question: How many faces are indexed in a collection?
+  - id: GetCelebrityInfo
+    intent: Get information about a celebrity
+    question: How do I get the name and web links for a celebrity ID?
+  - id: GetFaceDetection
+    intent: Get face detection results for a video job
+    question: How do I retrieve the face detection results from a video analysis job?
+  - id: StartFaceDetection
+    intent: Start face detection in a video
+    question: How do I detect faces in a stored video?
+  phrasing_ops: 18
   slug: amazon-rekognition-operations-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Rekognition Project API from Amazon Rekognition — 3 operation(s) for rekognition project.
   name: Amazon Rekognition Rekognition Project API
+  phrasing_intents:
+  - id: CreateProject
+    intent: Create a Rekognition project
+    question: How do I create a project for custom labels or adapters?
+  - id: DeleteProject
+    intent: Delete a Rekognition project
+    question: How do I delete a project that is no longer used?
+  - id: DescribeProjects
+    intent: List Rekognition projects
+    question: Which Rekognition projects do I have?
+  phrasing_ops: 3
   slug: amazon-rekognition-project-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Rekognition Project Policy API from Amazon Rekognition — 3 operation(s) for rekognition project policy.
   name: Amazon Rekognition Rekognition Project Policy API
+  phrasing_intents:
+  - id: DeleteProjectPolicy
+    intent: Delete a project policy
+    question: How do I revoke a policy attached to a Custom Labels project?
+  - id: ListProjectPolicies
+    intent: List policies attached to a project
+    question: Which policies are attached to my Custom Labels project?
+  - id: PutProjectPolicy
+    intent: Attach a policy to a project
+    question: How do I let a trusted account copy a model from my project?
+  phrasing_ops: 3
   slug: amazon-rekognition-project-policy-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Rekognition Project Version API from Amazon Rekognition — 5 operation(s) for rekognition project version.
   name: Amazon Rekognition Rekognition Project Version API
+  phrasing_intents:
+  - id: CreateProjectVersion
+    intent: Create a version of a Rekognition Custom Labels project
+    question: How do I train a new version of a Rekognition Custom Labels model?
+  - id: DeleteProjectVersion
+    intent: Delete a Rekognition project version
+    question: How do I delete a Rekognition Custom Labels model version?
+  - id: DescribeProjectVersions
+    intent: Describe versions of a Rekognition project
+    question: What is the status of each version of my Rekognition project?
+  - id: StartProjectVersion
+    intent: Start a running Rekognition Custom Labels model
+    question: How do I start a trained Custom Labels model so I can detect labels in images?
+  - id: StopProjectVersion
+    intent: Stop a running Rekognition Custom Labels model
+    question: How do I stop a running Custom Labels model to stop being charged?
+  phrasing_ops: 5
   slug: amazon-rekognition-project-version-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Rekognition Stream Processor API from Amazon Rekognition — 7 operation(s) for rekognition stream processor.
   name: Amazon Rekognition Rekognition Stream Processor API
+  phrasing_intents:
+  - id: CreateStreamProcessor
+    intent: Create a stream processor for live video analysis
+    question: How do I detect faces or labels in a live video stream with Rekognition?
+  - id: DeleteStreamProcessor
+    intent: Delete a stream processor
+    question: How do I delete a stream processor I no longer need?
+  - id: DescribeStreamProcessor
+    intent: Get details of a stream processor
+    question: What input, output and status does a stream processor have?
+  - id: ListStreamProcessors
+    intent: List stream processors
+    question: Which stream processors have I created?
+  - id: StartStreamProcessor
+    intent: Start a stream processor
+    question: How do I start a stream processor that's already been created?
+  - id: StopStreamProcessor
+    intent: Stop a running stream processor
+    question: How do I stop a stream processor that's running?
+  - id: UpdateStreamProcessor
+    intent: Update a stream processor
+    question: Can I change the settings of a stream processor after creating it?
+  phrasing_ops: 7
   slug: amazon-rekognition-stream-processor-api
-- baseURL: https://rekognition.amazonaws.com
+- baseURL: https://rekognition.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Rekognition User API from Amazon Rekognition — 5 operation(s) for rekognition user.
   name: Amazon Rekognition Rekognition User API
+  phrasing_intents:
+  - id: CreateUser
+    intent: Add a user to a collection
+    question: How do I add a person to a Rekognition collection by their user ID?
+  - id: DeleteUser
+    intent: Delete a user from a collection
+    question: How do I remove a user from a collection?
+  - id: ListUsers
+    intent: List users in a collection
+    question: Which users are in my collection?
+  - id: SearchUsers
+    intent: Find users by face ID or user ID
+    question: How do I find which user a face ID belongs to?
+  - id: SearchUsersByImage
+    intent: Find users matching a face in an image
+    question: How do I find which users match a face in a photo?
+  phrasing_ops: 5
   slug: amazon-rekognition-user-api
 arazzos:
 - description: Recognize celebrities in an image and then label the same image for scene context.
@@ -180,7 +426,7 @@ arazzos:
 - description: Start an asynchronous video label detection job, poll until it succeeds, then read the results.
   name: Amazon Rekognition Video Label Detection Job
   slug: amazon-rekognition-video-label-detection-job-workflow
-artifact_total: 186
+artifact_total: 271
 collections:
 - collection_type: postman
   name: Amazon Rekognition
@@ -219,6 +465,85 @@ collections:
   name: Amazon Rekognition
   slug: open-amazon-rekognition
 common:
+- group: agent
+  href: https://artifacts.apis.io/amazon-rekognition/llms/amazon-rekognition-api-reference-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-rekognition-api-reference-llms.txt
+- group: build
+  href: https://artifacts.apis.io/amazon-rekognition/mcp/amazon-rekognition-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/amazon-rekognition-tool-crosswalk.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/rekognition/latest/dg/getting-started.html
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/rekognition/latest/APIReference/Welcome.html
+- group: other
+  title: ''
+  type: Resources
+  url: https://aws.amazon.com/rekognition/resources/
+- group: design
+  href: https://artifacts.apis.io/amazon-rekognition/rules/amazon-rekognition-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-rekognition-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-rekognition/rules/amazon-rekognition-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-rekognition-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-rekognition/rules/amazon-rekognition-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-rekognition-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-rekognition/vocabulary/amazon-rekognition-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-rekognition-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-rekognition/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-rekognition/conventions/amazon-rekognition-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-rekognition-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html
+- group: other
+  href: https://artifacts.apis.io/amazon-rekognition/hosts/amazon-rekognition-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/amazon-rekognition-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-rekognition/vendors/amazon-rekognition-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/amazon-rekognition-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-rekognition/packages/amazon-rekognition-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-rekognition-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
 - group: operate
   href: https://artifacts.apis.io/amazon-rekognition/rate-limits/amazon-rekognition-rate-limits.yml
   title: ''
@@ -339,57 +664,57 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-rekognition/overview
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-celebrity-scene-context-workflow.yml
-  title: ''
+  title: Amazon Rekognition Celebrity Scene Context
   type: Arazzo
   url: arazzo/amazon-rekognition-celebrity-scene-context-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-custom-labels-and-moderate-workflow.yml
-  title: ''
+  title: Amazon Rekognition Custom Labels and Moderate
   type: Arazzo
   url: arazzo/amazon-rekognition-custom-labels-and-moderate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-detect-then-compare-faces-workflow.yml
-  title: ''
+  title: Amazon Rekognition Detect then Compare Faces
   type: Arazzo
   url: arazzo/amazon-rekognition-detect-then-compare-faces-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-enroll-and-search-face-workflow.yml
-  title: ''
+  title: Amazon Rekognition Enroll and Search a Face
   type: Arazzo
   url: arazzo/amazon-rekognition-enroll-and-search-face-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-face-liveness-session-workflow.yml
-  title: ''
+  title: Amazon Rekognition Face Liveness Session
   type: Arazzo
   url: arazzo/amazon-rekognition-face-liveness-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-label-and-moderate-image-workflow.yml
-  title: ''
+  title: Amazon Rekognition Label and Moderate an Image
   type: Arazzo
   url: arazzo/amazon-rekognition-label-and-moderate-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-quality-gated-enrollment-workflow.yml
-  title: ''
+  title: Amazon Rekognition Quality Gated Enrollment
   type: Arazzo
   url: arazzo/amazon-rekognition-quality-gated-enrollment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-reuse-or-create-collection-enroll-workflow.yml
-  title: ''
+  title: Amazon Rekognition Reuse or Create Collection then Enroll
   type: Arazzo
   url: arazzo/amazon-rekognition-reuse-or-create-collection-enroll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-text-and-moderation-screen-workflow.yml
-  title: ''
+  title: Amazon Rekognition Text and Moderation Screen
   type: Arazzo
   url: arazzo/amazon-rekognition-text-and-moderation-screen-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-verify-face-against-collection-workflow.yml
-  title: ''
+  title: Amazon Rekognition Verify a Face Against a Collection
   type: Arazzo
   url: arazzo/amazon-rekognition-verify-face-against-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-video-label-detection-job-workflow.yml
-  title: ''
+  title: Amazon Rekognition Video Label Detection Job
   type: Arazzo
   url: arazzo/amazon-rekognition-video-label-detection-job-workflow.yml
 - group: start
@@ -435,7 +760,7 @@ common:
 - group: company
   title: ''
   type: Blog
-  url: https://aws.amazon.com/blogs/machine-learning/
+  url: https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-rekognition/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -1023,6 +1348,30 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-rekognition-video-example.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-rekognition/terms/amazon-rekognition-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-rekognition-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-rekognition/privacy/amazon-rekognition-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-rekognition-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-rekognition/compliance/amazon-rekognition-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-rekognition-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-rekognition/eligibility/amazon-rekognition-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-rekognition-eligibility.yml
 created: '2024-01-15'
 description: Amazon Rekognition is a cloud-based computer vision service that makes it easy to add image and video analysis to your applications, providing capabilities such as object and scene detection, facial analysis, face comparison, celebrity recognition, text detection, content moderation, custom labels, face liveness detection, and streaming video analysis using deep learning technology.
 examples:
@@ -1172,7 +1521,30 @@ finops:
   slug: amazon-rekognition-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Process images and videos stored in Amazon S3 buckets directly without downloading content.
+  name: Amazon S3
+- description: Analyze live video streams in real-time by integrating with Kinesis Video Streams for streaming analysis.
+  name: Amazon Kinesis Video Streams
+- description: Trigger serverless analysis pipelines by invoking Rekognition from Lambda functions in event-driven architectures.
+  name: AWS Lambda
+- description: Receive asynchronous notifications when stored video analysis jobs complete via Amazon SNS.
+  name: Amazon SNS
+- description: Control access to Rekognition APIs using AWS Identity and Access Management policies and roles.
+  name: AWS IAM
+- description: Monitor Rekognition API usage, latency, and error metrics through CloudWatch dashboards and alarms.
+  name: Amazon CloudWatch
+- description: Orchestrate multi-step computer vision workflows using Step Functions to chain Rekognition operations.
+  name: AWS Step Functions
+- description: Route low-confidence Rekognition predictions to human reviewers using Amazon Augmented AI for quality control.
+  name: Amazon Augmented AI (A2I)
 json_schemas:
+- name: AssociateFacesRequest
+  property_count: 5
+  slug: amazon-rekognition-associate-faces-request
+- name: AssociateFacesResponse
+  property_count: 3
+  slug: amazon-rekognition-associate-faces-response
 - name: BoundingBox
   property_count: 4
   slug: amazon-rekognition-bounding-box
@@ -1182,18 +1554,69 @@ json_schemas:
 - name: CompareFacesResponse
   property_count: 3
   slug: amazon-rekognition-compare-faces-response
+- name: CopyProjectVersionRequest
+  property_count: 7
+  slug: amazon-rekognition-copy-project-version-request
 - name: CreateCollectionRequest
   property_count: 2
   slug: amazon-rekognition-create-collection-request
 - name: CreateCollectionResponse
   property_count: 3
   slug: amazon-rekognition-create-collection-response
+- name: CreateDatasetRequest
+  property_count: 4
+  slug: amazon-rekognition-create-dataset-request
+- name: CreateDatasetResponse
+  property_count: 1
+  slug: amazon-rekognition-create-dataset-response
 - name: CreateFaceLivenessSessionRequest
   property_count: 3
   slug: amazon-rekognition-create-face-liveness-session-request
 - name: CreateFaceLivenessSessionResponse
   property_count: 1
   slug: amazon-rekognition-create-face-liveness-session-response
+- name: CreateProjectVersionRequest
+  property_count: 9
+  slug: amazon-rekognition-create-project-version-request
+- name: CreateStreamProcessorRequest
+  property_count: 10
+  slug: amazon-rekognition-create-stream-processor-request
+- name: CreateUserRequest
+  property_count: 3
+  slug: amazon-rekognition-create-user-request
+- name: DeleteDatasetRequest
+  property_count: 1
+  slug: amazon-rekognition-delete-dataset-request
+- name: DeleteDatasetResponse
+  property_count: 0
+  slug: amazon-rekognition-delete-dataset-response
+- name: DeleteProjectPolicyRequest
+  property_count: 3
+  slug: amazon-rekognition-delete-project-policy-request
+- name: DeleteProjectPolicyResponse
+  property_count: 0
+  slug: amazon-rekognition-delete-project-policy-response
+- name: DeleteUserRequest
+  property_count: 3
+  slug: amazon-rekognition-delete-user-request
+- name: DescribeDatasetRequest
+  property_count: 1
+  slug: amazon-rekognition-describe-dataset-request
+- name: DescribeDatasetResponse
+  property_count: 1
+  slug: amazon-rekognition-describe-dataset-response
+- name: DescribeProjectVersionsRequest
+  property_count: 4
+  slug: amazon-rekognition-describe-project-versions-request
+- name: DescribeProjectVersionsResponse
+  property_count: 2
+  slug: amazon-rekognition-describe-project-versions-response
+- name: DescribeProjectsRequest
+  property_count: 4
+  slug: amazon-rekognition-describe-projects-request
+- name: DescribeStreamProcessorResponse
+  property_count: 14
+  slug: amazon-rekognition-describe-stream-processor-response
 - name: DetectCustomLabelsRequest
   property_count: 4
   slug: amazon-rekognition-detect-custom-labels-request
@@ -1224,18 +1647,60 @@ json_schemas:
 - name: DetectLabelsResponse
   property_count: 3
   slug: amazon-rekognition-detectlabelsresponse
+- name: DisassociateFacesRequest
+  property_count: 4
+  slug: amazon-rekognition-disassociate-faces-request
+- name: DisassociateFacesResponse
+  property_count: 3
+  slug: amazon-rekognition-disassociate-faces-response
 - name: FaceDetail
   property_count: 6
   slug: amazon-rekognition-face-detail
+- name: GetCelebrityRecognitionRequest
+  property_count: 4
+  slug: amazon-rekognition-get-celebrity-recognition-request
+- name: GetCelebrityRecognitionResponse
+  property_count: 8
+  slug: amazon-rekognition-get-celebrity-recognition-response
+- name: GetContentModerationRequest
+  property_count: 5
+  slug: amazon-rekognition-get-content-moderation-request
+- name: GetContentModerationResponse
+  property_count: 10
+  slug: amazon-rekognition-get-content-moderation-response
 - name: GetFaceLivenessSessionResultsRequest
   property_count: 1
   slug: amazon-rekognition-get-face-liveness-session-results-request
 - name: GetFaceLivenessSessionResultsResponse
   property_count: 5
   slug: amazon-rekognition-get-face-liveness-session-results-response
+- name: GetFaceSearchRequest
+  property_count: 4
+  slug: amazon-rekognition-get-face-search-request
+- name: GetFaceSearchResponse
+  property_count: 8
+  slug: amazon-rekognition-get-face-search-response
+- name: GetLabelDetectionRequest
+  property_count: 5
+  slug: amazon-rekognition-get-label-detection-request
 - name: GetLabelDetectionResponse
   property_count: 7
   slug: amazon-rekognition-get-label-detection-response
+- name: GetMediaAnalysisJobRequest
+  property_count: 1
+  slug: amazon-rekognition-get-media-analysis-job-request
+- name: GetMediaAnalysisJobResponse
+  property_count: 12
+  slug: amazon-rekognition-get-media-analysis-job-response
+- name: GetSegmentDetectionResponse
+  property_count: 10
+  slug: amazon-rekognition-get-segment-detection-response
+- name: GetTextDetectionRequest
+  property_count: 3
+  slug: amazon-rekognition-get-text-detection-request
+- name: GetTextDetectionResponse
+  property_count: 9
+  slug: amazon-rekognition-get-text-detection-response
 - name: GetVideoJobResultRequest
   property_count: 5
   slug: amazon-rekognition-get-video-job-result-request
@@ -1254,12 +1719,48 @@ json_schemas:
 - name: Label
   property_count: 4
   slug: amazon-rekognition-label
+- name: ListCollectionsRequest
+  property_count: 2
+  slug: amazon-rekognition-list-collections-request
 - name: ListCollectionsResponse
   property_count: 3
   slug: amazon-rekognition-list-collections-response
+- name: ListDatasetEntriesRequest
+  property_count: 7
+  slug: amazon-rekognition-list-dataset-entries-request
+- name: ListFacesRequest
+  property_count: 5
+  slug: amazon-rekognition-list-faces-request
+- name: ListMediaAnalysisJobsRequest
+  property_count: 2
+  slug: amazon-rekognition-list-media-analysis-jobs-request
+- name: ListMediaAnalysisJobsResponse
+  property_count: 2
+  slug: amazon-rekognition-list-media-analysis-jobs-response
+- name: ListProjectPoliciesRequest
+  property_count: 3
+  slug: amazon-rekognition-list-project-policies-request
+- name: ListProjectPoliciesResponse
+  property_count: 2
+  slug: amazon-rekognition-list-project-policies-response
+- name: ListStreamProcessorsRequest
+  property_count: 2
+  slug: amazon-rekognition-list-stream-processors-request
+- name: ListStreamProcessorsResponse
+  property_count: 2
+  slug: amazon-rekognition-list-stream-processors-response
+- name: LivenessRequestStream
+  property_count: 2
+  slug: amazon-rekognition-liveness-request-stream
 - name: NotificationChannel
   property_count: 2
   slug: amazon-rekognition-notification-channel
+- name: PutProjectPolicyRequest
+  property_count: 4
+  slug: amazon-rekognition-put-project-policy-request
+- name: PutProjectPolicyResponse
+  property_count: 1
+  slug: amazon-rekognition-put-project-policy-response
 - name: RecognizeCelebritiesResponse
   property_count: 2
   slug: amazon-rekognition-recognize-celebrities-response
@@ -1272,12 +1773,75 @@ json_schemas:
 - name: SearchFacesByImageResponse
   property_count: 4
   slug: amazon-rekognition-search-faces-by-image-response
+- name: SearchUsersByImageRequest
+  property_count: 5
+  slug: amazon-rekognition-search-users-by-image-request
+- name: SearchUsersByImageResponse
+  property_count: 4
+  slug: amazon-rekognition-search-users-by-image-response
+- name: SearchUsersRequest
+  property_count: 5
+  slug: amazon-rekognition-search-users-request
+- name: SearchUsersResponse
+  property_count: 4
+  slug: amazon-rekognition-search-users-response
+- name: StartCelebrityRecognitionRequest
+  property_count: 4
+  slug: amazon-rekognition-start-celebrity-recognition-request
+- name: StartCelebrityRecognitionResponse
+  property_count: 1
+  slug: amazon-rekognition-start-celebrity-recognition-response
+- name: StartContentModerationRequest
+  property_count: 5
+  slug: amazon-rekognition-start-content-moderation-request
+- name: StartContentModerationResponse
+  property_count: 1
+  slug: amazon-rekognition-start-content-moderation-response
+- name: StartFaceLivenessSessionResponse
+  property_count: 2
+  slug: amazon-rekognition-start-face-liveness-session-response
+- name: StartFaceSearchRequest
+  property_count: 6
+  slug: amazon-rekognition-start-face-search-request
+- name: StartFaceSearchResponse
+  property_count: 1
+  slug: amazon-rekognition-start-face-search-response
 - name: StartLabelDetectionRequest
   property_count: 7
   slug: amazon-rekognition-start-label-detection-request
+- name: StartLabelDetectionResponse
+  property_count: 1
+  slug: amazon-rekognition-start-label-detection-response
+- name: StartMediaAnalysisJobRequest
+  property_count: 6
+  slug: amazon-rekognition-start-media-analysis-job-request
+- name: StartMediaAnalysisJobResponse
+  property_count: 1
+  slug: amazon-rekognition-start-media-analysis-job-response
+- name: StartProjectVersionRequest
+  property_count: 3
+  slug: amazon-rekognition-start-project-version-request
+- name: StartProjectVersionResponse
+  property_count: 1
+  slug: amazon-rekognition-start-project-version-response
+- name: StartStreamProcessorRequest
+  property_count: 3
+  slug: amazon-rekognition-start-stream-processor-request
+- name: StartTextDetectionRequest
+  property_count: 5
+  slug: amazon-rekognition-start-text-detection-request
+- name: StartTextDetectionResponse
+  property_count: 1
+  slug: amazon-rekognition-start-text-detection-response
 - name: StartVideoJobResponse
   property_count: 1
   slug: amazon-rekognition-start-video-job-response
+- name: StopProjectVersionResponse
+  property_count: 1
+  slug: amazon-rekognition-stop-project-version-response
+- name: UpdateStreamProcessorRequest
+  property_count: 5
+  slug: amazon-rekognition-update-stream-processor-request
 - name: Video
   property_count: 1
   slug: amazon-rekognition-video
@@ -1397,20 +1961,20 @@ jsonld:
   slug: amazon-rekognition-context
 layout: provider
 mcp_servers:
-- description: Local (stdio) MCP server; 8 tools listed.
-  name: Amazon Rekognition MCP Server
-  slug: awslabs-amazon-rekognition-mcp-server
-modified: '2026-09-16'
+- description: Remote MCP server at aws-mcp.us-east-1.api.aws.
+  name: Amazon Rekognition MCP servers
+  slug: amazon-rekognition-mcp-servers
+modified: '2026-12-24'
 name: Amazon Rekognition
 nav: Providers
 network: true
-overview: 'Amazon Rekognition is listed with 19 APIs on the [APIs.io](https://apis.io/) network, including Celebrity Recognition API, Content Moderation API, Custom Labels API, and 16 more. Tagged areas include Amazon Web Services, Celebrity Recognition, Computer Vision, Content Moderation, and Custom Labels.
+overview: 'Amazon Rekognition publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Celebrity Recognition API, Content Moderation API, Custom Labels API, and 16 more. Tagged areas include Amazon Web Services, Celebrity Recognition, Computer Vision, Content Moderation, and Custom Labels.
 
 
-  The Amazon Rekognition catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Rekognition catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Rekognition''s developer surface includes authentication, changelog, CLI, developer portal, documentation, developer console, signup flow, and 158 more developer resources.'
+  Amazon Rekognition''s developer surface includes getting-started guide, API reference, signup flow, authentication, changelog, CLI, developer portal, and 180 more developer resources.'
 plans:
 - name: Amazon Rekognition Plans Pricing
   plan_count: 13
@@ -1418,9 +1982,9 @@ plans:
 - name: Amazon Rekognition Price Estimates
   plan_count: 0
   slug: amazon-rekognition-price-estimates
-random_paper: 12
+random_paper: 4
 rate_limits:
-- limit_count: 5
+- limit_count: 11
   name: Amazon Rekognition Rate Limits
   slug: amazon-rekognition-rate-limits
 rules:
@@ -1436,6 +2000,18 @@ rules:
     warn: 4
   slug: amazon-rekognition-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon Rekognition API Rules
+  rule_count: 64
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-rekognition-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -1449,37 +2025,55 @@ rules:
   slug: amazon-rekognition-spectral-rules
 score:
   band: exemplar
-  composite: 71.9
+  composite: 77.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.27
+      facet: regulatory
+      mean: 17.9
+      score: 33.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 74.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.56
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 75.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    artifact_dirs: 49
+    catalog_earned: 93.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: -3.5
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 68.5
-    developer_ergonomics: 72.6
-    discoverability: 71.7
-    operational_transparency: 52.6
+    contract_quality: 70.6
+    developer_ergonomics: 82.0
+    discoverability: 76.7
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.5
+  previous_composite: 81.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
-      marker_coverage: 100.0
-      total: 20
+      derived: 6
+      marker_coverage: 73.7
+      total: 19
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -1491,9 +2085,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1515,7 +2109,39 @@ security:
 - kind: trust-center
   name: Amazon Rekognition Trust Center
   slug: amazon-rekognition-trust-center
-  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+  summary_line: trust center published
+skill_count: 10
+skills:
+- name: celebrity-scene-context
+  slug: amazon-rekognition-celebrity-scene-context
+  url: https://artifacts.apis.io/amazon-rekognition/skills/amazon-rekognition-celebrity-scene-context.md
+- name: compare-faces
+  slug: amazon-rekognition-compare-faces
+  url: https://artifacts.apis.io/amazon-rekognition/skills/amazon-rekognition-compare-faces.md
+- name: custom-labels-and-moderate
+  slug: amazon-rekognition-custom-labels-and-moderate
+  url: https://artifacts.apis.io/amazon-rekognition/skills/amazon-rekognition-custom-labels-and-moderate.md
+- name: enroll-and-search-face
+  slug: amazon-rekognition-enroll-and-search-face
+  url: https://artifacts.apis.io/amazon-rekognition/skills/amazon-rekognition-enroll-and-search-face.md
+- name: face-liveness-session
+  slug: amazon-rekognition-face-liveness-session
+  url: https://artifacts.apis.io/amazon-rekognition/skills/amazon-rekognition-face-liveness-session.md
+- name: label-and-moderate-image
+  slug: amazon-rekognition-label-and-moderate-image
+  url: https://artifacts.apis.io/amazon-rekognition/skills/amazon-rekognition-label-and-moderate-image.md
+- name: quality-gated-enrollment
+  slug: amazon-rekognition-quality-gated-enrollment
+  url: https://artifacts.apis.io/amazon-rekognition/skills/amazon-rekognition-quality-gated-enrollment.md
+- name: text-and-moderation-screen
+  slug: amazon-rekognition-text-and-moderation-screen
+  url: https://artifacts.apis.io/amazon-rekognition/skills/amazon-rekognition-text-and-moderation-screen.md
+- name: verify-face-against-collection
+  slug: amazon-rekognition-verify-face-against-collection
+  url: https://artifacts.apis.io/amazon-rekognition/skills/amazon-rekognition-verify-face-against-collection.md
+- name: video-label-detection
+  slug: amazon-rekognition-video-label-detection
+  url: https://artifacts.apis.io/amazon-rekognition/skills/amazon-rekognition-video-label-detection.md
 slug: amazon-rekognition
 tags:
 - Amazon Web Services

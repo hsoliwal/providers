@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Agentio's hosted, remote Model Context Protocol server. A brand adds https://mcp.agentio.com/mcp to any MCP client (Claude, ChatGPT, or any other custom-connector host), authorizes over OAuth 2.1, and
@@ -164,6 +176,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/agentio-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/agentio/terms/agentio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentio/privacy/agentio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentio/compliance/agentio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agentio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/agentio/eligibility/agentio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentio/ai-preferences/agentio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentio/data-license/agentio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentio-data-license.yml
 created: '2026-07-17'
 description: Agentio is an AI-native platform for creator advertising that connects brands with content creators across YouTube, Meta, and beyond. The two-sided platform gives brands agentic tooling to build, automate, and scale creator programs — handling creator matching and vetting, performance prediction from first-party creator data, campaign management, full-funnel measurement, and optimization — while giving creators personalized opportunities from top brands without manual negotiation. Founded by Arthur Leopold and Jonathan Meyers and based in Brooklyn, New York, Agentio holds official API marketing-partner status with closed advertising ecosystems and has raised $56M total, including a $40M Series B led by Forerunner at a $340M valuation. Agentio operates a private product application (app.agentio.com) and publishes no REST OpenAPI, GraphQL schema, or developer portal — but it does run a documented, production hosted MCP (Model Context Protocol) server, the Agentio Brand Connector
   at https://mcp.agentio.com/mcp, which lets a brand read its own campaigns, creator deals and deliverables, YouTube ad performance, and conversion reporting from any MCP client such as Claude or ChatGPT. Access is read-only, scoped to a single brand, and gated by OAuth 2.1 with PKCE and dynamic client registration.
@@ -180,7 +222,7 @@ network: true
 overview: 'Agentio is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AdTech, Advertising, Creator Economy, and Influencer Marketing.
 
 
-  Agentio''s developer surface includes engineering blog, support, documentation, getting-started guide, signup flow, authentication, and 19 more developer resources.'
+  Agentio''s developer surface includes engineering blog, support, documentation, getting-started guide, signup flow, authentication, and 25 more developer resources.'
 plans:
 - name: Agentio Plans Pricing
   plan_count: 0
@@ -197,9 +239,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 31.3
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    base: 30.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.14
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -207,12 +260,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 68.3
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -220,7 +273,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.3
+  previous_composite: 33.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -229,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Open access
-  onboarding: open
-  pricing: freemium
-  public: true
+  label: Paid (free trial) · Self-serve signup
+  onboarding: self-serve
+  pricing: paid
+  public: false
   source:
   - plans
   - authentication
@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-06'
+  score: 48.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -124,6 +136,14 @@ common:
   title: ''
   type: Blog
   url: https://templated.io/rss.xml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/templated-io/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/templated-io/mcp-server-templated
 created: '2026-06-25'
 description: Templated is an API for automated image, video, and PDF generation from reusable templates. Designers build templates in a drag-and-drop editor, then the REST API renders them at scale by overriding layer content, with synchronous and asynchronous rendering, batch and multi-page output, and webhook callbacks.
 finops:
@@ -144,13 +164,13 @@ modified: '2026-06-25'
 name: Templated
 nav: Providers
 network: true
-overview: 'Templated publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Renders API and Templates API. Tagged areas include Image Generation, PDF Generation, Templates, Rendering, and Automation.
+overview: 'Templated publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Renders API and Templates API. Tagged areas include Image Generation, PDF Generation, Templates, Rendering, and Automation.
 
 
   The Templated catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Templated''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  Templated''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Templated Plans Pricing
   plan_count: 4
@@ -175,7 +195,24 @@ rules:
   slug: templated-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.51
+      facet: regulatory
+      mean: 17.9
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.71
   coverage:
     artifact_dirs: 18
     catalog_earned: 47.5
@@ -185,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 50.2
-    developer_ergonomics: 31.0
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 31.3
+    contract_quality: 54.7
+    developer_ergonomics: 36.5
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 30.7
   provenance:
     agentic_access: derived
     contracts:
@@ -205,13 +242,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/templated/templated-2026-10-11T130751.png
 security:
 - kind: authentication

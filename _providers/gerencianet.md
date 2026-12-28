@@ -21,34 +21,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 107
   human_in_the_loop: 1
-  name: Gerencianet Agentic Access
+  name: Efí Pay (Gerencianet) Agentic Access
   operation_count: 169
   slug: gerencianet-agentic-access
   summary_line: 169 operations · 107 acting · 1 human-in-the-loop
@@ -1016,7 +1028,7 @@ common:
   url: packages/gerencianet-packages.yml
 - group: other
   href: https://artifacts.apis.io/gerencianet/capabilities/gerencianet-capability-edges.yml
-  title: ''
+  title: Efí Pay (Gerencianet) Business Capability Map
   type: CapabilityMap
   url: capabilities/gerencianet-capability-edges.yml
 - group: agent
@@ -1045,62 +1057,62 @@ common:
   url: https://www.postman.com/kinlaneapi/ef-pay-gerencianet/overview
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-account-onboarding-workflow.yml
-  title: ''
+  title: Efí Account Onboarding
   type: Arazzo
   url: arazzo/gerencianet-account-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-account-webhook-setup-workflow.yml
-  title: ''
+  title: Efí Account Webhook Setup
   type: Arazzo
   url: arazzo/gerencianet-account-webhook-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-bill-payment-workflow.yml
-  title: ''
+  title: Efí Bill Payment by Bar Code
   type: Arazzo
   url: arazzo/gerencianet-bill-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-boleto-charge-issue-workflow.yml
-  title: ''
+  title: Efí Boleto Charge Issue
   type: Arazzo
   url: arazzo/gerencianet-boleto-charge-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-card-charge-refund-workflow.yml
-  title: ''
+  title: Efí Card Charge Refund
   type: Arazzo
   url: arazzo/gerencianet-card-charge-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-charge-qrcode-workflow.yml
-  title: ''
+  title: Efí Pix Immediate Charge to QR Code
   type: Arazzo
   url: arazzo/gerencianet-pix-charge-qrcode-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-charge-revise-workflow.yml
-  title: ''
+  title: Efí Pix Charge Revise
   type: Arazzo
   url: arazzo/gerencianet-pix-charge-revise-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-charge-status-refund-workflow.yml
-  title: ''
+  title: Efí Pix Charge Status and Refund
   type: Arazzo
   url: arazzo/gerencianet-pix-charge-status-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-due-charge-qrcode-workflow.yml
-  title: ''
+  title: Efí Pix Due Charge to QR Code
   type: Arazzo
   url: arazzo/gerencianet-pix-due-charge-qrcode-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-send-cashout-workflow.yml
-  title: ''
+  title: Efí Pix Cash-Out Send
   type: Arazzo
   url: arazzo/gerencianet-pix-send-cashout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-webhook-setup-workflow.yml
-  title: ''
+  title: Efí Pix Webhook Setup
   type: Arazzo
   url: arazzo/gerencianet-pix-webhook-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-statement-schedule-workflow.yml
-  title: ''
+  title: Efí CNAB Statement Schedule
   type: Arazzo
   url: arazzo/gerencianet-statement-schedule-workflow.yml
 - group: company
@@ -1164,83 +1176,83 @@ common:
   type: Discord
   url: https://discord.gg/efipay
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/efipay/sdk-php-apis-efi
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://github.com/efipay/sdk-node-apis-efi
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/efipay/sdk-python-apis-efi
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/efipay/sdk-java-apis-efi
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/efipay/sdk-go-apis-efi
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/efipay/sdk-ruby-apis-efi
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/efipay/sdk-dotnet-apis-efi
 - group: build
-  title: ''
+  title: TypeScript SDK
   type: SDKs
   url: https://github.com/efipay/sdk-typescript-apis-efi
 - group: build
-  title: ''
+  title: Dart/Flutter SDK
   type: SDKs
   url: https://github.com/efipay/sdk-dart-apis-efi
 - group: build
-  title: ''
+  title: Delphi SDK
   type: SDKs
   url: https://github.com/efipay/sdk-delphi-apis-efi
 - group: build
-  title: ''
+  title: WordPress / WooCommerce Plugin
   type: Plugin
   url: https://github.com/efipay/Plugin-Wordpress-Efi
 - group: build
-  title: ''
+  title: Magento 2 Plugin
   type: Plugin
   url: https://github.com/efipay/Plugin-Magento2-Efi
 - group: build
-  title: ''
+  title: PrestaShop Module
   type: Plugin
   url: https://github.com/efipay/prestashop-efi-module
 - group: build
-  title: ''
+  title: OpenCart Module
   type: Plugin
   url: https://github.com/efipay/opencart-efi-module
 - group: build
-  title: ''
+  title: WHMCS Module
   type: Plugin
   url: https://github.com/efipay/whmcs-efi-module
 - group: build
-  title: ''
+  title: n8n Custom Node
   type: Tools
   url: https://github.com/efipay/n8n-nodes-efibank
 - group: build
-  title: ''
+  title: MCP Server (Model Context Protocol)
   type: Tools
   url: https://github.com/efipay/mcp-server-efi-bank
 - group: build
-  title: ''
+  title: Browser Card Tokenization Library
   type: Tools
   url: https://github.com/efipay/js-payment-token-efi
 - group: build
-  title: ''
+  title: P12 to PEM Certificate Converter
   type: Tools
   url: https://github.com/efipay/conversor-p12-efi
 - group: build
-  title: ''
+  title: mTLS Webhook Proxy (Nginx)
   type: Tools
   url: https://github.com/efipay/mtls-webhook
 - group: commercial
@@ -1315,7 +1327,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Gerencianet Finops
+  name: Efí Pay (Gerencianet) Finops
   primary_unit: ''
   service_category: ''
   slug: gerencianet-finops
@@ -1369,7 +1381,7 @@ modified: '2026-05-24'
 name: Efí Pay (Gerencianet)
 nav: Providers
 network: true
-overview: 'Efí Pay (Gerencianet) publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Authorization API, and 33 more. Tagged areas include Payments, Pix, Boleto, Subscription, and Recurring Billing.
+overview: 'Efí Pay (Gerencianet) publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Account API, Accounts API, Authorization API, and 33 more. Tagged areas include Payments, Pix, Boleto, Subscription, and Recurring Billing.
 
 
   The Efí Pay (Gerencianet) catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -1377,19 +1389,19 @@ overview: 'Efí Pay (Gerencianet) publishes 36 API contracts indexed on the [API
 
   Efí Pay (Gerencianet)''s developer surface includes sandbox, authentication, getting-started guide, signup flow, pricing, engineering blog, support, and 71 more developer resources.'
 plans:
-- name: Gerencianet Plans Pricing
+- name: Efí Pay (Gerencianet) Plans Pricing
   plan_count: 12
   slug: gerencianet-plans-pricing
-- name: Gerencianet Price Estimates
+- name: Efí Pay (Gerencianet) Price Estimates
   plan_count: 0
   slug: gerencianet-price-estimates
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 39
-  name: Gerencianet Cobrancas Rate Limits
+  name: Efí Pay (Gerencianet) Cobrancas Rate Limits
   slug: gerencianet-cobrancas-rate-limits
 - limit_count: 24
-  name: Gerencianet Rate Limits
+  name: Efí Pay (Gerencianet) Rate Limits
   slug: gerencianet-rate-limits
 rules:
 - authorship: unmarked
@@ -1428,15 +1440,32 @@ rules:
     warn: 1
   slug: gerencianet-rules
 scopes:
-- name: Gerencianet Scopes
+- name: Efí Pay (Gerencianet) Scopes
   scope_count: 40
   slug: gerencianet-scopes
   summary_line: 40 scopes · clientCredentials
 score:
   band: strong
-  composite: 63.4
+  composite: 61.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 20.4
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.07
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 39
     catalog_earned: 79.8
     catalog_earned_first_party: 24.0
     catalog_gap: 35.3
@@ -1444,12 +1473,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 59.9
-    developer_ergonomics: 76.8
-    discoverability: 53.3
-    operational_transparency: 63.2
+    contract_quality: 65.2
+    developer_ergonomics: 75.0
+    discoverability: 63.3
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1457,7 +1486,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 63.4
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1473,9 +1502,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 36.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1483,21 +1512,24 @@ score:
 screenshot: https://apis.io/screenshots/gerencianet/gerencianet-2026-06-20T181803.png
 security:
 - kind: authentication
-  name: Gerencianet Authentication
+  name: Efí Pay (Gerencianet) Authentication
   slug: gerencianet-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Gerencianet Domain Security
+  name: Efí Pay (Gerencianet) Domain Security
   slug: gerencianet-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: gerencianet-bill-payment
   slug: gerencianet-bill-payment
+  url: https://artifacts.apis.io/gerencianet/skills/gerencianet-bill-payment.md
 - name: gerencianet-boleto-charge
   slug: gerencianet-boleto-charge
+  url: https://artifacts.apis.io/gerencianet/skills/gerencianet-boleto-charge.md
 - name: gerencianet-pix-charge
   slug: gerencianet-pix-charge
+  url: https://artifacts.apis.io/gerencianet/skills/gerencianet-pix-charge.md
 slug: gerencianet
 solutions:
 - description: Account for self-employed individuals (no CNPJ required).

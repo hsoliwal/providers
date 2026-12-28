@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -109,7 +121,7 @@ common:
   url: https://www.engine.tech/
 - group: other
   href: https://artifacts.apis.io/even-financial/capabilities/even-financial-capability-edges.yml
-  title: ''
+  title: Even Financial Business Capability Map
   type: CapabilityMap
   url: capabilities/even-financial-capability-edges.yml
 - group: other
@@ -239,9 +251,29 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/even-financial/arazzo/even-financial-submit-lead-rate-table.yml
-  title: ''
+  title: Submit a lead and retrieve its rate table
   type: Arazzo
   url: arazzo/even-financial-submit-lead-rate-table.yml
+- group: commercial
+  href: https://artifacts.apis.io/even-financial/terms/even-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/even-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/even-financial/eligibility/even-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/even-financial-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/even-financial/ai-preferences/even-financial-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/even-financial-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/even-financial/data-license/even-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/even-financial-data-license.yml
 created: '2026-07-17'
 description: Engine by MoneyLion (formerly Even Financial) operates an embedded-finance search, comparison and recommendation engine for financial services. Its API matches consumers to personalized financial products — personal loans, credit cards, savings and deposit accounts, auto refinancing, HELOC and insurance — by submitting a lead (a user plus product search criteria) in exchange for a rate table of offers. The platform pairs the native API with embeddable marketplaces, calculators, widgets and mobile SDKs, plus approval-probability reports and channel-partner analytics. Even Financial was founded in 2015, backed by Canaan Partners, and rebranded to Engine by MoneyLion in 2023 following MoneyLion's acquisition.
 image: https://cdn.prod.website-files.com/65c76d4633ca994639a589c7/65e2220541631373794b6e17_opengraph.png
@@ -250,14 +282,14 @@ modified: '2026-07-19'
 name: Even Financial
 nav: Providers
 network: true
-overview: 'Even Financial publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Approval Probability API, Lead API, and 3 more. Tagged areas include Company, Financial Services, Embedded Finance, Fintech, and Lending.
+overview: 'Even Financial publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Approval Probability API, Lead API, and 3 more. Tagged areas include Company, Financial Services, Embedded Finance, Fintech, and Lending.
 
 
   The Even Financial catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Even Financial''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 23 more developer resources.'
-random_paper: 16
+  Even Financial''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 27 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -273,9 +305,26 @@ rules:
   slug: even-financial-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.05
+      facet: regulatory
+      mean: 19.5
+      score: 19.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 48.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.44
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -283,13 +332,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 60.5
-    developer_ergonomics: 66.1
+    contract_quality: 60.8
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 50.0
+    operational_transparency: 40.5
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,9 +354,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -326,10 +375,13 @@ skill_count: 3
 skills:
 - name: Get a loan approval probability report
   slug: even-financial-approval-probability
+  url: https://artifacts.apis.io/even-financial/skills/even-financial-approval-probability.md
 - name: Preview product offers
   slug: even-financial-preview-offers
+  url: https://artifacts.apis.io/even-financial/skills/even-financial-preview-offers.md
 - name: Submit a lead and get a rate table
   slug: even-financial-submit-lead-rate-table
+  url: https://artifacts.apis.io/even-financial/skills/even-financial-submit-lead-rate-table.md
 slug: even-financial
 tags:
 - Company

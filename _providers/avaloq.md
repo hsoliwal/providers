@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -76,7 +88,7 @@ apis:
   description: Transaction history and management
   name: Avaloq Transactions API
   slug: avaloq-transactions-api
-artifact_total: 90
+artifact_total: 99
 collections:
 - collection_type: open
   name: Avaloq Banking Accounts API
@@ -100,6 +112,95 @@ collections:
   name: Avaloq Banking Accounts Transactions API
   slug: open-avaloq-transactions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/avaloq/rules/avaloq-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/avaloq-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/avaloq/rules/avaloq-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/avaloq-rules.yml
+- group: design
+  href: https://artifacts.apis.io/avaloq/rules/avaloq-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/avaloq-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/avaloq/json-ld/avaloq-payments-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/avaloq-payments-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/avaloq/json-ld/avaloq-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/avaloq-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/avaloq/json-ld/avaloq-banking-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/avaloq-banking-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/avaloq/vocabulary/avaloq-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/avaloq-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/avaloq/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/avaloq/data-model/avaloq-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/avaloq-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/avaloq/errors/avaloq-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/avaloq-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/avaloq/conformance/avaloq-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/avaloq-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/avaloq/hosts/avaloq-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/avaloq-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/avaloq/vendors/avaloq-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/avaloq-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.avaloq.com/legal-notice
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.avaloq.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.avaloq.com/insights/news
+- group: start
+  title: ''
+  type: Login
+  url: https://www.avaloq.com/login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.avaloq.com/about/leadership
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.avaloq.com/
 - group: commercial
   href: https://artifacts.apis.io/avaloq/plans/avaloq-plans-pricing.yml
   title: ''
@@ -121,8 +222,8 @@ common:
   url: https://www.avaloq.com/insights
 - group: other
   href: https://artifacts.apis.io/avaloq/capabilities/avaloq-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Avaloq Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/avaloq-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/avaloq/agentic-access/avaloq-agentic-access.yml
@@ -163,26 +264,10 @@ common:
   title: ''
   type: Support
   url: https://www.avaloq.com/en/for-developers
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/avaloq
 - group: company
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/avaloq/
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://raw.githubusercontent.com/api-evangelist/avaloq/refs/heads/main/openapi/avaloq-banking-openapi.yml
-- group: design
-  title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/avaloq/refs/heads/main/rules/avaloq-spectral-rules.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/avaloq/refs/heads/main/vocabulary/avaloq-vocabulary.yaml
 created: '2024-01-20'
 description: Avaloq is a leading provider of wealth management technology and digital banking solutions, offering over 7,500 REST API endpoints for financial services integration. The platform connects more than 170 financial institutions with 200+ fintech partners through Community APIs, Standard Adapters, and certified integrations for banking, wealth management, payments, and compliance.
 examples:
@@ -264,6 +349,9 @@ integrations:
 - description: FIX protocol support for electronic trading and order routing.
   name: FIX Protocol
 json_schemas:
+- name: AccountList
+  property_count: 3
+  slug: avaloq-account-list
 - name: Account
   property_count: 10
   slug: avaloq-account
@@ -272,7 +360,13 @@ json_schemas:
   slug: avaloq-accountlist
 - name: CreateCustomerRequest
   property_count: 6
+  slug: avaloq-create-customer-request
+- name: CreateCustomerRequest
+  property_count: 6
   slug: avaloq-createcustomerrequest
+- name: CustomerList
+  property_count: 3
+  slug: avaloq-customer-list
 - name: Customer
   property_count: 10
   slug: avaloq-customer
@@ -282,6 +376,12 @@ json_schemas:
 - name: Error
   property_count: 3
   slug: avaloq-error
+- name: PaymentList
+  property_count: 3
+  slug: avaloq-payment-list
+- name: PaymentRequest
+  property_count: 8
+  slug: avaloq-payment-request
 - name: Payment
   property_count: 7
   slug: avaloq-payment
@@ -291,6 +391,9 @@ json_schemas:
 - name: PaymentRequest
   property_count: 8
   slug: avaloq-paymentrequest
+- name: TransactionList
+  property_count: 3
+  slug: avaloq-transaction-list
 - name: Transaction
   property_count: 11
   slug: avaloq-transaction
@@ -366,6 +469,10 @@ jsonld:
   name: Avaloq Banking Context
   property_count: 17
   slug: avaloq-banking-context
+- class_count: 11
+  name: Avaloq Context
+  property_count: 40
+  slug: avaloq-context
 - class_count: 0
   name: Avaloq Payments Context
   property_count: 8
@@ -375,18 +482,18 @@ modified: '2026-10-06'
 name: Avaloq
 nav: Providers
 network: true
-overview: 'Avaloq publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Customers API, Payment Status API, and 3 more. Tagged areas include Banking, Digital Banking, Financial Services, Fintech, and Payments.
+overview: 'Avaloq publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Customers API, Payment Status API, and 3 more. Tagged areas include Banking, Digital Banking, Financial Services, Fintech, and Payments.
 
 
-  The Avaloq catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Avaloq catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Avaloq''s developer surface includes engineering blog, authentication, developer portal, getting-started guide, academy / training, support, and 13 more developer resources.'
+  Avaloq''s developer surface includes documentation, engineering blog, authentication, developer portal, getting-started guide, academy / training, support, and 27 more developer resources.'
 plans:
 - name: Avaloq Plans Pricing
   plan_count: 2
   slug: avaloq-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Avaloq Rate Limits
@@ -404,6 +511,18 @@ rules:
     warn: 3
   slug: avaloq-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Avaloq API Rules
+  rule_count: 66
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 1
+  slug: avaloq-rules
+- authorship: generated
   effective_rule_count: 74
   extends:
   - spectral:oas
@@ -416,40 +535,60 @@ rules:
     warn: 22
   slug: avaloq-spectral-rules
 score:
-  band: thin
-  composite: 31.9
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 20.4
+      score: 17.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.99
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 58.0
+    artifact_dirs: 31
+    catalog_earned: 65.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.3
   facets:
-    access_clarity: 5.3
-    contract_governance: 27.3
-    contract_quality: 55.2
-    developer_ergonomics: 39.3
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 31.9
+    access_clarity: 31.9
+    contract_governance: 18.2
+    contract_quality: 71.6
+    developer_ergonomics: 40.1
+    discoverability: 69.6
+    operational_transparency: 4.8
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 17.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -463,6 +602,11 @@ security:
   name: Avaloq Domain Security
   slug: avaloq-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: avaloq-payments-create-and-list
+  slug: avaloq-payments-create-and-list
+  url: https://artifacts.apis.io/avaloq/skills/avaloq-payments-create-and-list.md
 slug: avaloq
 tags:
 - Banking

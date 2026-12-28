@@ -18,28 +18,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 5
+artifact_total: 4
 common:
 - group: other
   href: https://artifacts.apis.io/investwithscout-com/hosts/investwithscout-com-hosts.yml
@@ -77,22 +89,28 @@ nav: Providers
 network: true
 overview: ELV8 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Investment, Private-Market, Accredited Investors, and Platform.
 plans:
-- name: Investwithscout Com Plans Pricing
+- name: ELV8 Plans Pricing
   plan_count: 0
   slug: investwithscout-com-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 0
-  name: Investwithscout Com Rate Limits
+  name: ELV8 Rate Limits
   slug: investwithscout-com-rate-limits
-scopes:
-- name: Investwithscout Com Scopes
-  scope_count: 0
-  slug: investwithscout-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 4.6
+  composite: 2.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.85
+      facet: regulatory
+      mean: 15.1
+      score: 2.8
+      weight: 0.15
+    base: 4.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.62
   coverage:
     artifact_dirs: 18
     catalog_earned: 25.0
@@ -114,7 +132,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 4.6
+  previous_composite: 2.6
   provenance:
     conformance: unknown
     mcp: unknown
@@ -123,9 +141,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -133,13 +151,13 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Investwithscout Com Authentication
+  name: ELV8 Authentication
   slug: investwithscout-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Investwithscout Com Domain Security
+  name: ELV8 Domain Security
   slug: investwithscout-com-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: DNSSEC · DMARC
 slug: investwithscout-com
 tags:
 - Fintech

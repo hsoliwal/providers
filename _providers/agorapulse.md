@@ -18,37 +18,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-11-06'
+  score: 56.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 7
+- acting_count: 12
   human_in_the_loop: 0
   name: Agorapulse Agentic Access
-  operation_count: 22
+  operation_count: 36
   slug: agorapulse-agentic-access
-  summary_line: 22 operations · 7 acting
+  summary_line: 36 operations · 12 acting
 api_count: 2
 apis:
 - baseURL: https://api.agorapulse.com
@@ -393,7 +405,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/agorapulse/capabilities/agorapulse-capability-edges.yml
-  title: ''
+  title: Agorapulse Business Capability Map
   type: CapabilityMap
   url: capabilities/agorapulse-capability-edges.yml
 - group: agent
@@ -580,6 +592,39 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.agorapulse.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/agorapulse/terms/agorapulse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agorapulse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agorapulse/privacy/agorapulse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agorapulse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agorapulse/compliance/agorapulse-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agorapulse-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/agorapulse/eligibility/agorapulse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agorapulse-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/agorapulse/data-license/agorapulse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agorapulse-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.agorapulse.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://agorapulse.com/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: Agorapulse is a social media management and CRM platform offering a REST API for publishing content, managing inboxes, monitoring social listening, and accessing performance analytics across Facebook, Instagram, LinkedIn, YouTube, TikTok, and Threads.
 examples:
@@ -922,13 +967,13 @@ modified: '2026-08-13'
 name: Agorapulse
 nav: Providers
 network: true
-overview: 'Agorapulse publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendar Notes API, Webhooks API, Competitor API, and 23 more. Tagged areas include Social Media Management, Social Media, CRM, Analytics, and Publishing.
+overview: 'Agorapulse publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Calendar Notes API, Webhooks API, Competitor API, and 23 more. Tagged areas include Social Media Management, Social Media, CRM, Analytics, and Publishing.
 
 
   The Agorapulse catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Agorapulse''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 34 more developer resources.'
+  Agorapulse''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 41 more developer resources.'
 plans:
 - name: Agorapulse Plans Pricing
   plan_count: 4
@@ -936,7 +981,7 @@ plans:
 - name: Agorapulse Price Estimates
   plan_count: 0
   slug: agorapulse-price-estimates
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 1
   name: Agorapulse Rate Limits
@@ -960,9 +1005,26 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 69.7
+  composite: 68.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.93
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 44
     catalog_earned: 74.3
     catalog_earned_first_party: 20.0
     catalog_gap: 40.8
@@ -970,13 +1032,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 14.4
-    contract_quality: 62.0
-    developer_ergonomics: 56.5
+    contract_quality: 64.8
+    developer_ergonomics: 55.2
     discoverability: 75.0
-    operational_transparency: 76.3
-  previous_composite: 69.7
+    operational_transparency: 69.0
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -996,9 +1058,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1025,12 +1087,16 @@ skill_count: 4
 skills:
 - name: Manage Agorapulse calendar notes
   slug: agorapulse-manage-calendar-notes
+  url: https://artifacts.apis.io/agorapulse/skills/agorapulse-manage-calendar-notes.md
 - name: Pull Agorapulse profile reports
   slug: agorapulse-pull-profile-reports
+  url: https://artifacts.apis.io/agorapulse/skills/agorapulse-pull-profile-reports.md
 - name: Triage and reply to the Agorapulse inbox
   slug: agorapulse-triage-and-reply-inbox
+  url: https://artifacts.apis.io/agorapulse/skills/agorapulse-triage-and-reply-inbox.md
 - name: Upload media and stage an Agorapulse draft
   slug: agorapulse-upload-media-and-draft
+  url: https://artifacts.apis.io/agorapulse/skills/agorapulse-upload-media-and-draft.md
 slug: agorapulse
 tags:
 - Social Media Management

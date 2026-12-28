@@ -16,33 +16,45 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://sonarly.com/api/v1/public
@@ -186,7 +198,7 @@ modified: '2026-10-06'
 name: Sonarly
 nav: Providers
 network: true
-overview: 'Sonarly publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Bugs API, Incidents API, and Setup API. Tagged areas include Company, Reliability, Observability, Monitoring, and Bug Detection.
+overview: 'Sonarly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Bugs API, Incidents API, and Setup API. Tagged areas include Company, Reliability, Observability, Monitoring, and Bug Detection.
 
 
   The Sonarly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -197,7 +209,7 @@ plans:
 - name: Sonarly Plans
   plan_count: 4
   slug: sonarly-plans
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Sonarly Rate Limits
@@ -217,7 +229,24 @@ rules:
   slug: sonarly-rules
 score:
   band: thin
-  composite: 28.0
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.35
   coverage:
     artifact_dirs: 21
     catalog_earned: 61.5
@@ -227,13 +256,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 21.3
-    developer_ergonomics: 16.1
+    contract_quality: 22.1
+    developer_ergonomics: 15.7
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 28.0
+    operational_transparency: 31.0
+  previous_composite: 26.4
   provenance:
     conformance: derived
     contracts:
@@ -248,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -269,10 +298,13 @@ skill_count: 3
 skills:
 - name: Register and verify Sonarly webhooks
   slug: sonarly-consume-webhooks
+  url: https://artifacts.apis.io/sonarly/skills/sonarly-consume-webhooks.md
 - name: Onboard a Sonarly tenant from a coding agent
   slug: sonarly-onboard-tenant
+  url: https://artifacts.apis.io/sonarly/skills/sonarly-onboard-tenant.md
 - name: Pull Sonarly bugs and incidents into a dashboard
   slug: sonarly-pull-bugs
+  url: https://artifacts.apis.io/sonarly/skills/sonarly-pull-bugs.md
 slug: sonarly
 tags:
 - Company

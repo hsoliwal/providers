@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 338
   human_in_the_loop: 21
@@ -436,7 +448,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/extreme-networks/capabilities/extreme-networks-capability-edges.yml
-  title: ''
+  title: Extreme Networks Business Capability Map
   type: CapabilityMap
   url: capabilities/extreme-networks-capability-edges.yml
 - group: operate
@@ -444,7 +456,7 @@ common:
   type: IssueTracker
   url: https://github.com/extremenetworks/ansible_collections.extreme.exos/issues
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/extremenetworks/ansible_collections.extreme.exos/blob/master/LICENSE
 - group: agent
@@ -478,6 +490,10 @@ common:
   title: ''
   type: Products
   url: https://www.extremenetworks.com/products
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.extremenetworks.com/solutions
 - group: start
   title: ''
   type: DeveloperPortal
@@ -546,6 +562,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/ExtremeNetworks
+- group: commercial
+  href: https://artifacts.apis.io/extreme-networks/terms/extreme-networks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/extreme-networks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/extreme-networks/privacy/extreme-networks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/extreme-networks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/extreme-networks/eligibility/extreme-networks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/extreme-networks-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/extreme-networks/data-license/extreme-networks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/extreme-networks-data-license.yml
 created: '2026-05-25'
 description: 'Extreme Networks (NASDAQ: EXTR) is a Morrisville, North Carolina–headquartered enterprise networking company that provides cloud-managed wired switching, Wi-Fi 6E/Wi-Fi 7 wireless access, SD-WAN, and integrated network security for education, healthcare, government, retail, manufacturing, and large venues. Its flagship platform is Extreme Platform ONE, an AI-driven networking platform that unifies wired, wireless, and security operations, built on top of ExtremeCloud IQ — the company''s multi-tenant, cloud-managed network management system. ExtremeCloud IQ exposes a comprehensive OpenAPI 3.0 REST API at api.extremecloudiq.com covering authentication, device lifecycle, network policy, client and application analytics, alerts, dashboards, SD-WAN, Copilot connectivity experience, packet captures, and hierarchical multi-organization management, with official SDKs in Python, Java, Go, JavaScript, and C#. Extreme also publishes Ansible collections for EXOS, VOSS, SLXOS, NOS, and
   Fabric Engine for declarative on-box switch configuration, a public Postman collection of 400+ requests, and a portfolio of on-prem REST gateways for ExtremeCloud IQ Controller (campus wireless controller) and Application Manager.'
@@ -555,13 +591,13 @@ modified: '2026-05-25'
 name: Extreme Networks
 nav: Providers
 network: true
-overview: 'Extreme Networks publishes 52 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Administration API, AFC API, and 49 more. Tagged areas include Networking, Wireless, Wired, Switching, and Wi-Fi.
+overview: 'Extreme Networks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including Account API, Administration API, AFC API, and 49 more. Tagged areas include Networking, Wireless, Wired, Switching, and Wi-Fi.
 
 
   The Extreme Networks catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Extreme Networks'' developer surface includes authentication, API reference, GitHub presence, documentation, support, engineering blog, status page, and 20 more developer resources.'
+  Extreme Networks'' developer surface includes authentication, API reference, GitHub presence, documentation, support, engineering blog, status page, and 25 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -577,24 +613,49 @@ rules:
     warn: 16
   slug: extreme-networks-rules
 score:
-  band: developing
-  composite: 42.6
+  band: thin
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: base
+      contribution: -4.01
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.29
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 21
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 57.3
-    developer_ergonomics: 66.7
-    discoverability: 58.0
-    operational_transparency: 5.3
-  previous_composite: 39.8
+    contract_quality: 62.6
+    developer_ergonomics: 58.1
+    discoverability: 58.9
+    operational_transparency: 4.8
+  open_source:
+    applies: true
+    score: 0.0
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     contracts:
@@ -607,9 +668,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

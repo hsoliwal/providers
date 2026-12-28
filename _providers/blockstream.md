@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-06'
+  score: 17.9
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
 - baseURL: https://blockstream.info/api
@@ -61,21 +73,25 @@ apis:
   slug: blockstream-blocks-api
 - baseURL: https://blockstream.info/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Fee Estimates API from Blockstream — 1 operation(s) for fee estimates.
   name: Blockstream Fee Estimates API
   slug: blockstream-fee-estimates-api
 - baseURL: https://blockstream.info/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mempool API from Blockstream — 3 operation(s) for mempool.
   name: Blockstream Mempool API
   slug: blockstream-mempool-api
 - baseURL: https://blockstream.info/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mining API from Blockstream — 1 operation(s) for mining.
   name: Blockstream Mining API
   slug: blockstream-mining-api
 - baseURL: https://blockstream.info/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Transactions API from Blockstream — 10 operation(s) for transactions.
   name: Blockstream Transactions API
   slug: blockstream-transactions-api
@@ -209,7 +225,7 @@ overview: 'Blockstream is listed with 7 APIs on the [APIs.io](https://apis.io/) 
 
 
   Blockstream''s developer surface includes documentation, engineering blog, authentication, sandbox, and 15 more developer resources.'
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -225,9 +241,26 @@ rules:
   slug: blockstream-rules
 score:
   band: emerging
-  composite: 22.2
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 15.1
+      score: 14.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 22.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.11
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -237,11 +270,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 11.5
-    developer_ergonomics: 47.0
+    contract_quality: 14.0
+    developer_ergonomics: 43.6
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 22.2
+    operational_transparency: 4.8
+  previous_composite: 22.1
   provenance:
     conformance: derived
     contracts:
@@ -256,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -272,11 +305,12 @@ security:
 - kind: domain-security
   name: Blockstream Domain Security
   slug: blockstream-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: Check a Bitcoin address balance and history
   slug: blockstream-check-address
+  url: https://artifacts.apis.io/blockstream/skills/blockstream-check-address.md
 slug: blockstream
 tags:
 - Company

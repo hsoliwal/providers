@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 83
   human_in_the_loop: 0
@@ -374,7 +386,7 @@ common:
   url: finops/golioth-finops.yml
 - group: other
   href: https://artifacts.apis.io/golioth/capabilities/golioth-capability-edges.yml
-  title: ''
+  title: Golioth Business Capability Map
   type: CapabilityMap
   url: capabilities/golioth-capability-edges.yml
 - group: operate
@@ -394,7 +406,7 @@ common:
   type: ContributionGuide
   url: https://github.com/golioth/golioth-firmware-sdk/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/golioth/golioth-firmware-sdk/blob/main/LICENSE
 - group: agent
@@ -510,7 +522,7 @@ modified: '2026-05-25'
 name: Golioth
 nav: Providers
 network: true
-overview: 'Golioth publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, API Keys API, Artifacts API, and 42 more. Tagged areas include IoT, Device Management, Firmware, Zephyr, and OTA.
+overview: 'Golioth publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Access API, API Keys API, Artifacts API, and 42 more. Tagged areas include IoT, Device Management, Firmware, Zephyr, and OTA.
 
 
   The Golioth catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -524,7 +536,7 @@ plans:
 - name: Golioth Price Estimates
   plan_count: 0
   slug: golioth-price-estimates
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: Golioth Rate Limits
@@ -555,26 +567,48 @@ rules:
   slug: golioth-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: base
+      contribution: 1.84
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.37
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 80.0
+    artifact_dirs: 26
+    catalog_earned: 76.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 35.0
+    catalog_gap: 38.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 27.3
-    contract_quality: 67.9
-    developer_ergonomics: 28.6
+    contract_quality: 77.2
+    developer_ergonomics: 27.9
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 46.9
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     contracts:
@@ -587,9 +621,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

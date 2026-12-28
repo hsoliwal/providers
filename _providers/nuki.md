@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.nuki.io
@@ -141,6 +153,31 @@ common:
   title: ''
   type: Website
   url: https://nuki.io/
+- group: commercial
+  href: https://artifacts.apis.io/nuki/terms/nuki-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nuki-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nuki/privacy/nuki-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nuki-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nuki/eligibility/nuki-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nuki-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nuki/ai-preferences/nuki-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nuki-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nuki/data-license/nuki-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nuki-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: Developer portal provides documentation but no machine‑readable OpenAPI, AsyncAPI, GraphQL or other contract.
@@ -163,8 +200,8 @@ overview: 'Nuki is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Nuki catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nuki''s developer surface includes support, engineering blog, documentation, and 18 more developer resources.'
-random_paper: 7
+  Nuki''s developer surface includes support, engineering blog, documentation, and 23 more developer resources.'
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -179,28 +216,39 @@ rules:
     warn: 1
   slug: nuki-rules
 score:
-  band: emerging
-  composite: 19.6
+  band: thin
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    base: 28.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.12
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 21
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 9.9
-    developer_ergonomics: 8.3
-    discoverability: 67.0
-    operational_transparency: 13.2
-  previous_composite: 27.1
+    contract_quality: 12.2
+    developer_ergonomics: 16.3
+    discoverability: 78.6
+    operational_transparency: 23.8
+  previous_composite: 31.1
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -210,13 +258,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/nuki/nuki-2026-11-03T140349.png
 security:
 - kind: domain-security

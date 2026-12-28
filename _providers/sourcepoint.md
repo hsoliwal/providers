@@ -16,61 +16,130 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
-- baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
-  baseurl_source: declared
+- baseURL: https://portal.sourcepoint.com/api/external/v1/reports
+  baseurl_source: contract
   description: The GDPR reporting API API from Sourcepoint — 2 operation(s) for gdpr reporting api.
   name: Sourcepoint GDPR reporting API
+  phrasing_intents:
+  - id: postTcfv2DashboardV2PvUsersByPeriodFilter
+    intent: Get GDPR pageview data for my properties
+    question: How do I pull pageview numbers for my sites that have implemented GDPR?
+  - id: postTcfv2DashboardV2MessagesByPeriodFilter
+    intent: Get GDPR message data for my properties
+    question: How do I get consent message data for my sites that have implemented GDPR?
+  phrasing_ops: 2
   slug: sourcepoint-gdpr-reporting-api-api
 - baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
   baseurl_source: declared
   description: The GDPR TCF end-user consent status API from Sourcepoint — 3 operation(s) for gdpr tcf end-user consent status.
   name: Sourcepoint GDPR TCF end-user consent status API
+  phrasing_intents:
+  - id: getConsentV3HistoryBySiteId
+    intent: Get a user's GDPR TCF consent history
+    question: What did a user consent to on my site over time?
+  - id: postConsentV3BySiteIdTcstring
+    intent: Merge a user's vendor consent with a TCString
+    question: How do I confirm a user's vendor consent from an identity provider's TCString?
+  - id: deleteConsentV3BySiteId
+    intent: Delete a user's GDPR TCF consent
+    question: How do I erase a user's consent on my site?
+  phrasing_ops: 3
   slug: sourcepoint-gdpr-tcf-end-user-consent-status-api
 - baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
   baseurl_source: declared
   description: The GDPR TCF vendor list API from Sourcepoint — 3 operation(s) for gdpr tcf vendor list.
   name: Sourcepoint GDPR TCF vendor list API
+  phrasing_intents:
+  - id: getVendorListVendorPurposeMapping
+    intent: Map vendors to purposes and legal bases
+    question: Which vendors on my property have a configured legal basis for each purpose?
+  - id: postVendorListVendorUrlMapping
+    intent: Map URLs to vendors for vendor-level mapping
+    question: Which vendors and purposes correspond to a URL on my site?
+  - id: getVendorListVendors
+    intent: List vendors on the GDPR vendor list
+    question: Which vendors are on the GDPR TCF vendor list for my property?
+  phrasing_ops: 3
   slug: sourcepoint-gdpr-tcf-vendor-list-api
-- baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
-  baseurl_source: declared
+- baseURL: https://cdn.privacy-mgmt.com/preferences
+  baseurl_source: contract
   description: The Preferences end-user history API from Sourcepoint — 2 operation(s) for preferences end-user history.
   name: Sourcepoint Preferences end-user history API
+  phrasing_intents:
+  - id: getUserPreferenceHistory
+    intent: Get a user's consent history
+    question: What has a user consented to on my property?
+  - id: deleteUserPreference
+    intent: Delete a user's preferences
+    question: Can I wipe a visitor's preferences for a property?
+  phrasing_ops: 2
   slug: sourcepoint-preferences-end-user-history-api
-- baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
-  baseurl_source: declared
+- baseURL: https://cdn.privacy-mgmt.com/usnat
+  baseurl_source: contract
   description: The U.S. Multi-State Privacy end-user consent status API from Sourcepoint — 3 operation(s) for u.s. multi-state privacy end-user consent status.
   name: Sourcepoint U.S. Multi-State Privacy end-user consent status API
+  phrasing_intents:
+  - id: getConsentHistoryBySiteId
+    intent: Get a user's consent history
+    question: Can I see a user's consent history for a property?
+  - id: deleteConsentBySiteId
+    intent: Delete a user's consent status
+    question: How do I delete a user's consent status for a property?
+  - id: postConsentBySiteIdRejectAll
+    intent: Opt a user out of all vendors
+    question: How do I opt a user out of all vendors and privacy choices?
+  phrasing_ops: 3
   slug: sourcepoint-u-s-multi-state-privacy-end-user-consent-status-api
-- baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
-  baseurl_source: declared
+- baseURL: https://portal.sourcepoint.com/api/external/v1/reports
+  baseurl_source: contract
   description: The U.S. Multi-State Privacy reporting API API from Sourcepoint — 2 operation(s) for u.s. multi-state privacy reporting api.
   name: Sourcepoint U.S. Multi-State Privacy reporting API
+  phrasing_intents:
+  - id: postUsnatDashboardV2PvUsersByPeriodFilter
+    intent: Get U.S. multi-state privacy pageview data
+    question: How many pageviews did my properties get under U.S. multi-state privacy?
+  - id: postUsnatDashboardV2MessagesByPeriodFilter
+    intent: Get U.S. multi-state privacy message data
+    question: How many U.S. privacy messages were shown on my properties?
+  phrasing_ops: 2
   slug: sourcepoint-u-s-multi-state-privacy-reporting-api-api
 artifact_total: 42
 collections:
@@ -98,7 +167,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sourcepoint/capabilities/sourcepoint-capability-edges.yml
-  title: ''
+  title: Sourcepoint Business Capability Map
   type: CapabilityMap
   url: capabilities/sourcepoint-capability-edges.yml
 - group: other
@@ -155,71 +224,91 @@ common:
   type: Portal
   url: https://docs.sourcepoint.com/hc/en-us
 - group: docs
-  title: ''
+  title: Sourcepoint Public API Hub
   type: Documentation
   url: https://sourcepoint-public-api.readme.io/reference
 - group: docs
-  title: ''
+  title: GDPR TCF implementation guide (web)
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/4416092045587-GDPR-TCF-implementation-guide-web
 - group: docs
-  title: ''
+  title: Event callbacks (CMP)
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/4405397484307-Event-callbacks-CMP
 - group: docs
-  title: ''
+  title: Client configuration parameters
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/4405412419731-Client-configuration-parameters
 - group: docs
-  title: ''
+  title: Authenticated consent
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/4403274791699-Authenticated-consent
 - group: docs
-  title: ''
+  title: Native App Messages - App setup
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/6490142709139-Native-App-Messages-App-setup
 - group: docs
-  title: ''
+  title: Google Consent Mode 2.0 (GDPR TCF - web)
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/25872524725267-Google-Consent-Mode-2-0-GDPR-TCF-web
 - group: other
-  title: ''
+  title: Consent Management Platform
   type: Product
   url: https://sourcepoint.com/cmp-2/
 - group: other
-  title: ''
+  title: Diagnose - Compliance Monitoring
   type: Product
   url: https://sourcepoint.com/diagnose/
 - group: other
-  title: ''
+  title: DSAR Handling
   type: Product
   url: https://sourcepoint.com/dsar/
 - group: other
-  title: ''
+  title: Marketing Preferences
   type: Product
   url: https://sourcepoint.com/marketing-preferences/
 - group: other
-  title: ''
+  title: Universal Consent & Preferences
   type: Product
   url: https://sourcepoint.com/universal-consent-and-preferences
 - group: other
-  title: ''
+  title: Privacy Lens
   type: Product
   url: https://sourcepoint.com/privacy-lens/
 - group: other
-  title: ''
+  title: CMP for OTT / CTV
   type: Product
   url: https://sourcepoint.com/ott-ctv/
 - group: other
-  title: ''
+  title: CMP for Mobile Apps
   type: Product
   url: https://sourcepoint.com/cmp-for-mobile-apps/
+- group: other
+  title: GDPR Compliance
+  type: Solutions
+  url: https://sourcepoint.com/gdpr-compliance/
+- group: other
+  title: CCPA Compliance
+  type: Solutions
+  url: https://sourcepoint.com/ccpa-compliance/
+- group: other
+  title: For Publishers
+  type: Solutions
+  url: https://sourcepoint.com/publishers/
+- group: other
+  title: For Brands
+  type: Solutions
+  url: https://sourcepoint.com/brands/
+- group: other
+  title: For Gaming
+  type: Solutions
+  url: https://sourcepoint.com/gaming
 - group: commercial
   title: ''
   type: Pricing
   url: https://hs.sourcepoint.com/pricing
 - group: start
-  title: ''
+  title: Schedule a Demo
   type: Signup
   url: https://www.sourcepoint.com/schedule-a-demo/
 - group: company
@@ -239,59 +328,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/SourcePointUSA
 - group: build
-  title: ''
+  title: iOS CMP SDK (Swift, ConsentViewController, CocoaPods / Carthage / SPM / XCFramework)
   type: SDKs
   url: https://github.com/SourcePointUSA/ios-cmp-app
 - group: build
-  title: ''
+  title: Android CMP SDK (Kotlin, com.sourcepoint.cmplibrary:cmplibrary on Maven Central)
   type: SDKs
   url: https://github.com/SourcePointUSA/android-cmp-app
 - group: build
-  title: ''
+  title: React Native CMP bridge (@sourcepoint/react-native-cmp)
   type: SDKs
   url: https://github.com/SourcePointUSA/react-native-sourcepoint-cmp
 - group: build
-  title: ''
+  title: Unity CMP SDK (C#, iOS + Android)
   type: SDKs
   url: https://github.com/SourcePointUSA/unity-sdk
 - group: build
-  title: ''
+  title: Roku SDK (BrighterScript)
   type: SDKs
   url: https://github.com/SourcePointUSA/sp-roku-sdk
 - group: build
-  title: ''
+  title: HTML5 OTT SDK
   type: SDKs
   url: https://github.com/SourcePointUSA/SP_HTML5_OTT
 - group: build
-  title: ''
+  title: Mobile Core (network and data layers for native mobile SDKs)
   type: SDKs
   url: https://github.com/SourcePointUSA/mobile-core
 - group: build
-  title: ''
+  title: Diagnose SDK (Swift)
   type: SDKs
   url: https://github.com/SourcePointUSA/diagnose-sdk
 - group: build
-  title: ''
+  title: ES3 QR Code SDK (JavaScript - CTV authentication via QR)
   type: SDKs
   url: https://github.com/SourcePointUSA/es3-QR-SDK-develop
 - group: build
-  title: ''
+  title: Sourcepoint WordPress Plugin
   type: Plugin
   url: https://github.com/SourcePointUSA/sp-wordpress-plugin
 - group: build
-  title: ''
+  title: Sourcepoint Magento Plugin
   type: Plugin
   url: https://github.com/SourcePointUSA/sp-magento-plugin
 - group: build
-  title: ''
+  title: Google Tag Manager Google Consent Mode Template
   type: Plugin
   url: https://github.com/SourcePointUSA/GTM-GCM-Template
 - group: build
-  title: ''
+  title: Authenticated Consent SDK Test Page
   type: Tools
   url: https://github.com/SourcePointUSA/sdks-auth-consent-test-page
 - group: build
-  title: ''
+  title: iabgpp-es fork (IAB Global Privacy Platform encoder/decoder)
   type: Tools
   url: https://github.com/SourcePointUSA/FORK-iabgpp-es
 - group: company
@@ -314,7 +403,7 @@ common:
   url: well-known/sourcepoint-well-known.yml
 - group: other
   href: https://artifacts.apis.io/sourcepoint/well-known/sourcepoint-api-catalog.json
-  title: ''
+  title: RFC 9727 api-catalog served by the Sourcepoint API hub
   type: APICatalog
   url: well-known/sourcepoint-api-catalog.json
 - group: agent
@@ -334,7 +423,7 @@ common:
   url: packages/sourcepoint-packages.yml
 - group: build
   href: https://artifacts.apis.io/sourcepoint/packages/sourcepoint-packages.yml
-  title: ''
+  title: First-party SDK and package inventory with registry versions
   type: SDKs
   url: packages/sourcepoint-packages.yml
 - group: design
@@ -343,7 +432,7 @@ common:
   type: Conformance
   url: conformance/sourcepoint-conformance.yml
 - group: auth
-  title: ''
+  title: ISO/IEC 27001 and ISO/IEC 27701 certification, audited annually
   type: Compliance
   url: https://www.sourcepoint.com/trust-and-security/
 - group: auth
@@ -357,7 +446,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/sourcepoint-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Security contact - informationsecurity@sourcepoint.com
   type: Security
   url: https://www.sourcepoint.com/trust-and-security/
 - group: design
@@ -406,15 +495,15 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: docs
-  title: ''
+  title: Sourcepoint Public API Hub reference
   type: APIReference
   url: https://sourcepoint-public-api.readme.io/reference
 - group: start
-  title: ''
+  title: Welcome to the Sourcepoint API Hub
   type: GettingStarted
   url: https://sourcepoint-public-api.readme.io/reference/welcome-to-the-sourcepoint-api-hub
 - group: operate
-  title: ''
+  title: Sourcepoint Help Center
   type: HelpCenter
   url: https://docs.sourcepoint.com/hc/en-us
 - group: commercial
@@ -426,17 +515,47 @@ common:
   type: PrivacyPolicy
   url: https://www.sourcepoint.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Sourcepoint Services Privacy Notice
   type: PrivacyNotice
   url: https://www.sourcepoint.com/privacy-notice/
 - group: start
-  title: ''
+  title: Sourcepoint portal sign-in
   type: Login
   url: https://portal.sourcepoint.com
 - group: company
   title: ''
   type: Press
   url: https://www.sourcepoint.com/press/
+- group: commercial
+  href: https://artifacts.apis.io/sourcepoint/terms/sourcepoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sourcepoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sourcepoint/privacy/sourcepoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sourcepoint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sourcepoint/compliance/sourcepoint-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sourcepoint-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sourcepoint/eligibility/sourcepoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sourcepoint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sourcepoint/ai-preferences/sourcepoint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sourcepoint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sourcepoint/data-license/sourcepoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sourcepoint-data-license.yml
 created: '2026-05-25'
 description: Sourcepoint is a New York City-headquartered enterprise privacy and consent management technology company founded in 2015 by Ben Barokas and Brian Kane. The platform began as an ad-block recovery solution for publishers and evolved into a Consent Management Platform (CMP) used by leading global publishers and brands — including Axel Springer, Bauer Media, CNN International, Future, Haymarket, LADBible, Autotrader, and Ancestry — to handle GDPR, CCPA, U.S. Multi-State Privacy (USNAT), LGPD, and other regulations under the IAB TCF v2.2 and IAB Global Privacy Platform (GPP) frameworks. Sourcepoint products include the multi-campaign CMP across web, AMP, mobile (iOS, Android, React Native), Unity, Roku, HTML5 OTT and CTV surfaces, Compliance Monitoring (Diagnose), DSAR Handling, Universal Consent & Preferences, Marketing Preferences, Privacy Lens, and tooling for ad-block recovery. The Sourcepoint Public API exposes REST endpoints for GDPR TCF, GDPR Standard, U.S. Multi-State Privacy,
   Global Enterprise consent, and Preferences history, plus reporting endpoints for dashboards. Sourcepoint technology powers over 30 billion consumer touchpoints per month. In July 2025, Sourcepoint was acquired by Paris-based Didomi (a Marlin Equity Partners portfolio company) to consolidate global consent management; Sourcepoint continues to operate under its existing brand and developer surface during integration.
@@ -470,13 +589,13 @@ modified: '2026-08-12'
 name: Sourcepoint
 nav: Providers
 network: true
-overview: 'Sourcepoint publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including GDPR reporting API, GDPR TCF end-user consent status API, GDPR TCF vendor list API, and 3 more. Tagged areas include Privacy, Consent Management, Consent Management Platform, CMP, and GDPR.
+overview: 'Sourcepoint publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including GDPR reporting API, GDPR TCF end-user consent status API, GDPR TCF vendor list API, and 3 more. Tagged areas include Privacy, Consent Management, Consent Management Platform, CMP, and GDPR.
 
 
   The Sourcepoint catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sourcepoint''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, engineering blog, product news, and 71 more developer resources.'
+  Sourcepoint''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, engineering blog, product news, and 82 more developer resources.'
 plans:
 - name: Sourcepoint Plans Pricing
   plan_count: 3
@@ -504,22 +623,39 @@ rules:
   slug: sourcepoint-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 65.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.21
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 44.5
-    developer_ergonomics: 74.4
-    discoverability: 80.8
-    operational_transparency: 28.9
+    contract_quality: 50.4
+    developer_ergonomics: 72.7
+    discoverability: 81.7
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -529,7 +665,13 @@ score:
     - europe
     - france-iberia
     - north-america
-  previous_composite: 60.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.2
   provenance:
     conformance: first-party
     contracts:
@@ -548,9 +690,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -577,14 +719,19 @@ skill_count: 5
 skills:
 - name: sourcepoint-consent-dashboard-reporting
   slug: sourcepoint-consent-dashboard-reporting
+  url: https://artifacts.apis.io/sourcepoint/skills/sourcepoint-consent-dashboard-reporting.md
 - name: sourcepoint-consent-status-lookup
   slug: sourcepoint-consent-status-lookup
+  url: https://artifacts.apis.io/sourcepoint/skills/sourcepoint-consent-status-lookup.md
 - name: sourcepoint-dsar-consent-erasure
   slug: sourcepoint-dsar-consent-erasure
+  url: https://artifacts.apis.io/sourcepoint/skills/sourcepoint-dsar-consent-erasure.md
 - name: sourcepoint-tcf-vendor-list-audit
   slug: sourcepoint-tcf-vendor-list-audit
+  url: https://artifacts.apis.io/sourcepoint/skills/sourcepoint-tcf-vendor-list-audit.md
 - name: sourcepoint-usnat-opt-out
   slug: sourcepoint-usnat-opt-out
+  url: https://artifacts.apis.io/sourcepoint/skills/sourcepoint-usnat-opt-out.md
 slug: sourcepoint
 tags:
 - Privacy

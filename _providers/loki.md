@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 19.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -110,7 +122,7 @@ common:
   url: finops/loki-finops.yml
 - group: other
   href: https://artifacts.apis.io/loki/capabilities/loki-capability-edges.yml
-  title: ''
+  title: Loki Business Capability Map
   type: CapabilityMap
   url: capabilities/loki-capability-edges.yml
 - group: operate
@@ -130,7 +142,7 @@ common:
   type: ContributionGuide
   url: https://github.com/grafana/loki/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: AGPL-3.0
   type: License
   url: https://github.com/grafana/loki/blob/main/LICENSE
 - group: agent
@@ -160,10 +172,24 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/grafana
+- group: build
+  title: ''
+  type: Integrations
+  url: https://grafana.com/integrations/
 - group: company
   title: ''
   type: Blog
   url: https://grafana.com/blog/index.xml
+- group: commercial
+  href: https://artifacts.apis.io/loki/terms/loki-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/loki-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/loki/data-license/loki-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/loki-data-license.yml
 created: '2026-03-25'
 description: Loki is an open source log aggregation system from Grafana Labs designed to store and query logs efficiently using labels instead of full-text indexing.
 finops:
@@ -186,12 +212,12 @@ overview: 'Loki is listed with 5 APIs on the [APIs.io](https://apis.io/) network
   The Loki catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Loki''s developer surface includes documentation, engineering blog, and 14 more developer resources.'
+  Loki''s developer surface includes documentation, engineering blog, and 17 more developer resources.'
 plans:
 - name: Loki Plans Pricing
   plan_count: 3
   slug: loki-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: Loki Rate Limits
@@ -211,9 +237,31 @@ rules:
   slug: loki-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 15.1
+      score: 8.0
+      weight: 0.15
+    - against: base
+      contribution: 3.81
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 26.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.12
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 35.5
     catalog_earned_first_party: 0.0
     catalog_gap: 79.5
@@ -221,16 +269,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 33.7
-    developer_ergonomics: 11.9
-    discoverability: 44.6
-    operational_transparency: 26.3
+    contract_quality: 42.0
+    developer_ergonomics: 11.6
+    discoverability: 51.8
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 28.5
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -243,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

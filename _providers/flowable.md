@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.3
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 210
   human_in_the_loop: 4
@@ -571,7 +583,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/flowable/capabilities/flowable-capability-edges.yml
-  title: ''
+  title: Flowable Business Capability Map
   type: CapabilityMap
   url: capabilities/flowable-capability-edges.yml
 - group: operate
@@ -583,7 +595,7 @@ common:
   type: Releases
   url: https://github.com/flowable/flowable-engine/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/flowable/flowable-engine/blob/main/LICENSE
 - group: agent
@@ -679,6 +691,16 @@ common:
   title: ''
   type: Blog
   url: https://blog.flowable.org/
+- group: commercial
+  href: https://artifacts.apis.io/flowable/terms/flowable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flowable-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/flowable/data-license/flowable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flowable-data-license.yml
 created: '2026-06-13'
 description: Flowable is an open-source BPM and workflow engine with rich REST APIs for deploying process definitions, starting process instances, managing tasks, querying workflow state, and orchestrating AI agents, people, and processes together. It provides BPMN, CMMN, and DMN automation engines via Java and REST APIs, with enterprise offerings for regulated industries.
 examples:
@@ -738,13 +760,13 @@ modified: '2026-06-13'
 name: Flowable
 nav: Providers
 network: true
-overview: 'Flowable publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Tokens API, Accounts API, Acquire and Execute API, and 62 more. Tagged areas include Business Process Management, Workflows, BPMN, CMMN, and DMN.
+overview: 'Flowable publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Access Tokens API, Accounts API, Acquire and Execute API, and 62 more. Tagged areas include Business Process Management, Workflows, BPMN, CMMN, and DMN.
 
 
   The Flowable catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Flowable''s developer surface includes authentication, documentation, engineering blog, pricing, and 21 more developer resources.'
+  Flowable''s developer surface includes authentication, documentation, engineering blog, pricing, and 23 more developer resources.'
 plans:
 - name: Flowable Plans Pricing
   plan_count: 3
@@ -768,9 +790,31 @@ rules:
   slug: flowable-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.63
+      facet: regulatory
+      mean: 15.1
+      score: 19.3
+      weight: 0.15
+    - against: base
+      contribution: -1.5
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 39.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.63
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 61.8
     catalog_earned_first_party: 0.0
     catalog_gap: 53.3
@@ -778,16 +822,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 23.5
-    contract_quality: 52.3
-    developer_ergonomics: 28.6
+    contract_quality: 58.3
+    developer_ergonomics: 27.9
     discoverability: 71.4
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 39.9
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     contracts:
@@ -800,9 +844,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

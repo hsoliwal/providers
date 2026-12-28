@@ -13,32 +13,45 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 51.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -83,7 +96,7 @@ apis:
   description: Retrieve the status and results of Sift Workflow runs.
   name: Sift Workflows API
   slug: sift-workflows-api
-artifact_total: 23
+artifact_total: 40
 collections:
 - collection_type: open
   name: Sift Decisions API
@@ -110,6 +123,110 @@ collections:
   name: Sift API
   slug: open-sift
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://community.sift.com/site/terms
+- group: design
+  href: https://artifacts.apis.io/sift/rules/sift-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sift-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sift/json-ld/sift-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sift-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sift/vocabulary/sift-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sift-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/sift/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/sift/data-model/sift-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sift-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/sift/errors/sift-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sift-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sift/conformance/sift-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sift-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sift/llms/sift-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sift-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/sift/mcp/sift-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/sift-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/sift/well-known/sift-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sift-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sift/hosts/sift-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sift-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sift/integrations/sift-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sift-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sift/vendors/sift-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sift-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/sift/packages/sift-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/sift-packages.yml
+- group: build
+  href: https://artifacts.apis.io/sift/packages/sift-packages.yml
+  title: ''
+  type: Packages
+  url: packages/sift-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: http://support.sift.com
+- group: operate
+  href: https://status.sift.com/
+  title: ''
+  type: StatusPage
+  url: https://status.sift.com/?_gl=1*1i2xc1z*_gcl_au*MTU1MjA1MDc5Ny4xNzI5MDEwMTg3*_ga*NDU5MTA0MjYwLjE3MjkwMTAxODc.*_ga_R8SV2EK5NZ*MTczMjkxMjI5Ny44NS4xLjE3MzI5MTI3OTguNTkuMC4w
+- group: start
+  title: ''
+  type: SignUp
+  url: https://sift.com/resources/onepagers/signup-protection-solution-brief/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://sift.com/blog/privacy-rights-api/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.sift.com/
+- group: company
+  title: ''
+  type: Website
+  url: https://sift.com
 - group: agent
   href: https://artifacts.apis.io/sift/agentic-access/sift-agentic-access.yml
   title: ''
@@ -129,10 +246,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/SiftScience
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/sift-science
 - group: company
   title: ''
   type: Website
@@ -160,6 +273,14 @@ common:
   title: ''
   type: Blog
   url: https://sift.com/blog
+coverage:
+  checked: '2026-12-11'
+  detail: Documentation pages are HTML without a downloadable OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://developers.sift.com/docs/curl/api-overview
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-12'
 description: Sift is a digital trust and safety platform that uses machine learning to detect and prevent online fraud and abuse - payment fraud, account takeover, account abuse, content abuse, and promotion abuse. Applications stream user events to the Sift Events API, retrieve real-time risk Sift Scores (0-100) per abuse type, and act on them through the Decisions API, automated Workflows, verification (OTP), and PSP merchant risk management. Sift exposes a documented public REST API over HTTPS at https://api.sift.com with API-key authentication.
 finops:
@@ -171,6 +292,57 @@ finops:
   slug: sift-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sift.png
+json_schemas:
+- name: DecisionApplyResponse
+  property_count: 3
+  slug: sift-decision-apply-response
+- name: DecisionList
+  property_count: 1
+  slug: sift-decision-list
+- name: DecisionRequest
+  property_count: 5
+  slug: sift-decision-request
+- name: DecisionStatus
+  property_count: 1
+  slug: sift-decision-status
+- name: EventResponse
+  property_count: 5
+  slug: sift-event-response
+- name: Event
+  property_count: 9
+  slug: sift-event
+- name: Label
+  property_count: 6
+  slug: sift-label
+- name: PspMerchantList
+  property_count: 4
+  slug: sift-psp-merchant-list
+- name: PspMerchant
+  property_count: 8
+  slug: sift-psp-merchant
+- name: ScoreResponse
+  property_count: 5
+  slug: sift-score-response
+- name: VerificationCheckRequest
+  property_count: 3
+  slug: sift-verification-check-request
+- name: VerificationResendRequest
+  property_count: 2
+  slug: sift-verification-resend-request
+- name: VerificationResponse
+  property_count: 4
+  slug: sift-verification-response
+- name: VerificationSendRequest
+  property_count: 6
+  slug: sift-verification-send-request
+- name: WorkflowRun
+  property_count: 4
+  slug: sift-workflow-run
+jsonld:
+- class_count: 18
+  name: Sift Context
+  property_count: 39
+  slug: sift-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.sift.com over HTTP.
@@ -180,18 +352,18 @@ modified: '2026-07-12'
 name: Sift
 nav: Providers
 network: true
-overview: 'Sift publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Decisions API, Events API, Labels API, and 4 more. Tagged areas include Fraud Prevention, Risk Management, Trust and Safety, Machine Learning, and Payment Fraud.
+overview: 'Sift publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Decisions API, Events API, Labels API, and 4 more. Tagged areas include Fraud Prevention, Risk Management, Trust and Safety, Machine Learning, and Payment Fraud.
 
 
-  The Sift catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Sift catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Sift''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  Sift''s developer surface includes support, signup flow, authentication, documentation, engineering blog, and 27 more developer resources.'
 plans:
 - name: Sift Plans Pricing
   plan_count: 3
   slug: sift-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 3
   name: Sift Rate Limits
@@ -210,40 +382,59 @@ rules:
     warn: 4
   slug: sift-rules
 score:
-  band: thin
-  composite: 28.3
+  band: developing
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 19.5
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.53
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.5
+    artifact_dirs: 30
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 7.9
-    contract_governance: 13.6
-    contract_quality: 51.3
-    developer_ergonomics: 31.0
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 28.3
+    access_clarity: 34.0
+    contract_governance: 35.6
+    contract_quality: 71.4
+    developer_ergonomics: 52.9
+    discoverability: 75.0
+    operational_transparency: 26.2
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -258,6 +449,11 @@ security:
   name: Sift Domain Security
   slug: sift-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: sift-verification-flow
+  slug: sift-verification-flow
+  url: https://artifacts.apis.io/sift/skills/sift-verification-flow.md
 slug: sift
 tags:
 - Fraud Prevention

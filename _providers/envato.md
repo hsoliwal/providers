@@ -17,37 +17,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: quarter
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 0
+- acting_count: 4
   human_in_the_loop: 0
   name: Envato Agentic Access
-  operation_count: 11
+  operation_count: 49
   slug: envato-agentic-access
-  summary_line: 11 operations
+  summary_line: 49 operations · 4 acting
 api_count: 2
 apis:
 - description: Affiliate-only API for Envato Elements (subscription-based stock media). Provides search and metadata for catalog discovery within affiliate properties; not a general-purpose download API.
@@ -57,13 +69,115 @@ apis:
   baseurl_source: declared
   description: The Market API from Envato — 36 operation(s) for market.
   name: Envato Market API
+  phrasing_intents:
+  - id: getNumberOfFiles
+    intent: Count files per category on a site
+    question: How many files are in each category on a particular site?
+  - id: getTotalUsers
+    intent: Count total users on Envato Market
+    question: How many users are subscribed to Envato Market?
+  - id: getTotalItems
+    intent: Count total items on Envato Market
+    question: How many items are available on Envato Market?
+  - id: getItemPrices
+    intent: Get license prices for an item
+    question: What licenses and prices are available for an item?
+  - id: getUser
+    intent: Get a user's profile and stats
+    question: What are the country, sales and followers of a user?
+  - id: getUserItemsBySite
+    intent: Count a user's items per site
+    question: How many items has a user sold on each site?
+  - id: getPopular
+    intent: List popular files on a site
+    question: Which files are trending on a site?
+  - id: getCategories
+    intent: List a site's categories
+    question: What categories does a site have?
+  phrasing_ops: 36
   slug: envato-market-api
 - baseURL: https://api.envato.com
   baseurl_source: declared
   description: The search API from Envato — 3 operation(s) for search.
   name: Envato Search API
+  phrasing_intents:
+  - id: getSearchMoreLikeThis
+    intent: Find items similar to one
+    question: What else is like a particular item on Envato?
+  - id: getSearchComment
+    intent: Search comments on an item
+    question: What do customers say about a particular item?
+  - id: getSearchItem
+    intent: Search items across Envato sites
+    question: How do I search for a theme or plugin on Envato?
+  phrasing_ops: 3
   slug: envato-search-api
-artifact_total: 31
+- baseURL: https://api.envato.com
+  baseurl_source: declared
+  description: The Author API from Envato, for author.
+  name: Envato Author API
+  phrasing_intents:
+  - id: getEarningsAndSalesByMonth
+    intent: Get my earnings and sales per month
+    question: How much have I earned and sold each month as an author?
+  - id: getTotalDeposits
+    intent: Get my total deposits
+    question: How much money have I been paid out in total?
+  phrasing_ops: 2
+  slug: envato-author-api
+- baseURL: https://api.envato.com
+  baseurl_source: declared
+  description: The Catalog API from Envato, for catalog.
+  name: Envato Catalog API
+  phrasing_intents:
+  - id: getPopularItems
+    intent: List popular items on a site
+    question: Which items are trending on ThemeForest right now?
+  - id: getNewFiles
+    intent: List newest files in a category
+    question: What are the newest files uploaded to a category?
+  phrasing_ops: 2
+  slug: envato-catalog-api
+- baseURL: https://api.envato.com
+  baseurl_source: declared
+  description: The Downloads API from Envato, for downloads.
+  name: Envato Downloads API
+  phrasing_intents:
+  - id: getBuyerDownload
+    intent: Generate a download link for a purchased item
+    question: How do I get a download link for an item I already bought?
+  phrasing_ops: 1
+  slug: envato-downloads-api
+- baseURL: https://api.envato.com
+  baseurl_source: declared
+  description: The Items API from Envato, for items.
+  name: Envato Items API
+  phrasing_intents:
+  - id: getItemById
+    intent: Get a catalog item by ID
+    question: How do I look up a ThemeForest or CodeCanyon item by its ID?
+  phrasing_ops: 1
+  slug: envato-items-api
+- baseURL: https://api.envato.com
+  baseurl_source: declared
+  description: The User API from Envato, for user.
+  name: Envato User API
+  phrasing_intents:
+  - id: listPurchases
+    intent: List my purchases across all sites
+    question: Which items have I bought across ThemeForest, CodeCanyon and the other Envato sites?
+  - id: getUserAccount
+    intent: Get my buyer account details
+    question: What account details are stored for me as a buyer?
+  - id: getUserProfile
+    intent: Get a public user profile
+    question: How do I look up a public profile by username?
+  - id: getUserItemsBySite
+    intent: Count a user's items per site
+    question: How many items has a user uploaded on each site?
+  phrasing_ops: 4
+  slug: envato-user-api
+artifact_total: 36
 collections:
 - collection_type: open
   name: Envato Market Author API
@@ -326,14 +440,39 @@ common:
   title: ''
   type: Newsroom
   url: https://elements.envato.com/learn/c/news
+- group: commercial
+  href: https://artifacts.apis.io/envato/terms/envato-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/envato-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/envato/privacy/envato-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/envato-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/envato/eligibility/envato-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/envato-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/envato/ai-preferences/envato-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/envato-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/envato/data-license/envato-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/envato-data-license.yml
 created: '2026-05-08'
 description: Envato runs Envato Market (per-asset marketplaces like ThemeForest, CodeCanyon, AudioJungle, VideoHive, GraphicRiver, 3DOcean, PhotoDune) and Envato Elements (subscription-based unlimited stock media). The Envato API exposes Market endpoints for items, search, downloads, user accounts, and earnings, documented at build.envato.com; Elements runs an affiliate program, but no public affiliate API documentation was found as of 2026-10.
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Envato Finops
-  primary_unit: ''
-  service_category: Stock Media / Digital Marketplace
+  primary_unit: subscription
+  service_category: ''
   slug: envato-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/envato.png
@@ -370,18 +509,18 @@ modified: '2026-10-21'
 name: Envato
 nav: Providers
 network: true
-overview: 'Envato publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Market API, Search API, and 1 more. Tagged areas include Stock Media, Marketplace, Themes, Audio, and Video.
+overview: 'Envato publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Market API, Search API, Author API, and 5 more. Tagged areas include Stock Media, Marketplace, Themes, Audio, and Video.
 
 
   The Envato catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Envato''s developer surface includes documentation, authentication, engineering blog, API reference, getting-started guide, support, pricing, and 44 more developer resources.'
+  Envato''s developer surface includes documentation, authentication, engineering blog, API reference, getting-started guide, support, pricing, and 49 more developer resources.'
 plans:
 - name: Envato Plans Pricing
   plan_count: 4
   slug: envato-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Envato Rate Limits
@@ -405,23 +544,40 @@ scopes:
   slug: envato-scopes
   summary_line: 18 scopes · implicit
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 65.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.1
+      facet: regulatory
+      mean: 15.1
+      score: 42.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.22
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 82.8
+    artifact_dirs: 41
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 48.3
-    developer_ergonomics: 51.8
-    discoverability: 69.2
-    operational_transparency: 36.8
+    contract_quality: 53.0
+    developer_ergonomics: 64.5
+    discoverability: 80.0
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -429,7 +585,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 59.0
+  previous_composite: 65.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -445,10 +601,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 42.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -470,12 +626,16 @@ skill_count: 4
 skills:
 - name: envato-download-purchases
   slug: envato-download-purchases
+  url: https://artifacts.apis.io/envato/skills/envato-download-purchases.md
 - name: envato-manage-collections
   slug: envato-manage-collections
+  url: https://artifacts.apis.io/envato/skills/envato-manage-collections.md
 - name: envato-search-market-items
   slug: envato-search-market-items
+  url: https://artifacts.apis.io/envato/skills/envato-search-market-items.md
 - name: envato-verify-purchase-code
   slug: envato-verify-purchase-code
+  url: https://artifacts.apis.io/envato/skills/envato-verify-purchase-code.md
 slug: envato
 tags:
 - Stock Media

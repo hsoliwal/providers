@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -55,51 +67,158 @@ apis:
   baseurl_source: declared
   description: Retrieve details about enabled applications.
   name: Cobalt Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List enabled applications
+    question: Which applications are enabled in Cobalt?
+  - id: getApplicationBySlug
+    intent: Get an application by slug
+    question: How do I look up an application's details from its slug?
+  phrasing_ops: 2
   slug: cobalt-applications-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Generate hosted portal URLs for linked accounts.
   name: Cobalt Hosted API
+  phrasing_intents:
+  - id: createHostedPortalUrl
+    intent: Generate a hosted portal URL for a linked account
+    question: How do I give an end-customer a hosted portal to manage their integrations?
+  phrasing_ops: 1
   slug: cobalt-cobalt-hosted-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Manage integration configurations for linked accounts.
   name: Cobalt Config API
+  phrasing_intents:
+  - id: upsertConfig
+    intent: Create or update a customer's integration config
+    question: How do I save a customer's custom settings for my embedded integration?
+  - id: getConfigById
+    intent: Get a configuration
+    question: How do I read a configuration by ID for a linked account?
+  - id: updateConfig
+    intent: Update a customer's integration config
+    question: Can I change the fields or workflows in a customer's config?
+  - id: deleteConfig
+    intent: Delete a configuration
+    question: How do I delete a configuration I no longer need?
+  - id: listInstalledConfigs
+    intent: List all configs for a linked account
+    question: Which configs are installed for a customer?
+  - id: getConfigFields
+    intent: List all fields of a configuration
+    question: What fields does a saved configuration contain?
+  - id: getFieldValueById
+    intent: Get one field value of a configuration
+    question: How do I read a single saved field value from a configuration?
+  - id: updateFieldValueById
+    intent: Update one field value of a configuration
+    question: How do I change the value of a field in a saved configuration?
+  phrasing_ops: 10
   slug: cobalt-config-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Manage datastores and their records.
   name: Cobalt Datastores API
+  phrasing_intents:
+  - id: listConfigDatastores
+    intent: List datastores in a configuration
+    question: Which datastores are set up for a configuration?
+  - id: listDatastoreRecords
+    intent: List all records in a datastore
+    question: How do I fetch every record stored in a datastore?
+  - id: searchDatastoreRecords
+    intent: Search records in a datastore
+    question: How do I query a datastore for records matching a search?
+  phrasing_ops: 3
   slug: cobalt-datastores-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Trigger events to initiate workflows.
   name: Cobalt Events API
+  phrasing_intents:
+  - id: triggerEvent
+    intent: Trigger a webhook event
+    question: How do I fire a webhook event from my app?
+  phrasing_ops: 1
   slug: cobalt-events-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Retrieve details about workflow executions.
   name: Cobalt Executions API
+  phrasing_intents:
+  - id: getExecutionById
+    intent: Get a workflow execution
+    question: How do I see the details of one workflow execution?
+  - id: listExecutions
+    intent: List workflow executions
+    question: Which workflow executions have run for a linked account?
+  phrasing_ops: 2
   slug: cobalt-executions-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Manage linked accounts representing your end-customers.
   name: Cobalt Linked Accounts API
+  phrasing_intents:
+  - id: listLinkedAccounts
+    intent: List linked accounts
+    question: Which linked accounts have been created for my app?
+  - id: createLinkedAccount
+    intent: Create a linked account
+    question: How do I create a linked account for a new end-customer?
+  - id: getLinkedAccount
+    intent: Get a linked account
+    question: What details are stored for one linked account?
+  - id: deleteLinkedAccount
+    intent: Delete a linked account
+    question: How do I remove a linked account I no longer need?
+  - id: upsertLinkedAccount
+    intent: Create or update a linked account
+    question: Can I create a linked account if it doesn't exist, or update it if it does?
+  - id: migrateToken
+    intent: Migrate a linked account's tokens
+    question: How do I rotate the authentication tokens for a linked account?
+  phrasing_ops: 6
   slug: cobalt-linked-accounts-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Create and manage public workflows.
   name: Cobalt Public Workflows API
+  phrasing_intents:
+  - id: createPublicWorkflow
+    intent: Create a public workflow
+    question: How do I publish a new workflow so anyone can use it?
+  - id: executeWorkflow
+    intent: Run a public workflow
+    question: How do I trigger a public workflow for a linked account?
+  phrasing_ops: 2
   slug: cobalt-public-workflows-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Generate session tokens for linked account authentication.
   name: Cobalt Session Token API
+  phrasing_intents:
+  - id: createSessionToken
+    intent: Generate a session token for a linked account
+    question: How do I get a session token for a user's linked account?
+  phrasing_ops: 1
   slug: cobalt-session-token-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Subscribe to real-time notifications when events occur in Cobalt.
   name: Cobalt Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Subscribe a linked account to webhook events
+    question: How do I get real-time notifications when events happen in Cobalt?
+  - id: getWebhook
+    intent: Get a linked account's webhook subscription
+    question: Which events is a linked account currently subscribed to?
+  - id: unsubscribeWebhook
+    intent: Unsubscribe a linked account from webhook events
+    question: Can I stop receiving webhooks for certain events?
+  phrasing_ops: 3
   slug: cobalt-webhooks-api
 artifact_total: 1124
 collections:
@@ -184,7 +303,7 @@ common:
   url: finops/cobalt-finops.yml
 - group: other
   href: https://artifacts.apis.io/cobalt/capabilities/cobalt-capability-edges.yml
-  title: ''
+  title: Cobalt Business Capability Map
   type: CapabilityMap
   url: capabilities/cobalt-capability-edges.yml
 - group: build
@@ -235,59 +354,59 @@ common:
   type: JSONLDContext
   url: json-ld/cobalt-context.jsonld
 - group: company
-  title: ''
+  title: Our Story | About Cobalt
   type: About
   url: https://www.gocobalt.io/about-us
 - group: company
-  title: ''
+  title: Cobalt - Embedded Integration Platform for SaaS | Embedded iPaaS
   type: Website
   url: https://www.gocobalt.io/
 - group: start
-  title: ''
+  title: Introduction - Cobalt
   type: GettingStarted
   url: https://docs.gocobalt.io/overview
 - group: design
-  title: ''
+  title: Overview - Cobalt
   type: Workflow
   url: https://docs.gocobalt.io/build/workflow/overview
 - group: auth
-  title: ''
+  title: Security - Cobalt
   type: Security
   url: https://docs.gocobalt.io/governance/overview
 - group: commercial
-  title: ''
+  title: Privacy Policy - Cobalt
   type: PrivacyPolicy
   url: https://docs.gocobalt.io/governance/privacy
 - group: commercial
-  title: ''
+  title: Term of Use - Cobalt
   type: TermsOfService
   url: https://docs.gocobalt.io/governance/terms-of-use
 - group: docs
-  title: ''
+  title: Overview - Cobalt
   type: Documentation
   url: https://docs.gocobalt.io/api-reference/overview
 - group: build
-  title: ''
+  title: Overview - Cobalt
   type: SDKs
   url: https://docs.gocobalt.io/sdks/overview
 - group: commercial
-  title: ''
+  title: Pricing Plans for Flexible Embedded iPaaS Solutions | Cobalt
   type: Pricing
   url: https://www.gocobalt.io/pricing
 - group: auth
-  title: ''
+  title: Pricing Plans for Flexible Embedded iPaaS Solutions | Cobalt
   type: Security
   url: https://www.gocobalt.io/security
 - group: operate
-  title: ''
+  title: Cobalt Status Page
   type: StatusPage
   url: https://status.gocobalt.io/status/app
 - group: start
-  title: ''
+  title: Sign Up for Cobalt | Simplify SaaS Integrations with Embedded iPaaS
   type: Signup
   url: https://www.gocobalt.io/sign-up
 - group: start
-  title: ''
+  title: Cobalt | Login
   type: Login
   url: https://app.gocobalt.io/login
 - group: company
@@ -1409,7 +1528,7 @@ modified: '2026-09-16'
 name: Cobalt
 nav: Providers
 network: true
-overview: 'Cobalt publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Hosted API, Config API, and 7 more. Tagged areas include Automation, Embedded iPaaS, and Integration.
+overview: 'Cobalt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Applications API, Hosted API, Config API, and 7 more. Tagged areas include Automation, Embedded iPaaS, and Integration.
 
 
   The Cobalt catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -1420,7 +1539,7 @@ plans:
 - name: Cobalt Plans Pricing
   plan_count: 3
   slug: cobalt-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Cobalt Rate Limits
@@ -1451,9 +1570,26 @@ rules:
   slug: cobalt-rules
 score:
   band: developing
-  composite: 53.3
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 47.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.67
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 56.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -1461,13 +1597,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 48.9
     contract_governance: 13.6
-    contract_quality: 62.2
-    developer_ergonomics: 44.0
+    contract_quality: 69.8
+    developer_ergonomics: 43.0
     discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 53.3
+    operational_transparency: 35.7
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1480,9 +1616,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

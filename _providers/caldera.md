@@ -12,39 +12,50 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    ratelimit_headers_declared: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.4
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Caldera API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: Caldera API
   slug: caldera-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: design
   href: https://artifacts.apis.io/caldera/rules/caldera-rules.yml
@@ -157,6 +168,31 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://docs.caldera.xyz
+- group: commercial
+  href: https://artifacts.apis.io/caldera/terms/caldera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/caldera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/caldera/privacy/caldera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/caldera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/caldera/eligibility/caldera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/caldera-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/caldera/ai-preferences/caldera-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/caldera-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/caldera/data-license/caldera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/caldera-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: The provider's documentation does not publish a machine‑readable OpenAPI spec; the only discovered spec was a sample unrelated to Caldera.
@@ -183,8 +219,8 @@ overview: 'Caldera is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Caldera catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Caldera''s developer surface includes authentication, support, documentation, API reference, getting-started guide, engineering blog, and 18 more developer resources.'
-random_paper: 20
+  Caldera''s developer surface includes authentication, support, documentation, API reference, getting-started guide, engineering blog, and 23 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 66
@@ -198,27 +234,33 @@ rules:
     info: 1
     warn: 1
   slug: caldera-rules
-scopes:
-- name: Caldera Scopes
-  scope_count: 0
-  slug: caldera-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 32.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.38
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 10.5
-    developer_ergonomics: 48.1
+    contract_quality: 12.0
+    developer_ergonomics: 69.1
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -227,7 +269,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.2
+  previous_composite: 33.4
   provenance:
     conformance: derived
     contracts:
@@ -242,14 +284,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/caldera/caldera-2026-11-03T123005.png
 security:
 - kind: authentication

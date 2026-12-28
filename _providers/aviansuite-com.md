@@ -16,38 +16,49 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 53.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Aviansuite Com Agentic Access
+  name: AvianSuite Agentic Access
   operation_count: 14
   slug: aviansuite-com-agentic-access
   summary_line: 14 operations · 6 acting
@@ -81,7 +92,7 @@ apis:
   description: The Root API from AvianSuite — 1 operation(s) for root.
   name: AvianSuite Root API
   slug: aviansuite-com-root-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: agent
   href: https://artifacts.apis.io/aviansuite-com/agentic-access/aviansuite-com-agentic-access.yml
@@ -222,6 +233,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aviansuite.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/aviansuite-com/terms/aviansuite-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aviansuite-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aviansuite-com/privacy/aviansuite-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aviansuite-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aviansuite-com/eligibility/aviansuite-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aviansuite-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aviansuite-com/ai-preferences/aviansuite-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aviansuite-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aviansuite-com/data-license/aviansuite-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aviansuite-com-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: OpenAPI spec at https://aviansuite.com/openapi.json describes Stellar Jay, not AvianSuite.
@@ -232,6 +268,14 @@ coverage:
   state: unreadable
 created: '2026-11-02'
 description: AvianSuite is an agent-native business data platform. AI agents run business processes like sales follow-up and bookkeeping on your company's data, and every change they make is versioned, attributed to the agent that made it, and reversible. Built on the open-source Stellar Jay data store.
+finops:
+- has_sources: true
+  method: derived
+  name: AvianSuite Finops
+  primary_unit: ''
+  service_category: ''
+  slug: aviansuite-com-finops
+  template: true
 image: https://aviansuite.com/og-image.png?v=2
 jsonld:
 - class_count: 5
@@ -247,15 +291,15 @@ modified: '2026-11-02'
 name: AvianSuite
 nav: Providers
 network: true
-overview: 'AvianSuite publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Events API, Health API, and 3 more. Tagged areas include Artificial Intelligence, Agents, Business Data, Automation, and Platform.
+overview: 'AvianSuite publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Admin API, Events API, Health API, and 3 more. Tagged areas include Artificial Intelligence, Agents, Business Data, Automation, and Platform.
 
 
   The AvianSuite catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AvianSuite''s developer surface includes sandbox, authentication, engineering blog, documentation, API reference, getting-started guide, support, and 23 more developer resources.'
+  AvianSuite''s developer surface includes sandbox, authentication, engineering blog, documentation, API reference, getting-started guide, support, and 28 more developer resources.'
 plans:
-- name: Aviansuite Com Plans Pricing
+- name: AvianSuite Plans Pricing
   plan_count: 6
   slug: aviansuite-com-plans-pricing
 random_paper: 5
@@ -274,23 +318,46 @@ rules:
   slug: aviansuite-com-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.13
+      facet: regulatory
+      mean: 15.1
+      score: 22.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.18
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 35
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 51.8
-    developer_ergonomics: 36.9
-    discoverability: 56.7
-    operational_transparency: 5.3
-  previous_composite: 50.0
+    contract_quality: 60.8
+    developer_ergonomics: 53.5
+    discoverability: 76.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,21 +372,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/aviansuite-com/aviansuite-com-2026-12-08T193456.png
 security:
 - kind: authentication
-  name: Aviansuite Com Authentication
+  name: AvianSuite Authentication
   slug: aviansuite-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aviansuite Com Domain Security
+  name: AvianSuite Domain Security
   slug: aviansuite-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: aviansuite-com

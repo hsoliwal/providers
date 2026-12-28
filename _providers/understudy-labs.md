@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -142,7 +154,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/understudy-labs/capabilities/understudy-labs-capability-edges.yml
-  title: ''
+  title: Understudy Labs Business Capability Map
   type: CapabilityMap
   url: capabilities/understudy-labs-capability-edges.yml
 - group: other
@@ -271,9 +283,50 @@ common:
   url: data-model/understudy-labs-data-model.yml
 - group: design
   href: https://artifacts.apis.io/understudy-labs/arazzo/understudy-labs-download-warm-and-chat.yml
-  title: ''
+  title: Download, warm, and chat with a local model on Understudy Desktop
   type: Arazzo
   url: arazzo/understudy-labs-download-warm-and-chat.yml
+- group: commercial
+  href: https://artifacts.apis.io/understudy-labs/terms/understudy-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/understudy-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/understudy-labs/privacy/understudy-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/understudy-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/understudy-labs/eligibility/understudy-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/understudy-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/understudy-labs/ai-preferences/understudy-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/understudy-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/understudy-labs/data-license/understudy-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/understudy-labs-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/understudylabs/orchestra-agent-tools
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/understudylabs/lowermyaibill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/understudylabs/usagectl
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/understudylabs/understudy-cli
 created: '2026-07-17'
 description: Understudy Labs (YC S26) is an LLM gateway and model-optimization platform that helps teams move repeated production LLM workloads onto open-weight models they own. The Understudy gateway is a drop-in replacement for the Anthropic and OpenAI API endpoints that captures request/response traces by project and workload, routes measured slices of traffic to managed open models, and falls back safely. A REST control plane manages keys, projects, workloads, routing, captures, evaluation cohorts, and reporting, while the MIT-licensed understudy-agent-tools repo ships a CLI, a coding-agent skill library, a local MCP server, and Understudy Desktop with a documented loopback OpenAPI 3.1 contract.
 image: https://bookface-images.s3.amazonaws.com/small_logos/034b1bab6d92bd99439aee47bf2312630046798c.png
@@ -286,13 +339,13 @@ modified: '2026-07-21'
 name: Understudy Labs
 nav: Providers
 network: true
-overview: 'Understudy Labs publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capabilities API, Conversations API, Downloads API, and 9 more. Tagged areas include Artificial Intelligence, LLM Gateway, Machine Learning, Open Source, and Model Routing.
+overview: 'Understudy Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Capabilities API, Conversations API, Downloads API, and 9 more. Tagged areas include Artificial Intelligence, LLM Gateway, Machine Learning, Open Source, and Model Routing.
 
 
   The Understudy Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Understudy Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, CLI, and 22 more developer resources.'
+  Understudy Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, CLI, and 31 more developer resources.'
 random_paper: 14
 rules:
 - authorship: generated
@@ -309,9 +362,26 @@ rules:
   slug: understudy-labs-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 15.1
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.7
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -319,13 +389,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 43.0
-    developer_ergonomics: 71.4
+    contract_quality: 48.8
+    developer_ergonomics: 72.1
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 44.4
+    operational_transparency: 19.0
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -341,9 +411,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -357,15 +427,18 @@ security:
 - kind: domain-security
   name: Understudy Labs Domain Security
   slug: understudy-labs-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: check-routing-health
   slug: understudy-labs-check-routing-health
+  url: https://artifacts.apis.io/understudy-labs/skills/understudy-labs-check-routing-health.md
 - name: understudy
   slug: understudy-labs-understudy-orchestrator
+  url: https://artifacts.apis.io/understudy-labs/skills/understudy-labs-understudy-orchestrator.md
 - name: use-understudy-gateway
   slug: understudy-labs-use-understudy-gateway
+  url: https://artifacts.apis.io/understudy-labs/skills/understudy-labs-use-understudy-gateway.md
 slug: understudy-labs
 tags:
 - Artificial Intelligence

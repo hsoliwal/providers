@@ -18,27 +18,39 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.6
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: OAuth 2.0-authorized REST API that lets registered third-party applications read a consenting iHealth user's connected-device data (blood pressure and user-profile resources confirmed live). Developer
@@ -109,6 +121,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/andon-health-llms.txt
+- group: other
+  href: https://artifacts.apis.io/andon-health/privacy/andon-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/andon-health-privacy-policy.yml
 created: '2026-07-17'
 description: Andon Health Co., Ltd. is a Tianjin, China-based medical device manufacturer, best known globally through its iHealth brand and its US subsidiary iHealth Labs Inc (founded 2010). The company designs connected consumer health hardware — wireless blood pressure monitors, smart glucose monitors, pulse oximeters, body-composition scales, infrared thermometers, and at-home rapid antigen tests (COVID-19, flu, RSV) — paired with the iHealth mobile apps and the iHealth Cloud. For developers, Andon Health/iHealth publishes the iHealth Open API V2, an OAuth 2.0-authorized REST API on api.ihealthlabs.com that lets third-party applications read a consenting user's device measurements (blood pressure and user profile resources are confirmed). The corporate andonhealth.com domain is currently parked/for-sale; the live surfaces are the ihealthlabs.com storefront, cloud.ihealthlabs.com, and the iHealth Developer Portal at developer.ihealthlabs.com.
 image: https://ihealthlabs.com/cdn/shop/files/iHealth_logo.png
@@ -124,7 +141,7 @@ network: true
 overview: 'Andon Health is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Medical Devices, Digital Health, and Remote Patient Monitoring.
 
 
-  Andon Health''s developer surface includes documentation, signup flow, support, authentication, and 10 more developer resources.'
+  Andon Health''s developer surface includes documentation, signup flow, support, authentication, and 11 more developer resources.'
 random_paper: 3
 scopes:
 - name: Andon Health Scopes
@@ -133,9 +150,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 20.3
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 17.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.9
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -143,10 +171,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -154,7 +182,7 @@ score:
     countries:
     - china
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 20.3
+  previous_composite: 18.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -163,9 +191,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

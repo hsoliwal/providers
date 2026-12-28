@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.1
-  scored_at: '2026-11-06'
+  score: 11.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Kudobuzz Developer API lets merchants and integration developers create customer reviews and sync customers and orders into the After Purchase Mail (APM) product for segmentation and post-purchase
@@ -238,6 +250,21 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/kudobuzz/
+- group: other
+  href: https://artifacts.apis.io/kudobuzz/compliance/kudobuzz-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kudobuzz-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/kudobuzz/terms/kudobuzz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kudobuzz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kudobuzz/privacy/kudobuzz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kudobuzz-privacy-policy.yml
 created: '2026-07-17'
 description: Kudobuzz is a reviews, user-generated content (UGC) and conversion-rate-optimization platform for ecommerce merchants. It collects, moderates and displays product and social reviews, imports reviews from Facebook, Google, Yelp, Amazon, Etsy and AliExpress, syncs shoppable UGC video from social channels, and runs After Purchase Mail campaigns that time review requests to a buyer's order. Merchants install it as an app on Shopify, Wix, BigCommerce, Shoplazza and Webflow and embed site, product, full-page and checkout widgets in their storefronts. The gated Developer API (api.kudobuzz.com/v1) exposes review creation plus customer and order sync for the APM product, is available to merchants on the Buffet plan and free to app developers building integrations, and is served by a first-party JavaScript client wrapper. Kudobuzz publishes its REST design standard, covering URLs, status codes, the error envelope, versioning, cursor pagination, rate-limit headers and idempotency, as a
   public repository.
@@ -250,21 +277,32 @@ network: true
 overview: 'Kudobuzz is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Reviews, User Generated Content, E-Commerce, and Social Proof.
 
 
-  Kudobuzz''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 36 more developer resources.'
+  Kudobuzz''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 39 more developer resources.'
 plans:
 - name: Kudobuzz Plans Pricing
   plan_count: 0
   slug: kudobuzz-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Kudobuzz Rate Limits
   slug: kudobuzz-rate-limits
 score:
   band: thin
-  composite: 37.0
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.89
+      facet: regulatory
+      mean: 15.1
+      score: 34.4
+      weight: 0.15
+    base: 34.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.92
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -272,25 +310,29 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 61.7
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 37.0
+    operational_transparency: 21.4
+  previous_composite: 36.9
   provenance:
     conformance: derived
     mcp: derived
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -318,8 +360,10 @@ skill_count: 2
 skills:
 - name: kudobuzz-collect-review
   slug: kudobuzz-collect-review
+  url: https://artifacts.apis.io/kudobuzz/skills/kudobuzz-collect-review.md
 - name: kudobuzz-sync-orders-and-customers
   slug: kudobuzz-sync-orders-and-customers
+  url: https://artifacts.apis.io/kudobuzz/skills/kudobuzz-sync-orders-and-customers.md
 slug: kudobuzz
 tags:
 - Company

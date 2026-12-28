@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 6
 common:
@@ -47,12 +59,12 @@ common:
   url: security/foxtons-domain-security.yml
 - group: design
   href: https://artifacts.apis.io/foxtons/json-ld/foxtons-context.jsonld
-  title: ''
+  title: Derived JSON-LD context for Foxtons structured data
   type: JSONLD
   url: json-ld/foxtons-context.jsonld
 - group: design
   href: https://artifacts.apis.io/foxtons/vocabulary/foxtons-vocabulary.yml
-  title: ''
+  title: Foxtons published-data vocabulary
   type: Vocabulary
   url: vocabulary/foxtons-vocabulary.yml
 - group: design
@@ -116,7 +128,7 @@ common:
   type: Contact
   url: https://www.foxtons.co.uk/help/contact
 - group: commercial
-  title: ''
+  title: Lettings fees and terms
   type: Pricing
   url: https://www.foxtons.co.uk/let/fees_and_terms
 - group: commercial
@@ -175,6 +187,21 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/foxtonsestateagents/
+- group: commercial
+  href: https://artifacts.apis.io/foxtons/terms/foxtons-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/foxtons-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/foxtons/eligibility/foxtons-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/foxtons-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/foxtons/data-license/foxtons-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/foxtons-data-license.yml
 created: '2026-07-26'
 description: 'Foxtons Group plc is a London-focused UK estate agency, founded in 1981 and listed on the London Stock Exchange, running residential sales, lettings and property management from roughly 40 branches across London and Surrey, plus independent mortgage broking through its Alexander Hall subsidiary. It sits on the brokerage rung of the value chain — it originates and holds the client and the listing rather than operating a portal or a data exchange — and distributes its stock to Rightmove and Zoopla through the UK''s portal feed arrangements rather than through any shared cooperative, because the UK has no MLS. Its technology is deliberately proprietary: an internally built CRM/ERP called BOS underpins the whole business, and the My Foxtons customer portal is the consumer face of that same system. API posture, stated honestly, is none-published — no developer or partner portal, no api./developer./docs. host resolves, no OpenAPI or OData contract is served, and the only machine-readable
   public surface is schema.org JSON-LD embedded in its web pages. RESO is absent, as expected outside North America. The genuinely open UK property data layer belongs to government (HM Land Registry, Ordnance Survey), not to Foxtons.'
@@ -211,13 +238,24 @@ overview: 'Foxtons is profiled on the [APIs.io](https://apis.io/) network. Tagge
   The Foxtons catalog on APIs.io includes 5 JSON-LD contexts.
 
 
-  Foxtons'' developer surface includes engineering blog, pricing, and 30 more developer resources.'
-random_paper: 17
+  Foxtons'' developer surface includes engineering blog, pricing, and 33 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 17.8
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 15.1
+      score: 15.4
+      weight: 0.15
+    base: 18.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.44
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 39.3
     catalog_earned_first_party: 0.0
     catalog_gap: 75.8
@@ -225,10 +263,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 8.3
-    contract_quality: 14.7
-    developer_ergonomics: 7.1
+    contract_quality: 17.5
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -239,7 +277,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 17.8
+  previous_composite: 18.4
   provenance:
     conformance: derived
   regulatory:
@@ -247,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

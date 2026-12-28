@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -113,6 +125,21 @@ common:
   title: ''
   type: About
   url: https://www.storagepug.com/about
+- group: commercial
+  href: https://artifacts.apis.io/storagepug/terms/storagepug-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/storagepug-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/storagepug/privacy/storagepug-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/storagepug-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/storagepug/eligibility/storagepug-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/storagepug-eligibility.yml
 coverage:
   checked: '2026-08-14'
   detail: StoragePug sells self-storage websites and the Insights dashboard as an end-user product only - the live backend at api.storagepug.com answers every path with a custom application 404 and serves no spec, no /.well-known/ document and no docs, and the whole 130-article help center indexed by its own llms.txt is operator-facing with no developer or API section.
@@ -141,21 +168,32 @@ network: true
 overview: 'StoragePug is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Self Storage, Marketing Websites, Lead Generation, Property Management Software, and SiteLink Integration.
 
 
-  StoragePug''s developer surface includes documentation, engineering blog, pricing, support, and 12 more developer resources.'
+  StoragePug''s developer surface includes documentation, engineering blog, pricing, support, and 15 more developer resources.'
 plans:
-- name: Storagepug Plans Pricing
+- name: StoragePug Plans Pricing
   plan_count: 4
   slug: storagepug-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Storagepug Rate Limits
+  name: StoragePug Rate Limits
   slug: storagepug-rate-limits
 score:
   band: emerging
-  composite: 22.9
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 15.1
+      score: 10.7
+      weight: 0.15
+    base: 23.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.22
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -163,21 +201,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 22.9
+    operational_transparency: 4.8
+  previous_composite: 23.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -186,7 +225,7 @@ score:
 screenshot: https://apis.io/screenshots/storagepug/storagepug-2026-09-02T160925.png
 security:
 - kind: domain-security
-  name: Storagepug Domain Security
+  name: StoragePug Domain Security
   slug: storagepug-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: storagepug

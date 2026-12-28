@@ -15,42 +15,155 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: false
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
-- baseURL: https://astroapi-5.divineapi.com
+- baseURL: https://astroapi-3.divineapi.com
   baseurl_source: declared
-  description: DivineAPI is a B2B astrology API offering over 300 endpoints across horoscope, tarot, Vedic and Western astrology, numerology, lifestyle, calculators and PDF reports.
-  name: DivineAPI
-  slug: divineapi
-artifact_total: 13
+  description: The Daily Tarot API from DivineAPI, for daily tarot.
+  name: DivineAPI Daily Tarot API
+  slug: divineapi-com-daily-tarot-api
+- baseURL: https://astroapi-3.divineapi.com
+  baseurl_source: declared
+  description: The Fortune Cookie API from DivineAPI, for fortune cookie.
+  name: DivineAPI Fortune Cookie API
+  slug: divineapi-com-fortune-cookie-api
+- baseURL: https://astroapi-3.divineapi.com
+  baseurl_source: declared
+  description: The Indian Api API from DivineAPI, for indian api.
+  name: DivineAPI Indian API
+  slug: divineapi-com-indian-api-api
+- baseURL: https://astroapi-3.divineapi.com
+  baseurl_source: declared
+  description: The Reports API from DivineAPI, for reports.
+  name: DivineAPI Reports API
+  slug: divineapi-com-reports-api
+- baseURL: https://astroapi-3.divineapi.com
+  baseurl_source: declared
+  description: The Western Api API from DivineAPI, for western api.
+  name: DivineAPI Western API
+  slug: divineapi-com-western-api-api
+- baseURL: https://astroapi-3.divineapi.com
+  baseurl_source: declared
+  description: The Western API from DivineAPI, for western.
+  name: DivineAPI Western API
+  slug: divineapi-com-western-api
+- baseURL: https://astroapi-3.divineapi.com
+  baseurl_source: declared
+  description: The Wisdom Reading API from DivineAPI, for wisdom reading.
+  name: DivineAPI Wisdom Reading API
+  slug: divineapi-com-wisdom-reading-api
+artifact_total: 20
 common:
+- group: design
+  href: https://artifacts.apis.io/divineapi-com/rules/divineapi-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/divineapi-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/divineapi-com/json-ld/divineapi-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/divineapi-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/divineapi-com/vocabulary/divineapi-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/divineapi-com-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/divineapi-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/divineapi-com/data-model/divineapi-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/divineapi-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/divineapi-com/components/divineapi-com-components.yml
+  title: ''
+  type: Components
+  url: components/divineapi-com-components.yml
+- group: operate
+  href: https://artifacts.apis.io/divineapi-com/changelog/divineapi-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/divineapi-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/divineapi-com/lifecycle/divineapi-com-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/divineapi-com-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/divineapi-com/mcp/divineapi-com-hosted-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/divineapi-com-hosted-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/divineapi-com/well-known/divineapi-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/divineapi-com-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/divineapi-com/integrations/divineapi-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/divineapi-com-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/divineapi-com/packages/divineapi-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/divineapi-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/divineapi-com/packages/divineapi-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/divineapi-com-packages.yml
+- group: agent
+  href: https://artifacts.apis.io/divineapi-com/mcp/divineapi-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/divineapi-com-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/divineapi-com/plans/divineapi-com-plans-pricing.yml
   title: ''
@@ -125,8 +238,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://divineapi.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/divineapi-com/terms/divineapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/divineapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/divineapi-com/privacy/divineapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/divineapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/divineapi-com/eligibility/divineapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/divineapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/divineapi-com/ai-preferences/divineapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/divineapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/divineapi-com/data-license/divineapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/divineapi-com-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Developer portal renders pages via JavaScript, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://developers.divineapi.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-10-29'
-description: DivineAPI provides a comprehensive Astrology API platform offering over 300 endpoints across horoscope, western and Vedic astrology, numerology, tarot, AI astrologer chatbot, and various widgets. It delivers detailed astrological data, charts, and compatibility insights for developers to integrate into applications, with a free 14‑day trial and flexible pricing.
+description: DivineAPI is an Astrology API platform offering over 300 endpoints across horoscope, Vedic, Western astrology, numerology, tarot, and AI-powered astrological insights. It provides detailed charts, compatibility reports, and widgets for developers to integrate into applications, supporting a 14‑day free trial and flexible pricing for businesses worldwide.
 image: https://divine-report-pdf.s3.amazonaws.com/api/content/1730617505-56874p4a.png
 json_schemas:
 - name: GetIndianApiV1GhataChakraResponse
@@ -153,94 +299,122 @@ jsonld:
   property_count: 61
   slug: divineapi-com-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.divineapi.com requiring OAuth.
+  name: DivineAPI MCP Server
+  slug: divineapi-com-hosted-mcp-yml
 modified: '2026-10-29'
-name: divineapi-com
+name: DivineAPI
 nav: Providers
 network: true
-overview: 'divineapi-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: DivineAPI. Tagged areas include Astrology, Data, Developers, and Platform.
+overview: 'DivineAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Daily Tarot API, Fortune Cookie API, Indian API, and 4 more. Tagged areas include Astrology, Data, Developers, Platform, and Horoscope.
 
 
-  The divineapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The DivineAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  divineapi-com''s developer surface includes changelog, documentation, pricing, support, and 13 more developer resources.'
+  DivineAPI''s developer surface includes changelog, documentation, pricing, support, and 32 more developer resources.'
 plans:
-- name: Divineapi Com Plans Pricing
-  plan_count: 6
+- name: DivineAPI Plans Pricing
+  plan_count: 5
   slug: divineapi-com-plans-pricing
-random_paper: 21
+random_paper: 37
 rules:
 - authorship: generated
-  effective_rule_count: 51
+  effective_rule_count: 78
   extends:
   - spectral:oas
-  name: divineapi-com API Rules
-  rule_count: 10
+  name: DivineAPI API Rules
+  rule_count: 37
   severity_counts:
-    error: 9
+    error: 33
     hint: 0
     info: 1
-    warn: 0
+    warn: 3
   slug: divineapi-com-rules
-scopes:
-- name: Divineapi Com Scopes
-  scope_count: 0
-  slug: divineapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.6
+  band: developing
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 15.1
+      score: 23.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.95
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 58.8
+    artifact_dirs: 38
+    catalog_earned: 65.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 57.9
-    contract_governance: 15.9
-    contract_quality: 32.6
-    developer_ergonomics: 11.9
-    discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 41.9
+    access_clarity: 83.0
+    contract_governance: 22.0
+    contract_quality: 20.9
+    developer_ergonomics: 27.3
+    discoverability: 81.7
+    operational_transparency: 33.3
+  previous_composite: 42.9
   provenance:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
-      marker_coverage: 50.0
-      total: 2
-    mcp: derived
+      derived: 8
+      marker_coverage: 88.9
+      total: 9
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/divineapi-com/divineapi-com-2026-11-03T130816.png
 security:
 - kind: authentication
-  name: Divineapi Com Authentication
+  name: DivineAPI Authentication
   slug: divineapi-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Divineapi Com Domain Security
+  name: DivineAPI Domain Security
   slug: divineapi-com-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: divineapi-com-wester-api-persona-chart
+  slug: divineapi-com-wester-api-persona-chart
+  url: https://artifacts.apis.io/divineapi-com/skills/divineapi-com-wester-api-persona-chart.md
 slug: divineapi-com
 tags:
 - Astrology
 - Data
 - Developers
 - Platform
+- Horoscope
+- Numerology
+- Tarot
+- Vedic Astrology
+- Western Astrology
+- API Platform
 website: https://divineapi.com/
 ---

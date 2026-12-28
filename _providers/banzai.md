@@ -17,46 +17,85 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://my.demio.com/api/v1
   baseurl_source: declared
   description: Events, Event Sessions (Dates) and registration.
   name: Banzai Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List upcoming and past events
+    question: What events are scheduled on Demio right now?
+  - id: getEvent
+    intent: Get an event and its sessions
+    question: What dates are scheduled for a particular event?
+  - id: getEventSession
+    intent: Get one event session
+    question: What time and date is a specific event session?
+  - id: registerForEvent
+    intent: Register someone for an event
+    question: How do I register a person for an event and get their join link?
+  phrasing_ops: 4
   slug: banzai-events-api
 - baseURL: https://my.demio.com/api/v1
   baseurl_source: declared
   description: Authorization checks.
   name: Banzai Intro API
+  phrasing_intents:
+  - id: pingViaHeaders
+    intent: Check API credentials with headers
+    question: How do I verify my API key and secret using the headers?
+  - id: pingViaQuery
+    intent: Verify API credentials with a query ping
+    question: How do I check my API key and secret work with a query string ping?
+  phrasing_ops: 2
   slug: banzai-intro-api
 - baseURL: https://my.demio.com/api/v1
   baseurl_source: declared
   description: Participation and attendance reporting.
   name: Banzai Reports API
+  phrasing_intents:
+  - id: listSessionParticipants
+    intent: List participants of an event session
+    question: Who attended a particular event date?
+  phrasing_ops: 1
   slug: banzai-reports-api
 artifact_total: 16
 asyncapis:
@@ -240,6 +279,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/banzai-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/banzai/terms/banzai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/banzai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/banzai/privacy/banzai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/banzai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/banzai/eligibility/banzai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/banzai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/banzai/ai-preferences/banzai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/banzai-ai-preferences.yml
 created: '2026-08-06'
 description: 'Banzai International, Inc. (NASDAQ: BNZI) is a Seattle-area marketing technology company that builds AI-enabled engagement, video and event marketing software for B2B marketing and sales teams. Its portfolio includes Demio (webinar and virtual event platform), Boost, Curate, Vidello, OpenReel, CreateStudio, PhotoVibrance and Twinkle, alongside Act-On Software. The public developer surface Banzai publishes is the Public Demio API — a key/secret authorized REST API at https://my.demio.com/api/v1 covering Events, Event Sessions (Dates), attendee registration with unique join links, and session participation reporting. Demio documents the API as an Apiary API Blueprint, publishes rate limits and daily call quotas, runs a public Statuspage, and offers a Zapier app with registration, attendance and no-show triggers for teams that do not want to call the API directly. Banzai went public via SPAC in December 2023 and was surfaced to the API Evangelist network through the secondary-market
   harvest backlog.'
@@ -257,13 +316,13 @@ modified: '2026-08-06'
 name: Banzai
 nav: Providers
 network: true
-overview: 'Banzai publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Events API, Intro API, and Reports API. Tagged areas include Company, Marketing, Marketing Technology, Event Management, and Webinars.
+overview: 'Banzai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Events API, Intro API, and Reports API. Tagged areas include Company, Marketing, Marketing Technology, Event Management, and Webinars.
 
 
   The Banzai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Banzai''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 30 more developer resources.'
+  Banzai''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
 plans:
 - name: Banzai Plans Pricing
   plan_count: 5
@@ -271,7 +330,7 @@ plans:
 - name: Banzai Price Estimates
   plan_count: 0
   slug: banzai-price-estimates
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 3
   name: Banzai Rate Limits
@@ -290,10 +349,27 @@ rules:
     warn: 1
   slug: banzai-rules
 score:
-  band: strong
-  composite: 54.8
+  band: developing
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 15.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.37
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -301,13 +377,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 21.9
-    developer_ergonomics: 57.7
+    developer_ergonomics: 56.4
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 54.8
+    operational_transparency: 57.1
+  previous_composite: 52.4
   provenance:
     conformance: derived
     contracts:
@@ -326,9 +402,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -347,8 +423,10 @@ skill_count: 2
 skills:
 - name: Pull the attendance report for a Demio Session
   slug: banzai-pull-session-attendance-report
+  url: https://artifacts.apis.io/banzai/skills/banzai-pull-session-attendance-report.md
 - name: Register an attendee for a Demio Event and return their join link
   slug: banzai-register-attendee-and-return-join-link
+  url: https://artifacts.apis.io/banzai/skills/banzai-register-attendee-and-return-join-link.md
 slug: banzai
 tags:
 - Company

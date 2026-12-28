@@ -16,26 +16,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
 common:
@@ -44,19 +56,19 @@ common:
   type: Wikipedia
   url: https://en.wikipedia.org/wiki/24/7_Media
 - group: other
-  title: ''
+  title: CB Insights — 24/7 Real Media
   type: CompanyProfile
   url: https://www.cbinsights.com/company/24-7-real-media
 - group: company
-  title: ''
+  title: WPP completes acquisition of 24/7 Real Media (2007)
   type: Press
   url: https://www.wpp.com/en/news/2007/07/wpp-completes-acquisition-of-real-media
 - group: company
-  title: ''
+  title: Xaxis and 24/7 Media finalize merger (2014)
   type: Press
   url: https://www.adexchanger.com/agencies/wpp-groups-xaxis-imbibes-247-media-gaining-a-sell-side-edge/
 - group: other
-  title: ''
+  title: SEC SC 14D9 filing — 24/7 Real Media, Inc.
   type: SEC
   url: https://www.sec.gov/Archives/edgar/data/1062195/000110465907041059/a07-14605_5sc14d9.htm
 created: '2026-07-17'
@@ -68,7 +80,7 @@ name: 24/7 Real Media
 nav: Providers
 network: true
 overview: 24/7 Real Media is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Advertising, AdTech, and Ad Serving.
-random_paper: 0
+random_paper: 24
 score:
   band: minimal
   composite: 0.0
@@ -97,14 +109,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

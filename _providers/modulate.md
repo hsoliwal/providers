@@ -17,86 +17,156 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-12-26'
 api_count: 11
 apis:
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Accent Batch API from Modulate — 1 operation(s) for velma 2 accent batch.
   name: Modulate Velma 2 Accent Batch API
+  phrasing_intents:
+  - id: detectAccentBatch
+    intent: Detect accent in an audio file
+    question: How do I get a per-window accent time series from an audio file?
+  phrasing_ops: 1
   slug: modulate-velma-2-accent-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Ai Music Detection Batch API from Modulate — 1 operation(s) for velma 2 ai music detection batch.
   name: Modulate Velma 2 Ai Music Detection Batch API
+  phrasing_intents:
+  - id: detectAIMusic
+    intent: Detect AI-generated music in an audio file
+    question: Does Velma 2 detect AI music in an audio file I upload?
+  phrasing_ops: 1
   slug: modulate-velma-2-ai-music-detection-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Batch API from Modulate — 2 operation(s) for velma 2 batch.
   name: Modulate Velma 2 Batch API
+  phrasing_intents:
+  - id: velma2Batch
+    intent: Analyze a batch audio recording
+    question: How do I get a full conversation transcript with participant roles and topics from a recording?
+  - id: velma2BatchListPresets
+    intent: List behavior presets for batch analysis
+    question: Which behavior presets can I use in a batch config?
+  phrasing_ops: 2
   slug: modulate-velma-2-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Emotion Batch API from Modulate — 1 operation(s) for velma 2 emotion batch.
   name: Modulate Velma 2 Emotion Batch API
+  phrasing_intents:
+  - id: detectEmotionBatch
+    intent: Detect emotion in an audio file
+    question: Can I get a whole-file emotion label plus per-second emotion time series for an audio file?
+  phrasing_ops: 1
   slug: modulate-velma-2-emotion-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Language Detection Batch API from Modulate — 1 operation(s) for velma 2 language detection batch.
   name: Modulate Velma 2 Language Detection Batch API
+  phrasing_intents:
+  - id: detectLanguageBatch
+    intent: Detect the language of an audio file
+    question: How do I find out what language someone spoke in an audio clip?
+  phrasing_ops: 1
   slug: modulate-velma-2-language-detection-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Music Detection Batch API from Modulate — 1 operation(s) for velma 2 music detection batch.
   name: Modulate Velma 2 Music Detection Batch API
+  phrasing_intents:
+  - id: detectMusic
+    intent: Detect music and speech in an audio file
+    question: How much of my audio clip is music versus speech?
+  phrasing_ops: 1
   slug: modulate-velma-2-music-detection-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Pii Phi Redaction Batch API from Modulate — 1 operation(s) for velma 2 pii phi redaction batch.
   name: Modulate Velma 2 Pii Phi Redaction Batch API
+  phrasing_intents:
+  - id: redactPiiPhiBatch
+    intent: Transcribe and redact PII/PHI from audio
+    question: How do I redact personal and sensitive information from a call recording?
+  phrasing_ops: 1
   slug: modulate-velma-2-pii-phi-redaction-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Stt Batch API from Modulate — 1 operation(s) for velma 2 stt batch.
   name: Modulate Velma 2 Stt Batch API
+  phrasing_intents:
+  - id: transcribeMultilingualBatch
+    intent: Transcribe an audio file with automatic language detection
+    question: How do I transcribe a long audio file with mixed languages?
+  phrasing_ops: 1
   slug: modulate-velma-2-stt-batch-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Stt Batch English Vfast API from Modulate — 1 operation(s) for velma 2 stt batch english vfast.
   name: Modulate Velma 2 Stt Batch English Vfast API
+  phrasing_intents:
+  - id: transcribeEnglishVfast2
+    intent: Transcribe an English audio file fast
+    question: How do I get a fast, punctuated transcript of an English audio file?
+  phrasing_ops: 1
   slug: modulate-velma-2-stt-batch-english-vfast-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Stt Batch Multilingual Vfast API from Modulate — 1 operation(s) for velma 2 stt batch multilingual vfast.
   name: Modulate Velma 2 Stt Batch Multilingual Vfast API
+  phrasing_intents:
+  - id: transcribeMultilingual
+    intent: Transcribe a multilingual audio file
+    question: Can I transcribe an audio file in several languages at once?
+  phrasing_ops: 1
   slug: modulate-velma-2-stt-batch-multilingual-vfast-api
 - baseURL: https://platform.modulate.ai
   baseurl_source: declared
   description: The Velma 2 Synthetic Voice Detection Batch API from Modulate — 1 operation(s) for velma 2 synthetic voice detection batch.
   name: Modulate Velma 2 Synthetic Voice Detection Batch API
+  phrasing_intents:
+  - id: detectSyntheticVoice
+    intent: Detect synthetic voice in an audio file
+    question: Can I get per-frame synthetic voice scores for a single-speaker audio clip?
+  phrasing_ops: 1
   slug: modulate-velma-2-synthetic-voice-detection-batch-api
 artifact_total: 40
 asyncapis:
@@ -158,7 +228,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/modulate/capabilities/modulate-capability-edges.yml
-  title: ''
+  title: Modulate Business Capability Map
   type: CapabilityMap
   url: capabilities/modulate-capability-edges.yml
 - group: commercial
@@ -297,6 +367,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/modulate/privacy/modulate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modulate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/modulate/compliance/modulate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/modulate-compliance.yml
 created: '2026-07-17'
 description: Modulate is a voice AI company based in Cambridge, Massachusetts, building audio-native voice intelligence for trust, safety, and conversation understanding. Its Velma-2 platform exposes a suite of REST (batch) and WebSocket (streaming) model APIs — multilingual and English speech-to-text transcription with speaker diarization, deepfake (synthetic voice) detection, emotion and accent detection, PII/PHI tagging and redaction, language detection, and music/speech and AI-music detection — alongside Velma conversation analysis (behaviors, topics, sentiment, participant roles) and the ToxMod voice-safety product for gaming and social platforms. Authentication is via an X-API-Key header (an api_key query parameter for WebSocket streams), billed per hour of audio processed. Backed by Sierra Ventures.
 finops:
@@ -319,7 +399,7 @@ overview: 'Modulate publishes 11 API contracts indexed on the [APIs.io](https://
   The Modulate catalog on APIs.io includes 7 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Modulate''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
+  Modulate''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 26 more developer resources.'
 plans:
 - name: Modulate Plans Pricing
   plan_count: 18
@@ -347,9 +427,26 @@ rules:
   slug: modulate-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.77
+      facet: regulatory
+      mean: 17.9
+      score: 23.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.17
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
@@ -357,12 +454,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 59.5
-    developer_ergonomics: 66.1
+    contract_quality: 61.3
+    developer_ergonomics: 64.5
     discoverability: 78.6
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -370,7 +467,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 64.8
+  previous_composite: 62.2
   provenance:
     conformance: first-party
     contracts:
@@ -389,9 +486,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -414,10 +511,13 @@ skill_count: 3
 skills:
 - name: Analyze a voice conversation with Velma-2
   slug: modulate-analyze-conversation
+  url: https://artifacts.apis.io/modulate/skills/modulate-analyze-conversation.md
 - name: Detect deepfake (synthetic) voice
   slug: modulate-detect-deepfake
+  url: https://artifacts.apis.io/modulate/skills/modulate-detect-deepfake.md
 - name: Transcribe audio and redact PII/PHI
   slug: modulate-transcribe-and-redact
+  url: https://artifacts.apis.io/modulate/skills/modulate-transcribe-and-redact.md
 slug: modulate
 tags:
 - Company

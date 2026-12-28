@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -54,51 +66,149 @@ apis:
   baseurl_source: spec
   description: The CCPA API from Usercentrics — 1 operation(s) for ccpa.
   name: Usercentrics CCPA API
+  phrasing_intents:
+  - id: getCcpaData
+    intent: Get the CCPA Do-Not-Sell signal
+    question: Has the current user opted out of selling their data under CCPA?
+  phrasing_ops: 1
   slug: usercentrics-ccpa-api
 - baseURL: sdk://usercentrics.app
   baseurl_source: spec
   description: The Consent API from Usercentrics — 11 operation(s) for consent.
   name: Usercentrics Consent API
+  phrasing_intents:
+  - id: getCmpData
+    intent: Get the CMP configuration
+    question: What services are configured in the cookie consent manager?
+  - id: getConsents
+    intent: Get per-service consent state
+    question: Which services has the user consented to?
+  - id: cookiebotWithdraw
+    intent: Withdraw all consent
+    question: How do I revoke all user consent for the Cookiebot CMP?
+  - id: cookiebotSubmitCustomConsent
+    intent: Submit a custom consent decision
+    question: Can I set preferences, statistics and marketing consent separately?
+  - id: cookiebotGetConsent
+    intent: Get the consent state flags
+    question: What are the necessary, preferences, statistics and marketing consent flags?
+  - id: cookiebotGetScript
+    intent: Get a blocked script
+    question: How do I fetch a script blocked until consent?
+  - id: cookiebotRunScripts
+    intent: Run consent-gated scripts
+    question: How do I execute scripts that were gated on consent?
+  - id: uiAcceptAll
+    intent: Accept all services
+    question: How do I grant consent for every configured service at once?
+  phrasing_ops: 11
   slug: usercentrics-consent-api
 - baseURL: https://app.usercentrics.eu
   baseurl_source: spec
   description: The Consent Mode API from Usercentrics — 1 operation(s) for consent mode.
   name: Usercentrics Consent Mode API
+  phrasing_intents:
+  - id: consentModeUpdate
+    intent: Update Google Consent Mode signals
+    question: How do I tell Google Consent Mode which ads and analytics storage a user allowed?
+  phrasing_ops: 1
   slug: usercentrics-consent-mode-api
 - baseURL: sdk://usercentrics.app
   baseurl_source: spec
   description: The Controller API from Usercentrics — 1 operation(s) for controller.
   name: Usercentrics Controller API
+  phrasing_intents:
+  - id: getControllerId
+    intent: Get the consent controller ID
+    question: Which controller ID identifies the current user's consent record?
+  phrasing_ops: 1
   slug: usercentrics-controller-api
 - baseURL: https://consent.cookiebot.com
   baseurl_source: spec
   description: The Dialog API from Usercentrics — 3 operation(s) for dialog.
   name: Usercentrics Dialog API
+  phrasing_intents:
+  - id: cookiebotShow
+    intent: Show the Cookiebot consent dialog
+    question: How do I pop up the Cookiebot consent dialog for a visitor?
+  - id: cookiebotHide
+    intent: Hide the Cookiebot consent dialog
+    question: How do I hide the Cookiebot consent dialog?
+  - id: cookiebotRenew
+    intent: Force a re-prompt for consent
+    question: How do I force users to re-consent to cookies?
+  phrasing_ops: 3
   slug: usercentrics-dialog-api
 - baseURL: https://app.usercentrics.eu
   baseurl_source: spec
   description: The GPP API from Usercentrics — 2 operation(s) for gpp.
   name: Usercentrics GPP API
+  phrasing_intents:
+  - id: gppPing
+    intent: Check Global Privacy Platform readiness
+    question: Is the Global Privacy Platform ready to serve consent strings?
+  - id: gppGetGppData
+    intent: Get the current Global Privacy Platform string
+    question: What does the current Global Privacy Platform consent string contain?
+  phrasing_ops: 2
   slug: usercentrics-gpp-api
 - baseURL: sdk://usercentrics.app
   baseurl_source: spec
   description: The Lifecycle API from Usercentrics — 4 operation(s) for lifecycle.
   name: Usercentrics Lifecycle API
+  phrasing_intents:
+  - id: configureSdk
+    intent: Initialize the App CMP SDK
+    question: How do I initialize the App CMP SDK with a settings ID and a ruleset?
+  - id: isReady
+    intent: Check whether the App CMP SDK is ready
+    question: Is the App CMP SDK fully initialized and ready to collect consent?
+  - id: restoreUserSession
+    intent: Restore a user's consent session across devices
+    question: How do I restore a user's consent session from a controller ID on another device?
+  - id: resetUser
+    intent: Clear the current user's consent state
+    question: How do I clear all stored consent state for the current user?
+  phrasing_ops: 4
   slug: usercentrics-lifecycle-api
 - baseURL: https://consent.cookiebot.com
   baseurl_source: spec
   description: The Scanner API from Usercentrics — 1 operation(s) for scanner.
   name: Usercentrics Scanner API
+  phrasing_intents:
+  - id: cookiebotLastReport
+    intent: Get the latest Cookiebot scan results
+    question: What did the most recent Cookiebot scan find on my site?
+  phrasing_ops: 1
   slug: usercentrics-scanner-api
 - baseURL: sdk://usercentrics.app
   baseurl_source: spec
   description: The TCF API from Usercentrics — 3 operation(s) for tcf.
   name: Usercentrics TCF API
+  phrasing_intents:
+  - id: getTcfData
+    intent: Get the TCF 2.3 string and consent state
+    question: What does the IAB TCF 2.3 string look like for my CMP?
+  - id: tcfGetTCData
+    intent: Invoke the getTCData callback
+    question: How do I get the TCF 2.3 consent payload from the browser?
+  - id: tcfAddEventListener
+    intent: Add a TCF event listener
+    question: How do I listen for changes to the TCF 2.3 consent state?
+  phrasing_ops: 3
   slug: usercentrics-tcf-api
 - baseURL: https://app.usercentrics.eu
   baseurl_source: spec
   description: The UI API from Usercentrics — 2 operation(s) for ui.
   name: Usercentrics UI API
+  phrasing_intents:
+  - id: uiShowFirstLayer
+    intent: Show the first-layer consent banner
+    question: How do I open the first-layer consent banner programmatically?
+  - id: uiShowSecondLayer
+    intent: Open the preference center
+    question: How do I open the second-layer preference center?
+  phrasing_ops: 2
   slug: usercentrics-ui-api
 artifact_total: 88
 collections:
@@ -144,7 +254,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/usercentrics/capabilities/usercentrics-capability-edges.yml
-  title: ''
+  title: Usercentrics Business Capability Map
   type: CapabilityMap
   url: capabilities/usercentrics-capability-edges.yml
 - group: agent
@@ -205,7 +315,7 @@ common:
   type: TermsOfService
   url: https://usercentrics.com/terms-and-conditions/
 - group: docs
-  title: ''
+  title: Legal Documents
   type: Documentation
   url: https://usercentrics.com/legal-documents/
 - group: build
@@ -217,9 +327,14 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/usercentrics/
 - group: docs
-  title: ''
+  title: Cookiebot
   type: Documentation
   url: https://www.cookiebot.com/en/
+- group: other
+  href: https://artifacts.apis.io/usercentrics/privacy/usercentrics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/usercentrics-privacy-policy.yml
 created: '2026-05-25'
 description: Usercentrics is a Munich-based consent management platform (CMP) and privacy compliance provider. Founded in 2017 and led by CEO Donna Dror, Usercentrics acquired Danish CMP Cookiebot (Cybot) in September 2021 and acquired MCP Manager in January 2026. The platform serves 2.4M+ websites and apps across 195 countries, processing 8.8B+ monthly consents. Products span Web CMP, App CMP, CTV CMP, Server-Side Tagging, Meta Signals Gateway, Preference Manager, Privacy Policy Generator, Compliance Scanners, and MCP Manager for AI governance.
 features:
@@ -297,18 +412,18 @@ modified: '2026-05-25'
 name: Usercentrics
 nav: Providers
 network: true
-overview: 'Usercentrics publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including CCPA API, Consent API, Consent Mode API, and 8 more. Tagged areas include Privacy, Consent, CMP, Compliance, and GDPR.
+overview: 'Usercentrics publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including CCPA API, Consent API, Consent Mode API, and 8 more. Tagged areas include Privacy, Consent, CMP, Compliance, and GDPR.
 
 
   The Usercentrics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Usercentrics'' developer surface includes developer portal, signup flow, pricing, engineering blog, support, documentation, and 12 more developer resources.'
+  Usercentrics'' developer surface includes developer portal, signup flow, pricing, engineering blog, support, documentation, and 13 more developer resources.'
 plans:
 - name: Usercentrics Plans Pricing
   plan_count: 19
   slug: usercentrics-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 4
   name: Usercentrics Rate Limits
@@ -328,9 +443,26 @@ rules:
   slug: usercentrics-rules
 score:
   band: thin
-  composite: 38.3
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 15.1
+      score: 10.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.79
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -338,12 +470,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 13.6
-    contract_quality: 43.3
-    developer_ergonomics: 42.9
-    discoverability: 62.5
-    operational_transparency: 10.5
+    contract_quality: 49.1
+    developer_ergonomics: 41.9
+    discoverability: 69.6
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -352,7 +484,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 38.3
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     contracts:
@@ -365,9 +497,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -377,7 +509,7 @@ security:
 - kind: domain-security
   name: Usercentrics Domain Security
   slug: usercentrics-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: usercentrics
 solutions:
 - description: Self-serve consent for solopreneurs and emerging businesses.

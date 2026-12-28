@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Clad Labs API as documented publicly: 23 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
@@ -49,6 +61,11 @@ apis:
   slug: useclad-ai-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/useclad-ai/capabilities/useclad-ai-capability-edges.yml
+  title: Clad Labs Business Capability Map
+  type: CapabilityMap
+  url: capabilities/useclad-ai-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/useclad-ai/rate-limits/useclad-ai-rate-limits.yml
   title: ''
@@ -150,6 +167,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.useclad.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/useclad-ai/terms/useclad-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/useclad-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/useclad-ai/privacy/useclad-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/useclad-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/useclad-ai/eligibility/useclad-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/useclad-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/useclad-ai/ai-preferences/useclad-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/useclad-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/useclad-ai/data-license/useclad-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/useclad-ai-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Documentation pages are rendered via JavaScript and provide no machine‑readable OpenAPI spec.
@@ -196,11 +238,11 @@ overview: 'Clad Labs is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Clad Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clad Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 16 more developer resources.'
-random_paper: 0
+  Clad Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 22 more developer resources.'
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Useclad Ai Rate Limits
+  name: Clad Labs Rate Limits
   slug: useclad-ai-rate-limits
 rules:
 - authorship: generated
@@ -217,23 +259,34 @@ rules:
   slug: useclad-ai-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    base: 36.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.09
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 65.0
     catalog_earned_first_party: 8.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 19.7
-    contract_quality: 24.7
-    developer_ergonomics: 32.1
+    contract_quality: 27.4
+    developer_ergonomics: 51.2
     discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 34.9
+    operational_transparency: 19.0
+  previous_composite: 37.1
   provenance:
     conformance: derived
     contracts:
@@ -247,21 +300,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/useclad-ai/useclad-ai-2026-11-03T145523.png
 security:
 - kind: authentication
-  name: Useclad Ai Authentication
+  name: Clad Labs Authentication
   slug: useclad-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Useclad Ai Domain Security
+  name: Clad Labs Domain Security
   slug: useclad-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: useclad-ai

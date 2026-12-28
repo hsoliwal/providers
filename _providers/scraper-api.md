@@ -15,37 +15,49 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Scraper Api Agentic Access
+  name: ScraperAPI Agentic Access
   operation_count: 4
   slug: scraper-api-agentic-access
   summary_line: 4 operations · 1 acting
@@ -122,6 +134,10 @@ common:
   title: ''
   type: Documentation
   url: https://docs.scraperapi.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.scraperapi.com/integrations/
 - group: agent
   title: ''
   type: LlmsText
@@ -134,12 +150,16 @@ common:
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/scraperapi/scraperapi-skills
 created: '2026-03-29'
 description: ScraperAPI is a web scraping API that manages proxies, browsers, and CAPTCHAs to extract HTML from any web page with a simple API call.
 finops:
 - has_sources: false
   method: generated
-  name: Scraper Api Finops
+  name: ScraperAPI Finops
   primary_unit: request
   service_category: API
   slug: scraper-api-finops
@@ -150,21 +170,21 @@ modified: '2026-08-08'
 name: ScraperAPI
 nav: Providers
 network: true
-overview: 'ScraperAPI publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Structured API, Sync API, and 1 more. Tagged areas include Data Extraction, Proxies, and Web Scraping.
+overview: 'ScraperAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Structured API, Sync API, and 1 more. Tagged areas include Data Extraction, Proxies, and Web Scraping.
 
 
   The ScraperAPI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ScraperAPI''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  ScraperAPI''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
 plans:
-- name: Scraper Api Plans Pricing
+- name: ScraperAPI Plans Pricing
   plan_count: 3
   slug: scraper-api-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 5
-  name: Scraper Api Rate Limits
+  name: ScraperAPI Rate Limits
   slug: scraper-api-rate-limits
 rules:
 - authorship: generated
@@ -180,8 +200,25 @@ rules:
     warn: 1
   slug: scraper-api-rules
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.21
   coverage:
     artifact_dirs: 17
     catalog_earned: 32.5
@@ -191,13 +228,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 41.0
-    developer_ergonomics: 35.7
+    contract_quality: 46.7
+    developer_ergonomics: 41.2
     discoverability: 46.4
-    operational_transparency: 10.5
-  previous_composite: 25.4
+    operational_transparency: 11.9
+  previous_composite: 27.2
   provenance:
     agentic_access: derived
     contracts:
@@ -210,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -220,11 +257,11 @@ score:
 screenshot: https://apis.io/screenshots/scraper-api/scraper-api-2026-06-20T193553.png
 security:
 - kind: authentication
-  name: Scraper Api Authentication
+  name: ScraperAPI Authentication
   slug: scraper-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Scraper Api Domain Security
+  name: ScraperAPI Domain Security
   slug: scraper-api-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: scraper-api

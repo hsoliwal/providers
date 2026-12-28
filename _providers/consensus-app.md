@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.consensus.app
@@ -179,6 +191,39 @@ common:
   title: ''
   type: Website
   url: https://consensus.app
+- group: commercial
+  href: https://artifacts.apis.io/consensus-app/terms/consensus-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/consensus-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/consensus-app/privacy/consensus-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/consensus-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/consensus-app/eligibility/consensus-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/consensus-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/consensus-app/ai-preferences/consensus-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/consensus-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/consensus-app/data-license/consensus-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/consensus-app-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.consensus.app/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.consensus.app/.well-known/skills/index.json
 created: '2026-10-24'
 description: 'Consensus is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by union-square-ventures) and added to the network as a stub for full-pipeline profiling.'
 image: https://consensus.app/images/og-default.png
@@ -211,18 +256,18 @@ modified: '2026-10-24'
 name: Consensus
 nav: Providers
 network: true
-overview: 'Consensus is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence and EducationalApplication.
+overview: 'Consensus is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence and Educational Application.
 
 
   The Consensus catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Consensus'' developer surface includes changelog, authentication, support, pricing, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
+  Consensus'' developer surface includes changelog, authentication, support, pricing, engineering blog, getting-started guide, documentation, and 28 more developer resources.'
 plans:
-- name: Consensus App Plans Pricing
+- name: Consensus Plans Pricing
   plan_count: 5
   slug: consensus-app-plans-pricing
-random_paper: 15
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -237,30 +282,41 @@ rules:
     warn: 1
   slug: consensus-app-rules
 score:
-  band: thin
-  composite: 35.6
+  band: developing
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 15.1
+      score: 25.7
+      weight: 0.15
+    base: 45.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.53
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 26.2
-    developer_ergonomics: 29.8
-    discoverability: 57.1
-    operational_transparency: 28.9
+    contract_quality: 28.9
+    developer_ergonomics: 52.8
+    discoverability: 69.6
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.4
+  previous_composite: 47.5
   provenance:
     conformance: first-party
     contracts:
@@ -274,26 +330,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/consensus-app/consensus-app-2026-11-03T125139.png
 security:
 - kind: authentication
-  name: Consensus App Authentication
+  name: Consensus Authentication
   slug: consensus-app-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Consensus App Domain Security
+  name: Consensus Domain Security
   slug: consensus-app-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: consensus-app
 tags:
 - Artificial Intelligence
-- EducationalApplication
+- Educational Application
 website: https://consensus.app
 ---

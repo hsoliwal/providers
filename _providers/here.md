@@ -17,38 +17,50 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: true
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-06'
+  score: 64.2
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 318
-  human_in_the_loop: 14
-  name: Here Agentic Access
+- acting_count: 315
+  human_in_the_loop: 13
+  name: HERE Agentic Access
   operation_count: 743
   slug: here-agentic-access
-  summary_line: 743 operations · 318 acting · 14 human-in-the-loop
-api_count: 48
+  summary_line: 743 operations · 315 acting · 13 human-in-the-loop
+api_count: 52
 apis:
 - description: Forward and reverse geocoding, address lookup, place discovery, browse, and details. Returns rich location data including addresses, places, categories, and geometry.
   name: HERE Geocoding and Search API
@@ -183,8 +195,9 @@ apis:
     question: Which users and apps have a given access filter assigned?
   phrasing_ops: 6
   slug: here-access-filters-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: An alias is an arbitrary `type` - `externalId` pair, which can be associated with a `trackingId`. The `externalId` can be, for example, an external management system asset ID or a human-readable name.
   name: HERE Aliases API
   phrasing_intents:
@@ -214,31 +227,6 @@ apis:
     question: Which tracking ID does a given external ID map to?
   phrasing_ops: 11
   slug: here-aliases-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
-  description: The API Information API from HERE — 6 operation(s) for api information.
-  name: HERE API Information API
-  phrasing_intents:
-  - id: CostManagementUsageAPIV2GetHealth
-    intent: Check health of the cost management usage service
-    question: Is the HERE cost management usage service up right now?
-  - id: CostManagementUsageAPIV2GetApiVersion
-    intent: Get the cost management usage API version
-    question: Which version of the cost management usage API is deployed?
-  - id: WeatherAPIV1WeatherIsAlive
-    intent: Check that the weather service is alive
-    question: Is the weather service working properly?
-  - id: WeatherAPIV3GetOpenapi
-    intent: Download the weather API specification
-    question: Where can I get the OpenAPI definition for the weather API v3?
-  - id: FuelPricesAPIV2FuelIsAlive
-    intent: Check that the fuel prices service is alive
-    question: Is the fuel prices service responding?
-  - id: FuelPricesAPIV2FuelVersion
-    intent: Get the fuel prices service version
-    question: What version of the fuel prices service is running?
-  phrasing_ops: 6
-  slug: here-api-information-api
 - baseURL: https://account.api.here.com
   baseurl_source: declared
   description: API Key Management APIs enable identities authorized to manage an application to create and maintain API keys. API Keys can be used to simplify the usage of HLS services by insecure clients.
@@ -330,8 +318,9 @@ apis:
     question: How do I clear the default project scope from an application?
   phrasing_ops: 11
   slug: here-application-management-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: An association is a link between a device and a geofence, a sensor rule or a rule. Device events get generated for existing associations only.
   name: HERE Associations API
   phrasing_intents:
@@ -361,8 +350,8 @@ apis:
     question: How do I get enter and exit events when a tracker crosses a geofence?
   phrasing_ops: 17
   slug: here-associations-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tourplanning.hereapi.com/v3
+  baseurl_source: contract
   description: Endpoints that support asynchronous request flows, allowing for delayed processing and responses to API requests.
   name: HERE Asynchronous API
   phrasing_intents:
@@ -404,6 +393,7 @@ apis:
   slug: here-authorization-information-api
 - baseURL: https://account.api.here.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Authorization Server Metadata API from HERE — 2 operation(s) for authorization server metadata.
   name: HERE Authorization Server Metadata API
   phrasing_intents:
@@ -447,8 +437,8 @@ apis:
     question: Can I get typing suggestions for places along a long route polyline?
   phrasing_ops: 2
   slug: here-autosuggest-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://batch.search.hereapi.com/v7
+  baseurl_source: contract
   description: API for creating and managing notifications. E.g. webhooks.
   name: HERE Batch notifications (BETA) API
   phrasing_intents:
@@ -472,8 +462,8 @@ apis:
     question: Can I check that my notification endpoint works without running a batch job?
   phrasing_ops: 6
   slug: here-batch-notifications-beta-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: Upload and retrieve large volumes of data
   name: HERE Blob API
   phrasing_intents:
@@ -516,8 +506,8 @@ apis:
     question: Can I browse places by category along a long route passed in the body?
   phrasing_ops: 2
   slug: here-browse-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: Upload and retrieve large volumes of data by key
   name: HERE By Key API
   phrasing_intents:
@@ -547,8 +537,8 @@ apis:
     question: How do I abort a multipart upload to an object store key I started?
   phrasing_ops: 10
   slug: here-by-key-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://evcp.hereapi.com/v3
+  baseurl_source: contract
   description: Endpoints to query charging location data
   name: HERE Charging Location Lookup API
   phrasing_intents:
@@ -560,8 +550,8 @@ apis:
     question: Can I fetch details for several EV charging stations in one request?
   phrasing_ops: 2
   slug: here-charging-location-lookup-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://evcp.hereapi.com/v3
+  baseurl_source: contract
   description: Endpoints to query charging location metadata, namely operators and e-Mobility Service Providers.
   name: HERE Charging Location Metadata API
   phrasing_intents:
@@ -580,8 +570,8 @@ apis:
     question: How do I dynamically register an MCP client to use OAuth with PKCE?
   phrasing_ops: 1
   slug: here-client-registration-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: Manages catalogs and layers.
   name: HERE Config API
   phrasing_intents:
@@ -611,37 +601,6 @@ apis:
     question: What happens to the layers when I delete a catalog?
   phrasing_ops: 22
   slug: here-config-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
-  description: Endpoints for Cross-Origin Resource Sharing (CORS)
-  name: HERE CORS API
-  phrasing_intents:
-  - id: IngestAPIV1IngestDataCors
-    intent: Check CORS for generic data ingestion
-    question: Can a browser app send generic data to an ingest layer across origins?
-  - id: IngestAPIV1IngestPartitionsCors
-    intent: Check CORS for sending partitions to a stream
-    question: Is CORS enabled for posting partition lists to a stream layer?
-  - id: IngestAPIV1IngestSDIICors
-    intent: Check CORS for sending SDII messages
-    question: Can a web client send SDII message lists cross-origin?
-  - id: optionsProblems
-    intent: Check CORS for synchronous tour planning
-    question: Can a browser app submit tour planning problems across origins?
-  - id: optionsProblemsAsync
-    intent: Check CORS for async tour planning submission
-    question: Can a web app submit asynchronous tour planning problems cross-origin?
-  - id: optionsStatusByStatusId
-    intent: Check CORS for a tour planning status check
-    question: Can a browser poll tour planning status cross-origin?
-  - id: optionsProblemsByProblemIdSolution
-    intent: Check CORS for fetching a tour solution
-    question: Can a web app download a tour planning solution cross-origin?
-  - id: optionsProblemsByProblemIdCancel
-    intent: Check CORS for cancelling a tour problem
-    question: Can a browser cancel a routing problem cross-origin?
-  phrasing_ops: 9
-  slug: here-cors-api
 - baseURL: https://account.api.here.com
   baseurl_source: declared
   description: Cross Realm Trusts
@@ -719,8 +678,9 @@ apis:
     question: How do I see the rate limiting metadata for a specific endpoint?
   phrasing_ops: 2
   slug: here-endpoints-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Events service manages device and shipment events. An event is created every time an associated rule or geofence is triggered by a device ingestion. A geofence event is created every time a device
   name: HERE Events API
   phrasing_intents:
@@ -744,8 +704,8 @@ apis:
     question: How many devices are in each event state per rule?
   phrasing_ops: 6
   slug: here-events-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://api.wego.hereapi.com/user-service
+  baseurl_source: contract
   description: Endpoints for managing feature groups
   name: HERE Feature Groups API
   phrasing_intents:
@@ -757,8 +717,8 @@ apis:
     question: Which features are included in a specific feature group?
   phrasing_ops: 2
   slug: here-feature-groups-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://fuel-v2.cc.api.here.com
+  baseurl_source: contract
   description: Search fuel stations
   name: HERE Fuel stations API
   phrasing_intents:
@@ -785,8 +745,8 @@ apis:
     question: How many fuel stations are there in a given area?
   phrasing_ops: 7
   slug: here-fuel-stations-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://fuel-v2.cc.api.here.com
+  baseurl_source: contract
   description: Get available fuel types and brands
   name: HERE Fuel types and brands API
   phrasing_intents:
@@ -804,8 +764,9 @@ apis:
     question: Which fuel station brands operate in a given country?
   phrasing_ops: 4
   slug: here-fuel-types-and-brands-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Geofences service creates and manages geofences. A geofence is an area boundary that users can define and associate with their devices. The area that the geofence encloses can be defined using geo
   name: HERE Geofences API
   phrasing_intents:
@@ -835,8 +796,8 @@ apis:
     question: Can I remove a single geofence and keep the others?
   phrasing_ops: 10
   slug: here-geofences-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://geofencing.hereapi.com
+  baseurl_source: contract
   description: The HERE Geofencing API can geofence asset positions against HERE Map objects or custom fence objects
   name: HERE Geofencing V8 API
   phrasing_intents:
@@ -860,8 +821,8 @@ apis:
     question: Can I list the custom attributes stored on my geofence shapes?
   phrasing_ops: 6
   slug: here-geofencing-v8-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://gnss.hereapi.com/v2
+  baseurl_source: contract
   description: Assisted GNSS (A-GNSS) data and predicted GNSS navigation models
   name: HERE GNSS Data API
   phrasing_intents:
@@ -926,8 +887,8 @@ apis:
     question: What unscoped permissions does one specific policy give a group?
   phrasing_ops: 15
   slug: here-groups-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://image.maps.hereapi.com/mia/v3
+  baseurl_source: contract
   description: The Icons API from HERE — 1 operation(s) for icons.
   name: HERE Icons API
   phrasing_intents:
@@ -936,8 +897,8 @@ apis:
     question: How do I get a highway shield icon with a route number for a given country?
   phrasing_ops: 1
   slug: here-icons-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://image.maps.hereapi.com/mia/v3
+  baseurl_source: contract
   description: Endpoints to request images
   name: HERE Images API
   phrasing_intents:
@@ -949,8 +910,8 @@ apis:
     question: What if my overlay or GeoJSON is too large to fit in the static map URL?
   phrasing_ops: 2
   slug: here-images-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: Manages index layer (create, update and query indices)
   name: HERE Index API
   phrasing_intents:
@@ -974,52 +935,9 @@ apis:
     question: How do I split an index layer into parts so I can query it in parallel?
   phrasing_ops: 6
   slug: here-index-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
-  description: A generic data endpoint to send any kind of data to stream layers. See [Publish Data to a Stream layer](href="https://www.here.com/docs/bundle/data-api-developer-guide/page/rest/publishing-data-stream
-  name: HERE Ingestion API
-  phrasing_intents:
-  - id: IngestAPIV1IngestData
-    intent: Stream raw data into a stream layer
-    question: How do I send streaming data into a layer on the HERE platform?
-  - id: IngestAPIV1IngestPartitions
-    intent: Send a list of partitions to a stream layer
-    question: Can I push a batch of partitions into a stream layer in one request?
-  - id: IngestAPIV1IngestSDII
-    intent: Send SDII vehicle sensor messages to a stream layer
-    question: How do I upload SDII sensor messages from vehicles?
-  - id: getV2Health
-    intent: Check the v2 tracking ingestion service health
-    question: Is the v2 device ingestion service up?
-  - id: getV2Version
-    intent: Get the v2 tracking ingestion service version
-    question: What version of the v2 ingestion service is running?
-  - id: getV2Timestamp
-    intent: Get the server time for device clock sync
-    question: What is the tracking server's current time for signing OAuth 1.0 requests?
-  - id: postV2Token
-    intent: Get a device access token
-    question: How does a device authenticate and get an access token for sending telemetry?
-  - id: postV2
-    intent: Ingest device telemetry via the v2 endpoint
-    question: Can devices still send telemetry to the older v2 ingestion endpoint?
-  phrasing_ops: 12
-  slug: here-ingestion-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
-  description: The Isoline API from HERE — 1 operation(s) for isoline.
-  name: HERE Isoline API
-  phrasing_intents:
-  - id: IsolineRoutingAPIV8CalculateIsolines
-    intent: Calculate a reachable area from a point
-    question: What area can I reach within 15 minutes of driving from a location?
-  - id: IsolineRoutingAPIV8CalculateIsolinesPost
-    intent: Calculate reachable areas with avoid rules in the body
-    question: Can I send large avoid areas in a POST body when calculating isolines?
-  phrasing_ops: 2
-  slug: here-isoline-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: 'The Labels service creates and manages labels. A label is a key-value pair that can be associated to the following resources: * device * geofence * sensor * rule * location * shipment One can list lab'
   name: HERE Labels API
   phrasing_intents:
@@ -1049,8 +967,8 @@ apis:
     question: Can I remove all labels with a given key from a resource?
   phrasing_ops: 11
   slug: here-labels-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
   description: The Largedata service is used for storing large data blobs from devices to HERE Tracking and retrieving the resulting assembled data from HERE Tracking by the users. The data upload from a device foll
   name: HERE Largedata API
   phrasing_intents:
@@ -1090,8 +1008,9 @@ apis:
     question: Which applications have attached a particular identity provider in my realm?
   phrasing_ops: 1
   slug: here-list-apps-for-an-identity-provider-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://matrix.router.hereapi.com/v8
+  baseurl_source: contract
+  conformant_ops: 1
   description: Supported predefined profiles for calculating matrices with routes of arbitrary length.
   name: HERE List Profiles API
   phrasing_intents:
@@ -1100,8 +1019,8 @@ apis:
     question: Which predefined profiles can I use for a matrix calculation?
   phrasing_ops: 1
   slug: here-list-profiles-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://positioning.hereapi.com/v2
+  baseurl_source: contract
   description: Obtain location information using radio measurements
   name: HERE Location API
   phrasing_intents:
@@ -1110,8 +1029,9 @@ apis:
     question: Can I get a device's coordinates from nearby cell towers and Wi-Fi without GPS?
   phrasing_ops: 1
   slug: here-location-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Locations service creates and manages locations. Locations are geographical points of interest users may store in HERE Tracking. Locations are used as building blocks for shipments.
   name: HERE Locations API
   phrasing_intents:
@@ -1151,8 +1071,8 @@ apis:
     question: How do I get the full details of a place when I have its HERE ID?
   phrasing_ops: 1
   slug: here-lookup-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: The Manage Changesets API from HERE — 2 operation(s) for manage changesets.
   name: HERE Manage Changesets API
   phrasing_intents:
@@ -1304,8 +1224,8 @@ apis:
     question: How do I permanently remove a SAML identity provider from my realm?
   phrasing_ops: 7
   slug: here-manage-saml-identity-providers-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: Read and write endpoints for tags.
   name: HERE Manage Tags API
   phrasing_intents:
@@ -1326,8 +1246,8 @@ apis:
     question: How do I remove a tag from a map layer?
   phrasing_ops: 5
   slug: here-manage-tags-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://smap.hereapi.com
+  baseurl_source: contract
   description: The Map Attributes V8 API from HERE — 20 operation(s) for map attributes v8.
   name: HERE Map Attributes V8 API
   phrasing_intents:
@@ -1357,8 +1277,8 @@ apis:
     question: Which map regions and releases are available to my app, in JSON?
   phrasing_ops: 23
   slug: here-map-attributes-v8-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://matrix.router.hereapi.com/v8
+  baseurl_source: contract
   description: 'Calculation of routing matrices in one of the following modes: * Flexible * Region * Profile The values of the `regionDefinition` and `profile` parameters determine which mode is used. The following t'
   name: HERE Matrix Calculation API
   phrasing_intents:
@@ -1373,11 +1293,26 @@ apis:
     question: Where do I download the result of a completed routing matrix?
   phrasing_ops: 3
   slug: here-matrix-calculation-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: Get information about catalogs, layers, and partitions
   name: HERE Metadata API
   phrasing_intents:
+  - id: getInfo
+    intent: List accepted values for map image parameters
+    question: What PPI values and styles can I request for a map image?
+  - id: getPoliticalViews
+    intent: List available geopolitical map views
+    question: Which country-specific geopolitical views can a map image be rendered with?
+  - id: getFeatures
+    intent: List map features available per style
+    question: Which optional map features can I turn on for each map style?
+  - id: getLanguages
+    intent: List available map label languages
+    question: In which languages can map labels be rendered?
+  - id: getCopyright
+    intent: Get map data copyright notices
+    question: What copyright text do I have to display with HERE map images?
   - id: MetadataAPIV1GetLayersVersion
     intent: Get layer versions for a catalog version
     question: Which version of each layer was part of a given catalog version?
@@ -1387,21 +1322,6 @@ apis:
   - id: MetadataAPIV1GetChangesParts
     intent: Split a layer's change query into parallel parts
     question: How can I fetch layer changes in parallel instead of one big query?
-  - id: MetadataAPIV1GetPartitions
-    intent: Get metadata for all partitions in a layer
-    question: What partitions exist in a layer of my HERE catalog?
-  - id: MetadataAPIV1GetPartitionsParts
-    intent: Split a layer's partition listing into parallel parts
-    question: How do I list every partition of a huge layer using parallel requests?
-  - id: MetadataAPIV1ListVersions
-    intent: List catalog versions
-    question: What versions does my catalog have between two version numbers?
-  - id: MetadataAPIV1CompatibleVersions
-    intent: Find catalog versions compatible with dependencies
-    question: Which versions of this catalog were built against the same dependency versions I use?
-  - id: MetadataAPIV1LatestVersion
-    intent: Get the latest catalog version
-    question: What is the newest version of my HERE catalog?
   phrasing_ops: 29
   slug: here-metadata-api
 - baseURL: https://account.api.here.com
@@ -1414,8 +1334,9 @@ apis:
     question: Can I get addresses for a whole list of coordinates in one request?
   phrasing_ops: 1
   slug: here-multi-revgeocode-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://transit.hereapi.com/v8
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Next Departures API from HERE — 1 operation(s) for next departures.
   name: HERE Next Departures API
   phrasing_intents:
@@ -1424,8 +1345,8 @@ apis:
     question: When do the next buses and trains leave from a given station?
   phrasing_ops: 1
   slug: here-next-departures-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: The Notification API v2 API from HERE — 2 operation(s) for notification api v2.
   name: HERE Notification API v2 API
   phrasing_intents:
@@ -1485,8 +1406,8 @@ apis:
     question: What is the HERE Resource Name of my pipeline?
   phrasing_ops: 6
   slug: here-pipelines-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://api-lookup.data.api.platform.here.com/lookup/v1
+  baseurl_source: contract
   description: Lookup of platform-wide, general APIs
   name: HERE Platform API
   phrasing_intents:
@@ -1530,8 +1451,9 @@ apis:
     question: When did my organization accept past versions of the service terms?
   phrasing_ops: 4
   slug: here-platform-service-terms-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://matrix.router.hereapi.com/v8
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Profile Mode API from HERE — 1 operation(s) for profile mode.
   name: HERE Profile Mode API
   phrasing_intents:
@@ -1621,8 +1543,8 @@ apis:
     question: Can I unlink a resource from my project?
   phrasing_ops: 5
   slug: here-project-resource-management-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: Manage the publishing of data to a catalog. Supports publish to `versioned`, and `volatile` layer types. To publish to 'stream' layer please use Ingest API. See Data API Developer’s Guide in the Docum
   name: HERE Publish API
   phrasing_intents:
@@ -1643,8 +1565,8 @@ apis:
     question: How do I add partitions to a layer as part of an open publication?
   phrasing_ops: 5
   slug: here-publish-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: Get metadata for catalogs, partitions, and indexes
   name: HERE Query API
   phrasing_intents:
@@ -1687,8 +1609,8 @@ apis:
     question: Is a specific rate limit rule enforced on a given app?
   phrasing_ops: 6
   slug: here-rate-limit-rules-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: Read only endpoints for features.
   name: HERE Read Features API
   phrasing_intents:
@@ -1718,8 +1640,8 @@ apis:
     question: Can I search features by their property values in a layer?
   phrasing_ops: 9
   slug: here-read-features-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://data.traffic.hereapi.com/v7
+  baseurl_source: contract
   description: The Real-Time Traffic API from HERE — 3 operation(s) for real-time traffic.
   name: HERE Real-Time Traffic API
   phrasing_intents:
@@ -1774,8 +1696,9 @@ apis:
     question: Who are all the users and apps in my HERE realm?
   phrasing_ops: 37
   slug: here-realms-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Registry service is used for provisioning and claiming devices.
   name: HERE Registry API
   phrasing_intents:
@@ -1867,8 +1790,8 @@ apis:
     question: Did my batch of resources finish being added to the resource policy?
   phrasing_ops: 11
   slug: here-resource-policies-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://api-lookup.data.api.platform.here.com/lookup/v1
+  baseurl_source: contract
   description: Lookup of APIs related to resources identified by an HRN
   name: HERE Resources API
   phrasing_intents:
@@ -1921,8 +1844,8 @@ apis:
     question: How do I confirm a specific user or app has been assigned a role?
   phrasing_ops: 10
   slug: here-roles-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://routematching.hereapi.com
+  baseurl_source: contract
   description: Match GPS traces onto the most probably driven path
   name: HERE Route Matching V8 API
   phrasing_intents:
@@ -1937,30 +1860,9 @@ apis:
     question: Can I block or add road links privately so route matching uses my changes?
   phrasing_ops: 3
   slug: here-route-matching-v8-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
-  description: The Routing API from HERE — 3 operation(s) for routing.
-  name: HERE Routing API
-  phrasing_intents:
-  - id: PublicTransitAPIV8GetRoutes
-    intent: Plan a public transit trip
-    question: How do I find a bus or train connection between two coordinates for a given departure time?
-  - id: RoutingAPIV8CalculateRoutesPost
-    intent: Calculate a car, truck or walking route
-    question: How do I calculate a driving route while avoiding a long list of areas I can't fit in the URL?
-  - id: RoutingAPIV8GetRoutesByHandle
-    intent: Recall a calculated route from its handle
-    question: How do I get a previously calculated route back from its route handle?
-  - id: RoutingAPIV8GetRoutesByHandlePost
-    intent: Recall a route handle with a POST body
-    question: How do I decode a route handle when my avoid-areas list is too long for the query string?
-  - id: RoutingAPIV8ImportRoute
-    intent: Build a route from a GPS trace
-    question: How do I turn a recorded GPS track into a route with travel time and distance?
-  phrasing_ops: 5
-  slug: here-routing-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: 'The Rules service creates and manages rules. Rules generate events and notifications when get triggered by a device behaviour. The following rule types are supported: * dwelling * detention * utilizat'
   name: HERE Rules API
   phrasing_intents:
@@ -2038,8 +1940,9 @@ apis:
     question: How do I temporarily stop a secret being used without deleting it?
   phrasing_ops: 7
   slug: here-secret-management-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Sensors service creates and manages sensor rules. The sensor rules generate events and notifications when get triggered by a reported device sensor reading. The following sensor rule types are sup
   name: HERE Sensors API
   phrasing_intents:
@@ -2085,8 +1988,9 @@ apis:
     question: What resource types exist across all platform services?
   phrasing_ops: 3
   slug: here-services-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Shadows service provides an effective way to manage configurations for devices that are only intermittently online. The device shadow contains `reported` and `desired` state objects of a device, r
   name: HERE Shadows API
   phrasing_intents:
@@ -2116,8 +2020,9 @@ apis:
     question: Can I read a single property like battery level from a device shadow?
   phrasing_ops: 9
   slug: here-shadows-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Shipments service manages shipments. A shipment describes a structure of a multimodal logistics journey. Shipments are useful when the lifetime of an asset one is tracking spans across multiple de
   name: HERE Shipments API
   phrasing_intents:
@@ -2170,8 +2075,9 @@ apis:
     question: What are the details of one specific pipeline snapshot?
   phrasing_ops: 2
   slug: here-snapshots-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://transit.hereapi.com/v8
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Station Search API from HERE — 1 operation(s) for station search.
   name: HERE Station Search API
   phrasing_intents:
@@ -2180,8 +2086,8 @@ apis:
     question: Which public transit stations are wheelchair accessible?
   phrasing_ops: 1
   slug: here-station-search-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url/stream/v2
+  baseurl_source: contract
   description: Consume data from stream layers
   name: HERE Stream API
   phrasing_intents:
@@ -2208,8 +2114,8 @@ apis:
     question: Can I replay a stream layer from an earlier offset?
   phrasing_ops: 7
   slug: here-stream-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: Manages subscriptions.
   name: HERE Subscription API
   phrasing_intents:
@@ -2239,8 +2145,8 @@ apis:
     question: Has my batch of subscriptions finished being created?
   phrasing_ops: 8
   slug: here-subscription-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://api.wego.hereapi.com/user-service
+  baseurl_source: contract
   description: Endpoints for managing subscriptions
   name: HERE Subscriptions API
   phrasing_intents:
@@ -2286,8 +2192,8 @@ apis:
     question: How do I remove support access and log out any support users?
   phrasing_ops: 3
   slug: here-support-access-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tourplanning.hereapi.com/v3
+  baseurl_source: contract
   description: Endpoints that support synchronous request flows, allowing for immediate processing and responses to API requests.
   name: HERE Synchronous API
   phrasing_intents:
@@ -2296,8 +2202,9 @@ apis:
     question: Can I get optimized delivery tours back in the same request?
   phrasing_ops: 1
   slug: here-synchronous-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tourplanning.hereapi.com/v3
+  baseurl_source: contract
+  conformant_ops: 2
   description: Endpoints to retrieve service information, including service version and health status.
   name: HERE System API
   phrasing_intents:
@@ -2309,21 +2216,9 @@ apis:
     question: Is the tour planning service up and healthy right now?
   phrasing_ops: 2
   slug: here-system-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
-  description: Endpoints to request tiles
-  name: HERE Tiles API
-  phrasing_intents:
-  - id: getTile
-    intent: Get a rendered raster map tile
-    question: How do I fetch a rendered map tile image for a given zoom level, column and row?
-  - id: TrafficVectorTileAPIV2GetTile
-    intent: Get a traffic vector tile
-    question: How do I get traffic flow and incidents as protobuf vector tiles?
-  phrasing_ops: 2
-  slug: here-tiles-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Traces service allows users querying device traces based on time ranges. A device trace is a device-ingested telemetry along with the ingestion timestamp and the device current position. > **NOTE*
   name: HERE Traces API
   phrasing_intents:
@@ -2372,8 +2267,8 @@ apis:
     question: Which domains are currently trusted for my app?
   phrasing_ops: 9
   slug: here-trusted-domain-management-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://usage.bam.api.here.com/v2
+  baseurl_source: contract
   description: Usage
   name: HERE Usage API
   phrasing_intents:
@@ -2416,8 +2311,8 @@ apis:
     question: Which apps does a user have a given permission over, directly or through a group?
   phrasing_ops: 4
   slug: here-user-account-management-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://api.wego.hereapi.com/user-service
+  baseurl_source: contract
   description: Endpoints for tracking users
   name: HERE User Tracking API
   phrasing_intents:
@@ -2426,8 +2321,9 @@ apis:
     question: Can I get a tracking report covering every user in my organization?
   phrasing_ops: 1
   slug: here-user-tracking-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://tracking.hereapi.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Users service provides HERE Tracking user authentication and authorization.
   name: HERE Users API
   phrasing_intents:
@@ -2473,8 +2369,8 @@ apis:
     question: How do I remove data stored under a handle in a volatile layer?
   phrasing_ops: 5
   slug: here-volatile-blob-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://wps.hereapi.com
+  baseurl_source: contract
   description: Compute best Sequence for Waypoints (Travelling Salesman Problem)
   name: HERE Waypoints Sequence API
   phrasing_intents:
@@ -2486,50 +2382,8 @@ apis:
     question: How do I sequence a large number of waypoints that won't fit in a URL?
   phrasing_ops: 2
   slug: here-waypoints-sequence-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
-  description: Weather alerts.
-  name: HERE Weather Alerts API
-  phrasing_intents:
-  - id: WeatherAPIV1WeatherAlert
-    intent: Get weather alerts around a car's location
-    question: Are there any severe weather alerts near a vehicle's current position?
-  - id: WeatherAPIV1WeatherRouteAlert
-    intent: Get weather alerts along a route (v1)
-    question: What weather alerts are along my route using the v1 weather API?
-  - id: WeatherAPIV3WeatherAlert
-    intent: Get weather alerts for a route or location
-    question: Which severe weather warnings affect my trip or a single point?
-  phrasing_ops: 3
-  slug: here-weather-alerts-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
-  description: Dopler radar images.
-  name: HERE Weather Radar API
-  phrasing_intents:
-  - id: WeatherAPIV1WeatherRadarImage
-    intent: Get a radar map tile from weather API v1
-    question: How do I fetch a Doppler radar tile from the older weather 2.0 tile path?
-  - id: WeatherAPIV3WeatherRadarImage
-    intent: Get a radar or precipitation tile from weather API v3
-    question: How do I get a global precipitation or radar tile from the v3 weather API?
-  phrasing_ops: 2
-  slug: here-weather-radar-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
-  description: Destination weather report.
-  name: HERE Weather Report API
-  phrasing_intents:
-  - id: WeatherAPIV1WeatherReport
-    intent: Get a weather report (legacy v1 endpoint)
-    question: How do I get current weather for a city by name from the older 1.0 weather report endpoint?
-  - id: WeatherAPIV3WeatherReport
-    intent: Get weather observations, forecasts and alerts
-    question: What is the weather forecast for an address I can type as free text?
-  phrasing_ops: 2
-  slug: here-weather-report-api
-- baseURL: https://account.api.here.com
-  baseurl_source: declared
+- baseURL: https://use.apilookup.for.a.base.url
+  baseurl_source: contract
   description: Write endpoints for features.
   name: HERE Write Features API
   phrasing_intents:
@@ -2553,9 +2407,173 @@ apis:
     question: How do I remove a single feature from a map layer?
   phrasing_ops: 6
   slug: here-write-features-api
+- baseURL: https://isoline.router.hereapi.com/v8
+  baseurl_source: declared
+  description: The Isoline API from HERE, for isoline.
+  name: HERE Isoline API
+  phrasing_intents:
+  - id: IsolineRoutingAPIV8CalculateIsolines
+    intent: Calculate a reachable area from a point
+    question: What area can I reach within 15 minutes of driving from a location?
+  - id: IsolineRoutingAPIV8CalculateIsolinesPost
+    intent: Calculate reachable areas with avoid rules in the body
+    question: Can I send large avoid areas in a POST body when calculating isolines?
+  phrasing_ops: 2
+  slug: here-isoline-api
+- baseURL: https://router.hereapi.com/v8
+  baseurl_source: declared
+  description: The Routing API from HERE, for routing.
+  name: HERE Routing API
+  phrasing_intents:
+  - id: PublicTransitAPIV8GetRoutes
+    intent: Plan a public transit trip
+    question: How do I find a bus or train connection between two coordinates for a given departure time?
+  - id: calculateRoutesPost
+    intent: Calculate a car, truck or walking route
+    question: How do I calculate a driving route while avoiding a long list of areas I can't fit in the URL?
+  - id: getRoutesByHandle
+    intent: Recall a calculated route from its handle
+    question: How do I get a previously calculated route back from its route handle?
+  - id: getRoutesByHandlePost
+    intent: Recall a route handle with a POST body
+    question: How do I decode a route handle when my avoid-areas list is too long for the query string?
+  - id: importRoute
+    intent: Build a route from a GPS trace
+    question: How do I turn a recorded GPS track into a route with travel time and distance?
+  phrasing_ops: 5
+  slug: here-routing-api
+- baseURL: https://weather.cc.api.here.com
+  baseurl_source: declared
+  description: Weather alerts.
+  name: HERE Weather Alerts API
+  phrasing_intents:
+  - id: WeatherAPIV1WeatherAlert
+    intent: Get weather alerts around a car's location
+    question: Are there any severe weather alerts near a vehicle's current position?
+  - id: WeatherAPIV1WeatherRouteAlert
+    intent: Get weather alerts along a route (v1)
+    question: What weather alerts are along my route using the v1 weather API?
+  - id: WeatherAPIV3WeatherAlert
+    intent: Get weather alerts for a route or location
+    question: Which severe weather warnings affect my trip or a single point?
+  phrasing_ops: 3
+  slug: here-weather-alerts-api
+- baseURL: https://weather.cc.api.here.com
+  baseurl_source: declared
+  description: Dopler radar images.
+  name: HERE Weather Radar API
+  phrasing_intents:
+  - id: WeatherAPIV1WeatherRadarImage
+    intent: Get a radar map tile from weather API v1
+    question: How do I fetch a Doppler radar tile from the older weather 2.0 tile path?
+  - id: WeatherAPIV3WeatherRadarImage
+    intent: Get a radar or precipitation tile from weather API v3
+    question: How do I get a global precipitation or radar tile from the v3 weather API?
+  phrasing_ops: 2
+  slug: here-weather-radar-api
+- baseURL: https://weather.cc.api.here.com
+  baseurl_source: declared
+  description: Destination weather report.
+  name: HERE Weather Report API
+  phrasing_intents:
+  - id: WeatherAPIV1WeatherReport
+    intent: Get a weather report (legacy v1 endpoint)
+    question: How do I get current weather for a city by name from the older 1.0 weather report endpoint?
+  - id: WeatherAPIV3WeatherReport
+    intent: Get weather observations, forecasts and alerts
+    question: What is the weather forecast for an address I can type as free text?
+  phrasing_ops: 2
+  slug: here-weather-report-api
+- baseURL: https://batch.search.hereapi.com/v7
+  baseurl_source: declared
+  description: The API Information API from HERE, for api information.
+  name: HERE API Information API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check health of the cost management usage service
+    question: Is the HERE cost management usage service up right now?
+  - id: getOpenApi
+    intent: Download the weather API specification
+    question: Where can I get the OpenAPI definition for the weather API v3?
+  - id: getVersion
+    intent: Get the cost management usage API version
+    question: Which version of the cost management usage API is deployed?
+  - id: FuelPricesAPIV2FuelIsAlive
+    intent: Check that the fuel prices service is alive
+    question: Is the fuel prices service responding?
+  - id: FuelPricesAPIV2FuelVersion
+    intent: Get the fuel prices service version
+    question: What version of the fuel prices service is running?
+  - id: WeatherAPIV1WeatherIsAlive
+    intent: Check that the weather service is alive
+    question: Is the weather service working properly?
+  phrasing_ops: 6
+  slug: here-api-information-api
+- baseURL: https://use.apilookup.for.a.base.url/
+  baseurl_source: declared
+  description: Endpoints for Cross-Origin Resource Sharing (CORS)
+  name: HERE CORS API
+  phrasing_intents:
+  - id: IngestAPIV1IngestDataCors
+    intent: Check CORS for generic data ingestion
+    question: Can a browser app send generic data to an ingest layer across origins?
+  - id: IngestAPIV1IngestPartitionsCors
+    intent: Check CORS for sending partitions to a stream
+    question: Is CORS enabled for posting partition lists to a stream layer?
+  - id: IngestAPIV1IngestSDIICors
+    intent: Check CORS for sending SDII messages
+    question: Can a web client send SDII message lists cross-origin?
+  - id: optionsProblems
+    intent: Check CORS for synchronous tour planning
+    question: Can a browser app submit tour planning problems across origins?
+  - id: optionsProblemsAsync
+    intent: Check CORS for async tour planning submission
+    question: Can a web app submit asynchronous tour planning problems cross-origin?
+  - id: optionsStatusByStatusId
+    intent: Check CORS for a tour planning status check
+    question: Can a browser poll tour planning status cross-origin?
+  - id: optionsProblemsByProblemIdSolution
+    intent: Check CORS for fetching a tour solution
+    question: Can a web app download a tour planning solution cross-origin?
+  - id: optionsProblemsByProblemIdCancel
+    intent: Check CORS for cancelling a tour problem
+    question: Can a browser cancel a routing problem cross-origin?
+  phrasing_ops: 9
+  slug: here-cors-api
+- baseURL: https://use.apilookup.for.a.base.url/
+  baseurl_source: declared
+  description: A generic data endpoint to send any kind of data to stream layers. See Publish Data to a Stream layer.
+  name: HERE Ingestion API
+  phrasing_intents:
+  - id: IngestAPIV1IngestData
+    intent: Stream raw data into a stream layer
+    question: How do I send streaming data into a layer on the HERE platform?
+  - id: IngestAPIV1IngestPartitions
+    intent: Send a list of partitions to a stream layer
+    question: Can I push a batch of partitions into a stream layer in one request?
+  - id: IngestAPIV1IngestSDII
+    intent: Send SDII vehicle sensor messages to a stream layer
+    question: How do I upload SDII sensor messages from vehicles?
+  - id: getV2Health
+    intent: Check the v2 tracking ingestion service health
+    question: Is the v2 device ingestion service up?
+  - id: getV2Version
+    intent: Get the v2 tracking ingestion service version
+    question: What version of the v2 ingestion service is running?
+  - id: getV2Timestamp
+    intent: Get the server time for device clock sync
+    question: What is the tracking server's current time for signing OAuth 1.0 requests?
+  - id: postV2Token
+    intent: Get a device access token
+    question: How does a device authenticate and get an access token for sending telemetry?
+  - id: postV2
+    intent: Ingest device telemetry via the v2 endpoint
+    question: Can devices still send telemetry to the older v2 ingestion endpoint?
+  phrasing_ops: 12
+  slug: here-ingestion-api
 - baseURL: https://geocode.search.hereapi.com
   baseurl_source: declared
-  description: The Pipeline Templates API from HERE — 3 operation(s) for pipeline templates.
+  description: The Pipeline Templates API from HERE, for pipeline templates.
   name: HERE Pipeline Templates API
   phrasing_intents:
   - id: listPipelineTemplates
@@ -2577,7 +2595,7 @@ apis:
   slug: here-pipeline-templates-api
 - baseURL: https://geocode.search.hereapi.com
   baseurl_source: declared
-  description: The Pipeline Versions API from HERE — 13 operation(s) for pipeline versions.
+  description: The Pipeline Versions API from HERE, for pipeline versions.
   name: HERE Pipeline Versions API
   phrasing_intents:
   - id: listPipelineVersions
@@ -2608,7 +2626,7 @@ apis:
   slug: here-pipeline-versions-api
 - baseURL: https://geocode.search.hereapi.com
   baseurl_source: declared
-  description: The Resource Profiles API from HERE — 1 operation(s) for resource profiles.
+  description: The Resource Profiles API from HERE, for resource profiles.
   name: HERE Resource Profiles API
   phrasing_intents:
   - id: listResourceProfiles
@@ -2616,7 +2634,20 @@ apis:
     question: Which pipeline resource profiles can my organization use?
   phrasing_ops: 1
   slug: here-resource-profiles-api
-artifact_total: 155
+- baseURL: https://maps.hereapi.com/v3
+  baseurl_source: declared
+  description: Endpoints to request tiles
+  name: HERE Tiles API
+  phrasing_intents:
+  - id: getTile
+    intent: Get a rendered raster map tile
+    question: How do I fetch a rendered map tile image for a given zoom level, column and row?
+  - id: TrafficVectorTileAPIV2GetTile
+    intent: Get a traffic vector tile
+    question: How do I get traffic flow and incidents as protobuf vector tiles?
+  phrasing_ops: 2
+  slug: here-tiles-api
+artifact_total: 162
 asyncapis:
 - description: ''
   name: Here Event Surface
@@ -2624,7 +2655,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/here/capabilities/here-capability-edges.yml
-  title: ''
+  title: HERE Business Capability Map
   type: CapabilityMap
   url: capabilities/here-capability-edges.yml
 - group: other
@@ -2876,6 +2907,10 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/heremaps
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.here.com/platform
 - group: company
   title: ''
   type: Website
@@ -3088,17 +3123,80 @@ common:
   title: ''
   type: SLA
   url: https://docs.here.com/policies/docs/here-service-level-agreement
+- group: commercial
+  href: https://artifacts.apis.io/here/terms/here-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/here-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/here/privacy/here-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/here-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/here/deprecation/here-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/here-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/here/compliance/here-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/here-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/here/eligibility/here-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/here-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/here/ai-preferences/here-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/here-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/here/data-license/here-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/here-data-license.yml
+- group: start
+  href: https://artifacts.apis.io/here/well-known/here-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-19)
+  type: APIOnboarding
+  url: well-known/here-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 28 operations, 2026-12-19)
+  type: Certification
+  url: https://artifacts.apis.io/here/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/here/json-ld/here-agent-onboarding-howto.jsonld
+  title: 'HowTo: get a weather forecast for an AI agent with HERE'
+  type: JSONLD
+  url: json-ld/here-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/here/json-ld/here-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with HERE'
+  type: JSONLD
+  url: json-ld/here-agent-onboarding-faq.jsonld
 created: 2023/11/13
 description: As global mobility becomes increasingly connected, electrified and automated, HERE Technologies is leading the way to a safer, greener future. Our location platform is integrated into more than 160 million vehicles across the planet, using fresh and accurate data that we have been building for over 35 years - and continue to refresh daily. Our experience in mapmaking has made HERE one of the leading innovators in location technology and spatial intelligence.
 finops:
 - has_sources: true
   method: derived
-  name: Here Finops
+  name: HERE Finops
   primary_unit: ''
   service_category: ''
   slug: here-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/here.png
+jsonld:
+- class_count: 0
+  name: Here Agent Onboarding Faq Context
+  property_count: 0
+  slug: here-agent-onboarding-faq
+- class_count: 0
+  name: Here Agent Onboarding Howto Context
+  property_count: 0
+  slug: here-agent-onboarding-howto
 layout: provider
 mcp_servers:
 - description: Remote MCP server at docs.here.com over streamable HTTP; 7 tools listed.
@@ -3108,21 +3206,21 @@ modified: '2026-09-13'
 name: HERE
 nav: Providers
 network: true
-overview: 'HERE publishes 139 API contracts indexed on the [APIs.io](https://apis.io/) network, including Technologies Batch Jobs API, Technologies Geocode API, Technologies Notifications API, and 136 more. Tagged areas include Location, Mapping, Maps, Spatial, and Geocoding.
+overview: 'HERE publishes 52 API contracts, indexed on the [APIs.io](https://apis.io/) network as 139 APIs, including Technologies Batch Jobs API, Technologies Geocode API, Technologies Notifications API, and 136 more. Tagged areas include Location, Mapping, Maps, Spatial, and Geocoding.
 
 
-  The HERE catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The HERE catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  HERE''s developer surface includes GitHub presence, authentication, signup flow, engineering blog, documentation, API reference, getting-started guide, and 91 more developer resources.'
+  HERE''s developer surface includes GitHub presence, authentication, signup flow, engineering blog, documentation, API reference, getting-started guide, and 103 more developer resources.'
 plans:
-- name: Here Plans Pricing
+- name: HERE Plans Pricing
   plan_count: 1
   slug: here-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 6
-  name: Here Rate Limits
+  name: HERE Rate Limits
   slug: here-rate-limits
 rules:
 - authorship: generated
@@ -3139,30 +3237,53 @@ rules:
   slug: here-rules
 score:
   band: exemplar
-  composite: 77.6
+  composite: 78.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 70.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.85
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 64.5
+    artifact_dirs: 46
+    catalog_earned: 69.5
     catalog_earned_first_party: 20.0
-    catalog_gap: 50.5
+    catalog_gap: 45.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.8
   facets:
-    access_clarity: 81.6
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 55.4
-    developer_ergonomics: 70.8
+    contract_quality: 64.0
+    developer_ergonomics: 71.5
     discoverability: 90.0
-    operational_transparency: 92.1
-  previous_composite: 75.1
+    operational_transparency: 90.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 78.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 47.1
-      derived: 13
-      marker_coverage: 10.7
+      callable: 47.9
+      derived: 0
+      marker_coverage: 0.0
       total: 121
     mcp: first-party
     skills: derived
@@ -3175,9 +3296,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -3185,33 +3306,41 @@ score:
 screenshot: https://apis.io/screenshots/here/here-2026-06-20T182640.png
 security:
 - kind: authentication
-  name: Here Authentication
+  name: HERE Authentication
   slug: here-authentication
   summary_line: apiKey/http · 5 schemes
 - kind: domain-security
-  name: Here Domain Security
+  name: HERE Domain Security
   slug: here-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Here Vulnerability Disclosure
+  name: HERE Vulnerability Disclosure
   slug: here-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Here Trust Center
+  name: HERE Trust Center
   slug: here-trust-center
   summary_line: ISO/IEC 42001:2023, ISO/IEC 27001:2022, ISO/IEC 27017:2015, ISO/IEC 27018:2019, ISO/IEC 27701:2019, SOC 2, TISAX, HITRUST r2, CSA STAR
-skill_count: 5
+skill_count: 6
 skills:
 - name: here-authenticate
   slug: here-authenticate
+  url: https://artifacts.apis.io/here/skills/here-authenticate.md
 - name: here-calculate-a-route
   slug: here-calculate-a-route
+  url: https://artifacts.apis.io/here/skills/here-calculate-a-route.md
 - name: here-geocode-and-search
   slug: here-geocode-and-search
+  url: https://artifacts.apis.io/here/skills/here-geocode-and-search.md
+- name: here-get-a-weather-forecast
+  slug: here-get-a-weather-forecast
+  url: https://artifacts.apis.io/here/skills/here-get-a-weather-forecast.md
 - name: here-read-live-traffic
   slug: here-read-live-traffic
+  url: https://artifacts.apis.io/here/skills/here-read-live-traffic.md
 - name: here-run-a-batch-geocoding-job
   slug: here-run-a-batch-geocoding-job
+  url: https://artifacts.apis.io/here/skills/here-run-a-batch-geocoding-job.md
 slug: here
 tags:
 - Location
@@ -3230,5 +3359,14 @@ tags:
 - Automotive
 - Location Intelligence
 - Mobility
+use_cases:
+- description: Get current conditions and a 7-day day-part forecast for a coordinate, place name or postal code.
+  name: Forecast weather at a destination
+- description: Calculate car, truck, bicycle and pedestrian routes with live traffic, and reachable areas within a travel time.
+  name: Plan routes and arrival times
+- description: Find nearby stations, next departures and transit routes between two points.
+  name: Public transit directions and departures
+- description: Let an x402-capable agent geocode, route and search places through HERE's MCP endpoint with no account, paying per call.
+  name: Pay-per-call location tools for agents
 website: https://www.here.com/
 ---

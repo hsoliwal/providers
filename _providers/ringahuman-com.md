@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 40.1
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'Reference for create_call_task / POST /api/tasks: every field, validation and response.'
@@ -55,6 +67,11 @@ apis:
   slug: ringahuman-com-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/ringahuman-com/capabilities/ringahuman-com-capability-edges.yml
+  title: ringahuman-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/ringahuman-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/ringahuman-com/rate-limits/ringahuman-com-rate-limits.yml
   title: ''
@@ -177,6 +194,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://ringahuman.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/ringahuman-com/terms/ringahuman-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ringahuman-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ringahuman-com/privacy/ringahuman-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ringahuman-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ringahuman-com/eligibility/ringahuman-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ringahuman-com-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation provides API reference but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
@@ -227,15 +259,15 @@ overview: 'ringahuman-com is listed with 2 APIs on the [APIs.io](https://apis.io
   The ringahuman-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ringahuman-com''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 19 more developer resources.'
+  ringahuman-com''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 23 more developer resources.'
 plans:
-- name: Ringahuman Com Plans Pricing
+- name: ringahuman-com Plans Pricing
   plan_count: 1
   slug: ringahuman-com-plans-pricing
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 1
-  name: Ringahuman Com Rate Limits
+  name: ringahuman-com Rate Limits
   slug: ringahuman-com-rate-limits
 rules:
 - authorship: generated
@@ -251,29 +283,46 @@ rules:
     warn: 1
   slug: ringahuman-com-rules
 scopes:
-- name: Ringahuman Com Scopes
+- name: ringahuman-com Scopes
   scope_count: 1
   slug: ringahuman-com-scopes
   summary_line: 1 scope
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 46.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.64
+      facet: regulatory
+      mean: 15.1
+      score: 26.0
+      weight: 0.15
+    base: 44.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.42
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 26.1
-    developer_ergonomics: 39.8
-    discoverability: 65.0
-    operational_transparency: 21.1
-  previous_composite: 46.5
+    contract_quality: 28.9
+    developer_ergonomics: 52.8
+    discoverability: 75.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.4
   provenance:
     conformance: first-party
     contracts:
@@ -288,10 +337,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -299,19 +348,21 @@ score:
 screenshot: https://apis.io/screenshots/ringahuman-com/ringahuman-com-2026-11-03T142308.png
 security:
 - kind: authentication
-  name: Ringahuman Com Authentication
+  name: ringahuman-com Authentication
   slug: ringahuman-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Ringahuman Com Domain Security
+  name: ringahuman-com Domain Security
   slug: ringahuman-com-domain-security
   summary_line: TLSv1.3
 skill_count: 2
 skills:
 - name: ringahuman
   slug: ringahuman-com-ringahuman
+  url: https://artifacts.apis.io/ringahuman-com/skills/ringahuman-com-ringahuman.md
 - name: ringahuman
   slug: ringahuman-com-skill
+  url: https://artifacts.apis.io/ringahuman-com/skills/ringahuman-com-skill.md
 slug: ringahuman-com
 tags:
 - Company

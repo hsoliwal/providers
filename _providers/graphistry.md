@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 9.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: JWT-authenticated REST API on Graphistry Hub for authentication (token obtain/refresh/verify), dataset and file upload, and visualization datasets, powering GPU-accelerated graph rendering and sharing
@@ -122,6 +134,10 @@ common:
   title: ''
   type: DomainSecurity
   url: security/graphistry-domain-security.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/graphistry/graphistry-skills
 created: '2026-07-17'
 description: Graphistry is a GPU-accelerated visual graph analytics platform for exploring, analyzing, and sharing very large graphs and networks directly in the browser. Its open-source PyGraphistry Python client loads, shapes, embeds, and visualizes big graphs from Pandas, Spark, and RAPIDS with end-to-end GPU acceleration, and includes GFQL, a vectorized graph query language. Graphistry Hub is the hosted service exposing a JWT-authenticated REST API for uploading datasets and rendering interactive visualizations, complemented by JavaScript embedding libraries, a CLI for self-hosting, and integrations with Neo4j, Databricks, and RAPIDS. Added to the API Evangelist network from the Bloomberg Beta portfolio.
 image: https://github.com/graphistry.png
@@ -137,11 +153,22 @@ network: true
 overview: 'Graphistry is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Graph Analytics, Graph Visualization, GPU, and Network Analysis.
 
 
-  Graphistry''s developer surface includes documentation, API reference, getting-started guide, signup flow, CLI, authentication, changelog, and 10 more developer resources.'
+  Graphistry''s developer surface includes documentation, API reference, getting-started guide, signup flow, CLI, authentication, changelog, and 11 more developer resources.'
 random_paper: 21
 score:
   band: emerging
-  composite: 21.8
+  composite: 22.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.33
+      facet: regulatory
+      mean: 15.1
+      score: 6.2
+      weight: 0.15
+    base: 23.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.59
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -154,10 +181,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 71.4
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 21.8
+    operational_transparency: 19.0
+  previous_composite: 22.6
   provenance:
     mcp: first-party
   regulatory:
@@ -165,9 +192,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -182,7 +209,7 @@ security:
 - kind: domain-security
   name: Graphistry Domain Security
   slug: graphistry-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: graphistry
 tags:
 - Company

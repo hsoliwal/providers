@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -154,7 +166,7 @@ common:
   url: finops/metabase-finops.yml
 - group: other
   href: https://artifacts.apis.io/metabase/capabilities/metabase-capability-edges.yml
-  title: ''
+  title: Metabase Business Capability Map
   type: CapabilityMap
   url: capabilities/metabase-capability-edges.yml
 - group: agent
@@ -221,6 +233,31 @@ common:
   title: ''
   type: Community
   url: https://discourse.metabase.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.metabase.com/partners/
+- group: other
+  href: https://artifacts.apis.io/metabase/compliance/metabase-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/metabase-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/metabase/agent-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/metabase/persistent-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/metabase/metabase-codex-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/metabase/metabase-cursor-plugin
 created: '2026-03-26'
 description: Metabase is an open source business intelligence and analytics platform that enables teams to explore data, build interactive dashboards, and ask questions about their data without writing SQL.
 finops:
@@ -237,18 +274,18 @@ modified: '2026-05-19'
 name: Metabase
 nav: Providers
 network: true
-overview: 'Metabase publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cards API, Collections API, Dashboards API, and 7 more. Tagged areas include Metabase, Analytics, Business Intelligence, Dashboards, and Data Visualization.
+overview: 'Metabase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Cards API, Collections API, Dashboards API, and 7 more. Tagged areas include Metabase, Analytics, Business Intelligence, Dashboards, and Data Visualization.
 
 
   The Metabase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Metabase''s developer surface includes authentication, documentation, engineering blog, pricing, GitHub presence, signup flow, support, and 12 more developer resources.'
+  Metabase''s developer surface includes authentication, documentation, engineering blog, pricing, GitHub presence, signup flow, support, and 18 more developer resources.'
 plans:
 - name: Metabase Plans Pricing
   plan_count: 3
   slug: metabase-plans-pricing
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: Metabase Rate Limits
@@ -268,9 +305,26 @@ rules:
   slug: metabase-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.32
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 37.5
     catalog_earned_first_party: 0.0
     catalog_gap: 77.5
@@ -278,13 +332,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 43.1
-    developer_ergonomics: 47.6
-    discoverability: 48.2
-    operational_transparency: 13.2
-  previous_composite: 34.6
+    contract_quality: 47.0
+    developer_ergonomics: 52.8
+    discoverability: 55.4
+    operational_transparency: 11.9
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     contracts:
@@ -297,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

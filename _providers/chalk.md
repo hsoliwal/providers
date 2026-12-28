@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'REST + gRPC API for querying features from the Chalk Context Engine — online single-row queries, bulk (feather/Arrow) queries, and asynchronous offline dataset generation — plus deployment of feature '
@@ -182,6 +194,38 @@ common:
   title: ''
   type: Security
   url: https://docs.chalk.ai/docs/security
+- group: commercial
+  href: https://artifacts.apis.io/chalk/terms/chalk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chalk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chalk/privacy/chalk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chalk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chalk/compliance/chalk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chalk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/chalk/eligibility/chalk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chalk-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chalk-ai/agent-prompts
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chalk-ai/chalk-ai-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chalk-ai/chalk-router-oss
 created: '2026-07-17'
 description: 'Chalk is a real-time AI/ML data platform ("Context Engine") that lets teams define features, embeddings, LLM outputs, and prompts once in Python and serve them everywhere — training, real-time inference, and agents — computed on infrastructure the customer controls. Instead of stitching together a feature store, vector database, retrieval and prompt tooling, orchestration, and a sandbox runtime, Chalk unifies them: features are point-in-time correct, served in single-digit milliseconds, and deployed via a branch-based model inside the customer''s own cloud. It exposes a REST API and gRPC client libraries (Python, TypeScript, Go, Java, C#), a first-party CLI, OAuth 2.0 authentication, and MCP-scoped agent access. Backed by Felicis and General Catalyst.'
 image: https://chalk.ai/opengraph.png
@@ -193,8 +237,8 @@ network: true
 overview: 'Chalk is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Machine Learning, Feature Store, Artificial Intelligence, and Data Platform.
 
 
-  Chalk''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, changelog, authentication, and 23 more developer resources.'
-random_paper: 11
+  Chalk''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, changelog, authentication, and 30 more developer resources.'
+random_paper: 35
 scopes:
 - name: Chalk Scopes
   scope_count: 3
@@ -202,9 +246,20 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 42.5
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.15
+      facet: regulatory
+      mean: 15.1
+      score: 42.8
+      weight: 0.15
+    base: 41.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.16
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -212,13 +267,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 73.8
+    developer_ergonomics: 80.7
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 42.5
+    operational_transparency: 42.9
+  previous_composite: 45.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -227,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -260,6 +315,6 @@ tags:
 - Real-Time Data
 - LLM
 - Agents
-- Feature Engineering
+- Feature-Engineering
 website: https://chalk.ai
 ---

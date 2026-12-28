@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'REST API for the Allego sales enablement platform enabling programmatic access to video coaching sessions, content libraries, learning modules, certifications, rep readiness assessments, conversation '
@@ -172,6 +184,36 @@ common:
   title: ''
   type: HelpCenter
   url: https://help.allego.com/
+- group: commercial
+  href: https://artifacts.apis.io/allego/terms/allego-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allego-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allego/privacy/allego-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allego-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allego/compliance/allego-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/allego-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/allego/eligibility/allego-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allego-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/allego/ai-preferences/allego-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/allego-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/allego/data-license/allego-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allego-data-license.yml
 created: '2026-06-13'
 description: Allego is an AI-powered sales enablement and revenue training platform providing a REST API for managing video coaching, content libraries, certifications, rep readiness assessments, conversation intelligence, and deal intelligence to help revenue teams improve performance.
 finops:
@@ -195,46 +237,65 @@ network: true
 overview: 'Allego is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Sales Enablement, Sales Training, Video Coaching, Content Management, and Conversation Intelligence.
 
 
-  Allego''s developer surface includes documentation, engineering blog, pricing, support, authentication, and 22 more developer resources.'
+  Allego''s developer surface includes documentation, engineering blog, pricing, support, authentication, and 28 more developer resources.'
 plans:
 - name: Allego Plans Pricing
   plan_count: 4
   slug: allego-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Allego Rate Limits
   slug: allego-rate-limits
 score:
   band: thin
-  composite: 26.7
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 15.1
+      score: 23.8
+      weight: 0.15
+    base: 33.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.39
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 5.3
-    developer_ergonomics: 14.3
+    contract_quality: 6.3
+    developer_ergonomics: 16.3
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 26.3
+    operational_transparency: 11.9
+  previous_composite: 34.4
   provenance:
     conformance: first-party
     mcp: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: eu-ai-act
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

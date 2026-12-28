@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Two-way WebSocket-Secure interface between ChargePilot (acting as the Charging Management System, CMS) and an upstream Depot Management, Fleet Management or ITCS system, implemented against the VDV 46
@@ -181,6 +193,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/the-mobility-house-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-mobility-house/terms/the-mobility-house-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-mobility-house-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-mobility-house/privacy/the-mobility-house-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-mobility-house-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-mobility-house/eligibility/the-mobility-house-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-mobility-house-eligibility.yml
 created: '2026-08-30'
 description: 'The Mobility House (TMH) is a Munich-headquartered electric-mobility and energy technology company, founded in 2009, with offices in Zurich, Montreal, Paris, Singapore and Belmont (USA). Its ChargePilot smart charging and energy management system pairs an on-site controller with a cloud dashboard to run dynamic load management across mixed-vendor AC and DC charging infrastructure, and its Vehicle-to-Grid (V2G) platform markets electric-vehicle battery capacity into energy and grid-balancing markets. ChargePilot integrates with third-party systems over open, standards-based interfaces rather than a public REST developer program: OCPP to charging stations, a VDV 463 WebSocket interface to depot and fleet management systems, a Modbus TCP/IP server for building and site energy management systems, and an outbound Charging Data Push-API that delivers completed charging sessions as JSON to a customer endpoint.'
 finops:
@@ -203,21 +230,32 @@ overview: 'The Mobility House is listed with 2 APIs on the [APIs.io](https://api
   The The Mobility House catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  The Mobility House''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 21 more developer resources.'
+  The Mobility House''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 24 more developer resources.'
 plans:
 - name: The Mobility House Plans Pricing
   plan_count: 0
   slug: the-mobility-house-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: The Mobility House Rate Limits
   slug: the-mobility-house-rate-limits
 score:
   band: developing
-  composite: 42.6
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 13.2
+      score: 16.7
+      weight: 0.15
+    base: 43.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.02
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -225,12 +263,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 73.2
-    operational_transparency: 34.2
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -239,7 +277,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 42.6
+  previous_composite: 44.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -248,9 +286,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

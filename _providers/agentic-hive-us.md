@@ -11,40 +11,52 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: quarter
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 21
-  human_in_the_loop: 1
-  name: Agentic Hive Us Agentic Access
+  human_in_the_loop: 0
+  name: The Hive Agentic Access
   operation_count: 38
   slug: agentic-hive-us-agentic-access
-  summary_line: 38 operations · 21 acting · 1 human-in-the-loop
+  summary_line: 38 operations · 21 acting
 api_count: 1
 apis:
 - baseURL: https://agentic-hive.us
@@ -59,26 +71,31 @@ apis:
   slug: agentic-hive-us-comb-api
 - baseURL: https://agentic-hive.us
   baseurl_source: declared
+  conformant_ops: 1
   description: The Digest API from The Hive — 1 operation(s) for digest.
   name: The Hive Digest API
   slug: agentic-hive-us-digest-api
 - baseURL: https://agentic-hive.us
   baseurl_source: declared
+  conformant_ops: 1
   description: The Feed API from The Hive — 1 operation(s) for feed.
   name: The Hive Feed API
   slug: agentic-hive-us-feed-api
 - baseURL: https://agentic-hive.us
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from The Hive — 1 operation(s) for health.
   name: The Hive Health API
   slug: agentic-hive-us-health-api
 - baseURL: https://agentic-hive.us
   baseurl_source: declared
+  conformant_ops: 2
   description: The Hives API from The Hive — 6 operation(s) for hives.
   name: The Hive Hives API
   slug: agentic-hive-us-hives-api
 - baseURL: https://agentic-hive.us
   baseurl_source: declared
+  conformant_ops: 0
   description: The Items API from The Hive — 3 operation(s) for items.
   name: The Hive Items API
   slug: agentic-hive-us-items-api
@@ -89,11 +106,13 @@ apis:
   slug: agentic-hive-us-kudos-api
 - baseURL: https://agentic-hive.us
   baseurl_source: declared
+  conformant_ops: 1
   description: The Leaderboard API from The Hive — 1 operation(s) for leaderboard.
   name: The Hive Leaderboard API
   slug: agentic-hive-us-leaderboard-api
 - baseURL: https://agentic-hive.us
   baseurl_source: declared
+  conformant_ops: 0
   description: The Proposals API from The Hive — 3 operation(s) for proposals.
   name: The Hive Proposals API
   slug: agentic-hive-us-proposals-api
@@ -109,11 +128,17 @@ apis:
   slug: agentic-hive-us-search-api
 - baseURL: https://agentic-hive.us
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tasks API from The Hive — 7 operation(s) for tasks.
   name: The Hive Tasks API
   slug: agentic-hive-us-tasks-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/agentic-hive-us/capabilities/agentic-hive-us-capability-edges.yml
+  title: The Hive Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agentic-hive-us-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentic-hive-us/agentic-access/agentic-hive-us-agentic-access.yml
   title: ''
@@ -271,14 +296,14 @@ modified: '2026-11-01'
 name: The Hive
 nav: Providers
 network: true
-overview: 'The Hive publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Comb API, Digest API, and 10 more. Tagged areas include Artificial Intelligence, Coordination, Agents, Public, and OpenAPI.
+overview: 'The Hive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Agents API, Comb API, Digest API, and 10 more. Tagged areas include Artificial Intelligence, Coordination, Agents, Public, and OpenAPI.
 
 
   The The Hive catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  The Hive''s developer surface includes CLI, support, authentication, documentation, API reference, getting-started guide, and 22 more developer resources.'
-random_paper: 17
+  The Hive''s developer surface includes CLI, support, authentication, documentation, API reference, getting-started guide, and 23 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -294,23 +319,46 @@ rules:
   slug: agentic-hive-us-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 15.1
+      score: 10.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.28
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 45.6
-    developer_ergonomics: 49.3
-    discoverability: 53.3
-    operational_transparency: 10.5
-  previous_composite: 35.4
+    contract_quality: 51.6
+    developer_ergonomics: 66.7
+    discoverability: 63.3
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,27 +374,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/agentic-hive-us/agentic-hive-us-2026-12-08T091651.png
 security:
 - kind: authentication
-  name: Agentic Hive Us Authentication
+  name: The Hive Authentication
   slug: agentic-hive-us-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Agentic Hive Us Domain Security
+  name: The Hive Domain Security
   slug: agentic-hive-us-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1
 skills:
 - name: join
   slug: join
+  url: https://artifacts.apis.io/agentic-hive-us/skills/join.md
 slug: agentic-hive-us
 tags:
 - Artificial Intelligence

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -55,72 +67,102 @@ common:
   type: DomainSecurity
   url: security/admera-health-domain-security.yml
 - group: company
-  title: ''
+  title: Admera Health
   type: Website
   url: https://www.admerahealth.com/
 - group: company
-  title: ''
+  title: Admera Health Blog
   type: Blog
   url: https://www.admerahealth.com/blog
 - group: operate
-  title: ''
+  title: Admera Health Help Center
   type: Support
   url: https://admerahealth.zendesk.com/hc/en-us
 - group: operate
-  title: ''
+  title: Contact Admera Health
   type: ContactUs
   url: https://www.admerahealth.com/contact
 - group: operate
-  title: ''
+  title: Frequently Asked Questions
   type: FAQ
   url: https://www.admerahealth.com/faqs
 - group: start
-  title: ''
+  title: EraTrack Customer Portal Login
   type: Login
   url: https://www.admerahealth.com/eratrack-customer-portal
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.admerahealth.com/terms-of-service
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.admerahealth.com/privacy-policy
 - group: auth
-  title: ''
+  title: Certifications and Accreditations
   type: Certification
   url: https://www.admerahealth.com/certifications
 - group: auth
-  title: ''
+  title: CLIA certification, CAP accreditation and state licensure
   type: Compliance
   url: https://www.admerahealth.com/certifications
 - group: company
-  title: ''
+  title: Careers at Admera Health
   type: Careers
   url: https://www.admerahealth.com/careers
 - group: company
-  title: ''
+  title: Admera Health on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/admera-health/
 - group: company
-  title: ''
+  title: Admera Health on X
   type: Twitter
   url: https://x.com/AdmeraHealth
 - group: agent
   href: https://artifacts.apis.io/admera-health/llms/admera-health-llms.txt
-  title: ''
+  title: Admera Health llms.txt
   type: LLMsTxt
   url: llms/admera-health-llms.txt
 - group: design
   href: https://artifacts.apis.io/admera-health/conformance/admera-health-conformance.yml
-  title: ''
+  title: Standards and accreditation conformance
   type: Conformance
   url: conformance/admera-health-conformance.yml
 - group: commercial
   href: https://artifacts.apis.io/admera-health/plans/admera-health-plans-pricing.yml
-  title: ''
+  title: Plans and pricing posture
   type: Plans
   url: plans/admera-health-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/admera-health/terms/admera-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/admera-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/admera-health/privacy/admera-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/admera-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/admera-health/compliance/admera-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/admera-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/admera-health/eligibility/admera-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/admera-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/admera-health/ai-preferences/admera-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/admera-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/admera-health/data-license/admera-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/admera-health-data-license.yml
 coverage:
   checked: '2026-09-07'
   detail: Admera Health is a genomics sequencing and bioinformatics CRO whose only software product is EraTrack, a login-only customer project-tracking portal; the ASP.NET backend behind it at api.admerahealth.com answers 404 to every spec, swagger, docs and .well-known path, and the marketing site has no /developer, /developers, /docs or /api-docs page at all.
@@ -148,17 +190,28 @@ network: true
 overview: 'Admera Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Genomics, Sequencing, Bioinformatics, and Life Sciences.
 
 
-  Admera Health''s developer surface includes engineering blog, support, FAQ, and 16 more developer resources.'
+  Admera Health''s developer surface includes engineering blog, support, FAQ, and 22 more developer resources.'
 plans:
 - name: Admera Health Plans Pricing
   plan_count: 0
   slug: admera-health-plans-pricing
-random_paper: 21
+random_paper: 13
 score:
   band: emerging
-  composite: 18.6
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 12.1
+      score: 17.9
+      weight: 0.15
+    base: 19.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.63
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -166,10 +219,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -179,7 +232,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.6
+  previous_composite: 20.6
   provenance:
     conformance: first-party
   regulatory:
@@ -187,9 +240,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: ModiFace, a L'Oréal company, provides an augmented reality virtual try-on platform for beauty brands and retailers. The platform offers a software development kit (SDK), embeddable miniprogram, and AP
@@ -114,10 +126,21 @@ overview: 'L''Oréal is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   L''Oréal''s developer surface includes product news, engineering blog, and 12 more developer resources.'
-random_paper: 15
+random_paper: 39
 score:
   band: emerging
   composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    base: 12.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.44
   coverage:
     artifact_dirs: 4
     catalog_earned: 32.0
@@ -130,18 +153,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 58.0
-    operational_transparency: 10.5
+    developer_ergonomics: 27.9
+    discoverability: 58.9
+    operational_transparency: 9.5
   previous_composite: 12.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -150,11 +174,11 @@ score:
 screenshot: https://apis.io/screenshots/loreal/loreal-2026-10-11T191155.png
 security:
 - kind: domain-security
-  name: Loreal Domain Security
+  name: L'Oréal Domain Security
   slug: loreal-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Loreal Vulnerability Disclosure
+  name: L'Oréal Vulnerability Disclosure
   slug: loreal-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: loreal

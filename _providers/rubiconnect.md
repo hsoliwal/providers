@@ -1,11 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
   - scopes
   - rate-limits
@@ -13,37 +14,55 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
-    idempotency: false
+    event_surface_described: verified
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
-api_count: 1
+  score: 54.3
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 4
+  human_in_the_loop: 1
+  name: RubiConnect Agentic Access
+  operation_count: 5
+  slug: rubiconnect-agentic-access
+  summary_line: 5 operations · 4 acting · 1 human-in-the-loop
+api_count: 4
 apis:
-- description: Hosted MCP server exposing 18 tools for messaging, templates, campaigns, agents, analytics, and media. Auth via OAuth 2.0/PKCE or API key.
+- description: Hosted MCP server exposing 26 tools for messaging, templates, campaigns, agents, analytics, and media. Auth via OAuth 2.1 (mandatory S256 PKCE, RFC 7591 dynamic client registration) or API key.
   name: RubiConnect MCP Server
   slug: rubiconnect-mcp-server
 - baseURL: https://console.rubiconnect.com/api/v1
@@ -66,12 +85,52 @@ apis:
   description: The Webhooks API from RubiConnect — 1 operation(s) for webhooks.
   name: RubiConnect Webhooks API
   slug: rubiconnect-webhooks-api
-artifact_total: 15
+- baseURL: https://console.rubiconnect.com/api/v1
+  baseurl_source: declared
+  description: The Flows API from RubiConnect — triggerFlow starts a conversation flow for a recipient and injects custom parameters into the flow context for template interpolation and conditional routing.
+  name: RubiConnect Flows API
+  slug: rubiconnect-flows-api
+artifact_total: 29
 asyncapis:
 - description: ''
   name: Rubiconnect Webhooks
   slug: rubiconnect-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/rubiconnect/capabilities/rubiconnect-capability-edges.yml
+  title: RubiConnect Business Capability Map
+  type: CapabilityMap
+  url: capabilities/rubiconnect-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/rubiconnect/conventions/rubiconnect-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/rubiconnect-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/rubiconnect/agentic-access/rubiconnect-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/rubiconnect-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/rubiconnect/rules/rubiconnect-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rubiconnect-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rubiconnect/json-ld/rubiconnect-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/rubiconnect-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/rubiconnect/vocabulary/rubiconnect-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/rubiconnect-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/rubiconnect/hosts/rubiconnect-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rubiconnect-hosts.yml
 - group: other
   href: https://artifacts.apis.io/rubiconnect/overlays/rubiconnect-openapi-overlay.yaml
   title: ''
@@ -96,16 +155,6 @@ common:
   title: ''
   type: WellKnown
   url: well-known/rubiconnect-well-known.yml
-- group: agent
-  href: https://artifacts.apis.io/rubiconnect/llms/rubiconnect-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/rubiconnect-llms.txt
-- group: build
-  href: https://artifacts.apis.io/rubiconnect/packages/rubiconnect-packages.yml
-  title: ''
-  type: Packages
-  url: packages/rubiconnect-packages.yml
 - group: auth
   href: https://artifacts.apis.io/rubiconnect/scopes/rubiconnect-scopes.yml
   title: ''
@@ -171,77 +220,147 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/zarelan/rubiconnect-mcp
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://rubiconnect.com/en/guides
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://rubiconnect.com/en/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://console.rubiconnect.com
 created: '2026-09-15'
-description: Enterprise business-messaging (CPaaS) platform for RCS Business Messaging and WhatsApp Business, exposing a REST API with a public OpenAPI contract and a hosted MCP server with 18 tools for messaging, campaigns, templates, and analytics.
+description: RubiConnect provides an enterprise‑grade CPaaS platform enabling businesses to engage customers via official Google RCS Business Messaging, WhatsApp Business API, SMS, and AI‑driven conversational agents. The service offers rich, interactive, automated conversations across favourite channels, with tools for messaging, campaigns, templates, analytics, and a hosted MCP server exposing a public OpenAPI contract.
+image: https://www.rubiconnect.com/logo.png
+json_schemas:
+- name: CapabilityCheckRequest
+  property_count: 2
+  slug: rubiconnect-capability-check-request
+- name: CapabilityCheckResponse
+  property_count: 6
+  slug: rubiconnect-capability-check-response
+- name: CreateCampaignRequest
+  property_count: 10
+  slug: rubiconnect-create-campaign-request
+- name: CreateCampaignResponse
+  property_count: 5
+  slug: rubiconnect-create-campaign-response
+- name: GetCampaignResponse
+  property_count: 2
+  slug: rubiconnect-get-campaign-response
+- name: MessageReceivedEvent
+  property_count: 4
+  slug: rubiconnect-message-received-event
+- name: MessageStatusUpdatedEvent
+  property_count: 4
+  slug: rubiconnect-message-status-updated-event
+- name: SendMessageRequest
+  property_count: 10
+  slug: rubiconnect-send-message-request
+- name: SendMessageResponse
+  property_count: 5
+  slug: rubiconnect-send-message-response
+- name: TriggerFlowRequest
+  property_count: 0
+  slug: rubiconnect-trigger-flow-request
+- name: TriggerFlowResponse
+  property_count: 0
+  slug: rubiconnect-trigger-flow-response
+jsonld:
+- class_count: 10
+  name: Rubiconnect Context
+  property_count: 30
+  slug: rubiconnect-context
 layout: provider
 mcp_servers:
-- description: Official first-party MCP server for the RubiConnect RCS Business Messaging and WhatsApp Business platform. Exposes 18 tools spanning capability checks, rich messaging, inbox, templates, campaigns, age
+- description: Official first-party MCP server for the RubiConnect RCS Business Messaging and WhatsApp Business platform, with read-only and write tools spanning capability checks, messaging, inbox, templates and fo
   name: RubiConnect MCP Server
   slug: rubiconnect-mcp-server
-modified: '2026-09-15'
+modified: '2026-12-05'
 name: RubiConnect
 nav: Providers
 network: true
-overview: 'RubiConnect publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Capabilities API, Messages API, and 2 more. Tagged areas include CPaaS, Communications APIs, Business Messaging, RCS, and WhatsApp Business.
+overview: 'RubiConnect publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Campaigns API, Capabilities API, Messages API, and 3 more. Tagged areas include CPaaS, Communications APIs, Business Messaging, RCS, and WhatsApp Business.
 
 
-  The RubiConnect catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The RubiConnect catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  RubiConnect''s developer surface includes authentication, signup flow, engineering blog, and 18 more developer resources.'
+  RubiConnect''s developer surface includes authentication, signup flow, engineering blog, documentation, pricing, and 24 more developer resources.'
 plans:
-- name: Rubiconnect Plans Pricing
-  plan_count: 0
+- name: RubiConnect Plans Pricing
+  plan_count: 6
   slug: rubiconnect-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Rubiconnect Rate Limits
+  name: RubiConnect Rate Limits
   slug: rubiconnect-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: RubiConnect API Rules
-  rule_count: 55
+  rule_count: 62
   severity_counts:
-    error: 49
+    error: 57
     hint: 0
-    info: 5
+    info: 4
     warn: 1
   slug: rubiconnect-rules
 scopes:
-- name: Rubiconnect Scopes
-  scope_count: 1
+- name: RubiConnect Scopes
+  scope_count: 3
   slug: rubiconnect-scopes
-  summary_line: 1 scope
+  summary_line: 3 scopes
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 20.4
+      score: 24.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.14
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 39.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 75.5
+    artifact_dirs: 34
+    catalog_earned: 77.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
-    contract_governance: 18.2
-    contract_quality: 55.9
-    developer_ergonomics: 25.6
-    discoverability: 65.0
-    operational_transparency: 13.2
-  previous_composite: 37.4
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 69.8
+    developer_ergonomics: 25.0
+    discoverability: 73.3
+    operational_transparency: 11.9
+  previous_composite: 46.1
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 4
+      marker_coverage: 0.0
+      total: 5
     mcp: first-party
     skills: derived
   regulatory:
@@ -249,9 +368,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 40.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -259,19 +378,21 @@ score:
 screenshot: https://apis.io/screenshots/rubiconnect/rubiconnect-2026-10-11T125452.png
 security:
 - kind: authentication
-  name: Rubiconnect Authentication
+  name: RubiConnect Authentication
   slug: rubiconnect-authentication
-  summary_line: apiKey/http/oauth2 · 2 schemes
+  summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Rubiconnect Domain Security
+  name: RubiConnect Domain Security
   slug: rubiconnect-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
 - name: launch-broadcast-campaign
   slug: rubiconnect-run-campaign
+  url: https://artifacts.apis.io/rubiconnect/skills/rubiconnect-run-campaign.md
 - name: send-rcs-or-whatsapp-message
   slug: rubiconnect-send-message
+  url: https://artifacts.apis.io/rubiconnect/skills/rubiconnect-send-message.md
 slug: rubiconnect
 tags:
 - CPaaS

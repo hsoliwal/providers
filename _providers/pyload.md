@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 10
-  name: Pyload Agentic Access
+  name: pyLoad Agentic Access
   operation_count: 168
   slug: pyload-agentic-access
   summary_line: 168 operations · 88 acting · 10 human-in-the-loop
@@ -189,7 +201,7 @@ overview: 'pyLoad publishes 1 API contract indexed on the [APIs.io](https://apis
 
 
   pyLoad''s developer surface includes changelog, getting-started guide, authentication, documentation, support, and 16 more developer resources.'
-random_paper: 1
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -205,29 +217,46 @@ rules:
   slug: pyload-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.62
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 57.1
-    developer_ergonomics: 38.6
+    contract_quality: 64.1
+    developer_ergonomics: 50.5
     discoverability: 57.1
-    operational_transparency: 13.2
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.9
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -243,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -253,17 +282,18 @@ score:
 screenshot: https://apis.io/screenshots/pyload/pyload-2026-11-03T141730.png
 security:
 - kind: authentication
-  name: Pyload Authentication
+  name: pyLoad Authentication
   slug: pyload-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Pyload Domain Security
+  name: pyLoad Domain Security
   slug: pyload-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: add-files
   slug: pyload-add-files
+  url: https://artifacts.apis.io/pyload/skills/pyload-add-files.md
 slug: pyload
 tags:
 - Download-Manager

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
+  score: 15.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'FileFlows API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
@@ -126,6 +138,11 @@ common:
   title: ''
   type: APIReference
   url: https://fileflows.com/docs/api/
+- group: other
+  href: https://artifacts.apis.io/fileflows/privacy/fileflows-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fileflows-privacy-policy.yml
 coverage:
   checked: '2026-10-28'
   detail: Documentation pages are rendered by Docusaurus JavaScript and provide no machine‑readable OpenAPI spec.
@@ -157,9 +174,9 @@ overview: 'FileFlows is listed with 1 API on the [APIs.io](https://apis.io/) net
   The FileFlows catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FileFlows'' developer surface includes documentation, pricing, getting-started guide, API reference, and 14 more developer resources.'
+  FileFlows'' developer surface includes documentation, pricing, getting-started guide, API reference, and 15 more developer resources.'
 plans:
-- name: Fileflows Plans Pricing
+- name: FileFlows Plans Pricing
   plan_count: 3
   slug: fileflows-plans-pricing
 random_paper: 11
@@ -177,24 +194,35 @@ rules:
     warn: 1
   slug: fileflows-rules
 score:
-  band: emerging
-  composite: 24.9
+  band: thin
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.02
+      facet: regulatory
+      mean: 15.1
+      score: 8.3
+      weight: 0.15
+    base: 31.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.19
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 16.5
-    developer_ergonomics: 14.3
+    contract_quality: 17.0
+    developer_ergonomics: 27.9
     discoverability: 57.1
-    operational_transparency: 6.6
-  previous_composite: 32.3
+    operational_transparency: 11.9
+  previous_composite: 30.2
   provenance:
     conformance: derived
     contracts:
@@ -208,17 +236,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/fileflows/fileflows-2026-11-03T131957.png
 security:
 - kind: domain-security
-  name: Fileflows Domain Security
+  name: FileFlows Domain Security
   slug: fileflows-domain-security
   summary_line: TLSv1.3
 slug: fileflows

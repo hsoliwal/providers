@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -70,7 +82,18 @@ overview: Anveshan is profiled on the [APIs.io](https://apis.io/) network. Tagge
 random_paper: 12
 score:
   band: minimal
-  composite: 2.5
+  composite: 1.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.67
+      facet: regulatory
+      mean: 13.3
+      score: 2.2
+      weight: 0.15
+    base: 3.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 1.91
   coverage:
     artifact_dirs: 5
     catalog_earned: 20.0
@@ -92,15 +115,16 @@ score:
     reasons:
     - owner: catalog
       reason: venue_as_website
-  previous_composite: 2.5
+  previous_composite: 1.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

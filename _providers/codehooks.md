@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -55,16 +67,64 @@ apis:
   baseurl_source: declared
   description: CRUD operations on NoSQL collection documents
   name: Codehooks Documents API
+  phrasing_intents:
+  - id: listDocuments
+    intent: List documents in a collection
+    question: How do I find documents in a collection that match a query?
+  - id: createDocument
+    intent: Create a document in a collection
+    question: How do I add a new document to a collection?
+  - id: getDocument
+    intent: Get a document by ID
+    question: How do I fetch one document by its ID?
+  - id: replaceDocument
+    intent: Replace a document by ID
+    question: How do I overwrite an entire document with new data?
+  - id: updateDocument
+    intent: Patch a single record
+    question: How do I update one record by its id in a Codehooks collection?
+  - id: deleteDocument
+    intent: Delete a document by ID
+    question: How do I delete one document from a collection?
+  - id: updateDocumentsByQuery
+    intent: Patch several records matching a query
+    question: How do I update every record in a collection matching a query?
+  - id: deleteDocumentsByQuery
+    intent: Delete many documents matching a query
+    question: How do I delete all documents in a collection that match a condition?
+  phrasing_ops: 9
   slug: codehooks-documents-api
 - baseURL: https://{projectId}.api.codehooks.io/{space}
   baseurl_source: declared
   description: Fast key-value storage with optional TTL for caching and lookups
   name: Codehooks Key-Value Store API
+  phrasing_intents:
+  - id: getKeyValue
+    intent: Get a value by key
+    question: How do I read a value back from the key-value store by its key?
+  - id: setKeyValue
+    intent: Store a value under a key
+    question: How do I store a value in the key-value store with a time-to-live?
+  - id: deleteKeyValue
+    intent: Delete a key-value pair
+    question: How do I remove a key-value pair from the store?
+  - id: incrementKeyValue
+    intent: Increment a numeric value
+    question: How do I atomically increase a numeric value stored in the key-value store?
+  - id: decrementKeyValue
+    intent: Decrement a numeric value
+    question: How do I atomically reduce a numeric value in the key-value store?
+  phrasing_ops: 5
   slug: codehooks-key-value-store-api
 - baseURL: https://{projectId}.api.codehooks.io/{space}
   baseurl_source: declared
   description: Asynchronous job queue for worker processing
   name: Codehooks Queue API
+  phrasing_intents:
+  - id: enqueueJob
+    intent: Add a job to a queue topic
+    question: How do I push a job onto a queue topic for async processing?
+  phrasing_ops: 1
   slug: codehooks-queue-api
 artifact_total: 23
 asyncapis:
@@ -188,6 +248,31 @@ common:
   title: ''
   type: LlmsText
   url: https://codehooks.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/codehooks/terms/codehooks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/codehooks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/codehooks/privacy/codehooks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/codehooks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/codehooks/eligibility/codehooks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/codehooks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/codehooks/ai-preferences/codehooks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/codehooks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/codehooks/data-license/codehooks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/codehooks-data-license.yml
 created: '2025-02-08'
 description: Codehooks is a JavaScript-native serverless backend platform that bundles a NoSQL document database, key-value store, persistent queues with workers, CRON jobs, blob storage, frontend hosting, and an automatic CRUD REST API in a single CLI-deployable runtime. Developers write small Node.js handler files and Codehooks generates a secure REST API, OpenAPI documentation, and event hooks (onBefore/onAfter Create/Read/Update/Delete) without managing servers. The platform targets agent-native and AI backend use cases where simple, fast, MongoDB-style data access and event-driven automation matter.
 finops:
@@ -219,13 +304,13 @@ modified: '2026-05-19'
 name: Codehooks
 nav: Providers
 network: true
-overview: 'Codehooks publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events (AsyncAPI), Documents API, Key-Value Store API, and 1 more. Tagged areas include Backend, Database, Event, Hooks, and JavaScript.
+overview: 'Codehooks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Events (AsyncAPI), Documents API, Key-Value Store API, and 1 more. Tagged areas include Backend, Database, Event, Hooks, and JavaScript.
 
 
   The Codehooks catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Codehooks'' developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, GitHub presence, and 17 more developer resources.'
+  Codehooks'' developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, GitHub presence, and 22 more developer resources.'
 plans:
 - name: Codehooks Plans Pricing
   plan_count: 3
@@ -233,7 +318,7 @@ plans:
 - name: Codehooks Price Estimates
   plan_count: 0
   slug: codehooks-price-estimates
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 5
   name: Codehooks Rate Limits
@@ -276,9 +361,26 @@ rules:
   slug: codehooks-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.24
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 28
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
@@ -286,13 +388,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 13.6
-    contract_quality: 62.3
-    developer_ergonomics: 36.9
+    contract_quality: 63.9
+    developer_ergonomics: 36.0
     discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 46.6
+    operational_transparency: 11.9
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     contracts:
@@ -305,9 +407,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

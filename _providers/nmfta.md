@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -16,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: Standards for Carrier APIs
@@ -65,7 +78,7 @@ apis:
 - description: Webhook management and testing
   name: NMFTA Webhooks API
   slug: nmfta-webhooks-api
-artifact_total: 26
+artifact_total: 27
 collections:
 - collection_type: open
   name: Electronic Bill Of Lading API
@@ -86,6 +99,11 @@ collections:
   name: Preliminary Freight Charges (PFC) API
   slug: open-nmfta-dsdc-ltl-preliminary-freight-charges
 common:
+- group: auth
+  href: https://artifacts.apis.io/nmfta/security/nmfta-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/nmfta-domain-security.yml
 - group: company
   title: ''
   type: Blog
@@ -96,7 +114,7 @@ common:
   url: https://www.nmfta.org/
 - group: other
   href: https://artifacts.apis.io/nmfta/capabilities/nmfta-capability-edges.yml
-  title: ''
+  title: NMFTA Business Capability Map
   type: CapabilityMap
   url: capabilities/nmfta-capability-edges.yml
 - group: operate
@@ -202,14 +220,14 @@ modified: '2026-10-06'
 name: NMFTA
 nav: Providers
 network: true
-overview: 'NMFTA publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Carrier API Standards API, Document Management API, Events API, and 6 more. Tagged areas include API Standards, DSDC, Digital FTL Council, Digital LTL Council, and Freight.
+overview: 'NMFTA publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Carrier API Standards API, Document Management API, Events API, and 6 more. Tagged areas include API Standards, DSDC, Digital FTL Council, Digital LTL Council, and Freight.
 
 
   The NMFTA catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NMFTA''s developer surface includes engineering blog, developer portal, product news, and 19 more developer resources.'
-random_paper: 6
+  NMFTA''s developer surface includes engineering blog, developer portal, product news, and 20 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -225,9 +243,26 @@ rules:
   slug: nmfta-rules
 score:
   band: emerging
-  composite: 21.0
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.94
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -237,11 +272,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 45.5
-    developer_ergonomics: 21.4
-    discoverability: 63.4
-    operational_transparency: 2.6
-  previous_composite: 21.0
+    contract_quality: 46.2
+    developer_ergonomics: 20.9
+    discoverability: 64.3
+    operational_transparency: 4.8
+  previous_composite: 21.9
   provenance:
     contracts:
       callable: 0.0
@@ -253,14 +288,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/nmfta/nmfta-2026-08-07T185355.png
+security:
+- kind: domain-security
+  name: NMFTA Domain Security
+  slug: nmfta-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: nmfta
 tags:
 - API Standards

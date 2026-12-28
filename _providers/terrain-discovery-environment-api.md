@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
-  name: Terrain Discovery Environment Api Agentic Access
+  name: Terrain Discovery Environment API Agentic Access
   operation_count: 27
   slug: terrain-discovery-environment-api-agentic-access
   summary_line: 27 operations · 13 acting · 1 human-in-the-loop
@@ -176,27 +188,27 @@ common:
   type: Authentication
   url: authentication/terrain-discovery-environment-api-authentication.yml
 - group: start
-  title: ''
+  title: CyVerse Developer Portal
   type: Portal
   url: https://cyverse.org/Science-APIs
 - group: docs
-  title: ''
+  title: CyVerse Documentation
   type: Documentation
   url: https://docs.cyverse.org
 - group: other
-  title: ''
+  title: Terrain GitHub Repository
   type: Repository
   url: https://github.com/cyverse-de/terrain
 - group: start
-  title: ''
+  title: Discovery Environment
   type: Portal
   url: https://de.cyverse.org
 - group: learn
-  title: ''
+  title: Terrain API Webinar
   type: Webinar
   url: https://cyverse.org/webinar_TerrainAPI
 - group: auth
-  title: ''
+  title: Keycloak Authentication
   type: Authentication
   url: https://docs.cyverse.org/services/getting_started/
 created: '2026-03-16'
@@ -208,7 +220,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Terrain Discovery Environment Api Finops
+  name: Terrain Discovery Environment API Finops
   primary_unit: request
   service_category: API
   slug: terrain-discovery-environment-api-finops
@@ -232,7 +244,7 @@ modified: '2026-10-06'
 name: Terrain Discovery Environment API
 nav: Providers
 network: true
-overview: 'Terrain Discovery Environment API publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analyses API, Apps API, Authentication API, and 6 more. Tagged areas include Bioinformatics, Data Science, Life Sciences, Filesystem, and Cloud Computing.
+overview: 'Terrain Discovery Environment API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Analyses API, Apps API, Authentication API, and 6 more. Tagged areas include Bioinformatics, Data Science, Life Sciences, Filesystem, and Cloud Computing.
 
 
   The Terrain Discovery Environment API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -240,13 +252,13 @@ overview: 'Terrain Discovery Environment API publishes 9 API contracts indexed o
 
   Terrain Discovery Environment API''s developer surface includes engineering blog, authentication, developer portal, documentation, and 12 more developer resources.'
 plans:
-- name: Terrain Discovery Environment Api Plans Pricing
+- name: Terrain Discovery Environment API Plans Pricing
   plan_count: 3
   slug: terrain-discovery-environment-api-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 5
-  name: Terrain Discovery Environment Api Rate Limits
+  name: Terrain Discovery Environment API Rate Limits
   slug: terrain-discovery-environment-api-rate-limits
 rules:
 - authorship: generated
@@ -274,7 +286,24 @@ rules:
   slug: terrain-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 12.1
+      score: 10.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.08
   coverage:
     artifact_dirs: 19
     catalog_earned: 55.5
@@ -284,17 +313,17 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 51.6
-    developer_ergonomics: 23.8
+    contract_quality: 61.5
+    developer_ergonomics: 23.3
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 30.7
+    operational_transparency: 26.2
+  previous_composite: 32.1
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
@@ -303,9 +332,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -313,11 +342,11 @@ score:
 screenshot: https://apis.io/screenshots/terrain-discovery-environment-api/terrain-discovery-environment-api-2026-06-20T195131.png
 security:
 - kind: authentication
-  name: Terrain Discovery Environment Api Authentication
+  name: Terrain Discovery Environment API Authentication
   slug: terrain-discovery-environment-api-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Terrain Discovery Environment Api Domain Security
+  name: Terrain Discovery Environment API Domain Security
   slug: terrain-discovery-environment-api-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: terrain-discovery-environment-api

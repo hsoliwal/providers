@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 15.9
+  scored_at: '2026-12-26'
 api_count: 9
 apis:
 - description: Provides programmatic access to Bloomberg's comprehensive financial data including pricing, reference data, fundamentals, and historical information. Content can be accessed via a REST API, SFTP, or n
@@ -67,8 +79,47 @@ apis:
 - description: Fully managed, public cloud-based data management solution that brings Bloomberg data together in a centralized platform for easier and more consistent delivery to downstream systems.
   name: Bloomberg Data License Plus (DL+)
   slug: bloomberg-data-license-plus-dl
-artifact_total: 35
+artifact_total: 36
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-professional-service/well-known/bloomberg-professional-service-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-professional-service-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-professional-service/well-known/bloomberg-professional-service-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-professional-service-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-professional-service/well-known/bloomberg-professional-service-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-professional-service-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-professional-service/hosts/bloomberg-professional-service-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-professional-service-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-professional-service/vendors/bloomberg-professional-service-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-professional-service-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bloomberg-professional-service/packages/bloomberg-professional-service-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bloomberg-professional-service-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-professional-service/security/bloomberg-professional-service-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-professional-service-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-professional-service/plans/bloomberg-professional-service-plans-pricing.yml
   title: ''
@@ -89,7 +140,7 @@ common:
   type: Website
   url: https://bloomberg.com
 - group: other
-  title: ''
+  title: Bloomberg
   type: ParentCompany
   url: https://apis.io/providers/bloomberg/
 - group: operate
@@ -105,7 +156,7 @@ common:
   type: ContributionGuide
   url: https://github.com/bloomberg/blpapi-http/blob/develop/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/bloomberg/blpapi-http/blob/develop/LICENSE
 - group: auth
@@ -169,6 +220,40 @@ common:
   title: ''
   type: Contact
   url: https://www.bloomberg.com/professional/request-demo/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-professional-service/terms/bloomberg-professional-service-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-professional-service-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-professional-service/eligibility/bloomberg-professional-service-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-professional-service-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-professional-service/ai-preferences/bloomberg-professional-service-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-professional-service-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-professional-service/data-license/bloomberg-professional-service-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-professional-service-data-license.yml
+coverage:
+  checked: '2026-11-25'
+  detail: developer.bloomberg.com renders only a "Log In" link for its Data License/HAPI REST documentation and no OpenAPI, MCP or agent card is published anonymously (api.bloomberg.com/mcp answers 401); only the BLPAPI SDK reference on bloomberg.github.io is public, while www.bloomberg.com/professional answers our crawler with a robot challenge.
+  evidence:
+  - status: 200
+    url: https://developer.bloomberg.com/
+  - status: 401
+    url: https://api.bloomberg.com/mcp
+  - status: 200
+    url: https://bloomberg.github.io/blpapi-docs/
+  - status: 403
+    url: https://www.bloomberg.com/professional/support/api-library/
+  reason: customer-only-docs
+  state: gated
 created: 2024-01-20 00:00:00+00:00
 description: Bloomberg Professional Service is a comprehensive financial data, news, and analytics platform serving investment professionals worldwide. It provides real-time and historical market data, trading capabilities, news, research, and analytical tools for financial markets.
 features:
@@ -206,21 +291,37 @@ network: true
 overview: 'Bloomberg Professional Service is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Analytics, Cloud, Data Management, Enterprise, and Financial Services.
 
 
-  Bloomberg Professional Service''s developer surface includes developer portal, documentation, support, and 21 more developer resources.'
+  Bloomberg Professional Service''s developer surface includes developer portal, documentation, support, and 33 more developer resources.'
 plans:
 - name: Bloomberg Professional Service Plans Pricing
   plan_count: 3
   slug: bloomberg-professional-service-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Bloomberg Professional Service Rate Limits
   slug: bloomberg-professional-service-rate-limits
 score:
   band: thin
-  composite: 29.7
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 20.6
+      score: 31.2
+      weight: 0.15
+    - against: base
+      contribution: 0.88
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    base: 31.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.69
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 18
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
@@ -228,24 +329,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 0.0
-    contract_quality: 6.5
-    developer_ergonomics: 40.5
-    discoverability: 78.6
-    operational_transparency: 26.3
+    contract_quality: 7.8
+    developer_ergonomics: 39.5
+    discoverability: 82.1
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 29.7
+  previous_composite: 33.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 18.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -257,6 +359,10 @@ security:
   name: Bloomberg Professional Service Domain Security
   slug: bloomberg-professional-service-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Professional Service Vulnerability Disclosure
+  slug: bloomberg-professional-service-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-professional-service
 tags:
 - Analytics

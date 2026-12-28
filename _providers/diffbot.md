@@ -21,30 +21,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 47.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -98,8 +110,8 @@ apis:
 - description: The Diffbot Crawl/Bulk Job API is a powerful tool that allows users to automatically extract and organize large amounts of web data. It enables users to create custom scraping jobs that can gather inf
   name: Diffbot Crawl/Bulk Job API
   slug: diffbot-crawlbulk-job-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://api.diffbot.com/v4
+  baseurl_source: contract
   description: The Account API from Diffbot — 1 operation(s) for account.
   name: Diffbot Account API
   phrasing_intents:
@@ -110,6 +122,7 @@ apis:
   slug: diffbot-account-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Analyze API from Diffbot — 1 operation(s) for analyze.
   name: Diffbot Analyze API
   phrasing_intents:
@@ -120,6 +133,7 @@ apis:
   slug: diffbot-analyze-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Article API from Diffbot — 1 operation(s) for article.
   name: Diffbot Article API
   phrasing_intents:
@@ -144,8 +158,9 @@ apis:
     question: How do I download the extracted output of a finished bulk job?
   phrasing_ops: 3
   slug: diffbot-bulk-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://kg.diffbot.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: Enhance multiple records asynchronously
   name: Diffbot Bulk Enhance API
   phrasing_intents:
@@ -175,8 +190,8 @@ apis:
     question: Can I fetch just one enriched record out of a bulk enhance job by its position?
   phrasing_ops: 9
   slug: diffbot-bulk-enhance-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://kg.diffbot.com
+  baseurl_source: contract
   description: Enhance both a person and the employer data
   name: Diffbot Combine API
   phrasing_intents:
@@ -187,6 +202,7 @@ apis:
   slug: diffbot-combine-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: The Custom API from Diffbot — 2 operation(s) for custom.
   name: Diffbot Custom API
   phrasing_intents:
@@ -206,6 +222,7 @@ apis:
   slug: diffbot-custom-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Discussion API from Diffbot — 1 operation(s) for discussion.
   name: Diffbot Discussion API
   phrasing_intents:
@@ -214,8 +231,9 @@ apis:
     question: How do I extract all the comments or reviews from a forum thread?
   phrasing_ops: 1
   slug: diffbot-discussion-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://kg.diffbot.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: DQL Search
   name: Diffbot DQL Search API
   phrasing_intents:
@@ -233,8 +251,9 @@ apis:
     question: Can I re-download a Knowledge Graph coverage report I generated earlier?
   phrasing_ops: 4
   slug: diffbot-dql-search-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://kg.diffbot.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: Enhance single records synchronously
   name: Diffbot Enhance API
   phrasing_intents:
@@ -251,6 +270,7 @@ apis:
   slug: diffbot-enhance-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Event API from Diffbot — 1 operation(s) for event.
   name: Diffbot Event API
   phrasing_intents:
@@ -261,6 +281,7 @@ apis:
   slug: diffbot-event-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: The Image API from Diffbot — 1 operation(s) for image.
   name: Diffbot Image API
   phrasing_intents:
@@ -281,6 +302,7 @@ apis:
   slug: diffbot-job-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The List API from Diffbot — 1 operation(s) for list.
   name: Diffbot List API
   phrasing_intents:
@@ -291,6 +313,7 @@ apis:
   slug: diffbot-list-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Product API from Diffbot — 1 operation(s) for product.
   name: Diffbot Product API
   phrasing_intents:
@@ -301,6 +324,7 @@ apis:
   slug: diffbot-product-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Video API from Diffbot — 1 operation(s) for video.
   name: Diffbot Video API
   phrasing_intents:
@@ -309,8 +333,9 @@ apis:
     question: How do I get a video's metadata, thumbnail and embed code from its page?
   phrasing_ops: 1
   slug: diffbot-video-api
-- baseURL: https://api.diffbot.com/v3
-  baseurl_source: declared
+- baseURL: https://llm.diffbot.com/api/v1/web_search
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Web Search API from Diffbot — 1 operation(s) for web search.
   name: Diffbot Web Search API
   phrasing_intents:
@@ -322,7 +347,7 @@ apis:
     question: Can I send a web search query with operators like date filters in a request body?
   phrasing_ops: 2
   slug: diffbot-web-search-api
-artifact_total: 47
+artifact_total: 49
 asyncapis:
 - description: ''
   name: Diffbot Webhooks
@@ -344,9 +369,38 @@ collections:
   name: Diffbot API
   slug: open-diffbot
 common:
+- group: start
+  href: https://artifacts.apis.io/diffbot/well-known/diffbot-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-21)
+  type: APIOnboarding
+  url: well-known/diffbot-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 8 operations, 2026-12-21)
+  type: Certification
+  url: https://artifacts.apis.io/diffbot/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/diffbot/well-known/diffbot-mcp-oauth-protected-resource.json
+  title: MCP OAuth Protected Resource Metadata (snapshot 2026-12-21)
+  type: OAuthProtectedResourceMetadata
+  url: well-known/diffbot-mcp-oauth-protected-resource.json
+- group: design
+  href: https://artifacts.apis.io/diffbot/well-known/diffbot-oauth-authorization-server.json
+  title: OAuth Authorization Server Metadata (snapshot 2026-12-21)
+  type: OAuthAuthorizationServerMetadata
+  url: well-known/diffbot-oauth-authorization-server.json
+- group: design
+  href: https://artifacts.apis.io/diffbot/json-ld/diffbot-agent-onboarding-howto.jsonld
+  title: 'HowTo: search the web with Diffbot as an AI agent'
+  type: JSONLD
+  url: json-ld/diffbot-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/diffbot/json-ld/diffbot-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Diffbot'
+  type: JSONLD
+  url: json-ld/diffbot-agent-onboarding-faq.jsonld
 - group: other
   href: https://artifacts.apis.io/diffbot/capabilities/diffbot-capability-edges.yml
-  title: ''
+  title: Diffbot Business Capability Map
   type: CapabilityMap
   url: capabilities/diffbot-capability-edges.yml
 - group: other
@@ -376,7 +430,7 @@ common:
   url: overlays/diffbot-account-overlay.yaml
 - group: docs
   href: https://artifacts.apis.io/diffbot/openapi/_original/diffbot-extract-openapi.json
-  title: ''
+  title: Diffbot Extract APIs (first-party OpenAPI 3.1.0)
   type: OpenAPI
   url: openapi/_original/diffbot-extract-openapi.json
 - group: build
@@ -386,12 +440,12 @@ common:
   url: packages/diffbot-packages.yml
 - group: build
   href: https://artifacts.apis.io/diffbot/packages/diffbot-packages.yml
-  title: ''
+  title: Diffbot client libraries
   type: SDKs
   url: packages/diffbot-packages.yml
 - group: agent
   href: https://artifacts.apis.io/diffbot/mcp/diffbot-mcp.yml
-  title: ''
+  title: Diffbot MCP Server
   type: MCPServer
   url: mcp/diffbot-mcp.yml
 - group: build
@@ -401,7 +455,7 @@ common:
   url: mcp/diffbot-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/diffbot/skills/_index.yml
-  title: ''
+  title: Diffbot Agent Skills (provider-published)
   type: AgentSkill
   url: skills/_index.yml
 - group: design
@@ -420,30 +474,30 @@ common:
   type: Lifecycle
   url: lifecycle/diffbot-lifecycle.yml
 - group: operate
-  title: ''
+  title: Diffbot Status
   type: StatusPage
   url: https://status.diffbot.com/
 - group: operate
-  title: ''
+  title: Migrating from the legacy DQL API
   type: Deprecation
   url: https://www.diffbot.com/docs/dql/migrating-from-legacy-api
 - group: operate
   href: https://artifacts.apis.io/diffbot/changelog/diffbot-changelog.yml
-  title: ''
+  title: Diffbot changelog (structured)
   type: ChangeLog
   url: changelog/diffbot-changelog.yml
 - group: build
   href: https://artifacts.apis.io/diffbot/cli/diffbot-cli.yml
-  title: ''
+  title: db (Diffbot CLI)
   type: CLI
   url: cli/diffbot-cli.yml
 - group: start
   href: https://artifacts.apis.io/diffbot/sandbox/diffbot-sandbox.yml
-  title: ''
+  title: Diffbot Test Drive
   type: Sandbox
   url: sandbox/diffbot-sandbox.yml
 - group: start
-  title: ''
+  title: Test Drive Extract
   type: Console
   url: https://www.diffbot.com/products/extract/testdrive
 - group: design
@@ -453,7 +507,7 @@ common:
   url: conformance/diffbot-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/diffbot/conformance/diffbot-conformance.yml
-  title: ''
+  title: Diffbot GDPR and CCPA program
   type: Compliance
   url: conformance/diffbot-conformance.yml
 - group: design
@@ -463,7 +517,7 @@ common:
   url: data-model/diffbot-data-model.yml
 - group: design
   href: https://artifacts.apis.io/diffbot/asyncapi/diffbot-webhooks.yml
-  title: ''
+  title: Crawl and Bulk notifyWebhook callbacks
   type: Webhooks
   url: asyncapi/diffbot-webhooks.yml
 - group: operate
@@ -483,39 +537,39 @@ common:
   url: finops/diffbot-finops.yml
 - group: other
   href: https://artifacts.apis.io/diffbot/overlays/diffbot-extract-overlay.yaml
-  title: ''
+  title: API Evangelist overlay (Extract APIs)
   type: Overlay
   url: overlays/diffbot-extract-overlay.yaml
 - group: build
-  title: ''
+  title: Diffbot on Postman
   type: Postman
   url: https://www.postman.com/diffbotai
 - group: start
-  title: ''
+  title: Diffbot Developer Documentation
   type: DeveloperPortal
   url: https://www.diffbot.com/docs/
 - group: docs
-  title: ''
+  title: Diffbot API reference
   type: APIReference
   url: https://www.diffbot.com/docs/interfaces/api
 - group: start
-  title: ''
+  title: Products overview
   type: GettingStarted
   url: https://www.diffbot.com/docs/products-overview
 - group: auth
-  title: ''
+  title: Authenticating Diffbot API requests
   type: Authentication
   url: https://www.diffbot.com/docs/authentication
 - group: start
-  title: ''
+  title: Get started with a free Diffbot token
   type: SignUp
   url: https://app.diffbot.com/get-started
 - group: start
-  title: ''
+  title: Diffbot Dashboard
   type: Login
   url: https://app.diffbot.com/
 - group: operate
-  title: ''
+  title: Diffbot support
   type: Support
   url: mailto:support@diffbot.com
 - group: company
@@ -546,62 +600,104 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/diffbot
 - group: operate
-  title: ''
+  title: Diffbot Changelog
   type: ChangeLog
   url: https://www.diffbot.com/changelog
 - group: company
-  title: ''
+  title: Diffbot - Knowledge Graph, AI Web Data Extraction and Crawling
   type: Website
   url: https://www.diffbot.com/
 - group: commercial
-  title: ''
+  title: Diffbot - Plans and Pricing
   type: Pricing
   url: https://www.diffbot.com/pricing/
 - group: other
-  title: ''
+  title: Diffbot - Customer Stories
   type: Customers
   url: https://www.diffbot.com/customer-stories/
 - group: docs
-  title: ''
+  title: Diffbot Documentation
   type: Documentation
   url: https://www.diffbot.com/docs/
 - group: company
-  title: ''
+  title: Diffbot - Company News
   type: News
   url: https://www.diffbot.com/company/news/
 - group: company
-  title: ''
+  title: Diffblog - Intelligent applications start here
   type: Blog
   url: https://blog.diffbot.com/
 - group: other
-  title: ''
+  title: Knowledge Graph Glossary - Diffblog
   type: Glossary
   url: https://blog.diffbot.com/knowledge-graph-glossary/
 - group: learn
-  title: ''
+  title: Webinars - Diffblog
   type: Webinars
   url: https://blog.diffbot.com/webinars/
 - group: commercial
-  title: ''
+  title: Diffbot - Terms and Conditions
   type: TermsOfService
   url: https://www.diffbot.com/company/terms/
 - group: commercial
-  title: ''
+  title: Diffbot - Our Commitment to Your Privacy
   type: PrivacyPolicy
   url: https://www.diffbot.com/company/privacy/
 - group: other
-  title: ''
+  title: Is Diffbot Compliant with GDPR/EU Data Laws?
   type: DataLicensing
   url: https://www.diffbot.com/docs/account-billing/gdpr
 - group: agent
   href: https://artifacts.apis.io/diffbot/llms/diffbot-llms.txt
-  title: ''
+  title: Diffbot llms.txt
   type: LlmsText
   url: llms/diffbot-llms.txt
 - group: agent
-  title: ''
+  title: Diffbot llms.txt (served)
   type: LLMsTxt
   url: https://www.diffbot.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/diffbot/terms/diffbot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/diffbot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/diffbot/privacy/diffbot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/diffbot-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/diffbot/deprecation/diffbot-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/diffbot-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/diffbot/eligibility/diffbot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/diffbot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/diffbot/ai-preferences/diffbot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/diffbot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/diffbot/data-license/diffbot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/diffbot-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/diffbot/diffbot-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/diffbot/diffbot-pi
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/diffbot/diffbot-openclaw
 created: '2024-11-13'
 description: Diffbot is a company that provides AI-powered web scraping and data extraction services. Their technology allows businesses to automatically extract and organize data from any website, turning unstructured web content into structured data that can be easily analyzed and used for various purposes. Diffbot's solution is used by companies across industries to gather competitive intelligence, monitor market trends, track online mentions, and more.
 finops:
@@ -613,6 +709,15 @@ finops:
   slug: diffbot-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/diffbot.png
+jsonld:
+- class_count: 0
+  name: Diffbot Agent Onboarding Faq Context
+  property_count: 0
+  slug: diffbot-agent-onboarding-faq
+- class_count: 0
+  name: Diffbot Agent Onboarding Howto Context
+  property_count: 0
+  slug: diffbot-agent-onboarding-howto
 layout: provider
 mcp_servers:
 - description: 'Diffbot''s first-party MCP server. Exposes the Extract, Web Search, Knowledge Graph (Enhance / DQL), Crawl and Natural Language surfaces as seven agent tools. Diffbot operates a hosted remote endpoint '
@@ -622,13 +727,13 @@ modified: '2026-09-06'
 name: Diffbot
 nav: Providers
 network: true
-overview: 'Diffbot publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Extract API, Crawl API, Natural Language API, and 19 more. Tagged areas include Extraction, Harvesting, Web Scraping, Web, and Knowledge Graph.
+overview: 'Diffbot publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Extract API, Crawl API, Natural Language API, and 19 more. Tagged areas include Extraction, Harvesting, Web Scraping, Web, and Knowledge Graph.
 
 
-  The Diffbot catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Diffbot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  Diffbot''s developer surface includes changelog, CLI, sandbox, developer console, API reference, getting-started guide, authentication, and 50 more developer resources.'
+  Diffbot''s developer surface includes changelog, CLI, sandbox, developer console, API reference, getting-started guide, authentication, and 65 more developer resources.'
 plans:
 - name: Diffbot Plans Pricing
   plan_count: 4
@@ -656,28 +761,51 @@ rules:
   slug: diffbot-rules
 score:
   band: exemplar
-  composite: 77.8
+  composite: 77.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 74.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.48
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 71.5
+    artifact_dirs: 43
+    catalog_earned: 76.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 43.5
+    catalog_gap: 38.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.8
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 61.3
-    developer_ergonomics: 90.5
+    contract_quality: 65.1
+    developer_ergonomics: 90.7
     discoverability: 81.7
-    operational_transparency: 81.6
+    operational_transparency: 81.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 76.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -693,9 +821,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -714,24 +842,34 @@ skill_count: 10
 skills:
 - name: diffbot-crawl
   slug: diffbot-crawl
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-crawl.md
 - name: diffbot-deals
   slug: diffbot-deals
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-deals.md
 - name: diffbot-dql
   slug: diffbot-dql
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-dql.md
 - name: diffbot-entities
   slug: diffbot-entities
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-entities.md
 - name: diffbot-extract
   slug: diffbot-extract
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-extract.md
 - name: diffbot-news
   slug: diffbot-news
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-news.md
 - name: diffbot-organizations
   slug: diffbot-organizations
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-organizations.md
 - name: diffbot-people
   slug: diffbot-people
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-people.md
 - name: diffbot-places
   slug: diffbot-places
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-places.md
 - name: diffbot-web-search
   slug: diffbot-web-search
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-web-search.md
 slug: diffbot
 tags:
 - Extraction

@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -103,7 +115,7 @@ apis:
   description: Manage users including creating, retrieving, updating, deleting, deactivating, and reactivating
   name: Paradox Users API
   slug: paradox-users-api
-artifact_total: 68
+artifact_total: 72
 collections:
 - collection_type: postman
   name: Paradox Authentication API
@@ -175,6 +187,83 @@ collections:
   name: Paradox Authentication Users API
   slug: open-paradox-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/paradox/rules/paradox-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paradox-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paradox/rules/paradox-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paradox-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paradox/json-ld/paradox-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/paradox-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/paradox/vocabulary/paradox-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/paradox-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/paradox/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/paradox/data-model/paradox-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/paradox-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.paradox.ai/legal/security
+- group: design
+  href: https://artifacts.apis.io/paradox/errors/paradox-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/paradox-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/paradox/conformance/paradox-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/paradox-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/paradox/llms/paradox-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/paradox-llms.txt
+- group: other
+  href: https://artifacts.apis.io/paradox/hosts/paradox-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/paradox-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/paradox/integrations/paradox-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/paradox-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/paradox/vendors/paradox-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/paradox-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.paradox.ai/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.paradox.ai/leadership/adam-godson
+- group: auth
+  href: https://artifacts.apis.io/paradox/security/paradox-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/paradox-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/paradox/plans/paradox-plans-pricing.yml
   title: ''
@@ -196,7 +285,7 @@ common:
   url: https://www.paradox.ai/
 - group: other
   href: https://artifacts.apis.io/paradox/capabilities/paradox-capability-edges.yml
-  title: ''
+  title: Paradox Business Capability Map
   type: CapabilityMap
   url: capabilities/paradox-capability-edges.yml
 - group: build
@@ -218,11 +307,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/paradox-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/paradox/scopes/paradox-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/paradox-scopes.yml
 - group: build
   title: ''
   type: GitHubOrganization
@@ -267,6 +351,10 @@ common:
   title: ''
   type: FAQ
   url: https://www.paradox.ai/faqs
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.paradox.ai/partners/integrations
 - group: operate
   title: ''
   type: Contact
@@ -298,8 +386,36 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/paradox-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/paradox/terms/paradox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paradox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paradox/eligibility/paradox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paradox-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/paradox/ai-preferences/paradox-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/paradox-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/paradox/data-license/paradox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/paradox-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Readme documentation pages return HTTP 429, preventing access to machine-readable specs.
+  evidence:
+  - status: 429
+    url: https://readme.paradox.ai/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-01'
-description: APIs and resources for Paradox, a conversational AI recruiting assistant platform powered by Olivia, an AI assistant that automates candidate screening, interview scheduling, and hiring workflows through chat, SMS, and mobile-driven experiences.
+description: Paradox provides a conversational AI hiring platform that automates candidate screening, interview scheduling, and hiring workflows via chat, SMS, and mobile-driven experiences. The solution integrates with existing ATS and HR systems, offering a conversational ATS, candidate experience agent, career site studio, and AI‑driven interview scheduling. It supports frontline workers and managers across industries such as retail, hospitality, healthcare, logistics, and manufacturing, delivering 24/7 dynamic candidate interactions and reducing time‑to‑hire. Paradox’s AI assistant Olivia engages candidates in natural language, gathers information, and coordinates interviews, helping companies streamline recruitment and improve candidate experience.
 finops:
 - has_sources: true
   method: generated
@@ -396,18 +512,18 @@ modified: '2026-05-19'
 name: Paradox
 nav: Providers
 network: true
-overview: 'Paradox publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Candidate Attributes API, Candidates API, and 8 more. Tagged areas include Artificial Intelligence, Candidate Screening, Chatbots, Conversational AI, and Hiring Automation.
+overview: 'Paradox publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Authentication API, Candidate Attributes API, Candidates API, and 8 more. Tagged areas include Artificial Intelligence, Candidate Screening, Chatbots, Conversational AI, and Hiring Automation.
 
 
-  The Paradox catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Paradox catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Paradox''s developer surface includes authentication, developer portal, documentation, changelog, FAQ, engineering blog, and 22 more developer resources.'
+  Paradox''s developer surface includes authentication, developer portal, documentation, changelog, FAQ, engineering blog, and 42 more developer resources.'
 plans:
 - name: Paradox Plans Pricing
   plan_count: 1
   slug: paradox-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 1
   name: Paradox Rate Limits
@@ -424,6 +540,18 @@ rules:
     info: 1
     warn: 4
   slug: paradox-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 116
+  extends:
+  - spectral:oas
+  name: Paradox API Rules
+  rule_count: 75
+  severity_counts:
+    error: 66
+    hint: 0
+    info: 2
+    warn: 7
+  slug: paradox-rules
 scopes:
 - name: Paradox Scopes
   scope_count: 0
@@ -431,38 +559,58 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.1
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 20.4
+      score: 32.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.04
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 54.7
+    artifact_dirs: 40
+    catalog_earned: 60.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.4
+    catalog_gap: 54.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 32.9
-    contract_governance: 9.8
-    contract_quality: 59.2
-    developer_ergonomics: 41.7
-    discoverability: 66.1
-    operational_transparency: 42.1
-  previous_composite: 42.0
+    access_clarity: 55.3
+    contract_governance: 31.8
+    contract_quality: 66.5
+    developer_ergonomics: 42.4
+    discoverability: 76.8
+    operational_transparency: 40.5
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -477,6 +625,18 @@ security:
   name: Paradox Domain Security
   slug: paradox-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Paradox Trust Center
+  slug: paradox-trust-center
+  summary_line: SOC 2, ISO 27001
+skill_count: 2
+skills:
+- name: paradox-create-and-retrieve-user
+  slug: paradox-create-and-retrieve-user
+  url: https://artifacts.apis.io/paradox/skills/paradox-create-and-retrieve-user.md
+- name: paradox-schedule-shortlist-review
+  slug: paradox-schedule-shortlist-review
+  url: https://artifacts.apis.io/paradox/skills/paradox-schedule-shortlist-review.md
 slug: paradox
 tags:
 - Artificial Intelligence

@@ -17,30 +17,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Goldmane is the Calico flow aggregation and network-observability service introduced in Calico Open Source 3.30. It exposes a gRPC API for querying aggregated flow data — List for point-in-time querie
@@ -56,6 +68,11 @@ apis:
   baseurl_source: declared
   description: The projectcalicoOrg API from Tigera — 1 operation(s) for projectcalicoorg.
   name: Tigera Projectcalico Org API
+  phrasing_intents:
+  - id: getProjectcalicoOrgAPIGroup
+    intent: Get the projectcalico.org API group
+    question: What does the projectcalico.org API group contain?
+  phrasing_ops: 1
   slug: tigera-projectcalicoorg-api
 - baseURL: https://kubernetes.default.svc/apis/projectcalico.org/v3
   baseurl_source: declared
@@ -66,11 +83,21 @@ apis:
   baseurl_source: declared
   description: The version API from Tigera — 1 operation(s) for version.
   name: Tigera Version API
+  phrasing_intents:
+  - id: getCodeVersion
+    intent: Get the code version
+    question: Which version of the code is running?
+  phrasing_ops: 1
   slug: tigera-version-api
 - baseURL: https://goldmane.calico-system.svc:7443
   baseurl_source: declared
   description: The apis API from Tigera — 1 operation(s) for apis.
   name: Tigera APIS API
+  phrasing_intents:
+  - id: getAPIVersions
+    intent: List the API versions available
+    question: Which versions of the API server's APIs are available?
+  phrasing_ops: 1
   slug: tigera-apis-api
 artifact_total: 24
 asyncapis:
@@ -93,7 +120,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tigera/capabilities/tigera-capability-edges.yml
-  title: ''
+  title: Tigera Business Capability Map
   type: CapabilityMap
   url: capabilities/tigera-capability-edges.yml
 - group: commercial
@@ -118,7 +145,7 @@ common:
   type: ContributionGuide
   url: https://github.com/projectcalico/calico/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/projectcalico/calico/blob/master/LICENSE
 - group: company
@@ -312,6 +339,31 @@ common:
   title: ''
   type: Protobuf
   url: grpc/tigera-goldmane-api.proto
+- group: commercial
+  href: https://artifacts.apis.io/tigera/terms/tigera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tigera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tigera/privacy/tigera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tigera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tigera/compliance/tigera-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tigera-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tigera/eligibility/tigera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tigera-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tigera/data-license/tigera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tigera-data-license.yml
 created: '2026-08-05'
 description: 'Tigera is the creator of Project Calico, the open-source networking and network-security engine for Kubernetes, and the company behind Calico Open Source, Calico Enterprise and Calico Cloud. Its products deliver container networking (BGP, eBPF, VPP and standard Linux data planes), tiered network policy and microsegmentation, egress gateways and egress access control, cluster mesh, an Envoy-based ingress gateway, workload-based IDS/IPS/WAF and threat detection, and full-stack observability (Service Graph, flow/DNS/L7 logs, packet capture) for Kubernetes clusters. The programmable surface is Kubernetes-native: the projectcalico.org/v3 aggregated API server exposes 27 custom resources through a published Swagger 2.0 definition, the Goldmane gRPC service exposes aggregated flow observability, calicoctl and kubectl are the first-party CLIs, and Calico Cloud adds a SaaS management plane with a read-only Usage API and security-event webhooks.'
 finops:
@@ -332,18 +384,18 @@ modified: '2026-08-05'
 name: Tigera
 nav: Providers
 network: true
-overview: 'Tigera publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Projectcalico Org API, Projectcalico Org V3 API, Version API, and 4 more. Tagged areas include Company, Kubernetes, Networking, Network Security, and Container Security.
+overview: 'Tigera publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Projectcalico Org API, Projectcalico Org V3 API, Version API, and 4 more. Tagged areas include Company, Kubernetes, Networking, Network Security, and Container Security.
 
 
   The Tigera catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tigera''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
+  Tigera''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 47 more developer resources.'
 plans:
 - name: Tigera Plans Pricing
   plan_count: 2
   slug: tigera-plans-pricing
-random_paper: 12
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -364,9 +416,31 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 62.7
+  composite: 63.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: base
+      contribution: 2.86
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.13
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 47.5
     catalog_earned_first_party: 8.0
     catalog_gap: 67.5
@@ -374,16 +448,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 45.7
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 66.7
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 62.7
+  previous_composite: 63.1
   provenance:
     conformance: derived
     contracts:
@@ -398,9 +472,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -427,10 +501,13 @@ skill_count: 3
 skills:
 - name: Audit a cluster's Calico policy posture
   slug: tigera-audit-cluster-policy-posture
+  url: https://artifacts.apis.io/tigera/skills/tigera-audit-cluster-policy-posture.md
 - name: Capture pod traffic to troubleshoot a Calico policy
   slug: tigera-capture-and-troubleshoot-traffic
+  url: https://artifacts.apis.io/tigera/skills/tigera-capture-and-troubleshoot-traffic.md
 - name: Stage and promote a Calico network policy
   slug: tigera-stage-and-promote-network-policy
+  url: https://artifacts.apis.io/tigera/skills/tigera-stage-and-promote-network-policy.md
 slug: tigera
 tags:
 - Company

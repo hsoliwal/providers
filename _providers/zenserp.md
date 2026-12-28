@@ -20,30 +20,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -57,26 +69,75 @@ apis:
   baseurl_source: declared
   description: 'Asynchronous batch endpoint for very large SERP datasets. Jobs are submitted together and results are POSTed back to a caller-supplied webhook_url, or polled by batch id. Available on the Medium plan '
   name: Zenserp Batch API
+  phrasing_intents:
+  - id: listBatches
+    intent: List my submitted SERP batches
+    question: Which SERP batches have I submitted?
+  - id: submitBatch
+    intent: Submit a batch of SERP jobs
+    question: How do I fetch a large number of SERP results in one go?
+  - id: getBatch
+    intent: Check a batch's status and results
+    question: Has my batch finished yet?
+  phrasing_ops: 3
   slug: zenserp-batch-api
 - baseURL: https://app.zenserp.com/api/v2
   baseurl_source: declared
   description: 'Reference list endpoints publishing the enumerations the Search API parameters must draw from: supported interface languages (hl), countries (gl), canonical Google geo-targeting locations, and search-'
   name: Zenserp Lists API
+  phrasing_intents:
+  - id: listLanguages
+    intent: List supported Google search languages
+    question: Which language codes can I use for Google search results?
+  - id: listCountries
+    intent: List supported Google search countries
+    question: Which country codes can I use for Google search results?
+  - id: listLocations
+    intent: List supported Google geo locations
+    question: Which locations can I target for Google search results?
+  - id: listEngines
+    intent: List supported Google search engines
+    question: Which Google search engines can I use for results?
+  phrasing_ops: 4
   slug: zenserp-lists-api
 - baseURL: https://app.zenserp.com/api/v2
   baseurl_source: declared
   description: Core search endpoint. One GET operation returns Google web, image, video, news, shopping and maps results (selected with tbm) plus Bing, Yandex, DuckDuckGo and YouTube results (selected with search_en
   name: Zenserp Search API
+  phrasing_intents:
+  - id: search
+    intent: Search Google, Bing, Yandex or DuckDuckGo
+    question: How do I search Google for a keyword and get the top results?
+  - id: getStatus
+    intent: Check how many API requests remain
+    question: How many search requests are left on my API key?
+  - id: getStatusPost
+    intent: Check remaining requests with a POST
+    question: Can I check my remaining request quota with a POST request?
+  phrasing_ops: 3
   slug: zenserp-search-api
 - baseURL: https://app.zenserp.com/api/v1
   baseurl_source: declared
   description: Google Shopping product page endpoint, resolving a single product variant by product_id or a full product cluster across all merchants by gpc_id. Product ids are obtained from a shopping search. Serve
   name: Zenserp Shopping Product Page API
+  phrasing_intents:
+  - id: shoppingProductPage
+    intent: Get a shopping product page
+    question: How do I get the product details for a Google Shopping product ID?
+  phrasing_ops: 1
   slug: zenserp-shopping-api
 - baseURL: https://app.zenserp.com/api/v1
   baseurl_source: declared
   description: Google Trends endpoints exposing keyword interest over time for one or more keywords, and the currently trending searches for a category, language and region. Served from the v1 base, not v2.
   name: Zenserp Trends API
+  phrasing_intents:
+  - id: trendsSearch
+    intent: Get Google Trends for keywords
+    question: How do I compare Google Trends for several keywords?
+  - id: trendsTrending
+    intent: Get currently trending Google searches
+    question: What are the hottest trending searches right now?
+  phrasing_ops: 2
   slug: zenserp-trends-api
 artifact_total: 27
 asyncapis:
@@ -293,7 +354,7 @@ modified: '2026-08-13'
 name: Zenserp
 nav: Providers
 network: true
-overview: 'Zenserp publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Lists API, Search API, and 2 more. Tagged areas include SERP, Search Engine Results, Google Search, Web Scraping, and SEO.
+overview: 'Zenserp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Batch API, Lists API, Search API, and 2 more. Tagged areas include SERP, Search Engine Results, Google Search, Web Scraping, and SEO.
 
 
   The Zenserp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -307,7 +368,7 @@ plans:
 - name: Zenserp Price Estimates
   plan_count: 0
   slug: zenserp-price-estimates
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 7
   name: Zenserp Rate Limits
@@ -326,9 +387,26 @@ rules:
   slug: zenserp-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 56.0
+  composite: 54.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.39
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 78.3
     catalog_earned_first_party: 24.0
     catalog_gap: 36.8
@@ -336,13 +414,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 59.6
     contract_governance: 14.4
-    contract_quality: 62.1
-    developer_ergonomics: 66.1
+    contract_quality: 63.9
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 56.0
+    operational_transparency: 40.5
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -358,9 +436,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -379,10 +457,13 @@ skill_count: 3
 skills:
 - name: zenserp-ad-verification
   slug: zenserp-ad-verification
+  url: https://artifacts.apis.io/zenserp/skills/zenserp-ad-verification.md
 - name: zenserp-bulk-serp-batch
   slug: zenserp-bulk-serp-batch
+  url: https://artifacts.apis.io/zenserp/skills/zenserp-bulk-serp-batch.md
 - name: zenserp-rank-tracking
   slug: zenserp-rank-tracking
+  url: https://artifacts.apis.io/zenserp/skills/zenserp-rank-tracking.md
 slug: zenserp
 tags:
 - SERP

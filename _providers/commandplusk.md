@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: API for CMD+K platform
@@ -47,12 +59,33 @@ apis:
   slug: cmd-k-api
 - description: The Cmdk API from CMD+K — 1 operation(s) for cmdk.
   name: CMD+K Cmdk API
+  phrasing_intents:
+  - id: post_cmdk_verify_user
+    intent: Verify a user's login attempt
+    question: How does my server verify a user's CmdK login attempt?
+  phrasing_ops: 1
   slug: commandplusk-cmdk-api
 - description: The Models API from CMD+K — 1 operation(s) for models.
   name: CMD+K Models API
+  phrasing_intents:
+  - id: get_v1_models
+    intent: List available AI models
+    question: Which AI models can I run inference on?
+  phrasing_ops: 1
   slug: commandplusk-models-api
 - description: The Public API from CMD+K — 3 operation(s) for public.
   name: CMD+K Public API
+  phrasing_intents:
+  - id: post_api_public_partner_widget_widgetid
+    intent: Get a partner widget
+    question: How do I fetch a partner's widget by its ID?
+  - id: post_api_public_v1_chat_completions
+    intent: Send a chat completion request
+    question: Can I send a chat request with my own messages and get a streamed reply?
+  - id: post_api_public_widget_verify
+    intent: Verify a widget embed key
+    question: How do I check that a widget embed key is valid?
+  phrasing_ops: 3
   slug: commandplusk-public-api
 artifact_total: 18
 common:
@@ -178,6 +211,26 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/organization/commandplusk
+- group: commercial
+  href: https://artifacts.apis.io/commandplusk/terms/commandplusk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/commandplusk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/commandplusk/privacy/commandplusk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/commandplusk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/commandplusk/eligibility/commandplusk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/commandplusk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/commandplusk/ai-preferences/commandplusk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/commandplusk-ai-preferences.yml
 coverage:
   checked: '2026-10-16'
   detail: No OpenAPI or other machine‑readable contract found on api.commandplusk.com despite probing common spec endpoints.
@@ -191,7 +244,7 @@ description: CMD+K provides an in‑product AI assistant platform that lets soft
 finops:
 - has_sources: true
   method: derived
-  name: Commandplusk Finops
+  name: CMD+K Finops
   primary_unit: subscription
   service_category: ''
   slug: commandplusk-finops
@@ -236,15 +289,15 @@ overview: 'CMD+K is listed with 4 APIs on the [APIs.io](https://apis.io/) networ
   The CMD+K catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CMD+K''s developer surface includes API reference, changelog, authentication, documentation, getting-started guide, support, engineering blog, and 20 more developer resources.'
+  CMD+K''s developer surface includes API reference, changelog, authentication, documentation, getting-started guide, support, engineering blog, and 24 more developer resources.'
 plans:
-- name: Commandplusk Plans Pricing
+- name: CMD+K Plans Pricing
   plan_count: 3
   slug: commandplusk-plans-pricing
-- name: Commandplusk Price Estimates
+- name: CMD+K Price Estimates
   plan_count: 0
   slug: commandplusk-price-estimates
-random_paper: 22
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -259,24 +312,41 @@ rules:
     warn: 0
   slug: commandplusk-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 15.1
+      score: 20.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.48
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.3
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 87.2
     contract_governance: 33.3
-    contract_quality: 24.9
-    developer_ergonomics: 32.1
-    discoverability: 71.7
-    operational_transparency: 7.9
-  previous_composite: 49.5
+    contract_quality: 28.5
+    developer_ergonomics: 48.8
+    discoverability: 81.7
+    operational_transparency: 14.3
+  previous_composite: 48.5
   provenance:
     conformance: first-party
     contracts:
@@ -290,21 +360,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/commandplusk/commandplusk-2026-11-03T124923.png
 security:
 - kind: authentication
-  name: Commandplusk Authentication
+  name: CMD+K Authentication
   slug: commandplusk-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Commandplusk Domain Security
+  name: CMD+K Domain Security
   slug: commandplusk-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: commandplusk

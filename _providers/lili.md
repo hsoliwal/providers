@@ -21,30 +21,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.4
-  scored_at: '2026-11-06'
+  score: 52.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -61,13 +73,44 @@ apis:
   baseurl_source: declared
   description: The Lili API from Lili — 8 operation(s) for lili.
   name: Lili API
+  phrasing_intents:
+  - id: registerAccount
+    intent: Create a new Lili account application
+    question: How do I start a Lili banking application for a new applicant?
+  - id: updateLead
+    intent: Update an existing applicant lead
+    question: How do I change details on an applicant I already created?
+  - id: uploadAdditionalDoc
+    intent: Upload an extra document for a lead
+    question: How do I send a supporting document for an applicant after they apply?
+  - id: createPaymentNotification
+    intent: Download a customer's bank letter
+    question: Can I get a PDF bank letter confirming a customer's account?
+  - id: putLiliApiV1Payments
+    intent: Record a payment notification
+    question: How do I notify the platform about an incoming ACH payment for a customer?
+  - id: paymentList
+    intent: List payments for a customer
+    question: Which payments have been recorded for a given customer?
+  - id: getAll
+    intent: List registered webhooks
+    question: What webhooks have I registered with Lili?
+  - id: addWebhook
+    intent: Register a webhook listener
+    question: How do I subscribe my server to platform events?
+  phrasing_ops: 11
   slug: lili-lili-api
-artifact_total: 24
+artifact_total: 23
 asyncapis:
 - description: ''
   name: Lili Webhooks
   slug: lili-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/lili/capabilities/lili-capability-edges.yml
+  title: Lili Business Capability Map
+  type: CapabilityMap
+  url: capabilities/lili-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lili/agentic-access/lili-agentic-access.yml
   title: ''
@@ -285,6 +328,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lili-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/lili/terms/lili-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lili-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lili/privacy/lili-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lili-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lili/eligibility/lili-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lili-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lili/ai-preferences/lili-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lili-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lili/data-license/lili-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lili-data-license.yml
 created: '2026-08-25'
 description: 'Lili is a U.S. small-business banking and financial-management platform (banking services provided by Sunrise Banks, N.A., Member FDIC) that combines a business checking account, high-yield savings, a Visa debit card, invoicing, bill pay, expense categorization, tax buckets and business-credit products for LLCs, corporations, partnerships, sole proprietors and non-profits. For developers Lili publishes the Lili Connect platform at dev.lili.co: an Application API that creates a pre-filled business bank account application and returns a hosted or embeddable onboarding URL, a Customer Management API for payment notification and bank-letter retrieval, a Webhooks API for onboarding lifecycle events, and a remote, OAuth 2.0 protected MCP server at mcp.lili.co that exposes 44 read-oriented tools over balances, transactions, invoices, bills, suppliers, cards, tax estimates, statements and business profile for AI assistants and accountants.'
 finops:
@@ -329,13 +397,13 @@ modified: '2026-09-16'
 name: Lili
 nav: Providers
 network: true
-overview: 'Lili publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Business Banking, Financial Services, Fintech, and Embedded Finance.
+overview: 'Lili publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Banking, Business Banking, Financial Services, Fintech, and Embedded Finance.
 
 
   The Lili catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Lili''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
+  Lili''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 45 more developer resources.'
 plans:
 - name: Lili Plans Pricing
   plan_count: 8
@@ -343,7 +411,7 @@ plans:
 - name: Lili Price Estimates
   plan_count: 0
   slug: lili-price-estimates
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Lili Rate Limits
@@ -361,16 +429,28 @@ rules:
     info: 1
     warn: 3
   slug: lili-rules
-scopes:
-- name: Lili Scopes
-  scope_count: 0
-  slug: lili-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 70.3
+  band: strong
+  composite: 65.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.2
+      facet: regulatory
+      mean: 20.4
+      score: 21.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.21
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
@@ -378,13 +458,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 69.8
-    developer_ergonomics: 73.2
+    contract_quality: 70.2
+    developer_ergonomics: 71.5
     discoverability: 80.0
-    operational_transparency: 31.6
-  previous_composite: 70.3
+    operational_transparency: 28.6
+  previous_composite: 65.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -400,9 +480,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -421,12 +501,16 @@ skill_count: 4
 skills:
 - name: lili-agent-reads-business-finances
   slug: lili-agent-reads-business-finances
+  url: https://artifacts.apis.io/lili/skills/lili-agent-reads-business-finances.md
 - name: lili-open-business-account
   slug: lili-open-business-account
+  url: https://artifacts.apis.io/lili/skills/lili-open-business-account.md
 - name: lili-simulate-sandbox-onboarding
   slug: lili-simulate-sandbox-onboarding
+  url: https://artifacts.apis.io/lili/skills/lili-simulate-sandbox-onboarding.md
 - name: lili-track-application-webhooks
   slug: lili-track-application-webhooks
+  url: https://artifacts.apis.io/lili/skills/lili-track-application-webhooks.md
 slug: lili
 tags:
 - Banking

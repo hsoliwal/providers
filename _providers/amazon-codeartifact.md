@@ -7,107 +7,336 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 21
+- acting_count: 44
   human_in_the_loop: 0
-  name: Amazon Codeartifact Agentic Access
-  operation_count: 38
+  name: Amazon CodeArtifact Agentic Access
+  operation_count: 82
   slug: amazon-codeartifact-agentic-access
-  summary_line: 38 operations · 21 acting
-api_count: 1
+  summary_line: 82 operations · 44 acting
+api_count: 12
 apis:
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Domain API from Amazon CodeArtifact — 3 operation(s) for domain.
   name: Amazon CodeArtifact Domain API
+  phrasing_intents:
+  - id: CreateDomain
+    intent: Create a CodeArtifact domain
+    question: How do I create a domain to organize my repositories?
+  - id: DeleteDomain
+    intent: Delete a CodeArtifact domain
+    question: Can I delete a domain that still has repositories?
+  - id: DescribeDomain
+    intent: Get a CodeArtifact domain
+    question: What are the details of a CodeArtifact domain?
+  - id: DeleteDomainPermissionsPolicy
+    intent: Remove a domain's resource policy
+    question: Can I delete the resource policy on a domain?
+  - id: GetDomainPermissionsPolicy
+    intent: Get a domain's resource policy
+    question: What resource policy is attached to my domain?
+  - id: PutDomainPermissionsPolicy
+    intent: Set a domain's resource policy
+    question: How do I grant access to a domain with a resource policy?
+  - id: ListRepositoriesInDomain
+    intent: List repositories in a domain
+    question: Which repositories are in a domain?
+  phrasing_ops: 7
   slug: amazon-codeartifact-domain-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Domains API from Amazon CodeArtifact — 1 operation(s) for domains.
   name: Amazon CodeArtifact Domains API
+  phrasing_intents:
+  - id: CreateDomain
+    intent: Create a CodeArtifact domain
+    question: How do I create a domain to group my repositories?
+  - id: DeleteDomain
+    intent: Delete a CodeArtifact domain
+    question: How do I delete a domain that still has repositories?
+  - id: DescribeDomain
+    intent: Get a CodeArtifact domain
+    question: What are the details of a CodeArtifact domain?
+  - id: DeleteDomainPermissionsPolicy
+    intent: Remove a domain's resource policy
+    question: How do I remove the resource policy from a domain?
+  - id: GetDomainPermissionsPolicy
+    intent: Get a domain's resource policy
+    question: What resource-based policy is attached to my domain?
+  - id: PutDomainPermissionsPolicy
+    intent: Set a domain's resource policy
+    question: How do I attach a resource policy to a domain?
+  - id: ListDomains
+    intent: List my CodeArtifact domains
+    question: Which CodeArtifact domains do I own?
+  - id: ListRepositoriesInDomain
+    intent: List repositories in a domain
+    question: Which repositories are in a particular domain?
+  phrasing_ops: 8
   slug: amazon-codeartifact-domains-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Package API from Amazon CodeArtifact — 11 operation(s) for package.
   name: Amazon CodeArtifact Package API
+  phrasing_intents:
+  - id: CopyPackageVersions
+    intent: Copy package versions between repositories
+    question: How do I copy a package version from one repository to another in the same domain?
+  - id: DeletePackage
+    intent: Delete a package and all its versions
+    question: How do I permanently delete a package and every version of it?
+  - id: DescribePackage
+    intent: Describe a package in a repository
+    question: What is the description of a package in a CodeArtifact repository?
+  - id: PutPackageOriginConfiguration
+    intent: Set package origin restrictions
+    question: How do I stop direct publishing of new versions of a package?
+  - id: DeletePackageVersions
+    intent: Delete package versions
+    question: How do I delete specific versions of a package?
+  - id: DescribePackageVersion
+    intent: Describe a package version
+    question: What information is stored about a single package version?
+  - id: DisposePackageVersions
+    intent: Dispose package versions by deleting their assets
+    question: How do I dispose of package versions so their assets are deleted?
+  - id: GetPackageVersionAsset
+    intent: Download an asset from a package version
+    question: How do I download a JAR or POM file from a Maven package version?
+  phrasing_ops: 14
   slug: amazon-codeartifact-package-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Repositories API from Amazon CodeArtifact — 1 operation(s) for repositories.
   name: Amazon CodeArtifact Repositories API
+  phrasing_intents:
+  - id: AssociateExternalConnection
+    intent: Add an external connection to a repository
+    question: How do I connect a public npm or NuGet feed to a CodeArtifact repository?
+  - id: DisassociateExternalConnection
+    intent: Remove an external connection from a repository
+    question: How do I disconnect a public feed from a repository?
+  - id: CreateRepository
+    intent: Create a repository
+    question: How do I create a new repository in a domain?
+  - id: DeleteRepository
+    intent: Delete a repository
+    question: How do I delete a repository I no longer use?
+  - id: DescribeRepository
+    intent: Get a repository's details
+    question: What upstream repositories and external connections does a repository have?
+  - id: UpdateRepository
+    intent: Update a repository's upstreams or description
+    question: How do I change the upstream repositories a repository pulls from?
+  - id: DeleteRepositoryPermissionsPolicy
+    intent: Delete a repository's resource policy
+    question: How do I remove the resource policy from a repository?
+  - id: GetRepositoryEndpoint
+    intent: Get a repository's package endpoint
+    question: What URL does my npm or Maven package client use to pull from a repository?
+  phrasing_ops: 11
   slug: amazon-codeartifact-repositories-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Repository API from Amazon CodeArtifact — 4 operation(s) for repository.
   name: Amazon CodeArtifact Repository API
+  phrasing_intents:
+  - id: AssociateExternalConnection
+    intent: Add an external connection to a repository
+    question: How do I connect a public npm repository to my CodeArtifact repository?
+  - id: DisassociateExternalConnection
+    intent: Remove an external connection from a repository
+    question: How do I disconnect a public npm connection from my repository?
+  - id: CreateRepository
+    intent: Create a repository
+    question: How do I create a new repository in a domain?
+  - id: DeleteRepository
+    intent: Delete a repository
+    question: How do I delete a repository I no longer use?
+  - id: DescribeRepository
+    intent: Get a repository's details
+    question: What upstream repositories and external connection does a repository have?
+  - id: UpdateRepository
+    intent: Update a repository's upstreams or description
+    question: How do I change the upstream repositories a repository pulls from?
+  - id: DeleteRepositoryPermissionsPolicy
+    intent: Delete a repository's resource policy
+    question: How do I remove the resource policy from a repository?
+  - id: GetRepositoryEndpoint
+    intent: Get a repository's package endpoint
+    question: What URL should my package manager use to pull from a repository?
+  phrasing_ops: 10
   slug: amazon-codeartifact-repository-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Authorization Token API from Amazon CodeArtifact — 1 operation(s) for authorization token.
   name: Amazon CodeArtifact Authorization Token API
+  phrasing_intents:
+  - id: GetAuthorizationToken
+    intent: Get a temporary token for a domain
+    question: How do I get a temporary authorization token for a CodeArtifact domain?
+  phrasing_ops: 1
   slug: amazon-codeartifact-authorization-token-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Packages API from Amazon CodeArtifact — 1 operation(s) for packages.
   name: Amazon CodeArtifact Packages API
+  phrasing_intents:
+  - id: CopyPackageVersions
+    intent: Copy package versions between repositories
+    question: How do I copy a package version from one CodeArtifact repository to another?
+  - id: DeletePackage
+    intent: Delete a package and all its versions
+    question: How do I permanently delete a package and every version of it?
+  - id: DescribePackage
+    intent: Describe a package in a repository
+    question: What is the description of a package in my CodeArtifact repository?
+  - id: PutPackageOriginConfiguration
+    intent: Set a package's origin restrictions
+    question: How do I stop external connections from publishing new versions of a package?
+  - id: DeletePackageVersions
+    intent: Delete package versions
+    question: How do I delete specific versions of a package?
+  - id: DescribePackageVersion
+    intent: Describe a package version
+    question: What is the description of one specific version of a package?
+  - id: DisposePackageVersions
+    intent: Dispose package versions by deleting their assets
+    question: How do I dispose of package versions so their assets are deleted?
+  - id: GetPackageVersionAsset
+    intent: Download an asset from a package version
+    question: How do I download a JAR or POM file from a Maven package version?
+  phrasing_ops: 15
   slug: amazon-codeartifact-packages-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tag API from Amazon CodeArtifact — 1 operation(s) for tag.
   name: Amazon CodeArtifact Tag API
+  phrasing_intents:
+  - id: TagResource
+    intent: Add or update tags on a CodeArtifact resource
+    question: How do I tag a CodeArtifact repository or package with custom metadata?
+  phrasing_ops: 1
   slug: amazon-codeartifact-tag-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon CodeArtifact — 1 operation(s) for tags.
   name: Amazon CodeArtifact Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a CodeArtifact resource
+    question: What tags are attached to a CodeArtifact domain or package?
+  - id: TagResource
+    intent: Add or update tags on a CodeArtifact resource
+    question: How do I tag a CodeArtifact domain or package?
+  phrasing_ops: 2
   slug: amazon-codeartifact-tags-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Untag API from Amazon CodeArtifact — 1 operation(s) for untag.
   name: Amazon CodeArtifact Untag API
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from a CodeArtifact resource
+    question: How do I remove tags from a CodeArtifact package or domain?
+  phrasing_ops: 1
   slug: amazon-codeartifact-untag-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Codeartifact Operations API from Amazon CodeArtifact — 6 operation(s) for codeartifact operations.
   name: Amazon CodeArtifact Codeartifact Operations API
+  phrasing_intents:
+  - id: ListPackageGroups
+    intent: List package groups in a domain
+    question: Which package groups exist in my CodeArtifact domain?
+  - id: ListSubPackageGroups
+    intent: List sub-package groups of a package group
+    question: What sub-package groups sit under a given package group?
+  - id: GetAssociatedPackageGroup
+    intent: Find which package group a package belongs to
+    question: Which package group does a given package belong to?
+  - id: ListAllowedRepositoriesForGroup
+    intent: List repositories allowed to publish to a package group
+    question: Which repositories are allowed to publish to a package group?
+  - id: ListAssociatedPackages
+    intent: List packages associated with a package group
+    question: Which packages are associated with a package group?
+  - id: UpdatePackageGroupOriginConfiguration
+    intent: Update a package group's origin restrictions
+    question: How do I stop a package group from accepting packages from certain repositories?
+  phrasing_ops: 6
   slug: amazon-codeartifact-operations-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Codeartifact Package Group API from Amazon CodeArtifact — 1 operation(s) for codeartifact package group.
   name: Amazon CodeArtifact Codeartifact Package Group API
+  phrasing_intents:
+  - id: CreatePackageGroup
+    intent: Create a package group
+    question: How do I create a package group to organize my packages?
+  - id: DeletePackageGroup
+    intent: Delete a package group
+    question: What happens to child package groups when I delete a package group?
+  - id: DescribePackageGroup
+    intent: Get a package group's details
+    question: What contact info and description does a package group have?
+  - id: UpdatePackageGroup
+    intent: Update a package group's description or contact info
+    question: Can I change the description of an existing package group?
+  - id: ListPackageGroups
+    intent: List package groups in a domain
+    question: Which package groups exist in my CodeArtifact domain?
+  - id: ListSubPackageGroups
+    intent: List a package group's child package groups
+    question: What child package groups sit under a given package group?
+  phrasing_ops: 6
   slug: amazon-codeartifact-package-group-api
-artifact_total: 499
+artifact_total: 521
 collections:
 - collection_type: postman
   name: CodeArtifact Authorization Token#domain API
@@ -188,9 +417,94 @@ collections:
   name: CodeArtifact Authorization Token#domain Untag#resourceArn API
   slug: open-amazon-codeartifact-untag-resourcearn-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codeartifact/finops/amazon-codeartifact-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-codeartifact-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-codeartifact/rate-limits/amazon-codeartifact-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-codeartifact-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codeartifact/rules/amazon-codeartifact-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codeartifact-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codeartifact/rules/amazon-codeartifact-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codeartifact-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codeartifact/rules/amazon-codeartifact-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codeartifact-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codeartifact/vocabulary/amazon-codeartifact-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-codeartifact-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-codeartifact/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codeartifact/data-model/amazon-codeartifact-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-codeartifact-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-codeartifact/cli/amazon-codeartifact-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-codeartifact-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codeartifact/conventions/amazon-codeartifact-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-codeartifact-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/codeartifact/latest/ug/history.html
+- group: other
+  href: https://artifacts.apis.io/amazon-codeartifact/hosts/amazon-codeartifact-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-codeartifact-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codeartifact/vendors/amazon-codeartifact-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-codeartifact-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-codeartifact/packages/amazon-codeartifact-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-codeartifact-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: other
   href: https://artifacts.apis.io/amazon-codeartifact/capabilities/amazon-codeartifact-capability-edges.yml
-  title: ''
+  title: Amazon CodeArtifact Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-codeartifact-capability-edges.yml
 - group: commercial
@@ -277,10 +591,6 @@ common:
   title: ''
   type: StatusPage
   url: https://health.aws.amazon.com/health/status
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/devops/category/developer-tools/amazon-codeartifact/
 - group: start
   title: ''
   type: SignUp
@@ -333,6 +643,26 @@ common:
   title: ''
   type: Blog
   url: https://aws.amazon.com/blogs/devops/tag/codeartifact/feed/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codeartifact/terms/amazon-codeartifact-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-codeartifact-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codeartifact/compliance/amazon-codeartifact-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-codeartifact-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codeartifact/eligibility/amazon-codeartifact-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-codeartifact-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-codeartifact/ai-preferences/amazon-codeartifact-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-codeartifact-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon CodeArtifact is a fully managed, secure artifact repository service that helps organizations store, publish, and share software packages used in their software development process. CodeArtifact works with popular build tools and package managers including npm, yarn, pip, twine, Maven, Gradle, NuGet, and more. It supports Cargo, generic, Maven, npm, NuGet, PyPI, Ruby, and Swift package formats and integrates natively with AWS IAM, AWS KMS, AWS CloudTrail, and Amazon EventBridge.
 examples:
@@ -670,7 +1000,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Codeartifact Finops
+  name: Amazon CodeArtifact Finops
   primary_unit: ''
   service_category: ''
   slug: amazon-codeartifact-finops
@@ -706,6 +1036,60 @@ integrations:
 - description: Incorporate package publishing and consumption into AWS CodePipeline deployment pipelines.
   name: AWS CodePipeline
 json_schemas:
+- name: CreatePackageGroupRequest
+  property_count: 6
+  slug: amazon-codeartifact-create-package-group-request
+- name: DeletePackageGroupRequest
+  property_count: 3
+  slug: amazon-codeartifact-delete-package-group-request
+- name: DescribePackageGroupRequest
+  property_count: 3
+  slug: amazon-codeartifact-describe-package-group-request
+- name: GetAssociatedPackageGroupRequest
+  property_count: 5
+  slug: amazon-codeartifact-get-associated-package-group-request
+- name: GetAuthorizationTokenRequest
+  property_count: 3
+  slug: amazon-codeartifact-get-authorization-token-request
+- name: GetAuthorizationTokenResult
+  property_count: 2
+  slug: amazon-codeartifact-get-authorization-token-result
+- name: ListAllowedRepositoriesForGroupRequest
+  property_count: 6
+  slug: amazon-codeartifact-list-allowed-repositories-for-group-request
+- name: ListAssociatedPackagesRequest
+  property_count: 6
+  slug: amazon-codeartifact-list-associated-packages-request
+- name: ListPackageGroupsRequest
+  property_count: 5
+  slug: amazon-codeartifact-list-package-groups-request
+- name: ListSubPackageGroupsRequest
+  property_count: 5
+  slug: amazon-codeartifact-list-sub-package-groups-request
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-codeartifact-list-tags-for-resource-request
+- name: ListTagsForResourceResult
+  property_count: 1
+  slug: amazon-codeartifact-list-tags-for-resource-result
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-codeartifact-tag-resource-request
+- name: TagResourceResult
+  property_count: 0
+  slug: amazon-codeartifact-tag-resource-result
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-codeartifact-untag-resource-request
+- name: UntagResourceResult
+  property_count: 0
+  slug: amazon-codeartifact-untag-resource-result
+- name: UpdatePackageGroupOriginConfigurationRequest
+  property_count: 6
+  slug: amazon-codeartifact-update-package-group-origin-configuration-request
+- name: UpdatePackageGroupRequest
+  property_count: 5
+  slug: amazon-codeartifact-update-package-group-request
 - name: AccountId
   property_count: 0
   slug: codeartifact-account-id
@@ -1671,18 +2055,22 @@ modified: '2026-09-16'
 name: Amazon CodeArtifact
 nav: Providers
 network: true
-overview: 'Amazon CodeArtifact publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domain API, Domains API, Package API, and 9 more. Tagged areas include Amazon, Amazon Web Services, Artifact Repository, Package Management, and DevOps.
+overview: 'Amazon CodeArtifact is listed with 12 APIs on the [APIs.io](https://apis.io/) network, including Domain API, Domains API, Package API, and 9 more. Tagged areas include Amazon, Amazon Web Services, Artifact Repository, Package Management, and DevOps.
 
 
-  The Amazon CodeArtifact catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon CodeArtifact catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon CodeArtifact''s developer surface includes authentication, getting-started guide, pricing, developer console, developer portal, documentation, engineering blog, and 25 more developer resources.'
+  Amazon CodeArtifact''s developer surface includes CLI, support, authentication, getting-started guide, pricing, developer console, developer portal, and 46 more developer resources.'
 plans:
-- name: Amazon Codeartifact Plans Pricing
+- name: Amazon CodeArtifact Plans Pricing
   plan_count: 0
   slug: amazon-codeartifact-plans-pricing
-random_paper: 4
+random_paper: 28
+rate_limits:
+- limit_count: 10
+  name: Amazon CodeArtifact Rate Limits
+  slug: amazon-codeartifact-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -1696,6 +2084,18 @@ rules:
     warn: 3
   slug: amazon-codeartifact-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon CodeArtifact API Rules
+  rule_count: 61
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-codeartifact-rules
+- authorship: generated
   effective_rule_count: 68
   extends:
   - spectral:oas
@@ -1708,46 +2108,64 @@ rules:
     warn: 13
   slug: amazon-codeartifact-spectral-rules
 score:
-  band: strong
-  composite: 56.6
+  band: exemplar
+  composite: 71.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.95
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 66.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 49.0
+    artifact_dirs: 47
+    catalog_earned: 81.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 66.9
-    developer_ergonomics: 60.7
-    discoverability: 73.2
-    operational_transparency: 28.9
+    contract_quality: 82.5
+    developer_ergonomics: 82.0
+    discoverability: 80.4
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.5
+  previous_composite: 71.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 16.7
+      marker_coverage: 100.0
       total: 12
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1755,21 +2173,29 @@ score:
 screenshot: https://apis.io/screenshots/amazon-codeartifact/amazon-codeartifact-2026-07-25T195952.png
 security:
 - kind: authentication
-  name: Amazon Codeartifact Authentication
+  name: Amazon CodeArtifact Authentication
   slug: amazon-codeartifact-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Codeartifact Domain Security
+  name: Amazon CodeArtifact Domain Security
   slug: amazon-codeartifact-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Codeartifact Vulnerability Disclosure
+  name: Amazon CodeArtifact Vulnerability Disclosure
   slug: amazon-codeartifact-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Codeartifact Trust Center
+  name: Amazon CodeArtifact Trust Center
   slug: amazon-codeartifact-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: audit-repository-packages
+  slug: amazon-codeartifact-audit-repository-packages
+  url: https://artifacts.apis.io/amazon-codeartifact/skills/amazon-codeartifact-audit-repository-packages.md
+- name: publish-and-promote-package-version
+  slug: amazon-codeartifact-publish-and-promote-package-version
+  url: https://artifacts.apis.io/amazon-codeartifact/skills/amazon-codeartifact-publish-and-promote-package-version.md
 slug: amazon-codeartifact
 tags:
 - Amazon

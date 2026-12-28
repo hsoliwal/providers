@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.6
-  scored_at: '2026-11-06'
+  score: 7.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 5
 common:
@@ -70,12 +82,12 @@ common:
   url: https://columnar.tech/interested/
 - group: agent
   href: https://artifacts.apis.io/columnar/skills/_index.yml
-  title: ''
+  title: Columnar ADBC / dbc / databow Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: build
   href: https://artifacts.apis.io/columnar/cli/columnar-cli.yml
-  title: ''
+  title: dbc and databow CLIs
   type: CLI
   url: cli/columnar-cli.yml
 - group: build
@@ -110,6 +122,10 @@ common:
   title: ''
   type: Bluesky
   url: https://bsky.app/profile/columnar.tech
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/columnar-tech/skills
 created: '2026-07-17'
 description: Columnar is a data-infrastructure company advancing open standards for database connectivity. It builds and maintains tooling around ADBC (Apache Arrow Database Connectivity), including dbc — a cross-platform command-line package manager that installs and manages ADBC drivers across macOS, Linux, and Windows and eight programming languages — and databow, a command-line SQL query tool over ADBC. Columnar also ships the DuckDB ADBC community extension and publishes Agent Skills so AI agents can connect to and query databases through ADBC. The company was surfaced as a portfolio company of Bessemer Venture Partners and is built on the Apache Arrow open-source ecosystem.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/columnar.png
@@ -121,11 +137,22 @@ network: true
 overview: 'Columnar is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, ADBC, Apache Arrow, and Database Connectivity.
 
 
-  Columnar''s developer surface includes documentation, getting-started guide, engineering blog, support, CLI, changelog, and 10 more developer resources.'
-random_paper: 1
+  Columnar''s developer surface includes documentation, getting-started guide, engineering blog, support, CLI, changelog, and 11 more developer resources.'
+random_paper: 25
 score:
   band: emerging
   composite: 15.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 16.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.08
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -138,9 +165,9 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 44.2
     discoverability: 55.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   previous_composite: 15.1
   provenance:
     skills: first-party
@@ -149,9 +176,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -167,12 +194,16 @@ skill_count: 4
 skills:
 - name: adbc
   slug: columnar-adbc
+  url: https://artifacts.apis.io/columnar/skills/columnar-adbc.md
 - name: databow
   slug: columnar-databow
+  url: https://artifacts.apis.io/columnar/skills/columnar-databow.md
 - name: dbc
   slug: columnar-dbc
+  url: https://artifacts.apis.io/columnar/skills/columnar-dbc.md
 - name: duckdb-adbc
   slug: columnar-duckdb-adbc
+  url: https://artifacts.apis.io/columnar/skills/columnar-duckdb-adbc.md
 slug: columnar
 tags:
 - Company

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,10 +89,21 @@ overview: '10percenthappier is profiled on the [APIs.io](https://apis.io/) netwo
 
 
   10percenthappier''s developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 11
+random_paper: 35
 score:
   band: minimal
-  composite: 4.7
+  composite: 4.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 12.1
+      score: 2.7
+      weight: 0.15
+    base: 5.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.35
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -93,18 +116,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 4.7
+  previous_composite: 4.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -113,7 +137,7 @@ score:
 screenshot: https://apis.io/screenshots/10percenthappier/10percenthappier-2026-07-25T181056.png
 security:
 - kind: domain-security
-  name: 10Percenthappier Domain Security
+  name: 10percenthappier Domain Security
   slug: 10percenthappier-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 10percenthappier

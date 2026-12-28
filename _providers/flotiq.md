@@ -10,33 +10,46 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 45.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Auto-generated RESTful and GraphQL APIs derived from user-defined content type definitions, enabling full CRUD operations on content objects with OpenAPI schema support.
@@ -88,6 +101,18 @@ common:
   title: ''
   type: Blog
   url: https://flotiq.com/blog/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/flotiq/flotiq-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/flotiq/flotiq-ui-plugin-templates-plain-js
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/flotiq/flotiq-ui-plugin-data-model-diagram
 created: 2026-06-14
 description: Open-source headless CMS with auto-generated GraphQL and REST APIs from content type definitions, hosting both self-managed and cloud deployments.
 graphqls:
@@ -100,18 +125,29 @@ mcp_servers:
 - description: Remote MCP server at mcp.flotiq.com over HTTP.
   name: Flotiq MCP Server
   slug: flotiq
-modified: 2026-06-14
+modified: '2026-06-14'
 name: Flotiq
 nav: Providers
 network: true
 overview: 'Flotiq is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include GraphQL, Headless CMS, Content Management, REST, and API-First.
 
 
-  Flotiq''s developer surface includes documentation, pricing, engineering blog, and 7 more developer resources.'
-random_paper: 7
+  Flotiq''s developer surface includes documentation, pricing, engineering blog, and 10 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 19.2
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    base: 21.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.02
   coverage:
     artifact_dirs: 11
     catalog_earned: 32.0
@@ -121,13 +157,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 0.0
-    contract_quality: 35.1
-    developer_ergonomics: 11.9
-    discoverability: 66.7
-    operational_transparency: 5.3
-  previous_composite: 19.2
+    contract_quality: 40.2
+    developer_ergonomics: 17.9
+    discoverability: 60.0
+    operational_transparency: 4.8
+  previous_composite: 20.0
   provenance:
     mcp: first-party
   regulatory:
@@ -135,9 +171,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

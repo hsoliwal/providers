@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -252,14 +264,14 @@ modified: '2026-07-20'
 name: Meter
 nav: Providers
 network: true
-overview: 'Meter publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Blocks API, Debug API, and 5 more. Tagged areas include Blockchain, Web3, Cryptocurrency, Layer 1, and EVM.
+overview: 'Meter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Blocks API, Debug API, and 5 more. Tagged areas include Blockchain, Web3, Cryptocurrency, Layer 1, and EVM.
 
 
   The Meter catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Meter''s developer surface includes changelog, sandbox, documentation, API reference, getting-started guide, engineering blog, support, and 20 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -275,9 +287,26 @@ rules:
   slug: meter-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.15
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -287,11 +316,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 43.8
-    developer_ergonomics: 61.3
+    contract_quality: 45.8
+    developer_ergonomics: 59.9
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 35.8
+    operational_transparency: 33.3
+  previous_composite: 35.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,9 +336,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -319,15 +348,18 @@ security:
 - kind: domain-security
   name: Meter Domain Security
   slug: meter-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Filter and stream Meter logs
   slug: meter-filter-logs
+  url: https://artifacts.apis.io/meter/skills/meter-filter-logs.md
 - name: Query a Meter account
   slug: meter-query-account
+  url: https://artifacts.apis.io/meter/skills/meter-query-account.md
 - name: Submit a Meter transaction
   slug: meter-submit-transaction
+  url: https://artifacts.apis.io/meter/skills/meter-submit-transaction.md
 slug: meter
 tags:
 - Blockchain

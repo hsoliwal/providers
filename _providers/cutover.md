@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Cutover Core API is a RESTful, JSON:API-style interface for programmatically managing workspaces, runbooks, tasks, teams, and users in the Cutover collaborative automation platform. It uses predic
@@ -108,6 +120,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://cutover.com/privacy-notice
+- group: build
+  title: ''
+  type: Integrations
+  url: https://developer.cutover.com/integrations
 - group: operate
   title: ''
   type: ChangeLog
@@ -175,6 +191,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cutover-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cutover/terms/cutover-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cutover-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cutover/privacy/cutover-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cutover-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cutover/compliance/cutover-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cutover-compliance.yml
 created: '2026-07-17'
 description: Cutover is a collaborative automation and IT resilience platform that codifies operational work as task-led runbooks for IT disaster recovery, application recovery, major incident management, and complex change and release events. The platform combines automated runbooks, real-time dashboards, immutable audit trails, and AI-assisted orchestration to reduce mean time to resolution and meet recovery time objectives across hybrid and multi-cloud estates. Cutover exposes a RESTful Core API (JSON:API-style envelopes, bearer User App Token authentication) for programmatically managing workspaces, runbooks, tasks, teams, and users, plus outbound event/webhook integrations, an open-source MCP server, and a broad third-party integration suite (ServiceNow, Jira, Datadog, AWS, Ansible, Jenkins, Slack, Microsoft Teams and more).
 finops:
@@ -201,17 +232,28 @@ overview: 'Cutover is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Cutover catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Cutover''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 21 more developer resources.'
+  Cutover''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 25 more developer resources.'
 plans:
 - name: Cutover Plans Pricing
   plan_count: 1
   slug: cutover-plans-pricing
-random_paper: 8
+random_paper: 16
 score:
   band: developing
-  composite: 51.1
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 15.1
+      score: 31.1
+      weight: 0.15
+    base: 46.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.23
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -219,13 +261,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 71.7
-    operational_transparency: 36.8
-  previous_composite: 51.1
+    operational_transparency: 35.7
+  previous_composite: 49.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -238,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

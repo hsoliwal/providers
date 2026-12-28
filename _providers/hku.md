@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Hku Agentic Access
+  name: University of Hong Kong Agentic Access
   operation_count: 8
   slug: hku-agentic-access
   summary_line: 8 operations · 2 acting
@@ -68,6 +80,7 @@ apis:
   slug: entra-tenant
 - baseURL: https://hkafidp.hku.hk/idp/shibboleth
   baseurl_source: declared
+  conformant_ops: 2
   description: Metadata documents that describe the identity service.
   name: University of Hong Kong Discovery API
   slug: hku-discovery-api
@@ -254,6 +267,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: docs
+  href: https://artifacts.apis.io/hku/ai-preferences/hku-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hku-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hku/data-license/hku-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hku-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/hku/privacy/hku-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hku-privacy-policy.yml
 coverage:
   detail: 'HKU operates real APIs and a real gateway, but the only route to their contracts is an institutional sign-in. developer.hku.hk returns 200 on every route and redirects all of them to /signin; api.hku.hk answers with the Azure API Management 404 envelope on every unauthenticated path. What is publicly readable is identity infrastructure — a Shibboleth SAML IdP and an AD FS OIDC issuer, both on HKU hosts, both machine-readable, both catalogued here. Two further surfaces are blocked rather than absent: hub.hku.hk (DSpace/OAI-PMH) sits behind a Cloudflare challenge, and datahub.hku.hk (Figshare tenancy) returns an empty 202 to machine clients. No fabrication was needed to fill the gap and none was performed.'
   evidence:
@@ -293,7 +321,7 @@ description: 'The University of Hong Kong (HKU) is a public research university 
 finops:
 - has_sources: true
   method: derived
-  name: Hku Finops
+  name: University of Hong Kong Finops
   primary_unit: ''
   service_category: ''
   slug: hku-finops
@@ -313,21 +341,21 @@ modified: '2026-09-16'
 name: University of Hong Kong
 nav: Providers
 network: true
-overview: 'University of Hong Kong publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discovery API, O Auth API, and 6 more. Tagged areas include Education, Higher Education, University, Hong Kong, and Identity Federation.
+overview: 'University of Hong Kong publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Discovery API, O Auth API, and 6 more. Tagged areas include Education, Higher Education, University, Hong Kong, and Identity Federation.
 
 
   The University of Hong Kong catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Hong Kong''s developer surface includes support, engineering blog, GitHub presence, code examples, authentication, and 27 more developer resources.'
+  University of Hong Kong''s developer surface includes support, engineering blog, GitHub presence, code examples, authentication, and 30 more developer resources.'
 plans:
-- name: Hku Plans Pricing
+- name: University of Hong Kong Plans Pricing
   plan_count: 2
   slug: hku-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Hku Rate Limits
+  name: University of Hong Kong Rate Limits
   slug: hku-rate-limits
 rules:
 - authorship: generated
@@ -342,15 +370,32 @@ rules:
     warn: 5
   slug: hku-identity-rules
 scopes:
-- name: Hku Scopes
+- name: University of Hong Kong Scopes
   scope_count: 9
   slug: hku-scopes
   summary_line: 9 scopes · authorizationCode/clientCredentials/deviceCode
 score:
-  band: developing
-  composite: 39.5
+  band: thin
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 18.4
+      score: 30.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.75
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 71.0
     catalog_earned_first_party: 25.0
     catalog_gap: 44.0
@@ -360,32 +405,32 @@ score:
   facets:
     access_clarity: 44.7
     contract_governance: 40.9
-    contract_quality: 22.4
-    developer_ergonomics: 28.6
+    contract_quality: 24.8
+    developer_ergonomics: 27.9
     discoverability: 76.8
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 39.5
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 5
+      derived: 2
       marker_coverage: 100.0
-      total: 5
+      total: 2
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 35.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -393,13 +438,13 @@ score:
 screenshot: https://apis.io/screenshots/hku/hku-2026-06-20T182806.png
 security:
 - kind: authentication
-  name: Hku Authentication
+  name: University of Hong Kong Authentication
   slug: hku-authentication
   summary_line: oauth2/openIdConnect/saml2/apiKey · 4 schemes
 - kind: domain-security
-  name: Hku Domain Security
+  name: University of Hong Kong Domain Security
   slug: hku-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: hku
 tags:
 - Education

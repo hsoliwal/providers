@@ -10,37 +10,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ai Portal Ai Agentic Access
+  name: AI-Portal Agentic Access
   operation_count: 5
   slug: ai-portal-ai-agentic-access
   summary_line: 5 operations
@@ -51,31 +63,41 @@ apis:
   slug: ai-portal-public-api
 - baseURL: https://www.ai-portal.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The AI Portal Public API API from AI-Portal — 1 operation(s) for ai portal public api.
   name: AI-Portal AI Portal Public API
   slug: ai-portal-ai-ai-portal-public-api-api
 - baseURL: https://www.ai-portal.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Glossary API from AI-Portal — 1 operation(s) for glossary.
   name: AI-Portal Glossary API
   slug: ai-portal-ai-glossary-api
 - baseURL: https://www.ai-portal.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The News API from AI-Portal — 1 operation(s) for news.
   name: AI-Portal News API
   slug: ai-portal-ai-news-api
 - baseURL: https://www.ai-portal.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Regulations API from AI-Portal — 1 operation(s) for regulations.
   name: AI-Portal Regulations API
   slug: ai-portal-ai-regulations-api
 - baseURL: https://www.ai-portal.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Releases API from AI-Portal — 1 operation(s) for releases.
   name: AI-Portal Releases API
   slug: ai-portal-ai-releases-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/ai-portal-ai/capabilities/ai-portal-ai-capability-edges.yml
+  title: AI-Portal Business Capability Map
+  type: CapabilityMap
+  url: capabilities/ai-portal-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ai-portal-ai/agentic-access/ai-portal-ai-agentic-access.yml
   title: ''
@@ -174,6 +196,11 @@ common:
   title: ''
   type: About
   url: https://www.ai-portal.ai/about
+- group: other
+  href: https://artifacts.apis.io/ai-portal-ai/privacy/ai-portal-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ai-portal-ai-privacy-policy.yml
 created: '2026-11-01'
 description: AI-Portal is a free daily briefing hub for enterprise generative AI professionals, offering curated news, model comparisons, tools, compliance trackers, research papers, courses, cost calculators, salary guides, job boards, and a searchable AI glossary, all in one place.
 image: https://www.ai-portal.ai/opengraph-image?eeece34dfce00d1c
@@ -191,14 +218,14 @@ modified: '2026-11-01'
 name: AI-Portal
 nav: Providers
 network: true
-overview: 'AI-Portal publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Portal Public API, Glossary API, News API, and 3 more. Tagged areas include Artificial Intelligence, News, Tools, Courses, and Compliance.
+overview: 'AI-Portal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including AI Portal Public API, Glossary API, News API, and 3 more. Tagged areas include Artificial Intelligence, News, Tools, Courses, and Compliance.
 
 
   The AI-Portal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI-Portal''s developer surface includes changelog, documentation, API reference, and 18 more developer resources.'
-random_paper: 0
+  AI-Portal''s developer surface includes changelog, documentation, API reference, and 20 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -213,24 +240,41 @@ rules:
     warn: 1
   slug: ai-portal-ai-rules
 score:
-  band: emerging
-  composite: 25.5
+  band: thin
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 15.1
+      score: 10.9
+      weight: 0.15
+    base: 35.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.58
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.3
-    catalog_max: 115.0
+    catalog_gap: 46.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 50.5
-    developer_ergonomics: 10.1
-    discoverability: 65.8
-    operational_transparency: 7.9
-  previous_composite: 29.6
+    contract_quality: 56.9
+    developer_ergonomics: 18.0
+    discoverability: 76.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -246,23 +290,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+screenshot: https://apis.io/screenshots/ai-portal-ai/ai-portal-ai-2026-12-08T092017.png
 security:
 - kind: domain-security
-  name: Ai Portal Ai Domain Security
+  name: AI-Portal Domain Security
   slug: ai-portal-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: releases
   slug: ai-portal-ai-releases
+  url: https://artifacts.apis.io/ai-portal-ai/skills/ai-portal-ai-releases.md
 slug: ai-portal-ai
 tags:
 - Artificial Intelligence

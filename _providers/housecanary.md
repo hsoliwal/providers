@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: REST API providing property-level data including AVM valuations, rental value, land value, LTV, sales history, tax history, flood data, school info, and geographic features for US residential properti
@@ -105,7 +117,7 @@ description: HouseCanary is a property analytics platform providing REST APIs fo
 finops:
 - has_sources: false
   method: generated
-  name: Housecanary Finops
+  name: HouseCanary Finops
   primary_unit: ''
   service_category: ''
   slug: housecanary-finops
@@ -117,7 +129,7 @@ jsonld:
   property_count: 0
   slug: housecanary-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: HouseCanary
 nav: Providers
 network: true
@@ -129,17 +141,28 @@ overview: 'HouseCanary is listed with 2 APIs on the [APIs.io](https://apis.io/) 
 
   HouseCanary''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Housecanary Plans Pricing
+- name: HouseCanary Plans Pricing
   plan_count: 4
   slug: housecanary-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 5
-  name: Housecanary Rate Limits
+  name: HouseCanary Rate Limits
   slug: housecanary-rate-limits
 score:
   band: emerging
-  composite: 24.1
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    base: 26.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.12
   coverage:
     artifact_dirs: 10
     catalog_earned: 51.0
@@ -149,21 +172,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 34.7
-    developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 24.1
+    contract_quality: 41.3
+    developer_ergonomics: 11.6
+    discoverability: 73.2
+    operational_transparency: 26.2
+  previous_composite: 25.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -172,7 +196,7 @@ score:
 screenshot: https://apis.io/screenshots/housecanary/housecanary-2026-06-20T182847.png
 security:
 - kind: domain-security
-  name: Housecanary Domain Security
+  name: HouseCanary Domain Security
   slug: housecanary-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: housecanary

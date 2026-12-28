@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.2
-  scored_at: '2026-11-06'
+  score: 54.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 167
   human_in_the_loop: 5
@@ -1268,6 +1280,11 @@ collections:
   name: Acronis Account Management Activities Users API
   slug: open-acronis-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/acronis/capabilities/acronis-capability-edges.yml
+  title: Acronis Business Capability Map
+  type: CapabilityMap
+  url: capabilities/acronis-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/acronis/rules/acronis-spectral-rules.yml
   title: ''
@@ -1560,6 +1577,31 @@ common:
   title: ''
   type: ChangeLog
   url: https://dl.acronis.com/u/baas/rn/API_change_log/en-US/AcronisCyberCloud_API_change_log.pdf
+- group: commercial
+  href: https://artifacts.apis.io/acronis/terms/acronis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/acronis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/acronis/privacy/acronis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acronis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acronis/compliance/acronis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/acronis-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/acronis/eligibility/acronis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/acronis-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/acronis/data-license/acronis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/acronis-data-license.yml
 created: '2025-02-17'
 description: Acronis is a leading provider of cyber protection solutions that deliver innovative technology to protect data, applications, and systems from the ever-evolving threats of today's digital world. They offer a comprehensive suite of products, including backup and disaster recovery solutions, file sync and share services, and anti-malware protection.
 examples:
@@ -2200,18 +2242,18 @@ modified: '2026-08-30'
 name: Acronis
 nav: Providers
 network: true
-overview: 'Acronis publishes 71 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Agent Updates API, Agents API, and 68 more. Tagged areas include Cybersecurity, Data Protection, Endpoint Management, Backup and Recovery, and Disaster Recovery.
+overview: 'Acronis publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 71 APIs, including Activities API, Agent Updates API, Agents API, and 68 more. Tagged areas include Cybersecurity, Data Protection, Endpoint Management, Backup and Recovery, and Disaster Recovery.
 
 
   The Acronis catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Acronis'' developer surface includes authentication, developer portal, getting-started guide, engineering blog, support, pricing, changelog, and 56 more developer resources.'
+  Acronis'' developer surface includes authentication, developer portal, getting-started guide, engineering blog, support, pricing, changelog, and 62 more developer resources.'
 plans:
 - name: Acronis Plans Pricing
   plan_count: 4
   slug: acronis-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: Acronis Rate Limits
@@ -2259,28 +2301,45 @@ scopes:
   summary_line: 90 scopes · client_credentials/authorization_code/password
 score:
   band: exemplar
-  composite: 85.9
+  composite: 84.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 78.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 84.56
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 51
     catalog_earned: 93.0
     catalog_earned_first_party: 24.0
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 45.5
-    contract_quality: 69.2
-    developer_ergonomics: 86.3
-    discoverability: 77.5
-    operational_transparency: 84.2
-  previous_composite: 84.9
+    contract_quality: 73.2
+    developer_ergonomics: 86.6
+    discoverability: 88.3
+    operational_transparency: 78.6
+  previous_composite: 84.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 10.8
+      callable: 100.0
       derived: 4
       marker_coverage: 95.9
       total: 74
@@ -2291,13 +2350,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/acronis/acronis-2026-06-20T164007.png
 security:
 - kind: authentication
@@ -2320,6 +2379,7 @@ skill_count: 1
 skills:
 - name: acronis-api-playbook
   slug: acronis-api-playbook
+  url: https://artifacts.apis.io/acronis/skills/acronis-api-playbook.md
 slug: acronis
 tags:
 - Cybersecurity

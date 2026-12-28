@@ -16,33 +16,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -74,31 +86,163 @@ apis:
   baseurl_source: declared
   description: Methods for querying account state, balances, and program ownership
   name: Solana Accounts API
+  phrasing_intents:
+  - id: getAccountInfo
+    intent: Get the account info for a public key
+    question: What does a given Solana account contain on chain?
+  - id: getBalance
+    intent: Get the lamport balance of an account
+    question: How many lamports does a specific account have?
+  - id: getLargestAccounts
+    intent: List the largest accounts by balance
+    question: Which accounts hold the most lamports on the network?
+  - id: getMinimumBalanceForRentExemption
+    intent: Get the rent-exempt balance for an account size
+    question: How much lamports does an account need to avoid rent?
+  - id: getMultipleAccounts
+    intent: Fetch several accounts in one call
+    question: Can I fetch information for many accounts at once?
+  - id: getProgramAccounts
+    intent: List accounts owned by a program
+    question: Which accounts belong to a specific program?
+  phrasing_ops: 6
   slug: solana-accounts-api
 - baseURL: https://api.mainnet.solana.com
   baseurl_source: declared
   description: Methods for querying blocks, slots, and ledger information
   name: Solana Blocks API
+  phrasing_intents:
+  - id: getBlock
+    intent: Get a confirmed ledger block
+    question: How do I see the transactions in a confirmed block?
+  - id: getBlockCommitment
+    intent: Get commitment for a block
+    question: How committed is a particular block?
+  - id: getBlockHeight
+    intent: Get the current block height
+    question: What block height is the current Solana node on?
+  - id: getBlockProduction
+    intent: Get recent block production
+    question: How many blocks has each validator produced recently?
+  - id: getBlocks
+    intent: List confirmed blocks between slots
+    question: Which blocks were confirmed between two slots?
+  - id: getBlocksWithLimit
+    intent: List confirmed blocks from a slot
+    question: Can I get the next N confirmed blocks starting at a slot?
+  - id: getBlockTime
+    intent: Estimate when a block was produced
+    question: When was a confirmed block actually produced?
+  - id: getFirstAvailableBlock
+    intent: Find the lowest unpurged block slot
+    question: Which slot is the first confirmed block my node still has on disk?
+  phrasing_ops: 10
   slug: solana-blocks-api
 - baseURL: https://api.mainnet.solana.com
   baseurl_source: declared
   description: Methods for querying cluster nodes, validators, and network state
   name: Solana Cluster API
+  phrasing_intents:
+  - id: getClusterNodes
+    intent: List nodes participating in the cluster
+    question: Which nodes are currently participating in the Solana cluster?
+  - id: getEpochInfo
+    intent: Get information about the current epoch
+    question: Which epoch is the cluster in right now?
+  - id: getEpochSchedule
+    intent: Get the cluster's epoch schedule
+    question: What is the epoch schedule in this cluster's genesis config?
+  - id: getGenesisHash
+    intent: Get the cluster's genesis hash
+    question: What is the genesis hash of the cluster I'm connected to?
+  - id: getHealth
+    intent: Check whether the node is healthy
+    question: Is the Solana node I'm connected to healthy right now?
+  - id: getHighestSnapshotSlot
+    intent: Get the highest slot the node has snapshots for
+    question: What is the highest slot this node has a snapshot for?
+  - id: getIdentity
+    intent: Get the node's identity public key
+    question: Which identity public key does the node I'm connected to use?
+  - id: getLeaderSchedule
+    intent: Get the leader schedule for an epoch
+    question: What is the leader schedule for an epoch?
+  phrasing_ops: 15
   slug: solana-cluster-api
 - baseURL: https://api.mainnet.solana.com
   baseurl_source: declared
   description: Methods for querying inflation, staking, and supply information
   name: Solana Economics API
+  phrasing_intents:
+  - id: getInflationGovernor
+    intent: Get the inflation governor settings
+    question: Which inflation governor parameters are in effect on Solana?
+  - id: getInflationRate
+    intent: Get inflation rates for the current epoch
+    question: What inflation rate is the network paying in the current epoch?
+  - id: getInflationReward
+    intent: Get staking rewards for a list of addresses
+    question: How much staking reward did my addresses earn in a given epoch?
+  - id: getStakeMinimumDelegation
+    intent: Get the minimum stake delegation
+    question: What is the smallest amount of lamports I can delegate to a stake account?
+  - id: getSupply
+    intent: Get the current SOL supply
+    question: What is the current total and circulating SOL supply?
+  phrasing_ops: 5
   slug: solana-economics-api
 - baseURL: https://api.mainnet.solana.com
   baseurl_source: declared
   description: Methods for querying SPL Token accounts, balances, and supply
   name: Solana Tokens API
+  phrasing_intents:
+  - id: getTokenAccountBalance
+    intent: Get the balance of an SPL Token account
+    question: How much of a token does a particular SPL Token account hold?
+  - id: getTokenAccountsByDelegate
+    intent: List SPL Token accounts delegated to a delegate
+    question: Which SPL Token accounts have a given delegate approved?
+  - id: getTokenAccountsByOwner
+    intent: List SPL Token accounts owned by an address
+    question: What SPL Token accounts belong to a particular owner?
+  - id: getTokenLargestAccounts
+    intent: List the largest SPL Token accounts
+    question: Which accounts hold the most of a given SPL Token?
+  - id: getTokenSupply
+    intent: Get the total supply of an SPL Token mint
+    question: What is the total supply of an SPL Token?
+  phrasing_ops: 5
   slug: solana-tokens-api
 - baseURL: https://api.mainnet.solana.com
   baseurl_source: declared
   description: Methods for sending, simulating, and querying transactions
   name: Solana Transactions API
+  phrasing_intents:
+  - id: sendTransaction
+    intent: Send a signed transaction to the cluster
+    question: How do I broadcast a signed transaction to the Solana network?
+  - id: simulateTransaction
+    intent: Simulate a transaction without broadcasting
+    question: Can I preview the outcome of a transaction before sending it?
+  - id: getTransaction
+    intent: Get details of a confirmed transaction
+    question: How do I see the outcome of a transaction that's already confirmed?
+  - id: getSignaturesForAddress
+    intent: List transaction signatures involving an address
+    question: Which transactions have involved a particular public key?
+  - id: getSignatureStatuses
+    intent: Check statuses of transaction signatures
+    question: Have my recent transaction signatures already been confirmed?
+  - id: getFeeForMessage
+    intent: Estimate the fee a message will cost
+    question: What fee will the network charge for a particular message?
+  - id: getLatestBlockhash
+    intent: Get the latest blockhash and valid height
+    question: What is the latest blockhash and last valid block height for a transaction?
+  - id: isBlockhashValid
+    intent: Check whether a blockhash is still valid
+    question: Has the blockhash I built my transaction on expired?
+  phrasing_ops: 11
   slug: solana-transactions-api
 arazzos:
 - description: Read an account's size and lamports, then look up the rent-exempt minimum for that size.
@@ -208,7 +352,7 @@ common:
   type: ContributionGuide
   url: https://github.com/anza-xyz/kit/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/anza-xyz/kit/blob/main/LICENSE
 - group: build
@@ -422,89 +566,134 @@ common:
   url: json-ld/solana-rpc-context.jsonld
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-send-transaction-lifecycle-workflow.yml
-  title: ''
+  title: Solana Submit a Transaction and Confirm It
   type: Arazzo
   url: arazzo/solana-send-transaction-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-devnet-airdrop-workflow.yml
-  title: ''
+  title: Solana Request a Devnet Airdrop and Confirm Funding
   type: Arazzo
   url: arazzo/solana-devnet-airdrop-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-wallet-portfolio-workflow.yml
-  title: ''
+  title: Solana Snapshot a Wallet's SOL and SPL Token Holdings
   type: Arazzo
   url: arazzo/solana-wallet-portfolio-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-address-transaction-history-workflow.yml
-  title: ''
+  title: Solana Page an Address's Transaction History
   type: Arazzo
   url: arazzo/solana-address-transaction-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-fee-estimation-workflow.yml
-  title: ''
+  title: Solana Estimate Transaction Fees and Priority Fees
   type: Arazzo
   url: arazzo/solana-fee-estimation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-account-rent-exemption-workflow.yml
-  title: ''
+  title: Solana Check Whether an Account Is Rent Exempt
   type: Arazzo
   url: arazzo/solana-account-rent-exemption-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-token-mint-analytics-workflow.yml
-  title: ''
+  title: Solana Analyze an SPL Token Mint and Its Largest Holders
   type: Arazzo
   url: arazzo/solana-token-mint-analytics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-token-delegate-audit-workflow.yml
-  title: ''
+  title: Solana Audit Token Accounts Delegated to an Address
   type: Arazzo
   url: arazzo/solana-token-delegate-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-program-accounts-scan-workflow.yml
-  title: ''
+  title: Solana Scan a Program's Owned Accounts
   type: Arazzo
   url: arazzo/solana-program-accounts-scan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-cluster-health-check-workflow.yml
-  title: ''
+  title: Solana Run a Cluster Health and Readiness Check
   type: Arazzo
   url: arazzo/solana-cluster-health-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-node-identity-snapshot-workflow.yml
-  title: ''
+  title: Solana Identify a Node and Its Cluster and Snapshot State
   type: Arazzo
   url: arazzo/solana-node-identity-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-block-inspection-workflow.yml
-  title: ''
+  title: Solana Inspect a Confirmed Block at the Current Slot
   type: Arazzo
   url: arazzo/solana-block-inspection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-ledger-backfill-range-workflow.yml
-  title: ''
+  title: Solana Discover the Available Ledger Range and Backfill Blocks
   type: Arazzo
   url: arazzo/solana-ledger-backfill-range-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-leader-schedule-workflow.yml
-  title: ''
+  title: Solana Resolve the Current Epoch's Leader Schedule
   type: Arazzo
   url: arazzo/solana-leader-schedule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-network-performance-workflow.yml
-  title: ''
+  title: Solana Sample Network Performance and Block Production
   type: Arazzo
   url: arazzo/solana-network-performance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-validator-rewards-workflow.yml
-  title: ''
+  title: Solana Audit Validator Vote Accounts and Inflation Rewards
   type: Arazzo
   url: arazzo/solana-validator-rewards-workflow.yml
 - group: design
   href: https://artifacts.apis.io/solana/arazzo/solana-network-supply-economics-workflow.yml
-  title: ''
+  title: Solana Snapshot Network Supply and Staking Economics
   type: Arazzo
   url: arazzo/solana-network-supply-economics-workflow.yml
+- group: commercial
+  href: https://artifacts.apis.io/solana/terms/solana-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/solana-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/solana/privacy/solana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/solana-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/solana/eligibility/solana-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/solana-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/solana/ai-preferences/solana-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/solana-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/solana/data-license/solana-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/solana-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/solana-foundation/solana-dev-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/solana-foundation/eth-to-sol-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/solana-foundation/pay
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/solana-foundation/solana-mcp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/solana-foundation/pay-kit
 created: '2026-06-13'
 description: Solana is a high-performance blockchain platform designed for fast, secure, and scalable decentralized applications and marketplaces. It exposes a JSON-RPC 2.0 API over HTTP and WebSocket for querying accounts, transactions, programs, token balances, blocks, and cluster state, as well as submitting and simulating transactions. Three public clusters are available — Mainnet, Devnet, and Testnet — with dedicated API nodes for each environment.
 examples:
@@ -551,18 +740,18 @@ modified: '2026-06-20'
 name: Solana
 nav: Providers
 network: true
-overview: 'Solana publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Blocks API, Cluster API, and 9 more. Tagged areas include Solana, Blockchain, Cryptocurrency, Web3, and DeFi.
+overview: 'Solana publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Accounts API, Blocks API, Cluster API, and 9 more. Tagged areas include Solana, Blockchain, Cryptocurrency, Web3, and DeFi.
 
 
   The Solana catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Solana''s developer surface includes developer portal, documentation, getting-started guide, authentication, changelog, engineering blog, sandbox, and 61 more developer resources.'
+  Solana''s developer surface includes developer portal, documentation, getting-started guide, authentication, changelog, engineering blog, sandbox, and 71 more developer resources.'
 plans:
 - name: Solana Plans
   plan_count: 3
   slug: solana-plans
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Solana Rpc Rate Limits
@@ -581,26 +770,48 @@ rules:
   slug: solana-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 64.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: base
+      contribution: 2.95
+      facet: open_source
+      score: 89.6
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.09
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 28.0
-    contract_quality: 58.0
-    developer_ergonomics: 84.5
+    contract_quality: 63.1
+    developer_ergonomics: 91.2
     discoverability: 73.2
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   open_source:
     applies: true
-    score: 85.0
-  previous_composite: 59.9
+    score: 89.6
+  previous_composite: 64.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -615,9 +826,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -631,7 +842,7 @@ security:
 - kind: domain-security
   name: Solana Domain Security
   slug: solana-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: solana
 tags:
 - Solana

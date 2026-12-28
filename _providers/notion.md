@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-11-06'
+  score: 65.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -50,38 +62,192 @@ agentic_access:
   operation_count: 19
   slug: notion-agentic-access
   summary_line: 19 operations · 8 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://api.notion.com/v1
+- baseURL: https://api.notion.com
   baseurl_source: spec
   description: Blocks are the fundamental units of content in Notion. Every page is composed of blocks, which can be paragraphs, headings, images, tables, lists, and many other types. Blocks can have children, formi
   name: Notion Blocks API
+  phrasing_intents:
+  - id: retrieveBlock
+    intent: Get a block of content
+    question: How do I read the text of a single block in a page?
+  - id: updateBlock
+    intent: Update a block's content
+    question: How do I edit the text inside a paragraph block?
+  - id: deleteBlock
+    intent: Archive a block
+    question: How do I trash a block in Notion programmatically?
+  - id: retrieveBlockChildren
+    intent: List the children of a block
+    question: How do I read the content of a page by its ID?
+  - id: appendBlockChildren
+    intent: Add blocks to a page or container
+    question: How do I add new text or headings to a page?
+  phrasing_ops: 5
   slug: notion-blocks-api
-- baseURL: https://api.notion.com/v1
+- baseURL: https://api.notion.com
   baseurl_source: spec
   description: Comments allow integrations to read and create comments on pages and blocks within Notion. Comments support rich text content and are associated with discussion threads.
   name: Notion Comments API
+  phrasing_intents:
+  - id: listComments
+    intent: List unresolved comments on a block
+    question: What unresolved comments are left on a page?
+  - id: createComment
+    intent: Comment on a page or discussion thread
+    question: How do I reply to a discussion thread on a page?
+  phrasing_ops: 2
   slug: notion-comments-api
-- baseURL: https://api.notion.com/v1
+- baseURL: https://api.notion.com
   baseurl_source: spec
   description: Databases are collections of Notion pages organized with a shared schema of properties. Each database defines columns (properties) that all its pages share. Databases support filtering, sorting, and q
   name: Notion Databases API
+  phrasing_intents:
+  - id: createDatabase
+    intent: Create a database
+    question: How do I create a new database in a workspace?
+  - id: retrieveDatabase
+    intent: Get a database's schema and metadata
+    question: What properties and metadata does a database have?
+  - id: updateDatabase
+    intent: Update a database's title, properties or icon
+    question: How do I rename a database or change its icon?
+  - id: queryDatabase
+    intent: Query a database
+    question: How do I filter and sort the pages in a database?
+  phrasing_ops: 4
   slug: notion-databases-api
-- baseURL: https://api.notion.com/v1
+- baseURL: https://api.notion.com
   baseurl_source: spec
   description: Pages represent documents in Notion workspaces. They can exist as standalone pages or as entries within a database. Pages contain properties (metadata) and content composed of blocks. Use these endpoi
   name: Notion Pages API
+  phrasing_intents:
+  - id: createPage
+    intent: Create a page under a parent
+    question: How do I create a new page inside a database or folder?
+  - id: retrievePage
+    intent: Get a page's properties
+    question: How do I read the properties of a page without its content?
+  - id: updatePage
+    intent: Update a page's properties or archive it
+    question: How do I change the properties of an existing page?
+  - id: retrievePageProperty
+    intent: Get one property item from a page
+    question: How do I read a single item from a paginated page property?
+  phrasing_ops: 4
   slug: notion-pages-api
-- baseURL: https://api.notion.com/v1
+- baseURL: https://api.notion.com
   baseurl_source: spec
   description: Search allows querying across all pages and databases that the integration has access to. Results can be filtered by object type and sorted by relevance or last edited time.
   name: Notion Search API
+  phrasing_intents:
+  - id: search
+    intent: Search pages and databases by title
+    question: How do I find a page by its title?
+  phrasing_ops: 1
   slug: notion-search-api
-- baseURL: https://api.notion.com/v1
+- baseURL: https://api.notion.com
   baseurl_source: spec
   description: 'Users represent people or bots in a Notion workspace. Person users are human members of the workspace, while bot users represent API integrations. Use these endpoints to list users, retrieve specific '
   name: Notion Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List workspace users
+    question: Who are the people and bots in my Notion workspace?
+  - id: retrieveUser
+    intent: Get a user's details
+    question: How do I look up one person or bot's name and avatar?
+  - id: retrieveBotUser
+    intent: Get the bot user behind my API token
+    question: Which bot user owns the API token I'm using?
+  phrasing_ops: 3
   slug: notion-users-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Skill and plugin directory endpoints
+  name: Notion Agent Skills API
+  slug: notion-agent-skills-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Agent endpoints
+  name: Notion Agents API
+  slug: notion-agents-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Async task endpoints
+  name: Notion Async tasks API
+  slug: notion-async-tasks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The Comment webhooks API from Notion, for comment webhooks.
+  name: Notion Comment webhooks API
+  slug: notion-comment-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Custom block definition endpoints
+  name: Notion Custom block definitions API
+  slug: notion-custom-block-definitions-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Custom emoji endpoints
+  name: Notion Custom emojis API
+  slug: notion-custom-emojis-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The Data source webhooks API from Notion, for data source webhooks.
+  name: Notion Data source webhooks API
+  slug: notion-data-source-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Data source endpoints
+  name: Notion Data sources API
+  slug: notion-data-sources-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The Database webhooks API from Notion, for database webhooks.
+  name: Notion Database webhooks API
+  slug: notion-database-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The File upload webhooks API from Notion, for file upload webhooks.
+  name: Notion File upload webhooks API
+  slug: notion-file-upload-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: File upload endpoints
+  name: Notion File uploads API
+  slug: notion-file-uploads-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Meeting notes endpoints
+  name: Notion Meeting notes API
+  slug: notion-meeting-notes-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: OAuth endpoints (basic authentication)
+  name: Notion OAuth API
+  slug: notion-oauth-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The Page webhooks API from Notion, for page webhooks.
+  name: Notion Page webhooks API
+  slug: notion-page-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: Session endpoints
+  name: Notion Sessions API
+  slug: notion-sessions-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: The View webhooks API from Notion, for view webhooks.
+  name: Notion View webhooks API
+  slug: notion-view-webhooks-api
+- baseURL: https://api.notion.com
+  baseurl_source: declared
+  description: View endpoints
+  name: Notion Views API
+  slug: notion-views-api
 arazzos:
 - description: List a page's blocks, update the first block's text, then optionally archive it based on a flag.
   name: Notion Edit and Optionally Delete a Page Block
@@ -116,11 +282,14 @@ arazzos:
 - description: Identify the integration bot, list workspace users, then retrieve the first user in detail.
   name: Notion Resolve a Workspace User Directory
   slug: notion-user-directory-resolve-workflow
-artifact_total: 70
+artifact_total: 121
 asyncapis:
 - description: AsyncAPI 2.6 description of the Notion webhooks surface. Notion delivers workspace events (page, database, data source, and comment changes) to a subscriber-hosted HTTPS endpoint via signed POST reque
   name: Notion Webhooks
   slug: notion-webhooks-asyncapi
+- description: ''
+  name: Notion Webhooks
+  slug: notion-webhooks
 collections:
 - collection_type: postman
   name: Notion API
@@ -147,6 +316,100 @@ collections:
   name: Notion API
   slug: open-notion
 common:
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makenotion/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makenotion/claude-code-notion-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makenotion/cursor-notion-plugin
+- group: operate
+  href: https://artifacts.apis.io/notion/rate-limits/notion-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/notion-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/notion/rules/notion-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/notion-rules.yml
+- group: design
+  href: https://artifacts.apis.io/notion/rules/notion-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/notion-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/notion/rules/notion-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/notion-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/notion/vocabulary/notion-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/notion-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/notion/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/notion/asyncapi/notion-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/notion-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/notion/asyncapi/notion-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/notion-webhooks-asyncapi.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.notion.com/
+- group: operate
+  href: https://artifacts.apis.io/notion/lifecycle/notion-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/notion-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/notion/errors/notion-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/notion-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/notion/a2a/notion-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/notion-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/notion/hosts/notion-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/notion-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/notion/integrations/notion-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/notion-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/notion/vendors/notion-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/notion-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.notion.com/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.notion.com/llms.txt
 - group: commercial
   href: https://artifacts.apis.io/notion/plans/notion-plans-pricing.yml
   title: ''
@@ -170,7 +433,7 @@ common:
   type: Releases
   url: https://github.com/makenotion/notion-sdk-js/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/makenotion/notion-sdk-js/blob/main/LICENSE
 - group: build
@@ -269,375 +532,385 @@ common:
   url: authentication/notion-authentication.yml
 - group: design
   href: https://artifacts.apis.io/notion/arazzo/notion-block-edit-cleanup-workflow.yml
-  title: ''
+  title: Notion Edit and Optionally Delete a Page Block
   type: Arazzo
   url: arazzo/notion-block-edit-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/notion/arazzo/notion-comment-thread-reply-workflow.yml
-  title: ''
+  title: Notion Reply to an Existing Comment Thread
   type: Arazzo
   url: arazzo/notion-comment-thread-reply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/notion/arazzo/notion-create-database-page-content-workflow.yml
-  title: ''
+  title: Notion Create a Database, Seed a Page, and Add Content
   type: Arazzo
   url: arazzo/notion-create-database-page-content-workflow.yml
 - group: design
   href: https://artifacts.apis.io/notion/arazzo/notion-create-page-read-children-workflow.yml
-  title: ''
+  title: Notion Create a Page and Read Back Its Content
   type: Arazzo
   url: arazzo/notion-create-page-read-children-workflow.yml
 - group: design
   href: https://artifacts.apis.io/notion/arazzo/notion-data-source-sync-workflow.yml
-  title: ''
+  title: Notion Sync a Row into a Database Data Source
   type: Arazzo
   url: arazzo/notion-data-source-sync-workflow.yml
 - group: design
   href: https://artifacts.apis.io/notion/arazzo/notion-database-record-export-workflow.yml
-  title: ''
+  title: Notion Export a Database Record with Its Content
   type: Arazzo
   url: arazzo/notion-database-record-export-workflow.yml
 - group: design
   href: https://artifacts.apis.io/notion/arazzo/notion-database-schema-evolution-workflow.yml
-  title: ''
+  title: Notion Evolve a Database Schema and Re-Query
   type: Arazzo
   url: arazzo/notion-database-schema-evolution-workflow.yml
 - group: design
   href: https://artifacts.apis.io/notion/arazzo/notion-page-property-audit-workflow.yml
-  title: ''
+  title: Notion Audit a Single Page Property
   type: Arazzo
   url: arazzo/notion-page-property-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/notion/arazzo/notion-query-update-page-properties-workflow.yml
-  title: ''
+  title: Notion Query a Database and Update a Matched Page
   type: Arazzo
   url: arazzo/notion-query-update-page-properties-workflow.yml
 - group: design
   href: https://artifacts.apis.io/notion/arazzo/notion-search-page-comment-workflow.yml
-  title: ''
+  title: Notion Search for a Page and Comment on It
   type: Arazzo
   url: arazzo/notion-search-page-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/notion/arazzo/notion-user-directory-resolve-workflow.yml
-  title: ''
+  title: Notion Resolve a Workspace User Directory
   type: Arazzo
   url: arazzo/notion-user-directory-resolve-workflow.yml
 - group: docs
-  title: ''
+  title: Notion API Overview
   type: Guide
   url: https://developers.notion.com/docs/getting-started
 - group: docs
-  title: ''
+  title: Introduction
   type: Documentation
   url: https://developers.notion.com/reference/intro
 - group: company
-  title: ''
+  title: Tools & Craft  Notion Blog
   type: Blog
   url: https://www.notion.com/blog
 - group: build
-  title: ''
+  title: Examples
   type: Examples
   url: https://developers.notion.com/page/examples
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://developers.notion.com/page/changelog
 - group: design
-  title: ''
+  title: Versioning
   type: Versioning
   url: https://developers.notion.com/reference/versioning
 - group: design
-  title: ''
+  title: Status codes
   type: ErrorCodes
   url: https://developers.notion.com/reference/status-codes
 - group: operate
-  title: ''
+  title: Request limits
   type: RateLimits
   url: https://developers.notion.com/reference/request-limits
 - group: design
-  title: ''
+  title: Webhooks
   type: Webhooks
   url: https://developers.notion.com/reference/webhooks
 - group: other
-  title: ''
+  title: PostmanWorkspace
   type: ''
   url: https://www.postman.com/notionhq/notion-s-api-workspace/overview
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://developers.notion.com/reference/authentication
 - group: auth
-  title: ''
+  title: Authorization
   type: Authorization
   url: https://developers.notion.com/docs/authorization
 - group: operate
-  title: ''
+  title: Frequently Asked Questions
   type: FAQ
   url: https://developers.notion.com/page/frequently-asked-questions
 - group: docs
-  title: ''
+  title: Notion MCP
   type: Guide
   url: https://developers.notion.com/docs/mcp
 - group: start
-  title: ''
+  title: Build Your First Integration
   type: GettingStarted
   url: https://developers.notion.com/docs/create-a-notion-integration
 - group: docs
-  title: ''
+  title: Publishing to Integration Gallery
   type: Guide
   url: https://developers.notion.com/docs/publishing-integrations-to-notions-integration-gallery
 - group: docs
-  title: ''
+  title: Integration Capabilities
   type: Documentation
   url: https://developers.notion.com/reference/capabilities
 - group: operate
-  title: ''
+  title: Changes by Version
   type: ChangeLog
   url: https://developers.notion.com/reference/changes-by-version
 - group: docs
-  title: ''
+  title: OpenAPI Specification
   type: OpenAPI
   url: https://developers.notion.com/openapi.json
 - group: commercial
-  title: ''
+  title: Developer Terms
   type: TermsOfService
   url: https://www.notion.so/Developer-Terms-ba4131408d0844e08330da2cbb225c20
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.notion.so/terms
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://www.notion.com/security
 - group: auth
-  title: ''
+  title: Security and Privacy Practices
   type: Security
   url: https://www.notion.com/help/security-and-privacy
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://privacycenter.notion.so/policies
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.notion.com/pricing
 - group: operate
-  title: ''
+  title: Status
   type: StatusPage
   url: https://status.notion.so/
 - group: build
-  title: ''
+  title: Integrations Gallery
   type: IntegrationGallery
   url: https://www.notion.com/integrations
 - group: start
-  title: ''
+  title: My Integrations
   type: Portal
   url: https://www.notion.so/my-integrations
 - group: build
-  title: ''
+  title: Notion JavaScript SDK
   type: SDKs
   url: https://github.com/makenotion/notion-sdk-js
 - group: build
-  title: ''
+  title: Notion JavaScript SDK (npm)
   type: SDKs
   url: https://www.npmjs.com/package/@notionhq/client
 - group: build
-  title: ''
+  title: Notion MCP Server
   type: GitHubRepo
   url: https://github.com/makenotion/notion-mcp-server
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrg
   url: https://github.com/makenotion
 - group: company
-  title: ''
+  title: Technology Partner Program
   type: Partners
   url: https://www.notion.com/lp/technology-partner-program
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://www.notion.com/help
 - group: operate
-  title: ''
+  title: Community
   type: Community
   url: https://www.notion.com/community
 - group: other
-  title: ''
+  title: '@NotionAPI'
   type: X
   url: https://x.com/NotionAPI
 - group: other
-  title: ''
+  title: '@NotionHQ'
   type: X
   url: https://x.com/NotionHQ
 - group: operate
-  title: ''
+  title: Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/notion-api
 - group: docs
-  title: ''
+  title: Working with Databases
   type: Guide
   url: https://developers.notion.com/docs/working-with-databases
 - group: docs
-  title: ''
+  title: Working with Page Content
   type: Guide
   url: https://developers.notion.com/docs/working-with-page-content
 - group: docs
-  title: ''
+  title: Working with Comments
   type: Guide
   url: https://developers.notion.com/docs/working-with-comments
 - group: docs
-  title: ''
+  title: Working with Files and Media
   type: Guide
   url: https://developers.notion.com/docs/working-with-files-and-media
 - group: docs
-  title: ''
+  title: Search Optimizations and Limitations
   type: Documentation
   url: https://developers.notion.com/reference/search-optimizations-and-limitations
 - group: docs
-  title: ''
+  title: Link Previews
   type: Guide
   url: https://developers.notion.com/guides/link-previews/link-previews
 - group: docs
-  title: ''
+  title: SCIM Provisioning
   type: Documentation
   url: https://www.notion.com/help/provision-users-and-groups-with-scim
 - group: docs
-  title: ''
+  title: Upgrade Guide for Version 2025-09-03
   type: Guide
   url: https://developers.notion.com/docs/upgrade-guide-2025-09-03
 - group: docs
-  title: ''
+  title: Database Object Reference
   type: Documentation
   url: https://developers.notion.com/reference/database
 - group: docs
-  title: ''
+  title: Data Source Object Reference
   type: Documentation
   url: https://developers.notion.com/reference/data-source
 - group: docs
-  title: ''
+  title: Page Object Reference
   type: Documentation
   url: https://developers.notion.com/reference/page
 - group: docs
-  title: ''
+  title: Block Object Reference
   type: Documentation
   url: https://developers.notion.com/reference/block
 - group: docs
-  title: ''
+  title: User Object Reference
   type: Documentation
   url: https://developers.notion.com/reference/user
 - group: docs
-  title: ''
+  title: Comment Object Reference
   type: Documentation
   url: https://developers.notion.com/reference/comment-object
 - group: docs
-  title: ''
+  title: Rich Text Object Reference
   type: Documentation
   url: https://developers.notion.com/reference/rich-text
 - group: docs
-  title: ''
+  title: File Object Reference
   type: Documentation
   url: https://developers.notion.com/reference/file-object
 - group: docs
-  title: ''
+  title: File Upload Object Reference
   type: Documentation
   url: https://developers.notion.com/reference/file-upload
 - group: docs
-  title: ''
+  title: Emoji Object Reference
   type: Documentation
   url: https://developers.notion.com/reference/emoji-object
 - group: docs
-  title: ''
+  title: Parent Object Reference
   type: Documentation
   url: https://developers.notion.com/reference/parent-object
 - group: docs
-  title: ''
+  title: Page Properties Reference
   type: Documentation
   url: https://developers.notion.com/reference/page-property-values
 - group: docs
-  title: ''
+  title: Page Property Items Reference
   type: Documentation
   url: https://developers.notion.com/reference/property-item-object
 - group: docs
-  title: ''
+  title: Data Source Properties Reference
   type: Documentation
   url: https://developers.notion.com/reference/property-object
 - group: docs
-  title: ''
+  title: Update Database Properties Reference
   type: Documentation
   url: https://developers.notion.com/reference/update-property-schema-object
 - group: docs
-  title: ''
+  title: Update Data Source Properties Reference
   type: Documentation
   url: https://developers.notion.com/reference/update-data-source-properties
 - group: docs
-  title: ''
+  title: Filter Database Entries Reference
   type: Documentation
   url: https://developers.notion.com/reference/post-database-query-filter
 - group: docs
-  title: ''
+  title: Sort Database Entries Reference
   type: Documentation
   url: https://developers.notion.com/reference/post-database-query-sort
 - group: docs
-  title: ''
+  title: Filter Data Source Entries Reference
   type: Documentation
   url: https://developers.notion.com/reference/filter-data-source-entries
 - group: docs
-  title: ''
+  title: Sort Data Source Entries Reference
   type: Documentation
   url: https://developers.notion.com/reference/sort-data-source-entries
 - group: docs
-  title: ''
+  title: Comment Attachment Reference
   type: Documentation
   url: https://developers.notion.com/reference/comment-attachment
 - group: docs
-  title: ''
+  title: Comment Display Name Reference
   type: Documentation
   url: https://developers.notion.com/reference/comment-display-name
 - group: docs
-  title: ''
+  title: Unfurl Attribute (Link Previews) Reference
   type: Documentation
   url: https://developers.notion.com/reference/unfurl-attribute-object
 - group: docs
-  title: ''
+  title: Create a Token
   type: Documentation
   url: https://developers.notion.com/reference/create-a-token
 - group: docs
-  title: ''
+  title: Introspect a Token
   type: Documentation
   url: https://developers.notion.com/reference/introspect-token
 - group: docs
-  title: ''
+  title: Refresh a Token
   type: Documentation
   url: https://developers.notion.com/reference/refresh-a-token
 - group: docs
-  title: ''
+  title: Revoke a Token
   type: Documentation
   url: https://developers.notion.com/reference/revoke-token
 - group: design
-  title: ''
+  title: Webhooks Event Types and Delivery
   type: Webhooks
   url: https://developers.notion.com/reference/webhooks-events-delivery
 - group: docs
-  title: ''
+  title: LLMs Documentation Index
   type: Documentation
   url: https://developers.notion.com/llms.txt
 - group: operate
-  title: ''
+  title: Product Releases
   type: ChangeLog
   url: https://www.notion.com/releases
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/notionhq
 - group: other
-  title: ''
+  title: Reddit
   type: Reddit
   url: https://www.reddit.com/r/Notion/
 - group: build
-  title: ''
+  title: Notion Python SDK (Community)
   type: SDKs
   url: https://github.com/ramnes/notion-sdk-py
+- group: other
+  href: https://artifacts.apis.io/notion/privacy/notion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/notion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/notion/compliance/notion-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/notion-compliance.yml
 created: '2025-01-08'
 description: Notion is an all-in-one workspace that combines notes, tasks, wikis, and databases. The Notion API allows developers to integrate Notion with other tools and build custom applications on top of Notion's platform.
 features:
@@ -673,12 +946,30 @@ json_schemas:
 - name: Comment
   property_count: 8
   slug: notion-comment
+- name: createViewRequest
+  property_count: 12
+  slug: notion-create-view-request
+- name: customBlockDefinitionObjectResponse
+  property_count: 9
+  slug: notion-custom-block-definition-object-response
+- name: customEmojiResponse
+  property_count: 3
+  slug: notion-custom-emoji-response
+- name: dataSourceObjectResponse
+  property_count: 19
+  slug: notion-data-source-object-response
+- name: dataSourceViewObjectResponse
+  property_count: 16
+  slug: notion-data-source-view-object-response
 - name: Notion Database
   property_count: 18
   slug: notion-database
 - name: Emoji
   property_count: 2
   slug: notion-emoji
+- name: emptyObject
+  property_count: 0
+  slug: notion-empty-object
 - name: Error
   property_count: 5
   slug: notion-error
@@ -688,6 +979,24 @@ json_schemas:
 - name: File
   property_count: 5
   slug: notion-file
+- name: fileUploadObjectResponse
+  property_count: 15
+  slug: notion-file-upload-object-response
+- name: idRequest
+  property_count: 0
+  slug: notion-id-request
+- name: idResponse
+  property_count: 0
+  slug: notion-id-response
+- name: meetingNotesPropertyFilter
+  property_count: 2
+  slug: notion-meeting-notes-property-filter
+- name: pageIconResponse
+  property_count: 0
+  slug: notion-page-icon-response
+- name: Page Or Data Source
+  property_count: 7
+  slug: notion-page-or-data-source-list-response
 - name: Notion Page
   property_count: 15
   slug: notion-page
@@ -697,18 +1006,66 @@ json_schemas:
 - name: Parent
   property_count: 5
   slug: notion-parent
+- name: partialDataSourceObjectResponse
+  property_count: 3
+  slug: notion-partial-data-source-object-response
+- name: partialDataSourceViewObjectResponse
+  property_count: 4
+  slug: notion-partial-data-source-view-object-response
+- name: partialUserObjectResponse
+  property_count: 2
+  slug: notion-partial-user-object-response
 - name: PartialUser
   property_count: 2
   slug: notion-partialuser
+- name: propertyConfigurationRequest
+  property_count: 1
+  slug: notion-property-configuration-request
 - name: PropertySchema
   property_count: 3
   slug: notion-propertyschema
+- name: publicApiAsyncTaskStatusResultJsonValue
+  property_count: 0
+  slug: notion-public-api-async-task-status-result-json-value
+- name: requestStatusResponse
+  property_count: 2
+  slug: notion-request-status-response
+- name: richTextItemResponse
+  property_count: 3
+  slug: notion-rich-text-item-response
 - name: RichText
   property_count: 7
   slug: notion-richtext
+- name: sessionAgentIdFilter
+  property_count: 2
+  slug: notion-session-agent-id-filter
+- name: sessionIdFilter
+  property_count: 2
+  slug: notion-session-id-filter
+- name: sessionNestedFilter
+  property_count: 0
+  slug: notion-session-nested-filter
+- name: sessionStatusFilter
+  property_count: 2
+  slug: notion-session-status-filter
+- name: sessionTimestampFilter
+  property_count: 2
+  slug: notion-session-timestamp-filter
+- name: updateViewRequest
+  property_count: 5
+  slug: notion-update-view-request
 - name: User
   property_count: 7
   slug: notion-user
+- name: viewFilterRequest
+  property_count: 0
+  slug: notion-view-filter-request
+- name: viewQueryResponse
+  property_count: 9
+  slug: notion-view-query-response
+- name: viewSortRequest
+  property_count: 0
+  slug: notion-view-sort-request
 json_structures:
 - name: Notion Structure
   property_count: 0
@@ -727,13 +1084,13 @@ modified: '2026-06-20'
 name: Notion
 nav: Providers
 network: true
-overview: 'Notion publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blocks API, Comments API, Databases API, and 3 more. Tagged areas include Collaboration, Database, Ideas, Notes, and Productivity.
+overview: 'Notion publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Blocks API, Comments API, Databases API, and 20 more. Tagged areas include Collaboration, Database, Ideas, Notes, and Productivity.
 
 
-  The Notion catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Notion catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Notion''s developer surface includes changelog, CLI, authentication, documentation, engineering blog, code examples, FAQ, and 108 more developer resources.'
+  Notion''s developer surface includes API reference, changelog, CLI, authentication, documentation, engineering blog, code examples, and 130 more developer resources.'
 plans:
 - name: Notion Plans Pricing
   plan_count: 6
@@ -741,7 +1098,7 @@ plans:
 - name: Notion Price Estimates
   plan_count: 0
   slug: notion-price-estimates
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: Notion Rate Limits
@@ -770,24 +1127,58 @@ rules:
     info: 1
     warn: 5
   slug: notion-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 92
+  extends:
+  - spectral:oas
+  name: Notion API Rules
+  rule_count: 51
+  severity_counts:
+    error: 44
+    hint: 0
+    info: 1
+    warn: 6
+  slug: notion-rules
 score:
   band: exemplar
-  composite: 67.2
+  composite: 78.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 15.1
+      score: 37.8
+      weight: 0.15
+    - against: base
+      contribution: -1.16
+      facet: open_source
+      score: 61.7
+      weight: 0.1
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 73.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.76
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 71.5
+    artifact_dirs: 52
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.5
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 78.9
-    contract_governance: 18.2
-    contract_quality: 74.7
-    developer_ergonomics: 75.0
+    access_clarity: 89.4
+    contract_governance: 45.5
+    contract_quality: 72.4
+    developer_ergonomics: 84.3
     discoverability: 66.7
-    operational_transparency: 63.2
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -795,29 +1186,34 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   open_source:
     applies: true
-    score: 50.0
-  previous_composite: 67.2
+    score: 61.7
+  previous_composite: 78.9
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 23
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 38.9
 screenshot: https://apis.io/screenshots/notion/notion-2026-06-20T190428.png
 security:
 - kind: authentication
@@ -835,7 +1231,21 @@ security:
 - kind: trust-center
   name: Notion Trust Center
   slug: notion-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, GDPR
+  summary_line: SOC 2, ISO 27001
+skill_count: 4
+skills:
+- name: notion-comments-create-and-list
+  slug: notion-comments-create-and-list
+  url: https://artifacts.apis.io/notion/skills/notion-comments-create-and-list.md
+- name: notion-create-retrieve-update-page
+  slug: notion-create-retrieve-update-page
+  url: https://artifacts.apis.io/notion/skills/notion-create-retrieve-update-page.md
+- name: notion-create-view-and-query
+  slug: notion-create-view-and-query
+  url: https://artifacts.apis.io/notion/skills/notion-create-view-and-query.md
+- name: notion-databases-create-and-query
+  slug: notion-databases-create-and-query
+  url: https://artifacts.apis.io/notion/skills/notion-databases-create-and-query.md
 slug: notion
 tags:
 - Collaboration

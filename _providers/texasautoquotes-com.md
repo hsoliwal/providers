@@ -17,34 +17,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
-  name: Texasautoquotes Com Agentic Access
+  name: texasautoquotes-com Agentic Access
   operation_count: 15
   slug: texasautoquotes-com-agentic-access
   summary_line: 15 operations · 6 acting · 1 human-in-the-loop
@@ -57,6 +69,7 @@ apis:
   slug: texasautoquotes-com-agency-api
 - baseURL: https://texasautoquotes.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Benchmark API from texasautoquotes-com — 1 operation(s) for benchmark.
   name: texasautoquotes-com Benchmark API
   slug: texasautoquotes-com-benchmark-api
@@ -92,6 +105,7 @@ apis:
   slug: texasautoquotes-com-join-api
 - baseURL: https://texasautoquotes.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Prices API from texasautoquotes-com — 1 operation(s) for prices.
   name: texasautoquotes-com Prices API
   slug: texasautoquotes-com-prices-api
@@ -107,6 +121,7 @@ apis:
   slug: texasautoquotes-com-quotes-api
 - baseURL: https://texasautoquotes.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Terms API from texasautoquotes-com — 1 operation(s) for terms.
   name: texasautoquotes-com Terms API
   slug: texasautoquotes-com-terms-api
@@ -120,8 +135,13 @@ apis:
   description: The Top Up API from texasautoquotes-com — 1 operation(s) for top up.
   name: texasautoquotes-com Top Up API
   slug: texasautoquotes-com-top-up-api
-artifact_total: 23
+artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/texasautoquotes-com/capabilities/texasautoquotes-com-capability-edges.yml
+  title: texasautoquotes-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/texasautoquotes-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/texasautoquotes-com/agentic-access/texasautoquotes-com-agentic-access.yml
   title: ''
@@ -211,6 +231,25 @@ common:
   title: ''
   type: TermsOfService
   url: https://texasautoquotes.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/texasautoquotes-com/terms/texasautoquotes-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/texasautoquotes-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/texasautoquotes-com/privacy/texasautoquotes-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/texasautoquotes-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/texasautoquotes-com/ai-preferences/texasautoquotes-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/texasautoquotes-com-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://texasautoquotes.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: Texas Auto Quotes provides auto insurance quote services for Texas residents through a network of licensed agents. Users can obtain price estimates without providing a phone number, and no sale is made without the user's explicit consent. The platform aggregates rates from multiple insurers, offering transparent comparisons and allowing customers to choose the best coverage. It operates as a quote service, not an insurer, and emphasizes privacy and data protection.
 image: https://texasautoquotes.com/brand/chattyai-c-96.png
@@ -223,14 +262,14 @@ modified: '2026-10-30'
 name: texasautoquotes-com
 nav: Providers
 network: true
-overview: 'texasautoquotes-com publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agency API, Benchmark API, Consent Record API, and 11 more. Tagged areas include Company, Insurance, Auto, Texas, and Quotes.
+overview: 'texasautoquotes-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agency API, Benchmark API, Consent Record API, and 11 more. Tagged areas include Company, Insurance, Auto, Texas, and Quotes.
 
 
   The texasautoquotes-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  texasautoquotes-com''s developer surface includes API reference, pricing, signup flow, and 16 more developer resources.'
-random_paper: 11
+  texasautoquotes-com''s developer surface includes API reference, pricing, signup flow, and 21 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -244,28 +283,40 @@ rules:
     info: 1
     warn: 1
   slug: texasautoquotes-com-rules
-scopes:
-- name: Texasautoquotes Com Scopes
-  scope_count: 0
-  slug: texasautoquotes-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.4
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 16.6
+      score: 12.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.0
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 40.7
-    developer_ergonomics: 10.0
-    discoverability: 75.0
+    contract_quality: 46.3
+    developer_ergonomics: 13.3
+    discoverability: 85.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -273,7 +324,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.1
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,31 +340,34 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/texasautoquotes-com/texasautoquotes-com-2026-11-03T144508.png
 security:
 - kind: authentication
-  name: Texasautoquotes Com Authentication
+  name: texasautoquotes-com Authentication
   slug: texasautoquotes-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Texasautoquotes Com Domain Security
+  name: texasautoquotes-com Domain Security
   slug: texasautoquotes-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: agency-registration
   slug: texasautoquotes-com-agency-registration
+  url: https://artifacts.apis.io/texasautoquotes-com/skills/texasautoquotes-com-agency-registration.md
 - name: auto-quote-comparison
   slug: texasautoquotes-com-auto-quote-comparison
+  url: https://artifacts.apis.io/texasautoquotes-com/skills/texasautoquotes-com-auto-quote-comparison.md
 - name: licensed-agent-connect
   slug: texasautoquotes-com-licensed-agent-connect
+  url: https://artifacts.apis.io/texasautoquotes-com/skills/texasautoquotes-com-licensed-agent-connect.md
 slug: texasautoquotes-com
 tags:
 - Company

@@ -19,32 +19,45 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://studio.edgeimpulse.com/v1
@@ -250,6 +263,7 @@ apis:
   slug: edge-impulse-export-api
 - baseURL: https://studio.edgeimpulse.com/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Health API from Edge Impulse — 2 operation(s) for health.
   name: Edge Impulse Health API
   phrasing_intents:
@@ -369,6 +383,7 @@ apis:
   slug: edge-impulse-login-api
 - baseURL: https://studio.edgeimpulse.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Metrics API from Edge Impulse — 3 operation(s) for metrics.
   name: Edge Impulse Metrics API
   phrasing_intents:
@@ -661,6 +676,7 @@ apis:
   slug: edge-impulse-performancecalibration-api
 - baseURL: https://studio.edgeimpulse.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Projects API from Edge Impulse — 46 operation(s) for projects.
   name: Edge Impulse Projects API
   phrasing_intents:
@@ -866,6 +882,7 @@ apis:
   slug: edge-impulse-email-verification-api
 - baseURL: https://studio.edgeimpulse.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Feature Flags API from Edge Impulse — 1 operation(s) for feature flags.
   name: Edge Impulse Feature Flags API
   phrasing_intents:
@@ -1123,7 +1140,7 @@ common:
   url: authentication/edge-impulse-authentication.yml
 - group: other
   href: https://artifacts.apis.io/edge-impulse/capabilities/edge-impulse-capability-edges.yml
-  title: ''
+  title: Edge Impulse Business Capability Map
   type: CapabilityMap
   url: capabilities/edge-impulse-capability-edges.yml
 - group: auth
@@ -1141,59 +1158,59 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/edgeimpulse
 - group: company
-  title: ''
+  title: Edge Impulse - The Leading Edge AI Platform
   type: Website
   url: https://edgeimpulse.com/
 - group: docs
-  title: ''
+  title: Edge Impulse Documentation
   type: Documentation
   url: https://docs.edgeimpulse.com/docs
 - group: company
-  title: ''
+  title: Edge Impulse Blog
   type: Blog
   url: https://www.edgeimpulse.com/blog/
 - group: operate
-  title: ''
+  title: Edge Impulse FAQ
   type: FAQ
   url: https://edgeimpulse.com/faqs
 - group: company
-  title: ''
+  title: About Edge Impulse
   type: About
   url: https://edgeimpulse.com/about
 - group: other
-  title: ''
+  title: Events
   type: Events
   url: https://edgeimpulse.com/events
 - group: operate
-  title: ''
+  title: Edge Impulse Developer Community
   type: Forums
   url: https://forum.edgeimpulse.com/
 - group: other
-  title: ''
+  title: Case Studies
   type: CaseStudies
   url: https://edgeimpulse.com/case-studies
 - group: commercial
-  title: ''
+  title: Pricing
   type: Plans
   url: https://edgeimpulse.com/pricing
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://studio.edgeimpulse.com/login
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://studio.edgeimpulse.com/signup
 - group: auth
-  title: ''
+  title: SOC2 Security
   type: Security
   url: https://edgeimpulse.com/security
 - group: other
-  title: ''
+  title: Branding
   type: Branding
   url: https://edgeimpulse.com/branding
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/edgeimpulse
 - group: agent
@@ -1202,133 +1219,167 @@ common:
   url: https://docs.edgeimpulse.com/llms.txt
 - group: build
   href: https://artifacts.apis.io/edge-impulse/packages/edge-impulse-packages.yml
-  title: ''
+  title: Edge Impulse Client Libraries and CLIs
   type: Packages
   url: packages/edge-impulse-packages.yml
 - group: build
   href: https://artifacts.apis.io/edge-impulse/packages/edge-impulse-packages.yml
-  title: ''
+  title: Edge Impulse SDKs
   type: SDKs
   url: packages/edge-impulse-packages.yml
 - group: build
   href: https://artifacts.apis.io/edge-impulse/cli/edge-impulse-cli.yml
-  title: ''
+  title: Edge Impulse CLI
   type: CLI
   url: cli/edge-impulse-cli.yml
 - group: agent
   href: https://artifacts.apis.io/edge-impulse/mcp/edge-impulse-mcp.yml
-  title: ''
+  title: Edge Impulse MCP Servers
   type: MCPServer
   url: mcp/edge-impulse-mcp.yml
 - group: build
   href: https://artifacts.apis.io/edge-impulse/mcp/edge-impulse-tool-crosswalk.yml
-  title: ''
+  title: MCP Tool to OpenAPI Crosswalk
   type: ToolCrosswalk
   url: mcp/edge-impulse-tool-crosswalk.yml
 - group: other
   href: https://artifacts.apis.io/edge-impulse/a2a/edge-impulse-a2a.yml
-  title: ''
+  title: Edge Impulse A2A Agent Card
   type: AgentCard
   url: a2a/edge-impulse-a2a.yml
 - group: agent
   href: https://artifacts.apis.io/edge-impulse/skills/_index.yml
-  title: ''
+  title: Edge Impulse Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/edge-impulse/well-known/edge-impulse-well-known.yml
-  title: ''
+  title: Well-Known Document Probe
   type: WellKnown
   url: well-known/edge-impulse-well-known.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/conformance/edge-impulse-conformance.yml
-  title: ''
+  title: Standards Conformance
   type: Conformance
   url: conformance/edge-impulse-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/edge-impulse/conformance/edge-impulse-conformance.yml
-  title: ''
+  title: Compliance and Certifications
   type: Compliance
   url: conformance/edge-impulse-conformance.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/errors/edge-impulse-problem-types.yml
-  title: ''
+  title: Error Model
   type: ErrorCatalog
   url: errors/edge-impulse-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/lifecycle/edge-impulse-lifecycle.yml
-  title: ''
+  title: API Lifecycle, Versioning and Deprecation
   type: Lifecycle
   url: lifecycle/edge-impulse-lifecycle.yml
 - group: operate
-  title: ''
+  title: Edge Impulse Status
   type: StatusPage
   url: https://edgeimpulse.statuspage.io
 - group: auth
   href: https://artifacts.apis.io/edge-impulse/scopes/edge-impulse-scopes.yml
-  title: ''
+  title: OAuth Scopes
   type: OAuthScopes
   url: scopes/edge-impulse-scopes.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/conventions/edge-impulse-conventions.yml
-  title: ''
+  title: API Conventions and Runtime Semantics
   type: Conventions
   url: conventions/edge-impulse-conventions.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/data-model/edge-impulse-data-model.yml
-  title: ''
+  title: Entity Relationship Model
   type: DataModel
   url: data-model/edge-impulse-data-model.yml
 - group: docs
   href: https://artifacts.apis.io/edge-impulse/asyncapi/edge-impulse-remote-management-asyncapi.yml
-  title: ''
+  title: Remote Management AsyncAPI (derived)
   type: AsyncAPI
   url: asyncapi/edge-impulse-remote-management-asyncapi.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/asyncapi/edge-impulse-webhooks.yml
-  title: ''
+  title: Webhooks and Event Surfaces
   type: Webhooks
   url: asyncapi/edge-impulse-webhooks.yml
 - group: build
-  title: ''
+  title: Edge Impulse API Postman Collection
   type: Postman
   url: https://raw.githubusercontent.com/edgeimpulse/ei-agentic-claude/main/Edge%20Impulse%20API.postman_collection.json
 - group: start
-  title: ''
+  title: Edge Impulse Developer Documentation
   type: DeveloperPortal
   url: https://docs.edgeimpulse.com/
 - group: docs
-  title: ''
+  title: Edge Impulse Studio API Reference
   type: APIReference
   url: https://docs.edgeimpulse.com/apis/studio
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.edgeimpulse.com/knowledge/guides/getting-started-for-beginners
 - group: operate
-  title: ''
+  title: Edge Impulse Developer Forum
   type: Support
   url: https://forum.edgeimpulse.com/
 - group: start
-  title: ''
+  title: In-Documentation API Request Console
   type: Console
   url: https://docs.edgeimpulse.com/apis/studio#test-api-requests
 - group: commercial
-  title: ''
+  title: Edge Impulse Pricing
   type: Pricing
   url: https://www.edgeimpulse.com/pricing
 - group: start
-  title: ''
+  title: Sign Up for Edge Impulse
   type: SignUp
   url: https://studio.edgeimpulse.com/signup
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.edgeimpulse.com/legal/terms-of-service
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.edgeimpulse.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/edge-impulse/terms/edge-impulse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/edge-impulse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/edge-impulse/privacy/edge-impulse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/edge-impulse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/edge-impulse/compliance/edge-impulse-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/edge-impulse-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/edge-impulse/eligibility/edge-impulse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/edge-impulse-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/edge-impulse/ai-preferences/edge-impulse-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/edge-impulse-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/edge-impulse/data-license/edge-impulse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/edge-impulse-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/edgeimpulse/agent-skills
 created: '2024-11-07'
 description: 'Edge Impulse is the end-to-end edge AI MLOps platform for building datasets, training and optimizing machine learning models, and deploying them directly on device — from the smallest microcontrollers to gateways with the latest neural accelerators. The platform covers the whole workflow: sensor data collection and labeling, DSP feature engineering, model training with the EON Tuner and EON Compiler, hardware-aware profiling for latency, RAM and flash, and deployment as a C++ library, Arduino library, WebAssembly package, Docker container or prebuilt firmware. It is driven programmatically through three APIs — a 559-operation Studio API, an Ingestion API and a device Remote Management WebSocket — plus CLIs, Python/Node/Rust/Go SDKs and a first-party MCP server. Founded in 2019 by Zach Shelby and Jan Jongboom; acquired by Qualcomm Technologies in March 2025 and still operating under its own brand.'
 finops:
@@ -1349,13 +1400,13 @@ modified: '2026-09-16'
 name: Edge Impulse
 nav: Providers
 network: true
-overview: 'Edge Impulse publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Auth API, Canary API, and 35 more. Tagged areas include Artificial Intelligence, Machine Learning, Embedded Machine Learning, Edge AI, and MLOps.
+overview: 'Edge Impulse publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Admin API, Auth API, Canary API, and 35 more. Tagged areas include Artificial Intelligence, Machine Learning, Embedded Machine Learning, Edge AI, and MLOps.
 
 
   The Edge Impulse catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Edge Impulse''s developer surface includes authentication, documentation, engineering blog, FAQ, signup flow, CLI, API reference, and 49 more developer resources.'
+  Edge Impulse''s developer surface includes authentication, documentation, engineering blog, FAQ, signup flow, CLI, API reference, and 56 more developer resources.'
 plans:
 - name: Edge Impulse Plans Pricing
   plan_count: 2
@@ -1385,23 +1436,40 @@ scopes:
   summary_line: 3 scopes · authorizationCode/implicit/password/clientCredentials
 score:
   band: exemplar
-  composite: 71.5
+  composite: 71.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.38
+      facet: regulatory
+      mean: 15.1
+      score: 37.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 65.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.66
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 53.1
-    developer_ergonomics: 90.5
+    contract_quality: 56.8
+    developer_ergonomics: 86.0
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 71.1
+    operational_transparency: 35.7
+  previous_composite: 71.7
   provenance:
     conformance: first-party
     contracts:
@@ -1413,12 +1481,18 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1445,18 +1519,25 @@ skill_count: 7
 skills:
 - name: Edgeimpulse
   slug: edge-impulse-edgeimpulse
+  url: https://artifacts.apis.io/edge-impulse/skills/edge-impulse-edgeimpulse.md
 - name: ei-apply-flow-dryrun
   slug: edge-impulse-ei-apply-flow-dryrun
+  url: https://artifacts.apis.io/edge-impulse/skills/edge-impulse-ei-apply-flow-dryrun.md
 - name: ei-issue-triage
   slug: edge-impulse-ei-issue-triage
+  url: https://artifacts.apis.io/edge-impulse/skills/edge-impulse-ei-issue-triage.md
 - name: ei-regenerate-clients
   slug: edge-impulse-ei-regenerate-clients
+  url: https://artifacts.apis.io/edge-impulse/skills/edge-impulse-ei-regenerate-clients.md
 - name: ei-release-gate
   slug: edge-impulse-ei-release-gate
+  url: https://artifacts.apis.io/edge-impulse/skills/edge-impulse-ei-release-gate.md
 - name: ei-safe-ops
   slug: edge-impulse-ei-safe-ops
+  url: https://artifacts.apis.io/edge-impulse/skills/edge-impulse-ei-safe-ops.md
 - name: edge-impulse-train-and-deploy
   slug: edge-impulse-train-and-deploy
+  url: https://artifacts.apis.io/edge-impulse/skills/edge-impulse-train-and-deploy.md
 slug: edge-impulse
 tags:
 - Artificial Intelligence

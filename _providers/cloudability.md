@@ -1,9 +1,9 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: medium
+  label: Enterprise
   onboarding: unknown
-  pricing: unknown
+  pricing: enterprise
   public: false
   source:
   - authentication
@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
 - description: The Cloudability v3 API is the modern REST interface for the platform. It exposes resource-oriented endpoints for reporting, dimensions and metrics, business mappings, anomalies, rightsizing recommend
@@ -64,6 +76,29 @@ apis:
   slug: vendor-credentials
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/cloudability/hosts/cloudability-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cloudability-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cloudability/integrations/cloudability-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cloudability-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cloudability/vendors/cloudability-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cloudability-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.apptio.com/company/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.apptio.com/company/leadership/
 - group: auth
   href: https://artifacts.apis.io/cloudability/security/cloudability-domain-security.yml
   title: ''
@@ -95,6 +130,10 @@ common:
   title: ''
   type: Spectral
   url: rules/cloudability-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.apptio.com/company/partners/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -238,11 +277,6 @@ common:
   type: FinOps
   url: finops/cloudability-finops.yml
 - group: agent
-  href: https://artifacts.apis.io/cloudability/llms/cloudability-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/cloudability-llms.txt
-- group: agent
   href: https://artifacts.apis.io/cloudability/mcp/cloudability-mcp.yml
   title: ''
   type: X-MCPServerCandidate
@@ -279,12 +313,12 @@ overview: 'Cloudability is listed with 7 APIs on the [APIs.io](https://apis.io/)
   The Cloudability catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cloudability''s developer surface includes documentation, GitHub presence, training material, API reference, getting-started guide, support, engineering blog, and 34 more developer resources.'
+  Cloudability''s developer surface includes documentation, GitHub presence, training material, API reference, getting-started guide, support, engineering blog, and 39 more developer resources.'
 plans:
 - name: Cloudability Plans Pricing
   plan_count: 0
   slug: cloudability-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Cloudability Rate Limits
@@ -304,9 +338,20 @@ rules:
   slug: cloudability-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    base: 43.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.29
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
@@ -314,24 +359,30 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 6.7
-    developer_ergonomics: 69.0
-    discoverability: 71.4
-    operational_transparency: 57.9
-  previous_composite: 47.0
+    contract_quality: 7.9
+    developer_ergonomics: 67.4
+    discoverability: 85.7
+    operational_transparency: 54.8
+  previous_composite: 46.3
   provenance:
     conformance: first-party
     mcp: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: fedramp
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -350,7 +401,7 @@ security:
 - kind: vulnerability-disclosure
   name: Cloudability Vulnerability Disclosure
   slug: cloudability-vulnerability-disclosure
-  summary_line: Hackerone
+  summary_line: Hackerone · security.txt
 - kind: trust-center
   name: Cloudability Trust Center
   slug: cloudability-trust-center

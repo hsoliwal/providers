@@ -19,30 +19,43 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - baseURL: https://api.hiro.so
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Stacks api API as documented publicly: 28 operations. Contract generated from the documentation by API Evangelist (2026-10-24); not the provider''s own document.'
   name: Stacks api API
   slug: api-api
@@ -58,6 +71,11 @@ apis:
   slug: stacks.js-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/blockstack-org/capabilities/blockstack-org-capability-edges.yml
+  title: Stacks Business Capability Map
+  type: CapabilityMap
+  url: capabilities/blockstack-org-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/blockstack-org/rules/blockstack-org-rules.yml
   title: ''
@@ -206,8 +224,8 @@ overview: 'Stacks is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Stacks catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Stacks'' developer surface includes changelog, sandbox, authentication, engineering blog, getting-started guide, documentation, API reference, and 15 more developer resources.'
-random_paper: 14
+  Stacks'' developer surface includes changelog, sandbox, authentication, engineering blog, getting-started guide, documentation, API reference, and 16 more developer resources.'
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -222,30 +240,41 @@ rules:
     warn: 0
   slug: blockstack-org-rules
 score:
-  band: emerging
-  composite: 25.5
+  band: thin
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.44
+      facet: regulatory
+      mean: 15.1
+      score: 18.0
+      weight: 0.15
+    base: 30.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.82
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 19.7
-    contract_quality: 25.1
-    developer_ergonomics: 34.5
+    contract_quality: 27.9
+    developer_ergonomics: 48.8
     discoverability: 69.6
-    operational_transparency: 26.3
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.9
+  previous_composite: 30.8
   provenance:
     conformance: derived
     contracts:
@@ -259,23 +288,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/blockstack-org/blockstack-org-2026-11-03T122015.png
 security:
 - kind: authentication
-  name: Blockstack Org Authentication
+  name: Stacks Authentication
   slug: blockstack-org-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Blockstack Org Domain Security
+  name: Stacks Domain Security
   slug: blockstack-org-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: blockstack-org
 tags:
 - Bitcoin Staking

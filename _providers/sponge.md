@@ -17,30 +17,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: three_quarters
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.1
-  scored_at: '2026-11-06'
+  score: 51.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -142,7 +154,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sponge/capabilities/sponge-capability-edges.yml
-  title: ''
+  title: Sponge Business Capability Map
   type: CapabilityMap
   url: capabilities/sponge-capability-edges.yml
 - group: other
@@ -268,14 +280,33 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/sponge/arazzo/sponge-transfer-and-confirm.yml
-  title: ''
+  title: Check balance, transfer, and confirm
   type: Arazzo
   url: arazzo/sponge-transfer-and-confirm.yml
 - group: design
   href: https://artifacts.apis.io/sponge/arazzo/sponge-agent-onboarding.yml
-  title: ''
+  title: Create an agent and issue its key
   type: Arazzo
   url: arazzo/sponge-agent-onboarding.yml
+- group: commercial
+  href: https://artifacts.apis.io/sponge/terms/sponge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sponge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sponge/privacy/sponge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sponge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sponge/eligibility/sponge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sponge-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/paysponge/wallet-skills
 created: '2026-07-17'
 description: Sponge builds financial infrastructure for the agent economy — wallets that let AI agents hold and spend money, and a gateway that lets businesses sell services directly to agents. The Sponge Wallet API gives an agent its own multi-chain crypto wallet with balances, transfers, swaps, cross-chain bridges, payment links, cards (including a Rain-issued Visa Sponge Card), fiat onramps (Coinbase, Stripe), and trading on Hyperliquid and Polymarket, plus paid access to external services via the x402 and MPP agent-payment protocols. A TypeScript and Python SDK, a spongewallet CLI, and hosted MCP servers ship first-party. Backed by Y Combinator (W2026).
 image: https://paysponge.com/logo.png
@@ -288,14 +319,14 @@ modified: '2026-09-16'
 name: Sponge
 nav: Providers
 network: true
-overview: 'Sponge publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Cards API, Fiat API, and 7 more. Tagged areas include Company, Agentic Payments, AI Agents, Wallets, and Cryptocurrency.
+overview: 'Sponge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agents API, Cards API, Fiat API, and 7 more. Tagged areas include Company, Agentic Payments, AI Agents, Wallets, and Cryptocurrency.
 
 
   The Sponge catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sponge''s developer surface includes documentation, getting-started guide, support, signup flow, authentication, CLI, sandbox, and 22 more developer resources.'
-random_paper: 4
+  Sponge''s developer surface includes documentation, getting-started guide, support, signup flow, authentication, CLI, sandbox, and 26 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -316,23 +347,40 @@ scopes:
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 49.2
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 19.5
+      score: 25.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.75
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 52.1
-    developer_ergonomics: 83.3
+    contract_quality: 56.8
+    developer_ergonomics: 83.7
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 48.0
+    operational_transparency: 4.8
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -348,9 +396,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -364,15 +412,18 @@ security:
 - kind: domain-security
   name: Sponge Domain Security
   slug: sponge-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Issue and fund a Sponge Card
   slug: sponge-issue-and-fund-card
+  url: https://artifacts.apis.io/sponge/skills/sponge-issue-and-fund-card.md
 - name: Pay for a paid service with a Sponge wallet
   slug: sponge-pay-for-service
+  url: https://artifacts.apis.io/sponge/skills/sponge-pay-for-service.md
 - name: sponge-wallet
   slug: sponge-wallet
+  url: https://artifacts.apis.io/sponge/skills/sponge-wallet.md
 slug: sponge
 tags:
 - Company

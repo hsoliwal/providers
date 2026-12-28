@@ -13,33 +13,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: 'U-Haul provides do-it-yourself moving and storage services including truck and trailer rentals, self-storage, moving supplies, and U-Box portable storage containers. Partners access dealer management '
@@ -49,11 +61,63 @@ apis:
   baseurl_source: declared
   description: The WssApi API from AMERCO — 12 operation(s) for wssapi.
   name: AMERCO Wss API
+  phrasing_intents:
+  - id: getV3Test
+    intent: Test the API connection
+    question: Is there a way to test that my API key works?
+  - id: getV3Error
+    intent: Test an error response
+    question: Can I trigger an error response to test my error handling?
+  - id: getV3Locations
+    intent: List locations I have access to
+    question: Which storage locations can I access?
+  - id: getV3LocationByEntity
+    intent: Get information about a location
+    question: What details are available for a storage location?
+  - id: getV3LocationByEntityRentroll
+    intent: Get the rent roll for a location
+    question: What are the current rents and leases for a location?
+  - id: getV3LocationByEntityWaitinglist
+    intent: Get the waiting list for a location
+    question: Who is on the waiting list for a storage location?
+  - id: getV3LocationByEntityReviews
+    intent: List reviews for a location
+    question: What do customers say about a storage location?
+  - id: getV3LocationByEntityImages
+    intent: List images for a location
+    question: Can I see photos of a storage location?
+  phrasing_ops: 13
   slug: amerco-wssapi-api
 - baseURL: https://www.uhaul.com
   baseurl_source: declared
   description: The WssApiV4 API from AMERCO — 12 operation(s) for wssapiv4.
   name: AMERCO Wss API V4 API
+  phrasing_intents:
+  - id: getV4Test
+    intent: Test the API connection
+    question: Is the API up and responding?
+  - id: getV4Error
+    intent: Trigger a simulated error
+    question: Can I test error handling by simulating an error?
+  - id: getV4Locations
+    intent: List locations I have access to
+    question: Which storage locations can I access?
+  - id: getV4LocationByEntity
+    intent: Get information about a location
+    question: What details are available for a storage location?
+  - id: getV4LocationByEntityRentroll
+    intent: Get the rent roll for a location
+    question: What are the current rents and leases at a location?
+  - id: getV4LocationByEntityWaitinglist
+    intent: Get the waiting list for a location
+    question: Who is waiting for a unit at a location?
+  - id: getV4LocationByEntityReviews
+    intent: List reviews for a location
+    question: What do customers say about a storage location?
+  - id: getV4LocationByEntityImages
+    intent: List images of a location
+    question: Can I see photos of a storage location?
+  phrasing_ops: 13
   slug: amerco-wssapiv4-api
 artifact_total: 25
 common:
@@ -189,6 +253,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/u-haul
+- group: commercial
+  href: https://artifacts.apis.io/amerco/terms/amerco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amerco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amerco/privacy/amerco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amerco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amerco/eligibility/amerco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amerco-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amerco/ai-preferences/amerco-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amerco-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amerco/data-license/amerco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amerco-data-license.yml
 created: '2026-03-23'
 description: AMERCO, operating as U-Haul Holding Company, is America's largest do-it-yourself moving and storage company. The company provides truck and trailer rentals, self-storage facilities, moving supplies, and portable moving and storage containers through its U-Haul brand. AMERCO operates the Moving Help marketplace connecting consumers to moving service providers, the U-Haul Self-Storage Affiliate Network, and WebSelfStorage management software for independent storage facilities. It also operates AMERITAS Life Insurance and Oxford Life Insurance subsidiaries.
 features:
@@ -209,7 +298,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amerco Finops
+  name: AMERCO Finops
   primary_unit: ''
   service_category: ''
   slug: amerco-finops
@@ -225,15 +314,15 @@ modified: '2026-09-16'
 name: AMERCO
 nav: Providers
 network: true
-overview: 'AMERCO publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Wss API, Wss API V4 API, and 1 more. Tagged areas include Moving, Storage, Truck Rental, Logistics, and Consumer Services.
+overview: 'AMERCO publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Wss API, Wss API V4 API, and 1 more. Tagged areas include Moving, Storage, Truck Rental, Logistics, and Consumer Services.
 
 
   The AMERCO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AMERCO''s developer surface includes authentication, engineering blog, developer portal, documentation, API reference, support, signup flow, and 22 more developer resources.'
+  AMERCO''s developer surface includes authentication, engineering blog, developer portal, documentation, API reference, support, signup flow, and 27 more developer resources.'
 plans:
-- name: Amerco Plans Pricing
+- name: AMERCO Plans Pricing
   plan_count: 4
   slug: amerco-plans-pricing
 press:
@@ -252,10 +341,10 @@ press:
 - date: ''
   title: Amerco Inc. reports earnings for Qtr to Sept 30
   url: https://www.nytimes.com/1994/11/12/business/amerco-inc-reports-earnings-for-qtr-to-sept-30.html
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 0
-  name: Amerco Rate Limits
+  name: AMERCO Rate Limits
   slug: amerco-rate-limits
 rules:
 - authorship: generated
@@ -272,9 +361,26 @@ rules:
   slug: amerco-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.41
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -282,13 +388,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 46.1
-    developer_ergonomics: 47.0
+    contract_quality: 50.0
+    developer_ergonomics: 45.9
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 51.2
+    operational_transparency: 19.0
+  previous_composite: 51.4
   provenance:
     conformance: first-party
     contracts:
@@ -303,9 +409,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -313,21 +419,24 @@ score:
 screenshot: https://apis.io/screenshots/amerco/amerco-2026-06-20T171904.png
 security:
 - kind: authentication
-  name: Amerco Authentication
+  name: AMERCO Authentication
   slug: amerco-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amerco Domain Security
+  name: AMERCO Domain Security
   slug: amerco-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: amerco-facility-inventory-sync
   slug: amerco-facility-inventory-sync
+  url: https://artifacts.apis.io/amerco/skills/amerco-facility-inventory-sync.md
 - name: amerco-move-in-quote-and-commit
   slug: amerco-move-in-quote-and-commit
+  url: https://artifacts.apis.io/amerco/skills/amerco-move-in-quote-and-commit.md
 - name: amerco-rent-roll-reporting
   slug: amerco-rent-roll-reporting
+  url: https://artifacts.apis.io/amerco/skills/amerco-rent-roll-reporting.md
 slug: amerco
 tags:
 - Moving

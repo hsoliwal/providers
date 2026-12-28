@@ -46,7 +46,7 @@ random_paper: 10
 screenshot: https://apis.io/screenshots/html5/html5-2026-07-25T221624.png
 security:
 - kind: domain-security
-  name: Html5 Domain Security
+  name: HTML5 Domain Security
   slug: html5-domain-security
   summary_line: TLSv1.2 · HSTS
 slug: html5

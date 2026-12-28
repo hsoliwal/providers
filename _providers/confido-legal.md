@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Confido Legal GraphQL API is the unified developer interface for the Confido payments platform. Partners and law-firm developers use it to tokenize payment methods, accept ACH and card payments wi
@@ -83,6 +95,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.confidolegal.com/docs/introduction/overview
+- group: build
+  title: ''
+  type: Integrations
+  url: https://confidolegal.com/integrations
 - group: commercial
   title: ''
   type: Pricing
@@ -282,7 +298,7 @@ overview: 'Confido Legal is listed with 1 API on the [APIs.io](https://apis.io/)
   The Confido Legal catalog on APIs.io includes 2 event-driven AsyncAPI specifications.
 
 
-  Confido Legal''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 36 more developer resources.'
+  Confido Legal''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 37 more developer resources.'
 plans:
 - name: Confido Legal Plans Pricing
   plan_count: 6
@@ -290,16 +306,27 @@ plans:
 - name: Confido Legal Price Estimates
   plan_count: 0
   slug: confido-legal-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Confido Legal Rate Limits
   slug: confido-legal-rate-limits
 score:
   band: developing
-  composite: 53.1
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.47
+      facet: regulatory
+      mean: 19.5
+      score: 16.4
+      weight: 0.15
+    base: 49.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.1
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -307,13 +334,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 51.0
-    developer_ergonomics: 66.0
+    developer_ergonomics: 64.4
     discoverability: 75.0
-    operational_transparency: 63.2
-  previous_composite: 53.1
+    operational_transparency: 64.3
+  previous_composite: 49.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -323,9 +350,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -345,16 +372,22 @@ skill_count: 6
 skills:
 - name: confido-legal-accept-a-payment
   slug: confido-legal-accept-a-payment
+  url: https://artifacts.apis.io/confido-legal/skills/confido-legal-accept-a-payment.md
 - name: Confido
   slug: confido-legal-confido-provider-skill
+  url: https://artifacts.apis.io/confido-legal/skills/confido-legal-confido-provider-skill.md
 - name: confido-legal-consume-webhooks
   slug: confido-legal-consume-webhooks
+  url: https://artifacts.apis.io/confido-legal/skills/confido-legal-consume-webhooks.md
 - name: confido-legal-onboard-a-firm
   slug: confido-legal-onboard-a-firm
+  url: https://artifacts.apis.io/confido-legal/skills/confido-legal-onboard-a-firm.md
 - name: confido-legal-reverse-a-payment
   slug: confido-legal-reverse-a-payment
+  url: https://artifacts.apis.io/confido-legal/skills/confido-legal-reverse-a-payment.md
 - name: confido-legal-send-a-disbursement
   slug: confido-legal-send-a-disbursement
+  url: https://artifacts.apis.io/confido-legal/skills/confido-legal-send-a-disbursement.md
 slug: confido-legal
 tags:
 - Compliance
@@ -362,7 +395,7 @@ tags:
 - GraphQL
 - IOLTA
 - Law
-- LawTech
+- Law Tech
 - Legal
 - Legal Tech
 - Payments

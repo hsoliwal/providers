@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: verified
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -53,46 +65,163 @@ apis:
   baseurl_source: declared
   description: The Backbox API from Back Market — 2 operation(s) for backbox.
   name: Back Market Backbox API
+  phrasing_intents:
+  - id: GetBackboxData
+    intent: Get the Backbox listing for a product
+    question: Which listing is my product showing as on my competitors' site?
+  - id: getWsBackboxV1CompetitorsByListingId
+    intent: Get competitors in the Backbox
+    question: Who is my competition in the Backbox for a listing?
+  phrasing_ops: 2
   slug: back-market-backbox-api
 - baseURL: https://preprod.backmarket.co.jp
   baseurl_source: declared
   description: The Backship API from Back Market — 4 operation(s) for backship.
   name: Back Market Backship API
+  phrasing_intents:
+  - id: GetDeliveries
+    intent: List shipping deliveries
+    question: Where do I get the shipping label for an orderline I accepted?
+  - id: GetReturns
+    intent: List product returns
+    question: What shipping label was generated for a customer return?
+  - id: GetDelivery
+    intent: Get a shipping delivery
+    question: How do I download the shipping label for one delivery?
+  - id: GetReturn
+    intent: Get a product return
+    question: Can I download the return shipping label for a customer return?
+  phrasing_ops: 4
   slug: back-market-backship-api
 - baseURL: https://preprod.backmarket.co.jp
   baseurl_source: declared
   description: The Care API from Back Market — 6 operation(s) for care.
   name: Back Market Care API
+  phrasing_intents:
+  - id: getCareFolderList
+    intent: List a seller's Care Folders
+    question: Which open Care Folders does a seller have?
+  - id: getCareFolderDetails
+    intent: Get a Care Folder's details
+    question: What are the details of a Care Folder?
+  - id: postProblem
+    intent: Declare a problem on a Care Folder
+    question: How do I report a damaged package on a Care Folder?
+  - id: postRefundCreate
+    intent: Refund an orderline
+    question: How do I refund a customer's orderline?
+  - id: postMessage
+    intent: Message a Care Folder
+    question: Can I reply to a customer on a Care Folder?
+  - id: postItemTransfer
+    intent: Ship an item back to the customer
+    question: How do I send a returned item back to a customer?
+  phrasing_ops: 6
   slug: back-market-care-api
 - baseURL: https://preprod.backmarket.co.jp
   baseurl_source: declared
   description: The Categories API from Back Market — 2 operation(s) for categories.
   name: Back Market Categories API
+  phrasing_intents:
+  - id: get-bm-catalog-category
+    intent: Get the category tree
+    question: What is the full category tree for my marketplace?
+  - id: getWsCategoryTreeByCategoryId
+    intent: Get a category branch
+    question: Can I see only the subcategories under one category?
+  phrasing_ops: 2
   slug: back-market-categories-api
 - baseURL: https://preprod.backmarket.co.jp
   baseurl_source: declared
   description: The Listings API from Back Market — 3 operation(s) for listings.
   name: Back Market Listings API
+  phrasing_intents:
+  - id: getWsListings
+    intent: List my product listings
+    question: Which of my products are live or paused on the marketplace?
+  - id: postWsListings
+    intent: Create or update product listings from a CSV
+    question: How do I upload a batch of products to sell on the marketplace?
+  - id: getWsListingsByListingId
+    intent: Get one product listing
+    question: What is the price and stock of a specific listing?
+  - id: postWsListingsByListingId
+    intent: Update a product listing
+    question: How do I change the price of one listing?
+  - id: getWsListingsDetail
+    intent: Look up a listing by SKU or ID filter
+    question: How do I find a refurbished device listing using the SKU I assigned when I created it?
+  phrasing_ops: 5
   slug: back-market-listings-api
 - baseURL: https://preprod.backmarket.co.jp
   baseurl_source: declared
   description: The Orderline API from Back Market — 1 operation(s) for orderline.
   name: Back Market Orderline API
+  phrasing_intents:
+  - id: update-ws-specific-orderline
+    intent: Record an IMEI or serial number on an order line
+    question: How do I register a device's IMEI on an order line?
+  phrasing_ops: 1
   slug: back-market-orderline-api
 - baseURL: https://preprod.backmarket.co.jp
   baseurl_source: declared
   description: The Orders API from Back Market — 3 operation(s) for orders.
   name: Back Market Orders API
+  phrasing_intents:
+  - id: get-ws-list-order
+    intent: List a merchant's orders
+    question: Which orders has a merchant received?
+  - id: get-ws-specific-order
+    intent: Get a merchant order
+    question: What are the details of one order?
+  - id: update-ws-specific-order
+    intent: Update an order's state
+    question: How do I mark an order as shipped?
+  - id: post-ws-specific-order-invoice
+    intent: Send a customer invoice for an order
+    question: How do I send the customer an invoice for an order?
+  phrasing_ops: 4
   slug: back-market-orders-api
 - baseURL: https://preprod.backmarket.co.jp
   baseurl_source: declared
   description: The Buy Back API from Back Market — 12 operation(s) for buy back.
   name: Back Market Buy Back API
+  phrasing_intents:
+  - id: get-ws-buyback-v1-orders
+    intent: List buyback orders
+    question: Which buyback orders have I received?
+  - id: get-ws-buyback-v1-orders-pending-reply
+    intent: List buyback orders awaiting reply
+    question: Which buyback orders are waiting on a reply from me?
+  - id: get-ws-buyback-v1-orders-suspend-reasons
+    intent: List buyback order suspension reasons
+    question: What reasons can I give when suspending a buyback order?
+  - id: get-ws-buyback-v1-order
+    intent: Retrieve a buyback order
+    question: What are the details of one buyback order?
+  - id: get-ws-buyback-v1-orders-messages
+    intent: List messages on a buyback order
+    question: What has been communicated on a buyback order?
+  - id: post-ws-buyback-v1-orders-messages
+    intent: Reply to a buyback order with a counter offer
+    question: How do I reply to a buyback order with a counter offer?
+  - id: put-ws-buyback-v1-orders-suspend
+    intent: Suspend a buyback order
+    question: How do I pause a buyback order?
+  - id: put-ws-buyback-v1-orders-validate
+    intent: Validate a buyback order
+    question: How do I mark a buyback order as validated?
+  phrasing_ops: 14
   slug: back-market-buy-back-api
 - baseURL: https://preprod.backmarket.co.jp
   baseurl_source: declared
   description: The task manager API from Back Market — 1 operation(s) for task manager.
   name: Back Market task manager API
+  phrasing_intents:
+  - id: getWsTasksByTaskId
+    intent: Get a batch task
+    question: How do I check the status of a batch task?
+  phrasing_ops: 1
   slug: back-market-task-manager-api
 artifact_total: 29
 collections:
@@ -126,7 +255,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/back-market/capabilities/back-market-capability-edges.yml
-  title: ''
+  title: Back Market Business Capability Map
   type: CapabilityMap
   url: capabilities/back-market-capability-edges.yml
 - group: company
@@ -285,6 +414,31 @@ common:
   title: ''
   type: Rules
   url: rules/back-market-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/back-market/terms/back-market-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/back-market-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/back-market/privacy/back-market-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/back-market-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/back-market/eligibility/back-market-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/back-market-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/back-market/ai-preferences/back-market-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/back-market-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/back-market/data-license/back-market-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/back-market-data-license.yml
 created: '2026-08-02'
 description: Back Market is a French-founded global online marketplace dedicated exclusively to refurbished consumer electronics — smartphones, laptops, tablets, consoles, watches, audio and home appliances — operating across 17 countries on three regional platforms (EU via backmarket.fr, North America via backmarket.com, Asia-Pacific via backmarket.co.jp). For the ~1,800 professional refurbishers selling on the platform, Back Market publishes a seller-facing REST API (the "Back Market API Guidelines") covering the marketplace taxonomy, product and listing management, order and orderline workflows, BuyBack (trade-in) orders and listings, Backship deliveries and returns, the Care after-sales platform (claims, messages, refunds, item transfers), and Backbox competitive pricing data. The API is documented as an OpenAPI 3.0.3 contract rendered with Stoplight Elements at api.backmarket.dev, authenticated with a Basic token issued from the seller Back Office, and mirrored by preprod environments
   on every regional platform.
@@ -294,13 +448,13 @@ modified: '2026-08-02'
 name: Back Market
 nav: Providers
 network: true
-overview: 'Back Market publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backbox API, Backship API, Care API, and 6 more. Tagged areas include Company, E-Commerce, Marketplace, Retail, and Refurbished Electronics.
+overview: 'Back Market publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Backbox API, Backship API, Care API, and 6 more. Tagged areas include Company, E-Commerce, Marketplace, Retail, and Refurbished Electronics.
 
 
   The Back Market catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Back Market''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 28 more developer resources.'
+  Back Market''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 33 more developer resources.'
 random_paper: 10
 rate_limits:
 - limit_count: 13
@@ -314,30 +468,47 @@ rules:
   name: Back Market API Rules
   rule_count: 12
   severity_counts:
-    error: 8
+    error: 9
     hint: 0
     info: 0
     warn: 4
   slug: back-market-rules
 score:
   band: developing
-  composite: 51.6
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 50.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.25
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 52.8
     catalog_earned_first_party: 12.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 15.9
-    contract_quality: 55.7
-    developer_ergonomics: 60.1
+    contract_quality: 61.2
+    developer_ergonomics: 58.7
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 50.2
+    operational_transparency: 42.9
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,9 +524,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -378,14 +549,19 @@ skill_count: 5
 skills:
 - name: Run Back Market after-sales (Care) cases
   slug: back-market-after-sales-care
+  url: https://artifacts.apis.io/back-market/skills/back-market-after-sales-care.md
 - name: Triage Back Market BuyBack trade-in orders
   slug: back-market-buyback-triage
+  url: https://artifacts.apis.io/back-market/skills/back-market-buyback-triage.md
 - name: Fulfill Back Market orders end to end
   slug: back-market-fulfill-orders
+  url: https://artifacts.apis.io/back-market/skills/back-market-fulfill-orders.md
 - name: Price listings against the Back Market BackBox
   slug: back-market-price-against-backbox
+  url: https://artifacts.apis.io/back-market/skills/back-market-price-against-backbox.md
 - name: Sync a refurbished catalog to Back Market listings
   slug: back-market-sync-listings
+  url: https://artifacts.apis.io/back-market/skills/back-market-sync-listings.md
 slug: back-market
 tags:
 - Company

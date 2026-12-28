@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -56,36 +68,77 @@ apis:
   baseurl_source: declared
   description: Operations for managing department data across connected platforms.
   name: Knit Departments API
+  phrasing_intents:
+  - id: listDepartments
+    intent: List departments across integrations
+    question: Which departments exist in our connected HR systems?
+  phrasing_ops: 1
   slug: knit-departments-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for managing employee data across connected HRIS platforms.
   name: Knit Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees across integrations
+    question: Which employees are connected across my HRIS integrations?
+  - id: getEmployee
+    intent: Get an employee's details
+    question: What are the details of a specific employee?
+  phrasing_ops: 2
   slug: knit-employees-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for managing connected integrations.
   name: Knit Integrations API
+  phrasing_intents:
+  - id: listIntegrations
+    intent: List connected integrations
+    question: Which HR, ATS and collaboration tools are connected to my account?
+  phrasing_ops: 1
   slug: knit-integrations-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for managing job postings and applications via ATS integrations.
   name: Knit Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List job postings from ATS integrations
+    question: Which job postings are available in my connected applicant tracking systems?
+  phrasing_ops: 1
   slug: knit-jobs-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for managing location/office data.
   name: Knit Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List office locations
+    question: Which office locations are set up in our connected HR systems?
+  phrasing_ops: 1
   slug: knit-locations-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for monitoring sync status and triggering syncs.
   name: Knit Syncs API
+  phrasing_intents:
+  - id: listSyncs
+    intent: List data sync operations
+    question: Which data syncs have run on my integrations?
+  - id: triggerSync
+    intent: Trigger a new data sync
+    question: How do I kick off a fresh data sync for an integration?
+  phrasing_ops: 2
   slug: knit-syncs-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for managing time off and leave data.
   name: Knit Time Off API
+  phrasing_intents:
+  - id: listTimeOff
+    intent: List time-off entries
+    question: How do I see time-off requests across all integrations?
+  phrasing_ops: 1
   slug: knit-time-off-api
 artifact_total: 58
 asyncapis:
@@ -243,7 +296,7 @@ common:
   url: finops/knit-finops.yml
 - group: other
   href: https://artifacts.apis.io/knit/capabilities/knit-capability-edges.yml
-  title: ''
+  title: Knit Business Capability Map
   type: CapabilityMap
   url: capabilities/knit-capability-edges.yml
 - group: company
@@ -299,6 +352,40 @@ common:
   title: ''
   type: Blog
   url: https://www.getknit.dev/blog/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/knit/terms/knit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/knit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/knit/privacy/knit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/knit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/knit/compliance/knit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/knit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/knit/eligibility/knit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/knit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/knit/ai-preferences/knit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/knit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/knit/data-license/knit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/knit-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/knitapi/knit-plugin
 created: '2026-03-16'
 description: Knit is a unified API platform for B2B products, AI agents, and MCP clients, providing integrations infrastructure for HR, recruitment, and collaboration tools. Knit manages cron jobs, rate limits, and retries out of the box for predictable data syncing at scale.
 features:
@@ -370,18 +457,18 @@ modified: '2026-05-19'
 name: Knit
 nav: Providers
 network: true
-overview: 'Knit publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Departments API, Employees API, Integrations API, and 4 more. Tagged areas include B2B, HR Integrations, HRIS, Unified API, and Integration Platform.
+overview: 'Knit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Departments API, Employees API, Integrations API, and 4 more. Tagged areas include B2B, HR Integrations, HRIS, Unified API, and Integration Platform.
 
 
   The Knit catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Knit''s developer surface includes pricing, API reference, getting-started guide, authentication, developer portal, documentation, engineering blog, and 32 more developer resources.'
+  Knit''s developer surface includes pricing, API reference, getting-started guide, authentication, developer portal, documentation, engineering blog, and 39 more developer resources.'
 plans:
 - name: Knit Plans Pricing
   plan_count: 3
   slug: knit-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Knit Rate Limits
@@ -411,24 +498,41 @@ rules:
     warn: 1
   slug: knit-rules
 score:
-  band: developing
-  composite: 47.4
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 18.8
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.97
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 68.2
-    developer_ergonomics: 50.6
+    contract_quality: 70.0
+    developer_ergonomics: 49.4
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 51.6
+    operational_transparency: 28.6
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,9 +548,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -469,6 +573,7 @@ skill_count: 1
 skills:
 - name: knit-syncs-list-and-trigger
   slug: knit-syncs-list-and-trigger
+  url: https://artifacts.apis.io/knit/skills/knit-syncs-list-and-trigger.md
 slug: knit
 tags:
 - B2B

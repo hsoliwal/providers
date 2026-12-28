@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -250,6 +262,11 @@ common:
   title: ''
   type: Website
   url: https://quasar.ai/
+- group: other
+  href: https://artifacts.apis.io/quasar/compliance/quasar-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/quasar-compliance.yml
 created: '2026-07-17'
 description: Quasar (QuasarDB, by Bureau 14) is a distributed, high-performance time-series database built for the hardest data problems, where precision, speed, scale, and accuracy must hold at the same time. It combines live ingestion, lossless-compressed historical retention, and heavy analytics on a single distributed system, deployed in cloud, edge, and appliance form across aerospace and defense, finance, industrial operations, and scientific research. QuasarDB exposes a JWT-authenticated REST API plus native client libraries in Python, Java, Go, .NET, C, PHP, R, and Ruby, and integrates with Grafana, Kafka, Spark, NATS, Prometheus, and Dask.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/quasar.png
@@ -258,14 +275,14 @@ modified: '2026-07-20'
 name: Quasar
 nav: Providers
 network: true
-overview: 'Quasar publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cluster API, Login API, Max In Buffer Size API, and 7 more. Tagged areas include Company, Time Series Database, Database, Analytics, and Infrastructure.
+overview: 'Quasar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Cluster API, Login API, Max In Buffer Size API, and 7 more. Tagged areas include Company, Time Series Database, Database, Analytics, and Infrastructure.
 
 
   The Quasar catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Quasar''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, CLI, and 19 more developer resources.'
-random_paper: 5
+  Quasar''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, CLI, and 20 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -281,9 +298,26 @@ rules:
   slug: quasar-rules
 score:
   band: thin
-  composite: 38.0
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.71
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -291,13 +325,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 31.8
-    contract_quality: 38.1
-    developer_ergonomics: 73.2
+    contract_quality: 41.5
+    developer_ergonomics: 73.8
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 38.0
+    operational_transparency: 4.8
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -313,9 +347,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -338,8 +372,10 @@ skill_count: 2
 skills:
 - name: Monitor QuasarDB cluster health
   slug: quasar-cluster-health
+  url: https://artifacts.apis.io/quasar/skills/quasar-cluster-health.md
 - name: Authenticate and run a QuasarDB query
   slug: quasar-run-query
+  url: https://artifacts.apis.io/quasar/skills/quasar-run-query.md
 slug: quasar
 tags:
 - Company

@@ -14,30 +14,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 3.8
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 4
 common:
@@ -81,12 +93,16 @@ common:
   title: ''
   type: Blog
   url: https://blog.character.ai/feed
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/character-ai/larch
 created: '2026-05-08'
 description: Character.AI is a consumer conversational-AI platform that lets users create and chat with AI personas (Characters) via web and mobile apps. Character.AI does not publish a public developer API; product surfaces are accessed through the consumer apps. Community-maintained reverse-engineered clients exist but are unofficial and unsupported.
 finops:
 - has_sources: true
   method: generated
-  name: Character Ai Finops
+  name: Character.AI Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: character-ai-finops
@@ -100,19 +116,30 @@ network: true
 overview: 'Character.AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, LLM, Chatbots, Personas, and Generative AI.
 
 
-  Character.AI''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
+  Character.AI''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Character Ai Plans Pricing
+- name: Character.AI Plans Pricing
   plan_count: 3
   slug: character-ai-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 3
-  name: Character Ai Rate Limits
+  name: Character.AI Rate Limits
   slug: character-ai-rate-limits
 score:
   band: minimal
-  composite: 8.3
+  composite: 8.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.37
+      facet: regulatory
+      mean: 17.9
+      score: 2.1
+      weight: 0.15
+    base: 11.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.86
   coverage:
     artifact_dirs: 9
     catalog_earned: 33.0
@@ -122,21 +149,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 8.3
+    operational_transparency: 11.9
+  previous_composite: 8.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -145,7 +173,7 @@ score:
 screenshot: https://apis.io/screenshots/character-ai/character-ai-2026-06-20T174219.png
 security:
 - kind: domain-security
-  name: Character Ai Domain Security
+  name: Character.AI Domain Security
   slug: character-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: character-ai

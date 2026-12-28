@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: true
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
-  name: Aex402 Com Agentic Access
+  name: aeX402 Agentic Access
   operation_count: 27
   slug: aex402-com-agentic-access
   summary_line: 27 operations · 19 acting · 1 human-in-the-loop
@@ -82,6 +94,7 @@ apis:
   slug: aex402-com-eth-api
 - baseURL: https://rpc.aex402.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from aeX402 — 1 operation(s) for health.
   name: aeX402 Health API
   slug: aex402-com-health-api
@@ -102,6 +115,7 @@ apis:
   slug: aex402-com-mcp-api
 - baseURL: https://rpc.aex402.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Models API from aeX402 — 1 operation(s) for models.
   name: aeX402 Models API
   slug: aex402-com-models-api
@@ -137,6 +151,7 @@ apis:
   slug: aex402-com-tempo-api
 - baseURL: https://rpc.aex402.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from aeX402 — 1 operation(s) for .well known.
   name: aeX402 .well Known API
   slug: aex402-com-well-known-api
@@ -152,6 +167,11 @@ apis:
   slug: aex402-com-top-up-api
 artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/aex402-com/capabilities/aex402-com-capability-edges.yml
+  title: aeX402 Business Capability Map
+  type: CapabilityMap
+  url: capabilities/aex402-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aex402-com/agentic-access/aex402-com-agentic-access.yml
   title: ''
@@ -277,14 +297,14 @@ modified: '2026-10-31'
 name: aeX402
 nav: Providers
 network: true
-overview: 'aeX402 publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Api Keys API, Base API, and 18 more. Tagged areas include DeFi, AMM, Solana, Reinforcement Learning, and Cryptocurrency.
+overview: 'aeX402 publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Agents API, Api Keys API, Base API, and 18 more. Tagged areas include DeFi, AMM, Solana, Reinforcement Learning, and Cryptocurrency.
 
 
   The aeX402 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  aeX402''s developer surface includes CLI, engineering blog, API reference, authentication, documentation, pricing, changelog, and 16 more developer resources.'
-random_paper: 16
+  aeX402''s developer surface includes CLI, engineering blog, API reference, authentication, documentation, pricing, changelog, and 17 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -300,23 +320,46 @@ rules:
   slug: aex402-com-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.39
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 51.9
-    developer_ergonomics: 28.6
-    discoverability: 65.0
+    contract_quality: 58.5
+    developer_ergonomics: 39.5
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 32.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,21 +374,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/aex402-com/aex402-com-2026-12-08T091414.png
 security:
 - kind: authentication
-  name: Aex402 Com Authentication
+  name: aeX402 Authentication
   slug: aex402-com-authentication
   summary_line: apiKey/http · 5 schemes
 - kind: domain-security
-  name: Aex402 Com Domain Security
+  name: aeX402 Domain Security
   slug: aex402-com-domain-security
   summary_line: TLSv1.3
 slug: aex402-com

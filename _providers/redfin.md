@@ -17,27 +17,39 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -115,6 +127,55 @@ collections:
   name: Redfin Data Center CSV Export Valuation API
   slug: open-redfin-valuation-api
 common:
+- group: design
+  href: https://artifacts.apis.io/redfin/rules/redfin-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/redfin-rules.yml
+- group: design
+  href: https://artifacts.apis.io/redfin/rules/redfin-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/redfin-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/redfin/data-model/redfin-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/redfin-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/redfin/conformance/redfin-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/redfin-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/redfin/overlays/redfin-market-tracker-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/redfin-market-tracker-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/redfin/well-known/redfin-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/redfin-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/redfin/hosts/redfin-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/redfin-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/redfin/integrations/redfin-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/redfin-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/redfin/vendors/redfin-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/redfin-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.redfin.com/guides/buy
 - group: commercial
   href: https://artifacts.apis.io/redfin/plans/redfin-plans-pricing.yml
   title: ''
@@ -132,7 +193,7 @@ common:
   url: finops/redfin-finops.yml
 - group: other
   href: https://artifacts.apis.io/redfin/capabilities/redfin-capability-edges.yml
-  title: ''
+  title: Redfin Business Capability Map
   type: CapabilityMap
   url: capabilities/redfin-capability-edges.yml
 - group: agent
@@ -146,53 +207,90 @@ common:
   type: DomainSecurity
   url: security/redfin-domain-security.yml
 - group: company
-  title: ''
+  title: Redfin Website
   type: Website
   url: https://www.redfin.com
 - group: company
-  title: ''
+  title: Redfin Blog
   type: Blog
   url: https://www.redfin.com/news/
 - group: operate
-  title: ''
+  title: Redfin Support
   type: Support
   url: https://support.redfin.com
 - group: commercial
-  title: ''
+  title: Redfin Privacy Policy
   type: PrivacyPolicy
   url: https://www.redfin.com/about/privacy-policy
 - group: commercial
-  title: ''
+  title: Redfin Terms of Use
   type: TermsOfService
   url: https://www.redfin.com/about/terms-of-use
 - group: start
-  title: ''
+  title: Redfin Login
   type: Login
   url: https://www.redfin.com/login
 - group: other
-  title: ''
+  title: Redfin Data Center
   type: DataCenter
   url: https://www.redfin.com/news/data-center/
 - group: company
-  title: ''
+  title: Redfin News Room
   type: News
   url: https://www.redfin.com/news/
 - group: company
-  title: ''
+  title: Redfin on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/redfin
 - group: other
-  title: ''
+  title: Redfin on X
   type: X
   url: https://twitter.com/redfin
 - group: company
-  title: ''
+  title: Redfin Investor Relations
   type: InvestorRelations
   url: https://investors.redfin.com/
 - group: build
-  title: ''
+  title: Redfin GitHub
   type: GitHubOrg
   url: https://github.com/redfin
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.redfin.com/partners
+- group: commercial
+  href: https://artifacts.apis.io/redfin/terms/redfin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/redfin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/redfin/privacy/redfin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/redfin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/redfin/eligibility/redfin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/redfin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/redfin/ai-preferences/redfin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/redfin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/redfin/data-license/redfin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/redfin-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Redfins website provides only HTML HTML HTML ... (the rest truncated)
+  evidence:
+  - status: 200
+    url: https://www.redfin?
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-20'
 description: Redfin is a technology-powered real estate brokerage that provides property search, home value estimates, listing details, neighborhood statistics, commute data, and downloadable housing market data across the United States. Their platform exposes a Stingray REST API used by the Redfin website and mobile apps, a GIS CSV Export endpoint for bulk property downloads, and the Redfin Data Center for time-series housing market statistics at national, metro, state, county, city, ZIP code, and neighborhood levels.
 examples:
@@ -238,18 +336,18 @@ modified: '2026-05-19'
 name: Redfin
 nav: Providers
 network: true
-overview: 'Redfin publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including CSV Export API, Market Tracker API, Market Trends API, and 4 more. Tagged areas include CSV Export, GIS, Home Values, Housing Market, and Listings.
+overview: 'Redfin publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including CSV Export API, Market Tracker API, Market Trends API, and 4 more. Tagged areas include CSV Export, GIS, Home Values, Housing Market, and Listings.
 
 
   The Redfin catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Redfin''s developer surface includes engineering blog, support, product news, and 15 more developer resources.'
+  Redfin''s developer surface includes documentation, engineering blog, support, product news, and 30 more developer resources.'
 plans:
 - name: Redfin Plans Pricing
   plan_count: 1
   slug: redfin-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Redfin Rate Limits
@@ -278,39 +376,52 @@ rules:
     warn: 6
   slug: redfin-rules
 score:
-  band: thin
-  composite: 36.0
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.79
+      facet: regulatory
+      mean: 15.1
+      score: 20.4
+      weight: 0.15
+    base: 38.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.77
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 34
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 39.5
-    contract_governance: 23.5
-    contract_quality: 54.5
-    developer_ergonomics: 16.7
+    access_clarity: 46.8
+    contract_governance: 28.0
+    contract_quality: 61.3
+    developer_ergonomics: 16.3
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 36.0
+    operational_transparency: 9.5
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

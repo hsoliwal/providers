@@ -15,33 +15,46 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -109,7 +122,7 @@ common:
   url: https://www.scrapfly.io/
 - group: other
   href: https://artifacts.apis.io/scrapfly/a2a/scrapfly-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/scrapfly-a2a.yml
 - group: agent
@@ -136,6 +149,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/scrapfly
+- group: build
+  title: ''
+  type: Integrations
+  url: https://scrapfly.io/integration
 - group: agent
   title: ''
   type: LlmsText
@@ -148,6 +165,35 @@ common:
   title: ''
   type: Support
   url: mailto:sales@scrapfly.io
+- group: other
+  href: https://artifacts.apis.io/scrapfly/compliance/scrapfly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/scrapfly-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/scrapfly/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/scrapfly/scrapfly-mcp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/scrapfly/scrapfly-claude-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/scrapfly/scrapfly-openai-plugin
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.scrapfly.io/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://scrapfly.io/.well-known/agent-skills/index.json
 created: '2025-02-08'
 description: 'Scrapfly is a web scraping API platform that enables effortless collection of web data with battle-tested APIs that scale. It provides capabilities for scraping web pages, capturing screenshots, and extracting structured data with AI assistance to handle anti-bot measures and JavaScript rendering. One API key unlocks five APIs: Web Scraping (anti-bot unblocker), Cloud Browser (CDP), Screenshot, Extraction, and Crawler. Scrapfly operates globally with proxies across 190+ countries.'
 examples:
@@ -190,18 +236,18 @@ modified: '2026-05-19'
 name: Scrapfly
 nav: Providers
 network: true
-overview: 'Scrapfly publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Scraping API, Screenshots API, and 5 more. Tagged areas include Artificial Intelligence, Data Extraction, Screenshots, Web Scraping, and Proxies.
+overview: 'Scrapfly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Scraping API, Screenshots API, and 5 more. Tagged areas include Artificial Intelligence, Data Extraction, Screenshots, Web Scraping, and Proxies.
 
 
   The Scrapfly catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Scrapfly''s developer surface includes authentication, engineering blog, support, and 10 more developer resources.'
+  Scrapfly''s developer surface includes authentication, engineering blog, support, and 18 more developer resources.'
 plans:
 - name: Scrapfly Plans Pricing
   plan_count: 6
   slug: scrapfly-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 7
   name: Scrapfly Rate Limits
@@ -232,9 +278,26 @@ rules:
   slug: scrapfly-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 15.1
+      score: 17.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.21
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 55.9
     catalog_earned_first_party: 0.0
     catalog_gap: 59.1
@@ -242,13 +305,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 57.5
-    developer_ergonomics: 28.6
+    contract_quality: 62.6
+    developer_ergonomics: 34.2
     discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 33.1
+    operational_transparency: 11.9
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     contracts:
@@ -261,9 +324,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

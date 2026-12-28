@@ -15,50 +15,57 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-06'
+  score: 41.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Agentkey Agentic Access
+  name: AgentKey (Data API Layer) Agentic Access
   operation_count: 1
   slug: agentkey-agentic-access
   summary_line: 1 operation
-api_count: 2
+api_count: 1
 apis:
-- baseURL: https://agentkey.app
-  baseurl_source: spec
-  description: Unified data API layer for AI agents, as described in the API Reference.
-  name: AgentKey API
-  slug: agentkey-api
 - baseURL: https://agentkey.app
   baseurl_source: spec
   description: The Install API from AgentKey (Data API Layer) — 1 operation(s) for install.
   name: AgentKey (Data API Layer) Install API
   slug: agentkey-install-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: agent
   href: https://artifacts.apis.io/agentkey/agentic-access/agentkey-agentic-access.yml
@@ -151,6 +158,34 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agentkey.app/privacy.html
+- group: commercial
+  href: https://artifacts.apis.io/agentkey/terms/agentkey-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentkey-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentkey/privacy/agentkey-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentkey-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentkey/eligibility/agentkey-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentkey-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentkey/ai-preferences/agentkey-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentkey-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.agentkey.app/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.agentkey.app/.well-known/skills/index.json
 coverage:
   checked: '2026-10-15'
   detail: The provider's documentation does not expose any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts.
@@ -167,13 +202,13 @@ modified: '2026-10-15'
 name: AgentKey (Data API Layer)
 nav: Providers
 network: true
-overview: 'AgentKey (Data API Layer) is listed with 2 APIs on the [APIs.io](https://apis.io/) network: AgentKey API and Install API. Tagged areas include Company, Data, Integration, Artificial Intelligence, and Automation.
+overview: 'AgentKey (Data API Layer) is listed with 1 API on the [APIs.io](https://apis.io/) network: Install API. Tagged areas include Company, Data, Integration, Artificial Intelligence, and Automation.
 
 
   The AgentKey (Data API Layer) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AgentKey (Data API Layer)''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 13 more developer resources.'
+  AgentKey (Data API Layer)''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 19 more developer resources.'
 random_paper: 16
 rules:
 - authorship: generated
@@ -189,24 +224,35 @@ rules:
     warn: 1
   slug: agentkey-rules
 score:
-  band: emerging
-  composite: 22.0
+  band: thin
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    base: 29.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.84
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 12.9
-    developer_ergonomics: 29.8
+    contract_quality: 15.6
+    developer_ergonomics: 52.8
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 28.8
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -221,10 +267,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -232,13 +278,13 @@ score:
 screenshot: https://apis.io/screenshots/agentkey/agentkey-2026-11-03T120431.png
 security:
 - kind: authentication
-  name: Agentkey Authentication
+  name: AgentKey (Data API Layer) Authentication
   slug: agentkey-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentkey Domain Security
+  name: AgentKey (Data API Layer) Domain Security
   slug: agentkey-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: agentkey
 tags:
 - Company

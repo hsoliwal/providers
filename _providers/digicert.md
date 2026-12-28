@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -126,7 +138,7 @@ common:
   url: finops/digicert-finops.yml
 - group: other
   href: https://artifacts.apis.io/digicert/capabilities/digicert-capability-edges.yml
-  title: ''
+  title: Digicert Business Capability Map
   type: CapabilityMap
   url: capabilities/digicert-capability-edges.yml
 - group: agent
@@ -149,57 +161,66 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/digicert-inc-
 - group: other
-  title: ''
+  title: DigiCert Developer Portal
   type: Developer
   url: https://dev.digicert.com/
 - group: docs
-  title: ''
+  title: DigiCert Documentation
   type: Documentation
   url: https://docs.digicert.com/
 - group: operate
-  title: ''
+  title: DigiCert Knowledge Base
   type: Support
   url: https://knowledge.digicert.com/
 - group: company
-  title: ''
+  title: DigiCert
   type: Website
   url: https://www.digicert.com/
 - group: company
-  title: ''
+  title: DigiCert Blog
   type: Blog
   url: https://www.digicert.com/blog/
 - group: commercial
-  title: ''
+  title: DigiCert Pricing
   type: Pricing
   url: https://www.digicert.com/tls-ssl/compare-certificates
 - group: auth
-  title: ''
+  title: DigiCert Trust Center
   type: Security
   url: https://www.digicert.com/trust/
 - group: operate
-  title: ''
+  title: DigiCert Status
   type: StatusPage
   url: https://status.digicert.com/
 - group: commercial
-  title: ''
+  title: DigiCert Privacy Policy
   type: PrivacyPolicy
   url: https://www.digicert.com/legal-repository/privacy-policy
 - group: commercial
-  title: ''
+  title: DigiCert Master Services Agreement
   type: TermsOfService
   url: https://www.digicert.com/legal-repository/master-services-agreement
 - group: build
-  title: ''
+  title: DigiCert GitHub
   type: GitHub
   url: https://github.com/digicert
 - group: operate
-  title: ''
+  title: DigiCert Changelog
   type: ChangeLog
   url: https://dev.digicert.com/en/changelog.html
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.digicert.com/integrations
 - group: agent
   title: ''
   type: LlmsText
   url: https://dev.digicert.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/digicert/privacy/digicert-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digicert-privacy-policy.yml
 created: '2025-01-08'
 description: Digicert is a leading provider of digital security solutions, specializing in SSL/TLS certificates, PKI solutions, and website security. They help organizations of all sizes protect their websites, data, and communications from cyber threats by providing secure encryption and authentication services. Digicert's CertCentral platform exposes a suite of REST and GraphQL APIs for certificate lifecycle management, discovery, automation, and reporting.
 finops:
@@ -230,7 +251,7 @@ overview: 'Digicert is listed with 9 APIs on the [APIs.io](https://apis.io/) net
   The Digicert catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Digicert''s developer surface includes authentication, documentation, support, engineering blog, pricing, GitHub presence, changelog, and 14 more developer resources.'
+  Digicert''s developer surface includes authentication, documentation, support, engineering blog, pricing, GitHub presence, changelog, and 16 more developer resources.'
 plans:
 - name: Digicert Plans Pricing
   plan_count: 3
@@ -255,9 +276,26 @@ rules:
   slug: digicert-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 15.1
+      score: 23.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.6
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -265,13 +303,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 42.9
-    developer_ergonomics: 28.6
+    contract_quality: 52.0
+    developer_ergonomics: 27.9
     discoverability: 71.7
-    operational_transparency: 55.3
-  previous_composite: 40.3
+    operational_transparency: 50.0
+  previous_composite: 41.6
   provenance:
     agentic_access: derived
     contracts:
@@ -285,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

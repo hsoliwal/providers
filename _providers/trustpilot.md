@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -58,41 +70,171 @@ apis:
   baseurl_source: declared
   description: Business unit profile and review operations
   name: Trustpilot Business Units API
+  phrasing_intents:
+  - id: searchBusinessUnits
+    intent: Search business units by name
+    question: How do I find a company's business unit on Trustpilot by its name?
+  - id: getBusinessUnitProfile
+    intent: Get a business unit's profile
+    question: How do I get a business unit's contact details and social media links?
+  - id: getBusinessUnitCategories
+    intent: List a business unit's categories
+    question: Which categories is a business unit tagged with?
+  - id: getBusinessUnitWebLinks
+    intent: Get a business unit's public profile links
+    question: Where is a business unit's public profile page on Trustpilot?
+  phrasing_ops: 4
   slug: trustpilot-business-units-api
 - baseURL: https://api.trustpilot.com/v1
   baseurl_source: declared
   description: Product review conversation management
   name: Trustpilot Conversations API
+  phrasing_intents:
+  - id: createProductReviewConversation
+    intent: Start a conversation on a product review
+    question: How do I start a conversation thread on a product review?
+  - id: getConversation
+    intent: Get a private product review conversation
+    question: What is the status of a private conversation on a product review?
+  - id: setConversationState
+    intent: Set the state of a product review conversation
+    question: How do I mark a product review conversation as resolved?
+  - id: createConversationComment
+    intent: Comment on a product review conversation
+    question: How do I reply to a conversation on a product review?
+  - id: getPublicConversation
+    intent: Get a public product review conversation
+    question: What does the public conversation on a product review look like?
+  phrasing_ops: 5
   slug: trustpilot-conversations-api
 - baseURL: https://api.trustpilot.com/v1
   baseurl_source: declared
   description: Business unit image operations
   name: Trustpilot Images API
+  phrasing_intents:
+  - id: getBusinessUnitImages
+    intent: Get a business unit's profile images
+    question: What profile images are available for a business unit?
+  - id: getBusinessUnitLogo
+    intent: Get a business unit's logo
+    question: Where do I get a business unit's logo?
+  phrasing_ops: 2
   slug: trustpilot-images-api
 - baseURL: https://api.trustpilot.com/v1
   baseurl_source: declared
   description: Review invitation operations
   name: Trustpilot Invitations API
+  phrasing_intents:
+  - id: getInvitationTemplates
+    intent: List review invitation templates
+    question: What invitation templates are available for my business unit?
+  - id: sendEmailInvitations
+    intent: Send email review invitations
+    question: How do I email review invitations to my customers after a service?
+  - id: createInvitationLink
+    intent: Create a service review invitation link
+    question: Can I generate a unique link for a service review?
+  - id: deleteInvitationData
+    intent: Delete invitation data
+    question: How do I remove review invitation data for certain emails?
+  phrasing_ops: 4
   slug: trustpilot-invitations-api
 - baseURL: https://api.trustpilot.com/v1
   baseurl_source: declared
   description: Private product review management
   name: Trustpilot Product Review Management API
+  phrasing_intents:
+  - id: getPrivateProductReviews
+    intent: List private product reviews
+    question: Can I see the private product reviews left by customers?
+  - id: getPrivateProductReview
+    intent: Get one private product review
+    question: Can I read a single private product review by ID?
+  - id: getPrivateProductReviewsSummaries
+    intent: Get private product review summaries
+    question: What are the private review summaries for a business unit?
+  - id: createProductReviewInvitationLink
+    intent: Create a product review invitation link
+    question: How do I invite customers to review a product?
+  phrasing_ops: 4
   slug: trustpilot-product-review-management-api
 - baseURL: https://api.trustpilot.com/v1
   baseurl_source: declared
   description: Product review retrieval operations
   name: Trustpilot Product Reviews API
+  phrasing_intents:
+  - id: getProductReviewsSummary
+    intent: Get a product review summary for a business unit
+    question: What is the overall product review score for my business unit?
+  - id: getProductReviews
+    intent: List public product reviews for a business unit
+    question: What public product reviews have customers left for my products?
+  - id: getBatchProductReviewsSummaries
+    intent: Get product review summaries for several SKUs
+    question: Can I get product review summaries for a batch of SKUs in one request?
+  - id: getBatchAttributeRatingSummaries
+    intent: Get attribute ratings for several products
+    question: Can I get attribute rating summaries for a batch of products?
+  phrasing_ops: 4
   slug: trustpilot-product-reviews-api
 - baseURL: https://api.trustpilot.com/v1
   baseurl_source: declared
   description: Private review management operations
   name: Trustpilot Review Management API
+  phrasing_intents:
+  - id: getPrivateReview
+    intent: Get a private review with consumer details
+    question: Can I see the private details of a customer review, like its status and consumer info?
+  - id: createReviewReply
+    intent: Reply to a service review
+    question: How do I post a company reply to a customer review?
+  - id: deleteReviewReply
+    intent: Remove a company reply from a review
+    question: Can I delete a reply I already posted to a review?
+  - id: getReviewTags
+    intent: List the tags on a review
+    question: Which tags have been assigned to a service review?
+  - id: setReviewTags
+    intent: Replace a review's tags
+    question: Can I overwrite all the tags on a review at once?
+  - id: addReviewTags
+    intent: Add tags to a review
+    question: Can I add new tags to a review without replacing the existing ones?
+  - id: deleteReviewTag
+    intent: Remove one tag from a review
+    question: Can I remove a single tag from a review?
+  - id: findReviewer
+    intent: Identify the reviewer behind a review
+    question: How do I identify the person who left a review?
+  phrasing_ops: 8
   slug: trustpilot-review-management-api
 - baseURL: https://api.trustpilot.com/v1
   baseurl_source: declared
   description: Business unit review retrieval
   name: Trustpilot Reviews API
+  phrasing_intents:
+  - id: getBusinessUnitReviews
+    intent: List public reviews for a business unit
+    question: What public reviews has a business unit received, sorted by date?
+  - id: getAllBusinessUnitReviews
+    intent: Export all public reviews for a business unit
+    question: How do I export every public review for a business unit, up to 100,000?
+  - id: getPrivateBusinessUnitReviews
+    intent: List private reviews for a business unit
+    question: Where can I see private reviews that include customer contact details and order IDs?
+  - id: getLatestReviews
+    intent: Get the newest reviews in a language
+    question: What are the most recent reviews written in a given language?
+  - id: getReview
+    intent: Get a public review
+    question: How do I fetch the text and rating of one public review?
+  - id: getReviewWebLinks
+    intent: Get a review's public page URLs
+    question: Where is a specific review published on Trustpilot?
+  - id: getReviewLikes
+    intent: List consumers who liked a review
+    question: Who has liked a particular review?
+  phrasing_ops: 7
   slug: trustpilot-reviews-api
 artifact_total: 51
 collections:
@@ -160,7 +302,7 @@ common:
   url: https://business.trustpilot.com/blog
 - group: other
   href: https://artifacts.apis.io/trustpilot/capabilities/trustpilot-capability-edges.yml
-  title: ''
+  title: Trustpilot Business Capability Map
   type: CapabilityMap
   url: capabilities/trustpilot-capability-edges.yml
 - group: build
@@ -193,75 +335,75 @@ common:
   type: OAuthScopes
   url: scopes/trustpilot-scopes.yml
 - group: company
-  title: ''
+  title: Trustpilot Website
   type: Website
   url: https://www.trustpilot.com/
 - group: start
-  title: ''
+  title: Developer Portal
   type: Portal
   url: https://developers.trustpilot.com/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://developers.trustpilot.com/
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://www.trustpilot.com/signup/business
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://businessapp.b2b.trustpilot.com/login
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.trustpilot.com/pricing
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://developers.trustpilot.com/authentication
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://developers.trustpilot.com/changelog
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://support.trustpilot.com/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.trustpilot.com/legal/terms-and-conditions-for-businesses
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.trustpilot.com/legal/privacy-policy
 - group: company
-  title: ''
+  title: Trustpilot Blog
   type: Blog
   url: https://blog.trustpilot.com/
 - group: operate
-  title: ''
+  title: Status Page
   type: StatusPage
   url: https://status.trustpilot.com/
 - group: other
-  title: ''
+  title: Trustpilot on X (Twitter)
   type: X
   url: https://twitter.com/trustpilot
 - group: company
-  title: ''
+  title: Trustpilot on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/trustpilot
 - group: company
-  title: ''
+  title: Trustpilot on Facebook
   type: Facebook
   url: https://www.facebook.com/trustpilot
 - group: build
-  title: ''
+  title: Trustpilot on GitHub
   type: GitHub
   url: https://github.com/trustpilot
 - group: design
-  title: ''
+  title: Spectral Rules
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/trustpilot/refs/heads/main/rules/trustpilot-rules.yml
 - group: agent
@@ -343,7 +485,7 @@ modified: '2026-10-06'
 name: Trustpilot
 nav: Providers
 network: true
-overview: 'Trustpilot publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Business Units API, Conversations API, Images API, and 6 more. Tagged areas include Consumer Reviews, Reviews, Trust, Ratings, and Business Profiles.
+overview: 'Trustpilot publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Business Units API, Conversations API, Images API, and 6 more. Tagged areas include Consumer Reviews, Reviews, Trust, Ratings, and Business Profiles.
 
 
   The Trustpilot catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -354,7 +496,7 @@ plans:
 - name: Trustpilot Plans Pricing
   plan_count: 5
   slug: trustpilot-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Trustpilot Rate Limits
@@ -390,9 +532,26 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 50.9
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.21
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 57.5
     catalog_earned_first_party: 0.0
     catalog_gap: 57.5
@@ -400,13 +559,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 42.6
     contract_governance: 13.6
-    contract_quality: 52.4
-    developer_ergonomics: 39.3
+    contract_quality: 57.1
+    developer_ergonomics: 38.4
     discoverability: 78.6
-    operational_transparency: 52.6
-  previous_composite: 50.9
+    operational_transparency: 47.6
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     contracts:
@@ -420,8 +579,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

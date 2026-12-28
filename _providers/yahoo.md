@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 15.8
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: The Fantasy Sports APIs provide URIs used to access fantasy sports data, supporting retrieval of Fantasy Football, Baseball, Basketball and Hockey data including game, league, team, player, roster and
@@ -205,6 +217,31 @@ common:
   title: ''
   type: Components
   url: components/yahoo-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/yahoo/terms/yahoo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yahoo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yahoo/privacy/yahoo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yahoo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yahoo/eligibility/yahoo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yahoo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/yahoo/ai-preferences/yahoo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/yahoo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/yahoo/data-license/yahoo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yahoo-data-license.yml
 created: '2025-02-08'
 description: Yahoo is a consumer internet and advertising-technology company operating Yahoo Mail, Yahoo Finance, Yahoo Sports and Yahoo Search alongside one of the largest independent demand-side platforms in programmatic advertising. Its public API surface splits cleanly in two. On the consumer side, the Yahoo Fantasy Sports API exposes fantasy football, baseball, basketball and hockey game, league, team, player, roster and transaction data over a composed URI tree at fantasysports.yahooapis.com, secured by a three-legged OAuth 2.0 flow against the Yahoo identity service, which itself publishes a full OpenID Connect discovery document. On the enterprise side, Yahoo Ad Tech ships the DSP Traffic API for programmatic campaign management, the DSP Reporting API for large-scale campaign measurement, the server-to-server Yahoo Conversion API, and the DataX API for audience and taxonomy exchange with data partners - all gated behind an existing DSP seat or a partner onboarding agreement and authenticated
   with a two-legged client-credentials JWT flow. Yahoo publishes no OpenAPI for any of these surfaces, distributing a public Postman collection and an llms.txt documentation index instead.
@@ -225,7 +262,7 @@ network: true
 overview: 'Yahoo is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including DSP Traffic API, and 4 more. Tagged areas include Advertising, Programmatic Advertising, DSP, Fantasy Sports, and Sports Data.
 
 
-  Yahoo''s developer surface includes documentation, getting-started guide, signup flow, support, engineering blog, authentication, changelog, and 25 more developer resources.'
+  Yahoo''s developer surface includes documentation, getting-started guide, signup flow, support, engineering blog, authentication, changelog, and 30 more developer resources.'
 plans:
 - name: Yahoo Plans Pricing
   plan_count: 0
@@ -246,7 +283,7 @@ press:
 - date: ''
   title: How to Structure Press Releases for Maximum AI Visibility
   url: https://finance.yahoo.com/news/structure-press-releases-maximum-ai-091000311.html
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 17
   name: Yahoo Rate Limits
@@ -258,9 +295,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 41.4
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    base: 38.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.47
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -268,13 +316,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 58.1
     discoverability: 78.6
-    operational_transparency: 68.4
-  previous_composite: 41.4
+    operational_transparency: 64.3
+  previous_composite: 42.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -283,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -55,16 +67,31 @@ apis:
   baseurl_source: spec
   description: Report asset check evaluations.
   name: Dagster Checks API
+  phrasing_intents:
+  - id: reportAssetCheck
+    intent: Report an asset check evaluation
+    question: Did my external job pass its asset check?
+  phrasing_ops: 1
   slug: dagster-checks-api
 - baseURL: http://localhost:3000
   baseurl_source: spec
   description: Report asset materialization events.
   name: Dagster Materializations API
+  phrasing_intents:
+  - id: reportAssetMaterialization
+    intent: Report an external asset was materialized
+    question: How do I tell Dagster an external asset was materialized?
+  phrasing_ops: 1
   slug: dagster-materializations-api
 - baseURL: http://localhost:3000
   baseurl_source: spec
   description: Report asset observation events.
   name: Dagster Observations API
+  phrasing_intents:
+  - id: reportAssetObservation
+    intent: Record an external asset observation
+    question: How do I tell Dagster an external asset was updated?
+  phrasing_ops: 1
   slug: dagster-observations-api
 arazzos:
 - description: Observe, materialize, and check an external asset in a single correlated event pipeline.
@@ -130,7 +157,7 @@ common:
   type: ContributionGuide
   url: https://github.com/dagster-io/dagster/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/dagster-io/dagster/blob/master/LICENSE
 - group: agent
@@ -154,17 +181,17 @@ common:
   url: https://www.postman.com/kinlaneapi/dagster/overview
 - group: design
   href: https://artifacts.apis.io/dagster/arazzo/dagster-external-asset-event-pipeline-workflow.yml
-  title: ''
+  title: Dagster External Asset Event Pipeline
   type: Arazzo
   url: arazzo/dagster-external-asset-event-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dagster/arazzo/dagster-materialize-and-check-asset-workflow.yml
-  title: ''
+  title: Dagster Materialize and Check External Asset
   type: Arazzo
   url: arazzo/dagster-materialize-and-check-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dagster/arazzo/dagster-observe-then-materialize-asset-workflow.yml
-  title: ''
+  title: Dagster Observe and Materialize External Asset
   type: Arazzo
   url: arazzo/dagster-observe-then-materialize-asset-workflow.yml
 - group: company
@@ -225,6 +252,10 @@ common:
   url: https://github.com/dagster-io/dagster
 - group: build
   title: ''
+  type: Integrations
+  url: https://docs.dagster.io/integrations/libraries
+- group: build
+  title: ''
   type: Python SDK
   url: https://pypi.org/project/dagster/
 - group: commercial
@@ -261,6 +292,30 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.dagster.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/dagster/terms/dagster-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dagster-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dagster/privacy/dagster-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dagster-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dagster/eligibility/dagster-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dagster-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dagster/data-license/dagster-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dagster-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dagster-io/skills
 created: '2026-03-03'
 description: Dagster is a data orchestration platform centered on software-defined assets with strong observability and testing support. It exposes a GraphQL API for programmatic interaction with Dagster instances and a REST API for reporting external asset materializations, checks, and observations from outside pipelines.
 finops:
@@ -296,13 +351,13 @@ modified: '2026-05-19'
 name: Dagster
 nav: Providers
 network: true
-overview: 'Dagster publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checks API, Materializations API, Observations API, and 1 more. Tagged areas include Data Engineering, Data Orchestration, Data Pipeline, ETL, and Workflows.
+overview: 'Dagster publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Checks API, Materializations API, Observations API, and 1 more. Tagged areas include Data Engineering, Data Orchestration, Data Pipeline, ETL, and Workflows.
 
 
   The Dagster catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Dagster''s developer surface includes authentication, developer portal, signup flow, documentation, API reference, getting-started guide, engineering blog, and 32 more developer resources.'
+  Dagster''s developer surface includes authentication, developer portal, signup flow, documentation, API reference, getting-started guide, engineering blog, and 38 more developer resources.'
 plans:
 - name: Dagster Plans Pricing
   plan_count: 3
@@ -310,7 +365,7 @@ plans:
 - name: Dagster Price Estimates
   plan_count: 0
   slug: dagster-price-estimates
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Dagster Rate Limits
@@ -341,26 +396,48 @@ rules:
   slug: dagster-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: base
+      contribution: 1.22
+      facet: open_source
+      score: 72.2
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.22
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 73.0
+    artifact_dirs: 32
+    catalog_earned: 69.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.0
+    catalog_gap: 45.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 27.3
-    contract_quality: 57.3
-    developer_ergonomics: 65.5
+    contract_quality: 61.7
+    developer_ergonomics: 70.2
     discoverability: 64.3
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
-    score: 65.0
-  previous_composite: 60.1
+    score: 72.2
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     contracts:
@@ -373,9 +450,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

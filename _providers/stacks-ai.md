@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -55,26 +67,84 @@ apis:
   baseurl_source: declared
   description: The analytics API from Stacks Ai — 2 operation(s) for analytics.
   name: Stacks Ai Analytics API
+  phrasing_intents:
+  - id: getAnalyticsDataApi
+    intent: List runs of a flow
+    question: How do I see the run history of one flow?
+  - id: get_org_analytics_data_api_organizations_analytics_projects_run_summary_get
+    intent: Summarize all project runs
+    question: How do I get an org-wide summary of every project run?
+  phrasing_ops: 2
   slug: stacks-ai-analytics-api
 - baseURL: https://api.stack-ai.com
   baseurl_source: declared
   description: The Knowledge Base Resources API from Stacks Ai — 2 operation(s) for knowledge base resources.
   name: Stacks Ai Knowledge Base Resources API
+  phrasing_intents:
+  - id: listKnowledgeBaseResources
+    intent: List files in a knowledge base
+    question: Which files are in my knowledge base?
+  - id: uploadKnowledgeBaseResource
+    intent: Upload a file to a knowledge base
+    question: How do I add a file to a knowledge base so it gets indexed?
+  - id: getKnowledgeBaseResource
+    intent: Get a knowledge base file
+    question: How do I look up one file in a knowledge base by its ID?
+  - id: deleteKnowledgeBaseResource
+    intent: Delete a knowledge base file
+    question: How do I remove a file from a knowledge base?
+  phrasing_ops: 4
   slug: stacks-ai-knowledge-base-resources-api
 - baseURL: https://api.stack-ai.com
   baseurl_source: declared
   description: The Knowledge Base Sync API from Stacks Ai — 1 operation(s) for knowledge base sync.
   name: Stacks Ai Knowledge Base Sync API
+  phrasing_intents:
+  - id: syncKnowledgeBase
+    intent: Synchronize a knowledge base
+    question: How do I force a knowledge base to sync its files?
+  phrasing_ops: 1
   slug: stacks-ai-knowledge-base-sync-api
 - baseURL: https://api.stack-ai.com
   baseurl_source: declared
   description: The Knowledge Bases API from Stacks Ai — 5 operation(s) for knowledge bases.
   name: Stacks Ai Knowledge Bases API
+  phrasing_intents:
+  - id: listKnowledgeBaseResources
+    intent: List files in a knowledge base
+    question: Which files are in my knowledge base?
+  - id: uploadKnowledgeBaseResource
+    intent: Upload a file to a knowledge base
+    question: How do I add a document to a knowledge base so it gets indexed?
+  - id: getKnowledgeBaseResource
+    intent: Get a file resource in a knowledge base
+    question: What are the details of one file in my knowledge base?
+  - id: deleteKnowledgeBaseResource
+    intent: Delete a file from a knowledge base
+    question: How do I remove a file from a knowledge base?
+  - id: syncKnowledgeBase
+    intent: Re-sync a knowledge base
+    question: How do I force a knowledge base to re-sync its files?
+  - id: listKnowledgeBases
+    intent: List knowledge bases
+    question: Which knowledge bases exist in my organization?
+  - id: createKnowledgeBase
+    intent: Create a knowledge base
+    question: How do I create a new knowledge base?
+  - id: getKnowledgeBase
+    intent: Get a knowledge base
+    question: What are the details of one knowledge base?
+  phrasing_ops: 10
   slug: stacks-ai-knowledge-bases-api
 - baseURL: https://api.stack-ai.com
   baseurl_source: declared
   description: The Run Flow API from Stacks Ai — 1 operation(s) for run flow.
   name: Stacks Ai Run Flow API
+  phrasing_intents:
+  - id: runDeployedFlow
+    intent: Run a deployed agentic flow
+    question: How do I trigger a deployed flow and get its result?
+  phrasing_ops: 1
   slug: stacks-ai-run-flow-api
 artifact_total: 21
 collections:
@@ -96,7 +166,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/stacks-ai/capabilities/stacks-ai-capability-edges.yml
-  title: ''
+  title: Stacks Ai Business Capability Map
   type: CapabilityMap
   url: capabilities/stacks-ai-capability-edges.yml
 - group: commercial
@@ -196,6 +266,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/stacks-ai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/stacks-ai/terms/stacks-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stacks-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stacks-ai/privacy/stacks-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stacks-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stacks-ai/compliance/stacks-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/stacks-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/stacks-ai/eligibility/stacks-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stacks-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stacks-ai/ai-preferences/stacks-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stacks-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stacks-ai/data-license/stacks-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stacks-ai-data-license.yml
 created: '2026-07-17'
 description: StackAI (Stack AI, Inc.) is an enterprise AI agent platform that lets teams build, deploy, and govern no-code agentic workflows at scale. Its visual Workflow Builder chains LLMs, knowledge bases, connections, and logic nodes into production agents that can be deployed as a REST API, chat assistant, form, or batch job. The public StackAI API runs deployed flows, manages Knowledge Bases and their file resources (upload, index, sync, cursor-paginated listing), and reads flow-run analytics. The platform targets regulated industries with SOC 2 Type II and ISO 27001 certifications, RBAC/SCIM governance, and multi-tenant, VPC, and on-premise deployment options. Backed by Lightspeed Venture Partners.
 finops:
@@ -212,18 +312,18 @@ modified: '2026-07-21'
 name: Stacks Ai
 nav: Providers
 network: true
-overview: 'Stacks Ai publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Knowledge Base Resources API, Knowledge Base Sync API, and 2 more. Tagged areas include Company, Artificial Intelligence, Agents, LLM, and No-Code.
+overview: 'Stacks Ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Analytics API, Knowledge Base Resources API, Knowledge Base Sync API, and 2 more. Tagged areas include Company, Artificial Intelligence, Agents, LLM, and No-Code.
 
 
   The Stacks Ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Stacks Ai''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 17 more developer resources.'
+  Stacks Ai''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 23 more developer resources.'
 plans:
 - name: Stacks Ai Plans Pricing
   plan_count: 2
   slug: stacks-ai-plans-pricing
-random_paper: 8
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -244,9 +344,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.8
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 15.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.33
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -254,13 +371,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 49.2
-    developer_ergonomics: 54.2
+    contract_quality: 55.6
+    developer_ergonomics: 34.3
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 53.8
+    operational_transparency: 16.7
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -276,9 +393,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -301,10 +418,13 @@ skill_count: 3
 skills:
 - name: Build and populate a StackAI knowledge base
   slug: stacks-ai-build-knowledge-base
+  url: https://artifacts.apis.io/stacks-ai/skills/stacks-ai-build-knowledge-base.md
 - name: Monitor StackAI flow-run analytics
   slug: stacks-ai-monitor-flow-runs
+  url: https://artifacts.apis.io/stacks-ai/skills/stacks-ai-monitor-flow-runs.md
 - name: Run a deployed StackAI flow
   slug: stacks-ai-run-deployed-flow
+  url: https://artifacts.apis.io/stacks-ai/skills/stacks-ai-run-deployed-flow.md
 slug: stacks-ai
 tags:
 - Company

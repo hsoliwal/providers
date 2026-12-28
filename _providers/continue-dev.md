@@ -18,38 +18,50 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Continue Dev Agentic Access
+  name: Continue Agentic Access
   operation_count: 8
   slug: continue-dev-agentic-access
   summary_line: 8 operations · 1 acting
-api_count: 1
+api_count: 3
 apis:
 - description: Open-source IDE plugins shipping for VS Code and JetBrains. Provide chat, edit, apply, autocomplete, and agent modes. Bring your own LLM (Anthropic, OpenAI, Mistral, OpenRouter, Ollama) or use the Con
   name: Continue IDE Extensions
@@ -67,8 +79,34 @@ apis:
   baseurl_source: declared
   description: The Ide API from Continue — 8 operation(s) for ide.
   name: Continue Ide API
+  phrasing_intents:
+  - id: listAssistants
+    intent: List IDE assistants with full configs
+    question: Which AI assistants are available to me in the IDE?
+  - id: getAssistant
+    intent: Get one IDE assistant by slug
+    question: How do I fetch a single assistant's configuration by its owner and package slug?
+  - id: getFreeTrialStatus
+    intent: Check my IDE free trial status
+    question: Am I still on the free trial for chat and autocomplete?
+  - id: getModelsAddOnCheckoutUrl
+    intent: Get a checkout link for the models add-on
+    question: How do I buy the models add-on for my IDE?
+  - id: getPolicy
+    intent: Get the organization's IDE policy
+    question: What policy is configured for my organization?
+  - id: syncSecrets
+    intent: Resolve and sync IDE secrets
+    question: How do I resolve my IDE secrets by name?
+  - id: listAssistantFullSlugs
+    intent: List full assistant slugs (disabled)
+    question: Is the full assistant slug list still available?
+  - id: listOrganizations
+    intent: List organizations I belong to
+    question: Which organizations is my IDE account a member of?
+  phrasing_ops: 8
   slug: continue-dev-ide-api
-artifact_total: 67
+artifact_total: 68
 collections:
 - collection_type: postman
   name: Continue Hub Ide API
@@ -80,6 +118,60 @@ collections:
   name: Continue Hub Ide API
   slug: open-continue-dev-ide-api
 common:
+- group: design
+  href: https://artifacts.apis.io/continue-dev/rules/continue-dev-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/continue-dev-rules.yml
+- group: design
+  href: https://artifacts.apis.io/continue-dev/rules/continue-dev-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/continue-dev-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/continue-dev/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/continue-dev/cli/continue-dev-cli.yml
+  title: ''
+  type: CLI
+  url: cli/continue-dev-cli.yml
+- group: design
+  href: https://artifacts.apis.io/continue-dev/errors/continue-dev-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/continue-dev-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/continue-dev/conformance/continue-dev-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/continue-dev-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/continue-dev/hosts/continue-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/continue-dev-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/continue-dev/integrations/continue-dev-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/continue-dev-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/continue-dev/vendors/continue-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/continue-dev-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/continue-dev/packages/continue-dev-packages.yml
+  title: ''
+  type: Packages
+  url: packages/continue-dev-packages.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.continue.dev/reference
 - group: operate
   title: ''
   type: IssueTracker
@@ -149,92 +241,32 @@ common:
   url: https://blog.continue.dev/
 - group: start
   title: ''
-  type: Signup
-  url: https://continue.dev/login
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.continue.dev/pricing
-- group: start
-  title: ''
   type: GettingStarted
   url: https://docs.continue.dev/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://docs.continue.dev/checks/quickstart
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://docs.continue.dev/checks/reference
-- group: docs
-  title: ''
-  type: ChecksDocs
-  url: https://continue.dev/check
 - group: other
   title: ''
   type: Hub
   url: https://hub.continue.dev/
 - group: commercial
-  title: ''
+  title: Apache 2.0
   type: License
   url: https://github.com/continuedev/continue/blob/main/LICENSE
 - group: build
-  title: ''
+  title: TypeScript SDK (continue-sdk)
   type: SDKs
   url: https://github.com/continuedev/continue/tree/main/packages/continue-sdk/typescript
 - group: build
-  title: ''
+  title: Python SDK (continue-sdk)
   type: SDKs
   url: https://github.com/continuedev/continue/tree/main/packages/continue-sdk/python
 - group: build
-  title: ''
-  type: Tools
-  url: https://github.com/continuedev/rules
-- group: build
-  title: ''
-  type: Tools
-  url: https://github.com/continuedev/create-software-factory
-- group: build
-  title: ''
-  type: Tools
-  url: https://github.com/continuedev/pollhook
-- group: build
-  title: ''
+  title: Instinct (open Next Edit model)
   type: Tools
   url: https://github.com/continuedev/instinct
 - group: build
-  title: ''
-  type: CodeExamples
-  url: https://github.com/continuedev/awesome-rules
-- group: build
-  title: ''
+  title: Continue checks library
   type: CodeExamples
   url: https://github.com/continuedev/checks
-- group: build
-  title: ''
-  type: Plugins
-  url: https://github.com/continuedev/anthropic-continue-hub
-- group: build
-  title: ''
-  type: Plugins
-  url: https://github.com/continuedev/openai-continue-hub
-- group: build
-  title: ''
-  type: Plugins
-  url: https://github.com/continuedev/mistral-continue-hub
-- group: build
-  title: ''
-  type: Plugins
-  url: https://github.com/continuedev/openrouter-continue-hub
-- group: build
-  title: ''
-  type: Plugins
-  url: https://github.com/continuedev/ollama-continue-hub
-- group: build
-  title: ''
-  type: Plugins
-  url: https://github.com/continuedev/google-continue-hub
 - group: design
   href: https://artifacts.apis.io/continue-dev/rules/continue-dev-rules.yml
   title: ''
@@ -260,18 +292,24 @@ common:
   title: ''
   type: FinOps
   url: finops/continue-dev-finops.yml
-- group: agent
+- group: commercial
+  href: https://artifacts.apis.io/continue-dev/terms/continue-dev-terms-of-service.yml
   title: ''
-  type: LlmsText
-  url: https://docs.continue.dev/llms.txt
+  type: UsageTerms
+  url: terms/continue-dev-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/continue-dev/data-license/continue-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/continue-dev-data-license.yml
 created: '2026-05-08'
 description: Continue is the open-source AI code assistant for VS Code and JetBrains, distributed under Apache 2.0. The Continue IDE extensions and the Continue CLI federate to any LLM provider — Anthropic, OpenAI, Mistral, OpenRouter, Ollama, and a Continue-managed proxy — and load their configuration from Continue Hub. Continue Hub (api.continue.dev) is the registry and IDE API that serves assistants, blocks, models, rules, prompts, docs, and MCP servers to the extensions, along with free-trial status, organization policy, secrets sync, and the Stripe checkout URL for the Models Add-On. Continue has also pivoted into "continuous AI" — source- controlled checks that live as markdown files under .continue/checks/ and run in CI as GitHub status checks.
 examples:
 - key_count: 5
-  name: Continue Dev Free Trial Status Example
+  name: Continue Free Trial Status Example
   slug: continue-dev-free-trial-status-example
 - key_count: 1
-  name: Continue Dev List Organizations Example
+  name: Continue List Organizations Example
   slug: continue-dev-list-organizations-example
 features:
 - Open-source VS Code extension with 33k+ GitHub stars on continuedev/continue
@@ -298,7 +336,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Continue Dev Finops
+  name: Continue Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: continue-dev-finops
@@ -340,7 +378,7 @@ json_schemas:
   property_count: 4
   slug: continue-dev-organization
 json_structures:
-- name: Continue Dev Assistant Structure
+- name: Continue Assistant Structure
   property_count: 7
   slug: continue-dev-assistant-structure
 jsonld:
@@ -353,21 +391,21 @@ modified: '2026-05-25'
 name: Continue
 nav: Providers
 network: true
-overview: 'Continue publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ide API, and 4 more. Tagged areas include Artificial Intelligence, Developer Tools, Code Assistant, Open Source, and VS Code.
+overview: 'Continue publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Ide API, and 4 more. Tagged areas include Artificial Intelligence, Developer Tools, Code Assistant, Open Source, and VS Code.
 
 
   The Continue catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Continue''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, pricing, getting-started guide, and 37 more developer resources.'
+  Continue''s developer surface includes CLI, API reference, authentication, developer portal, documentation, engineering blog, getting-started guide, and 34 more developer resources.'
 plans:
-- name: Continue Dev Plans Pricing
+- name: Continue Plans Pricing
   plan_count: 4
   slug: continue-dev-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 4
-  name: Continue Dev Rate Limits
+  name: Continue Rate Limits
   slug: continue-dev-rate-limits
 rules:
 - authorship: generated
@@ -395,38 +433,58 @@ rules:
   slug: continue-dev-rules
 score:
   band: developing
-  composite: 45.7
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.2
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 61.0
+    artifact_dirs: 39
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
-    contract_governance: 27.3
-    contract_quality: 60.0
-    developer_ergonomics: 63.1
-    discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 45.7
+    access_clarity: 23.4
+    contract_governance: 31.8
+    contract_quality: 71.1
+    developer_ergonomics: 79.7
+    discoverability: 69.6
+    operational_transparency: 35.7
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 1
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -434,13 +492,18 @@ score:
 screenshot: https://apis.io/screenshots/continue-dev/continue-dev-2026-06-20T174940.png
 security:
 - kind: authentication
-  name: Continue Dev Authentication
+  name: Continue Authentication
   slug: continue-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Continue Dev Domain Security
+  name: Continue Domain Security
   slug: continue-dev-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: continue-dev-list-assistants
+  slug: continue-dev-list-assistants
+  url: https://artifacts.apis.io/continue-dev/skills/continue-dev-list-assistants.md
 slug: continue-dev
 solutions:
 - description: Codify coding standards as markdown checks; AI agents enforce them in CI on every pull request.

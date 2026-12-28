@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 149
   human_in_the_loop: 0
-  name: Lanzatech Agentic Access
+  name: LanzaTech Agentic Access
   operation_count: 264
   slug: lanzatech-agentic-access
   summary_line: 264 operations · 149 acting
@@ -50,8 +62,28 @@ apis:
 - description: 'The public WordPress REST API (wp-json) of the LanzaTech website at lanzatech.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
   name: LanzaTech Website (WordPress REST)
   slug: lanzatech-com-website-wordpress-rest
-artifact_total: 6
+artifact_total: 9
 common:
+- group: design
+  href: https://artifacts.apis.io/lanzatech/rules/lanzatech-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lanzatech-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lanzatech/json-ld/lanzatech-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lanzatech-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lanzatech/vocabulary/lanzatech-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lanzatech-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/lanzatech/hosts/lanzatech-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lanzatech-hosts.yml
 - group: other
   href: https://artifacts.apis.io/lanzatech/overlays/lanzatech-wordpress-overlay.yaml
   title: ''
@@ -155,11 +187,6 @@ common:
   type: X-MCPServerCandidate
   url: mcp/lanzatech-mcp.yml
 - group: agent
-  href: https://artifacts.apis.io/lanzatech/llms/lanzatech-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/lanzatech-llms.txt
-- group: agent
   href: https://artifacts.apis.io/lanzatech/skills/_index.yml
   title: ''
   type: AgentSkill
@@ -169,9 +196,42 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lanzatech-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/lanzatech/terms/lanzatech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lanzatech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lanzatech/privacy/lanzatech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lanzatech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lanzatech/eligibility/lanzatech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lanzatech-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lanzatech/data-license/lanzatech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lanzatech-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: No machine‑readable API contract was found; the site provides only a WordPress REST endpoint and lacks OpenAPI or other specs.
+  evidence:
+  - status: 200
+    url: https://lanzatech.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
-description: LanzaTech is a carbon recycling company (Nasdaq LNZA) that uses gas fermentation to convert waste carbon into fuels and chemicals. Its technology retrofits an industrial site such as a steel mill, a ferroalloy plant or a landfill with a bioreactor in which proprietary bacteria consume carbon-rich off-gases and produce ethanol and other intermediates, marketed as CarbonSmart products and used by brands including Unilever, Coty and Zara. The company operates commercial plants in China, India and Belgium, is building the LanzaTech Porsgrunn CCUS project in Norway with Eramet, and works with LanzaJet on sustainable aviation fuel. LanzaTech publishes no developer program, but lanzatech.com runs on WordPress and exposes a fully public, unauthenticated WordPress REST API whose custom content types (news, employee, board-member, download, testimonial) model the company itself.
+description: LanzaTech is a carbon‑recycling company that transforms waste carbon streams from heavy‑industry sites into fuels, chemicals and sustainable aviation fuel using proprietary gas‑fermentation bacteria. The technology retrofits steel mills, ferro‑alloy plants, landfills and other facilities with bioreactors that convert off‑gases into ethanol and other intermediates, marketed under the CarbonSmart brand. Operating commercial plants in China, India and Belgium, LanzaTech is expanding with the Porsgrunn CCUS project in Norway alongside Eramet and collaborates with LanzaJet on SAF production. While no public developer program exists, the company’s website lanzatech.com runs on WordPress and offers a fully public, unauthenticated WordPress REST API exposing custom content types such as news, employees, board members, downloads and testimonials.
 image: https://lanzatech.com/wp-content/uploads/2022/02/LT-Logo-Navy.svg
+jsonld:
+- class_count: 1
+  name: Lanzatech Context
+  property_count: 3
+  slug: lanzatech-context
 layout: provider
 modified: '2026-07-19'
 name: LanzaTech
@@ -180,27 +240,58 @@ network: true
 overview: 'LanzaTech is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Carbon Capture, Climate Tech, Sustainability, and Synthetic Biology.
 
 
-  LanzaTech''s developer surface includes engineering blog, support, YouTube channel, authentication, and 22 more developer resources.'
-random_paper: 18
+  The LanzaTech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  LanzaTech''s developer surface includes engineering blog, support, YouTube channel, authentication, and 29 more developer resources.'
+random_paper: 34
+rate_limits:
+- limit_count: 0
+  name: LanzaTech Rate Limits
+  slug: lanzatech-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: LanzaTech API Rules
+  rule_count: 60
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 2
+    warn: 4
+  slug: lanzatech-rules
 score:
   band: emerging
-  composite: 17.4
+  composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 13.2
+      score: 16.0
+      weight: 0.15
+    base: 23.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.77
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 32.0
+    artifact_dirs: 36
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.1
   facets:
-    access_clarity: 21.1
-    contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
+    access_clarity: 29.8
+    contract_governance: 22.0
+    contract_quality: 9.9
+    developer_ergonomics: 29.7
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 18.4
+    operational_transparency: 4.8
+  previous_composite: 23.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -216,9 +307,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -227,19 +318,21 @@ score:
 screenshot: https://apis.io/screenshots/lanzatech/lanzatech-2026-07-25T224527.png
 security:
 - kind: authentication
-  name: Lanzatech Authentication
+  name: LanzaTech Authentication
   slug: lanzatech-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Lanzatech Domain Security
+  name: LanzaTech Domain Security
   slug: lanzatech-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
-- name: Map LanzaTech leadership and board
+- name: map-lanzatech-leadership-and-board
   slug: lanzatech-people-and-governance
-- name: Research LanzaTech from its own content API
+  url: https://artifacts.apis.io/lanzatech/skills/lanzatech-people-and-governance.md
+- name: research-lanzatech-from-its-own-content-api
   slug: lanzatech-research-company
+  url: https://artifacts.apis.io/lanzatech/skills/lanzatech-research-company.md
 slug: lanzatech
 tags:
 - Company

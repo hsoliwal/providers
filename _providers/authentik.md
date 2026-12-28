@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 636
   human_in_the_loop: 1
@@ -811,7 +823,7 @@ apis:
     question: Which objects still point at a given authorization code?
   phrasing_ops: 12
   slug: authentik-oauth2-api
-artifact_total: 55
+artifact_total: 60
 asyncapis:
 - description: ''
   name: Authentik Events Webhooks
@@ -819,7 +831,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/authentik/capabilities/authentik-capability-edges.yml
-  title: ''
+  title: Authentik Business Capability Map
   type: CapabilityMap
   url: capabilities/authentik-capability-edges.yml
 - group: other
@@ -1036,6 +1048,34 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://goauthentik.io/legal/privacy-policy/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://integrations.goauthentik.io
+- group: commercial
+  href: https://artifacts.apis.io/authentik/terms/authentik-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/authentik-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/authentik/privacy/authentik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/authentik-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/authentik/eligibility/authentik-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/authentik-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/authentik/data-license/authentik-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/authentik-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/goauthentik/platform
 created: '2026-03-25'
 description: Authentik is an open source identity provider from Authentik Security Inc., a public benefit company, exposing a 1,193-operation REST API at /api/v3 on every self-hosted instance. The published OpenAPI covers users, groups, applications, tokens, RBAC, flows, stages, policies, property mappings, outposts, events, blueprints, endpoint devices, privileged access management and agent accounts. authentik speaks OAuth2/OIDC (OpenID Certified), SAML 2.0, SCIM 2.0, LDAP, RADIUS, Kerberos, Proxy and the OpenID Shared Signals Framework, and ships first-party API clients for TypeScript, Python, Go and Rust plus a Terraform provider and the `ak` CLI.
 features:
@@ -1062,18 +1102,29 @@ finops:
   slug: authentik-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/authentik.png
+integrations:
+- description: Forward auth integration with major reverse proxies for transparent application authentication.
+  name: Nginx/Traefik/Caddy
+- description: Native Kubernetes deployment via Helm chart with optional operator and RBAC integration.
+  name: Kubernetes
+- description: LDAP outpost that exposes authentik users to LDAP-compatible applications without a directory server.
+  name: LDAP Directory
+- description: Native OAuth2 integration with Grafana for unified authentication in monitoring stacks.
+  name: Grafana
+- description: OIDC or SAML integration with Nextcloud for unified login in self-hosted file storage.
+  name: Nextcloud
 layout: provider
 modified: '2026-09-16'
 name: Authentik
 nav: Providers
 network: true
-overview: 'Authentik publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core API, Crypto API, Events API, and 24 more. Tagged areas include Authentication, Authorization, Identity Provider, LDAP, and OAuth.
+overview: 'Authentik publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Core API, Crypto API, Events API, and 24 more. Tagged areas include Authentication, Authorization, Identity Provider, LDAP, and OAuth.
 
 
   The Authentik catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Authentik''s developer surface includes authentication, documentation, changelog, support, pricing, engineering blog, CLI, and 41 more developer resources.'
+  Authentik''s developer surface includes authentication, documentation, changelog, support, pricing, engineering blog, CLI, and 47 more developer resources.'
 plans:
 - name: Authentik Plans Pricing
   plan_count: 3
@@ -1101,23 +1152,40 @@ rules:
   slug: authentik-rules
 score:
   band: exemplar
-  composite: 74.5
+  composite: 70.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 15.1
+      score: 38.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.93
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 61.8
-    developer_ergonomics: 82.7
+    developer_ergonomics: 83.1
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 73.3
+    operational_transparency: 57.1
+  previous_composite: 70.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1133,13 +1201,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/authentik/authentik-2026-06-20T172603.png
 security:
 - kind: authentication
@@ -1158,14 +1226,19 @@ skill_count: 5
 skills:
 - name: authentik-agent-account-token
   slug: authentik-agent-account-token
+  url: https://artifacts.apis.io/authentik/skills/authentik-agent-account-token.md
 - name: authentik-create-oauth2-application
   slug: authentik-create-oauth2-application
+  url: https://artifacts.apis.io/authentik/skills/authentik-create-oauth2-application.md
 - name: authentik-offboard-user-safely
   slug: authentik-offboard-user-safely
+  url: https://artifacts.apis.io/authentik/skills/authentik-offboard-user-safely.md
 - name: authentik-provision-user-access
   slug: authentik-provision-user-access
+  url: https://artifacts.apis.io/authentik/skills/authentik-provision-user-access.md
 - name: authentik-webhook-notifications
   slug: authentik-webhook-notifications
+  url: https://artifacts.apis.io/authentik/skills/authentik-webhook-notifications.md
 slug: authentik
 solutions:
 - description: Complete identity and access management platform deployable on any infrastructure with no vendor lock-in.

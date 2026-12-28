@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Gitlab Container Registry Agentic Access
+  name: GitLab Container Registry Agentic Access
   operation_count: 8
   slug: gitlab-container-registry-agentic-access
   summary_line: 8 operations · 3 acting
@@ -90,7 +102,7 @@ common:
   url: finops/gitlab-container-registry-finops.yml
 - group: other
   href: https://artifacts.apis.io/gitlab-container-registry/capabilities/gitlab-container-registry-capability-edges.yml
-  title: ''
+  title: GitLab Container Registry Business Capability Map
   type: CapabilityMap
   url: capabilities/gitlab-container-registry-capability-edges.yml
 - group: agent
@@ -160,7 +172,7 @@ description: GitLab Container Registry is a built-in container registry that all
 finops:
 - has_sources: false
   method: generated
-  name: Gitlab Container Registry Finops
+  name: GitLab Container Registry Finops
   primary_unit: request
   service_category: API
   slug: gitlab-container-registry-finops
@@ -171,7 +183,7 @@ modified: '2026-05-19'
 name: GitLab Container Registry
 nav: Providers
 network: true
-overview: 'GitLab Container Registry publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Repositories API and Tags API. Tagged areas include Container Images, Containers, GitLab, and Registry.
+overview: 'GitLab Container Registry publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Repositories API and Tags API. Tagged areas include Container Images, Containers, GitLab, and Registry.
 
 
   The GitLab Container Registry catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -179,13 +191,13 @@ overview: 'GitLab Container Registry publishes 2 API contracts indexed on the [A
 
   GitLab Container Registry''s developer surface includes authentication, documentation, pricing, engineering blog, and 14 more developer resources.'
 plans:
-- name: Gitlab Container Registry Plans Pricing
+- name: GitLab Container Registry Plans Pricing
   plan_count: 3
   slug: gitlab-container-registry-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Gitlab Container Registry Rate Limits
+  name: GitLab Container Registry Rate Limits
   slug: gitlab-container-registry-rate-limits
 rules:
 - authorship: unmarked
@@ -200,13 +212,24 @@ rules:
     warn: 0
   slug: gitlab-container-registry-rules
 scopes:
-- name: Gitlab Container Registry Scopes
+- name: GitLab Container Registry Scopes
   scope_count: 1
   slug: gitlab-container-registry-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 36.3
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 15.1
+      score: 33.9
+      weight: 0.15
+    base: 33.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.19
   coverage:
     artifact_dirs: 18
     catalog_earned: 38.0
@@ -216,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 0.0
-    contract_quality: 44.1
-    developer_ergonomics: 31.0
+    contract_quality: 48.0
+    developer_ergonomics: 30.2
     discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 36.3
+    operational_transparency: 35.7
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     contracts:
@@ -235,9 +258,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -246,19 +269,19 @@ score:
 screenshot: https://apis.io/screenshots/gitlab-container-registry/gitlab-container-registry-2026-06-20T181850.png
 security:
 - kind: authentication
-  name: Gitlab Container Registry Authentication
+  name: GitLab Container Registry Authentication
   slug: gitlab-container-registry-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Gitlab Container Registry Domain Security
+  name: GitLab Container Registry Domain Security
   slug: gitlab-container-registry-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Gitlab Container Registry Vulnerability Disclosure
+  name: GitLab Container Registry Vulnerability Disclosure
   slug: gitlab-container-registry-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Gitlab Container Registry Trust Center
+  name: GitLab Container Registry Trust Center
   slug: gitlab-container-registry-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, GDPR, CSA STAR
 slug: gitlab-container-registry

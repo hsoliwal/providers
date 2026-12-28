@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Public REST API for partners and integrations to access Wagepoint Company, Person, Pay Group, and Time data.
@@ -73,8 +85,13 @@ apis:
   description: The Time Entries API from Wagepoint — 2 operation(s) for time entries.
   name: Wagepoint Time Entries API
   slug: wagepoint-time-entries-api
-artifact_total: 20
+artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/wagepoint/capabilities/wagepoint-capability-edges.yml
+  title: Wagepoint Business Capability Map
+  type: CapabilityMap
+  url: capabilities/wagepoint-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/wagepoint/rules/wagepoint-rules.yml
   title: ''
@@ -171,13 +188,18 @@ common:
   title: ''
   type: Website
   url: https://wagepoint.com
+- group: other
+  href: https://artifacts.apis.io/wagepoint/compliance/wagepoint-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wagepoint-compliance.yml
 created: '2026-10-13'
 description: Wagepoint provides cloud‑based payroll software for small and medium‑size businesses in Canada. The platform simplifies payroll processing, tax calculations, and compliance for a variety of industries including healthcare, hospitality, construction, retail, and professional services. Users can run payroll, generate T4 slips, manage employee benefits, and integrate with accounting tools such as Xero and QuickBooks. Wagepoint emphasizes ease of use, automated tax filing, and dedicated support, positioning itself as a friendly, modern payroll solution for Canadian employers.
 finops:
 - has_sources: true
   method: derived
   name: Wagepoint Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: wagepoint-finops
   template: false
@@ -189,6 +211,9 @@ json_schemas:
 - name: create_time_entries_request
   property_count: 1
   slug: wagepoint-create-time-entries-request
+- name: list_items_response_pay_group_response
+  property_count: 1
+  slug: wagepoint-list-items-response-pay-group-response
 - name: paged_response_company_list_item_response
   property_count: 2
   slug: wagepoint-paged-response-company-list-item-response
@@ -211,13 +236,13 @@ modified: '2026-10-13'
 name: Wagepoint
 nav: Providers
 network: true
-overview: 'Wagepoint publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Health API, MCP API, and 4 more. Tagged areas include Company, Payroll, Canada, Software-as-a-Service, and Small Business.
+overview: 'Wagepoint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Companies API, Health API, MCP API, and 4 more. Tagged areas include Company, Payroll, Canada, Software-as-a-Service, and Small Business.
 
 
   The Wagepoint catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Wagepoint''s developer surface includes pricing, changelog, engineering blog, and 18 more developer resources.'
+  Wagepoint''s developer surface includes pricing, changelog, engineering blog, and 20 more developer resources.'
 plans:
 - name: Wagepoint Plans Pricing
   plan_count: 2
@@ -240,23 +265,40 @@ rules:
     warn: 1
   slug: wagepoint-rules
 score:
-  band: thin
-  composite: 34.9
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 18.8
+      score: 17.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.91
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 54.5
-    developer_ergonomics: 1.2
-    discoverability: 67.0
-    operational_transparency: 10.5
+    contract_quality: 59.4
+    developer_ergonomics: 2.3
+    discoverability: 67.9
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -264,7 +306,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.5
+  previous_composite: 39.9
   provenance:
     conformance: derived
     contracts:
@@ -278,10 +320,10 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -290,7 +332,7 @@ security:
 - kind: domain-security
   name: Wagepoint Domain Security
   slug: wagepoint-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: Wagepoint Trust Center
   slug: wagepoint-trust-center

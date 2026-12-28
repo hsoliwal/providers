@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: The pnpm command-line interface for managing JavaScript/Node.js packages. Provides commands for installing, updating, and removing dependencies; running package scripts; executing one-off packages via
@@ -66,107 +78,119 @@ common:
   type: DomainSecurity
   url: security/pnpm-domain-security.yml
 - group: start
-  title: ''
+  title: pnpm Website
   type: Portal
   url: https://pnpm.io
 - group: start
-  title: ''
+  title: Installation
   type: GettingStarted
   url: https://pnpm.io/installation
 - group: docs
-  title: ''
+  title: Motivation
   type: Documentation
   url: https://pnpm.io/motivation
 - group: docs
-  title: ''
+  title: pnpm CLI Reference
   type: Documentation
   url: https://pnpm.io/pnpm-cli
 - group: build
-  title: ''
+  title: pnpm on GitHub
   type: GitHubRepository
   url: https://github.com/pnpm/pnpm
 - group: build
-  title: ''
+  title: pnpm GitHub Organization
   type: GitHubOrganization
   url: https://github.com/pnpm
 - group: operate
-  title: ''
+  title: pnpm Releases
   type: ReleaseNotes
   url: https://github.com/pnpm/pnpm/releases
 - group: commercial
-  title: ''
+  title: MIT License
   type: Legal
   url: https://github.com/pnpm/pnpm/blob/main/LICENSE
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://github.com/pnpm/pnpm/blob/main/CHANGELOG.md
 - group: operate
-  title: ''
+  title: Issues
   type: Support
   url: https://github.com/pnpm/pnpm/issues
 - group: operate
-  title: ''
+  title: GitHub Discussions
   type: Support
   url: https://github.com/pnpm/pnpm/discussions
 - group: operate
-  title: ''
+  title: pnpm Discord
   type: Contact
   url: https://chat.pnpm.io/
 - group: other
-  title: ''
+  title: pnpm on X
   type: X
   url: https://x.com/pnpmjs
 - group: operate
-  title: ''
+  title: pnpm on Bluesky
   type: Contact
   url: https://bsky.app/profile/pnpm.io
 - group: learn
-  title: ''
+  title: pnpm on YouTube
   type: YouTube
   url: https://www.youtube.com/@pnpmjs
 - group: operate
-  title: ''
+  title: pnpm on Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/pnpm
 - group: build
-  title: ''
+  title: pnpm on npm
   type: SDKs
   url: https://www.npmjs.com/package/pnpm
 - group: build
-  title: ''
+  title: '@pnpm/exe (bundled executable)'
   type: SDKs
   url: https://www.npmjs.com/package/@pnpm/exe
+- group: build
+  title: pnpm/action-setup (GitHub Action)
+  type: Integrations
+  url: https://github.com/pnpm/action-setup
+- group: build
+  title: pnpm/setup (multi-runtime GitHub Action)
+  type: Integrations
+  url: https://github.com/pnpm/setup
+- group: build
+  title: pnpm/exec
+  type: Integrations
+  url: https://github.com/pnpm/exec
 - group: commercial
-  title: ''
+  title: pnpm on Open Collective
   type: Pricing
   url: https://opencollective.com/pnpm
 - group: commercial
-  title: ''
+  title: GitHub Sponsors
   type: Pricing
   url: https://github.com/sponsors/pnpm
 - group: company
-  title: ''
+  title: pnpm Blog
   type: Blog
   url: https://pnpm.io/blog
 - group: docs
-  title: ''
+  title: Feature comparison vs npm/Yarn
   type: Documentation
   url: https://pnpm.io/feature-comparison
 - group: docs
-  title: ''
+  title: Benchmarks
   type: Documentation
   url: https://pnpm.io/benchmarks
 - group: operate
-  title: ''
+  title: FAQ
   type: FAQ
   url: https://pnpm.io/faq
 - group: other
-  title: ''
+  title: Who uses pnpm
   type: Showcase
   url: https://pnpm.io/uses
 - group: docs
-  title: ''
+  title: pnpm RFCs
   type: Documentation
   url: https://github.com/pnpm/rfcs
 created: '2026-05-25'
@@ -232,11 +256,22 @@ network: true
 overview: 'pnpm is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Node.js, Package Manager, Monorepo, JavaScript, and Open Source.
 
 
-  pnpm''s developer surface includes developer portal, getting-started guide, documentation, release notes, legal docs, changelog, support, and 21 more developer resources.'
-random_paper: 11
+  pnpm''s developer surface includes developer portal, getting-started guide, documentation, release notes, legal docs, changelog, support, and 24 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 18.8
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 19.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.49
   coverage:
     artifact_dirs: 6
     catalog_earned: 35.0
@@ -246,21 +281,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 18.8
+    operational_transparency: 19.0
+  previous_composite: 17.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -269,7 +305,7 @@ score:
 screenshot: https://apis.io/screenshots/pnpm/pnpm-2026-06-20T191821.png
 security:
 - kind: domain-security
-  name: Pnpm Domain Security
+  name: pnpm Domain Security
   slug: pnpm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pnpm

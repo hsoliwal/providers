@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -15,37 +15,49 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Attomdata Agentic Access
+  name: ATTOM Agentic Access
   operation_count: 47
   slug: attomdata-agentic-access
   summary_line: 47 operations
@@ -66,8 +78,8 @@ apis:
   description: Automated Valuation Model — current AVM, AVM history, and rental AVM.
   name: ATTOM AVM API
   slug: attomdata-avm-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: GeoJSON boundary polygons by geography identifier.
   name: ATTOM Boundary API
   slug: attomdata-boundary-api
@@ -76,13 +88,13 @@ apis:
   description: Building permit records associated with a property.
   name: ATTOM Building Permits API
   slug: attomdata-building-permits-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Neighborhood community profile (demographics, crime, weather, commute).
   name: ATTOM Community API
   slug: attomdata-community-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Geographic hierarchy lookup from coordinates.
   name: ATTOM Hierarchy API
   slug: attomdata-hierarchy-api
@@ -91,28 +103,28 @@ apis:
   description: Estimated home equity calculations.
   name: ATTOM Home Equity API
   slug: attomdata-home-equity-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Resolve a location by geoIdV4.
   name: ATTOM Location API
   slug: attomdata-location-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Lookup of state, county, CBSA, and geoID metadata.
   name: ATTOM Lookup API
   slug: attomdata-lookup-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Vector parcel boundary tiles.
   name: ATTOM Parcel Tiles API
   slug: attomdata-parcel-tiles-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Lookup of POI categories, lines of business, and industries.
   name: ATTOM POI Categories API
   slug: attomdata-poi-categories-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Search points of interest by point or address.
   name: ATTOM POI Search API
   slug: attomdata-poi-search-api
@@ -213,13 +225,85 @@ collections:
   name: ATTOM Area All Events School API
   slug: open-attomdata-school-api
 common:
+- group: build
+  href: https://artifacts.apis.io/attomdata/packages/attomdata-packages.yml
+  title: ''
+  type: Packages
+  url: packages/attomdata-packages.yml
+- group: design
+  href: https://artifacts.apis.io/attomdata/rules/attomdata-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/attomdata-rules.yml
+- group: design
+  href: https://artifacts.apis.io/attomdata/rules/attomdata-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/attomdata-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/attomdata/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/attomdata/data-model/attomdata-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/attomdata-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/attomdata/errors/attomdata-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/attomdata-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/attomdata/conformance/attomdata-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/attomdata-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/attomdata/llms/attomdata-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/attomdata-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/attomdata/well-known/attomdata-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/attomdata-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/attomdata/hosts/attomdata-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/attomdata-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/attomdata/integrations/attomdata-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/attomdata-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/attomdata/vendors/attomdata-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/attomdata-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.attomdata.com/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.attomdata.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.attomdata.com/news/most-recent/20743-2/
 - group: company
   title: ''
   type: Website
   url: https://www.attomdata.com
 - group: other
   href: https://artifacts.apis.io/attomdata/capabilities/attomdata-capability-edges.yml
-  title: ''
+  title: ATTOM Business Capability Map
   type: CapabilityMap
   url: capabilities/attomdata-capability-edges.yml
 - group: agent
@@ -238,99 +322,99 @@ common:
   type: Authentication
   url: authentication/attomdata-authentication.yml
 - group: start
-  title: ''
+  title: ATTOM Home
   type: Portal
   url: https://www.attomdata.com/
 - group: start
-  title: ''
+  title: ATTOM Developer Platform
   type: DeveloperPortal
   url: https://api.developer.attomdata.com/
 - group: docs
-  title: ''
+  title: ATTOM API Documentation
   type: Documentation
   url: https://api.developer.attomdata.com/docs
 - group: docs
-  title: ''
+  title: ATTOM Developer Guides
   type: Documentation
   url: https://api.developer.attomdata.com/docs/guides
 - group: start
-  title: ''
+  title: Sign Up — Free 30-Day Trial
   type: Signup
   url: https://api.developer.attomdata.com/signup
 - group: start
-  title: ''
+  title: Developer Login
   type: Login
   url: https://api.developer.attomdata.com/login
 - group: docs
-  title: ''
+  title: Property Data API
   type: Documentation
   url: https://www.attomdata.com/solutions/property-data-api/
 - group: docs
-  title: ''
+  title: Bulk Data Licensing
   type: Documentation
   url: https://www.attomdata.com/solutions/bulk-data-licensing/
 - group: docs
-  title: ''
+  title: Cloud Data Delivery (Snowflake, Databricks, MCP)
   type: Documentation
   url: https://www.attomdata.com/solutions/cloud-delivery/
 - group: docs
-  title: ''
+  title: All Data Categories
   type: Documentation
   url: https://www.attomdata.com/data/
 - group: company
-  title: ''
+  title: ATTOM Insights (Blog)
   type: Blog
   url: https://www.attomdata.com/news/most-recent/
 - group: docs
-  title: ''
+  title: White Papers
   type: Documentation
   url: https://www.attomdata.com/insights/white-papers/
 - group: docs
-  title: ''
+  title: Webinars
   type: Documentation
   url: https://www.attomdata.com/webinars/
 - group: docs
-  title: ''
+  title: Glossary
   type: Documentation
   url: https://www.attomdata.com/glossary/
 - group: operate
-  title: ''
+  title: Contact ATTOM
   type: Support
   url: https://www.attomdata.com/contact-us/
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/attomdata
 - group: company
-  title: ''
+  title: X / Twitter
   type: Twitter
   url: https://twitter.com/attomdata
 - group: company
-  title: ''
+  title: Facebook
   type: Facebook
   url: https://www.facebook.com/attomdata
 - group: build
-  title: ''
+  title: ATTOM GitHub Org
   type: GitHub
   url: https://github.com/AttomDataSolutions
 - group: build
-  title: ''
+  title: Postman Collections — Property and Area APIs
   type: Postman
   url: https://github.com/AttomDataSolutions/postman-collections
 - group: build
-  title: ''
+  title: Sample Code Repository (PHP)
   type: SDKs
   url: https://github.com/AttomDataSolutions/Sample_Code
 - group: build
-  title: ''
+  title: School Sample Code (PHP)
   type: SDKs
   url: https://github.com/AttomDataSolutions/School_Sample_Code
 - group: build
-  title: ''
+  title: POI Sample Code (PHP)
   type: SDKs
   url: https://github.com/AttomDataSolutions/POI_Sample_Code
 - group: build
-  title: ''
+  title: Community Sample Code (PHP)
   type: SDKs
   url: https://github.com/AttomDataSolutions/Community_Sample_Code
 - group: operate
@@ -363,11 +447,19 @@ common:
   type: SpectralRules
   url: rules/attomdata-rules.yml
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://www.attomdata.com/news/company-news/delivery-solutions/connecting-ai-agents-to-property-data-with-mcp/
+coverage:
+  checked: '2026-12-07'
+  detail: API documentation pages return JavaScript-rendered HTML shells, preventing machine-readable spec retrieval.
+  evidence:
+  - status: 200
+    url: https://cloud.attomdata.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
-description: ATTOM is a property-data provider. Its API covers assessments, automated valuation models, sales and transaction history, building permits, foreclosures, owner and boundary data, school and community attributes, and property events.
+description: ATTOM is the premier provider of AI‑ready property and real estate data, offering a one‑stop shop for premium property information with flexible delivery solutions. Its APIs deliver assessments, automated valuation models, sales and transaction history, building permits, foreclosures, owner and boundary data, school and community attributes, and property events, supporting AI agents, cloud delivery, and bulk licensing.
 examples:
 - key_count: 3
   name: Attom Area Hierarchy Example
@@ -384,7 +476,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Attomdata Finops
+  name: ATTOM Finops
   primary_unit: ''
   service_category: ''
   slug: attomdata-finops
@@ -419,21 +511,21 @@ modified: '2026-09-15'
 name: ATTOM
 nav: Providers
 network: true
-overview: 'ATTOM publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including All Events API, Assessment API, AVM API, and 15 more. Tagged areas include Real Estate, Property Data, Property Intelligence, Mortgage, and AVM.
+overview: 'ATTOM publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including All Events API, Assessment API, AVM API, and 15 more. Tagged areas include Real Estate, Property Data, Property Intelligence, Mortgage, and AVM.
 
 
   The ATTOM catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ATTOM''s developer surface includes authentication, developer portal, documentation, signup flow, engineering blog, support, GitHub presence, and 29 more developer resources.'
+  ATTOM''s developer surface includes authentication, developer portal, documentation, signup flow, engineering blog, support, GitHub presence, and 44 more developer resources.'
 plans:
-- name: Attomdata Plans Pricing
+- name: ATTOM Plans Pricing
   plan_count: 4
   slug: attomdata-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 0
-  name: Attomdata Rate Limits
+  name: ATTOM Rate Limits
   slug: attomdata-rate-limits
 rules:
 - authorship: generated
@@ -461,9 +553,20 @@ rules:
   slug: attomdata-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 16.6
+      score: 18.8
+      weight: 0.15
+    base: 52.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.63
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 35
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
@@ -471,28 +574,41 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
-    contract_governance: 27.3
-    contract_quality: 65.5
-    developer_ergonomics: 59.5
-    discoverability: 71.4
-    operational_transparency: 5.3
-  previous_composite: 43.3
+    access_clarity: 34.0
+    contract_governance: 45.5
+    contract_quality: 74.0
+    developer_ergonomics: 64.4
+    discoverability: 80.4
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 18
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -501,11 +617,11 @@ score:
 screenshot: https://apis.io/screenshots/attomdata/attomdata-2026-06-20T172541.png
 security:
 - kind: authentication
-  name: Attomdata Authentication
+  name: ATTOM Authentication
   slug: attomdata-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Attomdata Domain Security
+  name: ATTOM Domain Security
   slug: attomdata-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: attomdata

@@ -15,34 +15,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Leadgenius Agentic Access
+  name: LeadGenius Agentic Access
   operation_count: 11
   slug: leadgenius-agentic-access
   summary_line: 11 operations · 5 acting
@@ -52,26 +64,69 @@ apis:
   baseurl_source: declared
   description: Create, update and inspect enrichment campaigns.
   name: LeadGenius Campaigns API
+  phrasing_intents:
+  - id: createCampaign
+    intent: Create an enrichment campaign
+    question: How do I create a campaign that appends new contacts to my records?
+  - id: updateCampaign
+    intent: Update a campaign's webhook URL
+    question: How do I change the webhook URL on an existing campaign?
+  phrasing_ops: 2
   slug: leadgenius-campaigns-api
 - baseURL: https://leadgenius.com/api/v1/
   baseurl_source: declared
   description: Submit accounts and contacts that should be excluded from enrichment.
   name: LeadGenius Exclusion API
+  phrasing_intents:
+  - id: uploadExclusionRecords
+    intent: Exclude accounts and contacts from enrichment
+    question: How do I stop LeadGenius from enriching certain company records?
+  phrasing_ops: 1
   slug: leadgenius-exclusion-api
 - baseURL: https://leadgenius.com/api/v1/
   baseurl_source: declared
   description: Real-time single-record account/contact enrichment and contact append.
   name: LeadGenius Rapid Enrichment API
+  phrasing_intents:
+  - id: createRapidEnrichmentRequest
+    intent: Submit a rapid enrichment request
+    question: How do I enrich a company's record in real time?
+  - id: listEnrichmentRequests
+    intent: List rapid enrichment requests
+    question: Which rapid enrichment requests have I submitted?
+  - id: retrieveEnrichedRecord
+    intent: Get an enriched record
+    question: What data came back for a rapid enrichment request?
+  phrasing_ops: 3
   slug: leadgenius-rapid-enrichment-api
 - baseURL: https://leadgenius.com/api/v1/
   baseurl_source: declared
   description: Upload records to a campaign and retrieve enriched results.
   name: LeadGenius Records API
+  phrasing_intents:
+  - id: getUploadRequestSample
+    intent: Get a sample upload payload for a campaign
+    question: What field names and campaign identifier does a campaign need for enrichment records?
+  - id: uploadRecordsToCampaign
+    intent: Upload account and contact records to a campaign
+    question: How do I send up to 200 account and contact records to a campaign for enrichment?
+  - id: retrieveCampaignRecords
+    intent: Check a campaign's status and retrieve its records
+    question: Has my enrichment campaign finished, and what records came back?
+  phrasing_ops: 3
   slug: leadgenius-records-api
 - baseURL: https://leadgenius.com/api/v1/
   baseurl_source: declared
   description: Subscription usage and enrichment request statistics.
   name: LeadGenius Usage API
+  phrasing_intents:
+  - id: getApiUsageStats
+    intent: Check API subscription usage
+    question: How many records have I uploaded, enriched and deduplicated under my API subscription?
+  - id: getEnrichmentStats
+    intent: Get enrichment request statistics
+    question: How many enrichment requests have I made recently?
+  phrasing_ops: 2
   slug: leadgenius-usage-api
 - baseURL: https://leadgenius.com/api/v1/
   baseurl_source: declared
@@ -249,6 +304,21 @@ common:
   title: ''
   type: Plans
   url: plans/leadgenius-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/leadgenius/terms/leadgenius-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leadgenius-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leadgenius/privacy/leadgenius-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leadgenius-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leadgenius/eligibility/leadgenius-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leadgenius-eligibility.yml
 created: '2026-07-17'
 description: LeadGenius provides precision B2B contact and account intelligence for go-to-market teams, combining machine learning with a global team of human researchers so every contact and account is human-verified before delivery. The company reports 400+ customers, coverage across 42 countries and 3 billion+ data records served, with products spanning contact behavioral intelligence, advanced contact tags, contact monitoring, social tracking, buying-committee coverage and privacy compliance. Its developer surface is the LeadGenius Enrichment API — a RESTful, API-key authenticated service documented at docs.leadgenius.com that supports company enrichment, contact enrichment and contact append, offered both as asynchronous Campaigns (create a campaign, upload up to 200 records per request, receive a record-finalized webhook, retrieve the enriched results) and as real-time "rapid enrichment" requests submitted and collected by id.
 image: https://cdn.prod.website-files.com/688ff1b200d9d4cf5019d518/68906378722ec3a7e64df624_logo.svg
@@ -257,21 +327,21 @@ modified: '2026-09-16'
 name: LeadGenius
 nav: Providers
 network: true
-overview: 'LeadGenius publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Exclusion API, Rapid Enrichment API, and 3 more. Tagged areas include Company, Data Enrichment, Lead Generation, Sales, and Marketing.
+overview: 'LeadGenius publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Campaigns API, Exclusion API, Rapid Enrichment API, and 3 more. Tagged areas include Company, Data Enrichment, Lead Generation, Sales, and Marketing.
 
 
   The LeadGenius catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LeadGenius'' developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 26 more developer resources.'
+  LeadGenius'' developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 29 more developer resources.'
 plans:
-- name: Leadgenius Plans Pricing
+- name: LeadGenius Plans Pricing
   plan_count: 0
   slug: leadgenius-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: Leadgenius Rate Limits
+  name: LeadGenius Rate Limits
   slug: leadgenius-rate-limits
 rules:
 - authorship: generated
@@ -288,9 +358,26 @@ rules:
   slug: leadgenius-rules
 score:
   band: thin
-  composite: 38.1
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 15.1
+      score: 26.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.85
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -298,13 +385,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 60.8
-    developer_ergonomics: 8.9
+    contract_quality: 62.7
+    developer_ergonomics: 8.7
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 38.1
+    operational_transparency: 23.8
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,9 +413,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -336,21 +423,24 @@ score:
 screenshot: https://apis.io/screenshots/leadgenius/leadgenius-2026-07-25T224714.png
 security:
 - kind: authentication
-  name: Leadgenius Authentication
+  name: LeadGenius Authentication
   slug: leadgenius-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Leadgenius Domain Security
+  name: LeadGenius Domain Security
   slug: leadgenius-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Append a buying committee to an account with LeadGenius
   slug: leadgenius-append-buying-committee
+  url: https://artifacts.apis.io/leadgenius/skills/leadgenius-append-buying-committee.md
 - name: Run a batch enrichment campaign with LeadGenius
   slug: leadgenius-batch-campaign-enrichment
+  url: https://artifacts.apis.io/leadgenius/skills/leadgenius-batch-campaign-enrichment.md
 - name: Enrich a company in real time with LeadGenius
   slug: leadgenius-rapid-enrich-account
+  url: https://artifacts.apis.io/leadgenius/skills/leadgenius-rapid-enrich-account.md
 slug: leadgenius
 tags:
 - Company

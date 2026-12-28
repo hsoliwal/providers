@@ -18,124 +18,156 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 5
 common:
 - group: company
-  title: ''
+  title: Too Good To Go
   type: Website
   url: https://www.toogoodtogo.com/en-us
 - group: start
-  title: ''
+  title: MyStore partner portal login
   type: Login
   url: https://store.toogoodtogo.com/
 - group: operate
-  title: ''
+  title: Too Good To Go status page
   type: StatusPage
   url: https://status.toogoodtogo.com/
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/security/too-good-to-go-trust-center.yml
-  title: ''
+  title: Trust center — SOC 2 Type 2, PCI DSS v4.0.1
   type: TrustCenter
   url: security/too-good-to-go-trust-center.yml
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/security/too-good-to-go-trust-center.yml
-  title: ''
+  title: Published certifications (SOC 2 Type 2, PCI DSS v4.0.1)
   type: Compliance
   url: security/too-good-to-go-trust-center.yml
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/security/too-good-to-go-vulnerability-disclosure.yml
-  title: ''
+  title: Security vulnerability disclosure
   type: Security
   url: security/too-good-to-go-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/security/too-good-to-go-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability disclosure profile
   type: VulnerabilityDisclosure
   url: security/too-good-to-go-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/security/too-good-to-go-domain-security.yml
-  title: ''
+  title: Domain security posture
   type: DomainSecurity
   url: security/too-good-to-go-domain-security.yml
 - group: commercial
-  title: ''
+  title: Terms and conditions for using the app
   type: TermsOfService
   url: https://www.toogoodtogo.com/en-gb/terms-and-conditions-using-the-app
 - group: commercial
-  title: ''
+  title: Privacy policy
   type: PrivacyPolicy
   url: https://www.toogoodtogo.com/en-us/privacy-policy
 - group: agent
   href: https://artifacts.apis.io/too-good-to-go/well-known/too-good-to-go-well-known.yml
-  title: ''
+  title: Well-known document probe
   type: WellKnown
   url: well-known/too-good-to-go-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/well-known/too-good-to-go-security.txt
-  title: ''
+  title: security.txt (RFC 9116)
   type: SecurityTxt
   url: well-known/too-good-to-go-security.txt
 - group: design
   href: https://artifacts.apis.io/too-good-to-go/lifecycle/too-good-to-go-lifecycle.yml
-  title: ''
+  title: Lifecycle and operational posture
   type: Lifecycle
   url: lifecycle/too-good-to-go-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/too-good-to-go/conformance/too-good-to-go-conformance.yml
-  title: ''
+  title: Standards conformance
   type: Conformance
   url: conformance/too-good-to-go-conformance.yml
 - group: design
   href: https://artifacts.apis.io/too-good-to-go/errors/too-good-to-go-problem-types.yml
-  title: ''
+  title: Observed error envelopes
   type: ErrorCatalog
   url: errors/too-good-to-go-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/too-good-to-go/conventions/too-good-to-go-conventions.yml
-  title: ''
+  title: API conventions and reversibility
   type: Conventions
   url: conventions/too-good-to-go-conventions.yml
 - group: build
   href: https://artifacts.apis.io/too-good-to-go/packages/too-good-to-go-packages.yml
-  title: ''
+  title: Client packages (no first-party SDK)
   type: Packages
   url: packages/too-good-to-go-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/too-good-to-go/plans/too-good-to-go-plans-pricing.yml
-  title: ''
+  title: Plans and pricing
   type: Plans
   url: plans/too-good-to-go-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/too-good-to-go/rate-limits/too-good-to-go-rate-limits.yml
-  title: ''
+  title: Rate limits
   type: RateLimits
   url: rate-limits/too-good-to-go-rate-limits.yml
 - group: agent
   href: https://artifacts.apis.io/too-good-to-go/llms/too-good-to-go-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/too-good-to-go-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/too-good-to-go/terms/too-good-to-go-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/too-good-to-go-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/too-good-to-go/privacy/too-good-to-go-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/too-good-to-go-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/too-good-to-go/eligibility/too-good-to-go-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/too-good-to-go-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/too-good-to-go/ai-preferences/too-good-to-go-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/too-good-to-go-ai-preferences.yml
 coverage:
   checked: '2026-08-30'
   detail: Too Good To Go runs a developer subdomain at developers.toogoodtogo.com, but it answers 401 with a "Login with JumpCloud" SSO interstitial, and its two live backends (api.toogoodtogo.com and apptoogoodtogo.com) return RFC 9457 404s on all 13 OpenAPI, Swagger and GraphQL discovery paths — the only machine surface is the private mobile-app and MyStore partner backend, fronted by DataDome.
@@ -173,9 +205,20 @@ rate_limits:
   slug: too-good-to-go-rate-limits
 score:
   band: emerging
-  composite: 19.3
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.84
+      facet: regulatory
+      mean: 15.1
+      score: 27.4
+      weight: 0.15
+    base: 20.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.67
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -183,12 +226,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 55.4
-    operational_transparency: 26.3
+    discoverability: 66.1
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -197,18 +240,22 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 19.3
+  previous_composite: 22.7
   provenance:
     conformance: first-party
     mcp: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

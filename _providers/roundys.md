@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: As a Kroger subsidiary, Roundy's stores (Pick 'n Save, Metro Market, Mariano's) are accessible through the Kroger Developer Platform product catalog API. The API enables searching and browsing product
@@ -123,7 +135,7 @@ description: 'Roundy''s, Inc. is a Midwest grocery retailer and wholly-owned sub
 finops:
 - has_sources: false
   method: generated
-  name: Roundys Finops
+  name: Roundy's Finops
   primary_unit: request
   service_category: API
   slug: roundys-finops
@@ -134,7 +146,7 @@ json_schemas:
   property_count: 2
   slug: roundys-store
 json_structures:
-- name: Roundys Store Structure
+- name: Roundy's Store Structure
   property_count: 0
   slug: roundys-store-structure
 jsonld:
@@ -152,7 +164,7 @@ overview: 'Roundy''s is listed with 4 APIs on the [APIs.io](https://apis.io/) ne
 
   The Roundy''s catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
 plans:
-- name: Roundys Plans Pricing
+- name: Roundy's Plans Pricing
   plan_count: 3
   slug: roundys-plans-pricing
 press:
@@ -171,10 +183,10 @@ press:
 - date: ''
   title: Kroger Outlines Plan to Redefine the Way America Eats ...
   url: https://www.prnewswire.com/news-releases/kroger-outlines-plan-to-redefine-the-way-america-eats-and-to-deliver-value-for-customers--shareholders-300534819.html
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 5
-  name: Roundys Rate Limits
+  name: Roundy's Rate Limits
   slug: roundys-rate-limits
 rules:
 - authorship: generated
@@ -190,7 +202,18 @@ rules:
   slug: roundys-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 19.7
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    base: 21.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.11
   coverage:
     artifact_dirs: 15
     catalog_earned: 53.8
@@ -200,21 +223,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 30.7
-    developer_ergonomics: 4.8
+    contract_quality: 36.5
+    developer_ergonomics: 4.7
     discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 19.7
+    operational_transparency: 7.1
+  previous_composite: 20.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -223,7 +247,7 @@ score:
 screenshot: https://apis.io/screenshots/roundys/roundys-2026-06-20T193225.png
 security:
 - kind: domain-security
-  name: Roundys Domain Security
+  name: Roundy's Domain Security
   slug: roundys-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: roundys

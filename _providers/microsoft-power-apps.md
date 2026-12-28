@@ -20,30 +20,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_registry_listing: listed
+    mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 41.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -84,16 +96,58 @@ apis:
   baseurl_source: declared
   description: Operations on the account entity set. An account represents a business that is a customer or potential customer, typically the company billed in business transactions.
   name: Microsoft Power Apps Accounts API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List accounts in Dataverse
+    question: How do I list all accounts in my Dataverse environment?
+  - id: createAccount
+    intent: Create an account record
+    question: How do I add a new company account to Dataverse?
+  - id: getAccount
+    intent: Retrieve one account
+    question: How do I look up a single account by its ID?
+  - id: updateAccount
+    intent: Update an existing account
+    question: How do I change an existing account's revenue or phone number?
+  - id: deleteAccount
+    intent: Delete an account
+    question: How do I delete an account record?
+  phrasing_ops: 5
   slug: microsoft-power-apps-accounts-api
 - baseURL: https://api.powerapps.com
   baseurl_source: declared
   description: Operations on the contact entity set. A contact represents a person with whom a business unit has a relationship, such as a customer, supplier, or colleague.
   name: Microsoft Power Apps Contacts API
+  phrasing_intents:
+  - id: getContacts
+    intent: List contacts in Dataverse
+    question: How do I pull all the contacts stored in my Dataverse environment?
+  - id: createContact
+    intent: Create a contact record
+    question: How do I add a new person to my Dataverse contacts?
+  - id: getContact
+    intent: Get one contact by ID
+    question: How do I look up a single contact when I know its GUID?
+  - id: updateContact
+    intent: Update a contact's details
+    question: How do I change an existing contact's email or phone number?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I remove a contact from Dataverse?
+  phrasing_ops: 5
   slug: microsoft-power-apps-contacts-api
 - baseURL: https://api.powerapps.com
   baseurl_source: declared
   description: Operations on the entity definition entity set. Provides metadata about Dataverse tables (entities) including their logical names, collection names, and structural information. Read-only access via Re
   name: Microsoft Power Apps Entities API
+  phrasing_intents:
+  - id: getEntities
+    intent: List entity definitions in Dataverse
+    question: Which tables are available in my Dataverse environment?
+  - id: getEntity
+    intent: Get one entity definition
+    question: What are the details of a specific table definition?
+  phrasing_ops: 2
   slug: microsoft-power-apps-entities-api
 - description: APIs for building custom components using the Power Apps Component Framework (PCF).
   name: Power Apps Component Framework API
@@ -104,7 +158,7 @@ apis:
 - description: Custom connectors allow you to create wrappers around REST or SOAP APIs for use in Power Apps, Power Automate, Logic Apps, and Copilot Studio, enabling integration with services not available as prebu
   name: Custom Connectors API
   slug: custom-connectors-api
-artifact_total: 78
+artifact_total: 80
 collections:
 - collection_type: postman
   name: Microsoft Power Apps Microsoft Dataverse Web Accounts API
@@ -128,6 +182,30 @@ collections:
   name: Microsoft Power Apps Microsoft Dataverse Web Accounts Entities API
   slug: open-microsoft-power-apps-entities-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/microsoft-power-apps/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-power-apps/cli/microsoft-power-apps-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-power-apps-cli.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-power-apps/conventions/microsoft-power-apps-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/microsoft-power-apps-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/power-platform/important-changes-coming
+- group: design
+  href: https://artifacts.apis.io/microsoft-power-apps/lifecycle/microsoft-power-apps-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-power-apps-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-power-apps/rules/microsoft-power-apps-spectral-rules.yml
   title: ''
@@ -184,7 +262,7 @@ common:
   url: https://news.microsoft.com/leadership
 - group: other
   href: https://artifacts.apis.io/microsoft-power-apps/capabilities/microsoft-power-apps-capability-edges.yml
-  title: ''
+  title: Microsoft Power Apps Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-power-apps-capability-edges.yml
 - group: commercial
@@ -488,13 +566,13 @@ modified: '2026-05-19'
 name: Microsoft Power Apps
 nav: Providers
 network: true
-overview: 'Microsoft Power Apps publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Contacts API, Entities API, and 12 more. Tagged areas include Business Applications, Cloud, Enterprise, Low-Code, and Microsoft.
+overview: 'Microsoft Power Apps publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounts API, Contacts API, Entities API, and 12 more. Tagged areas include Business Applications, Cloud, Enterprise, Low-Code, and Microsoft.
 
 
   The Microsoft Power Apps catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Power Apps'' developer surface includes developer portal, getting-started guide, changelog, authentication, engineering blog, pricing, support, and 44 more developer resources.'
+  Microsoft Power Apps'' developer surface includes CLI, developer portal, getting-started guide, changelog, authentication, engineering blog, pricing, and 49 more developer resources.'
 plans:
 - name: Microsoft Power Apps Plans Pricing
   plan_count: 5
@@ -502,7 +580,7 @@ plans:
 - name: Microsoft Power Apps Price Estimates
   plan_count: 0
   slug: microsoft-power-apps-price-estimates
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 9
   name: Microsoft Power Apps Rate Limits
@@ -550,23 +628,40 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 66.0
+  composite: 64.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 13.2
+      score: 34.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.7
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 78.4
     catalog_earned_first_party: 24.0
     catalog_gap: 36.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.4
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 64.7
-    developer_ergonomics: 76.7
-    discoverability: 65.0
-    operational_transparency: 68.4
-  previous_composite: 60.6
+    contract_quality: 74.3
+    developer_ergonomics: 72.7
+    discoverability: 61.7
+    operational_transparency: 71.4
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -576,15 +671,16 @@ score:
       marker_coverage: 0.0
       total: 3
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 34.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -602,6 +698,14 @@ security:
   name: Microsoft Power Apps Vulnerability Disclosure
   slug: microsoft-power-apps-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: microsoft-power-apps-manage-accounts
+  slug: microsoft-power-apps-manage-accounts
+  url: https://artifacts.apis.io/microsoft-power-apps/skills/microsoft-power-apps-manage-accounts.md
+- name: microsoft-power-apps-manage-contacts
+  slug: microsoft-power-apps-manage-contacts
+  url: https://artifacts.apis.io/microsoft-power-apps/skills/microsoft-power-apps-manage-contacts.md
 slug: microsoft-power-apps
 tags:
 - Business Applications

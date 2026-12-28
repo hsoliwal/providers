@@ -19,34 +19,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
-  name: Dottedsign Com Agentic Access
+  name: DottedSign Agentic Access
   operation_count: 58
   slug: dottedsign-com-agentic-access
   summary_line: 58 operations · 36 acting
@@ -93,6 +105,11 @@ asyncapis:
   name: Dottedsign Com Webhooks
   slug: dottedsign-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/dottedsign-com/capabilities/dottedsign-com-capability-edges.yml
+  title: DottedSign Business Capability Map
+  type: CapabilityMap
+  url: capabilities/dottedsign-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dottedsign-com/agentic-access/dottedsign-com-agentic-access.yml
   title: ''
@@ -364,11 +381,11 @@ overview: 'DottedSign publishes 7 API contracts indexed on the [APIs.io](https:/
   The DottedSign catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DottedSign''s developer surface includes changelog, authentication, support, pricing, API reference, getting-started guide, documentation, and 24 more developer resources.'
+  DottedSign''s developer surface includes changelog, authentication, support, pricing, API reference, getting-started guide, documentation, and 25 more developer resources.'
 random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Dottedsign Com Rate Limits
+  name: DottedSign Rate Limits
   slug: dottedsign-com-rate-limits
 rules:
 - authorship: generated
@@ -384,22 +401,41 @@ rules:
     warn: 8
   slug: dottedsign-com-rules
 score:
-  band: strong
-  composite: 57.4
+  band: developing
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 15.1
+      score: 31.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.45
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 74.1
-    developer_ergonomics: 56.5
-    discoverability: 70.0
-    operational_transparency: 60.5
+    contract_quality: 76.9
+    developer_ergonomics: 36.6
+    discoverability: 80.0
+    operational_transparency: 47.6
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -415,34 +451,39 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Dottedsign Com Authentication
+  name: DottedSign Authentication
   slug: dottedsign-com-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Dottedsign Com Domain Security
+  name: DottedSign Domain Security
   slug: dottedsign-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5
 skills:
 - name: dottedsign-com-archive-sign-task
   slug: dottedsign-com-archive-sign-task
+  url: https://artifacts.apis.io/dottedsign-com/skills/dottedsign-com-archive-sign-task.md
 - name: dottedsign-com-create-and-start-sign-task
   slug: dottedsign-com-create-and-start-sign-task
+  url: https://artifacts.apis.io/dottedsign-com/skills/dottedsign-com-create-and-start-sign-task.md
 - name: dottedsign-com-manage-signatures
   slug: dottedsign-com-manage-signatures
+  url: https://artifacts.apis.io/dottedsign-com/skills/dottedsign-com-manage-signatures.md
 - name: dottedsign-com-seal-management
   slug: dottedsign-com-seal-management
+  url: https://artifacts.apis.io/dottedsign-com/skills/dottedsign-com-seal-management.md
 - name: dottedsign-com-sign-task
   slug: dottedsign-com-sign-task
+  url: https://artifacts.apis.io/dottedsign-com/skills/dottedsign-com-sign-task.md
 slug: dottedsign-com
 tags:
 - Company

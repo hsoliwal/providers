@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.finage.co.uk
@@ -257,6 +269,31 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UCRUuqo17XKUVxPODKLsRvmA
+- group: commercial
+  href: https://artifacts.apis.io/finage/terms/finage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/finage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/finage/privacy/finage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/finage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/finage/eligibility/finage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/finage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/finage/ai-preferences/finage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/finage-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/finage/data-license/finage-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/finage-data-license.yml
 created: '2026-05-28'
 description: Finage is a London-based real-time and historical market data provider covering US and global stocks, forex, cryptocurrencies, CFD indices, ETFs, bonds, and company fundamentals. Data is delivered through a read-only REST API (api.finage.co.uk, API-key auth, 72 documented endpoints spanning quotes, trades, OHLCV aggregates, snapshots, financial statements, calendars, news, and technical indicators), dedicated per-customer WebSocket streams on finage.ws for real-time trades and quotes, and embeddable website widgets served from cdn.finage.co.uk. Plans range from a free 1,000 request/month tier through Basic API packages to Professional unlimited WebSocket feeds, with a 3-day free trial across all markets.
 finops:
@@ -273,13 +310,13 @@ modified: '2026-07-22'
 name: Finage
 nav: Providers
 network: true
-overview: 'Finage publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket Market Data Stream, Bonds API, Canadian Stocks API, and 9 more. Tagged areas include Finance, Market Data, Stocks, Foreign Exchange, and Cryptocurrency.
+overview: 'Finage publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including WebSocket Market Data Stream, Bonds API, Canadian Stocks API, and 9 more. Tagged areas include Finance, Market Data, Stocks, Foreign Exchange, and Cryptocurrency.
 
 
   The Finage catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Finage''s developer surface includes authentication, developer portal, signup flow, documentation, API reference, pricing, engineering blog, and 25 more developer resources.'
+  Finage''s developer surface includes authentication, developer portal, signup flow, documentation, API reference, pricing, engineering blog, and 30 more developer resources.'
 plans:
 - name: Finage Plans
   plan_count: 3
@@ -307,9 +344,20 @@ rules:
   slug: finage-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 20.6
+      score: 23.0
+      weight: 0.15
+    base: 43.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.92
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -317,12 +365,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 24.3
-    developer_ergonomics: 47.0
-    discoverability: 73.2
-    operational_transparency: 34.2
+    contract_quality: 27.2
+    developer_ergonomics: 45.9
+    discoverability: 66.1
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -331,7 +379,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 47.5
+  previous_composite: 43.9
   provenance:
     conformance: derived
     contracts:
@@ -346,9 +394,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -368,10 +416,13 @@ skill_count: 3
 skills:
 - name: Research company fundamentals with Finage
   slug: finage-company-fundamentals
+  url: https://artifacts.apis.io/finage/skills/finage-company-fundamentals.md
 - name: Pull historical OHLCV aggregates from Finage
   slug: finage-historical-aggregates
+  url: https://artifacts.apis.io/finage/skills/finage-historical-aggregates.md
 - name: Get real-time prices from Finage
   slug: finage-realtime-prices
+  url: https://artifacts.apis.io/finage/skills/finage-realtime-prices.md
 slug: finage
 tags:
 - Finance

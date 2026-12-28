@@ -18,30 +18,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-06'
+  score: 43.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -150,7 +162,12 @@ apis:
 - description: Veeva ships two first-party Model Context Protocol servers. The Vault Documentation MCP at https://docs.veevavault.dev/mcp is public and anonymous, exposing one search_documentation tool over the Vaul
   name: Veeva Vault MCP
   slug: vault-mcp
-artifact_total: 86
+- baseURL: https://myvault.veevavault.com
+  baseurl_source: declared
+  description: Veeva Vault Safety (pharmacovigilance) API for adverse event case intake from E2B files and Safety JSON, inbox item and imported case intake, intake status and E2B acknowledgement (ACK) retrieval, and
+  name: Veeva Vault Safety API
+  slug: veeva-vault-safety-api
+artifact_total: 99
 asyncapis:
 - description: ''
   name: Veeva Spark Messaging Webhooks
@@ -196,6 +213,11 @@ collections:
   name: Veeva Vault REST Authentication Workflows API
   slug: open-veeva-workflows-api
 common:
+- group: build
+  href: https://artifacts.apis.io/veeva/integrations/veeva-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/veeva-integration-edges.yml
 - group: design
   href: https://artifacts.apis.io/veeva/rules/veeva-spectral-rules.yml
   title: ''
@@ -335,6 +357,10 @@ common:
   title: Veeva Vocabulary
   type: Vocabulary
   url: vocabulary/veeva-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.veeva.com/meet-veeva/partners/
 - group: build
   href: https://artifacts.apis.io/veeva/packages/veeva-packages.yml
   title: Veeva first-party packages
@@ -479,6 +505,31 @@ common:
   title: ''
   type: Partners
   url: https://www.veeva.com/meet-veeva/partners/
+- group: commercial
+  href: https://artifacts.apis.io/veeva/terms/veeva-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/veeva-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/veeva/privacy/veeva-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/veeva-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/veeva/compliance/veeva-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/veeva-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/veeva/eligibility/veeva-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/veeva-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/veeva/data-license/veeva-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/veeva-data-license.yml
 created: '2026-05-03'
 description: 'Veeva Systems is the leading cloud software provider for the global life sciences industry, serving pharmaceutical, biotechnology, medical device and CRO customers across commercial, clinical, quality, regulatory, medical and safety operations. Its Vault platform is a single content-and-data cloud whose REST API covers documents, binders, configurable Vault objects, workflows, users, groups, SCIM provisioning, sandbox management and the Direct Data API for high-speed bulk export, all queryable with VQL and extensible through the Vault Java SDK, Custom Pages and Spark Messaging. Veeva also ships two first-party MCP servers: a public Vault Documentation MCP and a tenant-scoped Vault MCP Server that exposes Vault AI agent actions as MCP tools.'
 examples:
@@ -540,7 +591,36 @@ finops:
   slug: veeva-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/veeva.png
+integrations:
+- description: Bidirectional integration between Vault and Veeva CRM for commercial content lifecycle management and promotional material approval workflows.
+  name: Veeva CRM
+- description: Connect Vault document approval workflows with Salesforce opportunities, accounts, and contacts via REST API integration.
+  name: Salesforce
+- description: Synchronize quality events, deviations, and regulatory submissions between Vault and SAP ERP using REST API and Direct Data API.
+  name: SAP
+- description: Pre-built MuleSoft connectors for Vault REST API integration with enterprise middleware platforms and iPaaS solutions.
+  name: MuleSoft
+- description: Deploy Vault integrations on Azure using Logic Apps, Azure Functions, or Azure Data Factory with Vault REST API support.
+  name: Microsoft Azure
 json_schemas:
+- name: GetApiVersionAppSafetyImportNarrativeBatchImportidResponse
+  property_count: 15
+  slug: veeva-get-api-version-app-safety-import-narrative-batch-importid-response
+- name: GetApiVersionAppSafetyIntakeStatusResponse
+  property_count: 14
+  slug: veeva-get-api-version-app-safety-intake-status-response
+- name: PostApiVersionAppSafetyImportNarrativeBatchResponse
+  property_count: 4
+  slug: veeva-post-api-version-app-safety-import-narrative-batch-response
+- name: PostApiVersionAppSafetyIntakeImportedCaseRequest
+  property_count: 4
+  slug: veeva-post-api-version-app-safety-intake-imported-case-request
+- name: PostApiVersionAppSafetyIntakeImportedCaseResponse
+  property_count: 3
+  slug: veeva-post-api-version-app-safety-intake-imported-case-response
+- name: PostApiVersionAppSafetyIntakeInboxItemRequest
+  property_count: 5
+  slug: veeva-post-api-version-app-safety-intake-inbox-item-request
 - name: AuthResponse
   property_count: 5
   slug: veeva-vault-auth-response
@@ -574,6 +654,9 @@ json_schemas:
 - name: QueryResponse
   property_count: 3
   slug: veeva-vault-query-response
+- name: VaultResponse
+  property_count: 3
+  slug: veeva-vault-response
 - name: UserListResponse
   property_count: 2
   slug: veeva-vault-user-list-response
@@ -628,18 +711,18 @@ modified: '2026-08-15'
 name: Veeva
 nav: Providers
 network: true
-overview: 'Veeva publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Documents API, Objects API, and 6 more. Tagged areas include Life Sciences, Pharmaceuticals, Clinical Trials, Regulatory, and Quality Management.
+overview: 'Veeva publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authentication API, Documents API, Objects API, and 7 more. Tagged areas include Life Sciences, Pharmaceuticals, Clinical Trials, Regulatory, and Quality Management.
 
 
   The Veeva catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Veeva''s developer surface includes signup flow, pricing, authentication, developer portal, documentation, getting-started guide, changelog, and 55 more developer resources.'
+  Veeva''s developer surface includes signup flow, pricing, authentication, developer portal, documentation, getting-started guide, changelog, and 62 more developer resources.'
 plans:
 - name: Veeva Plans Pricing
   plan_count: 1
   slug: veeva-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Veeva Rate Limits
@@ -657,16 +740,16 @@ rules:
     warn: 3
   slug: veeva-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: Veeva API Rules
-  rule_count: 15
+  rule_count: 67
   severity_counts:
-    error: 14
+    error: 62
     hint: 0
-    info: 1
-    warn: 0
+    info: 3
+    warn: 2
   slug: veeva-rules
 - authorship: generated
   effective_rule_count: 79
@@ -682,36 +765,53 @@ rules:
   slug: veeva-spectral-rules
 score:
   band: exemplar
-  composite: 73.6
+  composite: 72.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 12.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.25
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 50
     catalog_earned: 79.8
     catalog_earned_first_party: 20.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 74.5
     contract_governance: 35.6
-    contract_quality: 77.0
-    developer_ergonomics: 82.7
-    discoverability: 76.7
-    operational_transparency: 84.2
+    contract_quality: 72.6
+    developer_ergonomics: 83.1
+    discoverability: 78.3
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.1
+  previous_composite: 72.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 6
+      derived: 1
+      marker_coverage: 14.3
+      total: 7
     mcp: first-party
     skills: derived
   regulatory:
@@ -719,9 +819,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -744,12 +844,16 @@ skill_count: 4
 skills:
 - name: veeva-authenticate-and-query
   slug: veeva-authenticate-and-query
+  url: https://artifacts.apis.io/veeva/skills/veeva-authenticate-and-query.md
 - name: veeva-manage-document-lifecycle
   slug: veeva-manage-document-lifecycle
+  url: https://artifacts.apis.io/veeva/skills/veeva-manage-document-lifecycle.md
 - name: veeva-manage-object-records
   slug: veeva-manage-object-records
+  url: https://artifacts.apis.io/veeva/skills/veeva-manage-object-records.md
 - name: veeva-run-document-workflow-action
   slug: veeva-run-document-workflow-action
+  url: https://artifacts.apis.io/veeva/skills/veeva-run-document-workflow-action.md
 slug: veeva
 tags:
 - Life Sciences

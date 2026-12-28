@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.dev.volumez.com
@@ -239,7 +251,7 @@ artifact_total: 50
 common:
 - group: other
   href: https://artifacts.apis.io/volumez/capabilities/volumez-capability-edges.yml
-  title: ''
+  title: Volumez Business Capability Map
   type: CapabilityMap
   url: capabilities/volumez-capability-edges.yml
 - group: other
@@ -341,6 +353,21 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/volumez-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/volumez/terms/volumez-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/volumez-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/volumez/privacy/volumez-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/volumez-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/volumez/eligibility/volumez-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/volumez-eligibility.yml
 created: '2026-09-04'
 description: Volumez is a SaaS data-infrastructure-as-a-service (DIaaS) company, founded in 2020, headquartered in the San Francisco Bay Area with R&D in Tel Aviv, that composes block and file storage directly out of cloud instance-local NVMe media instead of a storage controller. Its orchestrator exposes a declarative REST API — volumes, policies, media, nodes, networks, snapshots, attachments, exports, connectivities, capacity groups, jobs and tenant/user administration — so applications can request precise IO characteristics (IOPS, latency, resiliency) the same way they request CPU and memory. The platform ships a Kubernetes CSI driver (Helm chart), Terraform and Bicep infrastructure modules for AWS, Azure and OCI, and a generated Go REST client. Through 2026 the company repositioned its public site around enterprise agentic-AI infrastructure and retired its public developer portal, API host and status page; the machine-readable contract now lives only in its own GitHub organization.
 finops:
@@ -357,18 +384,18 @@ modified: '2026-09-04'
 name: Volumez
 nav: Providers
 network: true
-overview: 'Volumez publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add User API, Alerts API, Associations API, and 36 more. Tagged areas include Storage, Block Storage, Data Infrastructure, Cloud Infrastructure, and Kubernetes.
+overview: 'Volumez publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Add User API, Alerts API, Associations API, and 36 more. Tagged areas include Storage, Block Storage, Data Infrastructure, Cloud Infrastructure, and Kubernetes.
 
 
   The Volumez catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Volumez''s developer surface includes support, changelog, authentication, and 19 more developer resources.'
+  Volumez''s developer surface includes support, changelog, authentication, and 22 more developer resources.'
 plans:
 - name: Volumez Plans Pricing
   plan_count: 0
   slug: volumez-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Volumez Rate Limits
@@ -388,9 +415,26 @@ rules:
   slug: volumez-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.1
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 46.9
     catalog_earned_first_party: 0.0
     catalog_gap: 68.1
@@ -398,13 +442,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 47.1
-    developer_ergonomics: 35.1
+    contract_quality: 53.8
+    developer_ergonomics: 34.3
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 42.0
+    operational_transparency: 33.3
+  previous_composite: 41.1
   provenance:
     conformance: derived
     contracts:
@@ -419,13 +463,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/volumez/volumez-2026-10-11T133128.png
 security:
 - kind: authentication
@@ -440,14 +484,19 @@ skill_count: 5
 skills:
 - name: Attach a volume to a node
   slug: volumez-attach-a-volume-to-a-node
+  url: https://artifacts.apis.io/volumez/skills/volumez-attach-a-volume-to-a-node.md
 - name: Onboard a node and assign media
   slug: volumez-onboard-a-node-and-assign-media
+  url: https://artifacts.apis.io/volumez/skills/volumez-onboard-a-node-and-assign-media.md
 - name: Plan and price infrastructure before provisioning
   slug: volumez-plan-and-price-before-provisioning
+  url: https://artifacts.apis.io/volumez/skills/volumez-plan-and-price-before-provisioning.md
 - name: Provision a volume from a policy
   slug: volumez-provision-a-volume-from-a-policy
+  url: https://artifacts.apis.io/volumez/skills/volumez-provision-a-volume-from-a-policy.md
 - name: Snapshot and roll back a volume
   slug: volumez-snapshot-and-roll-back-a-volume
+  url: https://artifacts.apis.io/volumez/skills/volumez-snapshot-and-roll-back-a-volume.md
 slug: volumez
 tags:
 - Storage

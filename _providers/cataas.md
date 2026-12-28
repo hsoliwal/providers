@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -54,11 +66,13 @@ apis:
   slug: cataas-admin-api
 - baseURL: https://cataas.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Browse cats, tags, and stats programmatically (JSON)
   name: Cataas Catalog API
   slug: cataas-catalog-api
 - baseURL: https://cataas.com
   baseurl_source: spec
+  conformant_ops: 3
   description: Random and tagged cat image retrieval
   name: Cataas Cats API
   slug: cataas-cats-api
@@ -262,9 +276,26 @@ rules:
   slug: cataas-spectral-rules
 score:
   band: emerging
-  composite: 24.9
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.44
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -274,11 +305,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 28.5
-    developer_ergonomics: 38.1
-    discoverability: 69.6
-    operational_transparency: 2.6
-  previous_composite: 24.9
+    contract_quality: 32.5
+    developer_ergonomics: 37.2
+    discoverability: 62.5
+    operational_transparency: 4.8
+  previous_composite: 24.4
   provenance:
     agentic_access: derived
     contracts:
@@ -291,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

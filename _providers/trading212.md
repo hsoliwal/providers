@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
-  name: Trading212 Agentic Access
+  name: Trading 212 Agentic Access
   operation_count: 22
   slug: trading212-agentic-access
   summary_line: 22 operations · 10 acting · 2 human-in-the-loop
@@ -102,6 +114,11 @@ collections:
   name: Trading 212 Public Accounts Positions API
   slug: open-trading212-positions-api
 common:
+- group: other
+  href: https://artifacts.apis.io/trading212/capabilities/trading212-capability-edges.yml
+  title: Trading 212 Business Capability Map
+  type: CapabilityMap
+  url: capabilities/trading212-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -158,6 +175,26 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/trading212/refs/heads/main/finops/finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/trading212/terms/trading212-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trading212-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trading212/eligibility/trading212-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trading212-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trading212/ai-preferences/trading212-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trading212-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trading212/data-license/trading212-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trading212-data-license.yml
 created: '2026-06-13'
 description: Trading 212 is a commission-free investing platform offering a REST API for accessing portfolio data, managing orders, viewing positions, retrieving instrument metadata, and accessing account information. The API supports Invest and Stocks ISA account types and provides both a live trading environment and a paper trading (demo) environment for safe development and testing.
 examples:
@@ -365,18 +402,18 @@ modified: '2026-09-16'
 name: Trading 212
 nav: Providers
 network: true
-overview: 'Trading 212 publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Historical events API, Instruments API, and 3 more. Tagged areas include Investing, Finance, Trading, Stocks, and Portfolio.
+overview: 'Trading 212 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Historical events API, Instruments API, and 3 more. Tagged areas include Investing, Finance, Trading, Stocks, and Portfolio.
 
 
   The Trading 212 catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Trading 212''s developer surface includes authentication and 12 more developer resources.'
+  Trading 212''s developer surface includes authentication and 17 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 18
   name: Rate Limits
@@ -394,24 +431,41 @@ rules:
     warn: 3
   slug: trading212-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 20.6
+      score: 31.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.63
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 63.2
+    artifact_dirs: 22
+    catalog_earned: 58.7
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.9
+    catalog_gap: 56.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
-    contract_governance: 23.5
-    contract_quality: 64.1
-    developer_ergonomics: 23.8
+    access_clarity: 23.4
+    contract_governance: 9.8
+    contract_quality: 76.0
+    developer_ergonomics: 25.6
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 36.6
+    operational_transparency: 16.7
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     contracts:
@@ -424,9 +478,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 30.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -434,15 +488,15 @@ score:
 screenshot: https://apis.io/screenshots/trading212/trading212-2026-06-20T195528.png
 security:
 - kind: authentication
-  name: Trading212 Authentication
+  name: Trading 212 Authentication
   slug: trading212-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Trading212 Domain Security
+  name: Trading 212 Domain Security
   slug: trading212-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Trading212 Vulnerability Disclosure
+  name: Trading 212 Vulnerability Disclosure
   slug: trading212-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: trading212

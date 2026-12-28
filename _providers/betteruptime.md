@@ -15,37 +15,50 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 40.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Betteruptime Agentic Access
+  name: Better Uptime Agentic Access
   operation_count: 16
   slug: betteruptime-agentic-access
   summary_line: 16 operations · 9 acting
@@ -92,7 +105,7 @@ common:
   url: https://www.postman.com/kinlaneapi/better-uptime/overview
 - group: other
   href: https://artifacts.apis.io/betteruptime/capabilities/betteruptime-capability-edges.yml
-  title: ''
+  title: Better Uptime Business Capability Map
   type: CapabilityMap
   url: capabilities/betteruptime-capability-edges.yml
 - group: agent
@@ -182,25 +195,30 @@ common:
   title: ''
   type: BlogFeed
   url: blogs/blogs.json
+- group: other
+  href: https://artifacts.apis.io/betteruptime/compliance/betteruptime-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/betteruptime-compliance.yml
 created: '2026-06-12'
 description: Better Uptime (now part of Better Stack) is an uptime monitoring and incident management platform that helps engineering teams detect outages, manage on-call schedules, and communicate incidents through status pages. The platform provides a REST API following the JSON:API specification for programmatic management of monitors, heartbeats, on-call schedules, status pages, and integrations. Better Stack supports Bearer token authentication with both global and team-scoped API tokens, and offers a Terraform provider for infrastructure-as-code workflows.
 examples:
 - key_count: 2
-  name: Betteruptime Create Monitor Example
+  name: Better Uptime Create Monitor Example
   slug: betteruptime-create-monitor-example
 - key_count: 1
-  name: Betteruptime Get Monitor Example
+  name: Better Uptime Get Monitor Example
   slug: betteruptime-get-monitor-example
 - key_count: 2
-  name: Betteruptime List Incidents Example
+  name: Better Uptime List Incidents Example
   slug: betteruptime-list-incidents-example
 - key_count: 2
-  name: Betteruptime List Monitors Example
+  name: Better Uptime List Monitors Example
   slug: betteruptime-list-monitors-example
 finops:
 - has_sources: true
   method: generated
-  name: Betteruptime Finops
+  name: Better Uptime Finops
   primary_unit: ''
   service_category: Monitoring
   slug: betteruptime-finops
@@ -229,21 +247,21 @@ modified: '2026-06-12'
 name: Better Uptime
 nav: Providers
 network: true
-overview: 'Better Uptime publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Heartbeats API, Incidents API, Monitors API, and 1 more. Tagged areas include Uptime Monitoring, Incident Management, Status Pages, On-Call Scheduling, and Observability.
+overview: 'Better Uptime publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Heartbeats API, Incidents API, Monitors API, and 1 more. Tagged areas include Uptime Monitoring, Incident Management, Status Pages, On-Call Scheduling, and Observability.
 
 
   The Better Uptime catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Better Uptime''s developer surface includes authentication, documentation, engineering blog, pricing, and 17 more developer resources.'
+  Better Uptime''s developer surface includes authentication, documentation, engineering blog, pricing, and 18 more developer resources.'
 plans:
-- name: Betteruptime Plans Pricing
+- name: Better Uptime Plans Pricing
   plan_count: 3
   slug: betteruptime-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 1
-  name: Betteruptime Rate Limits
+  name: Better Uptime Rate Limits
   slug: betteruptime-rate-limits
 rules:
 - authorship: generated
@@ -258,10 +276,27 @@ rules:
     warn: 4
   slug: betteruptime-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 15.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.93
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -269,13 +304,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 23.5
-    contract_quality: 59.7
-    developer_ergonomics: 25.0
+    contract_quality: 65.0
+    developer_ergonomics: 24.4
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 39.2
+    operational_transparency: 31.0
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     contracts:
@@ -288,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -298,19 +333,19 @@ score:
 screenshot: https://apis.io/screenshots/betteruptime/betteruptime-2026-06-20T173208.png
 security:
 - kind: authentication
-  name: Betteruptime Authentication
+  name: Better Uptime Authentication
   slug: betteruptime-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Betteruptime Domain Security
+  name: Better Uptime Domain Security
   slug: betteruptime-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Betteruptime Vulnerability Disclosure
+  name: Better Uptime Vulnerability Disclosure
   slug: betteruptime-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Betteruptime Trust Center
+  name: Better Uptime Trust Center
   slug: betteruptime-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: betteruptime

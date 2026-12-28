@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -80,13 +92,24 @@ modified: '2026-09-26'
 name: Artelon
 nav: Providers
 network: true
-overview: Artelon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Orthopedic, Medical Devices, Synthetic Implants, and FlexBand.
-random_paper: 13
+overview: Artelon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Orthopedic, Medical Devices, Synthetic Implants, and Flex Band.
+random_paper: 37
 score:
   band: minimal
-  composite: 4.4
+  composite: 3.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 5.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.73
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,7 +123,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 4.4
+  previous_composite: 3.7
   provenance:
     mcp: unknown
   regulatory:
@@ -108,9 +131,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -121,13 +144,13 @@ security:
 - kind: domain-security
   name: Artelon Domain Security
   slug: artelon-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3
 slug: artelon
 tags:
 - Company
 - Orthopedic
 - Medical Devices
 - Synthetic Implants
-- FlexBand
+- Flex Band
 website: https://www.artelon.com/
 ---

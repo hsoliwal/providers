@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
+  label: Paid (free trial)
   onboarding: unknown
   pricing: paid
   public: false
@@ -9,7 +9,7 @@ access_model:
   - plans
   - rate-limits
   - security
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
   band: human-only
@@ -19,31 +19,43 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
 - group: other
-  title: ''
+  title: Hootsuite
   type: ParentCompany
   url: https://apis.io/providers/hootsuite/
 - group: company
@@ -112,6 +124,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/adespresso-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/adespresso/terms/adespresso-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adespresso-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adespresso/privacy/adespresso-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adespresso-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adespresso/eligibility/adespresso-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adespresso-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adespresso/ai-preferences/adespresso-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adespresso-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adespresso/data-license/adespresso-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adespresso-data-license.yml
 coverage:
   checked: '2026-08-12'
   detail: AdEspresso's pricing page sells "API access" as an Enterprise-tier ($259/month) entitlement, but no reference, base URL or specification for it exists on any public host — the Help Centre that would carry it, support.adespresso.com, runs on Salesforce Experience Cloud and returns 401 to an anonymous visitor.
@@ -136,21 +173,32 @@ network: true
 overview: 'AdEspresso is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, Facebook Ads, Instagram Ads, and Social Media Marketing.
 
 
-  AdEspresso''s developer surface includes pricing, engineering blog, support, signup flow, and 12 more developer resources.'
+  AdEspresso''s developer surface includes pricing, engineering blog, support, signup flow, and 17 more developer resources.'
 plans:
-- name: Adespresso Plans Pricing
+- name: AdEspresso Plans Pricing
   plan_count: 3
   slug: adespresso-plans-pricing
 random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Adespresso Rate Limits
+  name: AdEspresso Rate Limits
   slug: adespresso-rate-limits
 score:
   band: emerging
-  composite: 22.3
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 15.1
+      score: 10.7
+      weight: 0.15
+    base: 22.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.22
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -158,21 +206,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 22.3
+    operational_transparency: 4.8
+  previous_composite: 22.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -181,7 +230,7 @@ score:
 screenshot: https://apis.io/screenshots/adespresso/adespresso-2026-07-25T181626.png
 security:
 - kind: domain-security
-  name: Adespresso Domain Security
+  name: AdEspresso Domain Security
   slug: adespresso-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: adespresso

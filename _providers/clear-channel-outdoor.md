@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 17.0
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - baseURL: https://direct.cco.io
@@ -241,7 +253,7 @@ plans:
 - name: Clear Channel Outdoor Plans Pricing
   plan_count: 1
   slug: clear-channel-outdoor-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: Clear Channel Outdoor Rate Limits
@@ -272,9 +284,20 @@ rules:
   slug: clear-channel-outdoor-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.3
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 38.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.17
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 16
     catalog_earned: 66.8
     catalog_earned_first_party: 0.0
     catalog_gap: 48.3
@@ -282,13 +305,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 23.5
-    contract_quality: 63.2
-    developer_ergonomics: 40.5
-    discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 35.3
+    contract_quality: 75.2
+    developer_ergonomics: 39.5
+    discoverability: 69.6
+    operational_transparency: 9.5
+  previous_composite: 38.2
   provenance:
     contracts:
       callable: 100.0
@@ -300,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -322,7 +345,7 @@ tags:
 - Digital Out Of Home
 - pDOOH
 - OpenRTB
-- OpenDirect
+- Open Direct
 - Billboards
 - Transit Advertising
 - Airport Advertising

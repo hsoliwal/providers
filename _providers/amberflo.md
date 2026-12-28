@@ -15,33 +15,45 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: true
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -61,41 +73,108 @@ apis:
   baseurl_source: declared
   description: Manage customer accounts and lifecycle
   name: Amberflo Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List all customers
+    question: Which customers are in my Amberflo account?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to Amberflo?
+  - id: updateCustomer
+    intent: Update an existing customer
+    question: How do I change an existing customer's email or address?
+  - id: getCustomerById
+    intent: Get a customer by ID
+    question: What details are stored for one customer?
+  - id: deleteCustomer
+    intent: Delete a customer
+    question: How do I delete a customer account?
+  phrasing_ops: 5
   slug: amberflo-customers-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Ingest meter events for usage tracking
   name: Amberflo Event Ingestion API
+  phrasing_intents:
+  - id: ingestMeterEvents
+    intent: Ingest usage events for metering
+    question: How do I send usage events so they show up in my metered billing?
+  phrasing_ops: 1
   slug: amberflo-event-ingestion-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Manage meter event filtering rules
   name: Amberflo Filtering Rules API
+  phrasing_intents:
+  - id: createFilteringRule
+    intent: Create or update a filtering rule
+    question: How do I filter events for a meter by dimension values?
+  - id: listFilteringRules
+    intent: List filtering rules for a meter
+    question: Which filtering rules are applied to a meter's events?
+  phrasing_ops: 2
   slug: amberflo-filtering-rules-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Retrieve customer invoices
   name: Amberflo Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List a customer's invoices
+    question: What invoices have been issued to a customer?
+  phrasing_ops: 1
   slug: amberflo-invoices-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Create, read, update, and delete meter definitions
   name: Amberflo Meter Definitions API
+  phrasing_intents:
+  - id: listMeterDefinitions
+    intent: List usage meters
+    question: Which usage meters are defined in my account?
+  - id: createMeterDefinition
+    intent: Create a usage meter
+    question: How do I define a new meter to track usage events?
+  - id: updateMeterDefinition
+    intent: Update a usage meter
+    question: How do I change the type of an existing meter?
+  - id: getMeterDefinitionById
+    intent: Get a usage meter
+    question: What type and dimensions does a specific meter have?
+  - id: deleteMeterDefinition
+    intent: Delete a usage meter
+    question: How do I remove a meter I no longer track?
+  phrasing_ops: 5
   slug: amberflo-meter-definitions-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Manage customer prepaid credit orders
   name: Amberflo Prepaid Orders API
+  phrasing_intents:
+  - id: createPrepaidOrder
+    intent: Buy prepaid credit for a customer
+    question: How do I top up a customer's prepaid credit balance?
+  phrasing_ops: 1
   slug: amberflo-prepaid-orders-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Manage pricing plans and customer plan assignments
   name: Amberflo Pricing Plans API
+  phrasing_intents:
+  - id: assignPricingPlan
+    intent: Assign a pricing plan to a customer
+    question: How do I put a customer on a pricing plan?
+  phrasing_ops: 1
   slug: amberflo-pricing-plans-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Query aggregated usage data and raw events
   name: Amberflo Usage Queries API
+  phrasing_intents:
+  - id: queryUsage
+    intent: Query aggregated usage data for a meter
+    question: How much usage has a given meter recorded over a time range?
+  phrasing_ops: 1
   slug: amberflo-usage-queries-api
 arazzos:
 - description: Create a customer account then assign a pricing plan to them.
@@ -226,62 +305,62 @@ common:
   url: authentication/amberflo-authentication.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-create-customer-and-assign-plan-workflow.yml
-  title: ''
+  title: Amberflo Create Customer and Assign Plan
   type: Arazzo
   url: arazzo/amberflo-create-customer-and-assign-plan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-create-meter-and-ingest-event-workflow.yml
-  title: ''
+  title: Amberflo Create Meter and Ingest Event
   type: Arazzo
   url: arazzo/amberflo-create-meter-and-ingest-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-discover-meter-and-query-usage-workflow.yml
-  title: ''
+  title: Amberflo Discover Meter and Query Usage
   type: Arazzo
   url: arazzo/amberflo-discover-meter-and-query-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-get-customer-invoices-workflow.yml
-  title: ''
+  title: Amberflo Get Customer Invoices
   type: Arazzo
   url: arazzo/amberflo-get-customer-invoices-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-ingest-and-query-usage-workflow.yml
-  title: ''
+  title: Amberflo Ingest and Query Usage
   type: Arazzo
   url: arazzo/amberflo-ingest-and-query-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-launch-usage-based-product-workflow.yml
-  title: ''
+  title: Amberflo Launch Usage Based Product
   type: Arazzo
   url: arazzo/amberflo-launch-usage-based-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-meter-usage-and-topup-prepaid-workflow.yml
-  title: ''
+  title: Amberflo Meter Usage and Top Up Prepaid
   type: Arazzo
   url: arazzo/amberflo-meter-usage-and-topup-prepaid-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-meter-with-filtering-rule-workflow.yml
-  title: ''
+  title: Amberflo Meter with Filtering Rule
   type: Arazzo
   url: arazzo/amberflo-meter-with-filtering-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-offboard-customer-if-no-invoices-workflow.yml
-  title: ''
+  title: Amberflo Offboard Customer If No Invoices
   type: Arazzo
   url: arazzo/amberflo-offboard-customer-if-no-invoices-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-onboard-customer-and-meter-usage-workflow.yml
-  title: ''
+  title: Amberflo Onboard Customer and Meter Usage
   type: Arazzo
   url: arazzo/amberflo-onboard-customer-and-meter-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-provision-customer-billing-workflow.yml
-  title: ''
+  title: Amberflo Provision Customer Billing
   type: Arazzo
   url: arazzo/amberflo-provision-customer-billing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-upsert-customer-workflow.yml
-  title: ''
+  title: Amberflo Upsert Customer
   type: Arazzo
   url: arazzo/amberflo-upsert-customer-workflow.yml
 - group: company
@@ -368,6 +447,11 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.amberflo.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/amberflo/compliance/amberflo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amberflo-compliance.yml
 created: '2026-03-27'
 description: Amberflo is a cloud metering, usage-based billing, and AI cost management platform. It provides real-time event ingestion, customer billing automation, AI gateway capabilities, and FinOps visibility for API-driven and AI-powered businesses. The platform supports usage-based, token-based, seat-based, and outcome-based pricing models with automated invoicing and embeddable billing dashboards.
 examples:
@@ -582,7 +666,7 @@ overview: 'Amberflo is listed with 10 APIs on the [APIs.io](https://apis.io/) ne
   The Amberflo catalog on APIs.io includes 8 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Amberflo''s developer surface includes authentication, documentation, getting-started guide, API reference, signup flow, pricing, engineering blog, and 34 more developer resources.'
+  Amberflo''s developer surface includes authentication, documentation, getting-started guide, API reference, signup flow, pricing, engineering blog, and 35 more developer resources.'
 plans:
 - name: Amberflo Plans Pricing
   plan_count: 4
@@ -618,23 +702,40 @@ rules:
   slug: amberflo-spectral-rules
 score:
   band: developing
-  composite: 46.5
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 15.1
+      score: 22.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 41.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.21
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 66.0
+    artifact_dirs: 28
+    catalog_earned: 61.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.0
+    catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 61.8
-    contract_governance: 27.3
-    contract_quality: 25.2
-    developer_ergonomics: 58.3
+    access_clarity: 59.6
+    contract_governance: 13.6
+    contract_quality: 29.1
+    developer_ergonomics: 57.0
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 46.5
+    operational_transparency: 11.9
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     contracts:
@@ -647,9 +748,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

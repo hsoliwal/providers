@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -45,27 +57,27 @@ common:
   type: Website
   url: https://learnplatform.com/
 - group: start
-  title: ''
+  title: LearnPlatform by Instructure product page
   type: Portal
   url: https://www.instructure.com/k12/products/learnplatform
 - group: docs
-  title: ''
+  title: LearnPlatform guides and knowledge base
   type: Documentation
   url: https://community.instructure.com/en/categories/learnplatform
 - group: operate
-  title: ''
+  title: Instructure Community — LearnPlatform
   type: Support
   url: https://community.instructure.com/en/categories/learnplatform
 - group: company
-  title: ''
+  title: Instructure blog — LearnPlatform posts
   type: Blog
   url: https://www.instructure.com/resources/blog?product_id=481
 - group: start
-  title: ''
+  title: LearnPlatform application sign in
   type: Login
   url: https://app.learnplatform.com/users/sign_in
 - group: start
-  title: ''
+  title: Request a LearnPlatform demo
   type: SignUp
   url: https://www.instructure.com/k12/products/learnplatform/request-a-demo
 - group: commercial
@@ -77,24 +89,24 @@ common:
   type: PrivacyPolicy
   url: https://www.instructure.com/policies/privacy-learnplatform
 - group: build
-  title: ''
+  title: Instructure on GitHub (operator of LearnPlatform)
   type: GitHubOrganization
   url: https://github.com/instructure
 - group: operate
-  title: ''
+  title: LearnPlatform release notes
   type: ChangeLog
   url: https://community.instructure.com/en/categories/learnplatform-release-notes
 - group: operate
   href: https://artifacts.apis.io/learnplatform/changelog/learnplatform-changelog.yml
-  title: ''
+  title: LearnPlatform changelog artifact
   type: ChangeLog
   url: changelog/learnplatform-changelog.yml
 - group: operate
-  title: ''
+  title: Instructure status — Learn Platform component
   type: StatusPage
   url: https://status.instructure.com/
 - group: operate
-  title: ''
+  title: Instructure enforcements, deprecations, and breaking changes
   type: Deprecation
   url: https://community.instructure.com/en/kb/articles/664261
 - group: design
@@ -103,7 +115,7 @@ common:
   type: Lifecycle
   url: lifecycle/learnplatform-lifecycle.yml
 - group: auth
-  title: ''
+  title: Instructure vulnerability disclosure policy
   type: Security
   url: https://www.instructure.com/trust-center/vulnerability-disclosure
 - group: auth
@@ -112,11 +124,11 @@ common:
   type: VulnerabilityDisclosure
   url: security/learnplatform-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Instructure Trust Center
   type: TrustCenter
   url: https://www.instructure.com/trust-center
 - group: auth
-  title: ''
+  title: Instructure compliance certifications
   type: Compliance
   url: https://www.instructure.com/trust-center/compliance
 - group: design
@@ -144,6 +156,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/learnplatform-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/learnplatform/terms/learnplatform-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/learnplatform-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/learnplatform/privacy/learnplatform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/learnplatform-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/learnplatform/eligibility/learnplatform-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/learnplatform-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/learnplatform/ai-preferences/learnplatform-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/learnplatform-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/learnplatform/data-license/learnplatform-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/learnplatform-data-license.yml
 created: '2026-07-17'
 description: LearnPlatform by Instructure is an edtech effectiveness system used by K-12 school districts to organize, streamline, and analyze their education technology. It provides an inventory dashboard of the tools students and educators actually use, rapid-cycle evaluation for measuring impact, ESSA Evidence Badges developed in consultation with the U.S. Department of Education and the Institute of Education Sciences, request and approval workflows, student data privacy and compliance review, and public product libraries for family communication. LearnPlatform Inc. was a Techstars portfolio company and was acquired by Instructure in January 2023; learnplatform.com now redirects into instructure.com product, policy, and support pages, while the application itself is served from app.learnplatform.com. LearnPlatform publishes no public developer API, OpenAPI definition, or SDK surface of its own — Instructure's public developer program (developerdocs.instructure.com) covers Canvas LMS
   and related services, not LearnPlatform.
@@ -156,13 +193,24 @@ network: true
 overview: 'LearnPlatform is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, K-12, and Learning.
 
 
-  LearnPlatform''s developer surface includes developer portal, documentation, support, engineering blog, signup flow, changelog, and 18 more developer resources.'
-random_paper: 7
+  LearnPlatform''s developer surface includes developer portal, documentation, support, engineering blog, signup flow, changelog, and 23 more developer resources.'
+random_paper: 39
 score:
   band: thin
-  composite: 31.8
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 18.4
+      score: 30.0
+      weight: 0.15
+    base: 30.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.14
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -170,13 +218,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 25.6
     discoverability: 55.4
-    operational_transparency: 55.3
-  previous_composite: 31.8
+    operational_transparency: 50.0
+  previous_composite: 32.1
   provenance:
     conformance: first-party
   regulatory:
@@ -184,9 +232,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -195,15 +243,15 @@ score:
 screenshot: https://apis.io/screenshots/learnplatform/learnplatform-2026-07-25T224800.png
 security:
 - kind: domain-security
-  name: Learnplatform Domain Security
+  name: LearnPlatform Domain Security
   slug: learnplatform-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Learnplatform Vulnerability Disclosure
+  name: LearnPlatform Vulnerability Disclosure
   slug: learnplatform-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 - kind: trust-center
-  name: Learnplatform Trust Center
+  name: LearnPlatform Trust Center
   slug: learnplatform-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, TX-RAMP, Cyber Essentials, Cyber Essentials Plus, TRUSTe Enterprise Privacy & Data Governance
 slug: learnplatform

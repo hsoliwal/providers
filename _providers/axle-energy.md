@@ -18,37 +18,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 30
+- acting_count: 29
   human_in_the_loop: 2
   name: Axle Energy Agentic Access
   operation_count: 55
   slug: axle-energy-agentic-access
-  summary_line: 55 operations · 30 acting · 2 human-in-the-loop
+  summary_line: 55 operations · 29 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.axle.energy
@@ -232,14 +244,14 @@ modified: '2026-07-18'
 name: Axle Energy
 nav: Providers
 network: true
-overview: 'Axle Energy publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including 1. Authentication API, 2. Meters API, 3. Sites API, and 5 more. Tagged areas include Company, Energy, Flexibility, Virtual Power Plant, and Electric Vehicles.
+overview: 'Axle Energy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including 1. Authentication API, 2. Meters API, 3. Sites API, and 5 more. Tagged areas include Company, Energy, Flexibility, Virtual Power Plant, and Electric Vehicles.
 
 
   The Axle Energy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Axle Energy''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 16 more developer resources.'
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -255,23 +267,40 @@ rules:
   slug: axle-energy-rules
 score:
   band: developing
-  composite: 44.8
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 13.2
+      score: 10.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 39.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.21
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 60.1
-    developer_ergonomics: 73.2
+    contract_quality: 61.9
+    developer_ergonomics: 59.9
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 43.6
+    operational_transparency: 19.0
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -287,9 +316,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -308,8 +337,10 @@ skill_count: 2
 skills:
 - name: Run EV smart-charging flexibility for an asset
   slug: axle-energy-ev-smart-charging
+  url: https://artifacts.apis.io/axle-energy/skills/axle-energy-ev-smart-charging.md
 - name: Onboard a site and enrol it in a flexibility market
   slug: axle-energy-onboard-and-enrol
+  url: https://artifacts.apis.io/axle-energy/skills/axle-energy-onboard-and-enrol.md
 slug: axle-energy
 tags:
 - Company

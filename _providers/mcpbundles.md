@@ -19,34 +19,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: three_quarters
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 47.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 2
-  name: Mcpbundles Agentic Access
+  name: MCPBundles Agentic Access
   operation_count: 10
   slug: mcpbundles-agentic-access
   summary_line: 10 operations · 6 acting · 2 human-in-the-loop
@@ -54,14 +66,50 @@ api_count: 1
 apis:
 - description: The Local Runtime API from MCPBundles — 4 operation(s) for local runtime.
   name: MCPBundles Local Runtime API
+  phrasing_intents:
+  - id: local_runtime_heartbeat_api_local_runtime_heartbeat_post
+    intent: Send a heartbeat from a local runtime
+    question: How do I tell the MCPBundles server my local runtime is still running?
+  - id: local_runtime_install_options_api_local_runtime_install_options__server_name__get
+    intent: Get install options for a local MCP server
+    question: What install options does a published MCP directory listing offer?
+  - id: local_runtime_install_recipes_api_local_runtime_install_recipes__server_name__get
+    intent: Get install recipes for a local MCP server
+    question: Can I still fetch install recipes for a local MCP server with the legacy endpoint?
+  - id: local_runtime_execute_api_local_runtime_connections__connection_key__tools__tool_name__execute_post
+    intent: Execute a tool on a connected local runtime
+    question: How do I run a tool on a local MCP runtime I'm connected to?
+  phrasing_ops: 4
   slug: mcpbundles-local-runtime-api
 - description: The Tunnel API from MCPBundles — 3 operation(s) for tunnel.
   name: MCPBundles Tunnel API
+  phrasing_intents:
+  - id: tunnel_expose_register_api_tunnel_expose_post
+    intent: Expose a local port to the web
+    question: How do I make my localhost server reachable from the internet?
+  - id: tunnel_expose_revoke_api_tunnel_expose_delete
+    intent: Revoke an exposed port
+    question: How do I stop a port I exposed from being accessible?
+  - id: tunnel_sessions_list_api_tunnel_sessions_get
+    intent: List my connected devices
+    question: Which devices are connected to my account right now?
+  - id: tunnel_sessions_revoke_api_tunnel_sessions__connection_id__delete
+    intent: Revoke one connected device
+    question: How do I kick a forgotten device off my account?
+  phrasing_ops: 4
   slug: mcpbundles-tunnel-api
 - description: The Graph QL API from MCPBundles — 1 operation(s) for graph ql.
   name: MCPBundles Graph QL API
+  phrasing_intents:
+  - id: handle_http_get_graphql_get
+    intent: Read the GraphQL introspection schema
+    question: What does the GraphQL schema introspection return for my workspace?
+  - id: handle_http_post_graphql_post
+    intent: Run a GraphQL query or mutation
+    question: How do I run a GraphQL query against my workspace?
+  phrasing_ops: 2
   slug: mcpbundles-graph-ql-api
-artifact_total: 11
+artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/mcpbundles/overlays/mcpbundles-openapi-overlay.yaml
@@ -220,6 +268,39 @@ common:
   title: ''
   type: Login
   url: https://www.mcpbundles.com/login
+- group: commercial
+  href: https://artifacts.apis.io/mcpbundles/terms/mcpbundles-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mcpbundles-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mcpbundles/privacy/mcpbundles-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mcpbundles-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mcpbundles/eligibility/mcpbundles-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mcpbundles-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mcpbundles/ai-preferences/mcpbundles-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mcpbundles-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mcpbundles/data-license/mcpbundles-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mcpbundles-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://mcpbundles.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.mcpbundles.com/.well-known/agent-skills/index.json
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -229,6 +310,14 @@ coverage:
   state: unreadable
 created: '2026-10-18'
 description: MCPBundles provides a searchable directory of Managed Cloud Platforms (MCP) and related tools. It offers a web interface and CLI to discover, connect, and manage MCP servers across various categories such as developer tools, marketing, analytics, collaboration, cloud, and social services. Users can publish their own MCP listings, explore integrations, and access documentation, pricing, and support resources. The platform aims to simplify MCP ecosystem navigation for developers and enterprises, enabling seamless tool integration and server management.
+finops:
+- has_sources: true
+  method: derived
+  name: MCPBundles Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: mcpbundles-finops
+  template: false
 image: https://www.mcpbundles.com/og-image.png
 jsonld:
 - class_count: 2
@@ -244,18 +333,18 @@ modified: '2026-10-18'
 name: MCPBundles
 nav: Providers
 network: true
-overview: 'MCPBundles publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Local Runtime API, Tunnel API, and Graph QL API. Tagged areas include Company, Directory, ManagedCloudPlatforms, Tools, and Integration.
+overview: 'MCPBundles publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Local Runtime API, Tunnel API, and Graph QL API. Tagged areas include Company, Directory, Managed Cloud Platforms, Tools, and Integration.
 
 
   The MCPBundles catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MCPBundles'' developer surface includes CLI, authentication, documentation, engineering blog, pricing, support, API reference, and 27 more developer resources.'
+  MCPBundles'' developer surface includes CLI, authentication, documentation, engineering blog, pricing, support, API reference, and 34 more developer resources.'
 plans:
-- name: Mcpbundles Plans Pricing
+- name: MCPBundles Plans Pricing
   plan_count: 2
   slug: mcpbundles-plans-pricing
-random_paper: 13
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -271,23 +360,40 @@ rules:
   slug: mcpbundles-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.48
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 45.8
+    artifact_dirs: 36
+    catalog_earned: 48.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 69.3
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 41.2
-    developer_ergonomics: 55.2
+    contract_quality: 46.8
+    developer_ergonomics: 78.4
     discoverability: 58.3
-    operational_transparency: 5.3
-  previous_composite: 50.5
+    operational_transparency: 9.5
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -303,32 +409,32 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/mcpbundles/mcpbundles-2026-11-03T135407.png
 security:
 - kind: authentication
-  name: Mcpbundles Authentication
+  name: MCPBundles Authentication
   slug: mcpbundles-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mcpbundles Domain Security
+  name: MCPBundles Domain Security
   slug: mcpbundles-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Mcpbundles Vulnerability Disclosure
+  name: MCPBundles Vulnerability Disclosure
   slug: mcpbundles-vulnerability-disclosure
   summary_line: no policy recorded
 slug: mcpbundles
 tags:
 - Company
 - Directory
-- ManagedCloudPlatforms
+- Managed Cloud Platforms
 - Tools
 - Integration
 website: https://mcpbundles.com/

@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The SessionStack REST API provides programmatic access to session recordings, user events, errors, and logs. Developers can retrieve and search sessions associated with their websites, get details abo
@@ -99,7 +111,7 @@ description: SessionStack is an AI-driven session replay and digital experience 
 finops:
 - has_sources: false
   method: generated
-  name: Sessionstack Finops
+  name: SessionStack Finops
   primary_unit: ''
   service_category: ''
   slug: sessionstack-finops
@@ -123,17 +135,28 @@ overview: 'SessionStack is listed with 1 API on the [APIs.io](https://apis.io/) 
 
   SessionStack''s developer surface includes documentation, engineering blog, pricing, and 8 more developer resources.'
 plans:
-- name: Sessionstack Plans Pricing
+- name: SessionStack Plans Pricing
   plan_count: 4
   slug: sessionstack-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 4
-  name: Sessionstack Rate Limits
+  name: SessionStack Rate Limits
   slug: sessionstack-rate-limits
 score:
   band: emerging
-  composite: 20.3
+  composite: 20.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    base: 22.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.67
   coverage:
     artifact_dirs: 10
     catalog_earned: 51.0
@@ -143,21 +166,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
-    contract_quality: 34.7
-    developer_ergonomics: 11.9
+    contract_quality: 41.3
+    developer_ergonomics: 11.6
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 20.3
+    operational_transparency: 11.9
+  previous_composite: 20.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -166,9 +190,9 @@ score:
 screenshot: https://apis.io/screenshots/sessionstack/sessionstack-2026-10-11T192706.png
 security:
 - kind: domain-security
-  name: Sessionstack Domain Security
+  name: SessionStack Domain Security
   slug: sessionstack-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: sessionstack
 tags:
 - Session Replay

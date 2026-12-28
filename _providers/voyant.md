@@ -16,37 +16,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 350
-  human_in_the_loop: 4
-  name: Voyant Agentic Access
+- acting_count: 347
+  human_in_the_loop: 3
+  name: Voyant.io Agentic Access
   operation_count: 812
   slug: voyant-agentic-access
-  summary_line: 812 operations · 350 acting · 4 human-in-the-loop
+  summary_line: 812 operations · 347 acting · 3 human-in-the-loop
 api_count: 2
 apis:
 - description: Hosted Model Context Protocol server (`voyant-mcp` 1.1.0) exposing 15 tools that let an agent client pull the organization's brand context, persona/funnel-modulated context, positioning, messaging, pe
@@ -59,6 +71,7 @@ apis:
   slug: voyant-admin-api
 - baseURL: https://voice-forge-production.up.railway.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Data migration and import tools.
   name: Voyant.io Admin Migration API
   slug: voyant-admin-migration-api
@@ -94,6 +107,7 @@ apis:
   slug: voyant-attribution-intelligence-api
 - baseURL: https://voice-forge-production.up.railway.app
   baseurl_source: declared
+  conformant_ops: 0
   description: The Auth API from Voyant.io — 2 operation(s) for auth.
   name: Voyant.io Auth API
   slug: voyant-auth-api
@@ -134,11 +148,13 @@ apis:
   slug: voyant-cmo-intelligence-api
 - baseURL: https://voice-forge-production.up.railway.app
   baseurl_source: declared
+  conformant_ops: 0
   description: CNCF Landscape data for cloud-native ecosystem context.
   name: Voyant.io Cncf Landscape API
   slug: voyant-cncf-landscape-api
 - baseURL: https://voice-forge-production.up.railway.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Real-time dashboard with live visitor feed and signal alerts.
   name: Voyant.io Command Center API
   slug: voyant-command-center-api
@@ -553,7 +569,7 @@ common:
   url: https://www.voyant.io/blog/
 - group: other
   href: https://artifacts.apis.io/voyant/capabilities/voyant-capability-edges.yml
-  title: ''
+  title: Voyant.io Business Capability Map
   type: CapabilityMap
   url: capabilities/voyant-capability-edges.yml
 - group: other
@@ -688,7 +704,7 @@ description: Voyant.io is a brand-context platform that turns a company's positi
 finops:
 - has_sources: true
   method: derived
-  name: Voyant Finops
+  name: Voyant.io Finops
   primary_unit: subscription
   service_category: ''
   slug: voyant-finops
@@ -703,7 +719,7 @@ modified: '2026-10-06'
 name: Voyant.io
 nav: Providers
 network: true
-overview: 'Voyant.io publishes 98 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Admin Migration API, AI Assistant API, and 95 more. Tagged areas include Artificial Intelligence, Context Management, Brand Governance, Product Marketing, and gtm-operations.
+overview: 'Voyant.io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 98 APIs, including Admin API, Admin Migration API, AI Assistant API, and 95 more. Tagged areas include Artificial Intelligence, Context Management, Brand Governance, Product Marketing, and Gtm Operations.
 
 
   The Voyant.io catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -711,16 +727,16 @@ overview: 'Voyant.io publishes 98 API contracts indexed on the [APIs.io](https:/
 
   Voyant.io''s developer surface includes engineering blog, documentation, API reference, pricing, support, authentication, and 23 more developer resources.'
 plans:
-- name: Voyant Plans Pricing
+- name: Voyant.io Plans Pricing
   plan_count: 4
   slug: voyant-plans-pricing
-- name: Voyant Price Estimates
+- name: Voyant.io Price Estimates
   plan_count: 0
   slug: voyant-price-estimates
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 2
-  name: Voyant Rate Limits
+  name: Voyant.io Rate Limits
   slug: voyant-rate-limits
 rules:
 - authorship: generated
@@ -737,23 +753,40 @@ rules:
   slug: voyant-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 15.1
+      score: 10.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 46.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.96
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 60.9
-    developer_ergonomics: 47.0
+    contract_quality: 62.9
+    developer_ergonomics: 45.9
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 48.2
+    operational_transparency: 23.8
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -769,9 +802,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -779,28 +812,31 @@ score:
 screenshot: https://apis.io/screenshots/voyant/voyant-2026-08-17T082904.png
 security:
 - kind: authentication
-  name: Voyant Authentication
+  name: Voyant.io Authentication
   slug: voyant-authentication
   summary_line: http/apiKey · 2 schemes
 - kind: domain-security
-  name: Voyant Domain Security
+  name: Voyant.io Domain Security
   slug: voyant-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Generate content through Voyant and validate it before publishing
   slug: voyant-generate-governed-content
+  url: https://artifacts.apis.io/voyant/skills/voyant-generate-governed-content.md
 - name: Pull Voyant brand context before generating copy
   slug: voyant-pull-brand-context
+  url: https://artifacts.apis.io/voyant/skills/voyant-pull-brand-context.md
 - name: Track competitors and market signals with Voyant
   slug: voyant-track-competitors-and-signals
+  url: https://artifacts.apis.io/voyant/skills/voyant-track-competitors-and-signals.md
 slug: voyant
 tags:
 - Artificial Intelligence
 - Context Management
 - Brand Governance
 - Product Marketing
-- gtm-operations
+- Gtm Operations
 - Marketing Automation
 - Content Generation
 - Competitive Intelligence

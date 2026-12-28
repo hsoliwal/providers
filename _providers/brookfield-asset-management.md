@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 7
 common:
@@ -138,35 +150,35 @@ common:
   type: ContactAndAlerts
   url: https://bam.brookfield.com/contact-alerts
 - group: other
-  title: ''
+  title: Brookfield Corporation (BN)
   type: ListedAffiliate
   url: https://bn.brookfield.com
 - group: other
-  title: ''
+  title: Brookfield Infrastructure Partners (BIP / BIPC)
   type: ListedAffiliate
   url: https://bip.brookfield.com
 - group: other
-  title: ''
+  title: Brookfield Renewable Partners (BEP / BEPC)
   type: ListedAffiliate
   url: https://bep.brookfield.com
 - group: other
-  title: ''
+  title: Brookfield Business Partners (BBU / BBUC)
   type: ListedAffiliate
   url: https://bbu.brookfield.com
 - group: other
-  title: ''
+  title: Brookfield Wealth Solutions (BNT)
   type: ListedAffiliate
   url: https://bnt.brookfield.com
 - group: other
-  title: ''
+  title: Oaktree Specialty Lending (OCSL) — Brookfield credit affiliate via Oaktree
   type: ListedAffiliate
   url: https://www.oaktreespecialtylending.com
 - group: other
-  title: ''
+  title: 'NYSE: BAM'
   type: Ticker
   url: https://www.nyse.com/quote/XNYS:BAM
 - group: other
-  title: ''
+  title: 'TSX: BAM'
   type: Ticker
   url: https://www.tsx.com/listings/listing-with-us/listed-company-directory
 - group: other
@@ -259,10 +271,21 @@ overview: 'Brookfield Asset Management is profiled on the [APIs.io](https://apis
 
 
   Brookfield Asset Management''s developer surface includes FAQ, YouTube channel, GitHub presence, and 36 more developer resources.'
-random_paper: 8
+random_paper: 24
 score:
   band: minimal
-  composite: 4.5
+  composite: 4.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 13.2
+      score: 3.8
+      weight: 0.15
+    base: 5.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.39
   coverage:
     artifact_dirs: 4
     catalog_earned: 27.0
@@ -276,17 +299,18 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 50.9
-    operational_transparency: 5.3
-  previous_composite: 4.5
+    discoverability: 51.8
+    operational_transparency: 4.8
+  previous_composite: 4.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

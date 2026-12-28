@@ -14,56 +14,153 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: http://localhost:3000/api
   baseurl_source: spec
   description: Assignments between KMS configurations and tenants
   name: IronCore Labs Configuration Assignment API
+  phrasing_intents:
+  - id: get-tenants-tenantId-assignments
+    intent: List KMS assignments for a tenant
+    question: Which KMS configurations are assigned to a tenant?
+  - id: get-kms-configs-kmsConfigId-assignments
+    intent: List tenants assigned to a KMS configuration
+    question: Which tenants use a given KMS configuration?
+  - id: get-kms-configs-kmsConfigId-tenants-tenantId
+    intent: Get a tenant's KMS assignment
+    question: What KMS configuration is a tenant assigned to?
+  - id: post-kms-configs-kmsConfigId-tenants-tenantId
+    intent: Assign a KMS configuration to a tenant
+    question: How do I assign a KMS configuration to a tenant?
+  - id: put-kms-configs-kmsConfigId-tenants-tenantId
+    intent: Update a tenant's KMS assignment
+    question: How do I make a KMS configuration the primary one for a tenant?
+  - id: delete-kms-configs-kmsConfigId-tenants-tenantId
+    intent: Remove a tenant's KMS assignment
+    question: How do I stop a tenant from using a KMS configuration?
+  phrasing_ops: 6
   slug: ironcore-labs-configuration-assignment-api
 - baseURL: http://localhost:3000/api
   baseurl_source: spec
   description: KMS configurations from different providers (AWS, Azure, GCP, Thales)
   name: IronCore Labs KMS Configuration API
+  phrasing_intents:
+  - id: get-kms-configs
+    intent: List KMS configurations
+    question: Which KMS configurations does my vendor account own?
+  - id: post-kms-configs
+    intent: Create a KMS configuration
+    question: How do I add a new KMS configuration for my tenants?
+  - id: get-kms-configs-kmsConfigId
+    intent: Get a KMS configuration
+    question: What are the details of a specific KMS configuration?
+  - id: put-kms-configs-kmsConfigId
+    intent: Update a KMS configuration
+    question: How do I change the encrypted data of an existing KMS config?
+  - id: delete-kms-configs-kmsConfigId
+    intent: Delete a KMS configuration
+    question: How do I delete a KMS configuration?
+  phrasing_ops: 5
   slug: ironcore-labs-kms-configuration-api
 - baseURL: http://localhost:3000/api
   baseurl_source: spec
   description: Label shared between service account configs and tenants. Controls where KMS configurations can be sent.
   name: IronCore Labs Tag API
+  phrasing_intents:
+  - id: get-tags
+    intent: List organization tags
+    question: Which tags has my organization created?
+  - id: post-tags
+    intent: Create a tag
+    question: How do I create a tag to group tenants?
+  - id: post-tags-tagId-tenants
+    intent: Assign a tag to tenants
+    question: How do I give tenants access to a KMS configuration by tagging them?
+  - id: delete-tags-tagId-tenants
+    intent: Remove a tag from tenants
+    question: How do I stop tenants from accessing a KMS configuration by removing their tag?
+  phrasing_ops: 4
   slug: ironcore-labs-tag-api
 - baseURL: http://localhost:3000/api
   baseurl_source: spec
   description: Vendor tenants managed by the Config Broker
   name: IronCore Labs Tenant API
+  phrasing_intents:
+  - id: post-tenants-v2
+    intent: Create a tenant with tags (v2)
+    question: Can I create a tenant and assign it tags in one call?
+  - id: post-tenants-v1
+    intent: Create a tenant with the default tag (v1)
+    question: Is there an older endpoint that gives a new tenant the vendor's default tag?
+  - id: get-tenants
+    intent: List tenants
+    question: Which tenants are connected to my vendor organization?
+  - id: post-tenants-tenantId-invite
+    intent: Resend a tenant's invite email
+    question: Can I resend the invitation email to a tenant admin?
+  - id: delete-tenants-tenantId
+    intent: Delete a tenant
+    question: How do I disconnect from a tenant organization?
+  - id: put-tenants-tenantId
+    intent: Update a tenant's name, leasing or tags
+    question: Can I change a tenant's name or key leasing requirement?
+  - id: get-tenants-tenantId
+    intent: Get a tenant's details
+    question: What is the status of a specific tenant?
+  phrasing_ops: 7
   slug: ironcore-labs-tenant-api
 - baseURL: http://localhost:3000/api
   baseurl_source: spec
   description: Tenant secrets created by the TSP and stored in the Config Broker
   name: IronCore Labs Tenant Secret API
+  phrasing_intents:
+  - id: post-1-tenants-secrets
+    intent: List tenant secrets
+    question: Which tenant secrets have been rotated recently?
+  - id: post-1-tenants-tenantId-secrets-rotate-begin
+    intent: Start rotating a tenant secret
+    question: How do I begin rotating a tenant's secret?
+  - id: post-1-tenants-tenantId-secrets-rotate-commit
+    intent: Finish rotating a tenant secret
+    question: How do I commit a tenant secret rotation?
+  phrasing_ops: 3
   slug: ironcore-labs-tenant-secret-api
 artifact_total: 17
 collections:
@@ -89,7 +186,7 @@ common:
   url: https://www.postman.com/kinlaneapi/ironcore-labs/overview
 - group: other
   href: https://artifacts.apis.io/ironcore-labs/capabilities/ironcore-labs-capability-edges.yml
-  title: ''
+  title: IronCore Labs Business Capability Map
   type: CapabilityMap
   url: capabilities/ironcore-labs-capability-edges.yml
 - group: other
@@ -97,6 +194,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/ironcore-labs-vendor-bridge-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ironcore-labs/terms/ironcore-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ironcore-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ironcore-labs/privacy/ironcore-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ironcore-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ironcore-labs/compliance/ironcore-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ironcore-labs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ironcore-labs/eligibility/ironcore-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ironcore-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ironcore-labs/ai-preferences/ironcore-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ironcore-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ironcore-labs/data-license/ironcore-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ironcore-labs-data-license.yml
 - group: company
   title: ''
   type: Website
@@ -259,13 +386,13 @@ modified: '2026-07-19'
 name: IronCore Labs
 nav: Providers
 network: true
-overview: 'IronCore Labs publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Configuration Assignment API, KMS Configuration API, Tag API, and 2 more. Tagged areas include Company, Encryption, Privacy, Security, and Application-Layer Encryption.
+overview: 'IronCore Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Configuration Assignment API, KMS Configuration API, Tag API, and 2 more. Tagged areas include Company, Encryption, Privacy, Security, and Application-Layer Encryption.
 
 
   The IronCore Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  IronCore Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, authentication, and 30 more developer resources.'
+  IronCore Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, authentication, and 36 more developer resources.'
 random_paper: 8
 rules:
 - authorship: generated
@@ -282,23 +409,40 @@ rules:
   slug: ironcore-labs-rules
 score:
   band: strong
-  composite: 55.9
+  composite: 60.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.17
+      facet: regulatory
+      mean: 15.1
+      score: 36.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.13
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 56.7
-    developer_ergonomics: 74.4
+    contract_quality: 66.8
+    developer_ergonomics: 75.0
     discoverability: 64.3
-    operational_transparency: 52.6
-  previous_composite: 54.6
+    operational_transparency: 45.2
+  previous_composite: 60.1
   provenance:
     conformance: derived
     contracts:
@@ -313,9 +457,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -323,27 +467,29 @@ score:
 screenshot: https://apis.io/screenshots/ironcore-labs/ironcore-labs-2026-07-25T222920.png
 security:
 - kind: authentication
-  name: Ironcore Labs Authentication
+  name: IronCore Labs Authentication
   slug: ironcore-labs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ironcore Labs Domain Security
+  name: IronCore Labs Domain Security
   slug: ironcore-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ironcore Labs Vulnerability Disclosure
+  name: IronCore Labs Vulnerability Disclosure
   slug: ironcore-labs-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Ironcore Labs Trust Center
+  name: IronCore Labs Trust Center
   slug: ironcore-labs-trust-center
   summary_line: SOC 2
 skill_count: 2
 skills:
 - name: Provision a SaaS Shield tenant with customer-managed keys
   slug: ironcore-labs-provision-tenant
+  url: https://artifacts.apis.io/ironcore-labs/skills/ironcore-labs-provision-tenant.md
 - name: Rotate a tenant secret
   slug: ironcore-labs-rotate-tenant-secret
+  url: https://artifacts.apis.io/ironcore-labs/skills/ironcore-labs-rotate-tenant-secret.md
 slug: ironcore-labs
 tags:
 - Company

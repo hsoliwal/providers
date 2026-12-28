@@ -20,34 +20,46 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 43.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ingest0R Com Agentic Access
+  name: ingest0r Agentic Access
   operation_count: 4
   slug: ingest0r-com-agentic-access
   summary_line: 4 operations
@@ -82,13 +94,18 @@ arazzos:
   slug: ingest0r-com-address-to-valuation-workflow
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/ingest0r-com/capabilities/ingest0r-com-capability-edges.yml
+  title: ingest0r Business Capability Map
+  type: CapabilityMap
+  url: capabilities/ingest0r-com-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/ingest0r-com/security/ingest0r-com-vulnerability-disclosure.yml
   title: ''
   type: VulnerabilityDisclosure
   url: security/ingest0r-com-vulnerability-disclosure.yml
 - group: company
-  title: ''
+  title: API host landing page (the apex ingest0r.com has no DNS A record)
   type: Website
   url: https://api.ingest0r.com/
 - group: docs
@@ -100,7 +117,7 @@ common:
   type: Pricing
   url: https://api.ingest0r.com/pricing
 - group: operate
-  title: ''
+  title: Changelog (provider-hosted JSON)
   type: ChangeLog
   url: https://api.ingest0r.com/changelog.json
 - group: other
@@ -160,7 +177,7 @@ common:
   url: lifecycle/ingest0r-com-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/ingest0r-com/lifecycle/ingest0r-com-lifecycle.yml
-  title: ''
+  title: Additive-only /v1 compatibility policy with /v1 kept alive across a /v2 break (changelog.json)
   type: Deprecation
   url: lifecycle/ingest0r-com-lifecycle.yml
 - group: auth
@@ -180,7 +197,7 @@ common:
   url: security/ingest0r-com-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/ingest0r-com/security/ingest0r-com-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability disclosure contact (RFC 9116 security.txt)
   type: Security
   url: security/ingest0r-com-vulnerability-disclosure.yml
 - group: start
@@ -225,7 +242,7 @@ common:
   url: rate-limits/ingest0r-com-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/ingest0r-com/arazzo/ingest0r-com-address-to-valuation-workflow.yml
-  title: ''
+  title: Address to dossier and comps
   type: Arazzo
   url: arazzo/ingest0r-com-address-to-valuation-workflow.yml
 created: '2026-09-19'
@@ -234,7 +251,7 @@ description: 'ingest0r operates the Cook County (Chicago) property records API a
 finops:
 - has_sources: true
   method: derived
-  name: Ingest0R Com Finops
+  name: ingest0r Finops
   primary_unit: call
   service_category: ''
   slug: ingest0r-com-finops
@@ -249,21 +266,21 @@ modified: '2026-09-19'
 name: ingest0r
 nav: Providers
 network: true
-overview: 'ingest0r publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comps API, Dossier API, Parcel API, and 2 more. Tagged areas include Company, Real Estate, Property Records, Property Data, and Public Records.
+overview: 'ingest0r publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Comps API, Dossier API, Parcel API, and 2 more. Tagged areas include Company, Real Estate, Property Records, Property Data, and Public Records.
 
 
   The ingest0r catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ingest0r''s developer surface includes documentation, pricing, changelog, authentication, sandbox, and 25 more developer resources.'
+  ingest0r''s developer surface includes documentation, pricing, changelog, authentication, sandbox, and 26 more developer resources.'
 plans:
-- name: Ingest0R Com Plans Pricing
+- name: ingest0r Plans Pricing
   plan_count: 4
   slug: ingest0r-com-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Ingest0R Com Rate Limits
+  name: ingest0r Rate Limits
   slug: ingest0r-com-rate-limits
 rules:
 - authorship: generated
@@ -280,23 +297,34 @@ rules:
   slug: ingest0r-com-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.36
+      facet: regulatory
+      mean: 13.3
+      score: 22.4
+      weight: 0.15
+    base: 46.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.75
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 55.1
-    developer_ergonomics: 29.2
-    discoverability: 75.0
-    operational_transparency: 47.4
-  previous_composite: 49.8
+    contract_quality: 62.2
+    developer_ergonomics: 28.5
+    discoverability: 85.0
+    operational_transparency: 42.9
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -312,9 +340,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -323,25 +351,28 @@ score:
 screenshot: https://apis.io/screenshots/ingest0r-com/ingest0r-com-2026-10-11T105728.png
 security:
 - kind: authentication
-  name: Ingest0R Com Authentication
+  name: ingest0r Authentication
   slug: ingest0r-com-authentication
   summary_line: none/payment · 2 schemes
 - kind: domain-security
-  name: Ingest0R Com Domain Security
+  name: ingest0r Domain Security
   slug: ingest0r-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Ingest0R Com Vulnerability Disclosure
+  name: ingest0r Vulnerability Disclosure
   slug: ingest0r-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
 - name: Resolve a Chicago address to its parcel and pull the full property dossier
   slug: ingest0r-com-address-to-dossier
+  url: https://artifacts.apis.io/ingest0r-com/skills/ingest0r-com-address-to-dossier.md
 - name: Get comparable sales and an implied value range for a Cook County property
   slug: ingest0r-com-comps-and-valuation
+  url: https://artifacts.apis.io/ingest0r-com/skills/ingest0r-com-comps-and-valuation.md
 - name: Evaluate the Cook County property data for free before paying
   slug: ingest0r-com-evaluate-before-paying
+  url: https://artifacts.apis.io/ingest0r-com/skills/ingest0r-com-evaluate-before-paying.md
 slug: ingest0r-com
 tags:
 - Company

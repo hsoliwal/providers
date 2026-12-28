@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Fiddler Everywhere is a cross-platform web debugging proxy for macOS, Windows, and Linux. It captures HTTP and HTTPS traffic, provides API composition capabilities, and includes collaboration features
@@ -235,6 +247,16 @@ common:
   title: ''
   type: Videos
   url: https://www.youtube.com/c/progresssw
+- group: operate
+  href: https://artifacts.apis.io/fiddler/deprecation/fiddler-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/fiddler-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fiddler/privacy/fiddler-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fiddler-privacy-policy.yml
 created: '2026-03-26'
 description: Fiddler by Telerik (Progress Software) is a family of HTTP debugging proxy tools for capturing, inspecting, modifying, and replaying HTTP and HTTPS traffic between a machine and the internet. The line comprises Fiddler Everywhere (the cross-platform flagship), Fiddler Classic (the original Windows proxy, licensed for non-commercial use only as of 2026-08-03), Fiddler Everywhere Reporter (a free capture-and-report companion) and FiddlerCore (an embeddable proxy engine for .NET). Fiddler publishes no hosted REST API; its programmatic surface is a first-party Model Context Protocol server hosted by the Fiddler Everywhere desktop app on the loopback interface, exposing 20 documented tools that let a coding agent start captures, read sessions and request/response details, apply filters, create traffic-rewriting rules, run a reverse proxy and cache LLM agent calls. Progress also publishes three official Agent Skills for it. Fiddler Jam was retired by Progress on 2024-07-01.
 finops:
@@ -258,7 +280,7 @@ network: true
 overview: 'Fiddler is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include API Debugging, HTTP Debugging, HTTP Proxy, Performance Testing, and Traffic Inspection.
 
 
-  Fiddler''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Fiddler''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Fiddler Plans Pricing
   plan_count: 5
@@ -273,9 +295,20 @@ rate_limits:
   slug: fiddler-rate-limits
 score:
   band: developing
-  composite: 49.8
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    base: 43.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.93
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 50.0
     catalog_earned_first_party: 12.0
     catalog_gap: 65.0
@@ -283,13 +316,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 60.5
     discoverability: 68.3
-    operational_transparency: 57.9
-  previous_composite: 49.8
+    operational_transparency: 59.5
+  previous_composite: 46.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -299,9 +332,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -329,10 +362,13 @@ skill_count: 3
 skills:
 - name: fiddler-download-setup
   slug: fiddler-download-setup
+  url: https://artifacts.apis.io/fiddler/skills/fiddler-download-setup.md
 - name: fiddler-mcp-setup
   slug: fiddler-mcp-setup
+  url: https://artifacts.apis.io/fiddler/skills/fiddler-mcp-setup.md
 - name: fiddler-traffic-debugging
   slug: fiddler-traffic-debugging
+  url: https://artifacts.apis.io/fiddler/skills/fiddler-traffic-debugging.md
 slug: fiddler
 tags:
 - API Debugging

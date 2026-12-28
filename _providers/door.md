@@ -13,32 +13,45 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -63,13 +76,13 @@ apis:
   description: Door/Key and key operations
   name: Door Doors and Keys API
   slug: door-doors-and-keys-api
-- baseURL: https://rest.latchaccess.com/access/sdk
-  baseurl_source: declared
+- baseURL: https://auth.prod.latch.com
+  baseurl_source: contract
   description: Partner authentication operations
   name: Door Partner Authentication API
   slug: door-partner-authentication-api
-- baseURL: https://rest.latchaccess.com/access/sdk
-  baseurl_source: declared
+- baseURL: https://auth.prod.latch.com
+  baseurl_source: contract
   description: User authentication operations
   name: Door User Authentication API
   slug: door-user-authentication-api
@@ -99,6 +112,11 @@ collections:
   name: Authentication Access Management Users API
   slug: open-door-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/door/capabilities/door-capability-edges.yml
+  title: Door Business Capability Map
+  type: CapabilityMap
+  url: capabilities/door-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -168,7 +186,7 @@ common:
   url: errors/door-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/door/errors/door-error-codes.yml
-  title: ''
+  title: Error code registry
   type: ErrorCatalog
   url: errors/door-error-codes.yml
 - group: design
@@ -241,6 +259,31 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/door-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/door/terms/door-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/door-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/door/privacy/door-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/door-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/door/eligibility/door-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/door-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/door/ai-preferences/door-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/door-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/door/data-license/door-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/door-data-license.yml
 created: '2026-07-17'
 description: DOOR (formerly Latch) is a multifamily proptech company providing a smart-building access and building-intelligence platform. It unifies smart locks, readers, intercoms, cameras, thermostats and sensors with software (DOOR OS) for property managers, and integrates with property-management systems such as Yardi, RealPage, Entrata, and AppFolio. DOOR exposes its capabilities to authorized partners through OpenDOOR - a set of REST APIs plus native iOS, Android, and Web SDKs - letting partner apps enumerate buildings, doors, keys, and users and grant, update, or revoke resident access. The API is secured with Auth0-issued JWTs (partner-scoped machine-to-machine and user-scoped passwordless tokens). This profile was enriched by the API Evangelist pipeline from DOOR's public developer hub at developers.door.com.
 image: https://cdn.prod.website-files.com/6838ad705264e74df1653563/683f3efb468620cdf85dd643_door-logo-webclip.png
@@ -249,14 +292,14 @@ modified: '2026-07-18'
 name: Door
 nav: Providers
 network: true
-overview: 'Door publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Management API, Buildings API, Doors and Keys API, and 3 more. Tagged areas include Company, Access Control, Smart Buildings, PropTech, and Physical Security.
+overview: 'Door publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Access Management API, Buildings API, Doors and Keys API, and 3 more. Tagged areas include Company, Access Control, Smart Buildings, PropTech, and Physical Security.
 
 
   The Door catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Door''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
-random_paper: 4
+  Door''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -272,23 +315,46 @@ rules:
   slug: door-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.65
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 47.9
-    developer_ergonomics: 69.6
+    contract_quality: 54.1
+    developer_ergonomics: 68.0
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 42.4
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,9 +370,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -325,8 +391,10 @@ skill_count: 2
 skills:
 - name: Audit and revoke resident access
   slug: door-audit-and-revoke-access
+  url: https://artifacts.apis.io/door/skills/door-audit-and-revoke-access.md
 - name: Grant a resident access to doors
   slug: door-grant-resident-access
+  url: https://artifacts.apis.io/door/skills/door-grant-resident-access.md
 slug: door
 tags:
 - Company

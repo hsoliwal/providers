@@ -17,36 +17,48 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: quarter
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 12.1
-  scored_at: '2026-11-06'
+  score: 13.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: MCP endpoint providing tool listings for Ulehla-dev.
   name: Ulehla MCP
   slug: ulehla-mcp
-artifact_total: 9
+artifact_total: 8
 common:
 - group: agent
   href: https://artifacts.apis.io/ulehla-dev/skills/_index.yml
@@ -123,6 +135,14 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/ondraulehla
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ondraulehla/mcpcost
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://ulehla.dev/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-31'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract is published; only an MCP endpoint is available.
@@ -146,24 +166,30 @@ network: true
 overview: 'ulehla-dev is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Full-Stack, AI Engineer, Developers, Personal Site, and Open Source.
 
 
-  ulehla-dev''s developer surface includes CLI, sandbox, documentation, API reference, and 12 more developer resources.'
+  ulehla-dev''s developer surface includes CLI, sandbox, documentation, API reference, and 14 more developer resources.'
 plans:
-- name: Ulehla Dev Plans Pricing
+- name: ulehla-dev Plans Pricing
   plan_count: 0
   slug: ulehla-dev-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 0
-  name: Ulehla Dev Rate Limits
+  name: ulehla-dev Rate Limits
   slug: ulehla-dev-rate-limits
-scopes:
-- name: Ulehla Dev Scopes
-  scope_count: 0
-  slug: ulehla-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 13.5
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    base: 17.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.02
   coverage:
     artifact_dirs: 23
     catalog_earned: 32.0
@@ -171,20 +197,26 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.5
-    discoverability: 56.7
-    operational_transparency: 13.2
+    developer_ergonomics: 38.8
+    discoverability: 76.7
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - czech-republic
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 16.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 17.0
   provenance:
     conformance: unknown
     mcp: first-party
@@ -194,9 +226,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -205,21 +237,22 @@ score:
 screenshot: https://apis.io/screenshots/ulehla-dev/ulehla-dev-2026-11-03T145356.png
 security:
 - kind: authentication
-  name: Ulehla Dev Authentication
+  name: ulehla-dev Authentication
   slug: ulehla-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ulehla Dev Domain Security
+  name: ulehla-dev Domain Security
   slug: ulehla-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ulehla Dev Vulnerability Disclosure
+  name: ulehla-dev Vulnerability Disclosure
   slug: ulehla-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: mcp-tools
   slug: ulehla-dev-mcp-tools
+  url: https://artifacts.apis.io/ulehla-dev/skills/ulehla-dev-mcp-tools.md
 slug: ulehla-dev
 tags:
 - Full-Stack

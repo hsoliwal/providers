@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 asyncapis:
@@ -46,7 +58,27 @@ asyncapis:
   slug: valtix-alerts-webhooks
 common:
 - group: other
+  href: https://artifacts.apis.io/valtix/hosts/valtix-hosts.yml
   title: ''
+  type: Hosts
+  url: hosts/valtix-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/valtix/integrations/valtix-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/valtix-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/valtix/vendors/valtix-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/valtix-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/valtix/packages/valtix-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/valtix-packages.yml
+- group: other
+  title: Cisco
   type: ParentCompany
   url: https://apis.io/providers/cisco/
 - group: auth
@@ -55,59 +87,69 @@ common:
   type: DomainSecurity
   url: security/valtix-domain-security.yml
 - group: company
-  title: ''
+  title: Website (redirects to Cisco acquisition page)
   type: Website
   url: https://www.valtix.com
 - group: docs
-  title: ''
+  title: Valtix Documentation
   type: Documentation
   url: https://docs.valtix.com/
 - group: start
-  title: ''
+  title: Valtix User Guide
   type: GettingStarted
   url: https://docs.valtix.com/tutorials/overview
 - group: operate
-  title: ''
+  title: Valtix FAQ
   type: Support
   url: https://docs.valtix.com/faq/faq/
 - group: build
-  title: ''
+  title: Valtix GitHub Organization
   type: GitHubOrganization
   url: https://github.com/valtix-security
 - group: operate
-  title: ''
+  title: Valtix Release Notes
   type: ChangeLog
   url: https://docs.valtix.com/releases/overview/
 - group: operate
   href: https://artifacts.apis.io/valtix/changelog/valtix-changelog.yml
-  title: ''
+  title: Changelog artifact
   type: ChangeLog
   url: changelog/valtix-changelog.yml
 - group: design
   href: https://artifacts.apis.io/valtix/lifecycle/valtix-lifecycle.yml
-  title: ''
+  title: Lifecycle artifact
   type: Lifecycle
   url: lifecycle/valtix-lifecycle.yml
 - group: build
   href: https://artifacts.apis.io/valtix/packages/valtix-packages.yml
-  title: ''
+  title: Packages artifact (Terraform provider + modules)
   type: Packages
   url: packages/valtix-packages.yml
 - group: auth
   href: https://artifacts.apis.io/valtix/authentication/valtix-authentication.yml
-  title: ''
+  title: Authentication artifact (Controller API key, roles, SSO/MFA)
   type: Authentication
   url: authentication/valtix-authentication.yml
 - group: design
   href: https://artifacts.apis.io/valtix/asyncapi/valtix-alerts-webhooks.yml
-  title: ''
+  title: Alert webhook destinations artifact
   type: Webhooks
   url: asyncapi/valtix-alerts-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/valtix/llms/valtix-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/valtix-llms.txt
+coverage:
+  checked: '2026-11-25'
+  detail: Valtix (now Cisco Multicloud Defense) publishes only MkDocs prose docs at docs.valtix.com and a Terraform provider; no OpenAPI, llms.txt or MCP is served, and www.valtix.com redirects to a Cisco acquisition page.
+  evidence:
+  - status: 200
+    url: https://docs.valtix.com/
+  - status: 404
+    url: https://docs.valtix.com/llms.txt
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Valtix is a multicloud network security platform delivering agentless, cloud-native firewalling — ingress WAF/IDS/IPS, egress TLS decryption and exfiltration prevention, and east-west inspection — across AWS, Azure, GCP, and OCI, driven by continuous cloud asset discovery and tag-based dynamic policy. Founded in 2018 and acquired by Cisco in 2023, the product is sold today as Cisco Multicloud Defense; the Valtix documentation site and the verified Terraform provider (valtix-security/valtix) remain live and actively maintained under the Valtix name, while the standalone website and commercial pages redirect to Cisco.
 image: https://avatars.githubusercontent.com/valtix-security
@@ -122,13 +164,24 @@ overview: 'Valtix is profiled on the [APIs.io](https://apis.io/) network. Tagged
   The Valtix catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Valtix''s developer surface includes documentation, getting-started guide, support, changelog, authentication, and 9 more developer resources.'
-random_paper: 16
+  Valtix''s developer surface includes documentation, getting-started guide, support, changelog, authentication, and 13 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 26.2
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 27.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.44
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -139,18 +192,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 44.2
     discoverability: 55.4
-    operational_transparency: 28.9
-  previous_composite: 26.2
+    operational_transparency: 26.2
+  previous_composite: 26.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

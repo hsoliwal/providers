@@ -17,34 +17,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Indices Io Agentic Access
+  name: indices-io Agentic Access
   operation_count: 26
   slug: indices-io-agentic-access
   summary_line: 26 operations · 13 acting
@@ -53,7 +65,7 @@ apis:
 - description: The Indices REST API providing AI agent data services.
   name: Indices API
   slug: indices-api
-artifact_total: 17
+artifact_total: 16
 common:
 - group: design
   href: https://artifacts.apis.io/indices-io/conformance/indices-io-conformance.yml
@@ -102,6 +114,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/indicesio
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/indicesio/indices-cursor-plugin
 created: '2026-10-30'
 description: Indices is building the infrastructure that enables AI agents to act across the web in real time, securely and reliably. The team brings decades of experience in large‑scale distributed systems, security, and low‑latency engineering, having built battle‑hardened platforms for finance and cloud services. Their platform aims to provide usable, trustworthy data and tooling for AI agents, supporting use‑cases from data retrieval to autonomous actions on the internet.
 json_schemas:
@@ -138,13 +154,13 @@ overview: 'indices-io is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
   The indices-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
 plans:
-- name: Indices Io Plans Pricing
+- name: indices-io Plans Pricing
   plan_count: 0
   slug: indices-io-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 0
-  name: Indices Io Rate Limits
+  name: indices-io Rate Limits
   slug: indices-io-rate-limits
 rules:
 - authorship: generated
@@ -159,30 +175,42 @@ rules:
     info: 2
     warn: 3
   slug: indices-io-rules
-scopes:
-- name: Indices Io Scopes
-  scope_count: 0
-  slug: indices-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 24.9
+  band: thin
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.15
+      facet: regulatory
+      mean: 15.1
+      score: 7.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.9
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 52.2
-    developer_ergonomics: 7.1
-    discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 26.2
+    contract_quality: 60.0
+    developer_ergonomics: 22.6
+    discoverability: 69.6
+    operational_transparency: 23.8
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -193,30 +221,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/indices-io/indices-io-2026-11-03T133735.png
 security:
 - kind: authentication
-  name: Indices Io Authentication
+  name: indices-io Authentication
   slug: indices-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Indices Io Domain Security
+  name: indices-io Domain Security
   slug: indices-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: capture-sessions
   slug: indices-io-capture-sessions
+  url: https://artifacts.apis.io/indices-io/skills/indices-io-capture-sessions.md
 - name: runs
   slug: indices-io-runs
+  url: https://artifacts.apis.io/indices-io/skills/indices-io-runs.md
 slug: indices-io
 tags:
 - Company

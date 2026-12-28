@@ -20,37 +20,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 48.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 302
+- acting_count: 298
   human_in_the_loop: 8
-  name: Langchain Agentic Access
+  name: LangChain Agentic Access
   operation_count: 506
   slug: langchain-agentic-access
-  summary_line: 506 operations · 302 acting · 8 human-in-the-loop
+  summary_line: 506 operations · 298 acting · 8 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.smith.langchain.com
@@ -608,7 +620,7 @@ common:
   url: plans/langchain-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/langchain/capabilities/langchain-capability-edges.yml
-  title: ''
+  title: LangChain Business Capability Map
   type: CapabilityMap
   url: capabilities/langchain-capability-edges.yml
 - group: agent
@@ -627,7 +639,7 @@ common:
   type: Authentication
   url: authentication/langchain-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://www.langchain.com/blog/interpreter-skills
 - group: company
@@ -635,51 +647,123 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/langchain
 - group: company
-  title: ''
+  title: LangChain
   type: Website
   url: https://www.langchain.com/
 - group: company
-  title: ''
+  title: LangChain Blog
   type: Blog
   url: https://blog.langchain.com/
 - group: other
-  title: ''
+  title: Case Studies
   type: CaseStudies
   url: https://blog.langchain.com/tag/case-studies/
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://docs.langchain.com/
 - group: docs
-  title: ''
+  title: Resources
   type: Guide
   url: https://www.langchain.com/resources
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://changelog.langchain.com/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.langchain.com/pricing
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://support.langchain.com
 - group: build
-  title: ''
+  title: GitHub
   type: GitHub
   url: https://github.com/langchain-ai
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.langchain.com/oss/python/integrations/providers/overview
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.langchain.com/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/langchain-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/langsmith-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/skills-benchmarks
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/lca-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/deepagents
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/open-swe
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/deepagentsjs
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/design-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/paid-media-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/langsmith-agent-lifecycle-workshop
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/lca-deepagents
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/lca-managed-agents
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/openwiki
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/langchain-litellm
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/lca-tutors
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/modular-workshops
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/langchain-ai/lca_dcode
 created: '2026-01-02'
 description: 'LangChain is a comprehensive ecosystem for building and deploying AI agents, consisting of open-source frameworks and an agent engineering platform called LangSmith. The company offers two main frameworks: LangChain, which enables rapid development with pre-built agent architectures and model integrations, and LangGraph, which provides low-level primitives for building custom agent workflows with greater control.'
 finops:
 - has_sources: true
   method: derived
-  name: Langchain Finops
+  name: LangChain Finops
   primary_unit: seat
   service_category: ''
   slug: langchain-finops
@@ -697,24 +781,24 @@ modified: '2026-05-19'
 name: LangChain
 nav: Providers
 network: true
-overview: 'LangChain publishes 66 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Policies API, Ace API, Alert Rules API, and 63 more. Tagged areas include LLM, LangChain, Agents, Artificial Intelligence, and LLM Observability.
+overview: 'LangChain publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 66 APIs, including Access Policies API, Ace API, Alert Rules API, and 63 more. Tagged areas include LLM, LangChain, Agents, Artificial Intelligence, and LLM Observability.
 
 
   The LangChain catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LangChain''s developer surface includes pricing, authentication, engineering blog, documentation, changelog, support, GitHub presence, and 13 more developer resources.'
+  LangChain''s developer surface includes pricing, authentication, engineering blog, documentation, changelog, support, GitHub presence, and 31 more developer resources.'
 plans:
-- name: Langchain Plans Pricing
+- name: LangChain Plans Pricing
   plan_count: 5
   slug: langchain-plans-pricing
-- name: Langchain Price Estimates
+- name: LangChain Price Estimates
   plan_count: 0
   slug: langchain-price-estimates
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Langchain Rate Limits
+  name: LangChain Rate Limits
   slug: langchain-rate-limits
 rules:
 - authorship: generated
@@ -731,9 +815,26 @@ rules:
   slug: langchain-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 15.1
+      score: 9.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 41.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.22
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -741,13 +842,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 13.6
-    contract_quality: 49.2
-    developer_ergonomics: 35.0
+    contract_quality: 51.2
+    developer_ergonomics: 34.2
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 45.8
+    operational_transparency: 19.0
+  previous_composite: 43.2
   provenance:
     agentic_access: derived
     contracts:
@@ -761,9 +862,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -771,11 +872,11 @@ score:
 screenshot: https://apis.io/screenshots/langchain/langchain-2026-06-20T184304.png
 security:
 - kind: authentication
-  name: Langchain Authentication
+  name: LangChain Authentication
   slug: langchain-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Langchain Domain Security
+  name: LangChain Domain Security
   slug: langchain-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: langchain

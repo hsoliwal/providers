@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Open access
-  onboarding: open
+  label: Freemium (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-11-06'
+  score: 54.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -54,18 +66,38 @@ api_count: 1
 apis:
 - baseURL: https://api.weglot.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Languages API from Weglot — 2 operation(s) for languages.
   name: Weglot Languages API
+  phrasing_intents:
+  - id: getLanguages
+    intent: List languages Weglot supports
+    question: Which languages can I translate into with Weglot?
+  - id: isLanguagePairSupported
+    intent: Check if a language pair is supported
+    question: Can Weglot translate from English to Japanese?
+  phrasing_ops: 2
   slug: weglot-languages-api
 - baseURL: https://api.weglot.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status API from Weglot — 1 operation(s) for status.
   name: Weglot Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the Weglot API health
+    question: Is the Weglot translation API up and running?
+  phrasing_ops: 1
   slug: weglot-status-api
 - baseURL: https://api.weglot.com
   baseurl_source: declared
   description: The Translate API from Weglot — 1 operation(s) for translate.
   name: Weglot Translate API
+  phrasing_intents:
+  - id: translate
+    intent: Translate text from one language to another
+    question: How do I translate a block of text from English into Spanish?
+  phrasing_ops: 1
   slug: weglot-translate-api
 artifact_total: 17
 collections:
@@ -82,6 +114,11 @@ collections:
   name: Weglot Translation API
   slug: open-weglot
 common:
+- group: other
+  href: https://artifacts.apis.io/weglot/capabilities/weglot-capability-edges.yml
+  title: Weglot Business Capability Map
+  type: CapabilityMap
+  url: capabilities/weglot-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/weglot/agentic-access/weglot-agentic-access.yml
   title: ''
@@ -142,6 +179,15 @@ common:
   title: ''
   type: Blog
   url: https://www.weglot.com/blog
+- group: other
+  href: https://artifacts.apis.io/weglot/compliance/weglot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/weglot-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/weglot/translate-craftcms
 created: '2026-06-21'
 description: Weglot is a website translation platform that detects, translates, and displays multilingual content with no code changes. Its REST API at https://api.weglot.com powers machine and human translation of arrays of sentences between languages, exposes the catalog of supported languages, and is the same translation service used by the Weglot JavaScript, WordPress, Shopify, and CMS integrations.
 finops:
@@ -162,18 +208,18 @@ modified: '2026-06-21'
 name: Weglot
 nav: Providers
 network: true
-overview: 'Weglot publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Languages API, Status API, and Translate API. Tagged areas include Translation, Localization, Internationalization, Machine Translation, and Multilingual.
+overview: 'Weglot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Languages API, Status API, and Translate API. Tagged areas include Translation, Localization, Internationalization, Machine Translation, and Multilingual.
 
 
   The Weglot catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Weglot''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  Weglot''s developer surface includes authentication, documentation, engineering blog, and 13 more developer resources.'
 plans:
 - name: Weglot Plans Pricing
   plan_count: 7
   slug: weglot-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: Weglot Rate Limits
@@ -193,9 +239,26 @@ rules:
   slug: weglot-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 15.1
+      score: 25.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.39
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -203,13 +266,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 47.3
-    developer_ergonomics: 32.1
+    contract_quality: 53.3
+    developer_ergonomics: 37.7
     discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 33.0
+    operational_transparency: 21.4
+  previous_composite: 36.4
   provenance:
     agentic_access: derived
     contracts:
@@ -223,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -22,33 +22,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 146
+- acting_count: 148
   human_in_the_loop: 3
-  name: Permit Io Agentic Access
-  operation_count: 258
+  name: Permit.io Agentic Access
+  operation_count: 260
   slug: permit-io-agentic-access
-  summary_line: 258 operations · 146 acting · 3 human-in-the-loop
+  summary_line: 260 operations · 148 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.permit.io
@@ -418,7 +430,7 @@ common:
   url: plans/permit-io-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/permit-io/capabilities/permit-io-capability-edges.yml
-  title: ''
+  title: Permit.io Business Capability Map
   type: CapabilityMap
   url: capabilities/permit-io-capability-edges.yml
 - group: agent
@@ -482,12 +494,21 @@ common:
   title: ''
   type: StatusPage
   url: https://status.permit.io
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.permit.io/integrations
+- group: other
+  href: https://artifacts.apis.io/permit-io/compliance/permit-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/permit-io-compliance.yml
 created: '2025-02-08'
 description: Permit.io is an authorization-as-a-service platform that helps developers build, manage, and enforce fine-grained access control in their applications. It provides a Policy Decision Point (PDP), management API, REST API, and permission query APIs for role-based, attribute-based, and relationship-based access control with support for bulk checks, data filtering, and URL-based enforcement.
 finops:
 - has_sources: true
   method: derived
-  name: Permit Io Finops
+  name: Permit.io Finops
   primary_unit: ''
   service_category: ''
   slug: permit-io-finops
@@ -498,21 +519,21 @@ modified: '2026-05-19'
 name: Permit.io
 nav: Providers
 network: true
-overview: 'Permit.io publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Requests (EAP) API, Activity Log API, API History API, and 40 more. Tagged areas include Access Control, Authorization, Identity, Policy, and Security.
+overview: 'Permit.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Access Requests (EAP) API, Activity Log API, API History API, and 40 more. Tagged areas include Access Control, Authorization, Identity, Policy, and Security.
 
 
   The Permit.io catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Permit.io''s developer surface includes authentication, documentation, API reference, signup flow, engineering blog, pricing, and 12 more developer resources.'
+  Permit.io''s developer surface includes authentication, documentation, API reference, signup flow, engineering blog, pricing, and 14 more developer resources.'
 plans:
-- name: Permit Io Plans Pricing
+- name: Permit.io Plans Pricing
   plan_count: 2
   slug: permit-io-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 5
-  name: Permit Io Rate Limits
+  name: Permit.io Rate Limits
   slug: permit-io-rate-limits
 rules:
 - authorship: generated
@@ -529,23 +550,40 @@ rules:
   slug: permit-io-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 43.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.6
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 13.6
-    contract_quality: 55.3
-    developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 45.3
+    contract_quality: 62.6
+    developer_ergonomics: 30.2
+    discoverability: 73.2
+    operational_transparency: 28.6
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     contracts:
@@ -558,9 +596,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -568,19 +606,19 @@ score:
 screenshot: https://apis.io/screenshots/permit-io/permit-io-2026-06-20T191609.png
 security:
 - kind: authentication
-  name: Permit Io Authentication
+  name: Permit.io Authentication
   slug: permit-io-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Permit Io Domain Security
+  name: Permit.io Domain Security
   slug: permit-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Permit Io Vulnerability Disclosure
+  name: Permit.io Vulnerability Disclosure
   slug: permit-io-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Permit Io Trust Center
+  name: Permit.io Trust Center
   slug: permit-io-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: permit-io

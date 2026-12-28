@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -51,45 +63,100 @@ agentic_access:
   summary_line: 13 operations · 3 acting · 1 human-in-the-loop
 api_count: 2
 apis:
-- baseURL: https://api.developer.amd.com/v1
-  baseurl_source: declared
+- baseURL: https://rocm-mgmt.amd.com/v1
+  baseurl_source: contract
   description: ROCm system configuration
   name: Advanced Micro Devices Configuration API
+  phrasing_intents:
+  - id: getRocmVersion
+    intent: Get the ROCm software version
+    question: Which ROCm platform version is installed on my system?
+  phrasing_ops: 1
   slug: advanced-micro-devices-configuration-api
 - baseURL: https://api.developer.amd.com/v1
   baseurl_source: declared
   description: Cloud credit balance and usage
   name: Advanced Micro Devices Credits API
+  phrasing_intents:
+  - id: getCredits
+    intent: Check my GPU credit balance
+    question: How many GPU credits do I have left on my account?
+  phrasing_ops: 1
   slug: advanced-micro-devices-credits-api
-- baseURL: https://api.developer.amd.com/v1
-  baseurl_source: declared
+- baseURL: https://rocm-mgmt.amd.com/v1
+  baseurl_source: contract
   description: GPU device enumeration and information
   name: Advanced Micro Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List ROCm GPU devices
+    question: Which AMD GPUs does the ROCm runtime see on my system?
+  - id: getDevice
+    intent: Get details of one ROCm GPU device
+    question: What model, firmware and memory does a specific GPU device have?
+  phrasing_ops: 2
   slug: advanced-micro-devices-devices-api
-- baseURL: https://api.developer.amd.com/v1
-  baseurl_source: declared
+- baseURL: https://rocm-mgmt.amd.com/v1
+  baseurl_source: contract
   description: GPU health and diagnostic status
   name: Advanced Micro Devices Health API
+  phrasing_intents:
+  - id: getDeviceHealth
+    intent: Get health of an AMD GPU device
+    question: Is my AMD Instinct GPU overheating or reporting errors?
+  phrasing_ops: 1
   slug: advanced-micro-devices-health-api
 - baseURL: https://api.developer.amd.com/v1
   baseurl_source: declared
   description: GPU compute instance management
   name: Advanced Micro Devices Instances API
+  phrasing_intents:
+  - id: listInstances
+    intent: List GPU compute instances
+    question: Which GPU instances are running in my account?
+  - id: createInstance
+    intent: Launch a GPU compute instance
+    question: How do I launch a new GPU instance for training?
+  - id: getInstance
+    intent: Get a GPU instance's details
+    question: What is the status and utilization of one GPU instance?
+  - id: terminateInstance
+    intent: Terminate a GPU instance
+    question: How do I stop and remove a GPU instance I no longer need?
+  phrasing_ops: 4
   slug: advanced-micro-devices-instances-api
 - baseURL: https://api.developer.amd.com/v1
   baseurl_source: declared
   description: AI model deployment and management
   name: Advanced Micro Devices Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List deployed AI models
+    question: Which AI models are deployed on my Developer Cloud account?
+  - id: deployModel
+    intent: Deploy an AI model for inference
+    question: How do I deploy a Hugging Face model for inference on AMD Instinct GPUs?
+  phrasing_ops: 2
   slug: advanced-micro-devices-models-api
 - baseURL: https://api.developer.amd.com/v1
   baseurl_source: declared
   description: GPU utilization and performance monitoring
   name: Advanced Micro Devices Monitoring API
+  phrasing_intents:
+  - id: getInstanceMetrics
+    intent: Get GPU utilization metrics for an instance
+    question: How much GPU memory is my instance using right now?
+  phrasing_ops: 1
   slug: advanced-micro-devices-monitoring-api
-- baseURL: https://api.developer.amd.com/v1
-  baseurl_source: declared
+- baseURL: https://rocm-mgmt.amd.com/v1
+  baseurl_source: contract
   description: Performance counters and profiling data
   name: Advanced Micro Devices Performance API
+  phrasing_intents:
+  - id: getDevicePerformance
+    intent: Get performance counters for a GPU
+    question: How do I get utilization and memory bandwidth for an AMD Instinct GPU?
+  phrasing_ops: 1
   slug: advanced-micro-devices-performance-api
 artifact_total: 102
 collections:
@@ -155,7 +222,7 @@ common:
   url: finops/advanced-micro-devices-finops.yml
 - group: other
   href: https://artifacts.apis.io/advanced-micro-devices/capabilities/advanced-micro-devices-capability-edges.yml
-  title: ''
+  title: Advanced Micro Devices Business Capability Map
   type: CapabilityMap
   url: capabilities/advanced-micro-devices-capability-edges.yml
 - group: build
@@ -319,6 +386,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/advanced-micro-devices-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/advanced-micro-devices/privacy/advanced-micro-devices-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/advanced-micro-devices-privacy-policy.yml
 created: '2024-01-01'
 description: Advanced Micro Devices (AMD) is a global semiconductor company that develops high-performance computing, graphics, and visualization technologies for data centers, gaming, and embedded markets. AMD provides the ROCm open software platform for GPU computing, HIP programming interface, and the AMD Developer Cloud for AI workloads using AMD Instinct GPUs.
 examples:
@@ -509,13 +581,13 @@ modified: '2026-09-16'
 name: Advanced Micro Devices
 nav: Providers
 network: true
-overview: 'Advanced Micro Devices publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Configuration API, Credits API, and 6 more. Tagged areas include Artificial Intelligence, Cloud Computing, GPU, HPC, and Machine Learning.
+overview: 'Advanced Micro Devices publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Configuration API, Credits API, and 6 more. Tagged areas include Artificial Intelligence, Cloud Computing, GPU, HPC, and Machine Learning.
 
 
   The Advanced Micro Devices catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Advanced Micro Devices'' developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, academy / training, and 30 more developer resources.'
+  Advanced Micro Devices'' developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, academy / training, and 31 more developer resources.'
 plans:
 - name: Advanced Micro Devices Plans Pricing
   plan_count: 3
@@ -536,7 +608,7 @@ press:
 - date: ''
   title: Advanced Micro Devices, Inc. (AMD) Stock Price, News ...
   url: https://finance.yahoo.com/quote/AMD/
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 1
   name: Advanced Micro Devices Rate Limits
@@ -578,9 +650,26 @@ rules:
   slug: amd-spectral-rules
 score:
   band: developing
-  composite: 52.6
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.84
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 40
     catalog_earned: 64.4
     catalog_earned_first_party: 0.0
     catalog_gap: 50.6
@@ -588,13 +677,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 45.5
-    contract_quality: 58.7
-    developer_ergonomics: 69.0
+    contract_quality: 63.9
+    developer_ergonomics: 69.8
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 52.6
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -609,9 +704,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

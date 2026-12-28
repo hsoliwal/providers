@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'The WeWork Partner API exposes the company''s global workspace inventory to integrators so that Supply Partners (third-party operators contributing spaces to WeWork) and Demand Partners (resellers and '
@@ -141,6 +153,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/wework
+- group: commercial
+  href: https://artifacts.apis.io/wework/terms/wework-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wework-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wework/privacy/wework-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wework-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wework/eligibility/wework-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wework-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wework/data-license/wework-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wework-data-license.yml
 created: '2026-05-23'
 description: WeWork is a global flexible-workspace provider operating ~600 owned locations plus a Coworking Partner Network of 2,000+ partner spaces across 20+ countries. The company filed for Chapter 11 bankruptcy on November 6, 2023 and emerged on May 30, 2024 as a private company majority-owned by real estate technology vendor Yardi Systems. WeWork exposes a Partner API ("Partner API will help bring WeWork space bookings to your apps and websites") for Supply and Demand partners covering identity, locations, inventory, availability/calendaring, booking, and keycard access, but the full API reference sits behind Auth0 authentication and is not publicly catalogable. No public OpenAPI, AsyncAPI, SDKs, CLIs, status page, RSS feed, or rate-limit documentation could be located.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wework.png
@@ -152,13 +184,24 @@ network: true
 overview: 'WeWork is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Co-Working, Flexible Workspace, Real Estate, Workspace Booking, and Workplace Management.
 
 
-  WeWork''s developer surface includes engineering blog, developer portal, documentation, API reference, getting-started guide, release notes, authentication, and 16 more developer resources.'
-random_paper: 23
+  WeWork''s developer surface includes engineering blog, developer portal, documentation, API reference, getting-started guide, release notes, authentication, and 20 more developer resources.'
+random_paper: 31
 score:
-  band: emerging
-  composite: 21.8
+  band: thin
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.2
+      weight: 0.15
+    base: 28.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.34
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -166,21 +209,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 36.9
-    discoverability: 58.0
-    operational_transparency: 18.4
-  previous_composite: 21.8
+    developer_ergonomics: 55.8
+    discoverability: 66.1
+    operational_transparency: 19.0
+  previous_composite: 28.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -189,9 +233,9 @@ score:
 screenshot: https://apis.io/screenshots/wework/wework-2026-06-20T201418.png
 security:
 - kind: domain-security
-  name: Wework Domain Security
+  name: WeWork Domain Security
   slug: wework-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: wework
 tags:
 - Co-Working

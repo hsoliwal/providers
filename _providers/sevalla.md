@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 47.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -116,7 +128,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sevalla/capabilities/sevalla-capability-edges.yml
-  title: ''
+  title: Sevalla Business Capability Map
   type: CapabilityMap
   url: capabilities/sevalla-capability-edges.yml
 - group: agent
@@ -169,6 +181,10 @@ common:
   title: ''
   type: Blog
   url: https://sevalla.com/blog/
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://sevalla.com/.well-known/agent-skills/index.json
 created: '2026-07-01'
 description: Sevalla is an application, database, and static-site hosting platform-as-a-service by Kinsta, built on Google Cloud Platform and Cloudflare. It lets teams deploy apps from Git or Docker, provision managed databases (PostgreSQL, MySQL, MariaDB, MongoDB, Redis, Valkey), host static sites on a global edge, and run S3-compatible object storage. The public REST API (base https://api.sevalla.com/v3, Bearer API token) exposes 200+ endpoints to manage the entire platform programmatically.
 finops:
@@ -189,18 +205,18 @@ modified: '2026-07-01'
 name: Sevalla
 nav: Providers
 network: true
-overview: 'Sevalla publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Company API, Databases API, and 4 more. Tagged areas include Hosting, Platform-as-a-Service, Cloud, Deployment, and Database.
+overview: 'Sevalla publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Applications API, Company API, Databases API, and 4 more. Tagged areas include Hosting, Platform-as-a-Service, Cloud, Deployment, and Database.
 
 
   The Sevalla catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sevalla''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Sevalla''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Sevalla Plans Pricing
   plan_count: 4
   slug: sevalla-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Sevalla Rate Limits
@@ -220,7 +236,24 @@ rules:
   slug: sevalla-rules
 score:
   band: thin
-  composite: 27.9
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.34
   coverage:
     artifact_dirs: 19
     catalog_earned: 47.5
@@ -230,13 +263,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 46.1
-    developer_ergonomics: 31.0
+    contract_quality: 50.2
+    developer_ergonomics: 36.5
     discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 27.9
+    operational_transparency: 11.9
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     contracts:
@@ -250,9 +283,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

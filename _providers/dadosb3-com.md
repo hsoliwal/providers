@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 25.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Dadosb3 Com Agentic Access
+  name: Dados B3 Agentic Access
   operation_count: 176
   slug: dadosb3-com-agentic-access
   summary_line: 176 operations · 4 acting
@@ -307,6 +319,11 @@ apis:
   slug: dadosb3-com-vigia-api
 artifact_total: 94
 common:
+- group: other
+  href: https://artifacts.apis.io/dadosb3-com/capabilities/dadosb3-com-capability-edges.yml
+  title: Dados B3 Business Capability Map
+  type: CapabilityMap
+  url: capabilities/dadosb3-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dadosb3-com/agentic-access/dadosb3-com-agentic-access.yml
   title: ''
@@ -412,14 +429,14 @@ modified: '2026-11-04'
 name: Dados B3
 nav: Providers
 network: true
-overview: 'Dados B3 publishes 86 API contracts indexed on the [APIs.io](https://apis.io/) network, including 8ed3004e95428c31a6816850f723aa11.txt API, Acoes API, Acompanhar API, and 83 more. Tagged areas include Finance, Data, Brazil, B3, and Company.
+overview: 'Dados B3 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 86 APIs, including 8ed3004e95428c31a6816850f723aa11.txt API, Acoes API, Acompanhar API, and 83 more. Tagged areas include Finance, Data, Brazil, B3, and Company.
 
 
   The Dados B3 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dados B3''s developer surface includes authentication, documentation, API reference, getting-started guide, and 14 more developer resources.'
-random_paper: 4
+  Dados B3''s developer surface includes authentication, documentation, API reference, getting-started guide, and 15 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -435,20 +452,38 @@ rules:
   slug: dadosb3-com-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.49
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 51.8
+    artifact_dirs: 21
+    catalog_earned: 48.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.3
+    catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 49.4
-    developer_ergonomics: 42.3
-    discoverability: 57.1
+    contract_quality: 53.1
+    developer_ergonomics: 41.3
+    discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -457,6 +492,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
+  previous_composite: 29.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -472,26 +508,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Dadosb3 Com Authentication
+  name: Dados B3 Authentication
   slug: dadosb3-com-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Dadosb3 Com Domain Security
+  name: Dados B3 Domain Security
   slug: dadosb3-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: dadosb3-com-get-company-verdict-and-indicator
   slug: dadosb3-com-get-company-verdict-and-indicator
+  url: https://artifacts.apis.io/dadosb3-com/skills/dadosb3-com-get-company-verdict-and-indicator.md
 slug: dadosb3-com
 tags:
 - Finance

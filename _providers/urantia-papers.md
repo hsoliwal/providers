@@ -14,30 +14,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.urantia.dev
@@ -47,11 +59,13 @@ apis:
   slug: urantia-papers-audio-api
 - baseURL: https://api.urantia.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Bible API from Urantia Papers — 6 operation(s) for bible.
   name: Urantia Papers Bible API
   slug: urantia-papers-bible-api
 - baseURL: https://api.urantia.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Citation API from Urantia Papers — 1 operation(s) for citation.
   name: Urantia Papers Citation API
   slug: urantia-papers-citation-api
@@ -62,6 +76,7 @@ apis:
   slug: urantia-papers-embeddings-api
 - baseURL: https://api.urantia.dev
   baseurl_source: declared
+  conformant_ops: 3
   description: The Entities API from Urantia Papers — 3 operation(s) for entities.
   name: Urantia Papers Entities API
   slug: urantia-papers-entities-api
@@ -72,6 +87,7 @@ apis:
   slug: urantia-papers-feedback-api
 - baseURL: https://api.urantia.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Languages API from Urantia Papers — 1 operation(s) for languages.
   name: Urantia Papers Languages API
   slug: urantia-papers-languages-api
@@ -82,11 +98,13 @@ apis:
   slug: urantia-papers-og-images-api
 - baseURL: https://api.urantia.dev
   baseurl_source: declared
+  conformant_ops: 3
   description: The Papers API from Urantia Papers — 3 operation(s) for papers.
   name: Urantia Papers Papers API
   slug: urantia-papers-papers-api
 - baseURL: https://api.urantia.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Paragraphs API from Urantia Papers — 3 operation(s) for paragraphs.
   name: Urantia Papers Paragraphs API
   slug: urantia-papers-paragraphs-api
@@ -97,11 +115,13 @@ apis:
   slug: urantia-papers-search-api
 - baseURL: https://api.urantia.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Table of Contents API from Urantia Papers — 1 operation(s) for table of contents.
   name: Urantia Papers Table of Contents API
   slug: urantia-papers-table-of-contents-api
 - baseURL: https://api.urantia.dev
   baseurl_source: declared
+  conformant_ops: 2
   description: The Tools API from Urantia Papers — 2 operation(s) for tools.
   name: Urantia Papers Tools API
   slug: urantia-papers-tools-api
@@ -112,11 +132,13 @@ apis:
   slug: urantia-papers-quotes-api
 - baseURL: https://api.urantia.dev
   baseurl_source: declared
+  conformant_ops: 5
   description: The Scriptures API from Urantia Papers — 9 operation(s) for scriptures.
   name: Urantia Papers Scriptures API
   slug: urantia-papers-scriptures-api
 - baseURL: https://api.urantia.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Works API from Urantia Papers — 8 operation(s) for works.
   name: Urantia Papers Works API
   slug: urantia-papers-works-api
@@ -124,7 +146,7 @@ artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/urantia-papers/capabilities/urantia-papers-capability-edges.yml
-  title: ''
+  title: Urantia Papers Business Capability Map
   type: CapabilityMap
   url: capabilities/urantia-papers-capability-edges.yml
 - group: agent
@@ -138,7 +160,7 @@ common:
   url: https://api.urantia.dev/mcp
 - group: other
   href: https://artifacts.apis.io/urantia-papers/a2a/urantia-papers-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/urantia-papers-a2a.yml
 - group: auth
@@ -210,6 +232,29 @@ common:
   title: ''
   type: ContentSignal
   url: https://api.urantia.dev/robots.txt
+- group: commercial
+  href: https://artifacts.apis.io/urantia-papers/terms/urantia-papers-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/urantia-papers-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/urantia-papers/privacy/urantia-papers-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/urantia-papers-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/urantia-papers/data-license/urantia-papers-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/urantia-papers-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://urantia.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://urantia.dev/.well-known/skills/index.json
 created: '2026-05-28'
 description: 'A read-only REST API and MCP server for the Urantia Papers: papers, sections, and paragraphs by reference, keyword and semantic search, named entities, and cross-references to public domain texts of the world''s religions. The MCP server covers the Papers, the Bible and the other public domain works. The content endpoints are read-only and need no key.'
 layout: provider
@@ -221,13 +266,13 @@ modified: '2026-10-21'
 name: Urantia Papers
 nav: Providers
 network: true
-overview: 'Urantia Papers publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Bible API, Citation API, and 13 more. Tagged areas include Books, Public APIs, and A2A.
+overview: 'Urantia Papers publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Audio API, Bible API, Citation API, and 13 more. Tagged areas include Books, Public APIs, and A2A.
 
 
   The Urantia Papers catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Urantia Papers'' developer surface includes support, documentation, changelog, and 18 more developer resources.'
+  Urantia Papers'' developer surface includes support, documentation, changelog, and 23 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -244,23 +289,48 @@ rules:
   slug: urantia-papers-rules
 score:
   band: thin
-  composite: 27.3
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 15.1
+      score: 8.5
+      weight: 0.15
+    - against: base
+      contribution: -1.11
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.27
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 34.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 47.8
-    developer_ergonomics: 13.6
-    discoverability: 80.0
-    operational_transparency: 18.4
-  previous_composite: 33.8
+    contract_quality: 54.0
+    developer_ergonomics: 20.2
+    discoverability: 73.3
+    operational_transparency: 31.0
+  open_source:
+    applies: true
+    score: 25.0
+  previous_composite: 33.3
   provenance:
     contracts:
       callable: 100.0
@@ -273,10 +343,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -285,7 +355,7 @@ security:
 - kind: domain-security
   name: Urantia Papers Domain Security
   slug: urantia-papers-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: urantia-papers
 tags:
 - Books

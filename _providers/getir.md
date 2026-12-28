@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 1
@@ -61,6 +73,7 @@ apis:
   slug: getir-chain-menus-api
 - baseURL: https://food-external-api-gateway.getirapi.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The changelog API from Getir — 1 operation(s) for changelog.
   name: Getir Changelog API
   slug: getir-changelog-api
@@ -71,6 +84,7 @@ apis:
   slug: getir-food-orders-api
 - baseURL: https://food-external-api-gateway.getirapi.com
   baseurl_source: declared
+  conformant_ops: 0
   description: This endpoint can be used to check the health of the application
   name: Getir Health API
   slug: getir-health-api
@@ -233,14 +247,14 @@ modified: '2026-07-31'
 name: Getir
 nav: Providers
 network: true
-overview: 'Getir publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Chain Menus API, Changelog API, and 5 more. Tagged areas include Company, Food Delivery, Grocery Delivery, On-Demand Delivery, and Logistics.
+overview: 'Getir publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Auth API, Chain Menus API, Changelog API, and 5 more. Tagged areas include Company, Food Delivery, Grocery Delivery, On-Demand Delivery, and Logistics.
 
 
   The Getir catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Getir''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, changelog, and 19 more developer resources.'
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Getir Rate Limits
@@ -260,9 +274,26 @@ rules:
   slug: getir-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.89
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -270,12 +301,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 43.2
-    developer_ergonomics: 25.6
+    contract_quality: 43.3
+    developer_ergonomics: 25.0
     discoverability: 71.7
-    operational_transparency: 57.9
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -284,7 +315,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 35.0
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -300,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -321,12 +352,16 @@ skill_count: 4
 skills:
 - name: Authenticate and read a GetirFood restaurant
   slug: getir-authenticate-and-read-restaurant
+  url: https://artifacts.apis.io/getir/skills/getir-authenticate-and-read-restaurant.md
 - name: Cancel or transfer a GetirFood order
   slug: getir-cancel-or-transfer-order
+  url: https://artifacts.apis.io/getir/skills/getir-cancel-or-transfer-order.md
 - name: Fulfil a GetirFood order end to end
   slug: getir-fulfil-food-order
+  url: https://artifacts.apis.io/getir/skills/getir-fulfil-food-order.md
 - name: Manage GetirFood menu and restaurant availability
   slug: getir-manage-menu-availability
+  url: https://artifacts.apis.io/getir/skills/getir-manage-menu-availability.md
 slug: getir
 tags:
 - Company

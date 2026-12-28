@@ -18,39 +18,46 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 31.3
+  scored_at: '2026-12-26'
+api_count: 1
 apis:
-- baseURL: https://api.allwhere.co
-  baseurl_source: spec
-  description: Allwhere API provides endpoints for IT procurement and asset management as documented in the API Reference.
-  name: Allwhere API
-  slug: allwhere-api
 - baseURL: https://api.allwhere.co
   baseurl_source: declared
   description: The Beta API from allwhere — 6 operation(s) for beta.
   name: allwhere Beta API
   slug: allwhere-beta-api
-artifact_total: 12
+artifact_total: 11
 common:
 - group: design
   href: https://artifacts.apis.io/allwhere/rules/allwhere-rules.yml
@@ -144,6 +151,16 @@ common:
   title: ''
   type: Website
   url: https://www.allwhere.co/
+- group: commercial
+  href: https://artifacts.apis.io/allwhere/terms/allwhere-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allwhere-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allwhere/eligibility/allwhere-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allwhere-eligibility.yml
 coverage:
   checked: '2026-10-05'
   detail: Documentation is served via a JavaScript-rendered ReadMe site, preventing machine-readable spec extraction.
@@ -184,13 +201,13 @@ modified: '2026-09-24'
 name: allwhere
 nav: Providers
 network: true
-overview: 'allwhere is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Beta API, and 1 more. Tagged areas include Company, IT, Asset Management, Procurement, and Remote-Workforce.
+overview: 'allwhere is listed with 1 API on the [APIs.io](https://apis.io/) network: Beta API. Tagged areas include Company, IT, Asset Management, Procurement, and Remote-Workforce.
 
 
   The allwhere catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  allwhere''s developer surface includes authentication, pricing, engineering blog, API reference, getting-started guide, documentation, and 14 more developer resources.'
+  allwhere''s developer surface includes authentication, pricing, engineering blog, API reference, getting-started guide, documentation, and 16 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -206,24 +223,41 @@ rules:
     warn: 2
   slug: allwhere-rules
 score:
-  band: emerging
-  composite: 23.4
+  band: thin
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.74
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 57.8
+    artifact_dirs: 22
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 26.5
-    developer_ergonomics: 27.4
-    discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 29.3
+    contract_quality: 29.8
+    developer_ergonomics: 27.9
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 27.7
   provenance:
     conformance: derived
     contracts:
@@ -237,21 +271,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/allwhere/allwhere-2026-11-03T120657.png
 security:
 - kind: authentication
-  name: Allwhere Authentication
+  name: allwhere Authentication
   slug: allwhere-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Allwhere Domain Security
+  name: allwhere Domain Security
   slug: allwhere-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: allwhere

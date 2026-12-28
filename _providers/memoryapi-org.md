@@ -17,34 +17,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: documented
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 13.2
-  scored_at: '2026-11-06'
+  score: 8.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Memoryapi Org Agentic Access
+  name: memoryapi-org Agentic Access
   operation_count: 1
   slug: memoryapi-org-agentic-access
   summary_line: 1 operation
@@ -53,7 +65,7 @@ apis:
 - description: x402 ecosystem intelligence and activity monitoring for MemoryAPI.
   name: AgentMonitor
   slug: agentmonitor
-artifact_total: 8
+artifact_total: 7
 common:
 - group: agent
   href: https://artifacts.apis.io/memoryapi-org/agentic-access/memoryapi-org-agentic-access.yml
@@ -145,7 +157,7 @@ overview: 'memoryapi-org is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   The memoryapi-org catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 8
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -159,14 +171,20 @@ rules:
     info: 1
     warn: 1
   slug: memoryapi-org-rules
-scopes:
-- name: Memoryapi Org Scopes
-  scope_count: 0
-  slug: memoryapi-org-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 11.6
+  band: minimal
+  composite: 9.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.62
+      facet: regulatory
+      mean: 15.1
+      score: 4.3
+      weight: 0.15
+    base: 10.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.32
   coverage:
     artifact_dirs: 23
     catalog_earned: 41.5
@@ -179,7 +197,7 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -188,7 +206,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 11.6
+  previous_composite: 9.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -199,9 +217,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -210,17 +228,18 @@ score:
 screenshot: https://apis.io/screenshots/memoryapi-org/memoryapi-org-2026-11-03T135448.png
 security:
 - kind: authentication
-  name: Memoryapi Org Authentication
+  name: memoryapi-org Authentication
   slug: memoryapi-org-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Memoryapi Org Domain Security
+  name: memoryapi-org Domain Security
   slug: memoryapi-org-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1
 skills:
 - name: memoryapi-org-monitor
   slug: memoryapi-org-monitor-skill
+  url: https://artifacts.apis.io/memoryapi-org/skills/memoryapi-org-monitor-skill.md
 slug: memoryapi-org
 tags:
 - Company

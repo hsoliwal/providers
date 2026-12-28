@@ -20,32 +20,44 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 8.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The APIDynamics platform provides AI-driven API security and observability including API discovery, traffic analysis, real-time risk scoring, adaptive MFA, Zero Trust enforcement, shadow/zombie API de
   name: API Dynamics Platform
   slug: api-dynamics-platform
-artifact_total: 19
+artifact_total: 21
 common:
 - group: commercial
   href: https://artifacts.apis.io/api-dynamics/plans/api-dynamics-plans-pricing.yml
@@ -125,6 +137,10 @@ common:
   title: ''
   type: Packages
   url: packages/api-dynamics-packages.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.apidynamics.com/integrations
 - group: agent
   title: ''
   type: LLMsTxt
@@ -151,12 +167,17 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Api Dynamics Finops
+  name: API Dynamics Finops
   primary_unit: request
   service_category: API
   slug: api-dynamics-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/api-dynamics.png
+integrations:
+- description: Integrates with CI/CD pipeline tools to embed API security testing throughout the software development lifecycle.
+  name: CI/CD Pipelines
+- description: Integrates with API gateway solutions to provide traffic analysis and security enforcement at the gateway layer.
+  name: API Gateways
 layout: provider
 mcp_servers:
 - description: Remote MCP server at www.apidynamics.com over HTTP; 9 tools listed.
@@ -169,19 +190,30 @@ network: true
 overview: 'API Dynamics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Security, API Discovery, API Observability, Zero Trust, and API Intelligence.
 
 
-  API Dynamics'' developer surface includes engineering blog, signup flow, support, documentation, authentication, and 13 more developer resources.'
+  API Dynamics'' developer surface includes engineering blog, signup flow, support, documentation, authentication, and 14 more developer resources.'
 plans:
-- name: Api Dynamics Plans Pricing
+- name: API Dynamics Plans Pricing
   plan_count: 0
   slug: api-dynamics-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Api Dynamics Rate Limits
+  name: API Dynamics Rate Limits
   slug: api-dynamics-rate-limits
 score:
   band: emerging
-  composite: 21.7
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 20.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.33
   coverage:
     artifact_dirs: 16
     catalog_earned: 32.0
@@ -191,13 +223,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 21.7
+  previous_composite: 20.3
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -206,9 +238,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -217,11 +249,11 @@ score:
 screenshot: https://apis.io/screenshots/api-dynamics/api-dynamics-2026-06-20T172204.png
 security:
 - kind: authentication
-  name: Api Dynamics Authentication
+  name: API Dynamics Authentication
   slug: api-dynamics-authentication
   summary_line: apiKey/oauth2/openIdConnect/hmac/totp · 5 schemes
 - kind: domain-security
-  name: Api Dynamics Domain Security
+  name: API Dynamics Domain Security
   slug: api-dynamics-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: api-dynamics

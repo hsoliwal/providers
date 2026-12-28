@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: CKAN Action API for Kildare County Council Open Data, ~80 datasets. Base URL https://data.kildarecoco.ie/api/3/action/.
@@ -44,6 +56,10 @@ apis:
   slug: catalog
 artifact_total: 5
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://data.kildarecoco.ie/user/login
 - group: auth
   href: https://artifacts.apis.io/data-kildarecoco-ie/security/data-kildarecoco-ie-domain-security.yml
   title: ''
@@ -82,7 +98,7 @@ description: Kildare County Council Open Data is a county government open-data p
 finops:
 - has_sources: false
   method: generated
-  name: Data Kildarecoco Ie Finops
+  name: Kildare County Council Open Data Finops
   primary_unit: ''
   service_category: ''
   slug: data-kildarecoco-ie-finops
@@ -96,19 +112,30 @@ network: true
 overview: 'Kildare County Council Open Data is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, CKAN, Data Catalog, DCAT, and Government Data.
 
 
-  Kildare County Council Open Data''s developer surface includes documentation and 6 more developer resources.'
+  Kildare County Council Open Data''s developer surface includes documentation and 7 more developer resources.'
 plans:
-- name: Data Kildarecoco Ie Plans Pricing
+- name: Kildare County Council Open Data Plans Pricing
   plan_count: 0
   slug: data-kildarecoco-ie-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Data Kildarecoco Ie Rate Limits
+  name: Kildare County Council Open Data Rate Limits
   slug: data-kildarecoco-ie-rate-limits
 score:
   band: minimal
-  composite: 6.5
+  composite: 6.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.5
+      facet: regulatory
+      mean: 13.3
+      score: 3.3
+      weight: 0.15
+    base: 7.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.07
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -121,7 +148,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -132,15 +159,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 6.5
+  previous_composite: 6.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +177,7 @@ score:
 screenshot: https://apis.io/screenshots/data-kildarecoco-ie/data-kildarecoco-ie-2026-06-20T175545.png
 security:
 - kind: domain-security
-  name: Data Kildarecoco Ie Domain Security
+  name: Kildare County Council Open Data Domain Security
   slug: data-kildarecoco-ie-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: data-kildarecoco-ie

@@ -14,37 +14,54 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Single GraphQL endpoint serving the Data API (browse IP-NFTs, IPTs, and market data), the Tokenization API (mint IP-NFTs and fractionalize into IPTs), and the Labs API (manage research datarooms, file
   name: Molecule GraphQL API
   slug: molecule-graphql-api
-artifact_total: 6
+artifact_total: 7
 common:
+- group: auth
+  href: https://artifacts.apis.io/molecule/security/molecule-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/molecule-domain-security.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -131,6 +148,18 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/moleculeprotocol/beach-science-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/moleculeprotocol/elgora-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/moleculeprotocol/mol-labs-plugin
 created: '2026-07-17'
 description: Molecule is decentralized-science (DeSci) infrastructure for recording, tokenizing, funding, and accelerating scientific research onchain. Backed by Speedinvest, Molecule lets researchers create onchain Labs (secure research datarooms), mint IP-NFTs that register legal intellectual-property rights, fractionalize them into tradeable ERC-20 IP Tokens (IPTs), and raise funding from a global community. Its developer platform exposes a GraphQL API — a Data API for browsing IP-NFTs, IPTs, and market data; a Tokenization API for minting and fractionalizing IP; and a Labs API for managing research datarooms — plus an x402 pay-per-call HTTP 402 gateway for autonomous agents, a hosted Model Context Protocol (MCP) server, and MIRA/BIOS AI tooling. The onchain stack (ERC-4337/6551/7579 smart accounts, ERC-7484 module registry, IP-NFTs) is deployed on Base and audited by Cyfrin and Pashov.
 image: https://github.com/moleculeprotocol.png
@@ -143,14 +172,25 @@ modified: '2026-07-20'
 name: Molecule
 nav: Providers
 network: true
-overview: 'Molecule is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DeSci, Decentralized Science, Blockchain, and Web3.
+overview: 'Molecule is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DE Sci, Decentralized Science, Blockchain, and Web3.
 
 
-  Molecule''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 13 more developer resources.'
+  Molecule''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 17 more developer resources.'
 random_paper: 14
 score:
   band: emerging
-  composite: 22.7
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.9
+      facet: regulatory
+      mean: 12.1
+      score: 18.1
+      weight: 0.15
+    base: 23.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.96
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -163,10 +203,10 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 22.7
+    operational_transparency: 14.3
+  previous_composite: 24.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -176,9 +216,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -190,6 +230,10 @@ security:
   name: Molecule Authentication
   slug: molecule-authentication
   summary_line: apiKey/http/custom · 4 schemes
+- kind: domain-security
+  name: Molecule Domain Security
+  slug: molecule-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Molecule Vulnerability Disclosure
   slug: molecule-vulnerability-disclosure
@@ -198,12 +242,14 @@ skill_count: 2
 skills:
 - name: Browse IP-NFTs and IP Tokens
   slug: molecule-browse-ip-tokens
+  url: https://artifacts.apis.io/molecule/skills/molecule-browse-ip-tokens.md
 - name: Write to a Lab via the x402 pay-per-call gateway
   slug: molecule-x402-lab-write
+  url: https://artifacts.apis.io/molecule/skills/molecule-x402-lab-write.md
 slug: molecule
 tags:
 - Company
-- DeSci
+- DE Sci
 - Decentralized Science
 - Blockchain
 - Web3

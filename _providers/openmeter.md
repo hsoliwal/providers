@@ -15,37 +15,49 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Openmeter Agentic Access
+  name: OpenMeter Agentic Access
   operation_count: 36
   slug: openmeter-agentic-access
   summary_line: 36 operations · 14 acting
@@ -147,7 +159,7 @@ common:
   url: https://openmeter.io/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/openmeter/capabilities/openmeter-capability-edges.yml
-  title: ''
+  title: OpenMeter Business Capability Map
   type: CapabilityMap
   url: capabilities/openmeter-capability-edges.yml
 - group: agent
@@ -205,12 +217,17 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/openmeterio/openmeter/blob/e00163c4b8a0726198c95a9ccb158d38ea8c05b8/.spectral.yaml
+- group: other
+  href: https://artifacts.apis.io/openmeter/compliance/openmeter-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/openmeter-compliance.yml
 created: '2026-07-01'
 description: OpenMeter is open-source usage metering and billing for AI and API products. It ingests usage events as CloudEvents, aggregates them through meters, answers usage queries, and turns that usage into entitlements, balances, grants, usage-driven notifications, and Stripe-backed billing. Available as an open-source project and as OpenMeter Cloud with a Bearer-token REST API at https://openmeter.cloud/api/v1.
 finops:
 - has_sources: true
   method: generated
-  name: Openmeter Finops
+  name: OpenMeter Finops
   primary_unit: ''
   service_category: Analytics and Metering
   slug: openmeter-finops
@@ -221,21 +238,21 @@ modified: '2026-10-06'
 name: OpenMeter
 nav: Providers
 network: true
-overview: 'OpenMeter publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Customers API, Entitlements API, and 7 more. Tagged areas include Usage Metering, Billing, Entitlements, CloudEvents, and Open Source.
+overview: 'OpenMeter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Billing API, Customers API, Entitlements API, and 7 more. Tagged areas include Usage Metering, Billing, Entitlements, CloudEvents, and Open Source.
 
 
   The OpenMeter catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpenMeter''s developer surface includes engineering blog, authentication, documentation, and 12 more developer resources.'
+  OpenMeter''s developer surface includes engineering blog, authentication, documentation, and 13 more developer resources.'
 plans:
-- name: Openmeter Plans Pricing
+- name: OpenMeter Plans Pricing
   plan_count: 4
   slug: openmeter-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 3
-  name: Openmeter Rate Limits
+  name: OpenMeter Rate Limits
   slug: openmeter-rate-limits
 rules:
 - authorship: provider
@@ -252,9 +269,26 @@ rules:
   slug: openmeter-openmeter-spectral-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 15.1
+      score: 12.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 32.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.66
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 48.0
     catalog_earned_first_party: 5.0
     catalog_gap: 67.0
@@ -262,13 +296,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 15.2
-    contract_quality: 43.1
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 31.7
+    contract_quality: 48.6
+    developer_ergonomics: 31.4
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
@@ -281,9 +315,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -291,15 +325,15 @@ score:
 screenshot: https://apis.io/screenshots/openmeter/openmeter-2026-08-07T190632.png
 security:
 - kind: authentication
-  name: Openmeter Authentication
+  name: OpenMeter Authentication
   slug: openmeter-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Openmeter Domain Security
+  name: OpenMeter Domain Security
   slug: openmeter-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Openmeter Trust Center
+  name: OpenMeter Trust Center
   slug: openmeter-trust-center
   summary_line: SOC 2
 slug: openmeter

@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 4.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Cerebrum MCP provides tool definitions for search_literature and get_trending via JSON-RPC.
@@ -99,6 +111,31 @@ common:
   title: ''
   type: Contact
   url: https://askcerebrum.org/contact
+- group: commercial
+  href: https://artifacts.apis.io/askcerebrum-org/terms/askcerebrum-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/askcerebrum-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/askcerebrum-org/privacy/askcerebrum-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/askcerebrum-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/askcerebrum-org/eligibility/askcerebrum-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/askcerebrum-org-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/askcerebrum-org/ai-preferences/askcerebrum-org-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/askcerebrum-org-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/askcerebrum-org/data-license/askcerebrum-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/askcerebrum-org-data-license.yml
 created: '2026-11-01'
 description: Cerebrum is a free scientific literature search tool that uses AI to answer questions by querying open scholarly databases such as Europe PMC, PubMed, OpenAlex, and Semantic Scholar. It provides citations with DOIs, offers a learning companion called Nova, and operates without ads or tracking. The service is free with usage limits, and a paid tier removes caps. The platform is independent, built by its founder Dusty, and emphasizes transparency and privacy.
 image: https://askcerebrum.org/og-image.png?v=20261015b
@@ -114,31 +151,48 @@ network: true
 overview: 'Cerebrum is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Scientific, Search, Open Data, and Education.
 
 
-  Cerebrum''s developer surface includes documentation, pricing, and 10 more developer resources.'
+  Cerebrum''s developer surface includes documentation, pricing, and 15 more developer resources.'
 plans:
-- name: Askcerebrum Org Plans Pricing
+- name: Cerebrum Plans Pricing
   plan_count: 6
   slug: askcerebrum-org-plans-pricing
-random_paper: 9
+random_paper: 25
 score:
   band: emerging
-  composite: 14.7
+  composite: 18.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.57
+      facet: regulatory
+      mean: 18.4
+      score: 7.9
+      weight: 0.15
+    base: 19.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.3
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 56.7
+    developer_ergonomics: 0.0
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 19.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.3
   provenance:
     mcp: first-party
   regulatory:
@@ -146,17 +200,18 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/askcerebrum-org/askcerebrum-org-2026-12-08T192952.png
 security:
 - kind: domain-security
-  name: Askcerebrum Org Domain Security
+  name: Cerebrum Domain Security
   slug: askcerebrum-org-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: askcerebrum-org

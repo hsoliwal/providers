@@ -24,26 +24,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: GRIN's bi-directional REST API lets a brand's own software communicate with GRIN to synchronize creators, content, programs, and reporting data. Reference documentation is published on Stoplight at ap
@@ -113,6 +125,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.grin.co/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://grin.co/integrations/
 - group: start
   title: ''
   type: SignUp
@@ -188,6 +204,36 @@ common:
   title: ''
   type: Packages
   url: packages/grin-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/grin/terms/grin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/grin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/grin/privacy/grin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/grin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/grin/compliance/grin-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/grin-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/grin/eligibility/grin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/grin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/grin/ai-preferences/grin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/grin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/grin/data-license/grin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/grin-data-license.yml
 created: '2026-07-17'
 description: GRIN is a creator management and influencer marketing platform for consumer and eCommerce brands, operating in the creator economy. Brands use GRIN to discover creators, manage relationships and content, run affiliate and ambassador programs, handle creator payments, track performance, and measure ROI at scale. The product line includes GRIN Classic, a manual creator and affiliate management platform, and Gia, an AI assistant that automates affiliate program management. GRIN exposes a bi-directional REST API (documented on Stoplight at api.grin.co) so a brand's own software can synchronize creators, content, and program data with GRIN, alongside native integrations for Shopify, Klaviyo, PayPal, Slack, and other commerce tools.
 finops:
@@ -211,7 +257,7 @@ network: true
 overview: 'Grin is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Influencer Marketing, Creator Economy, Creator Management, and Affiliate Marketing.
 
 
-  Grin''s developer surface includes API reference, documentation, support, engineering blog, signup flow, pricing, authentication, and 23 more developer resources.'
+  Grin''s developer surface includes API reference, documentation, support, engineering blog, signup flow, pricing, authentication, and 30 more developer resources.'
 plans:
 - name: Grin Plans Pricing
   plan_count: 5
@@ -219,7 +265,7 @@ plans:
 - name: Grin Price Estimates
   plan_count: 0
   slug: grin-price-estimates
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: Grin Rate Limits
@@ -231,9 +277,20 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: developing
-  composite: 46.6
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    base: 41.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.24
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -244,10 +301,10 @@ score:
     access_clarity: 100.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 46.6
+    operational_transparency: 23.8
+  previous_composite: 46.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -256,9 +313,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -273,7 +330,7 @@ security:
 - kind: domain-security
   name: Grin Domain Security
   slug: grin-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Grin Vulnerability Disclosure
   slug: grin-vulnerability-disclosure

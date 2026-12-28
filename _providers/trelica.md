@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -139,7 +151,7 @@ common:
   url: finops/trelica-finops.yml
 - group: other
   href: https://artifacts.apis.io/trelica/capabilities/trelica-capability-edges.yml
-  title: ''
+  title: Trelica Business Capability Map
   type: CapabilityMap
   url: capabilities/trelica-capability-edges.yml
 - group: operate
@@ -147,7 +159,7 @@ common:
   type: IssueTracker
   url: https://github.com/trelica/trelica-api-sdk/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/trelica/trelica-api-sdk/blob/main/LICENSE
 - group: agent
@@ -241,6 +253,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/trelica-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/trelica/terms/trelica-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trelica-terms-of-service.yml
 created: '2026-03-27'
 description: Trelica is a SaaS management platform (now part of 1Password SaaS Manager) providing application discovery, license optimization, contract management, and workflow automation for IT teams. The platform offers a REST API covering applications, users, people, contracts, workflows, assets, and audit logs with OAuth 2.0 authentication using Client Credentials and Authorization Code flows.
 examples:
@@ -283,13 +300,13 @@ modified: '2026-05-19'
 name: Trelica
 nav: Providers
 network: true
-overview: 'Trelica publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Users API, Applications API, Assets API, and 5 more. Tagged areas include Contract Management, IT Management, License Management, SaaS Management, and Software Asset Management.
+overview: 'Trelica publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Application Users API, Applications API, Assets API, and 5 more. Tagged areas include Contract Management, IT Management, License Management, SaaS Management, and Software Asset Management.
 
 
   The Trelica catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Trelica''s developer surface includes authentication, documentation, and 24 more developer resources.'
+  Trelica''s developer surface includes authentication, documentation, and 25 more developer resources.'
 plans:
 - name: Trelica Plans Pricing
   plan_count: 3
@@ -330,9 +347,31 @@ scopes:
   summary_line: 9 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 32.7
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 15.1
+      score: 23.9
+      weight: 0.15
+    - against: base
+      contribution: -3.75
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.38
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
@@ -340,16 +379,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 58.9
-    developer_ergonomics: 38.1
+    contract_quality: 66.1
+    developer_ergonomics: 37.2
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 32.7
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     contracts:
@@ -362,9 +401,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

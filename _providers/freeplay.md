@@ -18,37 +18,49 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 12
-  human_in_the_loop: 0
+- acting_count: 76
+  human_in_the_loop: 2
   name: Freeplay Agentic Access
-  operation_count: 29
+  operation_count: 127
   slug: freeplay-agentic-access
-  summary_line: 29 operations · 12 acting
+  summary_line: 127 operations · 76 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.freeplay.ai/api/v2
@@ -164,7 +176,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/freeplay/capabilities/freeplay-capability-edges.yml
-  title: ''
+  title: Freeplay Business Capability Map
   type: CapabilityMap
   url: capabilities/freeplay-capability-edges.yml
 - group: agent
@@ -218,6 +230,10 @@ common:
   title: ''
   type: FinOps
   url: finops/freeplay-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/freeplayai/freeplay-skills
 created: '2026-06-20'
 description: Freeplay is an LLM product experimentation, evaluation, and observability platform for cross-functional teams. Its HTTP API and SDKs make Freeplay the source of truth for prompt templates, record completions and sessions/traces from production, curate test datasets, run batch test runs and LLM-judge evaluations, and capture human and customer feedback.
 finops:
@@ -238,13 +254,13 @@ modified: '2026-06-20'
 name: Freeplay
 nav: Providers
 network: true
-overview: 'Freeplay publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Prompt Templates API, Test Runs API, and 12 more. Tagged areas include Artificial Intelligence, LLM, Evaluation, Observability, and Prompt Management.
+overview: 'Freeplay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Agents API, Prompt Templates API, Test Runs API, and 12 more. Tagged areas include Artificial Intelligence, LLM, Evaluation, Observability, and Prompt Management.
 
 
   The Freeplay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Freeplay''s developer surface includes authentication, documentation, and 10 more developer resources.'
+  Freeplay''s developer surface includes authentication, documentation, and 11 more developer resources.'
 plans:
 - name: Freeplay Plans Pricing
   plan_count: 3
@@ -269,7 +285,24 @@ rules:
   slug: freeplay-rules
 score:
   band: thin
-  composite: 31.8
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 33.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.71
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -277,31 +310,31 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 49.6
-    developer_ergonomics: 29.8
+    contract_quality: 56.8
+    developer_ergonomics: 35.3
     discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 31.1
+    operational_transparency: 11.9
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
-      callable: 42.3
+      callable: 0.0
       derived: 0
-      marker_coverage: 57.7
-      total: 26
+      marker_coverage: 100.0
+      total: 15
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

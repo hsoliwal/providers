@@ -13,30 +13,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: Unified API gateway for NTT Communications / NTT DOCOMO BUSINESS enterprise services. Catalogs APIs across Network, Cloud, Voice, App, Management, and Core categories — including Arcstar Universal One
@@ -109,31 +121,31 @@ common:
   type: IOWN
   url: https://group.ntt/en/newsrelease/iown/
 - group: build
-  title: ''
+  title: NTT DOCOMO BUSINESS (nttcom)
   type: GitHubOrganization
   url: https://github.com/nttcom
 - group: build
-  title: ''
+  title: NTT DATA
   type: GitHubOrganization
   url: https://github.com/NTTDATA
 - group: build
-  title: ''
+  title: NTT DATA EMEA
   type: GitHubOrganization
   url: https://github.com/NTTDATA-EMEA
 - group: build
-  title: ''
+  title: NTT DATA DACH
   type: GitHubOrganization
   url: https://github.com/NTTDATA-DACH
 - group: build
-  title: ''
+  title: NTT DATA Innovation & Technology
   type: GitHubOrganization
   url: https://github.com/NTTDATAInnovation
 - group: build
-  title: ''
+  title: Launch by NTT DATA
   type: GitHubOrganization
   url: https://github.com/launchbynttdata
 - group: build
-  title: ''
+  title: NTT DATA OSS Professional Team
   type: GitHubOrganization
   url: https://github.com/nttdata-oss
 - group: operate
@@ -156,6 +168,10 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/c/NTTGlobal
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nttcom/moq-wasm
 created: '2026-05-25'
 description: NTT (Nippon Telegraph and Telephone Corporation) is a Tokyo-headquartered global technology and telecommunications group with roughly 340,000 employees and a 150-year history of innovation. The group operates through five business divisions — Consulting & IT Services, Mobile Solutions, Smart Tech, Consumer & Business, and Research & Development — and is anchored by major subsidiaries including NTT DOCOMO (Japan's largest mobile carrier), NTT Communications / NTT DOCOMO BUSINESS (enterprise cloud, network, and platform services), NTT DATA Group (global IT services and systems integration), NTT Ltd. (managed services), and NTT Research. NTT exposes a substantial developer surface through the NTT DOCOMO BUSINESS Developer Portal at developer.ntt.com, which catalogs enterprise APIs across Network (Arcstar Universal One, Flexible InterConnect, Global M2M), Cloud (Smart Data Platform, Enterprise Cloud 2.0), Voice, App (Safety Confirmation, Text & Language Analysis, Speech Recognition),
   Management (asset visibility, vulnerability), and Core (Authorization, Billing, API Log, Business Process, Service Order, Pay-per-use, Price, Organization, Personal Profile) categories. The group also publishes IoT APIs (Things Cloud) and a docomo Developer support portal at dev.smt.docomo.ne.jp. NTT's primary open source presence is the nttcom GitHub organization, which ships the Enterprise Cloud Python and Go SDKs (eclsdk / eclcloud), the eclcli command-line tool, Terraform providers for Enterprise Cloud 2.0 (terraform-provider- ecl) and Flexible InterConnect (terraform-provider-fic), the ksot network-IaC framework, the pola stateful PCE / PCEP library, the fluvia eBPF/XDP IPFIX exporter, and threatconnectome for SBOM-driven vulnerability management. NTT DATA additionally maintains regional GitHub orgs (NTTDATA, NTTDATA-EMEA, NTTDATA-DACH, NTTDATAInnovation, launchbynttdata, nttdata-oss) covering testing automation, Kubernetes plugins, and LLM observability tooling. NTT also drives the
@@ -169,11 +185,22 @@ network: true
 overview: 'NTT is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Communications Things Cloud, and 5 more. Tagged areas include Telecommunications, Mobile Network, Enterprise Cloud, Smart Data Platform, and IOWN.
 
 
-  NTT''s developer surface includes YouTube channel and 23 more developer resources.'
-random_paper: 10
+  NTT''s developer surface includes YouTube channel and 24 more developer resources.'
+random_paper: 26
 score:
   band: emerging
-  composite: 17.0
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.91
+      facet: regulatory
+      mean: 20.4
+      score: 1.0
+      weight: 0.15
+    base: 22.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.53
   coverage:
     artifact_dirs: 6
     catalog_earned: 35.0
@@ -185,10 +212,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 24.0
-    developer_ergonomics: 33.3
-    discoverability: 63.4
-    operational_transparency: 2.6
+    contract_quality: 28.6
+    developer_ergonomics: 41.2
+    discoverability: 64.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -196,15 +223,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 17.0
+  previous_composite: 19.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 5.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -213,7 +241,7 @@ score:
 screenshot: https://apis.io/screenshots/ntt-com/ntt-com-2026-06-20T190459.png
 security:
 - kind: domain-security
-  name: Ntt Com Domain Security
+  name: NTT Domain Security
   slug: ntt-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ntt-com

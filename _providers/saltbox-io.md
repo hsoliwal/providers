@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Reference documentation for Saltbox Integration Platform.
@@ -115,10 +127,21 @@ overview: 'Vision33 is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Vision33''s developer surface includes support, changelog, engineering blog, documentation, and 8 more developer resources.'
-random_paper: 18
+random_paper: 26
 score:
-  band: minimal
-  composite: 9.6
+  band: emerging
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 15.1
+      score: 8.1
+      weight: 0.15
+    base: 12.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.84
   coverage:
     artifact_dirs: 8
     catalog_earned: 32.0
@@ -126,15 +149,15 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 58.9
-    operational_transparency: 15.8
-  previous_composite: 14.8
+    developer_ergonomics: 7.0
+    discoverability: 60.7
+    operational_transparency: 28.6
+  previous_composite: 11.8
   provenance:
     mcp: unknown
   regulatory:
@@ -142,10 +165,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -153,7 +176,7 @@ score:
 screenshot: https://apis.io/screenshots/saltbox-io/saltbox-io-2026-11-03T142646.png
 security:
 - kind: domain-security
-  name: Saltbox Io Domain Security
+  name: Vision33 Domain Security
   slug: saltbox-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: saltbox-io

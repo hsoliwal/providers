@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-11-06'
+  score: 57.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://skills.workera.ai/api/v1
@@ -95,7 +107,7 @@ common:
   url: rate-limits/workera-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/workera/capabilities/workera-capability-edges.yml
-  title: ''
+  title: Workera Business Capability Map
   type: CapabilityMap
   url: capabilities/workera-capability-edges.yml
 - group: other
@@ -192,6 +204,36 @@ common:
   title: ''
   type: Packages
   url: packages/workera-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/workera/terms/workera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/workera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/workera/privacy/workera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workera/compliance/workera-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workera-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/workera/eligibility/workera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/workera-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/workera/ai-preferences/workera-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/workera-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/workera/data-license/workera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/workera-data-license.yml
 created: '2026-09-04'
 description: Workera is an enterprise skills-intelligence platform that measures, verifies and develops workforce capability. Adaptive AI assessments score individuals against a granular skill ontology spanning AI, machine learning, data science, data engineering, cloud, cybersecurity and software engineering, then benchmark those verified scores against role requirements and industry cohorts so L&D leaders, technical leaders and CHROs can plan hiring, upskilling and internal mobility on measured capability rather than self-reported data. The platform integrates with HRIS, ATS, LMS and credentialing systems (Workday, SAP SuccessFactors, Oracle HCM, Greenhouse, Degreed, Udemy, Coursera, LinkedIn Learning, Udacity, O'Reilly, Credly) and exposes a first-party REST API plus an OAuth-protected remote MCP server for programmatic access to capabilities, programs, scores, self-ratings, benchmarks and SIEM-compatible audit events.
 finops:
@@ -212,18 +254,18 @@ modified: '2026-09-04'
 name: Workera
 nav: Providers
 network: true
-overview: 'Workera publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Events API, Benchmarks API, Capability API, and 5 more. Tagged areas include Skills Intelligence, Skills Assessment, Human Resources, Learning and Development, and Talent Management.
+overview: 'Workera publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Audit Events API, Benchmarks API, Capability API, and 5 more. Tagged areas include Skills Intelligence, Skills Assessment, Human Resources, Learning and Development, and Talent Management.
 
 
   The Workera catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Workera''s developer surface includes engineering blog, support, and 21 more developer resources.'
+  Workera''s developer surface includes engineering blog, support, and 27 more developer resources.'
 plans:
 - name: Workera Plans Pricing
   plan_count: 0
   slug: workera-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Workera Rate Limits
@@ -243,9 +285,26 @@ rules:
   slug: workera-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.46
+      facet: regulatory
+      mean: 18.8
+      score: 35.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.84
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -253,13 +312,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 13.6
-    contract_quality: 56.5
-    developer_ergonomics: 37.5
+    contract_quality: 61.4
+    developer_ergonomics: 36.6
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 44.0
+    operational_transparency: 35.7
+  previous_composite: 48.8
   provenance:
     conformance: derived
     contracts:
@@ -278,9 +337,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -307,10 +366,13 @@ skill_count: 3
 skills:
 - name: workera-export-workforce-skill-profile
   slug: workera-export-workforce-skill-profile
+  url: https://artifacts.apis.io/workera/skills/workera-export-workforce-skill-profile.md
 - name: workera-pull-audit-events-to-siem
   slug: workera-pull-audit-events-to-siem
+  url: https://artifacts.apis.io/workera/skills/workera-pull-audit-events-to-siem.md
 - name: workera-stream-assessment-events
   slug: workera-stream-assessment-events
+  url: https://artifacts.apis.io/workera/skills/workera-stream-assessment-events.md
 slug: workera
 tags:
 - Skills Intelligence

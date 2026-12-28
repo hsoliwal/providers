@@ -17,33 +17,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
-api_count: 3
+  score: 15.3
+  scored_at: '2026-12-26'
+api_count: 2
 apis:
-- baseURL: https://cli.formbio.com
-  baseurl_source: spec
-  description: API documentation is provided at the Form Bio developer docs site.
-  name: Form Bio API
-  slug: form-bio-api
 - baseURL: https://cli.formbio.com
   baseurl_source: declared
   description: The Form Bio API API from Form Bio — 1 operation(s) for form bio api.
@@ -54,7 +61,7 @@ apis:
   description: The Public API from Form Bio — 1 operation(s) for public.
   name: Form Bio Public API
   slug: form-bio-public-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: design
   href: https://artifacts.apis.io/form-bio/rules/form-bio-rules.yml
@@ -123,6 +130,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.formbio.com/terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/form-bio/terms/form-bio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/form-bio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/form-bio/privacy/form-bio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/form-bio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/form-bio/eligibility/form-bio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/form-bio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/form-bio/ai-preferences/form-bio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/form-bio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/form-bio/data-license/form-bio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/form-bio-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
@@ -139,14 +171,14 @@ modified: '2026-10-12'
 name: Form Bio
 nav: Providers
 network: true
-overview: 'Form Bio is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Form Bio API, Public API, and 1 more. Tagged areas include Company, Biotechnology, Artificial Intelligence, Genetic Medicine, and Genome Engineering.
+overview: 'Form Bio is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Form Bio API and Public API. Tagged areas include Company, Biotechnology, Artificial Intelligence, Genetic Medicine, and Genome Engineering.
 
 
   The Form Bio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Form Bio''s developer surface includes CLI, documentation, and 13 more developer resources.'
-random_paper: 3
+  Form Bio''s developer surface includes CLI, documentation, and 18 more developer resources.'
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -162,23 +194,34 @@ rules:
   slug: form-bio-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 15.1
+      score: 14.1
+      weight: 0.15
+    base: 32.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.16
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 39.5
+    artifact_dirs: 18
+    catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.5
+    catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.0
   facets:
-    access_clarity: 60.7
+    access_clarity: 73.9
     contract_governance: 18.2
-    contract_quality: 10.7
-    developer_ergonomics: 16.7
-    discoverability: 63.4
-    operational_transparency: 2.6
-  previous_composite: 38.2
+    contract_quality: 13.1
+    developer_ergonomics: 23.3
+    discoverability: 67.9
+    operational_transparency: 4.8
+  previous_composite: 32.2
   provenance:
     conformance: derived
     contracts:
@@ -192,10 +235,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

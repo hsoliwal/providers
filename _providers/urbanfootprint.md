@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -128,6 +140,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/urbanfootprint-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/urbanfootprint/terms/urbanfootprint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/urbanfootprint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/urbanfootprint/privacy/urbanfootprint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/urbanfootprint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/urbanfootprint/eligibility/urbanfootprint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/urbanfootprint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/urbanfootprint/ai-preferences/urbanfootprint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/urbanfootprint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/urbanfootprint/data-license/urbanfootprint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/urbanfootprint-data-license.yml
 created: '2026-07-17'
 description: UrbanFootprint is a resilient decision intelligence platform that delivers urban, climate, and community-resilience data and analytics, helping governments, utilities, financial institutions, and planners assess risk and make data-driven decisions. Its platform spans scenario analysis (Analyst), map-based data exploration (Explorer), and curated data subscriptions covering climate hazards, the built environment, and social vulnerability. UrbanFootprint is a closed SaaS platform sold via sales contact and publishes no public developer API; its application authenticates through Auth0 and consumes an internal platform API.
 image: https://urbanfootprint.com/wp-content/uploads/2026/04/icon-512.png
@@ -139,13 +176,24 @@ network: true
 overview: 'UrbanFootprint is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Climate, Geospatial, Urban Planning, and Data.
 
 
-  UrbanFootprint''s developer surface includes documentation, support, engineering blog, authentication, and 16 more developer resources.'
-random_paper: 21
+  UrbanFootprint''s developer surface includes documentation, support, engineering blog, authentication, and 21 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 19.5
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 21.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.81
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -153,13 +201,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 25.6
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 19.5
+    operational_transparency: 4.8
+  previous_composite: 21.8
   provenance:
     conformance: first-party
   regulatory:
@@ -167,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -178,11 +226,11 @@ score:
 screenshot: https://apis.io/screenshots/urbanfootprint/urbanfootprint-2026-09-02T165201.png
 security:
 - kind: authentication
-  name: Urbanfootprint Authentication
+  name: UrbanFootprint Authentication
   slug: urbanfootprint-authentication
   summary_line: openIdConnect/oauth2 · 2 schemes
 - kind: domain-security
-  name: Urbanfootprint Domain Security
+  name: UrbanFootprint Domain Security
   slug: urbanfootprint-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: urbanfootprint

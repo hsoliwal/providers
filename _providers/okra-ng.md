@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Okra Ng Agentic Access
+  name: Okra Agentic Access
   operation_count: 39
   slug: okra-ng-agentic-access
   summary_line: 39 operations · 11 acting
@@ -148,7 +160,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/okra-ng/capabilities/okra-ng-capability-edges.yml
-  title: ''
+  title: Okra Business Capability Map
   type: CapabilityMap
   url: capabilities/okra-ng-capability-edges.yml
 - group: agent
@@ -202,7 +214,7 @@ description: Okra was an African open-finance / open-banking infrastructure comp
 finops:
 - has_sources: true
   method: generated
-  name: Okra Ng Finops
+  name: Okra Finops
   primary_unit: ''
   service_category: Financial Services
   slug: okra-ng-finops
@@ -213,7 +225,7 @@ modified: '2026-06-21'
 name: Okra
 nav: Providers
 network: true
-overview: 'Okra publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Auth API, Balance API, and 10 more. Tagged areas include Open Banking, Open Finance, Fintech, Africa, and Nigeria.
+overview: 'Okra publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Accounts API, Auth API, Balance API, and 10 more. Tagged areas include Open Banking, Open Finance, Fintech, Africa, and Nigeria.
 
 
   The Okra catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -221,13 +233,13 @@ overview: 'Okra publishes 13 API contracts indexed on the [APIs.io](https://apis
 
   Okra''s developer surface includes authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Okra Ng Plans Pricing
+- name: Okra Plans Pricing
   plan_count: 3
   slug: okra-ng-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 3
-  name: Okra Ng Rate Limits
+  name: Okra Rate Limits
   slug: okra-ng-rate-limits
 rules:
 - authorship: generated
@@ -281,9 +293,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -291,13 +303,13 @@ score:
 screenshot: https://apis.io/screenshots/okra-ng/okra-ng-2026-10-11T111834.png
 security:
 - kind: authentication
-  name: Okra Ng Authentication
+  name: Okra Authentication
   slug: okra-ng-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Okra Ng Domain Security
+  name: Okra Domain Security
   slug: okra-ng-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.3 · HSTS
 slug: okra-ng
 tags:
 - Open Banking

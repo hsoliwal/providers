@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 18.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.kitchenstories.io/api
@@ -341,7 +353,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/kitchenstories/capabilities/kitchenstories-capability-edges.yml
-  title: ''
+  title: Kitchen Stories Business Capability Map
   type: CapabilityMap
   url: capabilities/kitchenstories-capability-edges.yml
 - group: agent
@@ -431,6 +443,26 @@ common:
   title: ''
   type: WellKnown
   url: well-known/kitchenstories-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/kitchenstories/terms/kitchenstories-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kitchenstories-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kitchenstories/privacy/kitchenstories-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kitchenstories-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kitchenstories/eligibility/kitchenstories-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kitchenstories-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kitchenstories/data-license/kitchenstories-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kitchenstories-data-license.yml
 created: '2026-07-17'
 description: Kitchen Stories is a Berlin-based, video-first cooking and recipe platform founded in 2013 by Verena Hubertz and Mengting Boensch, and majority-owned by the BSH Group (Bosch Siemens Hausgeraete) since 2017. The company publishes roughly 15,000 recipes and articles with HD step-by-step video tutorials across its iOS and Android apps, website, smart TVs, and Amazon Echo Show, reaching more than 6 million unique users from over 22 million app downloads. Alongside the consumer product it runs Kitchen Stories Business, a branded-content and native-advertising arm working with around 300 brand partners, and an online shop for its own organic spice mixes. Its content platform is served by the Kitchen Stories Internal API (Ultron), a bearer-token REST API at api.kitchenstories.io covering recipes, articles, videos, ingredients, utensils, categories, user cookbooks, meal plans, comments, ratings, and personalization.
 image: https://www.kitchenstories.com/favicon/apple-touch-icon.png
@@ -439,14 +471,14 @@ modified: '2026-07-19'
 name: Kitchen Stories
 nav: Providers
 network: true
-overview: 'Kitchen Stories publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Articles Admin API, Articles API, Authentication API, and 34 more. Tagged areas include Company, Food and Beverage, Recipes, Cooking, and Media.
+overview: 'Kitchen Stories publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Articles Admin API, Articles API, Authentication API, and 34 more. Tagged areas include Company, Food and Beverage, Recipes, Cooking, and Media.
 
 
   The Kitchen Stories catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kitchen Stories'' developer surface includes support, engineering blog, signup flow, pricing, and 17 more developer resources.'
-random_paper: 7
+  Kitchen Stories'' developer surface includes support, engineering blog, signup flow, pricing, and 21 more developer resources.'
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -462,9 +494,26 @@ rules:
   slug: kitchenstories-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 35.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.59
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -472,12 +521,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 45.8
-    developer_ergonomics: 28.0
+    contract_quality: 49.8
+    developer_ergonomics: 27.3
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -486,7 +535,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 40.4
+  previous_composite: 39.6
   provenance:
     conformance: derived
     contracts:
@@ -501,9 +550,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -511,23 +560,27 @@ score:
 screenshot: https://apis.io/screenshots/kitchenstories/kitchenstories-2026-07-25T223912.png
 security:
 - kind: authentication
-  name: Kitchenstories Authentication
+  name: Kitchen Stories Authentication
   slug: kitchenstories-authentication
   summary_line: http/apiKey · 2 schemes
 - kind: domain-security
-  name: Kitchenstories Domain Security
+  name: Kitchen Stories Domain Security
   slug: kitchenstories-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4
 skills:
 - name: kitchenstories-community-engagement
   slug: kitchenstories-community-engagement
+  url: https://artifacts.apis.io/kitchenstories/skills/kitchenstories-community-engagement.md
 - name: kitchenstories-cookbook-management
   slug: kitchenstories-cookbook-management
+  url: https://artifacts.apis.io/kitchenstories/skills/kitchenstories-cookbook-management.md
 - name: kitchenstories-meal-planning
   slug: kitchenstories-meal-planning
+  url: https://artifacts.apis.io/kitchenstories/skills/kitchenstories-meal-planning.md
 - name: kitchenstories-recipe-discovery
   slug: kitchenstories-recipe-discovery
+  url: https://artifacts.apis.io/kitchenstories/skills/kitchenstories-recipe-discovery.md
 slug: kitchenstories
 tags:
 - Company

@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The CultureBiz Chapter Lock API from Chinese Narrative Chapter Lock — 1 operation(s) for culturebiz chapter lock.
@@ -71,6 +83,11 @@ apis:
   slug: chinese-narrative-chapter-lock-use-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/chinese-narrative-chapter-lock/capabilities/chinese-narrative-chapter-lock-capability-edges.yml
+  title: Chinese Narrative Chapter Lock Business Capability Map
+  type: CapabilityMap
+  url: capabilities/chinese-narrative-chapter-lock-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/chinese-narrative-chapter-lock/overlays/chinese-narrative-chapter-lock-openapi-overlay.yaml
   title: ''
@@ -117,13 +134,13 @@ modified: '2026-09-05'
 name: Chinese Narrative Chapter Lock
 nav: Providers
 network: true
-overview: 'Chinese Narrative Chapter Lock publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including CultureBiz Chapter Lock API, Docs API, Examples API, and 5 more. Tagged areas include Localization, Translation, Natural Language Processing, terminology-management, and Cat.
+overview: 'Chinese Narrative Chapter Lock publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including CultureBiz Chapter Lock API, Docs API, Examples API, and 5 more. Tagged areas include Localization, Translation, Natural Language Processing, Terminology Management, and Cat.
 
 
   The Chinese Narrative Chapter Lock catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Chinese Narrative Chapter Lock''s developer surface includes pricing and 7 more developer resources.'
+  Chinese Narrative Chapter Lock''s developer surface includes pricing and 8 more developer resources.'
 plans:
 - name: Chinese Narrative Chapter Lock Plans Pricing
   plan_count: 2
@@ -148,9 +165,26 @@ rules:
   slug: chinese-narrative-chapter-lock-rules
 score:
   band: emerging
-  composite: 26.1
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.25
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 8.0
     catalog_gap: 73.5
@@ -158,10 +192,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 34.0
-    developer_ergonomics: 18.5
+    contract_quality: 39.0
+    developer_ergonomics: 18.0
     discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
@@ -169,7 +203,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 26.1
+  previous_composite: 25.2
   provenance:
     conformance: derived
     contracts:
@@ -184,9 +218,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -205,15 +239,16 @@ skill_count: 1
 skills:
 - name: Lock a chapter's terminology for CN→EN webnovel translation
   slug: chinese-narrative-chapter-lock-lock-a-chapter
+  url: https://artifacts.apis.io/chinese-narrative-chapter-lock/skills/chinese-narrative-chapter-lock-lock-a-chapter.md
 slug: chinese-narrative-chapter-lock
 tags:
 - Localization
 - Translation
 - Natural Language Processing
-- terminology-management
+- Terminology Management
 - Cat
 - MT-preprocessing
-- chinese-language
+- Chinese Language
 - Web Novels
 - Publishing
 - Entertainment

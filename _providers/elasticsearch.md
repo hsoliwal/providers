@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -228,42 +240,42 @@ common:
   url: authentication/elasticsearch-authentication.yml
 - group: design
   href: https://artifacts.apis.io/elasticsearch/arazzo/elasticsearch-index-bootstrap-workflow.yml
-  title: ''
+  title: Elasticsearch Bootstrap an Index
   type: Arazzo
   url: arazzo/elasticsearch-index-bootstrap-workflow.yml
 - group: design
   href: https://artifacts.apis.io/elasticsearch/arazzo/elasticsearch-index-teardown-workflow.yml
-  title: ''
+  title: Elasticsearch Tear Down an Index
   type: Arazzo
   url: arazzo/elasticsearch-index-teardown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/elasticsearch/arazzo/elasticsearch-document-lifecycle-workflow.yml
-  title: ''
+  title: Elasticsearch Document Lifecycle
   type: Arazzo
   url: arazzo/elasticsearch-document-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/elasticsearch/arazzo/elasticsearch-upsert-document-workflow.yml
-  title: ''
+  title: Elasticsearch Upsert a Document by Business Key
   type: Arazzo
   url: arazzo/elasticsearch-upsert-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/elasticsearch/arazzo/elasticsearch-document-purge-workflow.yml
-  title: ''
+  title: Elasticsearch Purge a Document by Business Key
   type: Arazzo
   url: arazzo/elasticsearch-document-purge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/elasticsearch/arazzo/elasticsearch-search-and-fetch-workflow.yml
-  title: ''
+  title: Elasticsearch Search and Fetch the Top Hit
   type: Arazzo
   url: arazzo/elasticsearch-search-and-fetch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/elasticsearch/arazzo/elasticsearch-bulk-load-workflow.yml
-  title: ''
+  title: Elasticsearch Bulk Load and Verify
   type: Arazzo
   url: arazzo/elasticsearch-bulk-load-workflow.yml
 - group: design
   href: https://artifacts.apis.io/elasticsearch/arazzo/elasticsearch-cluster-health-triage-workflow.yml
-  title: ''
+  title: Elasticsearch Cluster Health Triage
   type: Arazzo
   url: arazzo/elasticsearch-cluster-health-triage-workflow.yml
 - group: company
@@ -310,6 +322,20 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/elastic
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.elastic.co/integrations
+- group: other
+  href: https://artifacts.apis.io/elasticsearch/privacy/elasticsearch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elasticsearch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elasticsearch/compliance/elasticsearch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elasticsearch-compliance.yml
 created: '2024-01-01'
 description: Elasticsearch is an open source search and analytics engine for all types of data, including textual, numerical, geospatial, structured, and unstructured. It provides a RESTful API for indexing, searching, and managing data, with powerful aggregation capabilities and real-time analytics at scale.
 features:
@@ -343,18 +369,18 @@ modified: '2026-06-20'
 name: Elasticsearch
 nav: Providers
 network: true
-overview: 'Elasticsearch publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cat API, Cluster API, Document API, and 2 more. Tagged areas include Analytics, Database, Full-Text Search, NoSQL, and Search.
+overview: 'Elasticsearch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Cat API, Cluster API, Document API, and 2 more. Tagged areas include Analytics, Database, Full-Text Search, NoSQL, and Search.
 
 
   The Elasticsearch catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Elasticsearch''s developer surface includes changelog, CLI, authentication, documentation, getting-started guide, engineering blog, pricing, and 33 more developer resources.'
+  Elasticsearch''s developer surface includes changelog, CLI, authentication, documentation, getting-started guide, engineering blog, pricing, and 36 more developer resources.'
 plans:
 - name: Elasticsearch Plans Pricing
   plan_count: 0
   slug: elasticsearch-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Elasticsearch Rate Limits
@@ -374,9 +400,26 @@ rules:
   slug: elasticsearch-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 15.1
+      score: 31.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.66
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 38.5
     catalog_earned_first_party: 0.0
     catalog_gap: 76.5
@@ -384,13 +427,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 42.2
-    developer_ergonomics: 47.6
+    contract_quality: 48.0
+    developer_ergonomics: 48.8
     discoverability: 63.3
-    operational_transparency: 50.0
-  previous_composite: 42.6
+    operational_transparency: 47.6
+  previous_composite: 44.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -405,9 +448,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

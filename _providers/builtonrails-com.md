@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: API documentation for BuiltOnRails, providing access to stack intelligence via MCP server.
@@ -117,6 +129,31 @@ common:
   title: ''
   type: Website
   url: https://builtonrails.com/
+- group: commercial
+  href: https://artifacts.apis.io/builtonrails-com/terms/builtonrails-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/builtonrails-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/builtonrails-com/privacy/builtonrails-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/builtonrails-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/builtonrails-com/eligibility/builtonrails-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/builtonrails-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/builtonrails-com/ai-preferences/builtonrails-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/builtonrails-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/builtonrails-com/data-license/builtonrails-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/builtonrails-com-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: API documentation is served as markdown but no machine‑readable OpenAPI spec is available.
@@ -167,8 +204,8 @@ overview: 'BuiltOnRails is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The BuiltOnRails catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BuiltOnRails'' developer surface includes engineering blog, getting-started guide, and 13 more developer resources.'
-random_paper: 12
+  BuiltOnRails'' developer surface includes engineering blog, getting-started guide, and 18 more developer resources.'
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -184,21 +221,34 @@ rules:
   slug: builtonrails-com-rules
 score:
   band: emerging
-  composite: 16.3
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 15.1
+      score: 14.3
+      weight: 0.15
+    base: 23.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.55
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 24.8
-    developer_ergonomics: 7.1
-    discoverability: 40.0
+    contract_quality: 27.4
+    developer_ergonomics: 14.0
+    discoverability: 50.0
     operational_transparency: 0.0
+  previous_composite: 23.5
   provenance:
     conformance: derived
     contracts:
@@ -212,16 +262,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Builtonrails Com Domain Security
+  name: BuiltOnRails Domain Security
   slug: builtonrails-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: builtonrails-com

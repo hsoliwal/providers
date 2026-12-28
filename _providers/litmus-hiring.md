@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://www.litmushiring.com/api/v1
@@ -69,9 +81,14 @@ collections:
   name: Litmus Hiring REST Invites Submissions API
   slug: open-litmus-hiring-submissions-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/litmus-hiring/security/litmus-hiring-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/litmus-hiring-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/litmus-hiring/capabilities/litmus-hiring-capability-edges.yml
-  title: ''
+  title: Litmus Hiring Business Capability Map
   type: CapabilityMap
   url: capabilities/litmus-hiring-capability-edges.yml
 - group: other
@@ -171,6 +188,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/litmus-hiring-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/litmus-hiring/terms/litmus-hiring-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/litmus-hiring-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/litmus-hiring/privacy/litmus-hiring-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/litmus-hiring-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/litmus-hiring/eligibility/litmus-hiring-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/litmus-hiring-eligibility.yml
 created: '2026-07-17'
 description: Litmus is a Y Combinator-backed technical hiring platform that turns repositories, engineering tickets, and job descriptions into structured, project-based technical assessments and interview pipelines tailored to how a team actually ships. It evaluates candidates on both code quality and development process, lets them work in their own IDE or terminal, and captures AI-tool usage (Claude Code, Copilot CLI) transparently. Candidate management syncs with the Ashby, Greenhouse, and Lever applicant-tracking systems. Litmus exposes a bearer-key REST API (roles, invites, submissions) and an official hosted Model Context Protocol (MCP) server for agent-driven access to submissions, candidates, pipeline status, and assessment authoring.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/litmus-hiring.png
@@ -183,14 +215,14 @@ modified: '2026-07-20'
 name: Litmus Hiring
 nav: Providers
 network: true
-overview: 'Litmus Hiring publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Invites API, Roles API, and Submissions API. Tagged areas include Company, Hiring, Recruiting, Technical Assessment, and Developer Hiring.
+overview: 'Litmus Hiring publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Invites API, Roles API, and Submissions API. Tagged areas include Company, Hiring, Recruiting, Technical Assessment, and Developer Hiring.
 
 
   The Litmus Hiring catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Litmus Hiring''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 17 more developer resources.'
-random_paper: 12
+  Litmus Hiring''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 21 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -211,9 +243,26 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: developing
-  composite: 39.6
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 15.1
+      score: 30.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.65
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -221,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 51.4
-    developer_ergonomics: 56.5
+    contract_quality: 58.0
+    developer_ergonomics: 55.2
     discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 39.6
+  previous_composite: 41.7
   provenance:
     conformance: derived
     contracts:
@@ -242,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -263,8 +312,10 @@ skill_count: 2
 skills:
 - name: Author an assessment and invite a candidate
   slug: litmus-hiring-invite-and-assess
+  url: https://artifacts.apis.io/litmus-hiring/skills/litmus-hiring-invite-and-assess.md
 - name: Track Litmus submissions for a role
   slug: litmus-hiring-track-submissions
+  url: https://artifacts.apis.io/litmus-hiring/skills/litmus-hiring-track-submissions.md
 slug: litmus-hiring
 tags:
 - Company

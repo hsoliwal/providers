@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -272,6 +284,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.getflipturn.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/flipturn/terms/flipturn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flipturn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flipturn/privacy/flipturn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flipturn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flipturn/compliance/flipturn-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flipturn-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/flipturn/eligibility/flipturn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flipturn-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/flipturn/data-license/flipturn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flipturn-data-license.yml
 created: '2026-07-17'
 description: Flipturn is an EV charging management platform that gives businesses and fleet operators one system to monitor chargers, manage energy costs, run fleet charging operations, control access, and handle payments and billing. Its software layer sits on top of OCPP 1.6 and 2.0.1 chargers (with OCPI support for roaming partners) and serves delivery fleets, transit agencies, multifamily housing, dealerships, workplaces, hospitality, retail, parking, and valet. Flipturn also publishes a JSON REST API, secured with a bearer API key, that exposes sites, chargers and ports, charging sessions, charger health and uptime, access IDs (RFID cards and vehicles), vehicles, alerts, charger errors, raw OCPP messages, port reservations, site power limits, vehicle departure times, and maintenance windows — designed for integrating charging data with ticketing platforms, data warehouses, and transportation management systems. Flipturn is backed by Accel and CRV.
 image: https://cdn.prod.website-files.com/64b825ce3428b050ac90c545/6a0deea6bb9839d3ec28999f_Opengraph_hi-res.avif
@@ -280,14 +317,14 @@ modified: '2026-07-19'
 name: Flipturn
 nav: Providers
 network: true
-overview: 'Flipturn publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access IDs API, Alerts API, Charger Health API, and 10 more. Tagged areas include Company, EV Charging, Electric Vehicles, Fleet Management, and Energy.
+overview: 'Flipturn publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Access IDs API, Alerts API, Charger Health API, and 10 more. Tagged areas include Company, EV Charging, Electric Vehicles, Fleet Management, and Energy.
 
 
   The Flipturn catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Flipturn''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 19 more developer resources.'
-random_paper: 20
+  Flipturn''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 24 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Flipturn Rate Limits
@@ -307,9 +344,26 @@ rules:
   slug: flipturn-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.7
+      facet: regulatory
+      mean: 13.2
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 42.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.69
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -317,13 +371,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 14.6
-    developer_ergonomics: 58.9
+    contract_quality: 16.5
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 48.5
+    operational_transparency: 33.3
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -343,9 +397,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -368,10 +422,13 @@ skill_count: 3
 skills:
 - name: Export Flipturn charging sessions to a data warehouse
   slug: flipturn-export-charging-sessions
+  url: https://artifacts.apis.io/flipturn/skills/flipturn-export-charging-sessions.md
 - name: Monitor Flipturn charger health, errors, and alerts
   slug: flipturn-monitor-charger-health
+  url: https://artifacts.apis.io/flipturn/skills/flipturn-monitor-charger-health.md
 - name: Sync a fleet of vehicles and RFID cards into Flipturn
   slug: flipturn-sync-fleet-access-ids
+  url: https://artifacts.apis.io/flipturn/skills/flipturn-sync-fleet-access-ids.md
 slug: flipturn
 tags:
 - Company

@@ -14,35 +14,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
 - group: other
-  title: ''
+  title: AMD
   type: ParentCompany
   url: https://apis.io/providers/amd/
 - group: auth
@@ -166,6 +178,18 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.amd.com/en/legal/privacy.html
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/xilinx/mlir-aie
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/xilinx/ross-ai-assistant
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/xilinx/ai-assisted-vitis
 created: '2026-04-07'
 description: 'Xilinx was an American semiconductor company that invented the FPGA and built the Zynq SoC, Versal adaptive SoC and Alveo accelerator lines together with the Vivado and Vitis design toolchains, before AMD closed its $50B all-stock acquisition in February 2022. The brand no longer runs its own web properties — every xilinx.com path now redirects into amd.com — but github.com/Xilinx remains an active, verified organization of 469 public repositories, and it is the only place Xilinx still publishes machine-readable contracts: the proto3 gRPC services behind the PYNQ remote-device protocol, plus first-party Python packages for PYNQ, Brevitas, FINN, RapidWright and the XRT runtime. There is no Xilinx HTTP or REST API.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/xilinx.png
@@ -177,7 +201,7 @@ network: true
 overview: 'Xilinx is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 1000, Semiconductors, FPGA, Programmable Logic, and Adaptive Computing.
 
 
-  Xilinx''s developer surface includes CLI, changelog, documentation, developer portal, getting-started guide, support, and 21 more developer resources.'
+  Xilinx''s developer surface includes CLI, changelog, documentation, developer portal, getting-started guide, support, and 24 more developer resources.'
 plans:
 - name: Xilinx Plans Pricing
   plan_count: 0
@@ -198,14 +222,25 @@ press:
 - date: ''
   title: AI Engine Technology
   url: https://www.amd.com/en/products/adaptive-socs-and-fpgas/technologies/ai-engine.html
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Xilinx Rate Limits
   slug: xilinx-rate-limits
 score:
   band: thin
-  composite: 26.3
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 15.1
+      score: 10.9
+      weight: 0.15
+    base: 28.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.25
   coverage:
     artifact_dirs: 27
     catalog_earned: 27.0
@@ -215,18 +250,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 4.5
-    contract_quality: 24.0
-    developer_ergonomics: 50.0
+    contract_quality: 28.6
+    developer_ergonomics: 57.4
     discoverability: 55.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 26.3
+  previous_composite: 28.3
   provenance:
     conformance: derived
     mcp: derived
@@ -235,9 +270,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

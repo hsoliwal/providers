@@ -13,30 +13,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -224,6 +236,31 @@ common:
   title: ''
   type: Website
   url: https://babylonlabs.io
+- group: commercial
+  href: https://artifacts.apis.io/babylon-labs/terms/babylon-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/babylon-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/babylon-labs/privacy/babylon-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/babylon-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/babylon-labs/eligibility/babylon-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/babylon-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/babylon-labs/ai-preferences/babylon-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/babylon-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/babylon-labs/data-license/babylon-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/babylon-labs-data-license.yml
 created: '2026-07-17'
 description: Babylon Labs builds the Bitcoin staking protocol that lets BTC holders secure Proof-of-Stake networks without custody, bridges, or wrapping. BTC is locked in time-locked covenant scripts on Bitcoin L1 and delegated to finality providers, providing Bitcoin-grade economic security to Cosmos chains, rollups, and other Bitcoin Supercharged Networks (BSNs) while stakers retain self-custody. Its mainnet, Babylon Genesis, launched April 2025 on CometBFT with CosmWasm smart contracts and the BABY native token. Babylon exposes a public Babylon Staking API for querying delegations, finality providers, network parameters, stats, prices, and APR, plus Go and TypeScript SDKs, node/operator daemons, and CosmWasm contracts.
 image: https://avatars.githubusercontent.com/u/175623330?v=4
@@ -232,13 +269,13 @@ modified: '2026-07-18'
 name: Babylon Labs
 nav: Providers
 network: true
-overview: 'Babylon Labs publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Shared API, Apr API, Delegation API, and 8 more. Tagged areas include Company, Crypto Defi, Bitcoin, Bitcoin Staking, and Blockchain.
+overview: 'Babylon Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Shared API, Apr API, Delegation API, and 8 more. Tagged areas include Company, Crypto Defi, Bitcoin, Bitcoin Staking, and Blockchain.
 
 
   The Babylon Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Babylon Labs'' developer surface includes changelog, documentation, getting-started guide, engineering blog, support, and 19 more developer resources.'
+  Babylon Labs'' developer surface includes changelog, documentation, getting-started guide, engineering blog, support, and 24 more developer resources.'
 random_paper: 6
 rules:
 - authorship: generated
@@ -255,23 +292,40 @@ rules:
   slug: babylon-labs-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 15.1
+      score: 16.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.02
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 48.4
-    developer_ergonomics: 54.2
+    contract_quality: 58.6
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 38.7
+    operational_transparency: 26.2
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -287,9 +341,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -304,6 +358,7 @@ skill_count: 1
 skills:
 - name: Check Babylon BTC staking status
   slug: babylon-labs-check-staking-status
+  url: https://artifacts.apis.io/babylon-labs/skills/babylon-labs-check-staking-status.md
 slug: babylon-labs
 tags:
 - Company

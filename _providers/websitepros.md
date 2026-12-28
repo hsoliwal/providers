@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - baseURL: https://api.nts.web.com
@@ -192,13 +204,13 @@ overview: 'WebsitePros is listed with 5 APIs on the [APIs.io](https://apis.io/) 
 
   WebsitePros'' developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, sandbox, and 17 more developer resources.'
 plans:
-- name: Websitepros Plans Pricing
+- name: WebsitePros Plans Pricing
   plan_count: 0
   slug: websitepros-plans-pricing
 random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Websitepros Rate Limits
+  name: WebsitePros Rate Limits
   slug: websitepros-rate-limits
 rules:
 - authorship: generated
@@ -215,9 +227,26 @@ rules:
   slug: websitepros-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.44
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -225,10 +254,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 15.9
-    developer_ergonomics: 57.7
+    contract_quality: 19.3
+    developer_ergonomics: 56.4
     discoverability: 71.4
     operational_transparency: 0.0
   jurisdiction:
@@ -238,7 +267,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.0
+  previous_composite: 26.4
   provenance:
     conformance: derived
     contracts:
@@ -253,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -263,19 +292,21 @@ score:
 screenshot: https://apis.io/screenshots/websitepros/websitepros-2026-09-02T170535.png
 security:
 - kind: authentication
-  name: Websitepros Authentication
+  name: WebsitePros Authentication
   slug: websitepros-authentication
   summary_line: apiKey/http/oauth2 · 5 schemes
 - kind: domain-security
-  name: Websitepros Domain Security
+  name: WebsitePros Domain Security
   slug: websitepros-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: websitepros-domain-availability
   slug: websitepros-domain-availability
+  url: https://artifacts.apis.io/websitepros/skills/websitepros-domain-availability.md
 - name: websitepros-sales-order-lifecycle
   slug: websitepros-sales-order-lifecycle
+  url: https://artifacts.apis.io/websitepros/skills/websitepros-sales-order-lifecycle.md
 slug: websitepros
 tags:
 - Company

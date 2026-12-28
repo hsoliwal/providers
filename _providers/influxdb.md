@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 140
   human_in_the_loop: 0
-  name: Influxdb Agentic Access
+  name: InfluxDB Agentic Access
   operation_count: 234
   slug: influxdb-agentic-access
   summary_line: 234 operations · 140 acting
@@ -402,7 +414,7 @@ common:
   url: plans/influxdb-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/influxdb/capabilities/influxdb-capability-edges.yml
-  title: ''
+  title: InfluxDB Business Capability Map
   type: CapabilityMap
   url: capabilities/influxdb-capability-edges.yml
 - group: agent
@@ -448,6 +460,10 @@ common:
   url: https://www.influxdata.com/influxdb-pricing/
 - group: other
   title: ''
+  type: UseCases
+  url: https://www.influxdata.com/solutions/
+- group: other
+  title: ''
   type: Resources
   url: https://www.influxdata.com/_resources/?pg=1
 - group: learn
@@ -474,6 +490,10 @@ common:
   title: ''
   type: Glossary
   url: https://www.influxdata.com/glossary/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.influxdata.com/products/integrations/
 - group: operate
   title: ''
   type: Issues
@@ -490,12 +510,17 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/influxdb/
+- group: other
+  href: https://artifacts.apis.io/influxdb/compliance/influxdb-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/influxdb-compliance.yml
 created: '2024-09-25'
 description: InfluxData is the company building InfluxDB, the open source time series database used by more than a million developers around the world. Their mission is to help developers build intelligent, real-time systems with their time series data, with offerings spanning open source InfluxDB Core and Enterprise, InfluxDB Cloud Serverless and Dedicated, and Telegraf for data collection.
 finops:
 - has_sources: false
   method: generated
-  name: Influxdb Finops
+  name: InfluxDB Finops
   primary_unit: request
   service_category: API
   slug: influxdb-finops
@@ -506,24 +531,24 @@ modified: '2026-10-06'
 name: InfluxDB
 nav: Providers
 network: true
-overview: 'InfluxDB publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorizations (API tokens) API, Bucket Schemas API, Buckets API, and 37 more. Tagged areas include Database, Time Series, Real-Time, and Analytics.
+overview: 'InfluxDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Authorizations (API tokens) API, Bucket Schemas API, Buckets API, and 37 more. Tagged areas include Database, Time Series, Real-Time, and Analytics.
 
 
   The InfluxDB catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  InfluxDB''s developer surface includes engineering blog, authentication, documentation, getting-started guide, pricing, support, GitHub presence, and 19 more developer resources.'
+  InfluxDB''s developer surface includes engineering blog, authentication, documentation, getting-started guide, pricing, support, GitHub presence, and 22 more developer resources.'
 plans:
-- name: Influxdb Plans Pricing
+- name: InfluxDB Plans Pricing
   plan_count: 9
   slug: influxdb-plans-pricing
-- name: Influxdb Price Estimates
+- name: InfluxDB Price Estimates
   plan_count: 0
   slug: influxdb-price-estimates
 random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Influxdb Rate Limits
+  name: InfluxDB Rate Limits
   slug: influxdb-rate-limits
 rules:
 - authorship: generated
@@ -539,10 +564,27 @@ rules:
     warn: 16
   slug: influxdb-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.41
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
@@ -550,13 +592,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 48.5
-    developer_ergonomics: 26.2
-    discoverability: 57.1
-    operational_transparency: 23.7
-  previous_composite: 38.2
+    contract_quality: 59.8
+    developer_ergonomics: 25.6
+    discoverability: 64.3
+    operational_transparency: 21.4
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     contracts:
@@ -569,9 +611,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -579,19 +621,19 @@ score:
 screenshot: https://apis.io/screenshots/influxdb/influxdb-2026-06-20T183337.png
 security:
 - kind: authentication
-  name: Influxdb Authentication
+  name: InfluxDB Authentication
   slug: influxdb-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Influxdb Domain Security
+  name: InfluxDB Domain Security
   slug: influxdb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Influxdb Vulnerability Disclosure
+  name: InfluxDB Vulnerability Disclosure
   slug: influxdb-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Influxdb Trust Center
+  name: InfluxDB Trust Center
   slug: influxdb-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27018
 slug: influxdb

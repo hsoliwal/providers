@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +85,26 @@ common:
   title: ''
   type: Careers
   url: https://daupler.com/about-us/careers
+- group: commercial
+  href: https://artifacts.apis.io/daupler/terms/daupler-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/daupler-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/daupler/privacy/daupler-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/daupler-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/daupler/eligibility/daupler-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/daupler-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/daupler/data-license/daupler-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/daupler-data-license.yml
 created: '2026-07-17'
 description: Daupler provides a cloud-based Response Management System (RMS) for utilities, public works, and service organizations that automates and coordinates emergency and service-request response. Its product suite spans Daupler Answering (after-hours call center), Dispatch Assist and AI-driven call management, Callout crew notification, Notify mass notification via SMS/email/phone, Engage customer portal, Event Detection for multi-incident coordination, and Analytics for incident and team-performance insight. Daupler serves water, sewer, electric, multi-utility, trash-collection, and public-works operators. The RMS is built on RESTful services and integrates with CMMS, work-order, AMI, IoT sensor, billing, CIS, CRM, OMS, GIS, and citizen-request systems, though Daupler exposes no public self-serve developer API or documentation. Backed by Techstars.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/daupler.png
@@ -84,13 +116,24 @@ network: true
 overview: 'Daupler is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Response Management, Utilities, Public Works, and Emergency Response.
 
 
-  Daupler''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 5
+  Daupler''s developer surface includes engineering blog, support, and 10 more developer resources.'
+random_paper: 29
 score:
   band: emerging
-  composite: 11.5
+  composite: 13.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.61
+      facet: regulatory
+      mean: 13.2
+      score: 9.1
+      weight: 0.15
+    base: 14.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.69
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +141,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.5
+  previous_composite: 13.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

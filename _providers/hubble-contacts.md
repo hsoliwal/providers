@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: 'Agent-facing commerce surface for the Hubble Contacts online store, implementing the Universal Commerce Protocol (UCP) over MCP/JSON-RPC. Hubble''s own /agents.md documents the flow: discover capabilit'
@@ -176,6 +188,31 @@ common:
   title: ''
   type: PostmanCollection
   url: collections/hubble-contacts-collections.yml
+- group: commercial
+  href: https://artifacts.apis.io/hubble-contacts/terms/hubble-contacts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hubble-contacts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hubble-contacts/privacy/hubble-contacts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hubble-contacts-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hubble-contacts/eligibility/hubble-contacts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hubble-contacts-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hubble-contacts/ai-preferences/hubble-contacts-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hubble-contacts-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hubble-contacts/data-license/hubble-contacts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hubble-contacts-data-license.yml
 created: '2026-08-04'
 description: 'Hubble Contacts is a New York-based direct-to-consumer vision care brand that sells prescription contact lenses, eyeglasses, sunglasses and eye care accessories on a personalized subscription model, shipping daily, weekly and monthly lenses — its own Classic, Hydro and SkyHy lines alongside third-party brands such as Acuvue, Bausch + Lomb, Biotrue and DAILIES — direct to customers at prices it advertises as up to 30% below comparable retail. Its public machine-readable surface is not a developer API but an agent-commerce one: the storefront at account.hubblecontacts.com publishes /llms.txt and /agents.md, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, an MCP endpoint at /api/ucp/mcp for agent-driven catalog search, cart, checkout and order flows, OAuth 2.0 / OpenID Connect customer account discovery documents, and unauthenticated read-only product and collection JSON endpoints. Undocumented but wide open beside them sits the full Shopify Storefront
   GraphQL API on the same host — 416 types, anonymous, introspectable, and the only place the company''s subscription selling plans are modelled.'
@@ -192,8 +229,8 @@ network: true
 overview: 'Hubble Contacts is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Retail, Health, and Vision Care.
 
 
-  Hubble Contacts'' developer surface includes signup flow, pricing, support, engineering blog, documentation, authentication, and 21 more developer resources.'
-random_paper: 22
+  Hubble Contacts'' developer surface includes signup flow, pricing, support, engineering blog, documentation, authentication, and 26 more developer resources.'
+random_paper: 14
 scopes:
 - name: Hubble Contacts Scopes
   scope_count: 4
@@ -201,9 +238,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 29.3
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.13
+      facet: regulatory
+      mean: 12.1
+      score: 19.6
+      weight: 0.15
+    base: 28.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -211,12 +259,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 9.3
-    developer_ergonomics: 35.1
+    contract_quality: 10.7
+    developer_ergonomics: 34.3
     discoverability: 80.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -224,7 +272,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.3
+  previous_composite: 30.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -234,9 +282,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -256,10 +304,13 @@ skill_count: 3
 skills:
 - name: Buy from Hubble Contacts as an agent over UCP/MCP
   slug: hubble-contacts-agent-checkout
+  url: https://artifacts.apis.io/hubble-contacts/skills/hubble-contacts-agent-checkout.md
 - name: Browse the Hubble Contacts catalog without authenticating
   slug: hubble-contacts-browse-catalog
+  url: https://artifacts.apis.io/hubble-contacts/skills/hubble-contacts-browse-catalog.md
 - name: Query the Hubble Contacts storefront over GraphQL
   slug: hubble-contacts-graphql-storefront
+  url: https://artifacts.apis.io/hubble-contacts/skills/hubble-contacts-graphql-storefront.md
 slug: hubble-contacts
 tags:
 - Company

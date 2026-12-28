@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 5.2
+  scored_at: '2026-12-26'
 api_count: 10
 apis:
 - description: Solana wallet provider injected at window.phantom.solana exposing connect, disconnect, signMessage, signIn (Sign-In With Solana), signTransaction, signAllTransactions, and signAndSendTransaction. Impl
@@ -80,7 +92,7 @@ common:
   type: Releases
   url: https://github.com/phantom/phantom-connect-sdk/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/phantom/phantom-connect-sdk/blob/main/LICENSE
 - group: auth
@@ -102,11 +114,11 @@ common:
   type: Portal
   url: https://docs.phantom.com
 - group: docs
-  title: ''
+  title: Docs Index (llms.txt)
   type: Documentation
   url: https://docs.phantom.com/llms.txt
 - group: docs
-  title: ''
+  title: Developers Hub
   type: Documentation
   url: https://phantom.com/learn/developers
 - group: start
@@ -118,79 +130,79 @@ common:
   type: GitHub
   url: https://github.com/phantom
 - group: build
-  title: ''
+  title: Phantom Connect SDK
   type: SourceCode
   url: https://github.com/phantom/phantom-connect-sdk
 - group: build
-  title: ''
+  title: Deep Link Demo App
   type: Examples
   url: https://github.com/phantom/deep-link-demo-app
 - group: build
-  title: ''
+  title: Multi-Chain Sandbox
   type: Examples
   url: https://github.com/phantom/multi-chain-sandbox
 - group: build
-  title: ''
+  title: Browser Sandbox
   type: Examples
   url: https://github.com/phantom/sandbox
 - group: build
-  title: ''
+  title: EVM Sandbox
   type: Examples
   url: https://github.com/phantom/eth_sandbox
 - group: build
-  title: ''
+  title: Shortcuts Sandbox
   type: Examples
   url: https://github.com/phantom/shortcuts-sandbox
 - group: build
-  title: ''
+  title: Deeplinks Movie Tutorial
   type: Examples
   url: https://github.com/phantom/deep-links-movie-tutorial
 - group: build
-  title: ''
+  title: Phantom Wagmi Connector
   type: SDKs
   url: https://github.com/phantom/phantom-wagmi-connector
 - group: build
-  title: ''
+  title: Sign In With Solana
   type: SDKs
   url: https://github.com/phantom/sign-in-with-solana
 - group: build
-  title: ''
+  title: Bitcoin Wallet Standard
   type: SDKs
   url: https://github.com/phantom/bitcoin-wallet-standard
 - group: build
-  title: ''
+  title: Sol Wallet Adapter
   type: SDKs
   url: https://github.com/phantom/sol-wallet-adapter
 - group: build
-  title: ''
+  title: Solana Blinks
   type: SDKs
   url: https://github.com/phantom/blinks
 - group: build
-  title: ''
+  title: Phantom Agent Kit
   type: SDKs
   url: https://github.com/phantom/phantom-agent-kit
 - group: build
-  title: ''
+  title: Phantom Skill Generator
   type: SDKs
   url: https://github.com/phantom/phantom-skill-generator
 - group: build
-  title: ''
+  title: Phantom Blocklist
   type: Tools
   url: https://github.com/phantom/blocklist
 - group: build
-  title: ''
+  title: Solana Token List
   type: Tools
   url: https://github.com/phantom/token-list
 - group: build
-  title: ''
+  title: NFT Shortcuts
   type: Tools
   url: https://github.com/phantom/shortcuts
 - group: build
-  title: ''
+  title: Synpress E2E Fork
   type: Tools
   url: https://github.com/phantom/synpress
 - group: docs
-  title: ''
+  title: Changelog
   type: Documentation
   url: https://docs.phantom.com/updates
 - group: operate
@@ -202,47 +214,47 @@ common:
   type: StatusPage
   url: https://status.phantom.com
 - group: docs
-  title: ''
+  title: User Limits
   type: Documentation
   url: https://docs.phantom.com/user-limits
 - group: docs
-  title: ''
+  title: Go Live Checklist
   type: Documentation
   url: https://docs.phantom.com/best-practices/go-live-checklist
 - group: docs
-  title: ''
+  title: Testnet Mode
   type: Documentation
   url: https://docs.phantom.com/developer-powertools/testnet-mode
 - group: docs
-  title: ''
+  title: Mobile Web Debugging
   type: Documentation
   url: https://docs.phantom.com/developer-powertools/mobile-web-debugging
 - group: docs
-  title: ''
+  title: Domain & Transaction Warnings
   type: Documentation
   url: https://docs.phantom.com/developer-powertools/domain-and-transaction-warnings
 - group: docs
-  title: ''
+  title: Lighthouse Transaction Validation
   type: Documentation
   url: https://docs.phantom.com/developer-powertools/lighthouse
 - group: docs
-  title: ''
+  title: AI-Assisted Development
   type: Documentation
   url: https://docs.phantom.com/developer-powertools/ai-tools
 - group: docs
-  title: ''
+  title: Cursor AI Prompts
   type: Documentation
   url: https://docs.phantom.com/resources/cursor-prompts
 - group: docs
-  title: ''
+  title: Demo Apps & Sandboxes
   type: Documentation
   url: https://docs.phantom.com/resources/sandbox
 - group: docs
-  title: ''
+  title: Logos & Brand Assets
   type: Documentation
   url: https://docs.phantom.com/resources/logos-and-assets
 - group: docs
-  title: ''
+  title: Developer FAQ
   type: Documentation
   url: https://docs.phantom.com/resources/faq
 - group: company
@@ -297,6 +309,16 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/phantom
+- group: commercial
+  href: https://artifacts.apis.io/phantom/terms/phantom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/phantom-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/phantom/data-license/phantom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/phantom-data-license.yml
 created: '2026-05-24'
 description: Phantom is a self-custodial multi-chain crypto wallet for Solana, Ethereum, Polygon, Base, Bitcoin, Sui, Monad, and HyperEVM, distributed as a mobile app (iOS/Android) and browser extension with more than 20 million users. For developers, Phantom exposes injected Provider APIs per chain on window.phantom (Solana, EVM, Bitcoin, Sui) following the Wallet Standard and EIP-1193, a Universal Link / phantom:// Deeplinks API for mobile dApp integration with encrypted session handshakes, a multi-platform Connect SDK suite (React, React Native, Browser SDKs) with embedded wallet support and OAuth social login (Google, Apple), and a Phantom MCP Server that exposes 27 tools across wallet operations, swaps, portfolio rebalancing, and Hyperliquid perpetuals for AI agents — each agent receives its own wallet via device-code authentication. Apps register through the Phantom Portal to obtain an App ID, configure redirect URLs, verify domains, and opt into auto-confirm contracts.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/phantom.png
@@ -312,13 +334,29 @@ network: true
 overview: 'Phantom is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Base, Bitcoin, Blockchain, Cryptocurrency, and Deep Links.
 
 
-  Phantom''s developer surface includes developer portal, documentation, signup flow, GitHub presence, code examples, tooling, changelog, and 49 more developer resources.'
-random_paper: 15
+  Phantom''s developer surface includes developer portal, documentation, signup flow, GitHub presence, code examples, tooling, changelog, and 51 more developer resources.'
+random_paper: 39
 score:
   band: emerging
-  composite: 24.2
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 19.5
+      score: 12.2
+      weight: 0.15
+    - against: base
+      contribution: -0.1
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 25.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.78
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -326,16 +364,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 6.5
-    developer_ergonomics: 42.9
-    discoverability: 65.8
-    operational_transparency: 47.4
+    contract_quality: 7.8
+    developer_ergonomics: 41.9
+    discoverability: 66.7
+    operational_transparency: 42.9
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 24.2
+  previous_composite: 24.8
   provenance:
     mcp: first-party
   regulatory:
@@ -343,9 +381,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

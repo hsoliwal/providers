@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://apis-us.highbond.com/v1
@@ -597,12 +609,12 @@ collections:
   slug: open-wegalvanize-workflows-in-asset-inventory-asset-manager-api
 common:
 - group: other
-  title: ''
+  title: Diligent
   type: ParentCompany
   url: https://apis.io/providers/diligent-boards/
 - group: other
   href: https://artifacts.apis.io/wegalvanize/capabilities/wegalvanize-capability-edges.yml
-  title: ''
+  title: Wegalvanize Business Capability Map
   type: CapabilityMap
   url: capabilities/wegalvanize-capability-edges.yml
 - group: other
@@ -726,14 +738,14 @@ modified: '2026-07-21'
 name: Wegalvanize
 nav: Providers
 network: true
-overview: 'Wegalvanize publishes 69 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Activities API, Analyses API, and 66 more. Tagged areas include Company, Governance, Risk Management, Compliance, and Audit.
+overview: 'Wegalvanize publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 69 APIs, including Actions API, Activities API, Analyses API, and 66 more. Tagged areas include Company, Governance, Risk Management, Compliance, and Audit.
 
 
   The Wegalvanize catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Wegalvanize''s developer surface includes documentation, API reference, getting-started guide, authentication, support, and 22 more developer resources.'
-random_paper: 5
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -754,9 +766,26 @@ scopes:
   summary_line: 7 scopes · authorizationCode/clientCredentials/implicit/refreshToken/tokenExchange
 score:
   band: developing
-  composite: 49.8
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 44.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.65
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -764,17 +793,17 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 47.3
-    developer_ergonomics: 56.5
+    contract_quality: 56.3
+    developer_ergonomics: 55.2
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 49.8
+    operational_transparency: 19.0
+  previous_composite: 47.7
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 69
@@ -785,13 +814,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/wegalvanize/wegalvanize-2026-08-17T082923.png
 security:
 - kind: authentication
@@ -810,10 +839,13 @@ skill_count: 3
 skills:
 - name: Build and test an audit/assurance project
   slug: wegalvanize-build-audit-project
+  url: https://artifacts.apis.io/wegalvanize/skills/wegalvanize-build-audit-project.md
 - name: Ingest data into HighBond Results
   slug: wegalvanize-ingest-results-data
+  url: https://artifacts.apis.io/wegalvanize/skills/wegalvanize-ingest-results-data.md
 - name: Automate work with HighBond Robots
   slug: wegalvanize-run-robot-automation
+  url: https://artifacts.apis.io/wegalvanize/skills/wegalvanize-run-robot-automation.md
 slug: wegalvanize
 tags:
 - Company

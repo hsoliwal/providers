@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-11-06'
+  score: 53.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -56,11 +68,48 @@ apis:
   baseurl_source: declared
   description: Object metadata and field information.
   name: Ontraport Metadata API
+  phrasing_intents:
+  - id: getObjectsMeta
+    intent: Get field metadata for an object type
+    question: What fields does a contact object have?
+  - id: getObjectsGetInfo
+    intent: Get collection counts for an object type
+    question: How many contacts are in my account?
+  - id: postObjectsFieldeditor
+    intent: Create custom fields and sections
+    question: How do I add a custom field to a contact?
+  phrasing_ops: 3
   slug: ontraport-metadata-api
 - baseURL: https://api.ontraport.com/1
   baseurl_source: declared
   description: Generic CRUD operations across Ontraport object types.
   name: Ontraport Objects API
+  phrasing_intents:
+  - id: getObjects
+    intent: List objects of a given type
+    question: How do I pull a batch of contacts or transactions from Ontraport?
+  - id: postObjects
+    intent: Create new objects
+    question: How do I add a new contact or transaction?
+  - id: putObjects
+    intent: Update an object's data
+    question: How do I change an existing object's fields in one call?
+  - id: deleteObjects
+    intent: Delete objects
+    question: How do I permanently remove a contact or transaction?
+  - id: getObject
+    intent: Retrieve one object by ID
+    question: How do I fetch a single contact or transaction by its ID?
+  - id: postObjectsSaveorupdate
+    intent: Save or merge an object
+    question: How do I create a contact or merge it with an existing one if the email matches?
+  - id: getObjectsTag
+    intent: List objects tagged with a tag
+    question: Which contacts or transactions carry a particular tag?
+  - id: getObjectGetByEmail
+    intent: Look up an object by email
+    question: How do I find a contact's ID from their email address?
+  phrasing_ops: 8
   slug: ontraport-objects-api
 - description: Ontraport's first-party, hosted, remote MCP server. A streamable-HTTP endpoint an agent POSTs to directly at https://mcp.ontraport.com — there is no package to install and no local stdio process. It i
   name: Ontraport MCP Server
@@ -278,6 +327,31 @@ common:
   title: ''
   type: Careers
   url: https://ontraport.com/careers
+- group: commercial
+  href: https://artifacts.apis.io/ontraport/terms/ontraport-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ontraport-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ontraport/privacy/ontraport-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ontraport-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ontraport/eligibility/ontraport-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ontraport-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ontraport/ai-preferences/ontraport-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ontraport-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ontraport/data-license/ontraport-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ontraport-data-license.yml
 created: '2026-05-11'
 description: Ontraport is a business automation platform combining CRM, marketing automation, email marketing, landing pages, ecommerce, and membership site capabilities for small businesses and entrepreneurs. The platform unifies contact management, sales pipelines, payment processing, and visual automation campaigns in a single workspace. Ontraport's REST API exposes contacts, transactions, tags, sequences, forms, landing pages, and ecommerce objects using API-Key and Api-Appid header authentication, through a generic object interface where the record type is selected by an integer object type ID rather than by a path segment. Ontraport also runs a first-party remote MCP server at https://mcp.ontraport.com, publishing 47 tools across CRUD, query, management and commerce and authorizing them with OAuth 2.1 (PKCE, dynamic client registration) under a single mcp:tools scope.
 finops:
@@ -298,18 +372,18 @@ modified: '2026-08-13'
 name: Ontraport
 nav: Providers
 network: true
-overview: 'Ontraport publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metadata API, Objects API, and 2 more. Tagged areas include CRM, Marketing Automation, Email Marketing, E-Commerce, and Landing Pages.
+overview: 'Ontraport publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Metadata API, Objects API, and 2 more. Tagged areas include CRM, Marketing Automation, Email Marketing, E-Commerce, and Landing Pages.
 
 
   The Ontraport catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ontraport''s developer surface includes changelog, authentication, documentation, pricing, signup flow, support, engineering blog, and 36 more developer resources.'
+  Ontraport''s developer surface includes changelog, authentication, documentation, pricing, signup flow, support, engineering blog, and 41 more developer resources.'
 plans:
 - name: Ontraport Plans Pricing
   plan_count: 0
   slug: ontraport-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Ontraport Rate Limits
@@ -334,9 +408,26 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 59.5
+  composite: 61.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.72
+      facet: regulatory
+      mean: 19.5
+      score: 37.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.44
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -344,18 +435,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 56.1
-    developer_ergonomics: 67.3
+    contract_quality: 57.9
+    developer_ergonomics: 65.7
     discoverability: 75.0
-    operational_transparency: 63.2
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.5
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -368,12 +459,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -400,12 +495,16 @@ skill_count: 4
 skills:
 - name: ontraport-connect-mcp
   slug: ontraport-connect-mcp
+  url: https://artifacts.apis.io/ontraport/skills/ontraport-connect-mcp.md
 - name: ontraport-page-a-collection
   slug: ontraport-page-a-collection
+  url: https://artifacts.apis.io/ontraport/skills/ontraport-page-a-collection.md
 - name: ontraport-subscribe-webhook
   slug: ontraport-subscribe-webhook
+  url: https://artifacts.apis.io/ontraport/skills/ontraport-subscribe-webhook.md
 - name: ontraport-upsert-contact
   slug: ontraport-upsert-contact
+  url: https://artifacts.apis.io/ontraport/skills/ontraport-upsert-contact.md
 slug: ontraport
 tags:
 - CRM

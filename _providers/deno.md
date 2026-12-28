@@ -15,40 +15,52 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 30
+- acting_count: 23
   human_in_the_loop: 1
   name: Deno Agentic Access
-  operation_count: 61
+  operation_count: 43
   slug: deno-agentic-access
-  summary_line: 61 operations · 30 acting · 1 human-in-the-loop
+  summary_line: 43 operations · 23 acting · 1 human-in-the-loop
 api_count: 3
 apis:
 - description: The Deno Runtime API is the built-in namespace of globals and modules available to all programs running on the Deno JavaScript and TypeScript runtime. It provides access to filesystem operations, netw
@@ -157,7 +169,7 @@ common:
   url: finops/deno-finops.yml
 - group: other
   href: https://artifacts.apis.io/deno/capabilities/deno-capability-edges.yml
-  title: ''
+  title: Deno Business Capability Map
   type: CapabilityMap
   url: capabilities/deno-capability-edges.yml
 - group: agent
@@ -233,10 +245,18 @@ common:
   title: ''
   type: Rules
   url: rules/deno-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://deno.com/integrations
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.deno.com/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/denoland/skills
 created: '2026-03-21'
 description: Deno is a modern JavaScript and TypeScript runtime built on V8 that emphasizes security, simplicity, and developer productivity. It provides a comprehensive developer platform including the Deno Deploy serverless edge network, a built-in key-value store, and a standard library of audited modules, all designed to run TypeScript natively without additional tooling.
 finops:
@@ -265,18 +285,18 @@ modified: '2026-05-19'
 name: Deno
 nav: Providers
 network: true
-overview: 'Deno publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Deployments API, Domains API, and 8 more. Tagged areas include Deployment, Edge, JavaScript, Runtime, and Serverless.
+overview: 'Deno publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Apps API, Deployments API, Domains API, and 8 more. Tagged areas include Deployment, Edge, JavaScript, Runtime, and Serverless.
 
 
   The Deno catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Deno''s developer surface includes authentication, developer portal, documentation, engineering blog, and 18 more developer resources.'
+  Deno''s developer surface includes authentication, developer portal, documentation, engineering blog, and 20 more developer resources.'
 plans:
 - name: Deno Plans Pricing
   plan_count: 4
   slug: deno-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 8
   name: Deno Rate Limits
@@ -307,9 +327,26 @@ rules:
   slug: deno-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.88
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 68.4
     catalog_earned_first_party: 0.0
     catalog_gap: 46.6
@@ -317,13 +354,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 63.3
-    developer_ergonomics: 34.5
+    contract_quality: 70.9
+    developer_ergonomics: 40.0
     discoverability: 78.6
-    operational_transparency: 21.1
-  previous_composite: 41.5
+    operational_transparency: 21.4
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     contracts:
@@ -336,9 +373,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -193,7 +205,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/kontomatik/capabilities/kontomatik-capability-edges.yml
-  title: ''
+  title: Kontomatik Business Capability Map
   type: CapabilityMap
   url: capabilities/kontomatik-capability-edges.yml
 - group: build
@@ -229,47 +241,47 @@ common:
   type: Portal
   url: https://kontomatik.com
 - group: docs
-  title: ''
+  title: Kontomatik Developer Portal
   type: Documentation
   url: https://developer.kontomatik.com/
 - group: docs
-  title: ''
+  title: Unified Documentation
   type: Documentation
   url: https://developer.kontomatik.com/docs/
 - group: start
-  title: ''
+  title: First Steps
   type: GettingStarted
   url: https://developer.kontomatik.com/first-steps/
 - group: docs
-  title: ''
+  title: API Overview
   type: Documentation
   url: https://developer.kontomatik.com/first-steps/api-overview/
 - group: docs
-  title: ''
+  title: Getting API Access
   type: Documentation
   url: https://developer.kontomatik.com/first-steps/getting-api-access/
 - group: docs
-  title: ''
+  title: Insight Client Portal Guide
   type: Documentation
   url: https://developer.kontomatik.com/first-steps/insight/
 - group: docs
-  title: ''
+  title: User Guides
   type: Documentation
   url: https://developer.kontomatik.com/user-guides/
 - group: operate
-  title: ''
+  title: FAQ
   type: Support
   url: https://developer.kontomatik.com/faq/
 - group: start
-  title: ''
+  title: Insight Client Portal
   type: Signup
   url: https://insight.kontomatik.com/
 - group: operate
-  title: ''
+  title: Contact
   type: Support
   url: https://kontomatik.com/contact
 - group: start
-  title: ''
+  title: Book a Demo
   type: Signup
   url: https://calendly.com/dominik-wolski-kontomatik/demo-call
 - group: company
@@ -325,6 +337,11 @@ common:
   title: ''
   type: Compliance
   url: ''
+- group: other
+  href: https://artifacts.apis.io/kontomatik/compliance/kontomatik-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kontomatik-compliance.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Kontomatik is a Warsaw- and Vilnius-based PSD2-licensed open banking provider delivering bank data aggregation, KYC, credit scoring, income verification, transaction labeling, and PDF statement parsing across Central and Eastern Europe (Poland, Czech Republic, Romania, Lithuania, Latvia, Estonia) and Iberia (Spain, Portugal). The platform combines an Account Information Service (AIS) with Single, Multiple, and Mixed access modes, Polish-bank PDF parsing in standard and trusted modes, and an analytical stack (labeling, vendor recognition, scoring, profiling, data summary, income confirmation) plus the Kontomatik Report. Operations are managed through the Insight client portal with API-key issuance, IP whitelisting, role-based access, and 2FA.
 examples:
@@ -387,13 +404,13 @@ modified: '2026-05-25'
 name: Kontomatik
 nav: Providers
 network: true
-overview: 'Kontomatik publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregation API, Catalog API, Command API, and 13 more. Tagged areas include Open Banking, PSD2, AIS, Bank Data Aggregation, and CEE.
+overview: 'Kontomatik publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Aggregation API, Catalog API, Command API, and 13 more. Tagged areas include Open Banking, PSD2, AIS, Bank Data Aggregation, and CEE.
 
 
   The Kontomatik catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Kontomatik''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, signup flow, engineering blog, and 20 more developer resources.'
+  Kontomatik''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, signup flow, engineering blog, and 21 more developer resources.'
 plans:
 - name: Kontomatik Plans Pricing
   plan_count: 2
@@ -429,9 +446,26 @@ rules:
   slug: kontomatik-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.72
+      facet: regulatory
+      mean: 20.4
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.05
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
@@ -439,12 +473,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 27.3
-    contract_quality: 62.5
-    developer_ergonomics: 51.2
+    contract_quality: 68.1
+    developer_ergonomics: 50.0
     discoverability: 62.5
-    operational_transparency: 13.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -453,7 +487,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 45.6
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     contracts:
@@ -466,13 +500,13 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/kontomatik/kontomatik-2026-06-20T184134.png
 security:
 - kind: authentication

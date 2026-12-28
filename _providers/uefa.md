@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -66,11 +78,22 @@ modified: '2026-10-13'
 name: UEFA
 nav: Providers
 network: true
-overview: UEFA is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Football, Europe, and GoverningBody.
-random_paper: 9
+overview: UEFA is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Football, Europe, and Governing Body.
+random_paper: 17
 score:
   band: minimal
-  composite: 3.1
+  composite: 2.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 4.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.69
   coverage:
     artifact_dirs: 7
     catalog_earned: 25.0
@@ -91,7 +114,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 3.1
+  previous_composite: 2.7
   provenance:
     mcp: derived
   regulatory:
@@ -99,9 +122,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -110,7 +133,7 @@ score:
 screenshot: https://apis.io/screenshots/uefa/uefa-2026-11-03T145351.png
 security:
 - kind: domain-security
-  name: Uefa Domain Security
+  name: UEFA Domain Security
   slug: uefa-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: uefa
@@ -119,6 +142,6 @@ tags:
 - Sports
 - Football
 - Europe
-- GoverningBody
+- Governing Body
 website: https://www.uefa.com
 ---

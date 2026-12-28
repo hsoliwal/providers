@@ -20,30 +20,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Hosted remote MCP server (streamable HTTP) that connects Levitate to AI assistants — Claude Desktop, Claude Code, ChatGPT, Cursor, VS Code Copilot, Windsurf and any MCP-compatible HTTP client. Tools c
@@ -53,22 +65,79 @@ apis:
   baseurl_source: declared
   description: The Companies API from Levitate — 2 operation(s) for companies.
   name: Levitate Companies API
+  phrasing_intents:
+  - id: GetCompanyById
+    intent: Get a company by ID
+    question: How do I look up a company's profile from its ID?
+  - id: UpdateCompany
+    intent: Update a company
+    question: How do I change a company's website or logo?
+  - id: DeleteCompany
+    intent: Delete a company
+    question: How do I permanently remove a company from my account?
+  - id: ListCompanies
+    intent: List companies
+    question: Which companies are on my account?
+  - id: CreateCompany
+    intent: Create a company
+    question: How do I add a new company to my account?
+  phrasing_ops: 5
   slug: levitate-companies-api
 - baseURL: https://api.levitate.ai/public/v1
   baseurl_source: declared
   description: The Contacts API from Levitate — 5 operation(s) for contacts.
   name: Levitate Contacts API
+  phrasing_intents:
+  - id: GetContactById
+    intent: Get a contact's full profile
+    question: How do I see the full profile of one contact by its ID?
+  - id: UpdateContact
+    intent: Update a contact's details
+    question: How do I change a contact's job title or phone number?
+  - id: ListContacts
+    intent: List contacts matching filters
+    question: Which contacts work at a given company?
+  - id: CreateContact
+    intent: Create a contact
+    question: How do I add a new contact from a business card?
+  - id: SearchContacts
+    intent: Search contacts with a boolean filter
+    question: Can I find contacts whose name contains a word and company name matches another?
+  - id: ListContactKeyFacts
+    intent: List a contact's key facts
+    question: What are a contact's birthdays and anniversaries?
+  - id: AddContactKeyFact
+    intent: Add a key fact to a contact
+    question: How do I add a birthday to a contact?
+  - id: GetContactKeyFactById
+    intent: Get one of a contact's key facts
+    question: How do I read a single key fact on a contact?
+  phrasing_ops: 10
   slug: levitate-contacts-api
 - baseURL: https://api.levitate.ai/public/v1
   baseurl_source: declared
   description: The Notes API from Levitate — 2 operation(s) for notes.
   name: Levitate Notes API
+  phrasing_intents:
+  - id: GetNoteById
+    intent: Get a note by ID
+    question: How do I read the full text of a note from its ID?
+  - id: DeleteNote
+    intent: Delete a note
+    question: How do I remove a note I no longer need?
+  - id: ListNotes
+    intent: List notes
+    question: Which notes have been logged against a contact or company?
+  - id: CreateNote
+    intent: Log a note against contacts or companies
+    question: How do I log a note against a contact or company?
+  phrasing_ops: 4
   slug: levitate-notes-api
 artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/levitate/capabilities/levitate-capability-edges.yml
-  title: ''
+  title: Levitate Business Capability Map
   type: CapabilityMap
   url: capabilities/levitate-capability-edges.yml
 - group: auth
@@ -232,6 +301,36 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/levitate-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/levitate/terms/levitate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/levitate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/levitate/privacy/levitate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/levitate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/levitate/compliance/levitate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/levitate-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/levitate/eligibility/levitate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/levitate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/levitate/ai-preferences/levitate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/levitate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/levitate/data-license/levitate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/levitate-data-license.yml
 created: '2026-08-25'
 description: 'Levitate is a relationship-marketing and "Happiness Platform" SaaS for relationship-based small businesses — insurance agencies, financial advisors, law firms, nonprofits, home services and faith organizations — founded in 2017 in Raleigh, North Carolina by ShareFile founder Jesse Lipson. The product combines AI-assisted personal email at scale, text messaging, social posting, surveys and event registration, review generation, meeting booking, handwritten cards, donation and opportunity boards, and website publishing, all built around a contact record that stores "key facts" (birthdays, anniversaries, hobbies) used to drive timely, personalized outreach. Levitate exposes two developer surfaces: a REST Public API (OpenAPI 3.1.1) over Contacts, Key Facts, Companies and Notes at api.levitate.ai/public/v1, authenticated with Personal API Keys or OAuth 2.0 authorization-code + PKCE bearer tokens; and a hosted, OAuth-protected remote MCP server at mcp.levitate.ai/mcp that gives AI
   assistants natural-language access to contacts, action items, donations, campaigns, opportunities, policies, notes and connected-integration data.'
@@ -253,13 +352,13 @@ modified: '2026-08-25'
 name: Levitate
 nav: Providers
 network: true
-overview: 'Levitate publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Contacts API, Notes API, and 1 more. Tagged areas include relationship-marketing, CRM, Email Marketing, Contacts, and Small Business.
+overview: 'Levitate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Companies API, Contacts API, Notes API, and 1 more. Tagged areas include Relationship Marketing, CRM, Email Marketing, Contacts, and Small Business.
 
 
   The Levitate catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Levitate''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 29 more developer resources.'
+  Levitate''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 35 more developer resources.'
 plans:
 - name: Levitate Plans Pricing
   plan_count: 8
@@ -289,9 +388,26 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.8
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.25
+      facet: regulatory
+      mean: 16.6
+      score: 38.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.37
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -299,18 +415,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 51.6
-    developer_ergonomics: 49.4
-    discoverability: 68.3
-    operational_transparency: 34.2
+    contract_quality: 58.1
+    developer_ergonomics: 36.6
+    discoverability: 75.0
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.8
+  previous_composite: 57.4
   provenance:
     conformance: first-party
     contracts:
@@ -325,9 +441,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 46.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -341,7 +457,7 @@ security:
 - kind: domain-security
   name: Levitate Domain Security
   slug: levitate-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
   name: Levitate Vulnerability Disclosure
   slug: levitate-vulnerability-disclosure
@@ -354,15 +470,19 @@ skill_count: 4
 skills:
 - name: levitate-connect-the-mcp-server
   slug: levitate-connect-the-mcp-server
+  url: https://artifacts.apis.io/levitate/skills/levitate-connect-the-mcp-server.md
 - name: levitate-log-activity-as-notes-and-key-facts
   slug: levitate-log-activity-as-notes-and-key-facts
+  url: https://artifacts.apis.io/levitate/skills/levitate-log-activity-as-notes-and-key-facts.md
 - name: levitate-segment-contacts-with-boolean-search
   slug: levitate-segment-contacts-with-boolean-search
+  url: https://artifacts.apis.io/levitate/skills/levitate-segment-contacts-with-boolean-search.md
 - name: levitate-sync-contacts-from-external-system
   slug: levitate-sync-contacts-from-external-system
+  url: https://artifacts.apis.io/levitate/skills/levitate-sync-contacts-from-external-system.md
 slug: levitate
 tags:
-- relationship-marketing
+- Relationship Marketing
 - CRM
 - Email Marketing
 - Contacts

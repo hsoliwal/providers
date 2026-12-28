@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 5.0
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -49,89 +61,99 @@ common:
   url: security/per-vices-domain-security.yml
 - group: build
   href: https://artifacts.apis.io/per-vices/packages/per-vices-packages.yml
-  title: ''
+  title: Per Vices Developer Packages
   type: Packages
   url: packages/per-vices-packages.yml
 - group: build
   href: https://artifacts.apis.io/per-vices/packages/per-vices-packages.yml
-  title: ''
+  title: Per Vices UHD / GNU Radio Developer Libraries
   type: SDKs
   url: packages/per-vices-packages.yml
 - group: agent
   href: https://artifacts.apis.io/per-vices/llms/per-vices-llms.txt
-  title: ''
+  title: Per Vices llms.txt
   type: LLMsTxt
   url: llms/per-vices-llms.txt
 - group: company
-  title: ''
+  title: Per Vices Website
   type: Website
   url: https://www.pervices.com
 - group: company
-  title: ''
+  title: Per Vices Blog
   type: Blog
   url: https://www.pervices.com/blog
 - group: operate
-  title: ''
+  title: Per Vices Support Portal
   type: Support
   url: https://support.pervices.com
 - group: build
-  title: ''
+  title: Per Vices on GitHub
   type: GitHubOrganization
   url: https://github.com/pervices
 - group: build
-  title: ''
+  title: Per Vices Example Programs and Applications
   type: SourceCode
   url: https://github.com/pervices/examples
 - group: docs
-  title: ''
+  title: Per Vices Support and Documentation Site
   type: Documentation
   url: https://support.pervices.com/
 - group: start
-  title: ''
+  title: 'PVHT-1: How to Physically Set Up a Per Vices SDR'
   type: GettingStarted
   url: https://support.pervices.com/how-to/pvht-1-physicalsetup/
 - group: company
-  title: ''
+  title: Per Vices Blog RSS Feed
   type: BlogRSS
   url: https://www.pervices.com/feed/
 - group: commercial
-  title: ''
+  title: Per Vices Pricing
   type: Pricing
   url: https://www.pervices.com/pricing/
 - group: commercial
-  title: ''
+  title: Per Vices Terms and Conditions
   type: TermsOfService
   url: https://www.pervices.com/terms-conditions/
 - group: commercial
   href: https://artifacts.apis.io/per-vices/plans/per-vices-plans-pricing.yml
-  title: ''
+  title: Per Vices Published Hardware Pricing
   type: Plans
   url: plans/per-vices-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/per-vices/rate-limits/per-vices-rate-limits.yml
-  title: ''
+  title: Per Vices Rate Limits (none published)
   type: RateLimits
   url: rate-limits/per-vices-rate-limits.yml
 - group: operate
   href: https://artifacts.apis.io/per-vices/changelog/per-vices-changelog.yml
-  title: ''
+  title: Per Vices Firmware and Host Driver Releases
   type: ChangeLog
   url: changelog/per-vices-changelog.yml
 - group: build
   href: https://artifacts.apis.io/per-vices/cli/per-vices-cli.yml
-  title: ''
+  title: Per Vices UHD Command-Line Utilities
   type: CLI
   url: cli/per-vices-cli.yml
 - group: design
   href: https://artifacts.apis.io/per-vices/conventions/per-vices-conventions.yml
-  title: ''
+  title: Per Vices Device Control Interface Conventions
   type: Conventions
   url: conventions/per-vices-conventions.yml
 - group: design
   href: https://artifacts.apis.io/per-vices/lifecycle/per-vices-lifecycle.yml
-  title: ''
+  title: Per Vices Release and Support Lifecycle
   type: Lifecycle
   url: lifecycle/per-vices-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/per-vices/terms/per-vices-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/per-vices-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/per-vices/eligibility/per-vices-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/per-vices-eligibility.yml
 coverage:
   checked: '2026-08-14'
   detail: Per Vices manufactures software defined radio hardware — the product is a radio, and its control plane is device-local (an on-device web UI and socket.io channel on the SDR management port, default 192.168.10.2, plus the UHD state tree), so there is no internet-facing API to publish; every /.well-known/, /openapi.json, /swagger.json and /llms.txt path returned a genuine 404 on both www.pervices.com and support.pervices.com.
@@ -158,21 +180,32 @@ network: true
 overview: 'Per Vices is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software Defined Radio, SDR, Radio Frequency, and Wireless.
 
 
-  Per Vices'' developer surface includes engineering blog, support, documentation, getting-started guide, pricing, changelog, CLI, and 13 more developer resources.'
+  Per Vices'' developer surface includes engineering blog, support, documentation, getting-started guide, pricing, changelog, CLI, and 15 more developer resources.'
 plans:
 - name: Per Vices Plans Pricing
   plan_count: 13
   slug: per-vices-plans-pricing
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: Per Vices Rate Limits
   slug: per-vices-rate-limits
 score:
   band: emerging
-  composite: 25.2
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.44
+      facet: regulatory
+      mean: 20.4
+      score: 4.1
+      weight: 0.15
+    base: 26.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.19
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -180,12 +213,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 44.2
     discoverability: 55.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -193,15 +226,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.2
+  previous_composite: 24.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 8.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

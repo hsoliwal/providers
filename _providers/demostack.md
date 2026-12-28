@@ -20,30 +20,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 49.4
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Demostack webhooks push real-time demo engagement events to any CRM, data warehouse, BI tool, or custom HTTP endpoint. Events are fired when prospects view, interact with, or complete a demo, enabling
@@ -195,6 +207,39 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/demostack-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/demostack/terms/demostack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/demostack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/demostack/privacy/demostack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/demostack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/demostack/compliance/demostack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/demostack-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/demostack/eligibility/demostack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/demostack-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/demostack/data-license/demostack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/demostack-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.demostack.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://demostack.com/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: Demostack is an enterprise-grade product simulation and demo automation platform that enables SaaS go-to-market teams to create, deliver, and analyze interactive product demos at scale. The platform provides a patented Cloner technology that converts live product workflows into fully independent demo environments, allowing sales engineers to personalize demo data and product experiences without touching production systems. Demostack exposes webhooks and native CRM integrations to push real-time demo engagement events into Salesforce, HubSpot, Slack, and custom endpoints, enabling revenue teams to measure how demos impact deals. The platform additionally ships a first-party remote MCP server so demo intelligence can be queried through AI assistants such as Claude, ChatGPT, and Gemini using natural language. Demostack publishes no public API reference or OpenAPI definition; its machine-readable surface is the OAuth-protected MCP endpoint and the in-product webhook configuration.
 finops:
@@ -226,12 +271,12 @@ overview: 'Demostack is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Demostack catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 JSON-LD context.
 
 
-  Demostack''s developer surface includes documentation, support, engineering blog, pricing, changelog, authentication, and 24 more developer resources.'
+  Demostack''s developer surface includes documentation, support, engineering blog, pricing, changelog, authentication, and 31 more developer resources.'
 plans:
 - name: Demostack Plans Pricing
   plan_count: 0
   slug: demostack-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 0
   name: Demostack Rate Limits
@@ -243,9 +288,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 49.0
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.15
+      facet: regulatory
+      mean: 15.1
+      score: 42.8
+      weight: 0.15
+    base: 49.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.76
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 48.0
     catalog_earned_first_party: 0.0
     catalog_gap: 67.0
@@ -253,13 +309,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 53.2
-    developer_ergonomics: 28.6
-    discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 49.0
+    developer_ergonomics: 34.2
+    discoverability: 85.0
+    operational_transparency: 42.9
+  previous_composite: 53.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -274,9 +330,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -214,6 +226,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/incognia/terms/incognia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/incognia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/incognia/eligibility/incognia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/incognia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/incognia/ai-preferences/incognia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/incognia-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/incognia/data-license/incognia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/incognia-data-license.yml
 created: '2026-07-17'
 description: Incognia is a location identity and device fingerprinting platform for fraud prevention, providing real-time risk assessments for user onboarding, login, and payment transactions. Its API returns low_risk / high_risk / unknown_risk verdicts by combining privacy-first device recognition, location behavior analysis, and tamper detection, and accepts feedback events (chargebacks, account takeover, identity fraud, accepted/declined outcomes) that continuously tune the risk model. Incognia is used across financial services, fintech, marketplaces, delivery, and gaming to stop account takeover, new-account fraud, and payment fraud while reducing friction for trusted users. Authentication is OAuth 2.0 client credentials, exchanged for short-lived bearer tokens; official SDKs ship for Node.js, Python, Ruby, Java, and Go.
 image: https://www.incognia.com/hubfs/incognia-logo.svg
@@ -222,13 +254,13 @@ modified: '2026-10-06'
 name: Incognia
 nav: Providers
 network: true
-overview: 'Incognia publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Feedback API, Onboarding API, and 1 more. Tagged areas include Company, Cybersecurity, Fraud Prevention, Device Fingerprinting, and Location Identity.
+overview: 'Incognia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Feedback API, Onboarding API, and 1 more. Tagged areas include Company, Cybersecurity, Fraud Prevention, Device Fingerprinting, and Location Identity.
 
 
   The Incognia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Incognia''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, authentication, and 23 more developer resources.'
+  Incognia''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, authentication, and 27 more developer resources.'
 random_paper: 0
 rules:
 - authorship: generated
@@ -250,23 +282,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.1
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.95
+      facet: regulatory
+      mean: 15.1
+      score: 34.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.91
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.2
+    developer_ergonomics: 22.7
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 27.8
+    operational_transparency: 23.8
+  previous_composite: 27.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -282,13 +331,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/incognia/incognia-2026-07-25T222233.png
 security:
 - kind: authentication
@@ -303,10 +352,13 @@ skill_count: 3
 skills:
 - name: Assess an onboarding signup for fraud
   slug: incognia-assess-onboarding-signup
+  url: https://artifacts.apis.io/incognia/skills/incognia-assess-onboarding-signup.md
 - name: Assess a login or payment transaction
   slug: incognia-assess-transaction
+  url: https://artifacts.apis.io/incognia/skills/incognia-assess-transaction.md
 - name: Report a feedback event to tune the model
   slug: incognia-report-feedback
+  url: https://artifacts.apis.io/incognia/skills/incognia-report-feedback.md
 slug: incognia
 tags:
 - Company

@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Sas Agentic Access
+  name: SAS Institute Agentic Access
   operation_count: 16
   slug: sas-agentic-access
   summary_line: 16 operations · 3 acting
@@ -139,7 +151,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sas/capabilities/sas-capability-edges.yml
-  title: ''
+  title: SAS Institute Business Capability Map
   type: CapabilityMap
   url: capabilities/sas-capability-edges.yml
 - group: agent
@@ -227,10 +239,10 @@ created: '2026-05-05'
 description: SAS Institute is a global leader in analytics, AI, and data management software. SAS Viya, its cloud-native platform, exposes a comprehensive catalog of REST APIs covering data management, machine learning, decisions, reports, identities, and platform administration. The Viya REST API surface enables embedding analytics, automating model lifecycles, and integrating governed AI into business workflows.
 examples:
 - key_count: 8
-  name: Sas Viya Rest Api Get Report Example
+  name: SAS Institute Viya Rest Api Get Report Example
   slug: sas-viya-rest-api-get-report-example
 - key_count: 4
-  name: Sas Viya Rest Api List Jobs Example
+  name: SAS Institute Viya Rest Api List Jobs Example
   slug: sas-viya-rest-api-list-jobs-example
 features:
 - description: REST access to in-memory CAS server for high-performance analytics on large datasets
@@ -252,7 +264,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Sas Finops
+  name: SAS Institute Finops
   primary_unit: ''
   service_category: ''
   slug: sas-finops
@@ -280,7 +292,7 @@ json_schemas:
   property_count: 8
   slug: sas-viya-rest-api-report
 json_structures:
-- name: Sas Viya Rest Api Job Structure
+- name: SAS Institute Viya Rest Api Job Structure
   property_count: 0
   slug: sas-viya-rest-api-job-structure
 jsonld:
@@ -297,7 +309,7 @@ modified: '2026-05-19'
 name: SAS Institute
 nav: Providers
 network: true
-overview: 'SAS Institute publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including CAS API, Decisions API, Files API, and 7 more. Tagged areas include Analytics, Data Management, Artificial Intelligence, Machine Learning, and Software.
+overview: 'SAS Institute publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including CAS API, Decisions API, Files API, and 7 more. Tagged areas include Analytics, Data Management, Artificial Intelligence, Machine Learning, and Software.
 
 
   The SAS Institute catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -305,13 +317,13 @@ overview: 'SAS Institute publishes 10 API contracts indexed on the [APIs.io](htt
 
   SAS Institute''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 15 more developer resources.'
 plans:
-- name: Sas Plans Pricing
+- name: SAS Institute Plans Pricing
   plan_count: 3
   slug: sas-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Sas Rate Limits
+  name: SAS Institute Rate Limits
   slug: sas-rate-limits
 rules:
 - authorship: generated
@@ -350,13 +362,30 @@ rules:
     warn: 7
   slug: sas-spectral-rules
 scopes:
-- name: Sas Scopes
+- name: SAS Institute Scopes
   scope_count: 1
   slug: sas-scopes
   summary_line: 1 scope · password
 score:
   band: thin
-  composite: 35.8
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 15.1
+      score: 23.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.46
   coverage:
     artifact_dirs: 31
     catalog_earned: 66.0
@@ -366,13 +395,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 31.8
-    contract_quality: 52.2
-    developer_ergonomics: 40.5
+    contract_quality: 56.8
+    developer_ergonomics: 39.5
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 35.8
+    operational_transparency: 9.5
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -388,9 +417,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -398,17 +427,18 @@ score:
 screenshot: https://apis.io/screenshots/sas/sas-2026-06-20T193436.png
 security:
 - kind: authentication
-  name: Sas Authentication
+  name: SAS Institute Authentication
   slug: sas-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Sas Domain Security
+  name: SAS Institute Domain Security
   slug: sas-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: sas-create-and-retrieve-job
   slug: sas-create-and-retrieve-job
+  url: https://artifacts.apis.io/sas/skills/sas-create-and-retrieve-job.md
 slug: sas
 tags:
 - Analytics

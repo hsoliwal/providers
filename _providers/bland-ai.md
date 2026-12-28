@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -15,37 +15,50 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
-  name: Bland Ai Agentic Access
+  name: Bland AI Agentic Access
   operation_count: 4
   slug: bland-ai-agentic-access
   summary_line: 4 operations · 2 acting · 1 human-in-the-loop
@@ -70,7 +83,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/bland-ai/capabilities/bland-ai-capability-edges.yml
-  title: ''
+  title: Bland AI Business Capability Map
   type: CapabilityMap
   url: capabilities/bland-ai-capability-edges.yml
 - group: agent
@@ -133,7 +146,7 @@ description: Bland AI is an enterprise-grade conversational voice AI platform fo
 finops:
 - has_sources: true
   method: generated
-  name: Bland Ai Finops
+  name: Bland AI Finops
   primary_unit: ''
   service_category: AI
   slug: bland-ai-finops
@@ -148,7 +161,7 @@ modified: '2026-05-08'
 name: Bland AI
 nav: Providers
 network: true
-overview: 'Bland AI publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calls API, and 1 more. Tagged areas include Artificial Intelligence, Voice, Agents, Phone, and Real-Time.
+overview: 'Bland AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Calls API, and 1 more. Tagged areas include Artificial Intelligence, Voice, Agents, Phone, and Real-Time.
 
 
   The Bland AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -156,13 +169,13 @@ overview: 'Bland AI publishes 2 API contracts indexed on the [APIs.io](https://a
 
   Bland AI''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Bland Ai Plans Pricing
+- name: Bland AI Plans Pricing
   plan_count: 5
   slug: bland-ai-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 9
-  name: Bland Ai Rate Limits
+  name: Bland AI Rate Limits
   slug: bland-ai-rate-limits
 rules:
 - authorship: generated
@@ -179,7 +192,24 @@ rules:
   slug: bland-ai-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.04
+      facet: regulatory
+      mean: 17.9
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.42
   coverage:
     artifact_dirs: 19
     catalog_earned: 47.5
@@ -189,17 +219,17 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 44.1
-    developer_ergonomics: 23.8
+    contract_quality: 54.0
+    developer_ergonomics: 23.3
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 33.0
+    operational_transparency: 21.4
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
@@ -209,9 +239,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -219,15 +249,15 @@ score:
 screenshot: https://apis.io/screenshots/bland-ai/bland-ai-2026-06-20T173346.png
 security:
 - kind: authentication
-  name: Bland Ai Authentication
+  name: Bland AI Authentication
   slug: bland-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bland Ai Domain Security
+  name: Bland AI Domain Security
   slug: bland-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bland Ai Vulnerability Disclosure
+  name: Bland AI Vulnerability Disclosure
   slug: bland-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bland-ai

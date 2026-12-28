@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -106,17 +118,28 @@ overview: 'Percipient.ai is profiled on the [APIs.io](https://apis.io/) network.
 
   Percipient.ai''s developer surface includes engineering blog and 6 more developer resources.'
 plans:
-- name: Percipient Ai Plans Pricing
+- name: Percipient.ai Plans Pricing
   plan_count: 0
   slug: percipient-ai-plans-pricing
 random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Percipient Ai Rate Limits
+  name: Percipient.ai Rate Limits
   slug: percipient-ai-rate-limits
 score:
   band: minimal
-  composite: 4.1
+  composite: 3.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 13.3
+      score: 4.1
+      weight: 0.15
+    base: 5.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.9
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -129,18 +152,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 4.1
+  previous_composite: 3.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +173,7 @@ score:
 screenshot: https://apis.io/screenshots/percipient-ai/percipient-ai-2026-09-02T151034.png
 security:
 - kind: domain-security
-  name: Percipient Ai Domain Security
+  name: Percipient.ai Domain Security
   slug: percipient-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: percipient-ai

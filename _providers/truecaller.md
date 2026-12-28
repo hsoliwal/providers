@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: The backend half of the Truecaller OAuth SDK flow. After the mobile SDK returns an authorization code, partners exchange it at POST /v1/token (authorization_code grant with PKCE code_verifier; refresh
@@ -65,7 +77,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/truecaller-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Truecaller Responsible Disclosure & Bug Bounty
   type: Security
   url: https://www.truecaller.com/responsible-disclosure
 - group: auth
@@ -75,132 +87,157 @@ common:
   url: security/truecaller-domain-security.yml
 - group: build
   href: https://artifacts.apis.io/truecaller/packages/truecaller-packages.yml
-  title: ''
+  title: Truecaller Packages and SDKs
   type: Packages
   url: packages/truecaller-packages.yml
 - group: build
   href: https://artifacts.apis.io/truecaller/packages/truecaller-packages.yml
-  title: ''
+  title: Truecaller SDKs (Android, iOS, Flutter)
   type: SDKs
   url: packages/truecaller-packages.yml
 - group: agent
   href: https://artifacts.apis.io/truecaller/well-known/truecaller-well-known.yml
-  title: ''
+  title: Truecaller Well-Known Index
   type: WellKnown
   url: well-known/truecaller-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/truecaller/well-known/truecaller-security.txt
-  title: ''
+  title: Truecaller security.txt
   type: SecurityTxt
   url: well-known/truecaller-security.txt
 - group: other
   href: https://artifacts.apis.io/truecaller/well-known/truecaller-openid-configuration.json
-  title: ''
+  title: Truecaller OAuth OpenID Configuration
   type: OpenIDConnect
   url: well-known/truecaller-openid-configuration.json
 - group: agent
   href: https://artifacts.apis.io/truecaller/llms/truecaller-llms.txt
-  title: ''
+  title: Truecaller llms.txt (Truecaller SDK docs)
   type: LLMsTxt
   url: llms/truecaller-llms.txt
 - group: agent
   href: https://artifacts.apis.io/truecaller/llms/truecaller-business-llms.txt
-  title: ''
+  title: Truecaller for Business llms.txt
   type: LLMsTxt
   url: llms/truecaller-business-llms.txt
 - group: auth
   href: https://artifacts.apis.io/truecaller/authentication/truecaller-authentication.yml
-  title: ''
+  title: Truecaller Authentication Profile
   type: Authentication
   url: authentication/truecaller-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/truecaller/scopes/truecaller-scopes.yml
-  title: ''
+  title: Truecaller OAuth Scopes
   type: OAuthScopes
   url: scopes/truecaller-scopes.yml
 - group: design
   href: https://artifacts.apis.io/truecaller/conventions/truecaller-conventions.yml
-  title: ''
+  title: Truecaller API Conventions
   type: Conventions
   url: conventions/truecaller-conventions.yml
 - group: design
   href: https://artifacts.apis.io/truecaller/errors/truecaller-error-codes.yml
-  title: ''
+  title: Truecaller Error Catalog
   type: ErrorCatalog
   url: errors/truecaller-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/truecaller/lifecycle/truecaller-lifecycle.yml
-  title: ''
+  title: Truecaller Lifecycle
   type: Lifecycle
   url: lifecycle/truecaller-lifecycle.yml
 - group: operate
-  title: ''
+  title: Truecaller Deprecated APIs
   type: Deprecation
   url: https://docs.truecaller.com/truecaller-for-business/verified-business-api-documentation/deprecated-apis
 - group: design
   href: https://artifacts.apis.io/truecaller/conformance/truecaller-conformance.yml
-  title: ''
+  title: Truecaller Conformance
   type: Conformance
   url: conformance/truecaller-conformance.yml
 - group: operate
   href: https://artifacts.apis.io/truecaller/changelog/truecaller-changelog.yml
-  title: ''
+  title: Truecaller SDK Change Log
   type: ChangeLog
   url: changelog/truecaller-changelog.yml
 - group: design
   href: https://artifacts.apis.io/truecaller/components/truecaller-components.yml
-  title: ''
+  title: Truecaller Embedded Components
   type: Components
   url: components/truecaller-components.yml
 - group: design
   href: https://artifacts.apis.io/truecaller/asyncapi/truecaller-webhooks.yml
-  title: ''
+  title: Truecaller Webhooks
   type: Webhooks
   url: asyncapi/truecaller-webhooks.yml
 - group: company
-  title: ''
+  title: Truecaller
   type: Website
   url: https://www.truecaller.com
 - group: start
-  title: ''
+  title: Truecaller for Developers
   type: DeveloperPortal
   url: https://developer.truecaller.com
 - group: docs
-  title: ''
+  title: Truecaller SDK Documentation
   type: Documentation
   url: https://docs.truecaller.com/truecaller-sdk
 - group: docs
-  title: ''
+  title: Truecaller for Business API Reference
   type: APIReference
   url: https://docs.truecaller.com/truecaller-for-business/verified-business-api-documentation/getting-started
 - group: start
-  title: ''
+  title: Truecaller SDK Getting Started
   type: GettingStarted
   url: https://docs.truecaller.com/truecaller-sdk/getting-started
 - group: operate
-  title: ''
+  title: Truecaller Developer Support
   type: Support
   url: https://developer.truecaller.com/support
 - group: company
-  title: ''
+  title: Truecaller Developer Blog
   type: Blog
   url: https://developer.truecaller.com/blog
 - group: build
-  title: ''
+  title: Truecaller on GitHub
   type: GitHubOrganization
   url: https://github.com/truecaller
 - group: start
-  title: ''
+  title: Truecaller Developer Portal Sign Up
   type: SignUp
   url: https://sdk-console-noneu.truecaller.com/sign-up
 - group: commercial
-  title: ''
+  title: Truecaller Terms of Service
   type: TermsOfService
   url: https://www.truecaller.com/terms-of-service
 - group: commercial
-  title: ''
+  title: Truecaller Privacy Policy
   type: PrivacyPolicy
   url: https://www.truecaller.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/truecaller/terms/truecaller-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/truecaller-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/truecaller/privacy/truecaller-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/truecaller-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/truecaller/eligibility/truecaller-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/truecaller-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/truecaller/ai-preferences/truecaller-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/truecaller-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/truecaller/data-license/truecaller-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/truecaller-data-license.yml
 created: '2026-07-17'
 description: 'Truecaller is the Stockholm-based caller identification and spam-blocking platform (atomico and balderton-capital portfolio) used by hundreds of millions of people to know who is calling. For developers it publishes the Truecaller SDK for Android, iOS, mobile web, Flutter, React Native and Shopify - one-tap phone-number verification built on OAuth 2.0 with PKCE (authorization code + refresh token, OIDC-style userinfo) plus a drop-call / IM-OTP flow for non-Truecaller users. Truecaller for Business adds REST APIs on enterprise-portal-noneu.truecaller.com for verified business caller ID: call personalisation (dynamic caller ID), number management, verified campaigns, and Call Me Back / User Feedback webhooks.'
 image: https://www.truecaller.com/open-graph.jpg
@@ -215,8 +252,8 @@ overview: 'Truecaller is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The Truecaller catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Truecaller''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
-random_paper: 19
+  Truecaller''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 29 more developer resources.'
+random_paper: 35
 scopes:
 - name: Truecaller Scopes
   scope_count: 6
@@ -224,9 +261,20 @@ scopes:
   summary_line: 6 scopes · authorizationCode/refreshToken
 score:
   band: developing
-  composite: 49.4
+  composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 46.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.22
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -234,12 +282,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 78.6
-    operational_transparency: 47.4
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -248,7 +296,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 49.4
+  previous_composite: 50.2
   provenance:
     conformance: first-party
   regulatory:
@@ -257,8 +305,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

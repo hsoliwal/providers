@@ -23,30 +23,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Media2Url Agentic Access
+  name: Media2URL Direct Media Delivery API Agentic Access
   operation_count: 1
   slug: media2url-agentic-access
   summary_line: 1 operation
@@ -207,13 +219,33 @@ common:
   title: ''
   type: Documentation
   url: https://gitlab.com/sahukumarsonu/media2url-uploader-sdk
+- group: commercial
+  href: https://artifacts.apis.io/media2url/terms/media2url-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/media2url-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/media2url/privacy/media2url-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/media2url-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/media2url/eligibility/media2url-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/media2url-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/media2url/data-license/media2url-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/media2url-data-license.yml
 created: '2026-10-06'
 description: Media2URL provides a direct media delivery platform that lets users upload images, videos, PDFs, audio, and other files and instantly obtain shareable direct URLs. The service includes tools for bulk uploads, custom domains, media library management, team workspaces, and integrations with platforms like Google Workspace, Zapier, Make, n8n, and Notion. It offers an API (base URL https://api.media2url.com/v1) secured with Bearer token authentication, supporting operations for usage stats, presigned upload URLs, finalizing uploads, and asset management.
 finops:
 - has_sources: true
   method: derived
-  name: Media2Url Finops
-  primary_unit: seat
+  name: Media2URL Direct Media Delivery API Finops
+  primary_unit: subscription
   service_category: ''
   slug: media2url-finops
   template: false
@@ -229,18 +261,18 @@ overview: 'Media2URL Direct Media Delivery API is listed with 1 API on the [APIs
   The Media2URL Direct Media Delivery API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Media2URL Direct Media Delivery API''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
+  Media2URL Direct Media Delivery API''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 29 more developer resources.'
 plans:
-- name: Media2Url Plans Pricing
+- name: Media2URL Direct Media Delivery API Plans Pricing
   plan_count: 4
   slug: media2url-plans-pricing
-- name: Media2Url Price Estimates
+- name: Media2URL Direct Media Delivery API Price Estimates
   plan_count: 0
   slug: media2url-price-estimates
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 32
-  name: Media2Url Rate Limits
+  name: Media2URL Direct Media Delivery API Rate Limits
   slug: media2url-rate-limits
 rules:
 - authorship: generated
@@ -256,23 +288,34 @@ rules:
     warn: 1
   slug: media2url-rules
 score:
-  band: developing
-  composite: 45.8
+  band: strong
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 53.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.04
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 63.5
     catalog_earned_first_party: 24.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 39.3
-    discoverability: 58.0
-    operational_transparency: 47.4
+    developer_ergonomics: 60.5
+    discoverability: 69.6
+    operational_transparency: 50.0
   previous_composite: 56.0
   provenance:
     agentic_access: derived
@@ -283,10 +326,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -294,15 +337,15 @@ score:
 screenshot: https://apis.io/screenshots/media2url/media2url-2026-11-03T135420.png
 security:
 - kind: authentication
-  name: Media2Url Authentication
+  name: Media2URL Direct Media Delivery API Authentication
   slug: media2url-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Media2Url Domain Security
+  name: Media2URL Direct Media Delivery API Domain Security
   slug: media2url-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Media2Url Vulnerability Disclosure
+  name: Media2URL Direct Media Delivery API Vulnerability Disclosure
   slug: media2url-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: media2url

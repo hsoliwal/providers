@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -130,7 +142,7 @@ common:
   url: https://www.53.com/blog/
 - group: other
   href: https://artifacts.apis.io/fifth-third-bancorp/capabilities/fifth-third-bancorp-capability-edges.yml
-  title: ''
+  title: Fifth Third Bancorp Business Capability Map
   type: CapabilityMap
   url: capabilities/fifth-third-bancorp-capability-edges.yml
 - group: agent
@@ -288,6 +300,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://developers.newline53.com/docs/terms-conditions
+- group: commercial
+  href: https://artifacts.apis.io/fifth-third-bancorp/terms/fifth-third-bancorp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fifth-third-bancorp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fifth-third-bancorp/eligibility/fifth-third-bancorp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fifth-third-bancorp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/fifth-third-bancorp/data-license/fifth-third-bancorp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fifth-third-bancorp-data-license.yml
 created: '2026-03-21'
 description: 'Fifth Third Bancorp is a diversified super-regional financial services company providing commercial banking, branch banking, consumer lending, and wealth and asset management services across multiple U.S. states. Its embedded-finance arm, Newline by Fifth Third (built on the 2023 Rize Money acquisition), operates a documented, API-first Banking-as-a-Service platform: the Newline Platform API exposes payments (ACH, wire, Real-Time Payments/RTP, book transfers), FDIC-insured deposit and custodial accounts, synthetic accounts, virtual reference numbers, card issuing, customer/KYC onboarding, transactions, returns, and webhook/message-queue notifications so fintechs and enterprises can embed financial products directly with Fifth Third Bank.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fifth-third-bancorp.png
@@ -300,13 +327,13 @@ modified: '2026-10-06'
 name: Fifth Third Bancorp
 nav: Providers
 network: true
-overview: 'Fifth Third Bancorp publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Combined Transfers API, Custodial Accounts API, and 10 more. Tagged areas include Banking, United States, Embedded Finance, Banking as a Service, and Payments.
+overview: 'Fifth Third Bancorp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Auth API, Combined Transfers API, Custodial Accounts API, and 10 more. Tagged areas include Banking, United States, Embedded Finance, Banking as a Service, and Payments.
 
 
   The Fifth Third Bancorp catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fifth Third Bancorp''s developer surface includes engineering blog, authentication, documentation, changelog, sandbox, getting-started guide, and 30 more developer resources.'
+  Fifth Third Bancorp''s developer surface includes engineering blog, authentication, documentation, changelog, sandbox, getting-started guide, and 33 more developer resources.'
 press:
 - date: ''
   title: Fifth Third Bancorp Investor Meetings
@@ -323,7 +350,7 @@ press:
 - date: ''
   title: Fifth Third Bank Welcomes Back Art Weston
   url: https://ir.53.com/news/news-details/2022/Fifth-Third-Bank-Welcomes-Back-Art-Weston/default.aspx
-random_paper: 3
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -339,22 +366,39 @@ rules:
   slug: fifth-third-bancorp-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.72
+      facet: regulatory
+      mean: 19.5
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.29
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 63.7
-    developer_ergonomics: 78.6
+    contract_quality: 64.1
+    developer_ergonomics: 76.7
     discoverability: 75.0
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -362,7 +406,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 42.6
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -378,10 +422,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 14.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -394,7 +438,7 @@ security:
 - kind: domain-security
   name: Fifth Third Bancorp Domain Security
   slug: fifth-third-bancorp-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: fifth-third-bancorp
 tags:
 - Banking

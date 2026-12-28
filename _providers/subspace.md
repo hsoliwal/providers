@@ -17,30 +17,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -202,7 +214,7 @@ modified: '2026-07-21'
 name: Subspace
 nav: Providers
 network: true
-overview: 'Subspace publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: AcceleratorService API, SipTeleportService API, and WebRtcCdnService API. Tagged areas include Company, Networking, Real-Time, WebRTC, and VoIP.
+overview: 'Subspace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: AcceleratorService API, SipTeleportService API, and WebRtcCdnService API. Tagged areas include Company, Networking, Real-Time, WebRTC, and VoIP.
 
 
   The Subspace catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -232,7 +244,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -263,9 +275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -288,8 +300,10 @@ skill_count: 2
 skills:
 - name: Provision a PacketAccelerator
   slug: subspace-provision-packet-accelerator
+  url: https://artifacts.apis.io/subspace/skills/subspace-provision-packet-accelerator.md
 - name: Provision a SIPTeleport
   slug: subspace-provision-sipteleport
+  url: https://artifacts.apis.io/subspace/skills/subspace-provision-sipteleport.md
 slug: subspace
 tags:
 - Company

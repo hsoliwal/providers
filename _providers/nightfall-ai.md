@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Nightfall Ai Agentic Access
+  name: Nightfall AI Agentic Access
   operation_count: 1
   slug: nightfall-ai-agentic-access
   summary_line: 1 operation · 1 acting
@@ -121,87 +133,120 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/nightfall-ai
 - group: start
-  title: ''
+  title: Quickstart
   type: GettingStarted
   url: https://help.nightfall.ai/firewall-for-ai/introduction/quickstart
+- group: other
+  title: Use Cases
+  type: UseCases
+  url: https://help.nightfall.ai/firewall-for-ai/introduction/use-cases
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://help.nightfall.ai/firewall-for-ai/introduction/pricing
 - group: design
-  title: ''
+  title: Errors
   type: ErrorCodes
   url: https://help.nightfall.ai/firewall-for-ai/key-concepts/errors
 - group: operate
-  title: ''
+  title: FAQs
   type: FAQ
   url: https://help.nightfall.ai/firewall-for-ai/faqs
 - group: commercial
-  title: ''
+  title: Terms
   type: TermsOfService
   url: https://www.nightfall.ai/terms
 - group: commercial
-  title: ''
+  title: Privacy
   type: PrivacyPolicy
   url: https://www.nightfall.ai/privacy
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.nightfall.ai/blog
 - group: docs
-  title: ''
+  title: Guides
   type: Guide
   url: https://www.nightfall.ai/guides
 - group: company
-  title: ''
+  title: Partners
   type: Partners
   url: https://www.nightfall.ai/partners
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://auth.nightfall.ai/login
 - group: start
-  title: ''
+  title: Quickstart | Firewall for AI
   type: GettingStarted
   url: https://help.nightfall.ai/firewall-for-ai/introduction/quickstart
+- group: other
+  title: Use Cases | Firewall for AI
+  type: UseCases
+  url: https://help.nightfall.ai/firewall-for-ai/introduction/use-cases
 - group: commercial
-  title: ''
+  title: Pricing | Firewall for AI
   type: Pricing
   url: https://help.nightfall.ai/firewall-for-ai/introduction/pricing
 - group: design
-  title: ''
+  title: Errors | Firewall for AI
   type: ErrorCodes
   url: https://help.nightfall.ai/firewall-for-ai/key-concepts/errors
 - group: operate
-  title: ''
+  title: FAQs | Firewall for AI
   type: FAQ
   url: https://help.nightfall.ai/firewall-for-ai/faqs
 - group: commercial
-  title: ''
+  title: Terms | Nightfall AI
   type: TermsOfService
   url: https://www.nightfall.ai/terms
 - group: commercial
-  title: ''
+  title: Privacy | Nightfall AI
   type: PrivacyPolicy
   url: https://www.nightfall.ai/privacy
 - group: company
-  title: ''
+  title: Nightfall Blog and Resources | Nightfall AI
   type: Blog
   url: https://www.nightfall.ai/blog
 - group: docs
-  title: ''
+  title: Data Leak Prevention (DLP) Guides | Nightfall AI
   type: Guide
   url: https://www.nightfall.ai/guides
 - group: company
-  title: ''
+  title: Partner with the Leader in Cloud DLP | Nightfall AI
   type: Partners
   url: https://www.nightfall.ai/partners
+- group: commercial
+  href: https://artifacts.apis.io/nightfall-ai/terms/nightfall-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nightfall-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nightfall-ai/privacy/nightfall-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nightfall-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nightfall-ai/compliance/nightfall-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nightfall-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nightfall-ai/eligibility/nightfall-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nightfall-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nightfall-ai/data-license/nightfall-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nightfall-ai-data-license.yml
 created: '2024-07-02T00:00:00.000Z'
 description: Nightfall AI is a data security platform that specializes in identifying and protecting sensitive information within an organization. By utilizing machine learning technology, Nightfall AI can automatically scan files, emails, and messages to detect and classify sensitive data such as credit card numbers, social security numbers, and personal addresses.
 finops:
 - has_sources: false
   method: generated
-  name: Nightfall Ai Finops
+  name: Nightfall AI Finops
   primary_unit: request
   service_category: API
   slug: nightfall-ai-finops
@@ -218,15 +263,15 @@ overview: 'Nightfall AI publishes 1 API contract indexed on the [APIs.io](https:
   The Nightfall AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nightfall AI''s developer surface includes authentication, getting-started guide, pricing, FAQ, engineering blog, and 25 more developer resources.'
+  Nightfall AI''s developer surface includes authentication, getting-started guide, pricing, FAQ, engineering blog, and 32 more developer resources.'
 plans:
-- name: Nightfall Ai Plans Pricing
+- name: Nightfall AI Plans Pricing
   plan_count: 3
   slug: nightfall-ai-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Nightfall Ai Rate Limits
+  name: Nightfall AI Rate Limits
   slug: nightfall-ai-rate-limits
 rules:
 - authorship: generated
@@ -243,9 +288,26 @@ rules:
   slug: nightfall-ai-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.91
+      facet: regulatory
+      mean: 15.1
+      score: 27.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.97
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 24
     catalog_earned: 37.5
     catalog_earned_first_party: 0.0
     catalog_gap: 77.5
@@ -253,13 +315,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 13.6
-    contract_quality: 47.1
-    developer_ergonomics: 26.2
-    discoverability: 48.2
-    operational_transparency: 21.1
-  previous_composite: 39.6
+    contract_quality: 54.0
+    developer_ergonomics: 25.6
+    discoverability: 55.4
+    operational_transparency: 21.4
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     contracts:
@@ -272,9 +334,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -282,19 +344,19 @@ score:
 screenshot: https://apis.io/screenshots/nightfall-ai/nightfall-ai-2026-06-20T190326.png
 security:
 - kind: authentication
-  name: Nightfall Ai Authentication
+  name: Nightfall AI Authentication
   slug: nightfall-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Nightfall Ai Domain Security
+  name: Nightfall AI Domain Security
   slug: nightfall-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Nightfall Ai Vulnerability Disclosure
+  name: Nightfall AI Vulnerability Disclosure
   slug: nightfall-ai-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Nightfall Ai Trust Center
+  name: Nightfall AI Trust Center
   slug: nightfall-ai-trust-center
   summary_line: SOC 2, HIPAA
 slug: nightfall-ai

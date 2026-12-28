@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -225,6 +237,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/corridor-pr-review-lookup.md
+- group: commercial
+  href: https://artifacts.apis.io/corridor/terms/corridor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/corridor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/corridor/privacy/corridor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/corridor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/corridor/compliance/corridor-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/corridor-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/corridor/eligibility/corridor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/corridor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/corridor/ai-preferences/corridor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/corridor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/corridor/data-license/corridor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/corridor-data-license.yml
 created: '2026-07-17'
 description: 'Corridor is a security company building the security layer for AI coding. Founded by Jack Cable (former CISA) and backed by Felicis, Corridor secures AI-generated code at the source: it plugs into AI coding assistants and IDEs (Claude Code, Cursor, VS Code, Codex, Devin, Factory) to deliver real-time security guardrails as code is generated, automated security PR reviews on GitHub and GitLab, pre-commit scanning, findings management, and MCP compliance enforcement. Corridor exposes a REST API and an official hosted Model Context Protocol (MCP) server so agents and CI/CD pipelines can query findings, manage guardrails, look up PR reviews, and read dashboard data.'
 image: https://www.corridor.dev/icon.svg
@@ -237,14 +279,14 @@ modified: '2026-07-18'
 name: Corridor
 nav: Providers
 network: true
-overview: 'Corridor publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dashboard API, Findings API, Guardrails API, and 3 more. Tagged areas include Company, Security, Application Security, AI Coding, and Code Security.
+overview: 'Corridor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Dashboard API, Findings API, Guardrails API, and 3 more. Tagged areas include Company, Security, Application Security, AI Coding, and Code Security.
 
 
   The Corridor catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Corridor''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 22 more developer resources.'
-random_paper: 4
+  Corridor''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 28 more developer resources.'
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -259,10 +301,27 @@ rules:
     warn: 3
   slug: corridor-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.42
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -270,13 +329,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 13.4
-    developer_ergonomics: 66.1
+    contract_quality: 15.2
+    developer_ergonomics: 66.9
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 37.6
+    operational_transparency: 21.4
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -321,10 +380,13 @@ skill_count: 3
 skills:
 - name: Manage Corridor project guardrails
   slug: corridor-manage-guardrails
+  url: https://artifacts.apis.io/corridor/skills/corridor-manage-guardrails.md
 - name: Look up Corridor PR security reviews
   slug: corridor-pr-review-lookup
+  url: https://artifacts.apis.io/corridor/skills/corridor-pr-review-lookup.md
 - name: Triage Corridor security findings
   slug: corridor-triage-findings
+  url: https://artifacts.apis.io/corridor/skills/corridor-triage-findings.md
 slug: corridor
 tags:
 - Company

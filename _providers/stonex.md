@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Stonex Agentic Access
+  name: StoneX Agentic Access
   operation_count: 15
   slug: stonex-agentic-access
   summary_line: 15 operations · 4 acting
@@ -128,7 +140,7 @@ common:
   url: finops/stonex-finops.yml
 - group: other
   href: https://artifacts.apis.io/stonex/capabilities/stonex-capability-edges.yml
-  title: ''
+  title: StoneX Business Capability Map
   type: CapabilityMap
   url: capabilities/stonex-capability-edges.yml
 - group: agent
@@ -179,12 +191,12 @@ created: '2026-05-02'
 description: StoneX Group is a global financial services organization that provides execution, risk management, market intelligence, and post-trade services across asset classes and markets to institutional, commercial, and retail clients. StoneX offers REST APIs for payments, clearing, and futures trading with OAuth 2.0 authentication.
 examples:
 - key_count: 2
-  name: Stonex Create Payment Example
+  name: StoneX Create Payment Example
   slug: stonex-create-payment-example
 finops:
 - has_sources: true
   method: generated
-  name: Stonex Finops
+  name: StoneX Finops
   primary_unit: ''
   service_category: Financial Services
   slug: stonex-finops
@@ -198,7 +210,7 @@ json_schemas:
   property_count: 11
   slug: stonex-payment
 json_structures:
-- name: Stonex Payment Structure
+- name: StoneX Payment Structure
   property_count: 0
   slug: stonex-payment-structure
 jsonld:
@@ -211,7 +223,7 @@ modified: '2026-05-19'
 name: StoneX
 nav: Providers
 network: true
-overview: 'StoneX publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authentication API, Documents API, and 5 more. Tagged areas include Finance, Financial Services, Payments, Clearing, and Futures.
+overview: 'StoneX publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Authentication API, Documents API, and 5 more. Tagged areas include Finance, Financial Services, Payments, Clearing, and Futures.
 
 
   The StoneX catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -219,13 +231,13 @@ overview: 'StoneX publishes 8 API contracts indexed on the [APIs.io](https://api
 
   StoneX''s developer surface includes authentication, documentation, and 12 more developer resources.'
 plans:
-- name: Stonex Plans Pricing
+- name: StoneX Plans Pricing
   plan_count: 1
   slug: stonex-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 1
-  name: Stonex Rate Limits
+  name: StoneX Rate Limits
   slug: stonex-rate-limits
 rules:
 - authorship: generated
@@ -253,7 +265,24 @@ rules:
   slug: stonex-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 19.5
+      score: 21.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.63
   coverage:
     artifact_dirs: 20
     catalog_earned: 48.5
@@ -263,13 +292,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 55.5
-    developer_ergonomics: 33.3
+    contract_quality: 60.5
+    developer_ergonomics: 32.6
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 31.5
+    operational_transparency: 19.0
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     contracts:
@@ -282,9 +311,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -292,15 +321,15 @@ score:
 screenshot: https://apis.io/screenshots/stonex/stonex-2026-06-20T194558.png
 security:
 - kind: authentication
-  name: Stonex Authentication
+  name: StoneX Authentication
   slug: stonex-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Stonex Domain Security
+  name: StoneX Domain Security
   slug: stonex-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Stonex Vulnerability Disclosure
+  name: StoneX Vulnerability Disclosure
   slug: stonex-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: stonex

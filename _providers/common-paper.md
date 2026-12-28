@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.1
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'REST API for managing Common Paper agreements and templates — list, create, send, void, reassign, download, and share agreements; manage templates, attachments, users, organizations, invitations, and '
@@ -174,6 +186,39 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://commonpaper.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/common-paper/terms/common-paper-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/common-paper-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/common-paper/privacy/common-paper-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/common-paper-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/common-paper/compliance/common-paper-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/common-paper-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/common-paper/eligibility/common-paper-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/common-paper-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/common-paper/data-license/common-paper-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/common-paper-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/commonpaper/claude-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/commonpaper/ai-plugin
 created: '2026-07-17'
 description: Common Paper is a contract management platform that helps revenue, legal, and operations teams build, negotiate, sign, and manage commercial agreements in minutes using a library of committee-drafted standard agreements (Cloud Service Agreement, Mutual NDA, DPA, BAA, Professional Services, Partnership, Software License, Pilot, Design Partner, and Letter of Intent) paired with AI-assisted contract review. The company exposes a public REST API at api.commonpaper.com/v1 with Bearer-token authentication, JSON:API read responses, Ransack filtering, offset pagination, a documented webhook catalog, an agentic account-provisioning flow, and an official hosted MCP server plus a published Claude agent skill, so agents and integrations can list, create, send, void, reassign, and download agreements and templates programmatically.
 finops:
@@ -196,7 +241,7 @@ overview: 'Common Paper is listed with 1 API on the [APIs.io](https://apis.io/) 
   The Common Paper catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Common Paper''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 20 more developer resources.'
+  Common Paper''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: Common Paper Plans Pricing
   plan_count: 4
@@ -204,12 +249,23 @@ plans:
 - name: Common Paper Price Estimates
   plan_count: 0
   slug: common-paper-price-estimates
-random_paper: 6
+random_paper: 30
 score:
   band: developing
-  composite: 52.9
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 52.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.65
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -217,13 +273,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 52.9
+    operational_transparency: 23.8
+  previous_composite: 52.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -233,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -255,6 +311,7 @@ skill_count: 1
 skills:
 - name: commonpaper
   slug: commonpaper-skill
+  url: https://artifacts.apis.io/common-paper/skills/commonpaper-skill.md
 slug: common-paper
 tags:
 - Company

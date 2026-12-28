@@ -20,30 +20,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.v2.dealmachine.com
@@ -51,7 +63,7 @@ apis:
   description: 'DealMachine API as documented publicly: 21 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
   name: DealMachine API
   slug: dealmachine-com-api
-artifact_total: 14
+artifact_total: 15
 asyncapis:
 - description: ''
   name: Dealmachine Com Webhooks
@@ -187,8 +199,24 @@ common:
   title: ''
   type: Website
   url: https://dealmachine.com/
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://api.docs.dealmachine.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://api.docs.dealmachine.com/.well-known/skills/index.json
 created: '2026-11-05'
 description: DealMachine provides property and owner data tools for real‑estate investors, enabling them to search properties, skip‑trace owners, and build lead lists. The platform combines public records with proprietary analytics to streamline acquisition workflows and support investment decisions.
+finops:
+- has_sources: true
+  method: derived
+  name: DealMachine Finops
+  primary_unit: ''
+  service_category: ''
+  slug: dealmachine-com-finops
+  template: true
 image: https://www.dealmachine.com/brand/store-listing/mobile-2026/google-play/feature-graphic.png
 json_schemas:
 - name: GetV1AccountResponse
@@ -225,15 +253,15 @@ overview: 'DealMachine is listed with 1 API on the [APIs.io](https://apis.io/) n
   The DealMachine catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DealMachine''s developer surface includes CLI, changelog, authentication, support, signup flow, pricing, engineering blog, and 21 more developer resources.'
+  DealMachine''s developer surface includes CLI, changelog, authentication, support, signup flow, pricing, engineering blog, and 23 more developer resources.'
 plans:
-- name: Dealmachine Com Plans Pricing
+- name: DealMachine Plans Pricing
   plan_count: 1
   slug: dealmachine-com-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Dealmachine Com Rate Limits
+  name: DealMachine Rate Limits
   slug: dealmachine-com-rate-limits
 rules:
 - authorship: generated
@@ -250,21 +278,34 @@ rules:
   slug: dealmachine-com-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    base: 49.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 34.0
-    developer_ergonomics: 47.6
-    discoverability: 73.2
-    operational_transparency: 71.1
+    contract_quality: 34.2
+    developer_ergonomics: 55.1
+    discoverability: 83.9
+    operational_transparency: 64.3
+  previous_composite: 51.1
   provenance:
     conformance: derived
     contracts:
@@ -278,22 +319,23 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dealmachine Com Authentication
+  name: DealMachine Authentication
   slug: dealmachine-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Dealmachine Com Domain Security
+  name: DealMachine Domain Security
   slug: dealmachine-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: dealmachine-com
 tags:
 - Real Estate

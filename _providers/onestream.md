@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'RESTful JSON web service exposing OneStream Data Automation functions: Authentication, Data Management (ExecuteSequence, ExecuteStep), and Data Provider (ADO datasets from adapters, Cube Views, SQL, a'
@@ -151,6 +163,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/onestream-llms.txt
+- group: other
+  href: https://artifacts.apis.io/onestream/privacy/onestream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onestream-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onestream/compliance/onestream-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onestream-compliance.yml
 created: '2026-07-17'
 description: OneStream is an enterprise finance platform that unifies financial and operational data into a single source of truth, spanning financial close and consolidation, planning, budgeting, forecasting and financial planning & analysis (FP&A), account reconciliation, and reporting. It applies AI and machine learning to automate core finance work so teams can focus on analysis and decision-making. For developers and integrators OneStream exposes the OneStream Web (REST) API — a client-agnostic JSON-over-HTTPS service with Authentication, Data Management, and Data Provider endpoints — secured with bearer tokens (Personal Access Tokens via OneStream IdentityServer, or OAuth 2.0 client_credentials through Microsoft Entra ID, Okta, or PingFederate) and extended through the Solution Exchange (MarketPlace, PartnerPlace, OpenPlace).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/onestream.png
@@ -162,13 +184,24 @@ network: true
 overview: 'OneStream is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software, Finance, Corporate Performance Management, and Financial Planning and Analysis.
 
 
-  OneStream''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 17 more developer resources.'
+  OneStream''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 19 more developer resources.'
 random_paper: 14
 score:
   band: thin
-  composite: 35.5
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    base: 32.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.49
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -176,13 +209,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 35.5
+    operational_transparency: 19.0
+  previous_composite: 34.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -191,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -202,15 +235,15 @@ score:
 screenshot: https://apis.io/screenshots/onestream/onestream-2026-08-07T190345.png
 security:
 - kind: authentication
-  name: Onestream Authentication
+  name: OneStream Authentication
   slug: onestream-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Onestream Domain Security
+  name: OneStream Domain Security
   slug: onestream-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Onestream Trust Center
+  name: OneStream Trust Center
   slug: onestream-trust-center
   summary_line: SOC 1, SOC 2 Type II, ISO 27001, FedRAMP ATO, CSA CAIQ / STAR, NIST 800-53 (aligned)
 slug: onestream

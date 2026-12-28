@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Single-contract API providing access to consumer and business credit reports across major bureaus (Equifax, Experian, TransUnion). Supports soft and hard credit pulls, FICO and Vantage scoring models,
@@ -96,7 +108,7 @@ description: CRS Credit API delivers credit data-as-a-service for fast, complian
 finops:
 - has_sources: false
   method: generated
-  name: Crs Credit Api Finops
+  name: CRS Credit API Finops
   primary_unit: request
   service_category: API
   slug: crs-credit-api-finops
@@ -112,17 +124,28 @@ overview: 'CRS Credit API is listed with 3 APIs on the [APIs.io](https://apis.io
 
   CRS Credit API''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
 plans:
-- name: Crs Credit Api Plans Pricing
+- name: CRS Credit API Plans Pricing
   plan_count: 3
   slug: crs-credit-api-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Crs Credit Api Rate Limits
+  name: CRS Credit API Rate Limits
   slug: crs-credit-api-rate-limits
 score:
   band: emerging
-  composite: 11.3
+  composite: 11.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    base: 13.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.67
   coverage:
     artifact_dirs: 8
     catalog_earned: 41.0
@@ -132,21 +155,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 11.3
+    developer_ergonomics: 18.6
+    discoverability: 76.8
+    operational_transparency: 7.1
+  previous_composite: 11.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -155,7 +179,7 @@ score:
 screenshot: https://apis.io/screenshots/crs-credit-api/crs-credit-api-2026-06-20T175259.png
 security:
 - kind: domain-security
-  name: Crs Credit Api Domain Security
+  name: CRS Credit API Domain Security
   slug: crs-credit-api-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: crs-credit-api

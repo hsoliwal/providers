@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -101,10 +113,21 @@ press:
 - date: ''
   title: IDEX Corp (NYSE:IEX) Reports In-Line Q4 Earnings ...
   url: https://www.chartmill.com/news/IEX/Chartmill-41103-IDEX-Corp-NYSEIEX-Reports-In-Line-Q4-Earnings-Highlights-AI-Driven-Order-Growth-Amid-Mixed-Segment-Demand
-random_paper: 18
+random_paper: 26
 score:
   band: minimal
   composite: 4.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 12.1
+      score: 2.7
+      weight: 0.15
+    base: 5.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.49
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -117,18 +140,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   previous_composite: 4.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -137,9 +161,9 @@ score:
 screenshot: https://apis.io/screenshots/idex/idex-2026-06-20T183208.png
 security:
 - kind: domain-security
-  name: Idex Domain Security
+  name: IDEX Domain Security
   slug: idex-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: idex
 tags:
 - Aerospace

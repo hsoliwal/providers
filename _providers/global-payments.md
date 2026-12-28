@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 25.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -55,21 +67,47 @@ apis:
   baseurl_source: declared
   description: Manage chargebacks and disputes.
   name: Global Payments Disputes API
+  phrasing_intents:
+  - id: listDisputes
+    intent: List chargebacks and disputes
+    question: Which chargebacks or disputes are open on my account?
+  phrasing_ops: 1
   slug: global-payments-disputes-api
 - baseURL: https://apis.globalpay.com
   baseurl_source: declared
   description: Manage stored payment methods and tokenization.
   name: Global Payments Payment Methods API
+  phrasing_intents:
+  - id: listPaymentMethods
+    intent: List a customer's stored payment methods
+    question: Which cards and payment methods are saved for my customer?
+  - id: createPaymentMethod
+    intent: Store a new payment method
+    question: How do I tokenize and store a card for a customer?
+  phrasing_ops: 2
   slug: global-payments-payment-methods-api
 - baseURL: https://apis.globalpay.com
   baseurl_source: declared
   description: Access settlement and funding information.
   name: Global Payments Settlements API
+  phrasing_intents:
+  - id: listSettlements
+    intent: List settlement and funding records
+    question: Which settlements have been processed in a date range?
+  phrasing_ops: 1
   slug: global-payments-settlements-api
 - baseURL: https://apis.globalpay.com
   baseurl_source: declared
   description: Process and manage payment transactions.
   name: Global Payments Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List payment transactions
+    question: Which transactions went through in a date range?
+  - id: createTransaction
+    intent: Process a payment transaction
+    question: How do I charge a customer's card?
+  phrasing_ops: 2
   slug: global-payments-transactions-api
 artifact_total: 18
 collections:
@@ -110,7 +148,7 @@ common:
   url: https://www.globalpayments.com/insights
 - group: other
   href: https://artifacts.apis.io/global-payments/capabilities/global-payments-capability-edges.yml
-  title: ''
+  title: Global Payments Business Capability Map
   type: CapabilityMap
   url: capabilities/global-payments-capability-edges.yml
 - group: agent
@@ -153,6 +191,10 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.globalpayments.com/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/globalpayments/agent-skills
 created: '2026-03-21'
 description: Global Payments is a leading worldwide provider of payment technology and software solutions delivering innovative services to customers globally. The company operates developer portals at developer.globalpayments.com and developer.globalpaymentsintegrated.com, offering a unified cloud-powered REST API for payment facilitation, card issuing, and multi-currency processing, along with integrated payment solutions for ISVs and software partners.
 finops:
@@ -169,13 +211,13 @@ modified: '2026-10-06'
 name: Global Payments
 nav: Providers
 network: true
-overview: 'Global Payments publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Disputes API, Payment Methods API, Settlements API, and 2 more. Tagged areas include E-Commerce, Payment Processing, Payment Technology, Payments, and Point-of-Sale.
+overview: 'Global Payments publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Disputes API, Payment Methods API, Settlements API, and 2 more. Tagged areas include E-Commerce, Payment Processing, Payment Technology, Payments, and Point-of-Sale.
 
 
   The Global Payments catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Global Payments'' developer surface includes engineering blog, authentication, developer portal, and 11 more developer resources.'
+  Global Payments'' developer surface includes engineering blog, authentication, developer portal, and 12 more developer resources.'
 plans:
 - name: Global Payments Plans Pricing
   plan_count: 2
@@ -196,7 +238,7 @@ press:
 - date: ''
   title: Global Payments Joins Forces with AWS to Deliver ...
   url: https://investors.globalpayments.com/news-events/press-releases/detail/49/global-payments-joins-forces-with-aws-to-deliver-the-future
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: Global Payments Rate Limits
@@ -221,9 +263,26 @@ scopes:
   summary_line: 4 scopes · clientCredentials
 score:
   band: thin
-  composite: 27.2
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.59
+      facet: regulatory
+      mean: 19.5
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.27
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -231,13 +290,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 44.7
-    developer_ergonomics: 28.6
+    contract_quality: 50.7
+    developer_ergonomics: 34.2
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 27.2
+    operational_transparency: 9.5
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     contracts:
@@ -250,9 +309,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

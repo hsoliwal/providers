@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -98,14 +110,25 @@ plans:
 - name: Schwarz Charite Health Data Plans Pricing
   plan_count: 0
   slug: schwarz-charite-health-data-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Schwarz Charite Health Data Rate Limits
   slug: schwarz-charite-health-data-rate-limits
 score:
   band: minimal
-  composite: 7.2
+  composite: 6.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 12.1
+      score: 6.4
+      weight: 0.15
+    base: 7.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.87
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -129,17 +152,21 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 7.2
+  previous_composite: 6.9
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

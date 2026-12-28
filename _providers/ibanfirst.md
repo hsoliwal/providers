@@ -17,34 +17,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-06'
+  score: 56.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Ibanfirst Agentic Access
+  name: iBanFirst Agentic Access
   operation_count: 38
   slug: ibanfirst-agentic-access
   summary_line: 38 operations · 16 acting
@@ -60,46 +72,178 @@ apis:
   baseurl_source: declared
   description: Each of your accounts has its own specific currency and IBAN. The API allows you to get details and balances about each account in real time. **Note :** ***accounts*** are also labelled as ***wallets*
   name: iBanFirst Accounts API
+  phrasing_intents:
+  - id: postWallets
+    intent: Open a new account
+    question: How do I open a new account in a specific currency?
+  - id: getWallets
+    intent: List my accounts
+    question: Which accounts do I hold with iBanFirst?
+  - id: getWalletsById
+    intent: Get an account's details
+    question: What are the details of one of my accounts?
+  - id: getWalletsByIdBalanceByDate
+    intent: Check an account's balance on a date
+    question: What was my account balance on a past date?
+  phrasing_ops: 4
   slug: ibanfirst-accounts-api
 - baseURL: https://api.ibanfirst.com/api
   baseurl_source: declared
   description: A beneficiary can be either your own account in another bank or a third party recipient account. Beneficiaries can be created or deleted through the API. **Note :** ***beneficiaries*** are also labell
   name: iBanFirst Beneficiaries API
+  phrasing_intents:
+  - id: postExternalBankAccounts
+    intent: Add a beneficiary
+    question: How do I add a beneficiary so I can pay them?
+  - id: getExternalBankAccounts
+    intent: List my beneficiaries
+    question: Which beneficiaries have I added to my accounts?
+  - id: getExternalBankAccountsById
+    intent: Get a beneficiary
+    question: What details are stored for one beneficiary?
+  - id: deleteExternalBankAccountsById
+    intent: Delete a beneficiary
+    question: How do I remove a beneficiary I no longer pay?
+  phrasing_ops: 4
   slug: ibanfirst-beneficiaries-api
 - baseURL: https://api.ibanfirst.com/api
   baseurl_source: declared
   description: The API allows you to access your documents stored on the iBanFirst platform through a one-time access link. Documents must be generated on the platform before being available through the API.
   name: iBanFirst Documents API
+  phrasing_intents:
+  - id: getDocuments
+    intent: List documents available on my account
+    question: Which documents have I uploaded to iBanFirst?
+  - id: getDocumentsById
+    intent: Get a document's details
+    question: What are the details of a specific document?
+  - id: getDocumentsRIB
+    intent: Get the RIB for an account
+    question: Where do I get the RIB for a wallet?
+  - id: putDocumentsUploadByObjectByObjectIdByTypeOfDocumentation
+    intent: Upload a document to an object
+    question: How do I upload an invoice for a payment?
+  phrasing_ops: 4
   slug: ibanfirst-documents-api
 - baseURL: https://api.ibanfirst.com/api
   baseurl_source: declared
   description: The API allows you to retrieve all financial movements from your accounts.
   name: iBanFirst Financial movements API
+  phrasing_intents:
+  - id: getFinancialMovements
+    intent: List financial movements
+    question: What payments have been credited or debited to my wallet in the last 12 months?
+  - id: getFinancialMovementsById
+    intent: Get a financial movement
+    question: What happened on a specific financial movement?
+  phrasing_ops: 2
   slug: ibanfirst-financial-movements-api
 - baseURL: https://api.ibanfirst.com/api
   baseurl_source: declared
   description: 'Book a fixed forward payment contracts instantly on iBanFirst without manual intervention. - Available currency pairs: - **EUR/USD** - **EUR/GBP** - **GBP/USD** - Maturities: **up to 6 months**. - Tra'
   name: iBanFirst Fixed forward payment contract API
+  phrasing_intents:
+  - id: postFixedForwardsQuote
+    intent: Get a quote for a fixed forward
+    question: Can I lock in an FX rate for a cross-border payment months ahead?
+  - id: postFixedForwards
+    intent: Book a fixed forward contract
+    question: How do I book a fixed forward using a quote I already have?
+  - id: getFixedForwards
+    intent: List booked fixed forwards
+    question: Which fixed forward contracts have I booked?
+  - id: getFixedForwardsByFixedForwardId
+    intent: Get a fixed forward contract
+    question: What are the details of one fixed forward contract?
+  phrasing_ops: 4
   slug: ibanfirst-fixed-forward-payment-contract-api
 - baseURL: https://api.ibanfirst.com/api
   baseurl_source: declared
   description: The Logs API from iBanFirst — 2 operation(s) for logs.
   name: iBanFirst Logs API
+  phrasing_intents:
+  - id: getLogs
+    intent: List my request logs
+    question: What did my requests to iBanFirst return?
+  - id: getLogsByNonce
+    intent: Get a request log by nonce
+    question: How do I look up one request log by its nonce?
+  phrasing_ops: 2
   slug: ibanfirst-logs-api
 - baseURL: https://api.ibanfirst.com/api
   baseurl_source: declared
   description: 'Sending funds from one of your iBanFirst accounts to your own external bank account or a third-party recipient involves two steps: 1. Generate the payment object with the ''Create payment'' method. A un'
   name: iBanFirst Payments API
+  phrasing_intents:
+  - id: getPaymentsOptionsByWalletIdByExternalBankAccountId
+    intent: Estimate payment fees and priority options
+    question: What would a payment from my wallet to a beneficiary cost, and what priority options exist?
+  - id: postPayments
+    intent: Schedule a cross-border payment
+    question: How do I schedule a payment from my wallet to a beneficiary?
+  - id: putPaymentsByIdConfirm
+    intent: Confirm a scheduled payment
+    question: How do I release a payment I scheduled?
+  - id: putPaymentsByIdProofOfTransaction
+    intent: Upload a proof of transaction for a payment
+    question: How do I send an invoice as proof of a payment?
+  - id: getPaymentsByStatus
+    intent: List payments by status
+    question: Which payments are still pending or have failed?
+  - id: getPaymentsById
+    intent: Get a payment's details
+    question: What are the details of one payment?
+  - id: deletePaymentsById
+    intent: Delete a scheduled payment
+    question: How do I cancel a payment I scheduled?
+  phrasing_ops: 7
   slug: ibanfirst-payments-api
 - baseURL: https://api.ibanfirst.com/api
   baseurl_source: declared
   description: The API provides a deliverable FX facility and deliverable FX liquidity. You will become counterparty to iBanFirst and can market and sell deliverable FX services to corporate and private clients as w
   name: iBanFirst Spot trades API
+  phrasing_intents:
+  - id: postQuotes
+    intent: Get a spot FX quote
+    question: Can I get a real-time exchange rate for a currency pair?
+  - id: postTrades
+    intent: Execute a spot FX trade
+    question: How do I buy or sell a currency pair on the spot market?
+  - id: getTrades{status}
+    intent: List spot trades by status
+    question: Which spot trades have been executed?
+  - id: getTradesById
+    intent: Get a spot trade
+    question: What are the details of one spot trade?
+  phrasing_ops: 4
   slug: ibanfirst-spot-trades-api
 - baseURL: https://api.ibanfirst.com/api
   baseurl_source: declared
   description: '**1. WHAT IS A WEBHOOK ?** - Webhooks are events based real-time notifications providing updates on transactions and removing the need for periodic polling. - Webhook notifications are sent as HTTPS P'
   name: iBanFirst Webhook subscriptions API
+  phrasing_intents:
+  - id: postWebhooks
+    intent: Subscribe to events by webhook
+    question: How do I get notified when payments or FX trades happen?
+  - id: getWebhooks
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions have I set up?
+  - id: getWebhooksByWebhookId
+    intent: Get a webhook subscription
+    question: What events and URL does one webhook subscription use?
+  - id: patchWebhooksByWebhookId
+    intent: Update a webhook subscription
+    question: Can I change the URL a webhook sends to?
+  - id: deleteWebhooksByWebhookId
+    intent: Cancel a webhook subscription
+    question: How do I stop receiving notifications from a webhook?
+  - id: postWebhooksByWebhookIdRotateSecret
+    intent: Rotate a webhook subscription's secret
+    question: How do I rotate the secret on a webhook subscription?
+  - id: getWebhooksByWebhookIdFailedNotifications
+    intent: List failed webhook notifications
+    question: Which webhook notifications failed to reach my server?
+  phrasing_ops: 7
   slug: ibanfirst-webhook-subscriptions-api
 artifact_total: 57
 asyncapis:
@@ -148,7 +292,7 @@ common:
   url: https://ibanfirst.com/newsroom
 - group: other
   href: https://artifacts.apis.io/ibanfirst/capabilities/ibanfirst-capability-edges.yml
-  title: ''
+  title: iBanFirst Business Capability Map
   type: CapabilityMap
   url: capabilities/ibanfirst-capability-edges.yml
 - group: company
@@ -318,13 +462,23 @@ common:
   title: ''
   type: Overlay
   url: overlays/ibanfirst-clientapi-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/ibanfirst/compliance/ibanfirst-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ibanfirst-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ibanfirst/eligibility/ibanfirst-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ibanfirst-eligibility.yml
 created: '2026-08-17'
 description: iBanFirst is a Brussels-headquartered cross-border payment and foreign-exchange platform for businesses, licensed as a payment institution by the National Bank of Belgium (company number 0849.872.824) and operating across Belgium, France, the Netherlands, Germany, Spain, Romania, Bulgaria, Italy, Hungary and the United Kingdom. It provides multi-currency "augmented currency accounts" with dedicated IBANs, SWIFT and SEPA payments with payment tracking, spot FX in 30+ currencies, and fixed forward payment contracts for currency-risk hedging. Its developer surface is a public REST API (iBanFirst API 1.6.0, 38 operations over accounts, financial movements, beneficiaries, payments, spot trades, fixed forwards, documents and webhook subscriptions), X-WSSE token authentication, HMAC-SHA256-signed webhooks for payment and trade events, a separate eIDAS/QWAC-gated PSD2 XS2A API for AIS and PIS third-party providers, and a hosted first-party remote MCP server that gives agents read access
   to treasury data.
 finops:
 - has_sources: true
   method: derived
-  name: Ibanfirst Finops
+  name: iBanFirst Finops
   primary_unit: ''
   service_category: ''
   slug: ibanfirst-finops
@@ -435,21 +589,21 @@ modified: '2026-08-17'
 name: iBanFirst
 nav: Providers
 network: true
-overview: 'iBanFirst publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Beneficiaries API, Documents API, and 8 more. Tagged areas include Company, Fintech Insurtech, Cross-Border Payments, Foreign Exchange, and B2B Payments.
+overview: 'iBanFirst publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Beneficiaries API, Documents API, and 8 more. Tagged areas include Company, Fintech Insurtech, Cross-Border Payments, Foreign Exchange, and B2B Payments.
 
 
   The iBanFirst catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  iBanFirst''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
+  iBanFirst''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
-- name: Ibanfirst Plans Pricing
+- name: iBanFirst Plans Pricing
   plan_count: 0
   slug: ibanfirst-plans-pricing
 random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Ibanfirst Rate Limits
+  name: iBanFirst Rate Limits
   slug: ibanfirst-rate-limits
 rules:
 - authorship: generated
@@ -466,22 +620,39 @@ rules:
   slug: ibanfirst-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.08
+      facet: regulatory
+      mean: 20.4
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.98
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 41
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 68.5
-    developer_ergonomics: 68.5
-    discoverability: 75.8
-    operational_transparency: 44.7
+    contract_quality: 67.7
+    developer_ergonomics: 66.9
+    discoverability: 86.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -490,12 +661,12 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 59.6
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 9
@@ -506,9 +677,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -516,29 +687,34 @@ score:
 screenshot: https://apis.io/screenshots/ibanfirst/ibanfirst-2026-09-02T145820.png
 security:
 - kind: authentication
-  name: Ibanfirst Authentication
+  name: iBanFirst Authentication
   slug: ibanfirst-authentication
   summary_line: apiKey/oauth2/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Ibanfirst Domain Security
+  name: iBanFirst Domain Security
   slug: ibanfirst-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ibanfirst Vulnerability Disclosure
+  name: iBanFirst Vulnerability Disclosure
   slug: ibanfirst-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5
 skills:
 - name: ibanfirst-hedge-with-fixed-forward
   slug: ibanfirst-hedge-with-fixed-forward
+  url: https://artifacts.apis.io/ibanfirst/skills/ibanfirst-hedge-with-fixed-forward.md
 - name: ibanfirst-pay-a-supplier
   slug: ibanfirst-pay-a-supplier
+  url: https://artifacts.apis.io/ibanfirst/skills/ibanfirst-pay-a-supplier.md
 - name: ibanfirst-quote-and-book-spot-fx
   slug: ibanfirst-quote-and-book-spot-fx
+  url: https://artifacts.apis.io/ibanfirst/skills/ibanfirst-quote-and-book-spot-fx.md
 - name: ibanfirst-read-treasury-position
   slug: ibanfirst-read-treasury-position
+  url: https://artifacts.apis.io/ibanfirst/skills/ibanfirst-read-treasury-position.md
 - name: ibanfirst-subscribe-to-payment-events
   slug: ibanfirst-subscribe-to-payment-events
+  url: https://artifacts.apis.io/ibanfirst/skills/ibanfirst-subscribe-to-payment-events.md
 slug: ibanfirst
 tags:
 - Company
@@ -547,11 +723,11 @@ tags:
 - Foreign Exchange
 - B2B Payments
 - Treasury
-- Multi‑Currency Accounts
+- Multi-Currency Accounts
 - SEPA
 - PSD2
 - Open Banking
-- currency-risk-management
+- Currency Risk Management
 - Webhook
 - MCP
 - Belgium

@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
-  name: Cloudwatch Agentic Access
+  name: AWS CloudWatch Agentic Access
   operation_count: 25
   slug: cloudwatch-agentic-access
   summary_line: 25 operations · 18 acting · 1 human-in-the-loop
@@ -61,33 +73,120 @@ apis:
   baseurl_source: declared
   description: Operations for creating, managing, and querying CloudWatch alarms
   name: AWS CloudWatch Alarms API
+  phrasing_intents:
+  - id: PutMetricAlarm
+    intent: Create or update a CloudWatch alarm
+    question: How do I create a CloudWatch alarm that triggers when a metric crosses a threshold?
+  - id: DescribeAlarms
+    intent: List CloudWatch alarms
+    question: Which CloudWatch alarms are currently in the ALARM state?
+  - id: DescribeAlarmsForMetric
+    intent: List alarms for a metric
+    question: Which alarms are watching a particular metric?
+  - id: DescribeAlarmHistory
+    intent: Get an alarm's history
+    question: What state changes has an alarm gone through over the last week?
+  - id: DeleteAlarms
+    intent: Delete CloudWatch alarms
+    question: How do I remove a CloudWatch alarm I no longer need?
+  - id: SetAlarmState
+    intent: Temporarily set an alarm's state
+    question: Can I test my alarm actions by forcing an alarm into the ALARM state?
+  - id: EnableAlarmActions
+    intent: Enable actions on alarms
+    question: How do I turn alarm actions back on after disabling them?
+  - id: DisableAlarmActions
+    intent: Disable actions on alarms
+    question: How do I stop alarm actions from firing while I fix a problem?
+  phrasing_ops: 8
   slug: cloudwatch-alarms-api
 - baseURL: https://monitoring.amazonaws.com
   baseurl_source: declared
   description: Operations for CloudWatch anomaly detection models
   name: AWS CloudWatch Anomaly Detection API
+  phrasing_intents:
+  - id: PutAnomalyDetector
+    intent: Create an anomaly detection model for a metric
+    question: How do I train CloudWatch to spot anomalies in a metric?
+  - id: DescribeAnomalyDetectors
+    intent: List anomaly detection models
+    question: Which anomaly detectors have I created?
+  - id: DeleteAnomalyDetector
+    intent: Delete an anomaly detection model
+    question: How do I remove an anomaly detector I no longer need?
+  phrasing_ops: 3
   slug: cloudwatch-anomaly-detection-api
 - baseURL: https://monitoring.amazonaws.com
   baseurl_source: declared
   description: Operations for composite alarms that aggregate multiple alarm states
   name: AWS CloudWatch Composite Alarms API
+  phrasing_intents:
+  - id: PutCompositeAlarm
+    intent: Create or update a composite alarm
+    question: How do I combine several alarms into one composite alarm?
+  phrasing_ops: 1
   slug: cloudwatch-composite-alarms-api
 - baseURL: https://monitoring.amazonaws.com
   baseurl_source: declared
   description: Operations for creating and managing CloudWatch dashboards
   name: AWS CloudWatch Dashboards API
+  phrasing_intents:
+  - id: PutDashboard
+    intent: Create or update a CloudWatch dashboard
+    question: How do I create a dashboard to show my EC2 instance metrics?
+  - id: GetDashboard
+    intent: Get a CloudWatch dashboard's definition
+    question: How do I copy a dashboard's JSON definition to recreate it?
+  - id: ListDashboards
+    intent: List CloudWatch dashboards
+    question: Which dashboards do I have in CloudWatch?
+  - id: DeleteDashboards
+    intent: Delete CloudWatch dashboards
+    question: How do I delete several dashboards at once?
+  phrasing_ops: 4
   slug: cloudwatch-dashboards-api
 - baseURL: https://monitoring.amazonaws.com
   baseurl_source: declared
   description: Operations for managing metric streams
   name: AWS CloudWatch Metric Streams API
+  phrasing_intents:
+  - id: PutMetricStream
+    intent: Stream CloudWatch metrics to Firehose
+    question: How do I stream my CloudWatch metrics to a Kinesis Firehose delivery stream?
+  - id: ListMetricStreams
+    intent: List metric streams in the account
+    question: Which metric streams exist in my account?
+  phrasing_ops: 2
   slug: cloudwatch-metric-streams-api
 - baseURL: https://monitoring.amazonaws.com
   baseurl_source: declared
   description: Operations for working with CloudWatch metrics and metric data
   name: AWS CloudWatch Metrics API
+  phrasing_intents:
+  - id: PutMetricData
+    intent: Publish custom metric data points
+    question: How do I send custom metric data into CloudWatch from my application?
+  - id: GetMetricData
+    intent: Retrieve aggregated metric values over time
+    question: Can I pull back aggregated metric values for several metrics in one request?
+  - id: GetMetricStatistics
+    intent: Get statistics for a single metric
+    question: How do I get average, minimum and maximum values for one metric over a period?
+  - id: ListMetrics
+    intent: List metrics in a namespace
+    question: Which custom metrics have been published in a namespace?
+  - id: TagResource
+    intent: Tag a CloudWatch alarm or Contributor Insights rule
+    question: How do I tag a CloudWatch alarm so I can group it by environment?
+  - id: UntagResource
+    intent: Remove tags from a CloudWatch resource
+    question: How do I remove a tag key from a CloudWatch alarm?
+  - id: ListTagsForResource
+    intent: List tags on a CloudWatch resource
+    question: What tags are attached to a CloudWatch alarm?
+  phrasing_ops: 7
   slug: cloudwatch-metrics-api
-artifact_total: 347
+artifact_total: 355
 collections:
 - collection_type: postman
   name: AWS CloudWatch Amazon CloudWatch Alarms API
@@ -146,7 +245,7 @@ common:
   url: finops/cloudwatch-finops.yml
 - group: other
   href: https://artifacts.apis.io/cloudwatch/capabilities/cloudwatch-capability-edges.yml
-  title: ''
+  title: AWS CloudWatch Business Capability Map
   type: CapabilityMap
   url: capabilities/cloudwatch-capability-edges.yml
 - group: build
@@ -206,6 +305,10 @@ common:
   title: ''
   type: Pricing
   url: https://aws.amazon.com/cloudwatch/pricing/
+- group: other
+  title: ''
+  type: Features
+  url: https://aws.amazon.com/cloudwatch/features/
 - group: start
   title: ''
   type: Console
@@ -243,290 +346,304 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/cloudwatch-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/cloudwatch/terms/cloudwatch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudwatch-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/cloudwatch/ai-preferences/cloudwatch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cloudwatch-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon CloudWatch is a monitoring and observability service that provides data and actionable insights for AWS, hybrid, and on-premises applications and infrastructure resources.
 examples:
 - key_count: 6
-  name: Cloudwatch Alarm History Item Example
+  name: AWS CloudWatch Alarm History Item Example
   slug: cloudwatch-alarm-history-item-example
 - key_count: 2
-  name: Cloudwatch Anomaly Detector Configuration Example
+  name: AWS CloudWatch Anomaly Detector Configuration Example
   slug: cloudwatch-anomaly-detector-configuration-example
 - key_count: 5
-  name: Cloudwatch Anomaly Detector Example
+  name: AWS CloudWatch Anomaly Detector Example
   slug: cloudwatch-anomaly-detector-example
 - key_count: 0
-  name: Cloudwatch Comparison Operator Example
+  name: AWS CloudWatch Comparison Operator Example
   slug: cloudwatch-comparison-operator-example
 - key_count: 18
-  name: Cloudwatch Composite Alarm Example
+  name: AWS CloudWatch Composite Alarm Example
   slug: cloudwatch-composite-alarm-example
 - key_count: 1
-  name: Cloudwatch Dashboard Body Example
+  name: AWS CloudWatch Dashboard Body Example
   slug: cloudwatch-dashboard-body-example
 - key_count: 4
-  name: Cloudwatch Dashboard Entry Example
+  name: AWS CloudWatch Dashboard Entry Example
   slug: cloudwatch-dashboard-entry-example
 - key_count: 2
-  name: Cloudwatch Dashboard Validation Message Example
+  name: AWS CloudWatch Dashboard Validation Message Example
   slug: cloudwatch-dashboard-validation-message-example
 - key_count: 6
-  name: Cloudwatch Dashboard Widget Example
+  name: AWS CloudWatch Dashboard Widget Example
   slug: cloudwatch-dashboard-widget-example
 - key_count: 7
-  name: Cloudwatch Datapoint Example
+  name: AWS CloudWatch Datapoint Example
   slug: cloudwatch-datapoint-example
 - key_count: 1
-  name: Cloudwatch Delete Alarms Input Example
+  name: AWS CloudWatch Delete Alarms Input Example
   slug: cloudwatch-delete-alarms-input-example
 - key_count: 4
-  name: Cloudwatch Delete Anomaly Detector Input Example
+  name: AWS CloudWatch Delete Anomaly Detector Input Example
   slug: cloudwatch-delete-anomaly-detector-input-example
 - key_count: 1
-  name: Cloudwatch Delete Dashboards Input Example
+  name: AWS CloudWatch Delete Dashboards Input Example
   slug: cloudwatch-delete-dashboards-input-example
 - key_count: 6
-  name: Cloudwatch Deletealarms Example
+  name: AWS CloudWatch Deletealarms Example
   slug: cloudwatch-deletealarms-example
 - key_count: 6
-  name: Cloudwatch Deleteanomalydetector Example
+  name: AWS CloudWatch Deleteanomalydetector Example
   slug: cloudwatch-deleteanomalydetector-example
 - key_count: 6
-  name: Cloudwatch Deletedashboards Example
+  name: AWS CloudWatch Deletedashboards Example
   slug: cloudwatch-deletedashboards-example
 - key_count: 8
-  name: Cloudwatch Describe Alarm History Input Example
+  name: AWS CloudWatch Describe Alarm History Input Example
   slug: cloudwatch-describe-alarm-history-input-example
 - key_count: 2
-  name: Cloudwatch Describe Alarm History Output Example
+  name: AWS CloudWatch Describe Alarm History Output Example
   slug: cloudwatch-describe-alarm-history-output-example
 - key_count: 5
-  name: Cloudwatch Describe Alarms For Metric Input Example
+  name: AWS CloudWatch Describe Alarms For Metric Input Example
   slug: cloudwatch-describe-alarms-for-metric-input-example
 - key_count: 1
-  name: Cloudwatch Describe Alarms For Metric Output Example
+  name: AWS CloudWatch Describe Alarms For Metric Output Example
   slug: cloudwatch-describe-alarms-for-metric-output-example
 - key_count: 8
-  name: Cloudwatch Describe Alarms Input Example
+  name: AWS CloudWatch Describe Alarms Input Example
   slug: cloudwatch-describe-alarms-input-example
 - key_count: 3
-  name: Cloudwatch Describe Alarms Output Example
+  name: AWS CloudWatch Describe Alarms Output Example
   slug: cloudwatch-describe-alarms-output-example
 - key_count: 6
-  name: Cloudwatch Describe Anomaly Detectors Input Example
+  name: AWS CloudWatch Describe Anomaly Detectors Input Example
   slug: cloudwatch-describe-anomaly-detectors-input-example
 - key_count: 2
-  name: Cloudwatch Describe Anomaly Detectors Output Example
+  name: AWS CloudWatch Describe Anomaly Detectors Output Example
   slug: cloudwatch-describe-anomaly-detectors-output-example
 - key_count: 6
-  name: Cloudwatch Describealarmhistory Example
+  name: AWS CloudWatch Describealarmhistory Example
   slug: cloudwatch-describealarmhistory-example
 - key_count: 6
-  name: Cloudwatch Describealarms Example
+  name: AWS CloudWatch Describealarms Example
   slug: cloudwatch-describealarms-example
 - key_count: 6
-  name: Cloudwatch Describealarmsformetric Example
+  name: AWS CloudWatch Describealarmsformetric Example
   slug: cloudwatch-describealarmsformetric-example
 - key_count: 6
-  name: Cloudwatch Describeanomalydetectors Example
+  name: AWS CloudWatch Describeanomalydetectors Example
   slug: cloudwatch-describeanomalydetectors-example
 - key_count: 2
-  name: Cloudwatch Dimension Example
+  name: AWS CloudWatch Dimension Example
   slug: cloudwatch-dimension-example
 - key_count: 2
-  name: Cloudwatch Dimension Filter Example
+  name: AWS CloudWatch Dimension Filter Example
   slug: cloudwatch-dimension-filter-example
 - key_count: 1
-  name: Cloudwatch Disable Alarm Actions Input Example
+  name: AWS CloudWatch Disable Alarm Actions Input Example
   slug: cloudwatch-disable-alarm-actions-input-example
 - key_count: 6
-  name: Cloudwatch Disablealarmactions Example
+  name: AWS CloudWatch Disablealarmactions Example
   slug: cloudwatch-disablealarmactions-example
 - key_count: 1
-  name: Cloudwatch Enable Alarm Actions Input Example
+  name: AWS CloudWatch Enable Alarm Actions Input Example
   slug: cloudwatch-enable-alarm-actions-input-example
 - key_count: 6
-  name: Cloudwatch Enablealarmactions Example
+  name: AWS CloudWatch Enablealarmactions Example
   slug: cloudwatch-enablealarmactions-example
 - key_count: 2
-  name: Cloudwatch Error Response Example
+  name: AWS CloudWatch Error Response Example
   slug: cloudwatch-error-response-example
 - key_count: 1
-  name: Cloudwatch Get Dashboard Input Example
+  name: AWS CloudWatch Get Dashboard Input Example
   slug: cloudwatch-get-dashboard-input-example
 - key_count: 3
-  name: Cloudwatch Get Dashboard Output Example
+  name: AWS CloudWatch Get Dashboard Output Example
   slug: cloudwatch-get-dashboard-output-example
 - key_count: 7
-  name: Cloudwatch Get Metric Data Input Example
+  name: AWS CloudWatch Get Metric Data Input Example
   slug: cloudwatch-get-metric-data-input-example
 - key_count: 3
-  name: Cloudwatch Get Metric Data Output Example
+  name: AWS CloudWatch Get Metric Data Output Example
   slug: cloudwatch-get-metric-data-output-example
 - key_count: 8
-  name: Cloudwatch Get Metric Statistics Input Example
+  name: AWS CloudWatch Get Metric Statistics Input Example
   slug: cloudwatch-get-metric-statistics-input-example
 - key_count: 2
-  name: Cloudwatch Get Metric Statistics Output Example
+  name: AWS CloudWatch Get Metric Statistics Output Example
   slug: cloudwatch-get-metric-statistics-output-example
 - key_count: 6
-  name: Cloudwatch Getdashboard Example
+  name: AWS CloudWatch Getdashboard Example
   slug: cloudwatch-getdashboard-example
 - key_count: 6
-  name: Cloudwatch Getmetricdata Example
+  name: AWS CloudWatch Getmetricdata Example
   slug: cloudwatch-getmetricdata-example
 - key_count: 6
-  name: Cloudwatch Getmetricstatistics Example
+  name: AWS CloudWatch Getmetricstatistics Example
   slug: cloudwatch-getmetricstatistics-example
 - key_count: 2
-  name: Cloudwatch List Dashboards Input Example
+  name: AWS CloudWatch List Dashboards Input Example
   slug: cloudwatch-list-dashboards-input-example
 - key_count: 2
-  name: Cloudwatch List Dashboards Output Example
+  name: AWS CloudWatch List Dashboards Output Example
   slug: cloudwatch-list-dashboards-output-example
 - key_count: 2
-  name: Cloudwatch List Metric Streams Input Example
+  name: AWS CloudWatch List Metric Streams Input Example
   slug: cloudwatch-list-metric-streams-input-example
 - key_count: 2
-  name: Cloudwatch List Metric Streams Output Example
+  name: AWS CloudWatch List Metric Streams Output Example
   slug: cloudwatch-list-metric-streams-output-example
 - key_count: 7
-  name: Cloudwatch List Metrics Input Example
+  name: AWS CloudWatch List Metrics Input Example
   slug: cloudwatch-list-metrics-input-example
 - key_count: 3
-  name: Cloudwatch List Metrics Output Example
+  name: AWS CloudWatch List Metrics Output Example
   slug: cloudwatch-list-metrics-output-example
 - key_count: 1
-  name: Cloudwatch List Tags For Resource Input Example
+  name: AWS CloudWatch List Tags For Resource Input Example
   slug: cloudwatch-list-tags-for-resource-input-example
 - key_count: 1
-  name: Cloudwatch List Tags For Resource Output Example
+  name: AWS CloudWatch List Tags For Resource Output Example
   slug: cloudwatch-list-tags-for-resource-output-example
 - key_count: 6
-  name: Cloudwatch Listdashboards Example
+  name: AWS CloudWatch Listdashboards Example
   slug: cloudwatch-listdashboards-example
 - key_count: 6
-  name: Cloudwatch Listmetrics Example
+  name: AWS CloudWatch Listmetrics Example
   slug: cloudwatch-listmetrics-example
 - key_count: 6
-  name: Cloudwatch Listmetricstreams Example
+  name: AWS CloudWatch Listmetricstreams Example
   slug: cloudwatch-listmetricstreams-example
 - key_count: 6
-  name: Cloudwatch Listtagsforresource Example
+  name: AWS CloudWatch Listtagsforresource Example
   slug: cloudwatch-listtagsforresource-example
 - key_count: 2
-  name: Cloudwatch Message Data Example
+  name: AWS CloudWatch Message Data Example
   slug: cloudwatch-message-data-example
 - key_count: 24
-  name: Cloudwatch Metric Alarm Example
+  name: AWS CloudWatch Metric Alarm Example
   slug: cloudwatch-metric-alarm-example
 - key_count: 1
-  name: Cloudwatch Metric Characteristics Example
+  name: AWS CloudWatch Metric Characteristics Example
   slug: cloudwatch-metric-characteristics-example
 - key_count: 6
-  name: Cloudwatch Metric Data Query Example
+  name: AWS CloudWatch Metric Data Query Example
   slug: cloudwatch-metric-data-query-example
 - key_count: 6
-  name: Cloudwatch Metric Data Result Example
+  name: AWS CloudWatch Metric Data Result Example
   slug: cloudwatch-metric-data-result-example
 - key_count: 7
-  name: Cloudwatch Metric Datum Example
+  name: AWS CloudWatch Metric Datum Example
   slug: cloudwatch-metric-datum-example
 - key_count: 3
-  name: Cloudwatch Metric Example
+  name: AWS CloudWatch Metric Example
   slug: cloudwatch-metric-example
 - key_count: 1
-  name: Cloudwatch Metric Math Anomaly Detector Example
+  name: AWS CloudWatch Metric Math Anomaly Detector Example
   slug: cloudwatch-metric-math-anomaly-detector-example
 - key_count: 2
-  name: Cloudwatch Metric Stat Example
+  name: AWS CloudWatch Metric Stat Example
   slug: cloudwatch-metric-stat-example
 - key_count: 7
-  name: Cloudwatch Metric Stream Entry Example
+  name: AWS CloudWatch Metric Stream Entry Example
   slug: cloudwatch-metric-stream-entry-example
 - key_count: 2
-  name: Cloudwatch Metric Stream Filter Example
+  name: AWS CloudWatch Metric Stream Filter Example
   slug: cloudwatch-metric-stream-filter-example
 - key_count: 4
-  name: Cloudwatch Put Anomaly Detector Input Example
+  name: AWS CloudWatch Put Anomaly Detector Input Example
   slug: cloudwatch-put-anomaly-detector-input-example
 - key_count: 11
-  name: Cloudwatch Put Composite Alarm Input Example
+  name: AWS CloudWatch Put Composite Alarm Input Example
   slug: cloudwatch-put-composite-alarm-input-example
 - key_count: 2
-  name: Cloudwatch Put Dashboard Input Example
+  name: AWS CloudWatch Put Dashboard Input Example
   slug: cloudwatch-put-dashboard-input-example
 - key_count: 1
-  name: Cloudwatch Put Dashboard Output Example
+  name: AWS CloudWatch Put Dashboard Output Example
   slug: cloudwatch-put-dashboard-output-example
 - key_count: 19
-  name: Cloudwatch Put Metric Alarm Input Example
+  name: AWS CloudWatch Put Metric Alarm Input Example
   slug: cloudwatch-put-metric-alarm-input-example
 - key_count: 2
-  name: Cloudwatch Put Metric Data Input Example
+  name: AWS CloudWatch Put Metric Data Input Example
   slug: cloudwatch-put-metric-data-input-example
 - key_count: 8
-  name: Cloudwatch Put Metric Stream Input Example
+  name: AWS CloudWatch Put Metric Stream Input Example
   slug: cloudwatch-put-metric-stream-input-example
 - key_count: 1
-  name: Cloudwatch Put Metric Stream Output Example
+  name: AWS CloudWatch Put Metric Stream Output Example
   slug: cloudwatch-put-metric-stream-output-example
 - key_count: 6
-  name: Cloudwatch Putanomalydetector Example
+  name: AWS CloudWatch Putanomalydetector Example
   slug: cloudwatch-putanomalydetector-example
 - key_count: 6
-  name: Cloudwatch Putcompositealarm Example
+  name: AWS CloudWatch Putcompositealarm Example
   slug: cloudwatch-putcompositealarm-example
 - key_count: 6
-  name: Cloudwatch Putdashboard Example
+  name: AWS CloudWatch Putdashboard Example
   slug: cloudwatch-putdashboard-example
 - key_count: 6
-  name: Cloudwatch Putmetricalarm Example
+  name: AWS CloudWatch Putmetricalarm Example
   slug: cloudwatch-putmetricalarm-example
 - key_count: 6
-  name: Cloudwatch Putmetricdata Example
+  name: AWS CloudWatch Putmetricdata Example
   slug: cloudwatch-putmetricdata-example
 - key_count: 6
-  name: Cloudwatch Putmetricstream Example
+  name: AWS CloudWatch Putmetricstream Example
   slug: cloudwatch-putmetricstream-example
 - key_count: 2
-  name: Cloudwatch Range Example
+  name: AWS CloudWatch Range Example
   slug: cloudwatch-range-example
 - key_count: 3
-  name: Cloudwatch Set Alarm State Input Example
+  name: AWS CloudWatch Set Alarm State Input Example
   slug: cloudwatch-set-alarm-state-input-example
 - key_count: 6
-  name: Cloudwatch Setalarmstate Example
+  name: AWS CloudWatch Setalarmstate Example
   slug: cloudwatch-setalarmstate-example
 - key_count: 5
-  name: Cloudwatch Single Metric Anomaly Detector Example
+  name: AWS CloudWatch Single Metric Anomaly Detector Example
   slug: cloudwatch-single-metric-anomaly-detector-example
 - key_count: 0
-  name: Cloudwatch Standard Unit Example
+  name: AWS CloudWatch Standard Unit Example
   slug: cloudwatch-standard-unit-example
 - key_count: 0
-  name: Cloudwatch State Value Example
+  name: AWS CloudWatch State Value Example
   slug: cloudwatch-state-value-example
 - key_count: 0
-  name: Cloudwatch Statistic Example
+  name: AWS CloudWatch Statistic Example
   slug: cloudwatch-statistic-example
 - key_count: 4
-  name: Cloudwatch Statistic Set Example
+  name: AWS CloudWatch Statistic Set Example
   slug: cloudwatch-statistic-set-example
 - key_count: 2
-  name: Cloudwatch Tag Example
+  name: AWS CloudWatch Tag Example
   slug: cloudwatch-tag-example
 - key_count: 2
-  name: Cloudwatch Tag Resource Input Example
+  name: AWS CloudWatch Tag Resource Input Example
   slug: cloudwatch-tag-resource-input-example
 - key_count: 6
-  name: Cloudwatch Tagresource Example
+  name: AWS CloudWatch Tagresource Example
   slug: cloudwatch-tagresource-example
 - key_count: 2
-  name: Cloudwatch Untag Resource Input Example
+  name: AWS CloudWatch Untag Resource Input Example
   slug: cloudwatch-untag-resource-input-example
 - key_count: 6
-  name: Cloudwatch Untagresource Example
+  name: AWS CloudWatch Untagresource Example
   slug: cloudwatch-untagresource-example
 features:
 - Unified monitoring across AWS resources with automatic dashboards
@@ -542,12 +659,21 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Cloudwatch Finops
+  name: AWS CloudWatch Finops
   primary_unit: gb ingested
   service_category: ''
   slug: cloudwatch-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- Amazon SNS for alarm notifications
+- AWS Lambda for automated remediation
+- Amazon EventBridge for event-driven architectures
+- AWS X-Ray for distributed tracing
+- Amazon Managed Grafana for visualization
+- AWS Systems Manager for operational automation
+- PagerDuty and Slack via SNS topic subscriptions
+- Terraform and CloudFormation for infrastructure as code
 json_schemas:
 - name: AlarmHistoryItem
   property_count: 6
@@ -949,214 +1075,214 @@ json_schemas:
   property_count: 2
   slug: cloudwatch-untagresourceinput
 json_structures:
-- name: Cloudwatch Alarm History Item Structure
+- name: AWS CloudWatch Alarm History Item Structure
   property_count: 6
   slug: cloudwatch-alarm-history-item-structure
-- name: Cloudwatch Anomaly Detector Configuration Structure
+- name: AWS CloudWatch Anomaly Detector Configuration Structure
   property_count: 2
   slug: cloudwatch-anomaly-detector-configuration-structure
-- name: Cloudwatch Anomaly Detector Structure
+- name: AWS CloudWatch Anomaly Detector Structure
   property_count: 5
   slug: cloudwatch-anomaly-detector-structure
-- name: Cloudwatch Comparison Operator Structure
+- name: AWS CloudWatch Comparison Operator Structure
   property_count: 0
   slug: cloudwatch-comparison-operator-structure
-- name: Cloudwatch Composite Alarm Structure
+- name: AWS CloudWatch Composite Alarm Structure
   property_count: 18
   slug: cloudwatch-composite-alarm-structure
-- name: Cloudwatch Dashboard Body Structure
+- name: AWS CloudWatch Dashboard Body Structure
   property_count: 1
   slug: cloudwatch-dashboard-body-structure
-- name: Cloudwatch Dashboard Entry Structure
+- name: AWS CloudWatch Dashboard Entry Structure
   property_count: 4
   slug: cloudwatch-dashboard-entry-structure
-- name: Cloudwatch Dashboard Validation Message Structure
+- name: AWS CloudWatch Dashboard Validation Message Structure
   property_count: 2
   slug: cloudwatch-dashboard-validation-message-structure
-- name: Cloudwatch Dashboard Widget Structure
+- name: AWS CloudWatch Dashboard Widget Structure
   property_count: 6
   slug: cloudwatch-dashboard-widget-structure
-- name: Cloudwatch Datapoint Structure
+- name: AWS CloudWatch Datapoint Structure
   property_count: 7
   slug: cloudwatch-datapoint-structure
-- name: Cloudwatch Delete Alarms Input Structure
+- name: AWS CloudWatch Delete Alarms Input Structure
   property_count: 1
   slug: cloudwatch-delete-alarms-input-structure
-- name: Cloudwatch Delete Anomaly Detector Input Structure
+- name: AWS CloudWatch Delete Anomaly Detector Input Structure
   property_count: 4
   slug: cloudwatch-delete-anomaly-detector-input-structure
-- name: Cloudwatch Delete Dashboards Input Structure
+- name: AWS CloudWatch Delete Dashboards Input Structure
   property_count: 1
   slug: cloudwatch-delete-dashboards-input-structure
-- name: Cloudwatch Describe Alarm History Input Structure
+- name: AWS CloudWatch Describe Alarm History Input Structure
   property_count: 8
   slug: cloudwatch-describe-alarm-history-input-structure
-- name: Cloudwatch Describe Alarm History Output Structure
+- name: AWS CloudWatch Describe Alarm History Output Structure
   property_count: 2
   slug: cloudwatch-describe-alarm-history-output-structure
-- name: Cloudwatch Describe Alarms For Metric Input Structure
+- name: AWS CloudWatch Describe Alarms For Metric Input Structure
   property_count: 5
   slug: cloudwatch-describe-alarms-for-metric-input-structure
-- name: Cloudwatch Describe Alarms For Metric Output Structure
+- name: AWS CloudWatch Describe Alarms For Metric Output Structure
   property_count: 1
   slug: cloudwatch-describe-alarms-for-metric-output-structure
-- name: Cloudwatch Describe Alarms Input Structure
+- name: AWS CloudWatch Describe Alarms Input Structure
   property_count: 8
   slug: cloudwatch-describe-alarms-input-structure
-- name: Cloudwatch Describe Alarms Output Structure
+- name: AWS CloudWatch Describe Alarms Output Structure
   property_count: 3
   slug: cloudwatch-describe-alarms-output-structure
-- name: Cloudwatch Describe Anomaly Detectors Input Structure
+- name: AWS CloudWatch Describe Anomaly Detectors Input Structure
   property_count: 6
   slug: cloudwatch-describe-anomaly-detectors-input-structure
-- name: Cloudwatch Describe Anomaly Detectors Output Structure
+- name: AWS CloudWatch Describe Anomaly Detectors Output Structure
   property_count: 2
   slug: cloudwatch-describe-anomaly-detectors-output-structure
-- name: Cloudwatch Dimension Filter Structure
+- name: AWS CloudWatch Dimension Filter Structure
   property_count: 2
   slug: cloudwatch-dimension-filter-structure
-- name: Cloudwatch Dimension Structure
+- name: AWS CloudWatch Dimension Structure
   property_count: 2
   slug: cloudwatch-dimension-structure
-- name: Cloudwatch Disable Alarm Actions Input Structure
+- name: AWS CloudWatch Disable Alarm Actions Input Structure
   property_count: 1
   slug: cloudwatch-disable-alarm-actions-input-structure
-- name: Cloudwatch Enable Alarm Actions Input Structure
+- name: AWS CloudWatch Enable Alarm Actions Input Structure
   property_count: 1
   slug: cloudwatch-enable-alarm-actions-input-structure
-- name: Cloudwatch Error Response Structure
+- name: AWS CloudWatch Error Response Structure
   property_count: 2
   slug: cloudwatch-error-response-structure
-- name: Cloudwatch Get Dashboard Input Structure
+- name: AWS CloudWatch Get Dashboard Input Structure
   property_count: 1
   slug: cloudwatch-get-dashboard-input-structure
-- name: Cloudwatch Get Dashboard Output Structure
+- name: AWS CloudWatch Get Dashboard Output Structure
   property_count: 3
   slug: cloudwatch-get-dashboard-output-structure
-- name: Cloudwatch Get Metric Data Input Structure
+- name: AWS CloudWatch Get Metric Data Input Structure
   property_count: 7
   slug: cloudwatch-get-metric-data-input-structure
-- name: Cloudwatch Get Metric Data Output Structure
+- name: AWS CloudWatch Get Metric Data Output Structure
   property_count: 3
   slug: cloudwatch-get-metric-data-output-structure
-- name: Cloudwatch Get Metric Statistics Input Structure
+- name: AWS CloudWatch Get Metric Statistics Input Structure
   property_count: 8
   slug: cloudwatch-get-metric-statistics-input-structure
-- name: Cloudwatch Get Metric Statistics Output Structure
+- name: AWS CloudWatch Get Metric Statistics Output Structure
   property_count: 2
   slug: cloudwatch-get-metric-statistics-output-structure
-- name: Cloudwatch List Dashboards Input Structure
+- name: AWS CloudWatch List Dashboards Input Structure
   property_count: 2
   slug: cloudwatch-list-dashboards-input-structure
-- name: Cloudwatch List Dashboards Output Structure
+- name: AWS CloudWatch List Dashboards Output Structure
   property_count: 2
   slug: cloudwatch-list-dashboards-output-structure
-- name: Cloudwatch List Metric Streams Input Structure
+- name: AWS CloudWatch List Metric Streams Input Structure
   property_count: 2
   slug: cloudwatch-list-metric-streams-input-structure
-- name: Cloudwatch List Metric Streams Output Structure
+- name: AWS CloudWatch List Metric Streams Output Structure
   property_count: 2
   slug: cloudwatch-list-metric-streams-output-structure
-- name: Cloudwatch List Metrics Input Structure
+- name: AWS CloudWatch List Metrics Input Structure
   property_count: 7
   slug: cloudwatch-list-metrics-input-structure
-- name: Cloudwatch List Metrics Output Structure
+- name: AWS CloudWatch List Metrics Output Structure
   property_count: 3
   slug: cloudwatch-list-metrics-output-structure
-- name: Cloudwatch List Tags For Resource Input Structure
+- name: AWS CloudWatch List Tags For Resource Input Structure
   property_count: 1
   slug: cloudwatch-list-tags-for-resource-input-structure
-- name: Cloudwatch List Tags For Resource Output Structure
+- name: AWS CloudWatch List Tags For Resource Output Structure
   property_count: 1
   slug: cloudwatch-list-tags-for-resource-output-structure
-- name: Cloudwatch Message Data Structure
+- name: AWS CloudWatch Message Data Structure
   property_count: 2
   slug: cloudwatch-message-data-structure
-- name: Cloudwatch Metric Alarm Structure
+- name: AWS CloudWatch Metric Alarm Structure
   property_count: 24
   slug: cloudwatch-metric-alarm-structure
-- name: Cloudwatch Metric Characteristics Structure
+- name: AWS CloudWatch Metric Characteristics Structure
   property_count: 1
   slug: cloudwatch-metric-characteristics-structure
-- name: Cloudwatch Metric Data Query Structure
+- name: AWS CloudWatch Metric Data Query Structure
   property_count: 6
   slug: cloudwatch-metric-data-query-structure
-- name: Cloudwatch Metric Data Result Structure
+- name: AWS CloudWatch Metric Data Result Structure
   property_count: 6
   slug: cloudwatch-metric-data-result-structure
-- name: Cloudwatch Metric Datum Structure
+- name: AWS CloudWatch Metric Datum Structure
   property_count: 7
   slug: cloudwatch-metric-datum-structure
-- name: Cloudwatch Metric Math Anomaly Detector Structure
+- name: AWS CloudWatch Metric Math Anomaly Detector Structure
   property_count: 1
   slug: cloudwatch-metric-math-anomaly-detector-structure
-- name: Cloudwatch Metric Stat Structure
+- name: AWS CloudWatch Metric Stat Structure
   property_count: 2
   slug: cloudwatch-metric-stat-structure
-- name: Cloudwatch Metric Stream Entry Structure
+- name: AWS CloudWatch Metric Stream Entry Structure
   property_count: 7
   slug: cloudwatch-metric-stream-entry-structure
-- name: Cloudwatch Metric Stream Filter Structure
+- name: AWS CloudWatch Metric Stream Filter Structure
   property_count: 2
   slug: cloudwatch-metric-stream-filter-structure
-- name: Cloudwatch Metric Structure
+- name: AWS CloudWatch Metric Structure
   property_count: 3
   slug: cloudwatch-metric-structure
-- name: Cloudwatch Put Anomaly Detector Input Structure
+- name: AWS CloudWatch Put Anomaly Detector Input Structure
   property_count: 4
   slug: cloudwatch-put-anomaly-detector-input-structure
-- name: Cloudwatch Put Composite Alarm Input Structure
+- name: AWS CloudWatch Put Composite Alarm Input Structure
   property_count: 11
   slug: cloudwatch-put-composite-alarm-input-structure
-- name: Cloudwatch Put Dashboard Input Structure
+- name: AWS CloudWatch Put Dashboard Input Structure
   property_count: 2
   slug: cloudwatch-put-dashboard-input-structure
-- name: Cloudwatch Put Dashboard Output Structure
+- name: AWS CloudWatch Put Dashboard Output Structure
   property_count: 1
   slug: cloudwatch-put-dashboard-output-structure
-- name: Cloudwatch Put Metric Alarm Input Structure
+- name: AWS CloudWatch Put Metric Alarm Input Structure
   property_count: 19
   slug: cloudwatch-put-metric-alarm-input-structure
-- name: Cloudwatch Put Metric Data Input Structure
+- name: AWS CloudWatch Put Metric Data Input Structure
   property_count: 2
   slug: cloudwatch-put-metric-data-input-structure
-- name: Cloudwatch Put Metric Stream Input Structure
+- name: AWS CloudWatch Put Metric Stream Input Structure
   property_count: 8
   slug: cloudwatch-put-metric-stream-input-structure
-- name: Cloudwatch Put Metric Stream Output Structure
+- name: AWS CloudWatch Put Metric Stream Output Structure
   property_count: 1
   slug: cloudwatch-put-metric-stream-output-structure
-- name: Cloudwatch Range Structure
+- name: AWS CloudWatch Range Structure
   property_count: 2
   slug: cloudwatch-range-structure
-- name: Cloudwatch Set Alarm State Input Structure
+- name: AWS CloudWatch Set Alarm State Input Structure
   property_count: 3
   slug: cloudwatch-set-alarm-state-input-structure
-- name: Cloudwatch Single Metric Anomaly Detector Structure
+- name: AWS CloudWatch Single Metric Anomaly Detector Structure
   property_count: 5
   slug: cloudwatch-single-metric-anomaly-detector-structure
-- name: Cloudwatch Standard Unit Structure
+- name: AWS CloudWatch Standard Unit Structure
   property_count: 0
   slug: cloudwatch-standard-unit-structure
-- name: Cloudwatch State Value Structure
+- name: AWS CloudWatch State Value Structure
   property_count: 0
   slug: cloudwatch-state-value-structure
-- name: Cloudwatch Statistic Set Structure
+- name: AWS CloudWatch Statistic Set Structure
   property_count: 4
   slug: cloudwatch-statistic-set-structure
-- name: Cloudwatch Statistic Structure
+- name: AWS CloudWatch Statistic Structure
   property_count: 0
   slug: cloudwatch-statistic-structure
-- name: Cloudwatch Structure
+- name: AWS CloudWatch Structure
   property_count: 0
   slug: cloudwatch-structure
-- name: Cloudwatch Tag Resource Input Structure
+- name: AWS CloudWatch Tag Resource Input Structure
   property_count: 2
   slug: cloudwatch-tag-resource-input-structure
-- name: Cloudwatch Tag Structure
+- name: AWS CloudWatch Tag Structure
   property_count: 2
   slug: cloudwatch-tag-structure
-- name: Cloudwatch Untag Resource Input Structure
+- name: AWS CloudWatch Untag Resource Input Structure
   property_count: 2
   slug: cloudwatch-untag-resource-input-structure
 jsonld:
@@ -1169,21 +1295,21 @@ modified: '2026-05-19'
 name: AWS CloudWatch
 nav: Providers
 network: true
-overview: 'AWS CloudWatch publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alarms API, Anomaly Detection API, Composite Alarms API, and 5 more. Tagged areas include Alarms, Amazon Web Services, Dashboards, Logs, and Metrics.
+overview: 'AWS CloudWatch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Alarms API, Anomaly Detection API, Composite Alarms API, and 5 more. Tagged areas include Alarms, Amazon Web Services, Dashboards, Logs, and Metrics.
 
 
   The AWS CloudWatch catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AWS CloudWatch''s developer surface includes authentication, engineering blog, FAQ, support, changelog, pricing, developer console, and 18 more developer resources.'
+  AWS CloudWatch''s developer surface includes authentication, engineering blog, FAQ, support, changelog, pricing, developer console, and 22 more developer resources.'
 plans:
-- name: Cloudwatch Plans Pricing
+- name: AWS CloudWatch Plans Pricing
   plan_count: 15
   slug: cloudwatch-plans-pricing
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 10
-  name: Cloudwatch Rate Limits
+  name: AWS CloudWatch Rate Limits
   slug: cloudwatch-rate-limits
 rules:
 - authorship: generated
@@ -1211,9 +1337,26 @@ rules:
   slug: cloudwatch-spectral-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 63.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.68
+      facet: regulatory
+      mean: 15.1
+      score: 33.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 57.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.01
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 73.0
     catalog_earned_first_party: 12.0
     catalog_gap: 42.0
@@ -1221,13 +1364,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 61.7
     contract_governance: 27.3
-    contract_quality: 64.9
-    developer_ergonomics: 63.1
+    contract_quality: 72.7
+    developer_ergonomics: 61.6
     discoverability: 57.1
-    operational_transparency: 50.0
-  previous_composite: 63.1
+    operational_transparency: 45.2
+  previous_composite: 63.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1240,9 +1383,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1250,19 +1393,19 @@ score:
 screenshot: https://apis.io/screenshots/cloudwatch/cloudwatch-2026-06-20T174619.png
 security:
 - kind: authentication
-  name: Cloudwatch Authentication
+  name: AWS CloudWatch Authentication
   slug: cloudwatch-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Cloudwatch Domain Security
+  name: AWS CloudWatch Domain Security
   slug: cloudwatch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cloudwatch Vulnerability Disclosure
+  name: AWS CloudWatch Vulnerability Disclosure
   slug: cloudwatch-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Cloudwatch Trust Center
+  name: AWS CloudWatch Trust Center
   slug: cloudwatch-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: cloudwatch

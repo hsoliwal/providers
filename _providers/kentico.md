@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Auto-generated GraphQL API endpoint for each headless channel in Xperience by Kentico. Supports querying content items with filtering, sorting, pagination, linked items, language variants, taxonomy ta
@@ -276,6 +288,47 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/c/kentico
+- group: commercial
+  href: https://artifacts.apis.io/kentico/terms/kentico-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kentico-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kentico/privacy/kentico-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kentico-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/kentico/deprecation/kentico-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/kentico-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kentico/eligibility/kentico-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kentico-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kentico/data-license/kentico-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kentico-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kentico/xperience-by-kentico-kenticopilot
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kentico/xperience-by-kentico-component-registry
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kentico/xperience-by-kentico-virtual-inbox
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kentico/xperience-by-kentico-labs-e2e-testing
 created: '2026-06-13'
 description: Kentico is an enterprise .NET CMS and digital experience platform offering REST and GraphQL APIs for managing web content, e-commerce, digital marketing, and personalization. Xperience by Kentico provides headless channel GraphQL endpoints auto-generated per channel, a content item .NET API, file storage APIs supporting Azure Blob and Amazon S3, and a management REST service for CRUD operations on CMS objects. The platform supports ASP.NET Core with channel-based licensing covering website, email, and headless channels.
 finops:
@@ -303,35 +356,46 @@ network: true
 overview: 'Kentico is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include CMS, Content Management, Digital Experience Platform, GraphQL, and REST.
 
 
-  Kentico''s developer surface includes documentation, engineering blog, pricing, CLI, authentication, changelog, sandbox, and 41 more developer resources.'
+  Kentico''s developer surface includes documentation, engineering blog, pricing, CLI, authentication, changelog, sandbox, and 50 more developer resources.'
 plans:
 - name: Kentico Plans Pricing
   plan_count: 0
   slug: kentico-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: Kentico Rate Limits
   slug: kentico-rate-limits
 score:
   band: strong
-  composite: 54.9
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    base: 54.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.54
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 33.3
-    developer_ergonomics: 82.1
-    discoverability: 80.8
-    operational_transparency: 56.6
-  previous_composite: 55.5
+    developer_ergonomics: 82.6
+    discoverability: 91.7
+    operational_transparency: 61.9
+  previous_composite: 57.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -341,9 +405,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -371,52 +435,76 @@ skill_count: 25
 skills:
 - name: automation-action
   slug: kentico-digital-experience-automation-action
+  url: https://artifacts.apis.io/kentico/skills/kentico-digital-experience-automation-action.md
 - name: automation-condition
   slug: kentico-digital-experience-automation-condition
+  url: https://artifacts.apis.io/kentico/skills/kentico-digital-experience-automation-condition.md
 - name: automation-trigger
   slug: kentico-digital-experience-automation-trigger
+  url: https://artifacts.apis.io/kentico/skills/kentico-digital-experience-automation-trigger.md
 - name: migrate-code-component
   slug: kentico-kx13-migration-migrate-code-component
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-code-component.md
 - name: migrate-code-global
   slug: kentico-kx13-migration-migrate-code-global
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-code-global.md
 - name: migrate-code-page-visual
   slug: kentico-kx13-migration-migrate-code-page-visual
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-code-page-visual.md
 - name: migrate-code-page-widgets
   slug: kentico-kx13-migration-migrate-code-page-widgets
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-code-page-widgets.md
 - name: migrate-code-page
   slug: kentico-kx13-migration-migrate-code-page
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-code-page.md
 - name: migrate-content-appsettings
   slug: kentico-kx13-migration-migrate-content-appsettings
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-appsettings.md
 - name: migrate-content-audit
   slug: kentico-kx13-migration-migrate-content-audit
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-audit.md
 - name: migrate-content-classes
   slug: kentico-kx13-migration-migrate-content-classes
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-classes.md
 - name: migrate-content-eval
   slug: kentico-kx13-migration-migrate-content-eval
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-eval.md
 - name: migrate-content-fields
   slug: kentico-kx13-migration-migrate-content-fields
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-fields.md
 - name: migrate-content-items
   slug: kentico-kx13-migration-migrate-content-items
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-items.md
 - name: migrate-content-plan
   slug: kentico-kx13-migration-migrate-content-plan
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-plan.md
 - name: migrate-content-run
   slug: kentico-kx13-migration-migrate-content-run
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-run.md
 - name: migrate-content-widgets
   slug: kentico-kx13-migration-migrate-content-widgets
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-widgets.md
 - name: cd-repository-configure
   slug: kentico-project-lifecycle-cd-repository-configure
+  url: https://artifacts.apis.io/kentico/skills/kentico-project-lifecycle-cd-repository-configure.md
 - name: update-xperience
   slug: kentico-project-lifecycle-update-xperience
+  url: https://artifacts.apis.io/kentico/skills/kentico-project-lifecycle-update-xperience.md
 - name: agentify
   slug: kentico-web-development-agentify
+  url: https://artifacts.apis.io/kentico/skills/kentico-web-development-agentify.md
 - name: content-retrieval
   slug: kentico-web-development-content-retrieval
+  url: https://artifacts.apis.io/kentico/skills/kentico-web-development-content-retrieval.md
 - name: design-to-content
   slug: kentico-web-development-design-to-content
+  url: https://artifacts.apis.io/kentico/skills/kentico-web-development-design-to-content.md
 - name: design-validation
   slug: kentico-web-development-design-validation
+  url: https://artifacts.apis.io/kentico/skills/kentico-web-development-design-validation.md
 - name: page-builder-structure
   slug: kentico-web-development-page-builder-structure
+  url: https://artifacts.apis.io/kentico/skills/kentico-web-development-page-builder-structure.md
 slug: kentico
 tags:
 - CMS

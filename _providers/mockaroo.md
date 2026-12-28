@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -55,21 +67,62 @@ apis:
   baseurl_source: declared
   description: Manage named CSV datasets used as lookup sources.
   name: Mockaroo Datasets API
+  phrasing_intents:
+  - id: uploadDataset
+    intent: Upload a CSV dataset
+    question: How do I upload a CSV file so it can be used as a lookup source?
+  - id: deleteDataset
+    intent: Delete a dataset
+    question: How do I remove a dataset I uploaded?
+  phrasing_ops: 2
   slug: mockaroo-datasets-api
 - baseURL: https://api.mockaroo.com
   baseurl_source: declared
   description: Manage long-running background generation jobs.
   name: Mockaroo Downloads API
+  phrasing_intents:
+  - id: getDownload
+    intent: Check a background data generation job
+    question: Has my large mock data job finished yet?
+  - id: cancelDownload
+    intent: Cancel a background data generation job
+    question: Can I cancel a large mock data job that's still running?
+  phrasing_ops: 2
   slug: mockaroo-downloads-api
 - baseURL: https://api.mockaroo.com
   baseurl_source: declared
   description: Generate mock data records on demand in multiple formats.
   name: Mockaroo Generate API
+  phrasing_intents:
+  - id: generateJson
+    intent: Generate mock records as JSON
+    question: How do I generate fake customer data as JSON?
+  - id: generateCsv
+    intent: Generate mock records as CSV
+    question: How do I export generated data as a CSV file?
+  - id: generateTxt
+    intent: Generate mock records as tab-separated text
+    question: How do I get generated data as tab-separated text?
+  - id: generateCustom
+    intent: Generate mock records with a custom delimiter
+    question: How do I generate data using my own field delimiter?
+  - id: generateSql
+    intent: Generate SQL INSERT statements for mock data
+    question: How do I generate SQL insert statements from a mock schema?
+  - id: generateXml
+    intent: Generate mock records as XML
+    question: How do I export generated data as an XML document?
+  phrasing_ops: 6
   slug: mockaroo-generate-api
 - baseURL: https://api.mockaroo.com
   baseurl_source: declared
   description: Discover available built-in field types.
   name: Mockaroo Types API
+  phrasing_intents:
+  - id: listTypes
+    intent: List the built-in field types
+    question: What field types does Mockaroo support for generating mock data?
+  phrasing_ops: 1
   slug: mockaroo-types-api
 artifact_total: 75
 collections:
@@ -103,7 +156,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/mockaroo/capabilities/mockaroo-capability-edges.yml
-  title: ''
+  title: Mockaroo Business Capability Map
   type: CapabilityMap
   url: capabilities/mockaroo-capability-edges.yml
 - group: operate
@@ -115,7 +168,7 @@ common:
   type: Releases
   url: https://github.com/mockaroo/mockaroo-node/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/mockaroo/mockaroo-node/blob/master/LICENSE
 - group: build
@@ -197,39 +250,39 @@ common:
   type: GitHubOrganization
   url: https://github.com/mockaroo
 - group: build
-  title: ''
+  title: mockaroo-node
   type: GitHubRepository
   url: https://github.com/mockaroo/mockaroo-node
 - group: build
-  title: ''
+  title: mockaroo-enterprise
   type: GitHubRepository
   url: https://github.com/mockaroo/mockaroo-enterprise
 - group: build
-  title: ''
+  title: mockaroo-node (Official Node.js client)
   type: SDKs
   url: https://github.com/mockaroo/mockaroo-node
 - group: build
-  title: ''
+  title: NMockaroo (C#)
   type: SDKs
   url: https://github.com/amogram/NMockaroo
 - group: build
-  title: ''
+  title: Mockaroo.NET (C#)
   type: SDKs
   url: https://github.com/Ackara/Mockaroo.NET
 - group: build
-  title: ''
+  title: mockaroo-python (Python)
   type: SDKs
   url: https://github.com/Scarvy/mockaroo-python
 - group: build
-  title: ''
+  title: mockaRoo (R)
   type: SDKs
   url: https://github.com/lockedata/mockaRoo
 - group: build
-  title: ''
+  title: mockaroo.api (Java)
   type: SDKs
   url: https://github.com/djhvscf/mockaroo.api
 - group: build
-  title: ''
+  title: mockaroo-connector (MuleSoft)
   type: SDKs
   url: https://github.com/djuang1/mockaroo-connector
 - group: design
@@ -379,7 +432,7 @@ modified: '2026-06-13'
 name: Mockaroo
 nav: Providers
 network: true
-overview: 'Mockaroo publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Downloads API, Generate API, and 1 more. Tagged areas include Test Data, Mock Data, API Mocking, Data Generation, and Developer Tools.
+overview: 'Mockaroo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Datasets API, Downloads API, Generate API, and 1 more. Tagged areas include Test Data, Mock Data, API Mocking, Data Generation, and Developer Tools.
 
 
   The Mockaroo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -424,9 +477,31 @@ rules:
   slug: mockaroo-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: base
+      contribution: -2.66
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.63
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
@@ -434,16 +509,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 64.5
-    developer_ergonomics: 51.2
-    discoverability: 73.2
-    operational_transparency: 26.3
+    contract_quality: 72.2
+    developer_ergonomics: 50.0
+    discoverability: 66.1
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 48.6
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     contracts:
@@ -456,9 +531,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

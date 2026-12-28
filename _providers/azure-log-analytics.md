@@ -19,60 +19,379 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
+    rate_limit_signal: verified
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 9
-  human_in_the_loop: 0
+- acting_count: 51
+  human_in_the_loop: 3
   name: Azure Log Analytics Agentic Access
-  operation_count: 17
+  operation_count: 91
   slug: azure-log-analytics-agentic-access
-  summary_line: 17 operations · 9 acting
-api_count: 5
+  summary_line: 91 operations · 51 acting · 3 human-in-the-loop
+api_count: 1
 apis:
-- baseURL: https://api.loganalytics.azure.com/v1
-  baseurl_source: declared
-  description: Send log data to Log Analytics workspaces
-  name: Azure Log Analytics Ingestion API
-  slug: azure-log-analytics-ingestion-api
-- baseURL: https://api.loganalytics.azure.com/v1
-  baseurl_source: declared
-  description: Execute KQL queries against Log Analytics workspaces
-  name: Azure Log Analytics Query API
-  slug: azure-log-analytics-query-api
-- baseURL: https://api.loganalytics.azure.com/v1
-  baseurl_source: declared
-  description: Manage saved KQL queries
-  name: Azure Log Analytics Saved Searches API
-  slug: azure-log-analytics-saved-searches-api
 - baseURL: https://api.loganalytics.azure.com/v1
   baseurl_source: declared
   description: Manage workspace tables
   name: Azure Log Analytics Tables API
+  phrasing_intents:
+  - id: Tables_ListByWorkspace
+    intent: List tables in a Log Analytics workspace
+    question: What tables exist in my Log Analytics workspace?
+  - id: Tables_Get
+    intent: Get a Log Analytics workspace table
+    question: How do I read the schema of one table in my Log Analytics workspace?
+  - id: Tables_CreateOrUpdate
+    intent: Create or replace a Log Analytics table
+    question: How do I create a new table in a Log Analytics workspace?
+  - id: Tables_Update
+    intent: Update a Log Analytics table
+    question: Can I change the properties of an existing Log Analytics table?
+  - id: Tables_Delete
+    intent: Delete a Log Analytics table
+    question: How do I delete a table from my Log Analytics workspace?
+  - id: Tables_CancelSearch
+    intent: Cancel a running search on a Log Analytics table
+    question: How do I stop a long-running query against a Log Analytics table?
+  - id: Tables_Migrate
+    intent: Migrate a Log Analytics table to custom logs
+    question: How do I migrate a table from the Data Collector API to custom logs?
+  phrasing_ops: 7
   slug: azure-log-analytics-tables-api
 - baseURL: https://api.loganalytics.azure.com/v1
   baseurl_source: declared
   description: Manage Log Analytics workspaces
   name: Azure Log Analytics Workspaces API
+  phrasing_intents:
+  - id: Workspaces_List
+    intent: List Log Analytics workspaces in a subscription
+    question: Which Log Analytics workspaces exist across my whole subscription?
+  - id: Workspaces_Failover
+    intent: Fail over a workspace to its replication location
+    question: How do I activate failover for a Log Analytics workspace?
+  - id: Workspaces_ListByResourceGroup
+    intent: List Log Analytics workspaces in a resource group
+    question: What workspaces are in one resource group?
+  - id: Workspaces_Get
+    intent: Get a Log Analytics workspace
+    question: How do I look up one Log Analytics workspace by name?
+  - id: Workspaces_CreateOrUpdate
+    intent: Create or update a Log Analytics workspace
+    question: How do I create a new Log Analytics workspace?
+  - id: Workspaces_Update
+    intent: Update a Log Analytics workspace
+    question: How do I change the tags on an existing workspace?
+  - id: Workspaces_Delete
+    intent: Delete a Log Analytics workspace
+    question: How do I delete a Log Analytics workspace?
+  - id: Workspaces_Failback
+    intent: Fail back a workspace from its replication location
+    question: How do I switch a workspace back from its replication location?
+  phrasing_ops: 20
   slug: azure-log-analytics-workspaces-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The AvailableServiceTiers API from Azure Log Analytics — 1 operation(s) for availableservicetiers.
+  name: Azure Log Analytics Available Service Tiers API
+  phrasing_intents:
+  - id: AvailableServiceTiers_ListByWorkspace
+    intent: List available service tiers for a workspace
+    question: Which Log Analytics service tiers can I choose for my workspace?
+  phrasing_ops: 1
+  slug: azure-log-analytics-availableservicetiers-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Clusters API from Azure Log Analytics — 3 operation(s) for clusters.
+  name: Azure Log Analytics Clusters API
+  phrasing_intents:
+  - id: Clusters_List
+    intent: List Log Analytics clusters in a subscription
+    question: Which Log Analytics clusters exist across my whole subscription?
+  - id: Clusters_ListByResourceGroup
+    intent: List Log Analytics clusters in a resource group
+    question: What Log Analytics clusters live in one resource group?
+  - id: Clusters_Get
+    intent: Get a Log Analytics cluster
+    question: How do I look up one Log Analytics cluster by name?
+  - id: Clusters_CreateOrUpdate
+    intent: Create or replace a Log Analytics cluster
+    question: How do I create a new Log Analytics cluster?
+  - id: Clusters_Update
+    intent: Update a Log Analytics cluster
+    question: Can I change the SKU of an existing Log Analytics cluster?
+  - id: Clusters_Delete
+    intent: Delete a Log Analytics cluster
+    question: How do I delete a Log Analytics cluster?
+  phrasing_ops: 6
+  slug: azure-log-analytics-clusters-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The DeletedWorkspaces API from Azure Log Analytics — 2 operation(s) for deletedworkspaces.
+  name: Azure Log Analytics Deleted Workspaces API
+  phrasing_intents:
+  - id: DeletedWorkspaces_List
+    intent: List recently deleted Log Analytics workspaces
+    question: Which Log Analytics workspaces were deleted in my subscription and can still be recovered?
+  - id: DeletedWorkspaces_ListByResourceGroup
+    intent: List recently deleted Log Analytics workspaces
+    question: Which Log Analytics workspaces were deleted in my resource group?
+  phrasing_ops: 2
+  slug: azure-log-analytics-deletedworkspaces-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The IntelligencePacks API from Azure Log Analytics — 3 operation(s) for intelligencepacks.
+  name: Azure Log Analytics Intelligence Packs API
+  phrasing_intents:
+  - id: IntelligencePacks_List
+    intent: List intelligence packs in a workspace
+    question: Which Log Analytics intelligence packs are enabled in my workspace?
+  - id: IntelligencePacks_Disable
+    intent: Disable an intelligence pack
+    question: How do I turn off an intelligence pack in a Log Analytics workspace?
+  - id: IntelligencePacks_Enable
+    intent: Enable an intelligence pack
+    question: How do I turn on an intelligence pack for my Log Analytics workspace?
+  phrasing_ops: 3
+  slug: azure-log-analytics-intelligencepacks-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The LinkedServices API from Azure Log Analytics — 2 operation(s) for linkedservices.
+  name: Azure Log Analytics Linked Services API
+  phrasing_intents:
+  - id: LinkedServices_ListByWorkspace
+    intent: List linked services in a Log Analytics workspace
+    question: Which linked services are configured in my Log Analytics workspace?
+  - id: LinkedServices_Get
+    intent: Get a linked service in a workspace
+    question: How do I view one linked service in my workspace?
+  - id: LinkedServices_CreateOrUpdate
+    intent: Create or update a linked service
+    question: How do I link a storage account or event hub to my workspace?
+  - id: LinkedServices_Delete
+    intent: Delete a linked service
+    question: How do I unlink a storage account from my workspace?
+  phrasing_ops: 4
+  slug: azure-log-analytics-linkedservices-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The LinkedStorageAccounts API from Azure Log Analytics — 2 operation(s) for linkedstorageaccounts.
+  name: Azure Log Analytics Linked Storage Accounts API
+  phrasing_intents:
+  - id: LinkedStorageAccounts_ListByWorkspace
+    intent: List linked storage accounts for a workspace
+    question: Which storage accounts are linked to my Log Analytics workspace?
+  - id: LinkedStorageAccounts_Get
+    intent: Get linked storage accounts of one data source type
+    question: How do I see the storage accounts linked to a workspace for one data source type?
+  - id: LinkedStorageAccounts_CreateOrUpdate
+    intent: Link storage accounts to a workspace
+    question: How do I link a storage account to a Log Analytics workspace?
+  - id: LinkedStorageAccounts_Delete
+    intent: Unlink storage accounts from a workspace
+    question: How do I unlink storage accounts from a workspace?
+  phrasing_ops: 4
+  slug: azure-log-analytics-linkedstorageaccounts-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The NetworkSecurityPerimeterConfigurations API from Azure Log Analytics — 3 operation(s) for networksecurityperimeterconfigurations.
+  name: Azure Log Analytics Network Security Perimeter Configurations API
+  phrasing_intents:
+  - id: Workspaces_ListNSP
+    intent: List network security perimeter configurations
+    question: Which network security perimeter configurations exist in my Log Analytics workspace?
+  - id: Workspaces_GetNSP
+    intent: Get a network security perimeter configuration
+    question: What are the settings of one network security perimeter configuration?
+  - id: Workspaces_ReconcileNSP
+    intent: Reconcile a network security perimeter configuration
+    question: How do I reconcile a network security perimeter configuration with its target state?
+  phrasing_ops: 3
+  slug: azure-log-analytics-networksecurityperimeterconfigurations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Operations API from Azure Log Analytics — 1 operation(s) for operations.
+  name: Azure Log Analytics Operations API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List Log Analytics management operations
+    question: Which management operations does the Log Analytics resource provider support?
+  phrasing_ops: 1
+  slug: azure-log-analytics-operations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The StorageInsights API from Azure Log Analytics — 2 operation(s) for storageinsights.
+  name: Azure Log Analytics Storage Insights API
+  phrasing_intents:
+  - id: StorageInsightConfigs_ListByWorkspace
+    intent: List storage insights in a Log Analytics workspace
+    question: Which storage accounts are connected to my Log Analytics workspace?
+  - id: StorageInsightConfigs_Get
+    intent: Get a storage insight config
+    question: What storage accounts does one storage insight connect to?
+  - id: StorageInsightConfigs_CreateOrUpdate
+    intent: Create or update a storage insight
+    question: How do I connect a storage account to Log Analytics for storage insights?
+  - id: StorageInsightConfigs_Delete
+    intent: Delete a storage insight
+    question: Can I disconnect a storage account from Log Analytics by removing its storage insight?
+  phrasing_ops: 4
+  slug: azure-log-analytics-storageinsights-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Subscriptions API from Azure Log Analytics — 6 operation(s) for subscriptions.
+  name: Azure Log Analytics Subscriptions API
+  phrasing_intents:
+  - id: QueryPacks_List
+    intent: List all Log Analytics query packs in a subscription
+    question: Which Log Analytics query packs exist across my whole subscription?
+  - id: QueryPacks_ListByResourceGroup
+    intent: List Log Analytics query packs in a resource group
+    question: What query packs are in one resource group?
+  - id: QueryPacks_CreateOrUpdateWithoutName
+    intent: Create a query pack without naming it
+    question: Can I create a query pack without giving it a name in the request body?
+  - id: QueryPacks_Get
+    intent: Get a Log Analytics query pack
+    question: How do I read one Log Analytics query pack by name?
+  - id: QueryPacks_CreateOrUpdate
+    intent: Create or update a Log Analytics query pack
+    question: How do I create a Log Analytics query pack with a name?
+  - id: QueryPacks_UpdateTags
+    intent: Update tags on a Log Analytics query pack
+    question: Can I change the tags on a Log Analytics query pack?
+  - id: QueryPacks_Delete
+    intent: Delete a Log Analytics query pack
+    question: How do I delete a Log Analytics query pack?
+  - id: Queries_List
+    intent: List queries in a Log Analytics query pack
+    question: What queries are defined inside a Log Analytics query pack?
+  phrasing_ops: 13
+  slug: azure-log-analytics-subscriptions-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SummaryRules API from Azure Log Analytics — 5 operation(s) for summaryrules.
+  name: Azure Log Analytics Summary Rules API
+  phrasing_intents:
+  - id: SummaryLogs_ListByWorkspace
+    intent: List summary logs in a Log Analytics workspace
+    question: Which summary logs are configured in my Log Analytics workspace?
+  - id: SummaryLogs_Get
+    intent: Get a summary log rule
+    question: What are the settings of one summary log rule?
+  - id: SummaryLogs_CreateOrUpdate
+    intent: Create or update a summary log rule
+    question: How do I create a summary log rule for my Log Analytics workspace?
+  - id: SummaryLogs_Delete
+    intent: Delete a summary log rule
+    question: How do I delete a summary log rule?
+  - id: SummaryLogs_RetryBin
+    intent: Retry a failed summary log bin
+    question: Can I retry a summary log bin that failed?
+  - id: SummaryLogs_Start
+    intent: Start an inactive summary log rule
+    question: How do I start a summary log rule that is currently inactive?
+  - id: SummaryLogs_Stop
+    intent: Stop an active summary log rule
+    question: How do I stop a summary log rule that is currently running?
+  phrasing_ops: 7
+  slug: azure-log-analytics-summaryrules-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Async Operations API from Azure Log Analytics — 1 operation(s) for async operations.
+  name: Azure Log Analytics Async Operations API
+  phrasing_intents:
+  - id: OperationStatuses_Get
+    intent: Check the status of an async Log Analytics operation
+    question: Has my long-running Log Analytics operation finished?
+  phrasing_ops: 1
+  slug: azure-log-analytics-async-operations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Data Export API from Azure Log Analytics — 2 operation(s) for data export.
+  name: Azure Log Analytics Data Export API
+  phrasing_intents:
+  - id: DataExports_ListByWorkspace
+    intent: List data export rules in a workspace
+    question: Which data export rules are configured in my Log Analytics workspace?
+  - id: DataExports_Get
+    intent: Get a data export rule
+    question: How do I view the settings of one data export rule?
+  - id: DataExports_CreateOrUpdate
+    intent: Create or update a data export rule
+    question: How do I export data from my Log Analytics workspace to a storage account?
+  - id: DataExports_Delete
+    intent: Delete a data export rule
+    question: How do I stop exporting data by deleting a data export rule?
+  phrasing_ops: 4
+  slug: azure-log-analytics-data-export-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Data Sources API from Azure Log Analytics — 2 operation(s) for data sources.
+  name: Azure Log Analytics Data Sources API
+  phrasing_intents:
+  - id: DataSources_ListByWorkspace
+    intent: List data sources in a Log Analytics workspace
+    question: Which data sources are connected to my Log Analytics workspace?
+  - id: DataSources_Get
+    intent: Get a Log Analytics data source
+    question: How do I look up one data source in a workspace?
+  - id: DataSources_CreateOrUpdate
+    intent: Create or update a Log Analytics data source
+    question: How do I add a new data source to a Log Analytics workspace?
+  - id: DataSources_Delete
+    intent: Delete a Log Analytics data source
+    question: How do I remove a data source from a Log Analytics workspace?
+  phrasing_ops: 4
+  slug: azure-log-analytics-data-sources-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Saved Searches API from Azure Log Analytics — 2 operation(s) for saved searches.
+  name: Azure Log Analytics Saved Searches API
+  phrasing_intents:
+  - id: SavedSearches_ListByWorkspace
+    intent: List saved searches in a workspace
+    question: What saved searches are saved in my Log Analytics workspace?
+  - id: SavedSearches_Get
+    intent: Get a saved search
+    question: How do I read the definition of one saved search?
+  - id: SavedSearches_CreateOrUpdate
+    intent: Create or update a saved search
+    question: How do I save a new Kusto query as a saved search?
+  - id: SavedSearches_Delete
+    intent: Delete a saved search
+    question: How do I delete a saved search from a workspace?
+  phrasing_ops: 4
+  slug: azure-log-analytics-saved-searches-api
 arazzos:
 - description: List saved searches, inspect one, then delete it if it is uncategorized.
   name: Azure Log Analytics Audit and Clean Up a Saved Search
@@ -116,7 +435,7 @@ arazzos:
 - description: Resolve a workspace, then list its tables and its saved searches together.
   name: Azure Log Analytics Workspace Inventory Report
   slug: azure-log-analytics-workspace-inventory-report-workflow
-artifact_total: 85
+artifact_total: 127
 collections:
 - collection_type: postman
   name: Azure Log Analytics Ingestion API
@@ -143,6 +462,21 @@ collections:
   name: Azure Log Analytics Ingestion Workspaces API
   slug: open-azure-log-analytics-workspaces-api
 common:
+- group: build
+  href: https://artifacts.apis.io/azure-log-analytics/cli/azure-log-analytics-cli.yml
+  title: ''
+  type: CLI
+  url: cli/azure-log-analytics-cli.yml
+- group: design
+  href: https://artifacts.apis.io/azure-log-analytics/conventions/azure-log-analytics-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/azure-log-analytics-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/azure-log-analytics/lifecycle/azure-log-analytics-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/azure-log-analytics-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/azure-log-analytics/rate-limits/azure-log-analytics-rate-limits.yml
   title: ''
@@ -285,7 +619,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Azure/azure-rest-api-specs/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Azure/azure-rest-api-specs/blob/main/LICENSE
 - group: agent
@@ -314,72 +648,72 @@ common:
   url: https://www.postman.com/kinlaneapi/azure-log-analytics/overview
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-audit-and-cleanup-saved-search-workflow.yml
-  title: ''
+  title: Azure Log Analytics Audit and Clean Up a Saved Search
   type: Arazzo
   url: arazzo/azure-log-analytics-audit-and-cleanup-saved-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-create-workspace-and-baseline-table-workflow.yml
-  title: ''
+  title: Azure Log Analytics Create Workspace and Baseline Custom Table
   type: Arazzo
   url: arazzo/azure-log-analytics-create-workspace-and-baseline-table-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-cross-workspace-query-workflow.yml
-  title: ''
+  title: Azure Log Analytics Cross-Workspace Query
   type: Arazzo
   url: arazzo/azure-log-analytics-cross-workspace-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-discover-and-query-workspace-workflow.yml
-  title: ''
+  title: Azure Log Analytics Discover and Query Workspace
   type: Arazzo
   url: arazzo/azure-log-analytics-discover-and-query-workspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-ingest-and-verify-workflow.yml
-  title: ''
+  title: Azure Log Analytics Ingest Logs and Verify
   type: Arazzo
   url: arazzo/azure-log-analytics-ingest-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-list-saved-searches-and-run-workflow.yml
-  title: ''
+  title: Azure Log Analytics Browse Saved Searches and Run One
   type: Arazzo
   url: arazzo/azure-log-analytics-list-saved-searches-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-list-tables-then-query-workflow.yml
-  title: ''
+  title: Azure Log Analytics Inspect Table Schema then Query
   type: Arazzo
   url: arazzo/azure-log-analytics-list-tables-then-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-promote-query-to-saved-search-workflow.yml
-  title: ''
+  title: Azure Log Analytics Validate then Save a KQL Query
   type: Arazzo
   url: arazzo/azure-log-analytics-promote-query-to-saved-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-provision-table-and-ingest-workflow.yml
-  title: ''
+  title: Azure Log Analytics Provision Custom Table then Ingest and Verify
   type: Arazzo
   url: arazzo/azure-log-analytics-provision-table-and-ingest-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-query-workspace-by-name-workflow.yml
-  title: ''
+  title: Azure Log Analytics Query Workspace by Name (GET)
   type: Arazzo
   url: arazzo/azure-log-analytics-query-workspace-by-name-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-resolve-workspace-and-run-kql-workflow.yml
-  title: ''
+  title: Azure Log Analytics Resolve Workspace by Resource Group and Run KQL
   type: Arazzo
   url: arazzo/azure-log-analytics-resolve-workspace-and-run-kql-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-saved-search-to-query-workflow.yml
-  title: ''
+  title: Azure Log Analytics Run a Saved Search
   type: Arazzo
   url: arazzo/azure-log-analytics-saved-search-to-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-update-workspace-retention-workflow.yml
-  title: ''
+  title: Azure Log Analytics Update Workspace Retention and Verify
   type: Arazzo
   url: arazzo/azure-log-analytics-update-workspace-retention-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-workspace-inventory-report-workflow.yml
-  title: ''
+  title: Azure Log Analytics Workspace Inventory Report
   type: Arazzo
   url: arazzo/azure-log-analytics-workspace-inventory-report-workflow.yml
 - group: start
@@ -460,6 +794,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/azure-log-analytics-vocabulary.yaml
+- group: other
+  href: https://artifacts.apis.io/azure-log-analytics/privacy/azure-log-analytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/azure-log-analytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/azure-log-analytics/compliance/azure-log-analytics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/azure-log-analytics-compliance.yml
 created: '2024-01-01'
 description: Azure Log Analytics is a service that helps you collect and analyze data generated by resources in your cloud and on-premises environments, providing query, management, and data collection APIs for monitoring and analytics.
 examples:
@@ -530,6 +874,96 @@ integrations:
 - description: Manage Log Analytics resources programmatically through Azure Resource Manager REST APIs.
   name: Azure Resource Manager
 json_schemas:
+- name: AvailableServiceTier
+  property_count: 7
+  slug: azure-log-analytics-available-service-tier
+- name: ClusterListResult
+  property_count: 2
+  slug: azure-log-analytics-cluster-list-result
+- name: ClusterPatch
+  property_count: 4
+  slug: azure-log-analytics-cluster-patch
+- name: Cluster
+  property_count: 9
+  slug: azure-log-analytics-cluster
+- name: DataExportListResult
+  property_count: 2
+  slug: azure-log-analytics-data-export-list-result
+- name: DataExport
+  property_count: 5
+  slug: azure-log-analytics-data-export
+- name: DataSourceListResult
+  property_count: 2
+  slug: azure-log-analytics-data-source-list-result
+- name: DataSource
+  property_count: 8
+  slug: azure-log-analytics-data-source
+- name: IntelligencePack
+  property_count: 3
+  slug: azure-log-analytics-intelligence-pack
+- name: LinkedServiceListResult
+  property_count: 2
+  slug: azure-log-analytics-linked-service-list-result
+- name: LinkedService
+  property_count: 6
+  slug: azure-log-analytics-linked-service
+- name: LinkedStorageAccountsListResult
+  property_count: 2
+  slug: azure-log-analytics-linked-storage-accounts-list-result
+- name: LinkedStorageAccountsResource
+  property_count: 5
+  slug: azure-log-analytics-linked-storage-accounts-resource
+- name: LogAnalyticsQueryPackListResult
+  property_count: 2
+  slug: azure-log-analytics-log-analytics-query-pack-list-result
+- name: LogAnalyticsQueryPackQueryListResult
+  property_count: 2
+  slug: azure-log-analytics-log-analytics-query-pack-query-list-result
+- name: LogAnalyticsQueryPackQuery
+  property_count: 5
+  slug: azure-log-analytics-log-analytics-query-pack-query
+- name: LogAnalyticsQueryPackQuerySearchProperties
+  property_count: 2
+  slug: azure-log-analytics-log-analytics-query-pack-query-search-properties
+- name: LogAnalyticsQueryPack
+  property_count: 7
+  slug: azure-log-analytics-log-analytics-query-pack
+- name: NetworkSecurityPerimeterConfigurationListResult
+  property_count: 2
+  slug: azure-log-analytics-network-security-perimeter-configuration-list-result
+- name: NetworkSecurityPerimeterConfiguration
+  property_count: 5
+  slug: azure-log-analytics-network-security-perimeter-configuration
+- name: OperationListResult
+  property_count: 2
+  slug: azure-log-analytics-operation-list-result
+- name: OperationStatus
+  property_count: 6
+  slug: azure-log-analytics-operation-status
+- name: StorageInsightListResult
+  property_count: 2
+  slug: azure-log-analytics-storage-insight-list-result
+- name: StorageInsight
+  property_count: 7
+  slug: azure-log-analytics-storage-insight
+- name: SummaryLogsListResult
+  property_count: 2
+  slug: azure-log-analytics-summary-logs-list-result
+- name: SummaryLogsRetryBin
+  property_count: 1
+  slug: azure-log-analytics-summary-logs-retry-bin
+- name: SummaryLogs
+  property_count: 6
+  slug: azure-log-analytics-summary-logs
+- name: Table
+  property_count: 4
+  slug: azure-log-analytics-table
+- name: TablesListResult
+  property_count: 1
+  slug: azure-log-analytics-tables-list-result
+- name: TagsResource
+  property_count: 1
+  slug: azure-log-analytics-tags-resource
 - name: LogEntry
   property_count: 3
   slug: ingestion-api-log-entry
@@ -587,13 +1021,13 @@ modified: '2026-05-19'
 name: Azure Log Analytics
 nav: Providers
 network: true
-overview: 'Azure Log Analytics is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Ingestion API, Query API, Saved Searches API, and 2 more. Tagged areas include Analytics, Microsoft Azure, Cloud, Logging, and Monitoring.
+overview: 'Azure Log Analytics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Tables API, Workspaces API, Available Service Tiers API, and 14 more. Tagged areas include Analytics, Microsoft Azure, Cloud, Logging, and Monitoring.
 
 
   The Azure Log Analytics catalog on APIs.io includes 4 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Azure Log Analytics'' developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, pricing, support, and 62 more developer resources.'
+  Azure Log Analytics'' developer surface includes CLI, engineering blog, authentication, developer portal, documentation, getting-started guide, pricing, and 67 more developer resources.'
 plans:
 - name: Azure Log Analytics Plans Pricing
   plan_count: 2
@@ -616,16 +1050,16 @@ rules:
     warn: 3
   slug: azure-log-analytics-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 117
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Azure Log Analytics API Rules
-  rule_count: 76
+  rule_count: 58
   severity_counts:
-    error: 69
+    error: 50
     hint: 0
-    info: 4
-    warn: 3
+    info: 1
+    warn: 7
   slug: azure-log-analytics-rules
 - authorship: generated
   effective_rule_count: 86
@@ -646,43 +1080,71 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 67.6
+  composite: 75.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: base
+      contribution: 3.46
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 65.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.95
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 83.0
+    artifact_dirs: 43
+    catalog_earned: 80.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 32.0
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.9
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 30.5
-    developer_ergonomics: 79.8
-    discoverability: 78.3
-    operational_transparency: 52.6
+    contract_quality: 64.6
+    developer_ergonomics: 82.6
+    discoverability: 83.3
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 62.7
+  previous_composite: 75.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 8
-      marker_coverage: 100.0
-      total: 8
+      derived: 0
+      marker_coverage: 0.0
+      total: 17
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

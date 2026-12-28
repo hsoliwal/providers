@@ -16,33 +16,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,31 +71,61 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Octopus Deploy — 1 operation(s) for accounts.
   name: Octopus Deploy Accounts API
+  phrasing_intents:
+  - id: getSpaces1Accounts
+    intent: List accounts in the default space
+    question: What accounts are defined in the default space?
+  phrasing_ops: 1
   slug: octopus-deploy-accounts-api
 - baseURL: https://your-octopus.example/api
   baseurl_source: declared
   description: The Environments API from Octopus Deploy — 1 operation(s) for environments.
   name: Octopus Deploy Environments API
+  phrasing_intents:
+  - id: getSpaces1Environments
+    intent: List environments in the default space
+    question: What environments are defined in my default space?
+  phrasing_ops: 1
   slug: octopus-deploy-environments-api
 - baseURL: https://your-octopus.example/api
   baseurl_source: declared
   description: The Feeds API from Octopus Deploy — 1 operation(s) for feeds.
   name: Octopus Deploy Feeds API
+  phrasing_intents:
+  - id: getFeeds
+    intent: List package feeds
+    question: Which package feeds are configured in Octopus Deploy?
+  phrasing_ops: 1
   slug: octopus-deploy-feeds-api
 - baseURL: https://your-octopus.example/api
   baseurl_source: declared
   description: The Machines API from Octopus Deploy — 1 operation(s) for machines.
   name: Octopus Deploy Machines API
+  phrasing_intents:
+  - id: getSpaces1Machines
+    intent: List deployment targets in the default space
+    question: Which deployment targets are registered in the default space?
+  phrasing_ops: 1
   slug: octopus-deploy-machines-api
 - baseURL: https://your-octopus.example/api
   baseurl_source: declared
   description: The Projects API from Octopus Deploy — 1 operation(s) for projects.
   name: Octopus Deploy Projects API
+  phrasing_intents:
+  - id: getSpaces1Projects
+    intent: List projects in the default space
+    question: What projects are in the default space?
+  phrasing_ops: 1
   slug: octopus-deploy-projects-api
 - baseURL: https://your-octopus.example/api
   baseurl_source: declared
   description: The Root API from Octopus Deploy — 1 operation(s) for root.
   name: Octopus Deploy Root API
+  phrasing_intents:
+  - id: getRoot
+    intent: Get the API root hypermedia document
+    question: Where do I start when calling the Octopus Deploy REST API?
+  phrasing_ops: 1
   slug: octopus-deploy-root-api
 artifact_total: 26
 collections:
@@ -275,7 +317,7 @@ common:
   type: SDKs
   url: https://github.com/OctopusDeploy/OctopusClients
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/OctopusDeploy/mcp-server
 - group: agent
@@ -284,9 +326,31 @@ common:
   url: https://octopus.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/octopus-deploy/capabilities/octopus-deploy-capability-edges.yml
-  title: ''
+  title: Octopus Deploy Business Capability Map
   type: CapabilityMap
   url: capabilities/octopus-deploy-capability-edges.yml
+- group: other
+  href: https://artifacts.apis.io/octopus-deploy/privacy/octopus-deploy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/octopus-deploy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/octopus-deploy/compliance/octopus-deploy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/octopus-deploy-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/octopusdeploy/OctopusTentacle
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/octopusdeploy/github-agent-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/octopusdeploy/octopus-claude-plugins
 coverage:
   checked: '2026-10-04'
   detail: Documentation pages exist but no OpenAPI or other machine‑readable contract was found.
@@ -301,7 +365,7 @@ finops:
 - has_sources: true
   method: derived
   name: Octopus Deploy Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: octopus-deploy-finops
   template: false
@@ -315,13 +379,13 @@ modified: '2026-05-19'
 name: Octopus Deploy
 nav: Providers
 network: true
-overview: 'Octopus Deploy publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Environments API, Feeds API, and 4 more. Tagged areas include DevOps, Continuous Delivery, Deployment Automation, Release Management, and Runbooks.
+overview: 'Octopus Deploy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Accounts API, Environments API, Feeds API, and 4 more. Tagged areas include DevOps, Continuous Delivery, Deployment Automation, Release Management, and Runbooks.
 
 
   The Octopus Deploy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Octopus Deploy''s developer surface includes CLI, changelog, getting-started guide, authentication, documentation, pricing, signup flow, and 33 more developer resources.'
+  Octopus Deploy''s developer surface includes CLI, changelog, getting-started guide, authentication, documentation, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Octopus Deploy Plans Pricing
   plan_count: 3
@@ -329,7 +393,7 @@ plans:
 - name: Octopus Deploy Price Estimates
   plan_count: 0
   slug: octopus-deploy-price-estimates
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 2
   name: Octopus Deploy Rate Limits
@@ -353,23 +417,34 @@ scopes:
   slug: octopus-deploy-scopes
   summary_line: 1 scope · clientCredentials
 score:
-  band: strong
-  composite: 59.1
+  band: exemplar
+  composite: 67.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    base: 63.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.73
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 40.4
-    developer_ergonomics: 56.0
-    discoverability: 75.0
-    operational_transparency: 44.7
+    contract_quality: 46.0
+    developer_ergonomics: 65.6
+    discoverability: 87.5
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -377,7 +452,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 63.3
+  previous_composite: 67.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -398,9 +473,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

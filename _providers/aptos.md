@@ -11,33 +11,46 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -60,36 +73,125 @@ apis:
   baseurl_source: declared
   description: Access to accounts, resources, and modules
   name: Aptos Accounts API
+  phrasing_intents:
+  - id: get_account
+    intent: Get an account's authentication key and sequence number
+    question: What authentication key and sequence number does an account have?
+  - id: get_account_resources
+    intent: List an account's resources
+    question: What resources does an account hold?
+  - id: get_account_balance
+    intent: Get an account's coin balance
+    question: How many coins does an account hold?
+  - id: get_account_modules
+    intent: List an account's modules
+    question: Which modules does an account own?
+  - id: get_account_resource
+    intent: Get one resource from an account
+    question: What value does a specific resource in an account hold?
+  - id: get_account_module
+    intent: Get a module from an account
+    question: How do I read a smart contract module like Coin from an account at a specific ledger version?
+  phrasing_ops: 6
   slug: aptos-accounts-api
 - baseURL: https://api.mainnet.aptoslabs.com/v1
   baseurl_source: declared
   description: Access to blocks
   name: Aptos Blocks API
+  phrasing_intents:
+  - id: get_block_by_height
+    intent: Get a block by height
+    question: How do I see the transactions in a block at a given height?
+  - id: get_block_by_version
+    intent: Get a block's transactions by ledger version
+    question: How do I fetch all transactions inside a specific Aptos block version?
+  phrasing_ops: 2
   slug: aptos-blocks-api
 - baseURL: https://api.mainnet.aptoslabs.com/v1
   baseurl_source: declared
   description: Access to events
   name: Aptos Events API
+  phrasing_intents:
+  - id: get_events_by_creation_number
+    intent: Get an account's events by creation number
+    question: How do I read the events an account has emitted, given the event type's creation number?
+  - id: get_events_by_event_handle
+    intent: Get an account's events by event handle
+    question: How do I read events for a specific event type on an account using its event handle?
+  phrasing_ops: 2
   slug: aptos-events-api
 - baseURL: https://api.mainnet.aptoslabs.com/v1
   baseurl_source: declared
   description: General information
   name: Aptos General API
+  phrasing_intents:
+  - id: spec
+    intent: Open the API explorer UI
+    question: How do I explore the Aptos API in a browser?
+  - id: info
+    intent: Get basic node information
+    question: What role type does this node have?
+  - id: healthy
+    intent: Check node health
+    question: Is my node healthy right now?
+  - id: get_ledger_info
+    intent: Get the latest ledger information
+    question: What is the latest ledger version and epoch?
+  phrasing_ops: 4
   slug: aptos-general-api
 - baseURL: https://api.mainnet.aptoslabs.com/v1
   baseurl_source: declared
   description: Access to tables
   name: Aptos Tables API
+  phrasing_intents:
+  - id: get_table_item
+    intent: Get a table item by key
+    question: How do I read a Move table item at a specific ledger version?
+  - id: get_raw_table_item
+    intent: Get a table item as raw bytes
+    question: Can I fetch a table item's raw bytes without type info?
+  phrasing_ops: 2
   slug: aptos-tables-api
 - baseURL: https://api.mainnet.aptoslabs.com/v1
   baseurl_source: declared
   description: Access to transactions
   name: Aptos Transactions API
+  phrasing_intents:
+  - id: get_transactions
+    intent: List committed transactions
+    question: How do I get the latest committed transactions on Aptos?
+  - id: submit_transaction
+    intent: Submit a signed transaction
+    question: How do I submit a signed transaction to Aptos?
+  - id: get_transaction_by_hash
+    intent: Look up a transaction by hash
+    question: How do I look up a committed transaction by its hash?
+  - id: wait_transaction_by_hash
+    intent: Wait for a transaction to commit
+    question: How do I wait for a pending transaction to be committed?
+  - id: get_transaction_by_version
+    intent: Get a transaction by version
+    question: How do I fetch a transaction by its ledger version?
+  - id: get_transactions_auxiliary_info
+    intent: Get auxiliary info for a version range
+    question: How do I find transaction indices within blocks for a ledger version range?
+  - id: get_account_transactions
+    intent: List an account's committed transactions
+    question: How do I list an account's committed sequence-number transactions?
+  - id: get_account_transaction_summaries
+    intent: Summarize an account's transactions
+    question: How do I get sender, hash and version summaries of an account's transactions?
+  phrasing_ops: 12
   slug: aptos-transactions-api
 - baseURL: https://api.mainnet.aptoslabs.com/v1
   baseurl_source: declared
   description: View functions,
   name: Aptos View API
+  phrasing_intents:
+  - id: view
+    intent: Execute a Move view function on-chain
+    question: How do I call a read-only Move function on Aptos without signing a transaction?
+  phrasing_ops: 1
   slug: aptos-view-api
 artifact_total: 261
 collections:
@@ -237,6 +339,43 @@ common:
   title: ''
   type: FinOps
   url: finops/aptos-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptos/terms/aptos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aptos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aptos/privacy/aptos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aptos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aptos/eligibility/aptos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aptos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aptos/ai-preferences/aptos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aptos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptos/data-license/aptos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aptos-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/aptos-labs/aptos-agent-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/aptos-labs/aptos-ai
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://aptos.dev/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: Aptos is a Move-based Layer 1 blockchain platform that exposes a REST API for reading on-chain state and submitting transactions, a GraphQL Indexer API for high-level queries over processed blockchain data (NFTs, objects, custom Move contracts), and a gRPC Transaction Stream for real-time and historical event feeds. Public endpoints are provided by Aptos Labs for mainnet, testnet, and devnet; enhanced rate limits are available through Geomi (formerly Aptos Labs Developer Portal).
 examples:
@@ -930,13 +1069,13 @@ modified: '2026-09-16'
 name: Aptos
 nav: Providers
 network: true
-overview: 'Aptos publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Blocks API, Events API, and 7 more. Tagged areas include Blockchain, Web3, Move, Layer 1, and Cryptocurrency.
+overview: 'Aptos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Blocks API, Events API, and 7 more. Tagged areas include Blockchain, Web3, Move, Layer 1, and Cryptocurrency.
 
 
   The Aptos catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Aptos'' developer surface includes developer portal, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 17 more developer resources.'
+  Aptos'' developer surface includes developer portal, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 25 more developer resources.'
 plans:
 - name: Aptos Plans Pricing
   plan_count: 8
@@ -944,7 +1083,7 @@ plans:
 - name: Aptos Price Estimates
   plan_count: 0
   slug: aptos-price-estimates
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: Aptos Rate Limits
@@ -963,23 +1102,40 @@ rules:
   slug: aptos-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 59.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.09
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 31
     catalog_earned: 69.3
     catalog_earned_first_party: 12.0
     catalog_gap: 45.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 9.8
-    contract_quality: 58.8
-    developer_ergonomics: 77.4
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 55.8
+    contract_quality: 65.6
+    developer_ergonomics: 81.9
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     contracts:
@@ -992,9 +1148,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

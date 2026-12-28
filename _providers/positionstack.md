@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Positionstack Agentic Access
+  name: positionstack Agentic Access
   operation_count: 2
   slug: positionstack-agentic-access
   summary_line: 2 operations
@@ -55,11 +67,21 @@ apis:
   baseurl_source: declared
   description: Convert addresses, place names, or partial location strings into geographic coordinates.
   name: positionstack Forward Geocoding API
+  phrasing_intents:
+  - id: forwardGeocode
+    intent: Geocode an address to coordinates
+    question: How do I turn a street address into latitude and longitude?
+  phrasing_ops: 1
   slug: positionstack-forward-geocoding-api
 - baseURL: https://api.positionstack.com/v1
   baseurl_source: declared
   description: Convert latitude/longitude coordinates into a full address with locality, region, and country.
   name: positionstack Reverse Geocoding API
+  phrasing_intents:
+  - id: reverseGeocode
+    intent: Convert coordinates into an address
+    question: How do I get the address for a latitude and longitude?
+  phrasing_ops: 1
   slug: positionstack-reverse-geocoding-api
 arazzos:
 - description: Forward geocode an address and branch on the match confidence to either enrich or re-verify the result.
@@ -89,6 +111,65 @@ collections:
   name: positionstack
   slug: open-positionstack
 common:
+- group: agent
+  href: https://artifacts.apis.io/positionstack/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/positionstack/rules/positionstack-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/positionstack-rules.yml
+- group: design
+  href: https://artifacts.apis.io/positionstack/rules/positionstack-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/positionstack-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/positionstack/data-model/positionstack-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/positionstack-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/positionstack/errors/positionstack-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/positionstack-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/positionstack/conformance/positionstack-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/positionstack-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/positionstack/overlays/positionstack-forward-geocoding-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/positionstack-forward-geocoding-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/positionstack/llms/positionstack-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/positionstack-llms.txt
+- group: other
+  href: https://artifacts.apis.io/positionstack/hosts/positionstack-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/positionstack-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/positionstack/vendors/positionstack-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/positionstack-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://positionstack.com/login
+- group: other
+  href: https://artifacts.apis.io/positionstack/capabilities/positionstack-capability-edges.yml
+  title: positionstack Business Capability Map
+  type: X-CapabilityMap
+  url: capabilities/positionstack-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -114,17 +195,17 @@ common:
   url: https://www.postman.com/kinlaneapi/positionstack/overview
 - group: design
   href: https://artifacts.apis.io/positionstack/arazzo/positionstack-geocode-confidence-branch-workflow.yml
-  title: ''
+  title: positionstack Geocode with Confidence Branch
   type: Arazzo
   url: arazzo/positionstack-geocode-confidence-branch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/positionstack/arazzo/positionstack-geocode-roundtrip-workflow.yml
-  title: ''
+  title: positionstack Geocode Roundtrip
   type: Arazzo
   url: arazzo/positionstack-geocode-roundtrip-workflow.yml
 - group: design
   href: https://artifacts.apis.io/positionstack/arazzo/positionstack-reverse-enrich-place-workflow.yml
-  title: ''
+  title: positionstack Reverse Geocode Enriched Place Profile
   type: Arazzo
   url: arazzo/positionstack-reverse-enrich-place-workflow.yml
 - group: company
@@ -216,16 +297,16 @@ created: '2026-05-28'
 description: Forward and Reverse Batch Geocoding REST API by positionstack (an apilayer product, owned by Idera, Inc.). Convert addresses to coordinates and coordinates to addresses across 2+ billion global places, with optional data modules for country, timezone, sun, and bounding-box enrichment.
 examples:
 - key_count: 2
-  name: Positionstack Batch Forward Example
+  name: positionstack Batch Forward Example
   slug: positionstack-batch-forward-example
 - key_count: 2
-  name: Positionstack Error Example
+  name: positionstack Error Example
   slug: positionstack-error-example
 - key_count: 2
-  name: Positionstack Forward Geocode Example
+  name: positionstack Forward Geocode Example
   slug: positionstack-forward-geocode-example
 - key_count: 2
-  name: Positionstack Reverse Geocode Example
+  name: positionstack Reverse Geocode Example
   slug: positionstack-reverse-geocode-example
 features:
 - description: Convert addresses, place names, and postal codes into geographic coordinates.
@@ -257,7 +338,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Positionstack Finops
+  name: positionstack Finops
   primary_unit: requests
   service_category: ''
   slug: positionstack-finops
@@ -282,7 +363,7 @@ json_schemas:
   property_count: 20
   slug: positionstack-location
 json_structures:
-- name: Positionstack Location Structure
+- name: positionstack Location Structure
   property_count: 0
   slug: positionstack-location-structure
 jsonld:
@@ -295,24 +376,24 @@ modified: '2026-05-29'
 name: positionstack
 nav: Providers
 network: true
-overview: 'positionstack publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Forward Geocoding API and Reverse Geocoding API. Tagged areas include Geocoding, Reverse Geocoding, Maps, Location, and Address Validation.
+overview: 'positionstack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Forward Geocoding API and Reverse Geocoding API. Tagged areas include Geocoding, Reverse Geocoding, Maps, Location, and Address Validation.
 
 
   The positionstack catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  positionstack''s developer surface includes authentication, developer portal, signup flow, pricing, documentation, getting-started guide, engineering blog, and 21 more developer resources.'
+  positionstack''s developer surface includes authentication, developer portal, signup flow, pricing, documentation, getting-started guide, engineering blog, and 33 more developer resources.'
 plans:
-- name: Positionstack Plans Pricing
+- name: positionstack Plans Pricing
   plan_count: 5
   slug: positionstack-plans-pricing
-- name: Positionstack Price Estimates
+- name: positionstack Price Estimates
   plan_count: 0
   slug: positionstack-price-estimates
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Positionstack Rate Limits
+  name: positionstack Rate Limits
   slug: positionstack-rate-limits
 rules:
 - authorship: generated
@@ -340,38 +421,52 @@ rules:
   slug: positionstack-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 59.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 58.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.04
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 81.0
+    artifact_dirs: 40
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 84.2
-    contract_governance: 27.3
-    contract_quality: 66.9
-    developer_ergonomics: 57.1
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 72.9
+    developer_ergonomics: 63.3
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 60.4
+    operational_transparency: 31.0
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -380,11 +475,11 @@ score:
 screenshot: https://apis.io/screenshots/positionstack/positionstack-2026-08-17T124828.png
 security:
 - kind: authentication
-  name: Positionstack Authentication
+  name: positionstack Authentication
   slug: positionstack-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Positionstack Domain Security
+  name: positionstack Domain Security
   slug: positionstack-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: positionstack

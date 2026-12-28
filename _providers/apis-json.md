@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.8
-  scored_at: '2026-11-06'
+  score: 3.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The APIs.json specification defines a machine-readable JSON or YAML format for describing API operations. Unlike OpenAPI which describes the technical interface of a single API, APIs.json describes th
@@ -102,11 +114,11 @@ common:
 - group: design
   title: ''
   type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/apis-json/refs/heads/main/rules/apis-json-spectral-rules.yml
+  url: https://artifacts.apis.io/apis-json/rules/apis-json-spectral-rules.yml
 - group: design
   title: ''
   type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/apis-json/refs/heads/main/vocabulary/apis-json-vocabulary.yaml
+  url: https://artifacts.apis.io/apis-json/vocabulary/apis-json-vocabulary.yaml
 - group: docs
   title: Reserved property type reference
   type: APIReference
@@ -285,7 +297,7 @@ plans:
 - name: Apis Json Plans Pricing
   plan_count: 0
   slug: apis-json-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Apis Json Rate Limits
@@ -314,10 +326,26 @@ rules:
     warn: 12
   slug: apis-json-spectral-rules
 score:
-  band: thin
-  composite: 26.7
+  band: emerging
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.58
+      facet: regulatory
+      mean: 15.1
+      score: 4.6
+      weight: 0.15
+    - against: base
+      contribution: -2.96
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 29.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.07
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -327,11 +355,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 45.5
-    contract_quality: 33.2
-    developer_ergonomics: 23.8
-    discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 26.7
+    contract_quality: 39.5
+    developer_ergonomics: 23.3
+    discoverability: 71.4
+    operational_transparency: 19.0
+  open_source:
+    applies: true
+    score: 0.0
+  previous_composite: 25.1
   provenance:
     conformance: first-party
   regulatory:
@@ -339,9 +370,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -15,53 +15,86 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: quarter
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 3
+- acting_count: 9
   human_in_the_loop: 0
   name: Google Cloud Assured Workloads Agentic Access
-  operation_count: 6
+  operation_count: 17
   slug: google-cloud-assured-workloads-agentic-access
-  summary_line: 6 operations · 3 acting
+  summary_line: 17 operations · 9 acting
 api_count: 1
 apis:
 - baseURL: https://assuredworkloads.googleapis.com
   baseurl_source: declared
-  description: Operations for managing compliance violations
-  name: Google Cloud Assured Workloads Violations API
-  slug: google-cloud-assured-workloads-violations-api
-- baseURL: https://assuredworkloads.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing assured workloads
-  name: Google Cloud Assured Workloads API
-  slug: google-cloud-assured-workloads-workloads-api
-artifact_total: 19
+  description: The Cloud Assured Workloads Organizations API from Google Cloud Assured Workloads — 14 operation(s) for cloud assured workloads organizations.
+  name: Google Cloud Assured Workloads Cloud Assured Workloads Organizations API
+  phrasing_intents:
+  - id: assuredworkloads.organizations.locations.workloads.enableResourceMonitoring
+    intent: Enable resource violation monitoring
+    question: How do I turn on resource violation monitoring for an Assured Workload?
+  - id: assuredworkloads.organizations.locations.workloads.create
+    intent: Create an Assured Workload
+    question: How do I create a new Assured Workload for a compliance regime?
+  - id: assuredworkloads.organizations.locations.workloads.list
+    intent: List Assured Workloads
+    question: Which Assured Workloads exist under a given CRM node?
+  - id: assuredworkloads.organizations.locations.workloads.delete
+    intent: Delete an Assured Workload
+    question: How do I delete an Assured Workload?
+  - id: assuredworkloads.organizations.locations.workloads.get
+    intent: Get an Assured Workload
+    question: What compliance regime and status does a given Assured Workload have?
+  - id: assuredworkloads.organizations.locations.workloads.patch
+    intent: Update an Assured Workload
+    question: Can I rename an existing Assured Workload or change its labels?
+  - id: assuredworkloads.organizations.locations.workloads.restrictAllowedResources
+    intent: Restrict allowed resources in a workload
+    question: How do I limit which GCP products can be used in an Assured Workload?
+  - id: assuredworkloads.organizations.locations.workloads.enableComplianceUpdates
+    intent: Enable compliance updates for a workload
+    question: How do I get compliance updates for an Assured Workload?
+  phrasing_ops: 17
+  slug: google-cloud-assured-workloads-organizations-api
+artifact_total: 25
 collections:
 - collection_type: postman
   name: Google Cloud Assured Workloads Violations API
@@ -79,6 +112,88 @@ collections:
   name: Google Cloud Assured Violations Workloads API
   slug: open-google-cloud-assured-workloads-workloads-api
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/rules/google-cloud-assured-workloads-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-assured-workloads-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/rules/google-cloud-assured-workloads-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-assured-workloads-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/vocabulary/google-cloud-assured-workloads-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-assured-workloads-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/data-model/google-cloud-assured-workloads-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-assured-workloads-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/cli/google-cloud-assured-workloads-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-assured-workloads-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/changelog/google-cloud-assured-workloads-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-assured-workloads-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/errors/google-cloud-assured-workloads-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-assured-workloads-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/conformance/google-cloud-assured-workloads-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-assured-workloads-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/llms/google-cloud-assured-workloads-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-assured-workloads-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/well-known/google-cloud-assured-workloads-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-assured-workloads-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/well-known/google-cloud-assured-workloads-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-assured-workloads-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/hosts/google-cloud-assured-workloads-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-assured-workloads-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/packages/google-cloud-assured-workloads-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-assured-workloads-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/packages/google-cloud-assured-workloads-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-assured-workloads-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S639346758:1794455793682329
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-assured-workloads/plans/google-cloud-assured-workloads-plans-pricing.yml
   title: ''
@@ -100,7 +215,7 @@ common:
   url: https://www.google.com/
 - group: other
   href: https://artifacts.apis.io/google-cloud-assured-workloads/capabilities/google-cloud-assured-workloads-capability-edges.yml
-  title: ''
+  title: Google Cloud Assured Workloads Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-assured-workloads-capability-edges.yml
 - group: build
@@ -140,10 +255,6 @@ common:
   title: ''
   type: Portal
   url: https://cloud.google.com/assured-workloads
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://cloud.google.com/assured-workloads/docs/quickstart
 - group: docs
   title: ''
   type: Documentation
@@ -177,10 +288,34 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-assured-workloads-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: company
   title: ''
   type: Blog
   url: https://docs.cloud.google.com/feeds/assuredworkloads-release-notes.xml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/terms/google-cloud-assured-workloads-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-assured-workloads-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/eligibility/google-cloud-assured-workloads-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-assured-workloads-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/ai-preferences/google-cloud-assured-workloads-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-cloud-assured-workloads-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-assured-workloads/data-license/google-cloud-assured-workloads-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-assured-workloads-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Assured Workloads enables organizations to create and manage compliance-controlled environments on Google Cloud. It provides guardrails for regulatory compliance frameworks such as FedRAMP, HIPAA, CJIS, ITAR, and others by enforcing organizational policies, data residency requirements, and access controls on cloud resources within designated workload environments.
 finops:
@@ -193,6 +328,24 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-assured-workloads.png
 json_schemas:
+- name: GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequest
+  property_count: 4
+  slug: google-cloud-assured-workloads-google-cloud-assuredworkloads-v1-acknowledge-violation-request
+- name: GoogleCloudAssuredworkloadsV1ListViolationsResponse
+  property_count: 3
+  slug: google-cloud-assured-workloads-google-cloud-assuredworkloads-v1-list-violations-response
+- name: GoogleCloudAssuredworkloadsV1Violation
+  property_count: 23
+  slug: google-cloud-assured-workloads-google-cloud-assuredworkloads-v1-violation
+- name: GoogleCloudAssuredworkloadsV1Workload
+  property_count: 23
+  slug: google-cloud-assured-workloads-google-cloud-assuredworkloads-v1-workload
+- name: GoogleLongrunningListOperationsResponse
+  property_count: 3
+  slug: google-cloud-assured-workloads-google-longrunning-list-operations-response
+- name: GoogleLongrunningOperation
+  property_count: 5
+  slug: google-cloud-assured-workloads-google-longrunning-operation
 - name: Google Cloud Assured Workloads Workload
   property_count: 9
   slug: google-cloud-assured-workloads-workload
@@ -206,13 +359,13 @@ modified: '2026-09-16'
 name: Google Cloud Assured Workloads
 nav: Providers
 network: true
-overview: 'Google Cloud Assured Workloads publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Violations API, and 1 more. Tagged areas include Compliance, Data Residency, FedRAMP, Governance, and HIPAA.
+overview: 'Google Cloud Assured Workloads is listed with 1 API on the [APIs.io](https://apis.io/) network: Cloud Assured Workloads Organizations API. Tagged areas include Compliance, Data Residency, FedRAMP, Governance, and HIPAA.
 
 
-  The Google Cloud Assured Workloads catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Assured Workloads catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Assured Workloads'' developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, engineering blog, and 16 more developer resources.'
+  Google Cloud Assured Workloads'' developer surface includes CLI, changelog, sandbox, authentication, developer portal, documentation, pricing, and 37 more developer resources.'
 plans:
 - name: Google Cloud Assured Workloads Plans Pricing
   plan_count: 3
@@ -220,7 +373,7 @@ plans:
 - name: Google Cloud Assured Workloads Price Estimates
   plan_count: 0
   slug: google-cloud-assured-workloads-price-estimates
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Google Cloud Assured Workloads Rate Limits
@@ -237,49 +390,80 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-assured-workloads-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Google Cloud Assured Workloads API Rules
+  rule_count: 63
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 2
+  slug: google-cloud-assured-workloads-rules
 scopes:
 - name: Google Cloud Assured Workloads Scopes
   scope_count: 1
   slug: google-cloud-assured-workloads-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 51.7
+  band: exemplar
+  composite: 71.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 65.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.84
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 68.7
+    artifact_dirs: 43
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.4
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 56.1
-    developer_ergonomics: 39.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 51.7
+    access_clarity: 78.7
+    contract_governance: 22.0
+    contract_quality: 78.5
+    developer_ergonomics: 64.7
+    discoverability: 83.9
+    operational_transparency: 50.0
+  previous_composite: 71.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 2
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 27.8
 screenshot: https://apis.io/screenshots/google-cloud-assured-workloads/google-cloud-assured-workloads-2026-06-20T182042.png
 security:
 - kind: authentication

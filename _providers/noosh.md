@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -177,7 +189,7 @@ artifact_total: 34
 common:
 - group: other
   href: https://artifacts.apis.io/noosh/capabilities/noosh-capability-edges.yml
-  title: ''
+  title: Noosh Business Capability Map
   type: CapabilityMap
   url: capabilities/noosh-capability-edges.yml
 - group: agent
@@ -295,6 +307,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/noosh-openapi-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/noosh/terms/noosh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/noosh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/noosh/privacy/noosh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/noosh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/noosh/eligibility/noosh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/noosh-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/noosh/data-license/noosh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/noosh-data-license.yml
 created: '2026-07-17'
 description: Noosh is a marketing execution and print/procurement management platform that gives enterprise marketing teams visibility and control over campaigns spanning direct mail, print, and point-of-sale (POS) materials. The software coordinates collaborative marketing workflows, agency and supplier performance tracking, vendor diversity management, and cost, quality, time, and sustainability data, and integrates with procurement and other enterprise systems. Noosh publishes a public, machine-readable Swagger 2.0 contract for the Noosh API at api.noosh.com — 86 paths, 107 operations and 214 schema definitions covering projects, specs, RFQs, quotes, estimates, buy and sell orders, shipments, invoices, files, tasks, time cards and workgroups — with a Swagger UI as its only documentation surface. There is no developer portal, no SDK in any registry, no published pricing and no rate limits; authentication is HTTP Basic and every route is customer-credentialed. Noosh was surfaced as a portfolio
   company of Accel and profiled in the API Evangelist network.
@@ -304,18 +336,18 @@ modified: '2026-08-13'
 name: Noosh
 nav: Providers
 network: true
-overview: 'Noosh publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contact API, Country API, Deactivation Reason API, and 22 more. Tagged areas include Company, Marketing, Marketing Execution, Procurement, and Print.
+overview: 'Noosh publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Contact API, Country API, Deactivation Reason API, and 22 more. Tagged areas include Company, Marketing, Marketing Execution, Procurement, and Print.
 
 
   The Noosh catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Noosh''s developer surface includes authentication, support, engineering blog, API reference, documentation, changelog, and 20 more developer resources.'
+  Noosh''s developer surface includes authentication, support, engineering blog, API reference, documentation, changelog, and 24 more developer resources.'
 plans:
 - name: Noosh Plans Pricing
   plan_count: 0
   slug: noosh-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Noosh Rate Limits
@@ -334,24 +366,41 @@ rules:
     warn: 11
   slug: noosh-rules
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.97
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 43.0
-    developer_ergonomics: 37.5
+    contract_quality: 49.8
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 36.3
+    operational_transparency: 33.3
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -367,9 +416,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -388,10 +437,13 @@ skill_count: 3
 skills:
 - name: Manage project files and folders in Noosh
   slug: noosh-manage-project-files
+  url: https://artifacts.apis.io/noosh/skills/noosh-manage-project-files.md
 - name: Source a print job through Noosh
   slug: noosh-source-a-print-job
+  url: https://artifacts.apis.io/noosh/skills/noosh-source-a-print-job.md
 - name: Track order fulfillment and shipments in Noosh
   slug: noosh-track-order-fulfillment
+  url: https://artifacts.apis.io/noosh/skills/noosh-track-order-fulfillment.md
 slug: noosh
 tags:
 - Company

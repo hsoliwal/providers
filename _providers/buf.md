@@ -22,30 +22,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-11-06'
+  score: 47.0
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'The Buf Schema Registry (BSR) is a centralized repository for managing, distributing, and documenting Protobuf schemas. It provides dependency management, generated SDKs in multiple languages, remote '
@@ -74,7 +86,7 @@ common:
   type: Releases
   url: https://github.com/bufbuild/buf/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/bufbuild/buf/blob/main/LICENSE
 - group: auth
@@ -291,6 +303,26 @@ common:
   title: ''
   type: Security
   url: security/buf-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/buf/terms/buf-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buf-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buf/privacy/buf-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buf-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buf/eligibility/buf-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buf-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/buf/data-license/buf-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buf-data-license.yml
 created: '2026-03-25'
 description: 'Buf Technologies builds the modern toolchain for Protocol Buffers and gRPC: the buf CLI, the Buf Schema Registry (BSR), Protovalidate, Protobuf-ES and Protobuf-Py, and the Connect protocol, which is now a CNCF project. It replaces protoc-based workflows with linting, breaking-change detection, code generation, remote plugins, policy checks and centralized schema distribution. Buf''s own public API is published as Protobuf rather than OpenAPI — 33 services and 85 RPCs served over Connect, gRPC and gRPC-Web at the root of buf.build, Apache-2.0 licensed at github.com/bufbuild/registry-proto — and the same surface is exposed to agents as a remote MCP server at https://buf.build/mcp. Used by enterprises including EA, Intel, IBM, OpenAI and Okta. Bufstream, Buf''s Kafka-compatible streaming platform, was acquired by CoreWeave in May 2026 and is no longer a Buf product.'
 features:
@@ -359,12 +391,12 @@ overview: 'Buf is listed with 2 APIs on the [APIs.io](https://apis.io/) network.
   The Buf catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Buf''s developer surface includes documentation, engineering blog, pricing, signup flow, API reference, getting-started guide, support, and 44 more developer resources.'
+  Buf''s developer surface includes documentation, engineering blog, pricing, signup flow, API reference, getting-started guide, support, and 48 more developer resources.'
 plans:
 - name: Buf Plans Pricing
   plan_count: 4
   slug: buf-plans-pricing
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 4
   name: Buf Rate Limits
@@ -375,27 +407,43 @@ scopes:
   slug: buf-scopes
   summary_line: 1 scope · authorization_code
 score:
-  band: strong
-  composite: 65.3
+  band: exemplar
+  composite: 67.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: base
+      contribution: -1.13
+      facet: open_source
+      score: 53.1
+      weight: 0.1
+    base: 64.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.88
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 59.0
     catalog_earned_first_party: 24.0
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 85.5
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 66.7
-    operational_transparency: 92.1
+    operational_transparency: 85.7
   open_source:
     applies: true
-    score: 25.0
-  previous_composite: 65.3
+    score: 53.1
+  previous_composite: 67.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -405,9 +453,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -431,8 +479,10 @@ skill_count: 2
 skills:
 - name: buf-bsr-api
   slug: buf-bsr-api
+  url: https://artifacts.apis.io/buf/skills/buf-bsr-api.md
 - name: protobuf
   slug: buf-protobuf
+  url: https://artifacts.apis.io/buf/skills/buf-protobuf.md
 slug: buf
 tags:
 - Code Generation

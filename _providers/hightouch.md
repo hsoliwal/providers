@@ -22,37 +22,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.8
-  scored_at: '2026-11-06'
+  score: 62.2
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 22
+- acting_count: 34
   human_in_the_loop: 0
   name: Hightouch Agentic Access
-  operation_count: 43
+  operation_count: 61
   slug: hightouch-agentic-access
-  summary_line: 43 operations · 22 acting
+  summary_line: 61 operations · 34 acting
 api_count: 1
 apis:
 - baseURL: https://api.hightouch.com/api/v1
@@ -255,11 +267,30 @@ apis:
   baseurl_source: declared
   description: The Signups API from Hightouch — 1 operation(s) for signups.
   name: Hightouch Signups API
+  phrasing_intents:
+  - id: CreateSignup
+    intent: Record a signup and consent
+    question: How do I capture a new subscriber's email or phone number?
+  phrasing_ops: 1
   slug: hightouch-signups-api
 - baseURL: https://api.hightouch.com/api/v1
   baseurl_source: declared
   description: The Sync Templates API from Hightouch — 2 operation(s) for sync templates.
   name: Hightouch Sync Templates API
+  phrasing_intents:
+  - id: GetSyncTemplate
+    intent: Get a sync template
+    question: Can I look up one sync template by its ID?
+  - id: UpdateSyncTemplate
+    intent: Update a sync template
+    question: Can I rename a sync template or change its schedule?
+  - id: ListSyncTemplates
+    intent: List sync templates
+    question: Which sync templates exist in my workspace?
+  - id: CreateSyncTemplate
+    intent: Create a sync template
+    question: How do I create a sync template that shares a destination configuration?
+  phrasing_ops: 4
   slug: hightouch-sync-templates-api
 artifact_total: 35
 asyncapis:
@@ -285,7 +316,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/hightouch/capabilities/hightouch-capability-edges.yml
-  title: ''
+  title: Hightouch Business Capability Map
   type: CapabilityMap
   url: capabilities/hightouch-capability-edges.yml
 - group: company
@@ -340,6 +371,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/hightouchio
+- group: build
+  title: ''
+  type: Integrations
+  url: https://hightouch.com/integrations
 - group: operate
   title: ''
   type: StatusPage
@@ -483,6 +518,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/hightouch-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/hightouch/terms/hightouch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hightouch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hightouch/privacy/hightouch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hightouch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hightouch/compliance/hightouch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hightouch-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hightouch/eligibility/hightouch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hightouch-eligibility.yml
 created: '2026-03-27'
 description: Hightouch is a composable Customer Data Platform (CDP) and agentic marketing platform that activates data directly from cloud warehouses and lakehouses such as Snowflake, BigQuery, Databricks and Redshift to more than 290 SaaS destinations, without copying or storing customer data. The platform covers Reverse ETL, Customer Studio audience building and journey orchestration, identity resolution, first-party event collection with SDKs for web and mobile, real-time personalization, AI Decisioning, Match Booster and an Ad Studio for advertising creative. Developers get a bearer-authenticated REST API at https://api.hightouch.com/api/v1 covering sources, models, destinations, syncs and runs, campaigns, decision-engine flows, event contracts and identity graphs, plus an `ht` CLI, Git Sync for version-controlled resource YAML, workspace environments with approval flows, a public documentation MCP server, and an A2A agent card for the Hightouch Marketing Agent.
 finops:
@@ -503,13 +558,13 @@ modified: '2026-08-13'
 name: Hightouch
 nav: Providers
 network: true
-overview: 'Hightouch publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Sources API, Models API, Destinations API, and 9 more. Tagged areas include CDP, Data Activation, Reverse ETL, Audience Management, and Identity Resolution.
+overview: 'Hightouch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Sources API, Models API, Destinations API, and 9 more. Tagged areas include CDP, Data Activation, Reverse ETL, Audience Management, and Identity Resolution.
 
 
   The Hightouch catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hightouch''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 36 more developer resources.'
+  Hightouch''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 41 more developer resources.'
 plans:
 - name: Hightouch Plans Pricing
   plan_count: 3
@@ -539,31 +594,48 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.4
+  composite: 69.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.95
+      facet: regulatory
+      mean: 15.1
+      score: 34.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.27
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 43
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 67.3
-    developer_ergonomics: 75.6
+    contract_quality: 75.4
+    developer_ergonomics: 76.2
     discoverability: 75.0
-    operational_transparency: 47.4
-  previous_composite: 68.6
+    operational_transparency: 45.2
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 54.5
-      total: 22
+      marker_coverage: 100.0
+      total: 12
     mcp: first-party
     skills: derived
   regulatory:
@@ -579,9 +651,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -604,18 +676,25 @@ skill_count: 7
 skills:
 - name: Build a warehouse-to-destination sync
   slug: hightouch-build-a-sync
+  url: https://artifacts.apis.io/hightouch/skills/hightouch-build-a-sync.md
 - name: hightouch-docs
   slug: hightouch-docs-skill
+  url: https://artifacts.apis.io/hightouch/skills/hightouch-docs-skill.md
 - name: Govern first-party event schemas
   slug: hightouch-govern-event-schemas
+  url: https://artifacts.apis.io/hightouch/skills/hightouch-govern-event-schemas.md
 - name: Run and reprocess an identity graph
   slug: hightouch-identity-resolution-run
+  url: https://artifacts.apis.io/hightouch/skills/hightouch-identity-resolution-run.md
 - name: Operate an AI Decisioning flow
   slug: hightouch-run-ai-decisioning-flow
+  url: https://artifacts.apis.io/hightouch/skills/hightouch-run-ai-decisioning-flow.md
 - name: Trigger a campaign send and confirm delivery
   slug: hightouch-send-campaign
+  url: https://artifacts.apis.io/hightouch/skills/hightouch-send-campaign.md
 - name: Trigger a sync run and monitor it to completion
   slug: hightouch-trigger-and-monitor-a-run
+  url: https://artifacts.apis.io/hightouch/skills/hightouch-trigger-and-monitor-a-run.md
 slug: hightouch
 tags:
 - CDP

@@ -19,37 +19,49 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-11-06'
+  score: 48.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
-  human_in_the_loop: 13
-  name: Moirailabs Com Agentic Access
+  human_in_the_loop: 0
+  name: Moirai Labs Agentic Access
   operation_count: 36
   slug: moirailabs-com-agentic-access
-  summary_line: 36 operations · 13 acting · 13 human-in-the-loop
+  summary_line: 36 operations · 13 acting
 api_count: 1
 apis:
 - description: A2A 1.0 agent ("A2A-compatible analytics and contract intelligence agent", version 0.1.0) with 11 skills — analytics.cohorts/metrics/methods/methods_by_cohorts/transactions, reports.daily/weekly/month
@@ -59,52 +71,179 @@ apis:
   baseurl_source: declared
   description: The analytics-controller API from Moirai Labs — 7 operation(s) for analytics-controller.
   name: Moirai Labs Analytics Controller API
+  phrasing_intents:
+  - id: getTokenAnalysis
+    intent: Get token info for a contract
+    question: How do I see which tokens are on a contract I registered?
+  - id: getProductDashboard
+    intent: Get a product analytics dashboard
+    question: How do I get a product analytics dashboard for a contract?
+  - id: getProductMetrics
+    intent: Calculate product metrics
+    question: What are the total transactions, unique wallets, DAU, MAU and retention for a contract?
+  - id: getMethodAnalysis
+    intent: Calculate method usage on a contract
+    question: Which contract methods are used most?
+  - id: getDashboardAnalytics
+    intent: Get the legacy analytics dashboard
+    question: What does the legacy dashboard load endpoint return for a contract?
+  - id: getCohortAnalysis
+    intent: Calculate cohort analysis for a contract
+    question: How do I calculate cohort retention for a contract?
+  - id: getCohortTransactions
+    intent: Get cohort transaction data
+    question: Can I see cohort transaction history for a contract?
+  phrasing_ops: 7
   slug: moirailabs-com-analytics-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The analytics-invocation-controller API from Moirai Labs — 4 operation(s) for analytics-invocation-controller.
   name: Moirai Labs Analytics Invocation Controller API
+  phrasing_intents:
+  - id: create
+    intent: Submit a durable analytics calculation
+    question: How do I start a long-running analytics calculation that persists?
+  - id: cancel
+    intent: Cancel an analytics invocation
+    question: How do I stop an analytics calculation that is still running?
+  - id: status
+    intent: Check an analytics invocation's status
+    question: Has my analytics calculation finished yet?
+  - id: result
+    intent: Get an analytics invocation's stored result
+    question: Where do I fetch the result of a finished analytics calculation?
+  phrasing_ops: 4
   slug: moirailabs-com-analytics-invocation-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The contract-info-controller API from Moirai Labs — 6 operation(s) for contract-info-controller.
   name: Moirai Labs Contract Info Controller API
+  phrasing_intents:
+  - id: registerContract
+    intent: Register a contract for analytics
+    question: How do I register a smart contract so analytics start tracking it?
+  - id: getContract
+    intent: Get a registered contract
+    question: What information is stored for a contract I registered?
+  - id: fetchDataContract
+    intent: Fetch recent blockchain data for a contract
+    question: How do I pull the latest transaction data for a contract?
+  - id: getUserContracts
+    intent: List all my registered contracts
+    question: Which contracts have I registered for analytics?
+  - id: getContractStatus
+    intent: Check a contract's sync status
+    question: Is my contract's data up to date with the blockchain?
+  - id: deleteContract
+    intent: Delete a contract from analytics
+    question: How do I stop analytics on a contract?
+  phrasing_ops: 6
   slug: moirailabs-com-contract-info-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The functions-controller API from Moirai Labs — 1 operation(s) for functions-controller.
   name: Moirai Labs Functions Controller API
+  phrasing_intents:
+  - id: getTokensBalance
+    intent: Check token balances on a chain
+    question: How much token balance does a wallet have on a given chain?
+  phrasing_ops: 1
   slug: moirailabs-com-functions-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The plan-controller API from Moirai Labs — 3 operation(s) for plan-controller.
   name: Moirai Labs Plan Controller API
+  phrasing_intents:
+  - id: getPlan
+    intent: Get a billing plan
+    question: What is the price and period of a particular billing plan?
+  - id: updatePlan
+    intent: Update a billing plan
+    question: How do I change the price or period of an existing plan?
+  - id: deletePlan
+    intent: Delete a billing plan
+    question: How do I remove a billing plan?
+  - id: getAllPlans
+    intent: List all billing plans
+    question: Which billing plans exist in my account?
+  - id: createPlan
+    intent: Create a billing plan
+    question: How do I add a new billing plan?
+  - id: getActivePlans
+    intent: List active billing plans
+    question: What plans are currently active?
+  phrasing_ops: 6
   slug: moirailabs-com-plan-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The report-controller API from Moirai Labs — 1 operation(s) for report-controller.
   name: Moirai Labs Report Controller API
+  phrasing_intents:
+  - id: getReports
+    intent: Get daily reports for a contract
+    question: How do I pull the daily report for a contract address?
+  phrasing_ops: 1
   slug: moirailabs-com-report-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The subscription-controller API from Moirai Labs — 2 operation(s) for subscription-controller.
   name: Moirai Labs Subscription Controller API
+  phrasing_intents:
+  - id: getSubscription
+    intent: Get a subscription
+    question: What plan and status does a subscription have?
+  - id: updateSubscription
+    intent: Change a subscription's plan or dates
+    question: How do I change the plan a subscription is on?
+  - id: createSubscription
+    intent: Create a subscription
+    question: How do I sign a user up for a plan?
+  phrasing_ops: 3
   slug: moirailabs-com-subscription-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The user-info-controller API from Moirai Labs — 3 operation(s) for user-info-controller.
   name: Moirai Labs User Info Controller API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a user's profile
+    question: How do I look up a user's profile by UUID?
+  - id: updateUser
+    intent: Update a user's profile
+    question: How do I change a user's company or country?
+  - id: createUser
+    intent: Create a new user
+    question: How do I register a new user with the backend?
+  - id: getRegistrationStatus
+    intent: Check if a user is registered
+    question: Has a user already registered with the backend?
+  phrasing_ops: 4
   slug: moirailabs-com-user-info-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The wallet-profiling-controller API from Moirai Labs — 4 operation(s) for wallet-profiling-controller.
   name: Moirai Labs Wallet Profiling Controller API
+  phrasing_intents:
+  - id: simpleProfile
+    intent: Get a simple wallet profile
+    question: Can I get a basic profile for a wallet address on a chain?
+  - id: enrichedProfile
+    intent: Get an enriched wallet profile
+    question: Can I get a richer profile for a wallet address?
+  - id: getRequestStatus
+    intent: Check a wallet profiling request
+    question: Has my wallet profiling request finished?
+  - id: getCurrentQuota
+    intent: Check my wallet profiling quota
+    question: How many wallet profiling requests do I have left?
+  phrasing_ops: 4
   slug: moirailabs-com-wallet-profiling-controller-api
 artifact_total: 23
 common:
 - group: other
   href: https://artifacts.apis.io/moirailabs-com/capabilities/moirailabs-com-capability-edges.yml
-  title: ''
+  title: Moirai Labs Business Capability Map
   type: CapabilityMap
   url: capabilities/moirailabs-com-capability-edges.yml
 - group: company
@@ -157,7 +296,7 @@ common:
   type: LLMsTxt
   url: llms/moirailabs-com-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://moirailabs.com/llms.txt
 - group: agent
@@ -274,12 +413,27 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://moirailabs.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/moirailabs-com/terms/moirailabs-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moirailabs-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moirailabs-com/privacy/moirailabs-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moirailabs-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moirailabs-com/eligibility/moirailabs-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moirailabs-com-eligibility.yml
 created: '2026-09-19'
 description: 'Moirai Labs is a smart-contract analytics platform for Web3 teams that turns raw EVM chain data (Ethereum, Polygon, Arbitrum, Optimism, Base, Linea) into product-grade metrics: cohort retention, method-level call breakdowns, daily reports, product dashboards and wallet profiling. The same credit-metered core is exposed three ways — a bearer-JWT REST API described by an OpenAPI 3.0.1 document with 36 operations (including durable, idempotent asynchronous analytics invocations), an A2A 1.0 agent ("Moirai Agents API", 11 skills, registered in the A2A Registry) and an MCP bridge on the agent host — alongside an OpenAI ai-plugin.json manifest, llms.txt and an RFC 9116 security.txt. Subscription plans meter contracts under analysis per 30-day period; the plan catalog is served anonymously by the API.'
 finops:
 - has_sources: true
   method: derived
-  name: Moirailabs Com Finops
+  name: Moirai Labs Finops
   primary_unit: contracts
   service_category: ''
   slug: moirailabs-com-finops
@@ -294,24 +448,24 @@ modified: '2026-09-19'
 name: Moirai Labs
 nav: Providers
 network: true
-overview: 'Moirai Labs publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics Controller API, Analytics Invocation Controller API, Contract Info Controller API, and 7 more. Tagged areas include Company, Blockchain, Smart Contracts, Web3, and Analytics.
+overview: 'Moirai Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Analytics Controller API, Analytics Invocation Controller API, Contract Info Controller API, and 7 more. Tagged areas include Company, Blockchain, Smart Contracts, Web3, and Analytics.
 
 
   The Moirai Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Moirai Labs'' developer surface includes documentation, pricing, signup flow, engineering blog, support, authentication, and 31 more developer resources.'
+  Moirai Labs'' developer surface includes documentation, pricing, signup flow, engineering blog, support, authentication, and 34 more developer resources.'
 plans:
-- name: Moirailabs Com Plans Pricing
+- name: Moirai Labs Plans Pricing
   plan_count: 5
   slug: moirailabs-com-plans-pricing
-- name: Moirailabs Com Price Estimates
+- name: Moirai Labs Price Estimates
   plan_count: 0
   slug: moirailabs-com-price-estimates
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Moirailabs Com Rate Limits
+  name: Moirai Labs Rate Limits
   slug: moirailabs-com-rate-limits
 rules:
 - authorship: generated
@@ -328,23 +482,40 @@ rules:
   slug: moirailabs-com-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 43.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 19.5
+      score: 23.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.7
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 54.2
-    developer_ergonomics: 22.0
-    discoverability: 75.0
-    operational_transparency: 47.4
-  previous_composite: 52.7
+    contract_quality: 59.0
+    developer_ergonomics: 18.0
+    discoverability: 85.0
+    operational_transparency: 47.6
+  previous_composite: 43.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -360,35 +531,38 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/moirailabs-com/moirailabs-com-2026-10-11T111210.png
 security:
 - kind: authentication
-  name: Moirailabs Com Authentication
+  name: Moirai Labs Authentication
   slug: moirailabs-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Moirailabs Com Domain Security
+  name: Moirai Labs Domain Security
   slug: moirailabs-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Moirailabs Com Vulnerability Disclosure
+  name: Moirai Labs Vulnerability Disclosure
   slug: moirailabs-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
 - name: moirailabs-com-async-analytics-invocation
   slug: moirailabs-com-async-analytics-invocation
+  url: https://artifacts.apis.io/moirailabs-com/skills/moirailabs-com-async-analytics-invocation.md
 - name: moirailabs-com-cohort-and-method-report
   slug: moirailabs-com-cohort-and-method-report
+  url: https://artifacts.apis.io/moirailabs-com/skills/moirailabs-com-cohort-and-method-report.md
 - name: moirailabs-com-register-contract
   slug: moirailabs-com-register-contract
+  url: https://artifacts.apis.io/moirailabs-com/skills/moirailabs-com-register-contract.md
 slug: moirailabs-com
 tags:
 - Company
@@ -396,7 +570,7 @@ tags:
 - Smart Contracts
 - Web3
 - Analytics
-- cohort-analysis
+- Cohort Analysis
 - Wallet Profiling
 - Ethereum
 - AI Agents

@@ -12,108 +12,281 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 32
+- acting_count: 22
   human_in_the_loop: 2
   name: Przelewy24 Agentic Access
-  operation_count: 67
+  operation_count: 47
   slug: przelewy24-agentic-access
-  summary_line: 67 operations · 32 acting · 2 human-in-the-loop
-api_count: 4
+  summary_line: 47 operations · 22 acting · 2 human-in-the-loop
+api_count: 6
 apis:
+- description: Primary Przelewy24 API covering core payment operations.
+  name: Przelewy24 Main API
+  slug: przelewy24-main-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Additional API functionality API from Przelewy24 — 9 operation(s) for additional api functionality.
   name: Przelewy24 Additional API functionality API
+  phrasing_intents:
+  - id: getApiV1TestAccess
+    intent: Test the API connection
+    question: How do I check that my Przelewy24 API credentials work?
+  - id: getApiV1PaymentMethods{lang}?amount=150&subgroup=1&currency=PLN
+    intent: List payment methods for an amount
+    question: Which payment methods are available for a specific amount?
+  - id: postApiV1TransactionRefund
+    intent: Refund transactions
+    question: How do I refund a transaction that was paid in cash or by card?
+  - id: postApiV1TransactionRegisterOffline
+    intent: Register an offline payment
+    question: How do I record a payment that was made in person or over the phone?
+  - id: postApiV1TransactionRegisterTtl
+    intent: Register a transaction with a time limit
+    question: How do I register a transaction that must be paid within a set time?
+  - id: postApiV1TransactionRegisterSplitpayment
+    intent: Register a split-payment transaction
+    question: How do I register a transaction that will be paid in installments?
+  - id: getApiV1RefundByOrderIdByOrderId
+    intent: Get a refund by order ID
+    question: What are the details of a refund I issued earlier?
+  - id: getApiV1TransactionBySessionIdBySessionId
+    intent: Get a transaction by session ID
+    question: How do I look up a transaction using the session ID I assigned?
+  phrasing_ops: 9
   slug: przelewy24-additional-api-functionality-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: Mass Payment Identification System is an easy way for a payer to make a payment to an individual bank account created. For a payer wishing to make a traditional transfer, an individual bank account is
   name: Przelewy24 Additional services Mass Payments Transactions API
+  phrasing_intents:
+  - id: postApiV11TransactionRegisterSimp
+    intent: Register a SIMP mass payment
+    question: How do I register a mass payment for a customer's session?
+  - id: getApiV2TransactionBySessionIdBySessionId
+    intent: Get SIMP payments by session ID
+    question: What payments were made under a SIMP session ID?
+  phrasing_ops: 2
   slug: przelewy24-additional-services-mass-payments-transactions-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The APay API API from Przelewy24 — 1 operation(s) for apay api.
   name: Przelewy24 APay API
+  phrasing_intents:
+  - id: getBundleApplepayByTOKEN
+    intent: Get the Apple Pay token bundle
+    question: How do I fetch the Apple Pay token bundle after a transaction?
+  phrasing_ops: 1
   slug: przelewy24-apay-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The BLIK API API from Przelewy24 — 4 operation(s) for blik api.
   name: Przelewy24 BLIK API
+  phrasing_intents:
+  - id: postApiV1PaymentMethodBlikChargeByCode
+    intent: Pay by BLIK code
+    question: How do I charge a customer with the BLIK code from their app?
+  - id: postApiV1PaymentMethodBlikChargeByAlias
+    intent: Pay by BLIK alias
+    question: Can I charge a customer with a BLIK alias instead of a code?
+  - id: getApiV1PaymentMethodBlikGetAliasesByEmailByEmail
+    intent: List a customer's BLIK aliases
+    question: Which BLIK aliases are registered to a customer's email?
+  - id: getApiV1PaymentMethodBlikGetAliasesByEmailByEmailCustom
+    intent: List aliases with values
+    question: Can I get only the BLIK aliases that have both a value and label?
+  phrasing_ops: 4
   slug: przelewy24-blik-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Card API API from Przelewy24 — 5 operation(s) for card api.
   name: Przelewy24 Card API
+  phrasing_intents:
+  - id: getApiV1CardInfoByOrderId
+    intent: Get card details from a previous payment
+    question: How do I charge a card again without the cardholder's CVV?
+  - id: postApiV1CardChargeWith3ds
+    intent: Charge a card with 3D Secure
+    question: Can I charge a card that was previously registered with 3D Secure?
+  - id: postApiV1CardCharge
+    intent: Charge a card from its reference number
+    question: Can I charge a card again using its reference number?
+  - id: postApiV1CardPay
+    intent: Charge a card by sending its details
+    question: Can I charge a card directly by sending the card number, date and CVV?
+  - id: putApiV1TransactionReject
+    intent: Reject an authorised transaction
+    question: Can I reverse a transaction that was already authorised?
+  phrasing_ops: 5
   slug: przelewy24-card-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Ekspres P24 API API from Przelewy24 — 10 operation(s) for ekspres p24 api.
   name: Przelewy24 Ekspres P24 API
+  phrasing_intents:
+  - id: getExpressV1AccessCheck
+    intent: Check API access
+    question: How do I test that my Ekspres key and password work?
+  - id: getExpressV1UserBalance
+    intent: Get my wallet balance
+    question: What is my current balance across all wallets?
+  - id: getExpressV1BankAvailability
+    intent: Check bank transfer times
+    question: When can a bank transfer be processed on a given weekday?
+  - id: getExpressV1PaymentMethods
+    intent: List payment methods available
+    question: Which payment methods are available on przelewy24.pl right now?
+  - id: putExpressV1PaymentRefund
+    intent: Refund a rejected transfer
+    question: How do I refund a transfer that was rejected by the bank?
+  - id: postExpressV1TransferRequest
+    intent: Send a transfer
+    question: How do I send a transfer from my wallet?
+  - id: postExpressV1TransferBasket
+    intent: Send many transfers in one payment
+    question: Can I process several transfers together through p24 or a card?
+  - id: getExpressV1TransferHistory
+    intent: List my transfer history
+    question: What transfers have I sent in the last month?
+  phrasing_ops: 10
   slug: przelewy24-ekspres-p24-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The GPay API API from Przelewy24 — 1 operation(s) for gpay api.
   name: Przelewy24 GPay API
+  phrasing_intents:
+  - id: getBundlePayWithGoogleByTOKEN
+    intent: Complete a Pay with Google transaction
+    question: How do I finish a Google Pay payment after the token is obtained?
+  phrasing_ops: 1
   slug: przelewy24-gpay-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Marketplace Management API API from Przelewy24 — 5 operation(s) for marketplace management api.
   name: Przelewy24 Marketplace Management API
+  phrasing_intents:
+  - id: postApiV1MultiStoreDispatchTransaction
+    intent: Pay out funds to submerchants
+    question: How do I pay out funds to a submerchant's account?
+  - id: getApiV1MultiStoreDispatchInfoByOrderId
+    intent: Get a dispatched transaction
+    question: Has a particular dispatched transaction been paid out?
+  - id: getApiV1MultiStoreFunds?merchantId={merchantId}
+    intent: Check a merchant's balance
+    question: What is the current balance of a submerchant?
+  - id: getApiV1MultiStoreAffiliates?affiliateId={merchantId}
+    intent: List registered submerchants
+    question: Which submerchants are registered in my marketplace?
+  - id: postApiV1MultiStoreRefund
+    intent: Refund a dispatched transaction
+    question: How do I refund a transaction I already paid out to a submerchant?
+  phrasing_ops: 5
   slug: przelewy24-marketplace-management-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Marketplace Merchant API API from Przelewy24 — 2 operation(s) for marketplace merchant api.
   name: Przelewy24 Marketplace Merchant API
+  phrasing_intents:
+  - id: postApiV1MerchantRegister
+    intent: Register a new merchant shop
+    question: How do I register my online shop as a merchant?
+  - id: getApiV1MerchantExistsByIdentificationTypeByIdentificationNumber
+    intent: Check if a merchant exists by NIP or PESEL
+    question: Has a merchant with this NIP already been registered?
+  phrasing_ops: 2
   slug: przelewy24-marketplace-merchant-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Marketplace Partner API API from Przelewy24 — 2 operation(s) for marketplace partner api.
   name: Przelewy24 Marketplace Partner API
+  phrasing_intents:
+  - id: getApiV1MultiStoreByAffiliateIdCrc
+    intent: Download a submerchant's CRC key
+    question: How do I get the CRC key for a submerchant?
+  - id: getApiV1MultiStoreByAffiliateIdApiKey
+    intent: Download a submerchant's API key
+    question: How do I get the API key for a submerchant?
+  phrasing_ops: 2
   slug: przelewy24-marketplace-partner-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: In order to register a recurring transaction, it is necessary to send transaction registration request first to <a href="#tag/Transaction-service-API/paths/~1api~1v1~1transaction~1register/post">/tran
   name: Przelewy24 Recursion (doPayment) API
+  phrasing_intents:
+  - id: postApiV1TransactionDoPayment
+    intent: Complete a payment without the JS/SDK
+    question: How do I finish a payment when I don't have the Przelewy24 JS/SDK?
+  phrasing_ops: 1
   slug: przelewy24-recursion-dopayment-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Report API API from Przelewy24 — 3 operation(s) for report api.
   name: Przelewy24 Report API
+  phrasing_intents:
+  - id: getApiV1ReportHistory
+    intent: Get transaction history for a period
+    question: How do I pull batches, transactions and refunds for a date range?
+  - id: getApiV1ReportBatchDetails
+    intent: Get transactions in a batch
+    question: Which transactions and refunds were paid in a batch?
+  - id: postApiV1IssueWithdrawal
+    intent: Generate a withdrawal batch
+    question: How do I generate a batch of withdrawals?
+  phrasing_ops: 3
   slug: przelewy24-report-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Transaction service API API from Przelewy24 — 2 operation(s) for transaction service api.
   name: Przelewy24 Transaction service API
+  phrasing_intents:
+  - id: postApiV1TransactionRegister
+    intent: Register a payment transaction
+    question: How do I register a new payment transaction with Przelewy24?
+  - id: putApiV1TransactionVerify
+    intent: Verify a transaction
+    question: How do I verify a transaction after the customer completes it?
+  phrasing_ops: 2
   slug: przelewy24-transaction-service-api-api
-artifact_total: 448
+artifact_total: 498
 collections:
 - collection_type: open
   name: Ekspres Przelewy24 REST API Documentation Additional API functionality API
@@ -155,6 +328,97 @@ collections:
   name: Ekspres Przelewy24 REST API Documentation Additional API functionality Transaction service API API
   slug: open-przelewy24-transaction-service-api-api
 common:
+- group: design
+  href: https://artifacts.apis.io/przelewy24/rules/przelewy24-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/przelewy24-rules.yml
+- group: design
+  href: https://artifacts.apis.io/przelewy24/rules/przelewy24-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/przelewy24-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/przelewy24/json-ld/przelewy24-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/przelewy24-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/przelewy24/vocabulary/przelewy24-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/przelewy24-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/przelewy24/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/przelewy24/data-model/przelewy24-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/przelewy24-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/przelewy24/errors/przelewy24-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/przelewy24-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/przelewy24/conformance/przelewy24-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/przelewy24-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/przelewy24/overlays/przelewy24-additional-api-functionality-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/przelewy24-additional-api-functionality-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/przelewy24/hosts/przelewy24-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/przelewy24-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/przelewy24/integrations/przelewy24-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/przelewy24-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/przelewy24/vendors/przelewy24-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/przelewy24-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/przelewy24/packages/przelewy24-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/przelewy24-packages.yml
+- group: build
+  href: https://artifacts.apis.io/przelewy24/packages/przelewy24-packages.yml
+  title: ''
+  type: Packages
+  url: packages/przelewy24-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://s.przelewy24.pl/register2024
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.przelewy24.pl/en/security
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/przelewy24
+- group: other
+  href: https://artifacts.apis.io/przelewy24/capabilities/przelewy24-capability-edges.yml
+  title: Przelewy24 Business Capability Map
+  type: CapabilityMap
+  url: capabilities/przelewy24-capability-edges.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.przelewy24.pl/
 - group: commercial
   href: https://artifacts.apis.io/przelewy24/plans/plans.yml
   title: ''
@@ -1467,6 +1731,141 @@ json_schemas:
 - name: other2
   property_count: 1
   slug: other2
+- name: AffiliatesResponse200
+  property_count: 2
+  slug: przelewy24-affiliates-response200
+- name: ApiKeyResponse200
+  property_count: 3
+  slug: przelewy24-api-key-response200
+- name: BankAvailabilityObjectResponseBody
+  property_count: 5
+  slug: przelewy24-bank-availability-object-response-body
+- name: BatchDetails200ResponseBody
+  property_count: 4
+  slug: przelewy24-batch-details200-response-body
+- name: BlikChargeByCodeResponse
+  property_count: 2
+  slug: przelewy24-blik-charge-by-code-response
+- name: BlikOneClick
+  property_count: 5
+  slug: przelewy24-blik-one-click
+- name: CardChargeRequestBody
+  property_count: 1
+  slug: przelewy24-card-charge-request-body
+- name: CardPaySuccessResponse
+  property_count: 2
+  slug: przelewy24-card-pay-success-response
+- name: CardRegisterRequestBody
+  property_count: 5
+  slug: przelewy24-card-register-request-body
+- name: cardinfores
+  property_count: 2
+  slug: przelewy24-cardinfores
+- name: ChargeCardSuccessResponse
+  property_count: 2
+  slug: przelewy24-charge-card-success-response
+- name: CrcResponse200
+  property_count: 2
+  slug: przelewy24-crc-response200
+- name: DispatchInfoResponse200
+  property_count: 2
+  slug: przelewy24-dispatch-info-response200
+- name: DispatchTransactionBody
+  property_count: 2
+  slug: przelewy24-dispatch-transaction-body
+- name: DispatchTransactionResponse200
+  property_count: 2
+  slug: przelewy24-dispatch-transaction-response200
+- name: HistoryResponse200Body
+  property_count: 4
+  slug: przelewy24-history-response200-body
+- name: IssueWithdrawalRequestBody
+  property_count: 3
+  slug: przelewy24-issue-withdrawal-request-body
+- name: MerchanExistsResponse200
+  property_count: 2
+  slug: przelewy24-merchan-exists-response200
+- name: MerchantRegisterBody
+  property_count: 29
+  slug: przelewy24-merchant-register-body
+- name: MerchantRegisterResponse200
+  property_count: 3
+  slug: przelewy24-merchant-register-response200
+- name: MerchantRegisterResponse201
+  property_count: 3
+  slug: przelewy24-merchant-register-response201
+- name: PaymentMethodsResponseMethod_2
+  property_count: 9
+  slug: przelewy24-payment-methods-response-method-2
+- name: PaymentMethodsResponseMethod
+  property_count: 9
+  slug: przelewy24-payment-methods-response-method
+- name: PostTransferRefundBody
+  property_count: 3
+  slug: przelewy24-post-transfer-refund-body
+- name: PutPaymentRefundBody
+  property_count: 2
+  slug: przelewy24-put-payment-refund-body
+- name: PutPaymentRefundResponse
+  property_count: 4
+  slug: przelewy24-put-payment-refund-response
+- name: RecurringParams
+  property_count: 5
+  slug: przelewy24-recurring-params
+- name: RefundResponse201
+  property_count: 2
+  slug: przelewy24-refund-response201
+- name: SIMPGetTransactionBySessionId200
+  property_count: 2
+  slug: przelewy24-simpget-transaction-by-session-id200
+- name: SIMPTransactionRegistrationResponse
+  property_count: 2
+  slug: przelewy24-simptransaction-registration-response
+- name: TransactionRefundBody
+  property_count: 4
+  slug: przelewy24-transaction-refund-body
+- name: TransactionRefundJsonRequestBody
+  property_count: 4
+  slug: przelewy24-transaction-refund-json-request-body
+- name: TransactionRegisterTtl
+  property_count: 28
+  slug: przelewy24-transaction-register-ttl
+- name: TransactionRegistrationOffline200
+  property_count: 2
+  slug: przelewy24-transaction-registration-offline200
+- name: TransactionRegistrationResponse
+  property_count: 2
+  slug: przelewy24-transaction-registration-response
+- name: TransactionRegistrationSIMPBody
+  property_count: 33
+  slug: przelewy24-transaction-registration-simpbody
+- name: TransactionRejectJsonRequestBodyV11
+  property_count: 3
+  slug: przelewy24-transaction-reject-json-request-body-v11
+- name: TransactionRequestBody1
+  property_count: 32
+  slug: przelewy24-transaction-request-body1
+- name: TransactionVerificationBody
+  property_count: 7
+  slug: przelewy24-transaction-verification-body
+- name: TransactionVerificationResponse
+  property_count: 2
+  slug: przelewy24-transaction-verification-response
+- name: Transaction200Blik
+  property_count: 2
+  slug: przelewy24-transaction200-blik
+- name: TransferBasketPostBody
+  property_count: 13
+  slug: przelewy24-transfer-basket-post-body
+- name: TransferRequestPostBody
+  property_count: 13
+  slug: przelewy24-transfer-request-post-body
+- name: TranstactionSplitPayment
+  property_count: 27
+  slug: przelewy24-transtaction-split-payment
+- name: WithdrawalResponseBody
+  property_count: 2
+  slug: przelewy24-withdrawal-response-body
 - name: przelewy24
   property_count: 3
   slug: przelewy24
@@ -1494,25 +1893,29 @@ jsonld:
   name: Provider Context
   property_count: 0
   slug: provider
+- class_count: 120
+  name: Przelewy24 Context
+  property_count: 151
+  slug: przelewy24-context
 layout: provider
 modified: '2026-09-16'
 name: Przelewy24
 nav: Providers
 network: true
-overview: 'Przelewy24 publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Additional API functionality API, Additional services Mass Payments Transactions API, APay API, and 10 more. Tagged areas include Payments, Payment Gateway, Bank Transfers, BLIK, and Card Payments.
+overview: 'Przelewy24 publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Additional API functionality API, Additional services Mass Payments Transactions API, APay API, and 11 more. Tagged areas include Payments, Payment Gateway, Bank Transfers, BLIK, and Card Payments.
 
 
-  The Przelewy24 catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
+  The Przelewy24 catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Przelewy24''s developer surface includes authentication, documentation, sandbox, pricing, support, engineering blog, and 12 more developer resources.'
+  Przelewy24''s developer surface includes signup flow, authentication, documentation, sandbox, pricing, support, engineering blog, and 30 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 16
+random_paper: 0
 rate_limits:
-- limit_count: 0
+- limit_count: 6
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -1527,24 +1930,53 @@ rules:
     info: 2
     warn: 3
   slug: przelewy24-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Przelewy24 API Rules
+  rule_count: 63
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 2
+    warn: 20
+  slug: przelewy24-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.61
+      facet: regulatory
+      mean: 19.5
+      score: 15.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.51
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 53.3
+    artifact_dirs: 32
+    catalog_earned: 70.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.8
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 60.5
-    developer_ergonomics: 45.2
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 77.0
+    developer_ergonomics: 57.4
     discoverability: 71.4
-    operational_transparency: 15.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1553,22 +1985,25 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 37.7
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 92.3
       total: 13
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1583,6 +2018,14 @@ security:
   name: Przelewy24 Domain Security
   slug: przelewy24-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: przelewy24-mass-payments-transaction
+  slug: przelewy24-mass-payments-transaction
+  url: https://artifacts.apis.io/przelewy24/skills/przelewy24-mass-payments-transaction.md
+- name: przelewy24-register-and-verify-transaction
+  slug: przelewy24-register-and-verify-transaction
+  url: https://artifacts.apis.io/przelewy24/skills/przelewy24-register-and-verify-transaction.md
 slug: przelewy24
 tags:
 - Payments
@@ -1595,5 +2038,5 @@ tags:
 - Polish
 - Multi-Currency
 - Fintech
-website: https://www.przelewy24.pl/en
+website: https://www.przelewy24.pl/
 ---

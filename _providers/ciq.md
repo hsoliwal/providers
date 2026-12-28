@@ -19,33 +19,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
-api_count: 8
+  score: 34.6
+  scored_at: '2026-12-26'
+api_count: 7
 apis:
-- baseURL: https://depot.ciq.com
-  baseurl_source: spec
-  description: API documentation is hosted at docs.ciq.com, but no machine‑readable contract was discovered.
-  name: CIQ API
-  slug: ciq-api
 - baseURL: https://depot.ciq.com
   baseurl_source: declared
   description: The Agent API from CIQ — 1 operation(s) for agent.
@@ -81,7 +88,7 @@ apis:
   description: The Sources API from CIQ — 1 operation(s) for sources.
   name: CIQ Sources API
   slug: ciq-sources-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: commercial
   title: ''
@@ -211,6 +218,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://ciq.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/ciq/terms/ciq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ciq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ciq/privacy/ciq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ciq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ciq/eligibility/ciq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ciq-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ciq/data-license/ciq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ciq-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -225,8 +252,8 @@ description: CIQ provides a sovereign AI infrastructure platform built on Rocky 
 finops:
 - has_sources: true
   method: derived
-  name: Ciq Finops
-  primary_unit: seat
+  name: CIQ Finops
+  primary_unit: subscription
   service_category: ''
   slug: ciq-finops
   template: false
@@ -245,18 +272,18 @@ modified: '2026-10-08'
 name: CIQ
 nav: Providers
 network: true
-overview: 'CIQ is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Agent API, CIQ API, and 6 more. Tagged areas include Artificial Intelligence, Infrastructure, Open Source, Enterprise, and Cloud.
+overview: 'CIQ is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Agent API, CIQ API, Data API, and 4 more. Tagged areas include Artificial Intelligence, Infrastructure, Open Source, Enterprise, and Cloud.
 
 
   The CIQ catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CIQ''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, pricing, and 22 more developer resources.'
+  CIQ''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, pricing, and 26 more developer resources.'
 plans:
-- name: Ciq Plans Pricing
+- name: CIQ Plans Pricing
   plan_count: 18
   slug: ciq-plans-pricing
-random_paper: 5
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -271,24 +298,35 @@ rules:
     warn: 1
   slug: ciq-rules
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    base: 45.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.89
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 66.2
+    artifact_dirs: 27
+    catalog_earned: 71.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.9
+    catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 19.0
-    developer_ergonomics: 28.6
-    discoverability: 71.4
-    operational_transparency: 23.7
-  previous_composite: 45.7
+    contract_quality: 22.1
+    developer_ergonomics: 44.2
+    discoverability: 92.9
+    operational_transparency: 28.6
+  previous_composite: 47.9
   provenance:
     conformance: first-party
     contracts:
@@ -302,10 +340,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -313,15 +351,15 @@ score:
 screenshot: https://apis.io/screenshots/ciq/ciq-2026-11-03T124158.png
 security:
 - kind: authentication
-  name: Ciq Authentication
+  name: CIQ Authentication
   slug: ciq-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Ciq Domain Security
+  name: CIQ Domain Security
   slug: ciq-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ciq Vulnerability Disclosure
+  name: CIQ Vulnerability Disclosure
   slug: ciq-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ciq

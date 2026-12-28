@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,38 +61,75 @@ api_count: 1
 apis:
 - baseURL: https://nominatim.openstreetmap.org
   baseurl_source: declared
+  conformant_ops: 0
   description: Objects removed from OpenStreetMap but retained in Nominatim.
   name: Nominatim Deletable API
+  phrasing_intents:
+  - id: deletable
+    intent: List OSM objects deleted but kept in Nominatim
+    question: Which OpenStreetMap objects were deleted upstream but still exist in Nominatim?
+  phrasing_ops: 1
   slug: nominatim-deletable-api
 - baseURL: https://nominatim.openstreetmap.org
   baseurl_source: declared
   description: Internal place details, intended for debugging.
   name: Nominatim Details API
+  phrasing_intents:
+  - id: details
+    intent: Get internal details for a place
+    question: How do I see the internal details of a place from its place_id?
+  phrasing_ops: 1
   slug: nominatim-details-api
 - baseURL: https://nominatim.openstreetmap.org
   baseurl_source: declared
   description: Look up address details for OSM objects by their OSM ID.
   name: Nominatim Lookup API
+  phrasing_intents:
+  - id: lookup
+    intent: Look up address details for OSM objects
+    question: How do I get the address details for a node, way or relation in OpenStreetMap?
+  phrasing_ops: 1
   slug: nominatim-lookup-api
 - baseURL: https://nominatim.openstreetmap.org
   baseurl_source: declared
+  conformant_ops: 0
   description: Problematic polygon data detected by the system.
   name: Nominatim Polygons API
+  phrasing_intents:
+  - id: polygons
+    intent: List problematic polygon geometries
+    question: Which polygons did the Nominatim importer flag as broken?
+  phrasing_ops: 1
   slug: nominatim-polygons-api
 - baseURL: https://nominatim.openstreetmap.org
   baseurl_source: declared
   description: Reverse geocoding — find the closest OSM object to a coordinate.
   name: Nominatim Reverse API
+  phrasing_intents:
+  - id: reverse
+    intent: Find the address for a coordinate
+    question: What is the address of a latitude and longitude?
+  phrasing_ops: 1
   slug: nominatim-reverse-api
 - baseURL: https://nominatim.openstreetmap.org
   baseurl_source: declared
   description: Forward geocoding — search OSM objects by name or address.
   name: Nominatim Search API
+  phrasing_intents:
+  - id: search
+    intent: Search OpenStreetMap objects by name or address
+    question: How do I turn an address into a latitude and longitude?
+  phrasing_ops: 1
   slug: nominatim-search-api
 - baseURL: https://nominatim.openstreetmap.org
   baseurl_source: declared
   description: Service and database status reporting.
   name: Nominatim Status API
+  phrasing_intents:
+  - id: status
+    intent: Check Nominatim service and database status
+    question: Is the Nominatim search service up and healthy?
+  phrasing_ops: 1
   slug: nominatim-status-api
 artifact_total: 60
 collections:
@@ -109,6 +158,11 @@ collections:
   name: Nominatim API
   slug: open-nominatim
 common:
+- group: other
+  href: https://artifacts.apis.io/nominatim/capabilities/nominatim-capability-edges.yml
+  title: Nominatim Business Capability Map
+  type: CapabilityMap
+  url: capabilities/nominatim-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -126,7 +180,7 @@ common:
   type: ContributionGuide
   url: https://github.com/osm-search/Nominatim/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/osm-search/Nominatim/blob/master/LICENSE
 - group: agent
@@ -231,6 +285,26 @@ common:
   title: ''
   type: Blog
   url: https://nominatim.org/feed.xml
+- group: commercial
+  href: https://artifacts.apis.io/nominatim/terms/nominatim-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nominatim-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nominatim/eligibility/nominatim-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nominatim-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nominatim/ai-preferences/nominatim-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nominatim-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nominatim/data-license/nominatim-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nominatim-data-license.yml
 created: '2026-05-28'
 description: Nominatim is an open-source (BSD-2-Clause) search engine for OpenStreetMap data, supporting forward geocoding (address to coordinates), reverse geocoding (coordinates to address), and address lookup by OSM ID. The OpenStreetMap Foundation runs a free public instance at nominatim.openstreetmap.org under a published usage policy, and the project is also widely self-hosted and resold by commercial providers (MapTiler, LocationIQ, Geocode Earth).
 examples:
@@ -323,13 +397,13 @@ modified: '2026-05-29'
 name: Nominatim
 nav: Providers
 network: true
-overview: 'Nominatim publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Deletable API, Details API, Lookup API, and 4 more. Tagged areas include Geocoding, OpenStreetMap, Maps, Location Services, and Open Source.
+overview: 'Nominatim publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Deletable API, Details API, Lookup API, and 4 more. Tagged areas include Geocoding, OpenStreetMap, Maps, Location Services, and Open Source.
 
 
   The Nominatim catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Nominatim''s developer surface includes documentation, tooling, engineering blog, and 26 more developer resources.'
+  Nominatim''s developer surface includes documentation, tooling, engineering blog, and 31 more developer resources.'
 plans:
 - name: Nominatim Plans Pricing
   plan_count: 2
@@ -365,9 +439,25 @@ rules:
   slug: nominatim-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    - against: base
+      contribution: 4.5
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    base: 39.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.63
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -375,16 +465,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 59.8
-    developer_ergonomics: 26.2
-    discoverability: 73.2
-    operational_transparency: 28.9
+    contract_quality: 66.3
+    developer_ergonomics: 25.6
+    discoverability: 66.1
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 42.4
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     contracts:
@@ -397,9 +487,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

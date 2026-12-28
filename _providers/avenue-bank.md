@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -200,6 +212,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/avenue-bank/privacy/avenue-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avenue-bank-privacy-policy.yml
 created: '2026-07-20'
 description: Avenue Bank Ltd (ABN 24 628 073 085, AFSL 520239) is an Australian Authorised Deposit-taking Institution (ADI) regulated by APRA, holding a full (unrestricted) banking licence granted in 2024 after operating as a Restricted ADI from 2021. Founded by Dale Hurley and Colin Porter (co-founders of CreditorWatch) and majority-backed by Sherman Ma's Liberty Financial Group as its largest strategic shareholder, Avenue is a digital business bank that is the first and only Australian bank specialising exclusively in bank guarantees for SMEs, alongside term deposits. As an ADI, Avenue is a designated data holder class under Australia's Consumer Data Right (CDR / Open Banking) and is therefore subject to the shared Data Standards Body (DSB) Consumer Data Standards Banking API surface (Get Products through Get Payees) that every ADI data holder implements verbatim under the /cds-au/v1 path. Avenue holds a permanent ACCC exemption (granted 6 June 2025, s56GD) covering the term-deposit aspect
   of its bank guarantee product, publishes no first-party developer portal, and a probe of its API host on 2026-07-21 returned HTTP 403 (WAF) rather than a CDS-conformant payload, so its live CDR data-holder surface is documented here against the standard but recorded as unverified.
@@ -209,13 +226,13 @@ modified: '2026-07-21'
 name: Avenue Bank
 nav: Providers
 network: true
-overview: 'Avenue Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
+overview: 'Avenue Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
 
 
   The Avenue Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Avenue Bank''s developer surface includes engineering blog, support, signup flow, authentication, and 16 more developer resources.'
+  Avenue Bank''s developer surface includes engineering blog, support, signup flow, authentication, and 17 more developer resources.'
 random_paper: 21
 rules:
 - authorship: generated
@@ -237,9 +254,20 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: emerging
-  composite: 20.6
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 20.4
+      score: 28.1
+      weight: 0.15
+    base: 19.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.88
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -247,10 +275,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 4.3
     contract_governance: 18.2
-    contract_quality: 12.4
-    developer_ergonomics: 30.4
+    contract_quality: 13.7
+    developer_ergonomics: 29.7
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -260,7 +288,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 20.6
+  previous_composite: 20.9
   provenance:
     agentic_access: first-party
     conformance: derived
@@ -276,17 +304,20 @@ score:
     jurisdictions:
     - jurisdiction: AU
       standard: cdr-banking
+    - jurisdiction: AU
+      standard: consumer-data-standards
     jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/avenue-bank/avenue-bank-2026-07-21T114700.png
 security:
 - kind: authentication
@@ -301,10 +332,13 @@ skill_count: 3
 skills:
 - name: Read consented accounts and balances
   slug: avenue-bank-accounts-and-balances
+  url: https://artifacts.apis.io/avenue-bank/skills/avenue-bank-accounts-and-balances.md
 - name: List Avenue Bank products (public CDR PRD)
   slug: avenue-bank-product-reference
+  url: https://artifacts.apis.io/avenue-bank/skills/avenue-bank-product-reference.md
 - name: Retrieve consented account transactions
   slug: avenue-bank-transactions
+  url: https://artifacts.apis.io/avenue-bank/skills/avenue-bank-transactions.md
 slug: avenue-bank
 tags:
 - Finance

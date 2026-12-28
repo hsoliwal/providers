@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-11-06'
+  score: 62.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 1
@@ -198,7 +210,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/outline/capabilities/outline-capability-edges.yml
-  title: ''
+  title: Outline Business Capability Map
   type: CapabilityMap
   url: capabilities/outline-capability-edges.yml
 - group: company
@@ -210,7 +222,7 @@ common:
   type: IssueTracker
   url: https://github.com/outline/openapi/issues
 - group: commercial
-  title: ''
+  title: BSD-3-Clause
   type: License
   url: https://github.com/outline/openapi/blob/main/LICENSE
 - group: agent
@@ -261,6 +273,10 @@ common:
   title: ''
   type: Webhooks
   url: https://docs.getoutline.com/s/47305ccd-9f29-4edf-b48a-21c239bd625e
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.getoutline.com/s/hosting/doc/integrations-Oav5MXNDJk
 - group: commercial
   title: ''
   type: Pricing
@@ -769,18 +785,18 @@ modified: '2026-06-13'
 name: Outline
 nav: Providers
 network: true
-overview: 'Outline publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attachments API, Auth API, Collections API, and 15 more. Tagged areas include Knowledge Base, Wiki, Documents, Collaboration, and Open Source.
+overview: 'Outline publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Attachments API, Auth API, Collections API, and 15 more. Tagged areas include Knowledge Base, Wiki, Documents, Collaboration, and Open Source.
 
 
   The Outline catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Outline''s developer surface includes authentication, documentation, changelog, status page, pricing, engineering blog, and 15 more developer resources.'
+  Outline''s developer surface includes authentication, documentation, changelog, status page, pricing, engineering blog, and 16 more developer resources.'
 plans:
 - name: Outline Plans Pricing
   plan_count: 4
   slug: outline-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Outline Rate Limits
@@ -804,10 +820,10 @@ rules:
   name: Outline — openapi rules
   rule_count: 0
   severity_counts:
-    error: 0
+    error: 8
     hint: 0
     info: 0
-    warn: 0
+    warn: 3
   slug: outline-openapi-spectral-rules
 scopes:
 - name: Outline Scopes
@@ -816,7 +832,29 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 36.0
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 15.1
+      score: 23.9
+      weight: 0.15
+    - against: base
+      contribution: -3.61
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.1
   coverage:
     artifact_dirs: 23
     catalog_earned: 56.0
@@ -826,16 +864,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 24.2
-    contract_quality: 57.0
-    developer_ergonomics: 23.8
-    discoverability: 68.3
-    operational_transparency: 26.3
+    contract_quality: 58.6
+    developer_ergonomics: 23.3
+    discoverability: 75.0
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 36.0
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     contracts:
@@ -849,13 +887,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/outline/outline-2026-08-17T082817.png
 security:
 - kind: authentication

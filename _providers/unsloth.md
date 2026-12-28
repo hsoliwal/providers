@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 4
 common:
@@ -53,100 +65,100 @@ common:
   type: DomainSecurity
   url: security/unsloth-domain-security.yml
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://unsloth.ai
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://unsloth.ai/docs
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://unsloth.ai/docs/get-started/fine-tuning-for-beginners
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://unsloth.ai/blog
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/unslothai
 - group: operate
-  title: ''
+  title: Support (Discord Community)
   type: Support
   url: https://discord.com/invite/unsloth
 - group: operate
-  title: ''
+  title: Contact
   type: Contact
   url: https://unsloth.ai/contact
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://unsloth.ai/pricing
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://unsloth.ai/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://unsloth.ai/privacy
 - group: company
-  title: ''
+  title: Newsletter
   type: Newsletter
   url: https://unslothai.substack.com/
 - group: other
-  title: ''
+  title: Hugging Face Organization
   type: ModelHub
   url: https://huggingface.co/unsloth
 - group: operate
-  title: ''
+  title: Release Notes (GitHub Releases)
   type: ChangeLog
   url: https://github.com/unslothai/unsloth/releases
 - group: operate
   href: https://artifacts.apis.io/unsloth/changelog/unsloth-changelog.yml
-  title: ''
+  title: Changelog Artifact
   type: ChangeLog
   url: changelog/unsloth-changelog.yml
 - group: build
   href: https://artifacts.apis.io/unsloth/packages/unsloth-packages.yml
-  title: ''
+  title: Packages
   type: Packages
   url: packages/unsloth-packages.yml
 - group: build
   href: https://artifacts.apis.io/unsloth/packages/unsloth-packages.yml
-  title: ''
+  title: SDKs
   type: SDKs
   url: packages/unsloth-packages.yml
 - group: agent
   href: https://artifacts.apis.io/unsloth/llms/unsloth-llms.txt
-  title: ''
+  title: LLMs.txt
   type: LLMsTxt
   url: llms/unsloth-llms.txt
 - group: agent
   href: https://artifacts.apis.io/unsloth/well-known/unsloth-well-known.yml
-  title: ''
+  title: Well-Known Index
   type: WellKnown
   url: well-known/unsloth-well-known.yml
 - group: design
   href: https://artifacts.apis.io/unsloth/conformance/unsloth-conformance.yml
-  title: ''
+  title: Conformance
   type: Conformance
   url: conformance/unsloth-conformance.yml
 - group: build
   href: https://artifacts.apis.io/unsloth/cli/unsloth-cli.yml
-  title: ''
+  title: CLI
   type: CLI
   url: cli/unsloth-cli.yml
 - group: auth
   href: https://artifacts.apis.io/unsloth/authentication/unsloth-authentication.yml
-  title: ''
+  title: Authentication
   type: Authentication
   url: authentication/unsloth-authentication.yml
 - group: design
   href: https://artifacts.apis.io/unsloth/lifecycle/unsloth-lifecycle.yml
-  title: ''
+  title: Lifecycle
   type: Lifecycle
   url: lifecycle/unsloth-lifecycle.yml
 created: '2026-07-17'
@@ -169,10 +181,21 @@ plans:
 - name: Unsloth Plans Pricing
   plan_count: 3
   slug: unsloth-plans-pricing
-random_paper: 13
+random_paper: 21
 score:
   band: thin
-  composite: 33.9
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    base: 30.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.88
   coverage:
     artifact_dirs: 17
     catalog_earned: 39.0
@@ -182,13 +205,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 55.8
     discoverability: 58.3
-    operational_transparency: 21.1
-  previous_composite: 33.9
+    operational_transparency: 19.0
+  previous_composite: 30.9
   provenance:
     conformance: derived
     mcp: first-party
@@ -197,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

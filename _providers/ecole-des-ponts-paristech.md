@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.4
-  scored_at: '2026-11-06'
+  score: 4.3
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: The one machine-readable contract École des Ponts ParisTech operates on its own infrastructure. A live SAML 2.0 EntityDescriptor served as application/xml from idp.enpc.fr, declaring SingleSignOnServi
@@ -161,6 +173,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/ecole-des-ponts-paristech/terms/ecole-des-ponts-paristech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ecole-des-ponts-paristech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ecole-des-ponts-paristech/privacy/ecole-des-ponts-paristech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ecole-des-ponts-paristech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ecole-des-ponts-paristech/eligibility/ecole-des-ponts-paristech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ecole-des-ponts-paristech-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ecole-des-ponts-paristech/data-license/ecole-des-ponts-paristech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ecole-des-ponts-paristech-data-license.yml
 coverage:
   detail: 'ENPC publishes no public API, no developer portal and no OpenAPI. Probed and found absent: api.enpc.fr, api.ecoledesponts.fr, data.enpc.fr, data.ecoledesponts.fr (all DNS-unresolvable), /llms.txt and /.well-known/security.txt on the main site (404). One institution-operated machine-readable contract exists and is recorded — the SAML 2.0 IdP metadata at idp.enpc.fr. Every other programmable surface belongs to a national or vendor platform on which ENPC is a tenant: HAL (CCSD), Recherche Data Gouv (Dataverse), and Gallica Marque Blanche (BnF), the last of which runs under an ENPC hostname that resolves into BnF address space. The previous profile recorded the generic national HAL endpoints at api.archives-ouvertes.fr as ENPC''s own APIs; they are shared national infrastructure used by every French institution and have been re-labelled as a single tenant relationship. Two soft-200 traps were found and are NOT recorded as surfaces: the heritage SRU route returns the HTML search page
     for every request including operation=explain, and idp.enpc.fr answers every unknown path, including /.well-known/openid-configuration, with the LemonLDAP::NG portal shell. The HAL portal enpc.hal.science answers 200 with an Anubis bot challenge — live, not dead. A dead pointer was removed: the previous Library pointer lib.enpc.fr now redirects off-domain to an unrelated research demo at aikon-demo.huma-num.fr, and the previous Twitter pointer 404s with no X account linked from the ENPC homepage.'
@@ -206,7 +238,7 @@ description: 'École des Ponts ParisTech (École nationale des ponts et chaussé
 finops:
 - has_sources: true
   method: generated
-  name: Ecole Des Ponts Paristech Finops
+  name: École des Ponts ParisTech Finops
   primary_unit: ''
   service_category: Education
   slug: ecole-des-ponts-paristech-finops
@@ -228,21 +260,32 @@ overview: 'École des Ponts ParisTech is listed with 4 APIs on the [APIs.io](htt
   The École des Ponts ParisTech catalog on APIs.io includes 1 JSON-LD context.
 
 
-  École des Ponts ParisTech''s developer surface includes documentation, engineering blog, YouTube channel, authentication, and 20 more developer resources.'
+  École des Ponts ParisTech''s developer surface includes documentation, engineering blog, YouTube channel, authentication, and 24 more developer resources.'
 plans:
-- name: Ecole Des Ponts Paristech Plans Pricing
+- name: École des Ponts ParisTech Plans Pricing
   plan_count: 2
   slug: ecole-des-ponts-paristech-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Ecole Des Ponts Paristech Rate Limits
+  name: École des Ponts ParisTech Rate Limits
   slug: ecole-des-ponts-paristech-rate-limits
 score:
   band: emerging
-  composite: 24.2
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 18.4
+      score: 19.8
+      weight: 0.15
+    base: 25.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.02
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -250,12 +293,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 0.0
-    contract_quality: 20.4
-    developer_ergonomics: 23.8
+    contract_quality: 23.9
+    developer_ergonomics: 23.3
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -264,7 +307,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 24.2
+  previous_composite: 26.0
   provenance:
     conformance: first-party
   regulatory:
@@ -272,9 +315,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -283,11 +326,11 @@ score:
 screenshot: https://apis.io/screenshots/ecole-des-ponts-paristech/ecole-des-ponts-paristech-2026-06-20T180431.png
 security:
 - kind: authentication
-  name: Ecole Des Ponts Paristech Authentication
+  name: École des Ponts ParisTech Authentication
   slug: ecole-des-ponts-paristech-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ecole Des Ponts Paristech Domain Security
+  name: École des Ponts ParisTech Domain Security
   slug: ecole-des-ponts-paristech-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ecole-des-ponts-paristech

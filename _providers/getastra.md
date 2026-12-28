@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Astra Pentest API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-10-18); not the provider''s own document.'
@@ -183,6 +195,39 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.getastra.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/getastra/terms/getastra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getastra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getastra/privacy/getastra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getastra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getastra/eligibility/getastra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getastra-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/getastra/ai-preferences/getastra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/getastra-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/getastra/data-license/getastra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/getastra-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://getastra.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.getastra.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-18'
   detail: No machine‑readable OpenAPI, AsyncAPI, GraphQL or gRPC spec was found on the API host; attempts at common spec URLs returned 403 or 404.
@@ -219,9 +264,9 @@ overview: 'Astra Pentest is listed with 1 API on the [APIs.io](https://apis.io/)
   The Astra Pentest catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Astra Pentest''s developer surface includes authentication, getting-started guide, documentation, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Astra Pentest''s developer surface includes authentication, getting-started guide, documentation, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Getastra Plans Pricing
+- name: Astra Pentest Plans Pricing
   plan_count: 8
   slug: getastra-plans-pricing
 random_paper: 19
@@ -239,24 +284,35 @@ rules:
     warn: 1
   slug: getastra-rules
 score:
-  band: thin
-  composite: 34.6
+  band: developing
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    base: 44.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.38
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 58.8
     catalog_earned_first_party: 12.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 20.1
-    developer_ergonomics: 26.2
-    discoverability: 55.4
-    operational_transparency: 21.1
-  previous_composite: 43.9
+    contract_quality: 22.4
+    developer_ergonomics: 45.8
+    discoverability: 66.1
+    operational_transparency: 28.6
+  previous_composite: 47.4
   provenance:
     conformance: first-party
     contracts:
@@ -276,25 +332,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/getastra/getastra-2026-11-03T132649.png
 security:
 - kind: authentication
-  name: Getastra Authentication
+  name: Astra Pentest Authentication
   slug: getastra-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Getastra Domain Security
+  name: Astra Pentest Domain Security
   slug: getastra-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Getastra Vulnerability Disclosure
+  name: Astra Pentest Vulnerability Disclosure
   slug: getastra-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: getastra

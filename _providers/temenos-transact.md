@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -64,53 +76,166 @@ apis:
   baseurl_source: declared
   description: Manage customer accounts created using the Arrangement Architecture including current accounts, savings accounts, corporate accounts, Islamic accounts, non-resident and minor accounts.
   name: Temenos Transact Accounts API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List customer accounts
+    question: Which accounts does a customer hold across all products?
+  - id: getAccount
+    intent: Get an account's details
+    question: What are the product conditions and interest on a specific account?
+  - id: updateAccount
+    intent: Update an account's attributes
+    question: Can I raise an account's overdraft limit?
+  - id: getAccountBalances
+    intent: Get an account's balances
+    question: What is the available balance on an account?
+  - id: getCustomerAccounts
+    intent: List a customer's accounts
+    question: What accounts does a customer have, with balance summaries?
+  phrasing_ops: 5
   slug: temenos-transact-accounts-api
 - baseURL: https://api.temenos.com/transact/v1
   baseurl_source: declared
   description: Manage payment beneficiaries including domestic and international beneficiary registration, validation, and maintenance.
   name: Temenos Transact Beneficiaries API
+  phrasing_intents:
+  - id: getBeneficiaries
+    intent: List a customer's payment beneficiaries
+    question: Which domestic and international beneficiaries are registered for a customer?
+  - id: createBeneficiary
+    intent: Register a new payment beneficiary
+    question: How do I add a new beneficiary for a customer?
+  phrasing_ops: 2
   slug: temenos-transact-beneficiaries-api
 - baseURL: https://api.temenos.com/transact/v1
   baseurl_source: declared
   description: Manage debit and credit card operations including card issuance, activation, blocking, and limit management.
   name: Temenos Transact Cards API
+  phrasing_intents:
+  - id: getCards
+    intent: List a customer's cards
+    question: Which debit and credit cards are linked to a customer account?
+  - id: getCard
+    intent: Get a card's details
+    question: What is the status and limit of a specific card?
+  phrasing_ops: 2
   slug: temenos-transact-cards-api
 - baseURL: https://api.temenos.com/transact/v1
   baseurl_source: declared
   description: Create, update, and manage customer profiles, contact details, KYC documentation, compliance records, communication preferences, and party relationships.
   name: Temenos Transact Customers API
+  phrasing_intents:
+  - id: getCustomers
+    intent: List customers
+    question: Which customers are in a particular sector?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to the bank?
+  - id: getCustomer
+    intent: Get a customer's details
+    question: What are the KYC and AML results for a customer?
+  - id: updateCustomer
+    intent: Update a customer record
+    question: Can I change a customer's address or contact details?
+  - id: getCustomerAccounts
+    intent: List a customer's accounts
+    question: Which accounts belong to a customer?
+  phrasing_ops: 5
   slug: temenos-transact-customers-api
 - baseURL: https://api.temenos.com/transact/v1
   baseurl_source: declared
   description: Manage deposit arrangements including term deposits, savings deposits, and fixed deposit products with maturity tracking and renewal capabilities.
   name: Temenos Transact Deposits API
+  phrasing_intents:
+  - id: getDeposits
+    intent: List a customer's deposits
+    question: Which term and savings deposits does a customer hold?
+  - id: getDeposit
+    intent: Get a deposit's details
+    question: What is the principal, interest rate and maturity of a deposit?
+  phrasing_ops: 2
   slug: temenos-transact-deposits-api
 - baseURL: https://api.temenos.com/transact/v1
   baseurl_source: declared
   description: Create and manage loan arrangements, credit facilities, repayment schedules, drawdowns, and loan lifecycle operations.
   name: Temenos Transact Loans API
+  phrasing_intents:
+  - id: getLoans
+    intent: List a customer's loans
+    question: Which personal loans and mortgages does a customer hold?
+  - id: getLoan
+    intent: Get a loan's details
+    question: What is the outstanding balance and next payment on a loan?
+  phrasing_ops: 2
   slug: temenos-transact-loans-api
 - baseURL: https://api.temenos.com/transact/v1
   baseurl_source: declared
   description: Process fund transfers, standing orders, direct debits, payment orders, sweeps, and cross-border payments. Includes payment validation, cost calculation, status tracking, and cancellation.
   name: Temenos Transact Payments API
+  phrasing_intents:
+  - id: createFundTransfer
+    intent: Transfer money between accounts
+    question: How do I send money from one of my accounts to another?
+  - id: getFundTransfer
+    intent: Check a fund transfer's status
+    question: Has my fund transfer gone through yet?
+  - id: getPaymentOrders
+    intent: List payment orders
+    question: Which payments are still pending?
+  - id: createPaymentOrder
+    intent: Submit a new payment order
+    question: How do I submit a SEPA or SWIFT payment for processing?
+  - id: getPaymentOrder
+    intent: Get a payment order's details
+    question: What amount, charges and execution date does a payment order have?
+  - id: cancelPaymentOrder
+    intent: Cancel a pending payment order
+    question: Can I stop a payment order that hasn't been processed yet?
+  - id: getStandingOrders
+    intent: List standing orders
+    question: What recurring payments are set up on my account?
+  - id: createStandingOrder
+    intent: Create a standing order
+    question: How do I set up a recurring payment from my account?
+  phrasing_ops: 8
   slug: temenos-transact-payments-api
 - baseURL: https://api.temenos.com/transact/v1
   baseurl_source: declared
   description: Browse the product catalog and retrieve product conditions, eligibility criteria, and arrangement details.
   name: Temenos Transact Products API
+  phrasing_intents:
+  - id: getProducts
+    intent: List the product catalog
+    question: What account, deposit and loan products are available?
+  phrasing_ops: 1
   slug: temenos-transact-products-api
 - baseURL: https://api.temenos.com/transact/v1
   baseurl_source: declared
   description: Access system-wide lookup and configuration data including currencies, countries, IBAN/BIC validation, interest rate tables, and balance type definitions.
   name: Temenos Transact Reference Data API
+  phrasing_intents:
+  - id: getCurrencies
+    intent: List currencies and exchange rates
+    question: Which currencies does Transact support with their ISO codes and decimal precision?
+  - id: getCountries
+    intent: List countries and their codes
+    question: What countries are available with their ISO 3166 codes?
+  - id: validateIban
+    intent: Validate an IBAN and resolve bank details
+    question: Is this IBAN valid, and which bank and branch does it belong to?
+  phrasing_ops: 3
   slug: temenos-transact-reference-data-api
 - baseURL: https://api.temenos.com/transact/v1
   baseurl_source: declared
   description: Retrieve transaction history, statement details, and account activity records for all account types and arrangements.
   name: Temenos Transact Transactions API
+  phrasing_intents:
+  - id: getAccountTransactions
+    intent: List an account's transaction history
+    question: What transactions have been posted to an account?
+  phrasing_ops: 1
   slug: temenos-transact-transactions-api
-artifact_total: 188
+artifact_total: 191
 collections:
 - collection_type: open
   name: Temenos Transact Core Banking Accounts API
@@ -167,7 +292,7 @@ common:
   url: finops/temenos-transact-finops.yml
 - group: other
   href: https://artifacts.apis.io/temenos-transact/capabilities/temenos-transact-capability-edges.yml
-  title: ''
+  title: Temenos Transact Business Capability Map
   type: CapabilityMap
   url: capabilities/temenos-transact-capability-edges.yml
 - group: agent
@@ -237,6 +362,15 @@ common:
   title: ''
   type: PostmanCollection
   url: https://www.postman.com/temenos-devex/temenos-essential-apis/documentation/sd6uv6m/temenos-essential-apis
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.temenos.com/partners/
+- group: other
+  href: https://artifacts.apis.io/temenos-transact/privacy/temenos-transact-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/temenos-transact-privacy-policy.yml
 created: '2024'
 description: Core banking APIs from Temenos Transact, providing comprehensive banking functionality including accounts, transactions, payments, loans, and customer management.
 examples:
@@ -404,6 +538,13 @@ finops:
   slug: temenos-transact-finops
   template: false
 image: https://www.temenos.com/wp-content/uploads/2023/01/temenos-logo.svg
+integrations:
+- description: Integration with SWIFT, SEPA, ACH, and domestic clearing networks for cross-border and local payments.
+  name: Payment Networks
+- description: Integration with card issuance and processing networks for debit and credit card operations.
+  name: Card Processing
+- description: Integration with regulatory bodies for compliance reporting, AML screening, and KYC verification.
+  name: Regulatory Reporting
 json_schemas:
 - name: AccountBalancesResponse
   property_count: 0
@@ -711,18 +852,18 @@ modified: '2026-05-19'
 name: Temenos Transact
 nav: Providers
 network: true
-overview: 'Temenos Transact publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Beneficiaries API, Cards API, and 10 more. Tagged areas include Banking, Core Banking, Digital Banking, Enterprise, and Financial Services.
+overview: 'Temenos Transact publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Accounts API, Beneficiaries API, Cards API, and 10 more. Tagged areas include Banking, Core Banking, Digital Banking, Enterprise, and Financial Services.
 
 
   The Temenos Transact catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Temenos Transact''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, signup flow, support, and 14 more developer resources.'
+  Temenos Transact''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, signup flow, support, and 16 more developer resources.'
 plans:
 - name: Temenos Transact Plans Pricing
   plan_count: 1
   slug: temenos-transact-plans-pricing
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Temenos Transact Rate Limits
@@ -753,9 +894,26 @@ rules:
   slug: temenos-transact-spectral-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.09
+      facet: regulatory
+      mean: 20.4
+      score: 13.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.21
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 56.9
     catalog_earned_first_party: 0.0
     catalog_gap: 58.1
@@ -763,13 +921,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 64.4
-    developer_ergonomics: 51.2
+    contract_quality: 74.8
+    developer_ergonomics: 47.7
     discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 40.9
+    operational_transparency: 16.7
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
     contracts:
@@ -782,9 +940,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 16.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

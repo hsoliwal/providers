@@ -18,30 +18,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -58,16 +70,73 @@ apis:
   baseurl_source: declared
   description: The Public Endpoints API from Fama — 11 operation(s) for public endpoints.
   name: Fama Public Endpoints API
+  phrasing_intents:
+  - id: get_check_types_api_checkTypes_get
+    intent: List check types
+    question: What check types can I run on a person?
+  - id: get_company_api_company_get
+    intent: Look up a company by username
+    question: How do I find a company's details from a username?
+  - id: get_flag_kit_all_api_flagKits_all_get
+    intent: List flag kits for a company
+    question: Which flag kits are available for a company?
+  - id: create_person_api_person_post
+    intent: Create a person record
+    question: How do I add a new person to a company's records?
+  - id: get_person_api_person__report_id__get
+    intent: Get a person's basic record
+    question: What basic details are stored for a person?
+  - id: get_person_all_api_person__report_id__all_get
+    intent: Get a person's full record
+    question: Can I see everything on a person's full record?
+  - id: get_person_posts_api_person__report_id__post_get
+    intent: List a person's posts
+    question: Which posts has a person made?
+  - id: get_person_profiles_api_person__report_id__profile_get
+    intent: List a person's profiles
+    question: What profiles exist for a person?
+  phrasing_ops: 11
   slug: fama-public-endpoints-api
 - baseURL: https://public-api.fama.io
   baseurl_source: declared
   description: endpoints intended for direct use
   name: Fama Public API
+  phrasing_intents:
+  - id: _get_behavior_kit_behavior_kit__behavior_kit_uuid__get
+    intent: Get a behavior kit
+    question: What behaviors and keyword groups are in a behavior kit?
+  - id: _get_check_type_check_type__check_type_uuid__get
+    intent: Get a check type
+    question: What SLA and item sources does a check type have?
+  - id: _get_company_company__company_uuid__get
+    intent: Get a company
+    question: What is the parent company of a company?
+  - id: _request_check_company__company_uuid__check_post
+    intent: Request a check
+    question: How do I request a background check on a person?
+  - id: _check_status_company__company_uuid__check_get
+    intent: List a company's checks
+    question: Which checks have I run on a company?
+  - id: _get_me_me_get
+    intent: Get the authenticated user
+    question: Is my bearer token valid and associated with an active user?
+  - id: _get_my_behavior_kits_my_behavior_kits_get
+    intent: List my behavior kits
+    question: Which behavior kits can I use?
+  - id: _get_my_check_types_my_check_types_get
+    intent: List my check types
+    question: Which check types are available to me?
+  phrasing_ops: 14
   slug: fama-publicapi-api
 - baseURL: https://public-api.fama.io
   baseurl_source: declared
   description: The Report API from Fama — 1 operation(s) for report.
   name: Fama Report API
+  phrasing_intents:
+  - id: get_my_companies_my_companies_get
+    intent: List companies available to my account
+    question: Which companies can I report on?
+  phrasing_ops: 1
   slug: fama-report-api
 artifact_total: 19
 asyncapis:
@@ -75,9 +144,19 @@ asyncapis:
   name: Fama Webhooks
   slug: fama-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/fama/finops/fama-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/fama-finops.yml
+- group: other
+  href: https://artifacts.apis.io/fama/overlays/fama-public-endpoints-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/fama-public-endpoints-api-phrasing-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/fama/capabilities/fama-capability-edges.yml
-  title: ''
+  title: Fama Business Capability Map
   type: CapabilityMap
   url: capabilities/fama-capability-edges.yml
 - group: agent
@@ -256,6 +335,34 @@ common:
   title: ''
   type: Website
   url: https://fama.io
+- group: commercial
+  href: https://artifacts.apis.io/fama/terms/fama-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fama-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fama/privacy/fama-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fama-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fama/eligibility/fama-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fama-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/fama/data-license/fama-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fama-data-license.yml
+coverage:
+  checked: '2026-12-12'
+  detail: All OpenAPI endpoints return 401 Unauthorized, indicating authentication is required.
+  evidence:
+  - status: 401
+    url: https://public-api.fama.io/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: Fama is an AI-powered social media and online screening platform for employment decisions. Its REST API lets HR platforms and background-screening providers submit candidate checks and retrieve behavioral findings — flagged posts, web content, and social profiles — mapped to workplace-misconduct categories across 30+ languages while filtering out protected-class information for EEOC/FCRA-aligned adjudication. Reports are delivered via completion callbacks or polling as JSON or a signed PDF, powering pre-employment screening (Fama Plus), comprehensive candidate assessment (Fama 360), and ongoing employee monitoring (Fama Pulse).
 finops:
@@ -287,54 +394,71 @@ modified: '2026-07-19'
 name: Fama
 nav: Providers
 network: true
-overview: 'Fama publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Public Endpoints API, Public API, Report API, and 1 more. Tagged areas include Company, Employment Screening, Background Checks, Human Resources, and Social Media.
+overview: 'Fama publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Public Endpoints API, Public API, Report API, and 1 more. Tagged areas include Company, Employment Screening, Background Checks, Human Resources, and Social Media.
 
 
   The Fama catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Fama''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Fama''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Fama Plans Pricing
   plan_count: 2
   slug: fama-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Fama Rate Limits
   slug: fama-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 55
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Fama API Rules
-  rule_count: 14
+  rule_count: 55
   severity_counts:
-    error: 12
+    error: 49
     hint: 0
     info: 1
-    warn: 1
+    warn: 5
   slug: fama-rules
 score:
   band: exemplar
-  composite: 67.8
+  composite: 67.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 18.8
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.45
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 46
     catalog_earned: 84.8
     catalog_earned_first_party: 16.0
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 85.1
     contract_governance: 35.6
     contract_quality: 77.8
-    developer_ergonomics: 66.1
-    discoverability: 79.5
-    operational_transparency: 44.7
-  previous_composite: 64.0
+    developer_ergonomics: 64.5
+    discoverability: 80.4
+    operational_transparency: 45.2
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -354,9 +478,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -374,13 +498,15 @@ security:
 - kind: trust-center
   name: Fama Trust Center
   slug: fama-trust-center
-  summary_line: SOC 2 Type 1
+  summary_line: SOC 2
 skill_count: 2
 skills:
-- name: Review Fama report findings
+- name: review-fama-report-findings
   slug: fama-review-report-findings
-- name: Run a Fama screening check and retrieve the report
+  url: https://artifacts.apis.io/fama/skills/fama-review-report-findings.md
+- name: run-a-fama-screening-check-and-retrieve-the-report
   slug: fama-run-screening-check
+  url: https://artifacts.apis.io/fama/skills/fama-run-screening-check.md
 slug: fama
 tags:
 - Company

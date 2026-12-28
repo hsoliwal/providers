@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST API for the Teladoc Health Solo virtual-care platform. Manages patients, appointments, waiting rooms, appointment slots, visit notes, attachments, patient documents, episodes of care, encounter r
@@ -68,6 +80,10 @@ common:
   title: ''
   type: ForClinicians
   url: https://www.teladochealth.com/clinicians
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.teladochealth.com/organizations/solutions
 - group: company
   title: ''
   type: News
@@ -222,6 +238,31 @@ common:
   title: ''
   type: Login
   url: https://member.teladoc.com/signin
+- group: commercial
+  href: https://artifacts.apis.io/teladoc/terms/teladoc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/teladoc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/teladoc/privacy/teladoc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/teladoc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/teladoc/eligibility/teladoc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/teladoc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/teladoc/ai-preferences/teladoc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/teladoc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/teladoc/data-license/teladoc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/teladoc-data-license.yml
 created: '2026-07-17'
 description: 'Teladoc Health is a global virtual-care company providing telehealth, mental and behavioral health, chronic-condition management, and expert medical opinion services. Its developer surface is the Solo platform: a partner-gated REST API (the Solo External API, served under /qapi/v1 on visitnow.org) for patients, appointments, waiting rooms, visit notes, episodes of care, encounter reports, virtual nursing, and webhooks, plus native iOS and Android Mobile SDKs for embedding virtual care into partner applications. Access is granted under a partner agreement and Business Associate Agreement (BAA); requests authenticate with a static Api-Key header. Sector: healthtech.'
 finops:
@@ -244,7 +285,7 @@ overview: 'Teladoc is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Teladoc catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Teladoc''s developer surface includes product news, documentation, API reference, authentication, sandbox, changelog, support, and 31 more developer resources.'
+  Teladoc''s developer surface includes product news, documentation, API reference, authentication, sandbox, changelog, support, and 37 more developer resources.'
 plans:
 - name: Teladoc Plans Pricing
   plan_count: 0
@@ -256,9 +297,20 @@ rate_limits:
   slug: teladoc-rate-limits
 score:
   band: developing
-  composite: 46.3
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.19
+      facet: regulatory
+      mean: 12.1
+      score: 26.7
+      weight: 0.15
+    base: 45.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.67
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -266,13 +318,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 59.5
-    discoverability: 74.1
-    operational_transparency: 36.8
-  previous_composite: 46.3
+    developer_ergonomics: 58.1
+    discoverability: 75.0
+    operational_transparency: 35.7
+  previous_composite: 47.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -285,9 +337,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

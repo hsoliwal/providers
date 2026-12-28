@@ -15,34 +15,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 48.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Boletinclaro Es Agentic Access
+  name: Boletín Claro Agentic Access
   operation_count: 15
   slug: boletinclaro-es-agentic-access
   summary_line: 15 operations · 3 acting
@@ -70,11 +82,17 @@ apis:
   slug: boletinclaro-es-empresas-api
 - baseURL: https://boletinclaro.es/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Referencia API from Boletín Claro — 6 operation(s) for referencia.
   name: Boletín Claro Referencia API
   slug: boletinclaro-es-referencia-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/boletinclaro-es/capabilities/boletinclaro-es-capability-edges.yml
+  title: Boletín Claro Business Capability Map
+  type: CapabilityMap
+  url: capabilities/boletinclaro-es-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/boletinclaro-es/agentic-access/boletinclaro-es-agentic-access.yml
   title: ''
@@ -179,14 +197,14 @@ modified: '2026-11-02'
 name: Boletín Claro
 nav: Providers
 network: true
-overview: 'Boletín Claro publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Boletines API, Códigos API, Dinero público API, and 2 more. Tagged areas include Company, Software-as-a-Service, Alerts, Spain, and Government.
+overview: 'Boletín Claro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Boletines API, Códigos API, Dinero público API, and 2 more. Tagged areas include Company, Software-as-a-Service, Alerts, Spain, and Government.
 
 
   The Boletín Claro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Boletín Claro''s developer surface includes engineering blog, authentication, and 14 more developer resources.'
-random_paper: 3
+  Boletín Claro''s developer surface includes engineering blog, authentication, and 15 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -202,20 +220,38 @@ rules:
   slug: boletinclaro-es-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 13.3
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.22
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 67.4
-    developer_ergonomics: 14.9
-    discoverability: 66.1
+    contract_quality: 79.2
+    developer_ergonomics: 15.7
+    discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -225,6 +261,7 @@ score:
     regions:
     - europe
     - france-iberia
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -240,28 +277,30 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Boletinclaro Es Authentication
+  name: Boletín Claro Authentication
   slug: boletinclaro-es-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Boletinclaro Es Domain Security
+  name: Boletín Claro Domain Security
   slug: boletinclaro-es-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: boletinclaro-es-search-boletines
   slug: boletinclaro-es-search-boletines
+  url: https://artifacts.apis.io/boletinclaro-es/skills/boletinclaro-es-search-boletines.md
 - name: boletinclaro-es-search-opportunities
   slug: boletinclaro-es-search-opportunities
+  url: https://artifacts.apis.io/boletinclaro-es/skills/boletinclaro-es-search-opportunities.md
 slug: boletinclaro-es
 tags:
 - Company

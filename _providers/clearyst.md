@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -111,6 +123,31 @@ common:
   title: ''
   type: Website
   url: https://www.clearyst.com/
+- group: commercial
+  href: https://artifacts.apis.io/clearyst/terms/clearyst-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clearyst-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clearyst/privacy/clearyst-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clearyst-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clearyst/eligibility/clearyst-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clearyst-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clearyst/ai-preferences/clearyst-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clearyst-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clearyst/data-license/clearyst-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clearyst-data-license.yml
 coverage:
   checked: '2026-10-09'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found on the provider's hosts.
@@ -130,35 +167,46 @@ network: true
 overview: 'Clearyst is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Sustainability, ESG, Platform, Software, and Enterprise.
 
 
-  Clearyst''s developer surface includes support, getting-started guide, documentation, and 12 more developer resources.'
+  Clearyst''s developer surface includes support, getting-started guide, documentation, and 17 more developer resources.'
 plans:
 - name: Clearyst Plans Pricing
   plan_count: 2
   slug: clearyst-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: Clearyst Rate Limits
   slug: clearyst-rate-limits
 score:
-  band: emerging
-  composite: 20.7
+  band: thin
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 27.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.12
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 43.0
     catalog_earned_first_party: 16.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 55.4
-    operational_transparency: 31.6
-  previous_composite: 26.0
+    developer_ergonomics: 25.6
+    discoverability: 66.1
+    operational_transparency: 28.6
+  previous_composite: 28.1
   provenance:
     conformance: first-party
     mcp: unknown
@@ -173,10 +221,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

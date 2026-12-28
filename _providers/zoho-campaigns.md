@@ -24,26 +24,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: REST API for managing email campaigns, mailing lists, subscribers, templates, and analytics in Zoho Campaigns. Supports campaign creation, scheduling, sending, cloning, and reporting as well as contac
@@ -54,12 +66,47 @@ apis:
   description: Resource-oriented JSON REST API for sending email at volume from Zoho Campaigns. Covers transmissions (create, schedule, reschedule, cancel, fetch), stored HTML/text templates, recipient lists, the su
   name: Zoho Campaigns Email API
   slug: zoho-campaigns-email-api
-artifact_total: 11
+artifact_total: 13
 asyncapis:
 - description: ''
   name: Zoho Campaigns Email Api Webhooks
   slug: zoho-campaigns-email-api-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/zoho-campaigns/capabilities/zoho-campaigns-capability-edges.yml
+  title: Zoho Campaigns Business Capability Map
+  type: CapabilityMap
+  url: capabilities/zoho-campaigns-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-campaigns/rules/zoho-campaigns-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-campaigns-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-campaigns/json-ld/zoho-campaigns-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/zoho-campaigns-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/zoho-campaigns/vocabulary/zoho-campaigns-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zoho-campaigns-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-campaigns/hosts/zoho-campaigns-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zoho-campaigns-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/zoho-campaigns/integrations/zoho-campaigns-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/zoho-campaigns-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-campaigns/vendors/zoho-campaigns-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zoho-campaigns-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -201,11 +248,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/zoho-campaigns-data-model.yml
-- group: build
-  href: https://artifacts.apis.io/zoho-campaigns/packages/zoho-campaigns-packages.yml
-  title: ''
-  type: Packages
-  url: packages/zoho-campaigns-packages.yml
 - group: agent
   href: https://artifacts.apis.io/zoho-campaigns/llms/zoho-campaigns-llms.txt
   title: ''
@@ -241,6 +283,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/zoho-campaigns.json
+- group: commercial
+  href: https://artifacts.apis.io/zoho-campaigns/terms/zoho-campaigns-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zoho-campaigns-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-campaigns/privacy/zoho-campaigns-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zoho-campaigns-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-campaigns/compliance/zoho-campaigns-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zoho-campaigns-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-campaigns/eligibility/zoho-campaigns-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zoho-campaigns-eligibility.yml
 created: '2026-06-13'
 description: Zoho Campaigns is Zoho Corporation's email marketing platform, and it exposes two distinct public API surfaces. The Zoho Campaigns API v1.1 is an RPC-over-HTTP interface for campaigns, mailing lists, contacts, segments, custom fields, merge tags, coupons, topics and automation workflows, authenticated with OAuth 2.0 against Zoho Accounts and returning JSON or XML selected with a resfmt query parameter. The Zoho Campaigns Email API v2 is a separate resource-oriented JSON REST API for transactional and bulk sending — transmissions, stored templates, recipient lists, suppression lists, sending and tracking domains, users, licensing, delivery reports and event webhooks — authenticated with an API key. Zoho publishes no OpenAPI for either surface; the machine-readable contract it does publish is a first-party Postman collection for the Email API.
 finops:
@@ -252,6 +314,11 @@ finops:
   slug: zoho-campaigns-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/zoho-campaigns.png
+jsonld:
+- class_count: 32
+  name: Zoho Campaigns Context
+  property_count: 82
+  slug: zoho-campaigns-context
 layout: provider
 modified: '2026-08-13'
 name: Zoho Campaigns
@@ -260,10 +327,10 @@ network: true
 overview: 'Zoho Campaigns is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Email API, and 1 more. Tagged areas include Email Marketing, Campaigns, Mailing Lists, Subscribers, and Email Templates.
 
 
-  The Zoho Campaigns catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+  The Zoho Campaigns catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Zoho Campaigns'' developer surface includes documentation, API reference, quickstart, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  Zoho Campaigns'' developer surface includes documentation, API reference, quickstart, support, engineering blog, pricing, signup flow, and 43 more developer resources.'
 plans:
 - name: Zoho Campaigns Plans Pricing
   plan_count: 3
@@ -273,6 +340,19 @@ rate_limits:
 - limit_count: 3
   name: Zoho Campaigns Rate Limits
   slug: zoho-campaigns-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 87
+  extends:
+  - spectral:oas
+  name: Zoho Campaigns API Rules
+  rule_count: 46
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 1
+    warn: 6
+  slug: zoho-campaigns-rules
 scopes:
 - name: Zoho Campaigns Scopes
   scope_count: 15
@@ -280,34 +360,50 @@ scopes:
   summary_line: 15 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.4
+  composite: 66.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.58
+      facet: regulatory
+      mean: 20.4
+      score: 44.3
+      weight: 0.15
+    base: 62.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.08
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 61.0
+    artifact_dirs: 38
+    catalog_earned: 77.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 54.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 18.2
-    contract_quality: 39.0
-    developer_ergonomics: 59.5
-    discoverability: 66.1
-    operational_transparency: 84.2
-  previous_composite: 63.4
+    access_clarity: 89.4
+    contract_governance: 35.6
+    contract_quality: 38.0
+    developer_ergonomics: 58.1
+    discoverability: 83.9
+    operational_transparency: 83.3
+  previous_composite: 66.1
   provenance:
     conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

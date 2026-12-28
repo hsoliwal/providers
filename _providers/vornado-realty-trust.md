@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 4
 common:
@@ -46,31 +58,31 @@ common:
   type: DomainSecurity
   url: security/vornado-realty-trust-domain-security.yml
 - group: company
-  title: ''
+  title: Vornado Realty Trust Website
   type: Website
   url: https://www.vno.com/
 - group: company
-  title: ''
+  title: Investor Relations
   type: InvestorRelations
   url: https://investors.vno.com/
 - group: other
-  title: ''
+  title: SEC Filings
   type: DataFeed
   url: https://investors.vno.com/financial-information/sec-filings
 - group: other
-  title: ''
+  title: SEC EDGAR Filings
   type: DataFeed
   url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000899689&type=&dateb=&owner=include&count=40
 - group: other
-  title: ''
+  title: Yahoo Finance - VNO
   type: MarketData
   url: https://finance.yahoo.com/quote/VNO/
 - group: other
-  title: ''
+  title: Sustainability
   type: Report
   url: https://www.vno.com/sustainability
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/vornado-realty-trust
 created: '2025-02-08'
@@ -110,7 +122,7 @@ press:
 - date: ''
   title: 'Vornado Realty: Valued On Depressed Earnings, Not ...'
   url: https://seekingalpha.com/article/4899203-vornado-realty-valued-on-depressed-earnings-not-stabilized-noi
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -125,7 +137,18 @@ rules:
   slug: vornado-realty-trust-jsonschema-spectral-rules
 score:
   band: minimal
-  composite: 7.0
+  composite: 6.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    base: 7.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.74
   coverage:
     artifact_dirs: 11
     catalog_earned: 35.3
@@ -137,19 +160,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 9.8
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 7.0
+  previous_composite: 6.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

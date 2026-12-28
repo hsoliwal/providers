@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: HIPAA-compliant REST API providing cloud access to patient ECG data via KardiaPro — account management, patient provisioning, and webhook notifications for new ECG availability. Access is gated behind
@@ -139,6 +151,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/alivecor-llms.txt
+- group: other
+  href: https://artifacts.apis.io/alivecor/privacy/alivecor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alivecor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alivecor/compliance/alivecor-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/alivecor-compliance.yml
 created: '2026-07-17'
 description: 'AliveCor is a digital health company building FDA-cleared, AI-powered personal ECG hardware (KardiaMobile 6L, KardiaMobile Card, and the 12-lead Kardia 12L) and cardiac-care software (KardiaPro, KardiaStation, KardiaComplete) for consumers, clinicians, health systems, biopharma, and payers/employers. Its algorithms detect atrial fibrillation, tachycardia, bradycardia, and normal sinus rhythm from a single recording. For developers and partners AliveCor offers a data-integration layer: Android/iOS SDKs that embed its FDA-cleared ECG recording and rhythm-classification algorithms, a HIPAA-compliant REST API (KardiaPro cloud) with API-key authentication and webhook notifications for new ECG availability, and EHR integration such as GE Healthcare MUSE NX. API/SDK access is gated behind a commercial agreement. Backed by Khosla Ventures.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alivecor.png
@@ -153,27 +175,38 @@ overview: 'Alivecor is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Alivecor catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Alivecor''s developer surface includes support, engineering blog, signup flow, authentication, and 16 more developer resources.'
+  Alivecor''s developer surface includes support, engineering blog, signup flow, authentication, and 18 more developer resources.'
 random_paper: 13
 score:
   band: thin
-  composite: 36.4
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 12.1
+      score: 27.9
+      weight: 0.15
+    base: 34.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.92
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.6
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 26.8
+    operational_transparency: 11.9
+  previous_composite: 36.9
   provenance:
     conformance: first-party
   regulatory:
@@ -187,10 +220,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 27.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

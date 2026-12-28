@@ -1,15 +1,14 @@
 ---
 access_model:
-  confidence: high
+  confidence: medium
   gated: none
   gated_source:
   - onboarding
-  label: Paid · Open access
+  label: Open access
   onboarding: open
-  pricing: paid
+  pricing: unknown
   public: false
   source:
-  - finops
   - authentication
   - scopes
   - rate-limits
@@ -21,30 +20,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The CHAOSS Metrics catalog is a community-maintained, structured reference of community-health metrics organized into focus areas (Common, DEI, Risk, Value, Evolution) plus metrics models that compose
@@ -101,7 +112,7 @@ apis:
   description: The visualizations API from CHAOSS — 12 operation(s) for visualizations.
   name: CHAOSS Visualizations API
   slug: chaoss-visualizations-api
-artifact_total: 64
+artifact_total: 63
 common:
 - group: commercial
   href: https://artifacts.apis.io/chaoss/finops/chaoss-finops.yml
@@ -136,11 +147,11 @@ common:
   type: Website
   url: https://chaoss.community/
 - group: docs
-  title: ''
+  title: CHAOSS Documentation
   type: Documentation
   url: https://chaoss.community/kbtopic/all-metrics/
 - group: build
-  title: ''
+  title: CHAOSS GitHub
   type: GitHub
   url: https://github.com/chaoss
 - group: other
@@ -269,13 +280,22 @@ common:
   type: VulnerabilityDisclosure
   url: security/chaoss-vulnerability-disclosure.yml
 - group: build
-  title: ''
+  title: Tools
   type: Tools
   url: ''
 - group: other
-  title: ''
+  title: WorkingGroups
   type: WorkingGroups
   url: ''
+- group: other
+  href: https://artifacts.apis.io/chaoss/privacy/chaoss-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chaoss-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chaoss/skills-library
 created: '2026-03-16'
 description: 'CHAOSS (Community Health Analytics in Open Source Software) is a Linux Foundation project that develops metrics, methodologies, software, and practitioner guides for measuring and improving open source community health and sustainability. It maintains a metrics catalog organized into focus areas (Common, DEI, Risk, Value, Evolution) plus metrics models, and ships the open source software that computes them: CollectOSS, a Python data-collection tool that stores forge data in PostgreSQL and exposes a 137-operation REST API of CHAOSS-aligned metrics, and GrimoireLab, a Python toolchain and OpenSearch dashboard that ingests 30+ data sources. Both are self-hosted — CHAOSS operates no hosted API and sells nothing. CHAOSS also runs the DEI Project Badging program and publishes practitioner guides for OSPOs, maintainers and funders. Augur, formerly the CHAOSS reference implementation, left the project in March 2026 and was superseded by CollectOSS.'
 features:
@@ -295,11 +315,11 @@ features:
 - name: Dashboards (8Knot, Bitergia)
 - name: SaaS Adopter Services
 finops:
-- has_sources: false
-  method: generated
-  name: Chaoss Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: CHAOSS Finops
+  primary_unit: ''
+  service_category: ''
   slug: chaoss-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chaoss.png
@@ -325,21 +345,21 @@ modified: '2026-09-05'
 name: CHAOSS
 nav: Providers
 network: true
-overview: 'CHAOSS publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Complexity API, DEI Badging API, Evolution API, and 9 more. Tagged areas include Analytics, Community Health, DEI, Linux Foundation, and Metrics.
+overview: 'CHAOSS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Complexity API, DEI Badging API, Evolution API, and 9 more. Tagged areas include Analytics, Community Health, DEI, Linux Foundation, and Metrics.
 
 
   The CHAOSS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CHAOSS''s developer surface includes documentation, GitHub presence, engineering blog, getting-started guide, YouTube channel, support, CLI, and 30 more developer resources.'
+  CHAOSS''s developer surface includes documentation, GitHub presence, engineering blog, getting-started guide, YouTube channel, support, CLI, and 32 more developer resources.'
 plans:
-- name: Chaoss Plans Pricing
+- name: CHAOSS Plans Pricing
   plan_count: 0
   slug: chaoss-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Chaoss Rate Limits
+  name: CHAOSS Rate Limits
   slug: chaoss-rate-limits
 rules:
 - authorship: generated
@@ -354,16 +374,28 @@ rules:
     info: 1
     warn: 7
   slug: chaoss-rules
-scopes:
-- name: Chaoss Scopes
-  scope_count: 0
-  slug: chaoss-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.4
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.46
+      facet: regulatory
+      mean: 12.1
+      score: 28.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.37
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -371,13 +403,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 38.3
-    developer_ergonomics: 63.7
+    contract_quality: 43.3
+    developer_ergonomics: 64.5
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 39.4
+    operational_transparency: 28.6
+  previous_composite: 40.4
   provenance:
     conformance: derived
     contracts:
@@ -392,9 +424,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -402,25 +434,28 @@ score:
 screenshot: https://apis.io/screenshots/chaoss/chaoss-2026-06-20T174222.png
 security:
 - kind: authentication
-  name: Chaoss Authentication
+  name: CHAOSS Authentication
   slug: chaoss-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Chaoss Domain Security
+  name: CHAOSS Domain Security
   slug: chaoss-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DNSSEC
 - kind: vulnerability-disclosure
-  name: Chaoss Vulnerability Disclosure
+  name: CHAOSS Vulnerability Disclosure
   slug: chaoss-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 3
 skills:
 - name: chaoss-collectoss-assess-repository-health
   slug: chaoss-collectoss-assess-repository-health
+  url: https://artifacts.apis.io/chaoss/skills/chaoss-collectoss-assess-repository-health.md
 - name: chaoss-collectoss-authenticate
   slug: chaoss-collectoss-authenticate
+  url: https://artifacts.apis.io/chaoss/skills/chaoss-collectoss-authenticate.md
 - name: chaoss-collectoss-compare-repo-group
   slug: chaoss-collectoss-compare-repo-group
+  url: https://artifacts.apis.io/chaoss/skills/chaoss-collectoss-compare-repo-group.md
 slug: chaoss
 tags:
 - Analytics

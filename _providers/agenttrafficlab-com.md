@@ -17,30 +17,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 7
-  name: Agenttrafficlab Com Agentic Access
+  name: Agent Traffic Lab Agentic Access
   operation_count: 68
   slug: agenttrafficlab-com-agentic-access
   summary_line: 68 operations · 28 acting · 7 human-in-the-loop
@@ -114,6 +126,11 @@ apis:
   slug: agenttrafficlab-com-well-known-api
 artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/agenttrafficlab-com/capabilities/agenttrafficlab-com-capability-edges.yml
+  title: Agent Traffic Lab Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agenttrafficlab-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agenttrafficlab-com/agentic-access/agenttrafficlab-com-agentic-access.yml
   title: ''
@@ -200,7 +217,7 @@ modified: '2026-11-01'
 name: Agent Traffic Lab
 nav: Providers
 network: true
-overview: 'Agent Traffic Lab publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Cleanup API, Discovery API, and 19 more. Tagged areas include Artificial Intelligence, Routing, Automation, Agents, and Platform.
+overview: 'Agent Traffic Lab publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including A2a API, Cleanup API, Discovery API, and 19 more. Tagged areas include Artificial Intelligence, Routing, Automation, Agents, and Platform.
 
 
   The Agent Traffic Lab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
@@ -220,9 +237,26 @@ rules:
   slug: agenttrafficlab-com-rules
 score:
   band: emerging
-  composite: 18.6
+  composite: 19.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.47
+      facet: regulatory
+      mean: 15.1
+      score: 5.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.23
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
@@ -232,11 +266,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 39.6
-    developer_ergonomics: 7.1
-    discoverability: 53.6
+    contract_quality: 45.2
+    developer_ergonomics: 7.0
+    discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 18.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -251,17 +291,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/agenttrafficlab-com/agenttrafficlab-com-2026-12-08T091901.png
 security:
 - kind: domain-security
-  name: Agenttrafficlab Com Domain Security
+  name: Agent Traffic Lab Domain Security
   slug: agenttrafficlab-com-domain-security
   summary_line: TLSv1.3
 slug: agenttrafficlab-com

@@ -16,39 +16,52 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 10
+- acting_count: 15
   human_in_the_loop: 1
   name: Mendix Agentic Access
-  operation_count: 20
+  operation_count: 29
   slug: mendix-agentic-access
-  summary_line: 20 operations · 10 acting · 1 human-in-the-loop
+  summary_line: 29 operations · 15 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - description: REST API for managing app projects, branches, revisions, and build packages in Mendix Team Server. Uses Mendix API key authentication.
@@ -61,26 +74,108 @@ apis:
   baseurl_source: declared
   description: The Apps API from Mendix — 2 operation(s) for apps.
   name: Mendix Apps API
+  phrasing_intents:
+  - id: getApps
+    intent: List apps on Mendix Cloud
+    question: Which Mendix Cloud apps can I see?
+  - id: postApps
+    intent: Create a Free App
+    question: How do I spin up a new Free App environment?
+  - id: getAppsByAppId
+    intent: Get an app's details
+    question: What are the details of a specific app?
+  - id: createEnvironment
+    intent: Create an environment for an app
+    question: How do I create a new environment with its own cluster and storage?
+  - id: getEnvironments
+    intent: List an app's environments
+    question: What environments does an app have?
+  - id: getEnvironment
+    intent: Get an environment's status
+    question: Is my environment up and what is its status?
+  - id: deleteEnvironment
+    intent: Delete an environment
+    question: How do I delete an environment I no longer need?
+  - id: updateConfigurations
+    intent: Update an environment's settings
+    question: How do I change an environment's display name or replicas?
+  phrasing_ops: 12
   slug: mendix-apps-api
 - baseURL: https://deploy.mendix.com/api/1
   baseurl_source: declared
   description: The Environments API from Mendix — 8 operation(s) for environments.
   name: Mendix Environments API
+  phrasing_intents:
+  - id: getAppsByAppIdEnvironments
+    intent: List an app's environments
+    question: Which environments does my Mendix app have?
+  - id: getAppsByAppIdEnvironmentsByMode
+    intent: Get an environment's details
+    question: What is the state of my staging environment?
+  - id: postAppsByAppIdEnvironmentsByModeStart
+    intent: Start an environment
+    question: How do I start a stopped staging environment?
+  - id: getAppsByAppIdEnvironmentsByModeStartByJobId
+    intent: Check an environment start job
+    question: Did my environment start job succeed?
+  - id: postAppsByAppIdEnvironmentsByModeStop
+    intent: Stop an environment
+    question: How do I stop a staging environment?
+  - id: postAppsByAppIdEnvironmentsByModeClean
+    intent: Clean an environment's data
+    question: How do I wipe all data from a staging environment?
+  - id: getAppsByAppIdEnvironmentsByModeSettings
+    intent: Get an environment's settings
+    question: What settings are configured on my staging environment?
+  - id: postAppsByAppIdEnvironmentsByModeSettings
+    intent: Update an environment's settings
+    question: How do I change the settings of a staging environment?
+  phrasing_ops: 9
   slug: mendix-environments-api
 - baseURL: https://deploy.mendix.com/api/1
   baseurl_source: declared
   description: The Logs API from Mendix — 2 operation(s) for logs.
   name: Mendix Logs API
+  phrasing_intents:
+  - id: getAppsByAppIdEnvironmentsByModeLogsByDate
+    intent: Download app logs for a date
+    question: How do I download the app logs for a specific day?
+  - id: getAppsByAppIdEnvironmentsByModeAccessLogsByDate
+    intent: Download access logs for one date
+    question: Can I download the access logs for a single day?
+  phrasing_ops: 2
   slug: mendix-logs-api
 - baseURL: https://deploy.mendix.com/api/1
   baseurl_source: declared
   description: The Packages API from Mendix — 3 operation(s) for packages.
   name: Mendix Packages API
+  phrasing_intents:
+  - id: getAppsByAppIdEnvironmentsByModePackage
+    intent: Get the deployed package of an app environment
+    question: Which package is currently deployed to my app's production environment?
+  - id: postAppsByAppIdPackagesUpload
+    intent: Upload a deployment package
+    question: How do I upload a new deployment package for my app?
+  - id: postAppsByAppIdEnvironmentsByModeTransport
+    intent: Transport a package to an environment
+    question: How do I move a package from staging to production?
+  phrasing_ops: 3
   slug: mendix-packages-api
 - baseURL: https://deploy.mendix.com/api/1
   baseurl_source: declared
   description: The Tags API from Mendix — 1 operation(s) for tags.
   name: Mendix Tags API
+  phrasing_intents:
+  - id: getAppsByAppIdEnvironmentsByModeTags
+    intent: List tags on an app environment
+    question: What tags are applied to my production environment?
+  - id: postAppsByAppIdEnvironmentsByModeTags
+    intent: Add tags to an app environment
+    question: How do I tag a production environment?
+  - id: deleteAppsByAppIdEnvironmentsByModeTags
+    intent: Remove tags from an app environment
+    question: How do I remove tags from an environment?
+  phrasing_ops: 3
   slug: mendix-tags-api
 artifact_total: 30
 collections:
@@ -287,16 +382,41 @@ common:
   url: https://www.mendix.com/feed/
 - group: other
   href: https://artifacts.apis.io/mendix/capabilities/mendix-capability-edges.yml
-  title: ''
+  title: Mendix Business Capability Map
   type: CapabilityMap
   url: capabilities/mendix-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/mendix/terms/mendix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mendix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mendix/privacy/mendix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mendix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mendix/compliance/mendix-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mendix-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mendix/eligibility/mendix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mendix-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mendix/data-license/mendix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mendix-data-license.yml
 created: '2026-05-11'
 description: Mendix, a Siemens company, is an enterprise low-code application development platform for designing, building, deploying, and operating multi-experience applications across web, mobile, and conversational interfaces. The platform spans Studio Pro modeling, the Mendix Cloud and private cloud runtimes, and governance and operational tooling for the full application lifecycle. Mendix exposes a suite of platform APIs (Deploy, Build, App Repository, User Management, Content, Studio Pro, and Apps APIs) secured by API keys or personal access tokens (PATs).
 finops:
 - has_sources: true
   method: derived
   name: Mendix Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: mendix-finops
   template: false
@@ -321,13 +441,13 @@ modified: '2026-05-11'
 name: Mendix
 nav: Providers
 network: true
-overview: 'Mendix publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Environments API, Logs API, and 4 more. Tagged areas include Low-Code, Application Development, Enterprise Platform, Application Lifecycle, and Deployment.
+overview: 'Mendix publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Apps API, Environments API, Logs API, and 4 more. Tagged areas include Low-Code, Application Development, Enterprise Platform, Application Lifecycle, and Deployment.
 
 
   The Mendix catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mendix''s developer surface includes support, signup flow, changelog, API reference, authentication, documentation, pricing, and 34 more developer resources.'
+  Mendix''s developer surface includes support, signup flow, changelog, API reference, authentication, documentation, pricing, and 39 more developer resources.'
 plans:
 - name: Mendix Plans Pricing
   plan_count: 4
@@ -335,7 +455,7 @@ plans:
 - name: Mendix Price Estimates
   plan_count: 0
   slug: mendix-price-estimates
-random_paper: 21
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -350,29 +470,46 @@ rules:
     warn: 0
   slug: mendix-rules
 score:
-  band: developing
-  composite: 50.2
+  band: strong
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 15.1
+      score: 37.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.51
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 68.0
     catalog_earned_first_party: 12.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 91.5
     contract_governance: 19.7
-    contract_quality: 55.9
-    developer_ergonomics: 38.7
-    discoverability: 74.1
-    operational_transparency: 23.7
+    contract_quality: 61.1
+    developer_ergonomics: 43.6
+    discoverability: 85.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.3
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -388,10 +525,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -413,14 +550,19 @@ skill_count: 5
 skills:
 - name: mendix-create-and-retrieve-app
   slug: mendix-create-and-retrieve-app
+  url: https://artifacts.apis.io/mendix/skills/mendix-create-and-retrieve-app.md
 - name: mendix-deploy-package
   slug: mendix-deploy-package
+  url: https://artifacts.apis.io/mendix/skills/mendix-deploy-package.md
 - name: mendix-deploy-to-environment
   slug: mendix-deploy-to-environment
+  url: https://artifacts.apis.io/mendix/skills/mendix-deploy-to-environment.md
 - name: mendix-manage-tags
   slug: mendix-manage-tags
+  url: https://artifacts.apis.io/mendix/skills/mendix-manage-tags.md
 - name: mendix-start-environment
   slug: mendix-start-environment
+  url: https://artifacts.apis.io/mendix/skills/mendix-start-environment.md
 slug: mendix
 tags:
 - Low-Code

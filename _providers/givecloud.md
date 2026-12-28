@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 3.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Developer documentation for Givecloud's fundraising platform APIs.
@@ -94,6 +106,7 @@ common:
   type: StatusPage
   url: https://status.givecloud.com
 - group: auth
+  href: https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w
   title: ''
   type: Security
   url: https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w?utm_source=chatgpt.com
@@ -155,6 +168,16 @@ common:
   title: ''
   type: Resources
   url: https://givecloud.com/resources/
+- group: other
+  href: https://artifacts.apis.io/givecloud/privacy/givecloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/givecloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/givecloud/compliance/givecloud-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/givecloud-compliance.yml
 coverage:
   checked: '2026-10-27'
   detail: Developer portal provides documentation but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications were found.
@@ -174,7 +197,7 @@ network: true
 overview: 'Givecloud is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fundraising, Non-Profit, Software-as-a-Service, and Platform.
 
 
-  Givecloud''s developer surface includes authentication, engineering blog, getting-started guide, documentation, support, pricing, and 19 more developer resources.'
+  Givecloud''s developer surface includes authentication, engineering blog, getting-started guide, documentation, support, pricing, and 21 more developer resources.'
 plans:
 - name: Givecloud Plans Pricing
   plan_count: 4
@@ -182,29 +205,40 @@ plans:
 random_paper: 2
 score:
   band: thin
-  composite: 28.3
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    base: 36.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.24
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 37.4
-    discoverability: 64.3
-    operational_transparency: 15.8
+    developer_ergonomics: 55.1
+    discoverability: 75.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.0
+  previous_composite: 38.2
   provenance:
     mcp: unknown
     skills: unknown
@@ -213,10 +247,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

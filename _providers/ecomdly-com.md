@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: API for ecomdly skills and raw markdown endpoints as documented in the developer docs.
@@ -51,6 +63,11 @@ apis:
   slug: ecomdly-com-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/ecomdly-com/capabilities/ecomdly-com-capability-edges.yml
+  title: ecomdly Business Capability Map
+  type: CapabilityMap
+  url: capabilities/ecomdly-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/ecomdly-com/rules/ecomdly-com-rules.yml
   title: ''
@@ -183,8 +200,8 @@ overview: 'ecomdly is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The ecomdly catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ecomdly''s developer surface includes authentication, documentation, engineering blog, and 16 more developer resources.'
-random_paper: 9
+  ecomdly''s developer surface includes authentication, documentation, engineering blog, and 17 more developer resources.'
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -201,20 +218,39 @@ rules:
 score:
   band: emerging
   composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    base: 23.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.76
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 18.9
-    developer_ergonomics: 23.8
-    discoverability: 56.7
-    operational_transparency: 5.3
+    contract_quality: 21.1
+    developer_ergonomics: 23.3
+    discoverability: 66.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.8
   provenance:
     conformance: derived
     contracts:
@@ -228,20 +264,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Ecomdly Com Authentication
+  name: ecomdly Authentication
   slug: ecomdly-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ecomdly Com Domain Security
+  name: ecomdly Domain Security
   slug: ecomdly-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ecomdly-com

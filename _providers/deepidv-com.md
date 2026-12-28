@@ -16,32 +16,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.4
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
-artifact_total: 6
+artifact_total: 7
 asyncapis:
 - description: ''
   name: Deepidv Com Webhooks
@@ -177,8 +189,24 @@ common:
   title: ''
   type: Website
   url: https://www.deepidv.com/
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.deepidv.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.deepidv.com/.well-known/skills/index.json
 created: '2026-11-05'
 description: Deep Identity Inc. provides an AI-native verification engine and agentic fraud prevention suite, offering document intelligence, biometric verification, liveness detection, deepfake detection, and continuous risk scoring across 211+ countries with sub‑150 ms response times. The platform enables instant verification of humans and AI agents for enterprises worldwide.
+finops:
+- has_sources: true
+  method: derived
+  name: Deep Identity Inc. Finops
+  primary_unit: seat
+  service_category: ''
+  slug: deepidv-com-finops
+  template: false
 image: https://www.deepidv.com/og/home.png
 jsonld:
 - class_count: 21
@@ -196,9 +224,9 @@ overview: 'Deep Identity Inc. publishes 1 API contract indexed on the [APIs.io](
   The Deep Identity Inc. catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Deep Identity Inc.''s developer surface includes changelog, sandbox, authentication, support, pricing, getting-started guide, documentation, and 21 more developer resources.'
+  Deep Identity Inc.''s developer surface includes changelog, sandbox, authentication, support, pricing, getting-started guide, documentation, and 23 more developer resources.'
 plans:
-- name: Deepidv Com Plans Pricing
+- name: Deep Identity Inc. Plans Pricing
   plan_count: 7
   slug: deepidv-com-plans-pricing
 random_paper: 21
@@ -217,21 +245,40 @@ rules:
   slug: deepidv-com-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 17.9
+      score: 14.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 47.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.28
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 55.8
+    artifact_dirs: 27
+    catalog_earned: 58.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.3
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 53.2
-    developer_ergonomics: 59.5
-    discoverability: 50.0
-    operational_transparency: 28.9
+    developer_ergonomics: 64.4
+    discoverability: 57.1
+    operational_transparency: 26.2
+  previous_composite: 49.3
   provenance:
     conformance: derived
     mcp: unknown
@@ -240,20 +287,20 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: authentication
-  name: Deepidv Com Authentication
+  name: Deep Identity Inc. Authentication
   slug: deepidv-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Deepidv Com Domain Security
+  name: Deep Identity Inc. Domain Security
   slug: deepidv-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: deepidv-com

@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Bloomberg's primary secure messaging service for financial professionals, providing real-time message delivery, group chats, broadcast lists, and file sharing within the Bloomberg Terminal and Bloombe
@@ -46,8 +58,42 @@ apis:
 - description: Gateway service enabling Bloomberg IB messages to be sent and received via email for communication with counterparties not on the Bloomberg network.
   name: Bloomberg Email Gateway
   slug: bloomberg-email-gateway
-artifact_total: 16
+artifact_total: 17
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-message/well-known/bloomberg-message-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-message-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-message/well-known/bloomberg-message-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-message-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-message/well-known/bloomberg-message-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-message-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-message/hosts/bloomberg-message-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-message-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-message/vendors/bloomberg-message-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-message-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-message/security/bloomberg-message-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-message-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-message/plans/bloomberg-message-plans-pricing.yml
   title: ''
@@ -68,7 +114,7 @@ common:
   type: Website
   url: https://bloomberg.com
 - group: other
-  title: ''
+  title: Bloomberg
   type: ParentCompany
   url: https://apis.io/providers/bloomberg/
 - group: auth
@@ -96,6 +142,26 @@ common:
   title: ''
   type: Support
   url: https://www.bloomberg.com/professional/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-message/terms/bloomberg-message-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-message-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-message/eligibility/bloomberg-message-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-message-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-message/ai-preferences/bloomberg-message-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-message-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-message/data-license/bloomberg-message-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-message-data-license.yml
 created: '2024-01-01'
 description: Bloomberg Message is the core messaging service within the Bloomberg Terminal ecosystem, enabling financial professionals to communicate securely through the Bloomberg IB (Instant Bloomberg) messaging system. It provides a compliant, archived communication channel for trading desks, asset managers, and financial institutions to exchange information, research, and trade-related messages.
 features:
@@ -128,21 +194,32 @@ network: true
 overview: 'Bloomberg Message is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Messaging, Financial Communication, Bloomberg IB, Compliance, and Trading Communication.
 
 
-  Bloomberg Message''s developer surface includes developer portal, documentation, support, and 8 more developer resources.'
+  Bloomberg Message''s developer surface includes developer portal, documentation, support, and 19 more developer resources.'
 plans:
 - name: Bloomberg Message Plans Pricing
   plan_count: 3
   slug: bloomberg-message-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Bloomberg Message Rate Limits
   slug: bloomberg-message-rate-limits
 score:
   band: emerging
-  composite: 17.1
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.84
+      facet: regulatory
+      mean: 15.1
+      score: 27.4
+      weight: 0.15
+    base: 20.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.27
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 17
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -150,21 +227,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 17.1
+    developer_ergonomics: 23.3
+    discoverability: 67.9
+    operational_transparency: 16.7
+  previous_composite: 22.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -176,6 +254,10 @@ security:
   name: Bloomberg Message Domain Security
   slug: bloomberg-message-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Message Vulnerability Disclosure
+  slug: bloomberg-message-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-message
 tags:
 - Messaging

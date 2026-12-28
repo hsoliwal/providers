@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 5
 common:
@@ -115,7 +127,7 @@ common:
   url: https://docs.auditoria.ai/hc/en-us/categories/360005816333-Auditoria-AI-Release-Notes
 - group: operate
   href: https://artifacts.apis.io/auditoria/changelog/auditoria-changelog.yml
-  title: ''
+  title: Auditoria release notes (captured)
   type: ChangeLog
   url: changelog/auditoria-changelog.yml
 - group: design
@@ -153,6 +165,36 @@ common:
   title: ''
   type: Conformance
   url: conformance/auditoria-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/auditoria/terms/auditoria-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/auditoria-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/auditoria/privacy/auditoria-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auditoria-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/auditoria/compliance/auditoria-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/auditoria-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/auditoria/eligibility/auditoria-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/auditoria-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/auditoria/ai-preferences/auditoria-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/auditoria-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/auditoria/data-license/auditoria-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/auditoria-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: Auditoria is an API consumer, not an API provider - the only documented ways to move AP/AR data in or out are a prebuilt ERP connector (Workday, NetSuite, Oracle Fusion, Sage Intacct, Coupa) or the Universal Connector's CSV/JSON templates dropped on SFTP or an S3 bucket, and a help-center search for "webhook" across all 44 integration articles returns zero results.
@@ -181,18 +223,29 @@ network: true
 overview: 'Auditoria.AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Finance, Accounting, and Accounts Payable.
 
 
-  Auditoria.AI''s developer surface includes documentation, support, engineering blog, changelog, authentication, and 20 more developer resources.'
+  Auditoria.AI''s developer surface includes documentation, support, engineering blog, changelog, authentication, and 26 more developer resources.'
 random_paper: 2
 scopes:
-- name: Auditoria Scopes
+- name: Auditoria.AI Scopes
   scope_count: 14
   slug: auditoria-scopes
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode/implicit/refreshToken
 score:
   band: thin
-  composite: 31.9
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.15
+      facet: regulatory
+      mean: 15.1
+      score: 42.8
+      weight: 0.15
+    base: 30.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.96
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -200,13 +253,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 55.4
-    operational_transparency: 44.7
-  previous_composite: 31.9
+    operational_transparency: 42.9
+  previous_composite: 35.0
   provenance:
     conformance: first-party
   regulatory:
@@ -214,9 +267,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -225,19 +278,19 @@ score:
 screenshot: https://apis.io/screenshots/auditoria/auditoria-2026-08-07T161929.png
 security:
 - kind: authentication
-  name: Auditoria Authentication
+  name: Auditoria.AI Authentication
   slug: auditoria-authentication
   summary_line: openIdConnect/oauth2/saml2 · 3 schemes
 - kind: domain-security
-  name: Auditoria Domain Security
+  name: Auditoria.AI Domain Security
   slug: auditoria-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Auditoria Vulnerability Disclosure
+  name: Auditoria.AI Vulnerability Disclosure
   slug: auditoria-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Auditoria Trust Center
+  name: Auditoria.AI Trust Center
   slug: auditoria-trust-center
   summary_line: SOC 2 Type II
 slug: auditoria

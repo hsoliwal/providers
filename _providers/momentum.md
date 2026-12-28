@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -46,13 +58,8 @@ agentic_access:
   operation_count: 5
   slug: momentum-agentic-access
   summary_line: 5 operations · 2 acting
-api_count: 5
+api_count: 4
 apis:
-- baseURL: https://api.momentum.io
-  baseurl_source: spec
-  description: API for Momentum AI-powered revenue orchestration platform
-  name: Momentum API
-  slug: momentum-api
 - baseURL: https://api.momentum.io
   baseurl_source: declared
   description: The Meeting API from Momentum — 1 operation(s) for meeting.
@@ -73,7 +80,7 @@ apis:
   description: The User Provided Meeting API from Momentum — 1 operation(s) for user provided meeting.
   name: Momentum User Provided Meeting API
   slug: momentum-user-provided-meeting-api
-artifact_total: 19
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/momentum/agentic-access/momentum-agentic-access.yml
@@ -212,6 +219,44 @@ common:
   title: ''
   type: Website
   url: https://www.momentum.io/
+- group: commercial
+  href: https://artifacts.apis.io/momentum/terms/momentum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/momentum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/momentum/privacy/momentum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/momentum-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/momentum/compliance/momentum-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/momentum-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/momentum/eligibility/momentum-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/momentum-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/momentum/ai-preferences/momentum-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/momentum-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/momentum/data-license/momentum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/momentum-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.momentum.io/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.momentum.io/.well-known/skills/index.json
 coverage:
   detail: Documentation provides API reference but no OpenAPI or other machine‑readable contract.
   evidence:
@@ -253,13 +298,13 @@ modified: '2026-10-12'
 name: Momentum
 nav: Providers
 network: true
-overview: 'Momentum is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Meeting API, Momentum API, and 3 more. Tagged areas include Company, Artificial Intelligence, Revenue, Automation, and Salesforce.
+overview: 'Momentum is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Meeting API, Momentum API, Signals API, and 1 more. Tagged areas include Company, Artificial Intelligence, Revenue, Automation, and Salesforce.
 
 
   The Momentum catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Momentum''s developer surface includes authentication, signup flow, pricing, engineering blog, getting-started guide, documentation, API reference, and 23 more developer resources.'
+  Momentum''s developer surface includes authentication, signup flow, pricing, engineering blog, getting-started guide, documentation, API reference, and 31 more developer resources.'
 plans:
 - name: Momentum Plans Pricing
   plan_count: 2
@@ -267,7 +312,7 @@ plans:
 - name: Momentum Price Estimates
   plan_count: 0
   slug: momentum-price-estimates
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -282,24 +327,41 @@ rules:
     warn: 1
   slug: momentum-rules
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 15.1
+      score: 34.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.48
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 65.8
+    artifact_dirs: 32
+    catalog_earned: 70.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 49.3
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 91.5
     contract_governance: 22.0
-    contract_quality: 21.9
-    developer_ergonomics: 27.4
-    discoverability: 69.6
-    operational_transparency: 15.8
-  previous_composite: 45.2
+    contract_quality: 24.8
+    developer_ergonomics: 48.1
+    discoverability: 78.6
+    operational_transparency: 28.6
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -314,10 +376,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

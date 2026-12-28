@@ -17,28 +17,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 15
+artifact_total: 26
 common:
 - group: auth
   href: https://artifacts.apis.io/audacy/security/audacy-domain-security.yml
@@ -117,6 +129,39 @@ created: '2026-05-23'
 description: Audacy, Inc. is a U.S. multi-platform audio and entertainment company that operates the country's second-largest radio group alongside the Audacy streaming app, a major podcast network, and the Amperwave audio ad-tech and distribution platform. Formerly known as Entercom (rebranded to Audacy on March 30, 2021), the company filed prepackaged Chapter 11 bankruptcy on January 7, 2024 and emerged on September 30, 2024 as a privately held company after equitizing approximately $1.6 billion of funded debt and reducing total debt from roughly $1.9 billion to $350 million. The current portfolio spans ~230 radio brands across 47 markets, 200+ million monthly listeners, ~2 billion annual podcast downloads, and the Cadence13, Pineapple Street Studios, Podcorn, and BetMGM Network (formerly BetQL) audio brands. There is no public developer API, no published OpenAPI, and no GitHub organization with public repositories; integration is brokered through ad sales, programmatic marketplaces, and
   the Amperwave platform.
 features:
+- name: Radio brands
+  source: https://www.audacyinc.com/about
+  value: 230+
+- name: Monthly listeners
+  source: https://www.audacyinc.com/about
+  value: 200 million+
+- name: Monthly digital audio listeners
+  source: https://www.audacyinc.com
+  value: 60 million
+- name: Monthly podcast listeners
+  source: https://www.audacyinc.com/podcasts
+  value: 44 million
+- name: Annual podcast downloads
+  source: https://www.audacyinc.com
+  value: ~2 billion
+- name: Media markets served
+  source: https://en.wikipedia.org/wiki/Audacy,_Inc.
+  value: 47
+- name: Employees
+  source: https://www.audacyinc.com/about
+  value: 4,000+
+- name: Chapter 11 filing
+  source: https://en.wikipedia.org/wiki/Audacy,_Inc.
+  value: 2024-01-07 — prepackaged Chapter 11 bankruptcy filed
+- name: Emergence
+  source: https://en.wikipedia.org/wiki/Audacy,_Inc.
+  value: 2024-09-30 — emerged from Chapter 11 as a privately held company
+- name: Debt equitized
+  source: https://en.wikipedia.org/wiki/Audacy,_Inc.
+  value: ~$1.6 billion of funded debt converted to equity
+- name: Net debt reduction
+  source: https://en.wikipedia.org/wiki/Audacy,_Inc.
+  value: From ~$1.9 billion to $350 million (~80% reduction)
 - name: News awards
   source: https://www.audacyinc.com/news
   value: Edward R. Murrow and Gracie awards;
@@ -155,10 +200,21 @@ overview: 'Audacy is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Audacy''s developer surface includes developer portal, engineering blog, YouTube channel, and 12 more developer resources.'
-random_paper: 7
+random_paper: 31
 score:
   band: minimal
-  composite: 8.5
+  composite: 7.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    base: 9.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.63
   coverage:
     artifact_dirs: 4
     catalog_earned: 27.0
@@ -168,21 +224,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 8.5
+    operational_transparency: 4.8
+  previous_composite: 7.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -193,7 +250,7 @@ security:
 - kind: domain-security
   name: Audacy Domain Security
   slug: audacy-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.2 · HSTS
 slug: audacy
 tags:
 - Audio

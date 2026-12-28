@@ -6,7 +6,6 @@ access_model:
   pricing: unknown
   public: false
   source:
-  - rate-limits
   - security
   trial: false
   try_now: false
@@ -18,29 +17,60 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 14
 common:
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.allstate.com/
+- group: other
+  href: https://artifacts.apis.io/allstate/hosts/allstate-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/allstate-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/allstate/integrations/allstate-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/allstate-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/allstate/vendors/allstate-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/allstate-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/allstate/security/allstate-domain-security.yml
   title: ''
@@ -74,42 +104,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Allstate
-- group: agent
-  href: https://artifacts.apis.io/allstate/llms/allstate-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/allstate-llms.txt
-- group: build
-  href: https://artifacts.apis.io/allstate/packages/allstate-packages.yml
-  title: ''
-  type: Packages
-  url: packages/allstate-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/allstate/plans/allstate-plans-pricing.yml
   title: ''
   type: Plans
   url: plans/allstate-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/allstate/rate-limits/allstate-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/allstate/terms/allstate-terms-of-service.yml
   title: ''
-  type: RateLimits
-  url: rate-limits/allstate-rate-limits.yml
-coverage:
-  checked: '2026-09-01'
-  detail: The Allstate Developer Portal at developer.allstate.com is a credential wall that states "Log in to access the APIs" and declares itself a private computer facility, and it answers HTTP 200 with that same 30,309-byte login page for every path requested — including /openapi.json, /swagger.json, /api-docs and a control path that cannot exist — so no contract, reference or discovery document is reachable without partner credentials.
-  evidence:
-  - status: 200
-    url: https://developer.allstate.com/
-  - status: 200
-    url: https://developer.allstate.com/openapi.json
-  - status: 200
-    url: https://developer.allstate.com/.well-known/allstate-negative-control-7f3ab91c.json
-  - status: 404
-    url: https://www.allstate.com/.well-known/api-catalog
-  - status: 200
-    url: https://www.allstate.com/b2b/embedded-insurance
-  reason: partner-login
-  state: gated
+  type: UsageTerms
+  url: terms/allstate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allstate/privacy/allstate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allstate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allstate/eligibility/allstate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allstate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/allstate/ai-preferences/allstate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/allstate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/allstate/data-license/allstate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allstate-data-license.yml
 created: '2024-01-01'
 description: Allstate is a personal lines insurer in the United States offering auto, home, life, and other insurance products through agents, call centers, and direct channels. The Allstate Developer Portal provides partner APIs for agency management, policy quoting, claims integration, and telematics data exchange for authorized business partners.
 features:
@@ -139,7 +163,7 @@ network: true
 overview: 'Allstate is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Auto Insurance, Home Insurance, Life Insurance, and Personal Lines.
 
 
-  Allstate''s developer surface includes developer portal, support, engineering blog, and 9 more developer resources.'
+  Allstate''s developer surface includes documentation, developer portal, support, engineering blog, and 14 more developer resources.'
 plans:
 - name: Allstate Plans Pricing
   plan_count: 0
@@ -167,9 +191,20 @@ rate_limits:
   slug: allstate-rate-limits
 score:
   band: emerging
-  composite: 13.1
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.04
+      facet: regulatory
+      mean: 16.6
+      score: 9.7
+      weight: 0.15
+    base: 17.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.63
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -177,21 +212,23 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 25.6
     discoverability: 55.4
-    operational_transparency: 5.3
-  previous_composite: 13.1
+    operational_transparency: 4.8
+  previous_composite: 16.6
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

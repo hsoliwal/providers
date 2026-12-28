@@ -15,39 +15,52 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 49
-  human_in_the_loop: 2
+- acting_count: 46
+  human_in_the_loop: 0
   name: Elementum Agentic Access
-  operation_count: 72
+  operation_count: 69
   slug: elementum-agentic-access
-  summary_line: 72 operations · 49 acting · 2 human-in-the-loop
+  summary_line: 69 operations · 46 acting
 api_count: 1
 apis:
 - baseURL: https://api.elementum.io/v1
@@ -194,7 +207,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/elementum/capabilities/elementum-capability-edges.yml
-  title: ''
+  title: Elementum Business Capability Map
   type: CapabilityMap
   url: capabilities/elementum-capability-edges.yml
 - group: company
@@ -310,6 +323,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/elementum-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/elementum/terms/elementum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elementum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elementum/privacy/elementum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elementum-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elementum/eligibility/elementum-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elementum-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/elementum/data-license/elementum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elementum-data-license.yml
 created: '2026-07-17'
 description: Elementum is an AI-native process automation and orchestration platform that lets enterprises build custom business workflows that coordinate people, rules, LLMs, and AI agents without moving data out of the customer's own data warehouse (its "Zero Persistence" / CloudLink model, with first-class Snowflake integration). Originally a multi-enterprise supply chain orchestration vendor, Elementum pivoted to general enterprise AI orchestration spanning supply chain, finance, healthcare, and compliance. It exposes a versioned REST API (v1, US and EU regions) secured with OAuth 2.0 client-credentials for records, apps, elements, tasks, attachments, comments, watchers, related items, agents, automations, flows, skills, tables, views, groups, and users, plus a public documentation MCP server, SAML SSO/SCIM provisioning, and service accounts for agents and automations. Elementum is backed by Lightspeed Venture Partners, Snowflake Ventures, and others.
 image: https://www.elementum.ai/opengraph-image-12jlf3?57ba9092a8cf43dd
@@ -322,13 +355,13 @@ modified: '2026-07-19'
 name: Elementum
 nav: Providers
 network: true
-overview: 'Elementum publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Token API, Agents API, Apps API, and 14 more. Tagged areas include Company, Artificial Intelligence, Automation, Workflows, and Orchestration.
+overview: 'Elementum publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Access Token API, Agents API, Apps API, and 14 more. Tagged areas include Company, Artificial Intelligence, Automation, Workflows, and Orchestration.
 
 
   The Elementum catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Elementum''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 19 more developer resources.'
+  Elementum''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 23 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -345,31 +378,48 @@ rules:
   slug: elementum-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 43.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.87
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 43.0
-    developer_ergonomics: 58.9
+    contract_quality: 50.8
+    developer_ergonomics: 57.6
     discoverability: 71.7
-    operational_transparency: 36.8
-  previous_composite: 43.0
+    operational_transparency: 33.3
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 48.6
-      total: 35
+      marker_coverage: 100.0
+      total: 17
     mcp: first-party
     skills: derived
   regulatory:
@@ -377,9 +427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -393,15 +443,18 @@ security:
 - kind: domain-security
   name: Elementum Domain Security
   slug: elementum-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Manage Elementum records
   slug: elementum-manage-records
+  url: https://artifacts.apis.io/elementum/skills/elementum-manage-records.md
 - name: Provision Elementum users and groups
   slug: elementum-provision-users
+  url: https://artifacts.apis.io/elementum/skills/elementum-provision-users.md
 - name: Collaborate on an Elementum record
   slug: elementum-record-collaboration
+  url: https://artifacts.apis.io/elementum/skills/elementum-record-collaboration.md
 slug: elementum
 tags:
 - Company

@@ -17,47 +17,99 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://invoca.net
   baseurl_source: declared
   description: Messages
   name: Invoca Messages API
+  phrasing_intents:
+  - id: getMessages
+    intent: List SMS messages
+    question: How do I see all the text messages sent through Invoca?
+  - id: postMessages
+    intent: Send an SMS message
+    question: How do I send a text message to a contact?
+  - id: getMessagesPhoneNumberByPhoneNumber
+    intent: List messages sent to a phone number
+    question: Which SMS messages have been sent to a particular phone number?
+  - id: getMessagesPhoneNumberByPhoneNumberUsage
+    intent: Get SMS usage for a phone number
+    question: How many SMS messages have been sent to a phone number?
+  - id: deleteMessagesUuidByMessageUuid
+    intent: Delete an SMS message
+    question: How do I delete a text message I sent?
+  - id: getMessagesUuidByMessageUuid
+    intent: Get an SMS message by ID
+    question: How do I look up one SMS message by its ID?
+  - id: getMessagesUuidByMessageUuidDeliveryReports
+    intent: Get delivery reports for an SMS message
+    question: Did my text message get delivered to the recipient?
+  - id: getMessagesUuidByMessageUuidDeliveryReportsUuidByDeliveryReportUuid
+    intent: Get one delivery report for an SMS message
+    question: How do I check a single delivery report for a text message?
+  phrasing_ops: 8
   slug: invoca-messages-api
 - baseURL: https://invoca.net
   baseurl_source: declared
   description: Phone Numbers
   name: Invoca Phone Numbers API
+  phrasing_intents:
+  - id: getPhoneNumbers
+    intent: List SMS messaging phone numbers
+    question: Which phone numbers in my network can receive SMS messages?
+  - id: deletePhoneNumbersByPhoneNumber
+    intent: Remove a phone number from SMS messaging
+    question: How do I stop SMS messaging on a phone number?
+  - id: getPhoneNumbersByPhoneNumber
+    intent: Get SMS messaging metadata for a number
+    question: What is the SMS messaging configuration of a specific phone number?
+  - id: postPhoneNumbersByPhoneNumber
+    intent: Add a phone number to SMS messaging
+    question: How do I start sending SMS messages to a new phone number?
+  phrasing_ops: 4
   slug: invoca-phone-numbers-api
 artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/invoca/capabilities/invoca-capability-edges.yml
-  title: ''
+  title: Invoca Business Capability Map
   type: CapabilityMap
   url: capabilities/invoca-capability-edges.yml
 - group: other
@@ -181,7 +233,7 @@ common:
   url: https://www.invoca.com/latest-releases
 - group: operate
   href: https://artifacts.apis.io/invoca/changelog/invoca-changelog.yml
-  title: ''
+  title: Invoca product release feed (structured)
   type: ChangeLog
   url: changelog/invoca-changelog.yml
 - group: build
@@ -219,6 +271,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/invoca/terms/invoca-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/invoca-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/invoca/privacy/invoca-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/invoca-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/invoca/compliance/invoca-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/invoca-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/invoca/eligibility/invoca-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/invoca-eligibility.yml
 created: '2026-07-17'
 description: Invoca is an AI-powered revenue execution platform that connects marketing and sales teams by tracking and analyzing inbound phone calls across the buying journey. Its call tracking, conversation intelligence, and signal analytics attribute phone conversations back to the paid media, campaigns, and digital touchpoints that drove them, so revenue teams can optimize ad spend and improve buyer experiences. For developers, Invoca publishes a REST developer platform (developers.invoca.net) with date-versioned APIs covering call transactions, signals, call ingestion, RingPool number allocation, network integration, and pre-call insight, authenticated with self-serve Invoca API tokens or HTTP Basic.
 finops:
@@ -235,18 +307,18 @@ modified: '2026-08-13'
 name: Invoca
 nav: Providers
 network: true
-overview: 'Invoca publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Messages API and Phone Numbers API. Tagged areas include Company, Artificial Intelligence, Call Tracking, Conversation Intelligence, and Marketing.
+overview: 'Invoca publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Messages API and Phone Numbers API. Tagged areas include Company, Artificial Intelligence, Call Tracking, Conversation Intelligence, and Marketing.
 
 
   The Invoca catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Invoca''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Invoca''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
 plans:
 - name: Invoca Plans Pricing
   plan_count: 5
   slug: invoca-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Invoca Rate Limits
@@ -265,10 +337,27 @@ rules:
     warn: 1
   slug: invoca-rules
 score:
-  band: strong
-  composite: 54.8
+  band: developing
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 15.1
+      score: 23.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.13
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -276,13 +365,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 38.6
-    developer_ergonomics: 66.1
+    contract_quality: 47.3
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 54.8
+    operational_transparency: 40.5
+  previous_composite: 54.1
   provenance:
     conformance: derived
     contracts:
@@ -305,9 +394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -330,10 +419,13 @@ skill_count: 3
 skills:
 - name: Ingest an externally originated call into Invoca
   slug: invoca-ingest-call
+  url: https://artifacts.apis.io/invoca/skills/invoca-ingest-call.md
 - name: Report a conversion Signal against an Invoca call
   slug: invoca-report-signal
+  url: https://artifacts.apis.io/invoca/skills/invoca-report-signal.md
 - name: Send and track SMS through the Invoca SMS Messaging API
   slug: invoca-sms-messaging
+  url: https://artifacts.apis.io/invoca/skills/invoca-sms-messaging.md
 slug: invoca
 tags:
 - Company

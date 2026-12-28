@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.2
-  scored_at: '2026-11-06'
+  score: 63.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: FLORA's hosted remote Model Context Protocol server. Streamable HTTP at https://agents.flora.ai/mcp, authenticated with OAuth 2.1 + PKCE (RFC 8414 authorization-server metadata and RFC 9728 protected-
@@ -205,7 +217,7 @@ apis:
     question: Which workspaces does my API key have access to?
   phrasing_ops: 1
   slug: flora-fauna-workspaces-api
-artifact_total: 28
+artifact_total: 27
 asyncapis:
 - description: ''
   name: Flora Fauna Webhooks
@@ -217,7 +229,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/flora-fauna/capabilities/flora-fauna-capability-edges.yml
-  title: ''
+  title: FLORA Business Capability Map
   type: CapabilityMap
   url: capabilities/flora-fauna-capability-edges.yml
 - group: docs
@@ -437,13 +449,47 @@ common:
   title: ''
   type: FoundingAnnouncement
   url: https://flora.ai/blog/flora-raises-6-5m-to-build-the-world-s-most-powerful-creative-tool
+- group: commercial
+  href: https://artifacts.apis.io/flora-fauna/terms/flora-fauna-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flora-fauna-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flora-fauna/privacy/flora-fauna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flora-fauna-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flora-fauna/compliance/flora-fauna-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flora-fauna-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/flora-fauna/eligibility/flora-fauna-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flora-fauna-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flora-fauna/ai-preferences/flora-fauna-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flora-fauna-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flora-fauna/data-license/flora-fauna-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flora-fauna-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/florafauna-ai/flora-mcp-skills
 created: '2026-05-25'
 description: 'FLORA is a Brooklyn, New York-based applied AI / HCI company building a browser-based "infinite canvas" creative workspace for professional creators. Founded in 2024 by Weber Wong out of NYU''s Interactive Telecommunications Program (ITP), FLORA unifies 50+ third-party text, image, and video AI models inside a single node-based visual workspace where designers, filmmakers, photographers, and creative agencies wire prompts, references, characters, and outputs into reusable generative workflows called Techniques. The platform integrates leading image models (FLUX.2, FLUX Kontext, Stable Diffusion 3.5, Nano Banana, Recraft, Seedream, Minimax Hailuo) and video models (Veo 3, Sora 2, Runway Gen-4 Turbo / Gen-3 Alpha / Act-Two, Pika, Kling, Luma Ray 2, Seedance, Marey) alongside reasoning models such as Gemini 3 Pro and GPT-5.4, and ships a creative agent named FAUNA for ideation, iteration, and workflow scaffolding. FLORA is used at agencies and studios including Pentagram, Milk,
   and MSCHF; the company raised a $6.5M seed led by Mike Volpi at Hanabi Capital with Menlo Ventures, a16z Games Speedrun, Long Journey Ventures, Company Ventures, Alumni Ventures, Embedding VC, and angels including Justin Kan (Twitch) and Gabe Whaley (MSCHF), and operates in-person from the Domino Refinery in Williamsburg. Beyond the canvas FLORA now ships a public developer surface: the Flora.ai REST API (OpenAPI 3.1.1, base https://app.flora.ai/api/v1) for running Techniques, one-off generations, assets, projects, canvas patches and actions programmatically; a hosted remote MCP server at https://agents.flora.ai/mcp exposing two tools (search_docs, execute) over OAuth 2.1 + PKCE; first-party TypeScript and Go SDKs and a Go CLI; signed HMAC-SHA256 run webhooks; idempotency keys; and a Stainless-generated developer portal at developer.flora.ai. API and MCP access begin on the paid Starter plan.'
 finops:
 - has_sources: true
   method: derived
-  name: Flora Fauna Finops
+  name: FLORA Finops
   primary_unit: seat
   service_category: ''
   slug: flora-fauna-finops
@@ -458,24 +504,24 @@ modified: '2026-09-16'
 name: FLORA
 nav: Providers
 network: true
-overview: 'FLORA publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Assets API, Canvas API, and 9 more. Tagged areas include Creative AI, Generative AI, Infinite Canvas, Node-Based Workflows, and Creative Workspace.
+overview: 'FLORA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Actions API, Assets API, Canvas API, and 9 more. Tagged areas include Creative AI, Generative AI, Infinite Canvas, Node-Based Workflows, and Creative Workspace.
 
 
   The FLORA catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  FLORA''s developer surface includes CLI, authentication, changelog, API reference, getting-started guide, pricing, signup flow, and 42 more developer resources.'
+  FLORA''s developer surface includes CLI, authentication, changelog, API reference, getting-started guide, pricing, signup flow, and 49 more developer resources.'
 plans:
-- name: Flora Fauna Plans Pricing
+- name: FLORA Plans Pricing
   plan_count: 5
   slug: flora-fauna-plans-pricing
-- name: Flora Fauna Price Estimates
+- name: FLORA Price Estimates
   plan_count: 0
   slug: flora-fauna-price-estimates
 random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Flora Fauna Rate Limits
+  name: FLORA Rate Limits
   slug: flora-fauna-rate-limits
 rules:
 - authorship: generated
@@ -490,16 +536,28 @@ rules:
     info: 2
     warn: 4
   slug: flora-fauna-rules
-scopes:
-- name: Flora Fauna Scopes
-  scope_count: 0
-  slug: flora-fauna-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 70.5
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.18
+      facet: regulatory
+      mean: 17.9
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.57
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -509,10 +567,10 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 58.8
-    developer_ergonomics: 70.8
+    contract_quality: 60.6
+    developer_ergonomics: 73.8
     discoverability: 75.0
-    operational_transparency: 42.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -520,7 +578,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 70.5
+  previous_composite: 68.6
   provenance:
     conformance: first-party
     contracts:
@@ -539,37 +597,41 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/flora-fauna/flora-fauna-2026-06-20T181332.png
 security:
 - kind: authentication
-  name: Flora Fauna Authentication
+  name: FLORA Authentication
   slug: flora-fauna-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Flora Fauna Domain Security
+  name: FLORA Domain Security
   slug: flora-fauna-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Flora Fauna Trust Center
+  name: FLORA Trust Center
   slug: flora-fauna-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 4
 skills:
 - name: Generate directly from a model, without a saved Technique
   slug: flora-fauna-generate-without-a-technique
+  url: https://artifacts.apis.io/flora-fauna/skills/flora-fauna-generate-without-a-technique.md
 - name: Read and patch a FLORA project canvas
   slug: flora-fauna-patch-a-project-canvas
+  url: https://artifacts.apis.io/flora-fauna/skills/flora-fauna-patch-a-project-canvas.md
 - name: Run a FLORA Technique and collect its outputs
   slug: flora-fauna-run-a-technique
+  url: https://artifacts.apis.io/flora-fauna/skills/flora-fauna-run-a-technique.md
 - name: Upload a local file and use it as a Technique input
   slug: flora-fauna-upload-and-attach-an-asset
+  url: https://artifacts.apis.io/flora-fauna/skills/flora-fauna-upload-and-attach-an-asset.md
 slug: flora-fauna
 tags:
 - Creative AI

@@ -17,27 +17,39 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,11 +71,13 @@ apis:
   slug: dyno-nobel-robotstext-api
 - baseURL: https://www.dynonobel.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The SearchApi API from Dyno Nobel — 12 operation(s) for searchapi.
   name: Dyno Nobel Search API
   slug: dyno-nobel-searchapi-api
 - baseURL: https://www.dynonobel.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The SiteManifest API from Dyno Nobel — 1 operation(s) for sitemanifest.
   name: Dyno Nobel Site Manifest API
   slug: dyno-nobel-sitemanifest-api
@@ -185,6 +199,21 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/mydynonobel
+- group: commercial
+  href: https://artifacts.apis.io/dyno-nobel/terms/dyno-nobel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dyno-nobel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dyno-nobel/privacy/dyno-nobel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dyno-nobel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dyno-nobel/eligibility/dyno-nobel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dyno-nobel-eligibility.yml
 created: '2026-10-21'
 description: Dyno Nobel describes itself as a global leader in commercial explosives, delivering performance through practical innovation for mining, quarrying and industrial customers. Its site (www.dynonobel.com) covers explosives products such as initiation systems (Ranger electronic initiation) and bulk technology (Differential Energy), services such as DynoConsult, case studies, safety and sustainability, careers, and a newsroom; the company has moved its global headquarters to Queensland, Australia, and runs an investor centre at investors.dynonobel.com.au. No public developer API documentation was found on its own hosts; dev.dynonobel.com is a noindex staging mirror of the marketing site. Surfaced via the API Evangelist harvest backlog (australia-apidays-2026).
 image: https://www.dynonobel.com/globalassets/dyno-nobel-shared-assets/image-library/logos/dynonobel_logostacked-blue.png
@@ -217,18 +246,18 @@ modified: '2026-10-21'
 name: Dyno Nobel
 nav: Providers
 network: true
-overview: 'Dyno Nobel publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Robots Landing Page API, Robots Text API, Search API, and 1 more. Tagged areas include Company, Explosives, Mining, Industrial Manufacturing, and Blasting.
+overview: 'Dyno Nobel publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Robots Landing Page API, Robots Text API, Search API, and 1 more. Tagged areas include Company, Explosives, Mining, Industrial Manufacturing, and Blasting.
 
 
   The Dyno Nobel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dyno Nobel''s developer surface includes documentation, engineering blog, support, YouTube channel, and 21 more developer resources.'
+  Dyno Nobel''s developer surface includes documentation, engineering blog, support, YouTube channel, and 24 more developer resources.'
 plans:
 - name: Dyno Nobel Plans Pricing
   plan_count: 0
   slug: dyno-nobel-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Dyno Nobel Rate Limits
@@ -248,22 +277,33 @@ rules:
   slug: dyno-nobel-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 33.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.18
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 51.4
-    developer_ergonomics: 8.3
-    discoverability: 57.1
-    operational_transparency: 10.5
+    contract_quality: 56.0
+    developer_ergonomics: 16.3
+    discoverability: 67.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -277,7 +317,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.5
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,9 +332,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

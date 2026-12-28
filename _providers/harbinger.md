@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.9
-  scored_at: '2026-11-06'
+  score: 11.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -195,6 +207,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/harbinger-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/harbinger/terms/harbinger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/harbinger-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/harbinger/privacy/harbinger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/harbinger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/harbinger/eligibility/harbinger-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/harbinger-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/harbinger/ai-preferences/harbinger-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/harbinger-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/harbinger/data-license/harbinger-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/harbinger-data-license.yml
 created: '2026-08-22'
 description: Harbinger (Harbinger Motors Inc.) is an American commercial-vehicle manufacturer founded in July 2021 and headquartered in Garden Grove, California. It builds a purpose-designed medium-duty platform — Class 4-6 stripped chassis in all-electric and plug-in hybrid range-extended configurations, the HC Series low-cab-forward cab chassis, the Sevna cab chassis and a step van — around in-house motors, battery packs, power electronics and vehicle software, and sells into last-mile delivery, work-truck, mobile-healthcare, RV and motorhome, and government fleets. Its Harbinger Industria line packages the same drivetrain as off-grid and jobsite power systems. The company has announced serial production of an American-made medium-duty EV, a $160 million Series C co-led by FedEx, Capricorn and THOR Industries, the acquisition of autonomous-driving company Phantom AI alongside a ZF licensing agreement, and a robotics partnership with American Rheinmetall. Harbinger is a vehicle manufacturer
   rather than a software vendor, and publishes no developer program, no developer portal, no API documentation, no SDKs and no partner API. The only machine-readable interface it exposes to the public is the WordPress REST content API behind harbingermotors.com, which is captured here for discovery purposes and is anonymously readable but read-only.
@@ -207,32 +244,43 @@ network: true
 overview: 'Harbinger is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automotive, Electric Vehicles, Commercial Vehicles, and Medium Duty Trucks.
 
 
-  Harbinger''s developer surface includes engineering blog, support, YouTube channel, authentication, code examples, and 26 more developer resources.'
+  Harbinger''s developer surface includes engineering blog, support, YouTube channel, authentication, code examples, and 31 more developer resources.'
 plans:
 - name: Harbinger Plans Pricing
   plan_count: 0
   slug: harbinger-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Harbinger Rate Limits
   slug: harbinger-rate-limits
 score:
   band: emerging
-  composite: 19.0
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 13.2
+      score: 16.7
+      weight: 0.15
+    base: 21.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.76
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 25.6
+    contract_quality: 7.8
+    developer_ergonomics: 29.7
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -240,7 +288,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 20.0
+  previous_composite: 21.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -251,9 +299,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -273,8 +321,10 @@ skill_count: 2
 skills:
 - name: Browse the Harbinger Motors product lineup and events
   slug: harbinger-browse-product-lineup
+  url: https://artifacts.apis.io/harbinger/skills/harbinger-browse-product-lineup.md
 - name: Read the Harbinger Motors newsroom
   slug: harbinger-read-newsroom
+  url: https://artifacts.apis.io/harbinger/skills/harbinger-read-newsroom.md
 slug: harbinger
 tags:
 - Company

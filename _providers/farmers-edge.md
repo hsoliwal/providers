@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://admin.farmcommand.com/
@@ -210,7 +222,7 @@ modified: '2026-07-19'
 name: Farmers Edge
 nav: Providers
 network: true
-overview: 'Farmers Edge publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Canplug API, Carbon API, Client API, and 8 more. Tagged areas include Company, Enterprise, Agriculture, Precision Agriculture, and AgTech.
+overview: 'Farmers Edge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Canplug API, Carbon API, Client API, and 8 more. Tagged areas include Company, Enterprise, Agriculture, Precision Agriculture, and AgTech.
 
 
   The Farmers Edge catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -233,9 +245,26 @@ rules:
   slug: farmers-edge-rules
 score:
   band: emerging
-  composite: 25.9
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 15.1
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.7
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -245,11 +274,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 43.0
-    developer_ergonomics: 30.4
+    contract_quality: 46.8
+    developer_ergonomics: 29.7
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 25.9
+  previous_composite: 25.7
   provenance:
     conformance: derived
     contracts:
@@ -264,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -285,8 +314,10 @@ skill_count: 2
 skills:
 - name: Onboard a FarmCommand self-serve client
   slug: farmers-edge-self-serve-onboarding
+  url: https://artifacts.apis.io/farmers-edge/skills/farmers-edge-self-serve-onboarding.md
 - name: Authenticate a FarmCommand product user (token login)
   slug: farmers-edge-token-login
+  url: https://artifacts.apis.io/farmers-edge/skills/farmers-edge-token-login.md
 slug: farmers-edge
 tags:
 - Company

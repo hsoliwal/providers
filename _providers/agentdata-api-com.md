@@ -10,37 +10,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Agentdata Api Com Agentic Access
+  name: agentdata-api-com Agentic Access
   operation_count: 31
   slug: agentdata-api-com-agentic-access
   summary_line: 31 operations
@@ -188,6 +200,11 @@ apis:
   slug: agentdata-api-com-watch-api
 artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/agentdata-api-com/capabilities/agentdata-api-com-capability-edges.yml
+  title: agentdata-api-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agentdata-api-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentdata-api-com/agentic-access/agentdata-api-com-agentic-access.yml
   title: ''
@@ -264,6 +281,14 @@ common:
   title: ''
   type: GettingStarted
   url: https://agentdata-api.com/calibration
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://agentdata-api.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://agentdata-api.com/.well-known/skills/index.json
 created: '2026-10-30'
 description: AgentData API provides verifiable cryptocurrency signals for AI agents on the Base Mainnet, offering 31 pay‑per‑request endpoints without requiring accounts or API keys. It delivers real‑time market data, sentiment analysis, funding rates, and risk briefs, enabling developers to integrate trustworthy crypto insights into autonomous agents and applications.
 image: https://agentdata-api.com/icon-512.svg?v=3
@@ -276,14 +301,14 @@ modified: '2026-10-30'
 name: agentdata-api-com
 nav: Providers
 network: true
-overview: 'agentdata-api-com publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Arbitrage Opportunities API, Base Activity API, Correlation API, and 25 more. Tagged areas include Company, Cryptocurrency, Artificial Intelligence, Blockchain, and Data.
+overview: 'agentdata-api-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Arbitrage Opportunities API, Base Activity API, Correlation API, and 25 more. Tagged areas include Company, Cryptocurrency, Artificial Intelligence, Blockchain, and Data.
 
 
   The agentdata-api-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  agentdata-api-com''s developer surface includes documentation, API reference, getting-started guide, and 13 more developer resources.'
-random_paper: 4
+  agentdata-api-com''s developer surface includes documentation, API reference, getting-started guide, and 16 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -299,23 +324,40 @@ rules:
   slug: agentdata-api-com-rules
 score:
   band: emerging
-  composite: 22.0
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.47
+      facet: regulatory
+      mean: 15.1
+      score: 5.3
+      weight: 0.15
+    base: 27.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.88
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 39.8
-    developer_ergonomics: 20.7
-    discoverability: 65.0
+    contract_quality: 43.3
+    developer_ergonomics: 34.2
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 24.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,18 +373,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/agentdata-api-com/agentdata-api-com-2026-11-03T120351.png
 security:
 - kind: domain-security
-  name: Agentdata Api Com Domain Security
+  name: agentdata-api-com Domain Security
   slug: agentdata-api-com-domain-security
   summary_line: TLSv1.3
 slug: agentdata-api-com

@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -56,76 +68,268 @@ apis:
   baseurl_source: spec
   description: Register and manage merchant customers, attach their bank accounts, and run identity verifications. Persisted customer records pre-fill payment fields and accelerate repeat checkouts; verifications co
   name: Fintecture Customers API
+  phrasing_intents:
+  - id: listAllCustomers
+    intent: List all registered customers
+    question: Who are all the customers registered in my Fintecture account?
+  - id: createCustomer
+    intent: Register a new customer
+    question: How do I register a new customer to speed up payments?
+  - id: getCustomerById
+    intent: Get a customer's details
+    question: What details are stored for a particular customer?
+  phrasing_ops: 3
   slug: fintecture-customers-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Inspect transactions and settlements. Settlements represent outgoing disbursements from the merchant's Local Acquiring account to their own bank account. Sandbox includes a transaction simulator endpo
   name: Fintecture Transactions and Settlements API
+  phrasing_intents:
+  - id: getAisV1CustomerAccountTransactions
+    intent: List transactions for an AIS account
+    question: What transactions are linked to a bank account in a customer's AIS connection?
+  - id: listAllTransactions
+    intent: List all transactions across the account
+    question: Which transactions have been recorded across all my accounts?
+  - id: getTransactionById
+    intent: Get a single transaction
+    question: What are the details of one specific transaction?
+  phrasing_ops: 3
   slug: fintecture-transactions-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Bank accounts, balances, and holders
   name: Fintecture Accounts API
+  phrasing_intents:
+  - id: getAisV1CustomerAccounts
+    intent: List a customer's linked accounts
+    question: Which bank accounts are linked to a customer's connection?
+  - id: getAisV1CustomerAccount
+    intent: Get one account's details
+    question: What is the balance and status of a specific account?
+  - id: getAisV1CustomerAccountHolders
+    intent: Get the account holders
+    question: Who are the beneficial owners of an account?
+  phrasing_ops: 3
   slug: fintecture-accounts-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: The Applications API from Fintecture — 3 operation(s) for applications.
   name: Fintecture Applications API
+  phrasing_intents:
+  - id: getApplications
+    intent: List applications in my organisation
+    question: Which applications are linked to companies in my organisation?
+  - id: postApplications
+    intent: Create an application
+    question: How do I create a new application for a company?
+  - id: getResV1Applications
+    intent: Get the application that made the request
+    question: Which application was used to sign this request?
+  - id: getApplicationById
+    intent: Get an application
+    question: What are the details of a specific application?
+  - id: patchApplicationById
+    intent: Update an application
+    question: Can I change an application's name or webhooks?
+  - id: deleteApplicationById
+    intent: Remove an application
+    question: Is removing an application reversible?
+  phrasing_ops: 6
   slug: fintecture-applications-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: PSU bank authentication
   name: Fintecture Authentication API
+  phrasing_intents:
+  - id: getAisV1ProviderAuthorization
+    intent: Start a bank login for AIS access
+    question: How do I get a redirect URL so a user can log in to their bank for AIS access?
+  - id: getAisV1ProviderAuthorizationDecoupled
+    intent: Poll a decoupled bank login
+    question: Has the user finished logging in to their bank in the mobile app?
+  - id: getAisV2Connect
+    intent: Start a connect session for AIS access
+    question: How do I start a connect session so a user can link their bank account?
+  - id: deleteAisV1Customer
+    intent: Delete a bank connection
+    question: How do I revoke all access tokens for a bank connection?
+  phrasing_ops: 4
   slug: fintecture-authentication-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Customer bank accounts
   name: Fintecture Bank Accounts API
+  phrasing_intents:
+  - id: getBankAccounts
+    intent: List bank accounts linked to my organisation
+    question: Which bank accounts are linked to companies in my organisation's subtree?
+  - id: postBankAccounts
+    intent: Add a bank account to my organisation
+    question: How do I add a new bank account to my organisation?
+  - id: patchBankAccountById
+    intent: Update a bank account in my organisation
+    question: Can I change the IBAN or holder name of an organisation bank account?
+  - id: deleteBankAccountById
+    intent: Delete a bank account from my organisation
+    question: How do I remove a bank account from my organisation?
+  - id: listAllCustomerBankAccounts
+    intent: List a customer's bank accounts
+    question: Which bank accounts does a particular customer have?
+  - id: createCustomerBankAccount
+    intent: Add a bank account to a customer
+    question: How do I add a bank account to a specific customer?
+  - id: getBankAccountById
+    intent: Get one bank account of a customer
+    question: Can I fetch a single bank account belonging to a customer?
+  phrasing_ops: 7
   slug: fintecture-bank-accounts-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: The Companies API from Fintecture — 2 operation(s) for companies.
   name: Fintecture Companies API
+  phrasing_intents:
+  - id: getCompanies
+    intent: List companies
+    question: Which companies are set up in my organisation?
+  - id: postCompanies
+    intent: Create a company
+    question: How do I add a new company to my organisation?
+  - id: getCompanyById
+    intent: Get a company
+    question: What details are stored for one company?
+  - id: patchCompanyById
+    intent: Update a company
+    question: How do I rename an existing company?
+  - id: deleteCompanyById
+    intent: Remove a company
+    question: How do I delete a company from my organisation?
+  phrasing_ops: 5
   slug: fintecture-companies-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Customer e-mandates
   name: Fintecture E-Mandates API
+  phrasing_intents:
+  - id: listAllEmandates
+    intent: List all e-mandates
+    question: Which e-mandates has my merchant created?
+  - id: createEmandate
+    intent: Create an e-mandate
+    question: How do I set up a recurring SEPA direct debit for a customer?
+  - id: getEmandateById
+    intent: Get an e-mandate
+    question: What are the details of one e-mandate?
+  - id: patchEmandateById
+    intent: Cancel or revoke an e-mandate
+    question: How do I cancel a customer's e-mandate?
+  phrasing_ops: 4
   slug: fintecture-e-mandates-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: The Memberships API from Fintecture — 2 operation(s) for memberships.
   name: Fintecture Memberships API
+  phrasing_intents:
+  - id: postMemberships
+    intent: Add a user to a company or node
+    question: How do I give a user access to a company?
+  - id: patchMembershipById
+    intent: Change a membership's role or status
+    question: How do I change a user's role in a company?
+  - id: deleteMembershipById
+    intent: Remove a user membership
+    question: How do I revoke a user's access to a company?
+  phrasing_ops: 3
   slug: fintecture-memberships-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: The Organisation Nodes API from Fintecture — 4 operation(s) for organisation nodes.
   name: Fintecture Organisation Nodes API
+  phrasing_intents:
+  - id: postOrganisationNodes
+    intent: Create an organisation node
+    question: How do I create a child organisation node?
+  - id: getOrganisationNodeById
+    intent: Get an organisation node
+    question: What is the name of a given organisation node?
+  - id: patchOrganisationNodeById
+    intent: Rename or move an organisation node
+    question: How do I rename an organisation node?
+  - id: deleteOrganisationNodeById
+    intent: Remove an organisation node
+    question: How do I delete an organisation node?
+  - id: getOrganisationNodeTree
+    intent: Get the organisation tree
+    question: What does the organisation tree look like from the top down to a node?
+  - id: getOrganisationNodeCompanies
+    intent: List companies in an organisation
+    question: Which companies sit under a given organisation node?
+  phrasing_ops: 6
   slug: fintecture-organisation-nodes-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Create and inspect payment sessions
   name: Fintecture Payments API
+  phrasing_intents:
+  - id: createPisV2Connect
+    intent: Start a payment session
+    question: How do I start a payment session for a customer to pay me?
+  - id: getPisV2Payments
+    intent: List payment sessions
+    question: Which payment sessions has my application created?
+  - id: getPaymentSession
+    intent: Get a payment session
+    question: What is the status of a specific payment session?
+  - id: patchPisV2PaymentSession
+    intent: Update a payment session
+    question: Can I change the details of a payment session after it starts?
+  phrasing_ops: 4
   slug: fintecture-payments-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Verified payouts and request-for-payout
   name: Fintecture Payouts API
+  phrasing_intents:
+  - id: createPisV2RequestForPayout
+    intent: Create a payout request for a customer
+    question: How do I let a customer pay me later by sharing a payout request?
+  phrasing_ops: 1
   slug: fintecture-payouts-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Bank providers / coverage
   name: Fintecture Providers API
+  phrasing_intents:
+  - id: getResV1Providers
+    intent: List supported banks and payment rails
+    question: Which banks can I connect to for account data and payments?
+  - id: getResV1Provider
+    intent: Get a bank's AIS and PIS services
+    question: What account data and payment services does a specific bank offer?
+  phrasing_ops: 2
   slug: fintecture-providers-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Initiate immediate refunds
   name: Fintecture Refunds API
+  phrasing_intents:
+  - id: getPisV2PaymentRefunds
+    intent: List refunds on a payment
+    question: Which refunds have been issued against a specific payment?
+  - id: createPisV2Refund
+    intent: Refund a payment
+    question: How do I refund a customer's payment through Payment Initiation?
+  phrasing_ops: 2
   slug: fintecture-refunds-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Generate Fintecture payment links
   name: Fintecture Request To Pay API
+  phrasing_intents:
+  - id: createPisV2RequestToPay
+    intent: Create a payment link
+    question: How do I send a customer a payment link by email or SMS?
+  phrasing_ops: 1
   slug: fintecture-request-to-pay-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
@@ -136,31 +340,85 @@ apis:
   baseurl_source: spec
   description: Local Acquiring disbursements
   name: Fintecture Settlements API
+  phrasing_intents:
+  - id: getPisV2Settlements
+    intent: List disbursements from the Local Acquiring account
+    question: Which disbursements have settled out of my Local Acquiring account?
+  - id: getSettlementById
+    intent: Get one settlement
+    question: What is the status of a specific settlement?
+  phrasing_ops: 2
   slug: fintecture-settlements-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Sandbox test accounts
   name: Fintecture Test Accounts API
+  phrasing_intents:
+  - id: getResV1TestAccounts
+    intent: List sandbox test accounts
+    question: Which test accounts can I use for sandbox testing?
+  - id: getResV1TestAccountById
+    intent: Get one sandbox test account
+    question: Can I fetch a single test account by its ID?
+  phrasing_ops: 2
   slug: fintecture-test-accounts-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: The Users API from Fintecture — 2 operation(s) for users.
   name: Fintecture Users API
+  phrasing_intents:
+  - id: postUsers
+    intent: Create a user
+    question: How do I add a new user to my organisation?
+  - id: getUserById
+    intent: Get a user
+    question: Can I look up a user by ID?
+  - id: patchUserById
+    intent: Update a user
+    question: Can I change a user's phone number?
+  - id: deleteUserById
+    intent: Delete a user
+    question: How do I remove a user from my organisation?
+  phrasing_ops: 4
   slug: fintecture-users-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: AIS-based identity verification
   name: Fintecture Verification API
+  phrasing_intents:
+  - id: createAisV1Verification
+    intent: Verify a user's identity with AIS
+    question: Can I verify a user's identity through their bank account information?
+  phrasing_ops: 1
   slug: fintecture-verification-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Customer identity verifications
   name: Fintecture Verifications API
+  phrasing_intents:
+  - id: initiateCustomerVerification
+    intent: Start a customer identity verification
+    question: How do I verify a customer's identity against their bank account?
+  - id: listAllCustomerVerifications
+    intent: List a customer's verification attempts
+    question: Which verification attempts have been made for a customer?
+  - id: getCustomerVerificationById
+    intent: Get one customer verification attempt
+    question: What happened in a specific verification attempt?
+  phrasing_ops: 3
   slug: fintecture-verifications-api
 - baseURL: https://api.fintecture.com
   baseurl_source: spec
   description: Access and refresh tokens
   name: Fintecture O Auth API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Get an access token for AIS
+    question: How do I get an access token for a bank account information service?
+  - id: createRefreshToken
+    intent: Refresh an access token
+    question: How do I renew an expired access token?
+  phrasing_ops: 2
   slug: fintecture-oauth-api
 arazzos:
 - description: List a connection's accounts, read the first account's holders, then run an AIS identity verification.
@@ -391,7 +649,7 @@ common:
   url: https://www.fintecture.com/
 - group: other
   href: https://artifacts.apis.io/fintecture/capabilities/fintecture-capability-edges.yml
-  title: ''
+  title: Fintecture Business Capability Map
   type: CapabilityMap
   url: capabilities/fintecture-capability-edges.yml
 - group: agent
@@ -415,67 +673,67 @@ common:
   url: https://www.postman.com/kinlaneapi/fintecture/overview
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-account-holders-identity-workflow.yml
-  title: ''
+  title: Fintecture Account Holders and Identity Verification
   type: Arazzo
   url: arazzo/fintecture-account-holders-identity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-connect-accounts-transactions-workflow.yml
-  title: ''
+  title: Fintecture Connect, List Accounts, and Pull Transactions
   type: Arazzo
   url: arazzo/fintecture-connect-accounts-transactions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-customer-onboard-payment-workflow.yml
-  title: ''
+  title: Fintecture Onboard Customer and Initiate Payment
   type: Arazzo
   url: arazzo/fintecture-customer-onboard-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-customer-verification-poll-workflow.yml
-  title: ''
+  title: Fintecture Customer Verification with Polling
   type: Arazzo
   url: arazzo/fintecture-customer-verification-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-decoupled-auth-accounts-workflow.yml
-  title: ''
+  title: Fintecture Decoupled Authentication then List Accounts
   type: Arazzo
   url: arazzo/fintecture-decoupled-auth-accounts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-list-providers-initiate-payment-workflow.yml
-  title: ''
+  title: Fintecture List Providers and Initiate Payment
   type: Arazzo
   url: arazzo/fintecture-list-providers-initiate-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-payment-refund-workflow.yml
-  title: ''
+  title: Fintecture Refund a Completed Payment
   type: Arazzo
   url: arazzo/fintecture-payment-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-payment-status-poll-workflow.yml
-  title: ''
+  title: Fintecture Create Payment and Poll Status
   type: Arazzo
   url: arazzo/fintecture-payment-status-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-request-to-pay-status-workflow.yml
-  title: ''
+  title: Fintecture Request To Pay and Track Status
   type: Arazzo
   url: arazzo/fintecture-request-to-pay-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-sandbox-test-payment-workflow.yml
-  title: ''
+  title: Fintecture Sandbox Test Payment
   type: Arazzo
   url: arazzo/fintecture-sandbox-test-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-settlement-reconciliation-workflow.yml
-  title: ''
+  title: Fintecture Settlement Reconciliation
   type: Arazzo
   url: arazzo/fintecture-settlement-reconciliation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-token-then-payment-workflow.yml
-  title: ''
+  title: Fintecture Mint Token then Initiate Payment
   type: Arazzo
   url: arazzo/fintecture-token-then-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-update-payment-communication-workflow.yml
-  title: ''
+  title: Fintecture Update Payment Communication
   type: Arazzo
   url: arazzo/fintecture-update-payment-communication-workflow.yml
 - group: company
@@ -491,7 +749,7 @@ common:
   type: Documentation
   url: https://doc.fintecture.com
 - group: docs
-  title: ''
+  title: API Overview
   type: Documentation
   url: https://doc.fintecture.com/docs/api-overview
 - group: start
@@ -499,19 +757,19 @@ common:
   type: GettingStarted
   url: https://doc.fintecture.com/docs/api-overview
 - group: docs
-  title: ''
+  title: HTTP Signature Guide
   type: Documentation
   url: https://doc.fintecture.com/docs/api-http-signature
 - group: docs
-  title: ''
+  title: Webhooks Guide
   type: Documentation
   url: https://doc.fintecture.com/docs/api-webhooks
 - group: docs
-  title: ''
+  title: Demo Bank Sandbox
   type: Documentation
   url: https://doc.fintecture.com/docs/demo-bank
 - group: docs
-  title: ''
+  title: Testing Payment Flows in Sandbox
   type: Documentation
   url: https://doc.fintecture.com/docs/testing-complete-payment-flows-in-sandbox
 - group: operate
@@ -519,15 +777,15 @@ common:
   type: ChangeLog
   url: https://doc.fintecture.com/changelog
 - group: start
-  title: ''
+  title: Fintecture Console
   type: Signup
   url: https://console.fintecture.com/
 - group: start
-  title: ''
+  title: Sandbox Console
   type: Sandbox
   url: https://console-sandbox.fintecture.com/
 - group: build
-  title: ''
+  title: Postman Collection
   type: Postman
   url: https://doc.fintecture.com/docs/api-take-on-our-postman-collection
 - group: build
@@ -535,49 +793,53 @@ common:
   type: GitHubOrganization
   url: https://github.com/Fintecture
 - group: build
-  title: ''
+  title: JavaScript / TypeScript SDK
   type: SDKs
   url: https://github.com/Fintecture/fintecture-sdk-javascript
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/Fintecture/fintecture-sdk-python
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/Fintecture/fintecture-sdk-php
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/Fintecture/fintecture-sdk-ruby
 - group: build
-  title: ''
+  title: Node.js Express sample app
   type: SampleCode
   url: https://github.com/Fintecture/sample-nodejs
 - group: build
-  title: ''
+  title: Ruby on Rails sample app
   type: SampleCode
   url: https://github.com/Fintecture/sample-ror
 - group: build
-  title: ''
+  title: HTTP Signature Implementation Guide
   type: SampleCode
   url: https://github.com/Fintecture/signature-guide
 - group: build
-  title: ''
+  title: Magento 2 Payment Module
   type: Plugins
   url: https://github.com/Fintecture/magento
 - group: build
-  title: ''
+  title: Magento Hyva Theme Module
   type: Plugins
   url: https://github.com/Fintecture/magento-hyva
 - group: build
-  title: ''
+  title: Magento 1.9 Payment Module
   type: Plugins
   url: https://github.com/Fintecture/magento19
 - group: build
-  title: ''
+  title: Odoo Payment Module
   type: Plugins
   url: https://github.com/Fintecture/odoo
+- group: build
+  title: CMS Integrations (PrestaShop, Magento, Shopify, WordPress, Odoo, Intershop, Oasis)
+  type: Integrations
+  url: https://doc.fintecture.com/docs/cms-overview
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -599,9 +861,14 @@ common:
   type: Regions
   url: ''
 - group: other
-  title: ''
+  title: ACPR — Autorite de Controle Prudentiel et de Resolution
   type: Regulator
   url: https://acpr.banque-france.fr/
+- group: other
+  href: https://artifacts.apis.io/fintecture/privacy/fintecture-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fintecture-privacy-policy.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Fintecture is a French Open Banking payments platform and ACPR-authorised payment institution (#17248). Its API stack covers PSD2 Payment Initiation (Immediate Transfer, Smart Transfer, Request To Pay, Buy Now Pay Later, Verified Payout, Immediate Refund), PSD2 Account Information (accounts, holders, transactions, identity verification), Customers, E-Mandates, and a beta Organisation Access Credentials surface for managing multi-tenant enterprise estates. Clients include Auchan, Bricoman, Pluxee, PMU, and Edenred, with 2M+ end payers served. Plug-and-play modules for PrestaShop, Magento, Shopify, WordPress, Odoo, Intershop, and Oasis sit on top of official JavaScript, Python, PHP, and Ruby SDKs.
 examples:
@@ -680,13 +947,13 @@ modified: '2026-05-25'
 name: Fintecture
 nav: Providers
 network: true
-overview: 'Fintecture publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customers API, Transactions and Settlements API, Accounts API, and 19 more. Tagged areas include Open Banking, Payments, PSD2, France, and Account Information.
+overview: 'Fintecture publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Customers API, Transactions and Settlements API, Accounts API, and 19 more. Tagged areas include Open Banking, Payments, PSD2, France, and Account Information.
 
 
   The Fintecture catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Fintecture''s developer surface includes changelog, sandbox, authentication, developer portal, documentation, getting-started guide, signup flow, and 57 more developer resources.'
+  Fintecture''s developer surface includes changelog, sandbox, authentication, developer portal, documentation, getting-started guide, signup flow, and 59 more developer resources.'
 plans:
 - name: Fintecture Plans Pricing
   plan_count: 9
@@ -722,22 +989,39 @@ rules:
   slug: fintecture-rules
 score:
   band: developing
-  composite: 52.7
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.82
+      facet: regulatory
+      mean: 20.4
+      score: 14.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.1
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 39
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 60.1
-    developer_ergonomics: 71.4
+    contract_quality: 67.5
+    developer_ergonomics: 69.8
     discoverability: 69.6
-    operational_transparency: 34.2
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -746,7 +1030,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 50.1
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -761,13 +1045,13 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 16.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/fintecture/fintecture-2026-06-20T181225.png
 security:
 - kind: authentication

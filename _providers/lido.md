@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
 - description: Read-only HTTP API returning the latest stETH staking APR and a 7-day simple moving average APR. Used by integrators, dashboards, and DeFi protocols to display Lido's current annualized yield. The Lid
@@ -100,7 +112,7 @@ common:
   type: Releases
   url: https://github.com/lidofinance/lido-keys-api/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/lidofinance/lido-keys-api/blob/develop/LICENSE
 - group: auth
@@ -170,135 +182,135 @@ common:
   type: Audits
   url: https://github.com/lidofinance/audits
 - group: other
-  title: ''
+  title: Lido Core Contracts
   type: SmartContracts
   url: https://github.com/lidofinance/core
 - group: other
-  title: ''
+  title: Community Staking Module
   type: SmartContracts
   url: https://github.com/lidofinance/community-staking-module
 - group: other
-  title: ''
+  title: Dual Governance
   type: SmartContracts
   url: https://github.com/lidofinance/dual-governance
 - group: other
-  title: ''
+  title: Lido L2 (wstETH bridges)
   type: SmartContracts
   url: https://github.com/lidofinance/lido-l2
 - group: build
-  title: ''
+  title: Lido Ethereum SDK (TypeScript)
   type: SDKs
   url: https://github.com/lidofinance/lido-ethereum-sdk
 - group: build
-  title: ''
+  title: '@lidofinance/lido-ethereum-sdk on npm'
   type: SDKs
   url: https://www.npmjs.com/package/@lidofinance/lido-ethereum-sdk
 - group: build
-  title: ''
+  title: Lido Ethereum SDK Reference
   type: SDKs
   url: https://lidofinance.github.io/lido-ethereum-sdk/
 - group: build
-  title: ''
+  title: Lido JS SDK (legacy)
   type: SDKs
   url: https://github.com/lidofinance/lido-js-sdk
 - group: build
-  title: ''
+  title: Lido CLI
   type: CLI
   url: https://github.com/lidofinance/lido-cli
 - group: build
-  title: ''
+  title: Lido Oracle (Python daemon)
   type: Tools
   url: https://github.com/lidofinance/lido-oracle
 - group: build
-  title: ''
+  title: Ethereum Validators Monitoring
   type: Tools
   url: https://github.com/lidofinance/ethereum-validators-monitoring
 - group: build
-  title: ''
+  title: Ethereum Head Watcher
   type: Tools
   url: https://github.com/lidofinance/ethereum-head-watcher
 - group: build
-  title: ''
+  title: On-chain Monitoring
   type: Tools
   url: https://github.com/lidofinance/onchain-mon
 - group: build
-  title: ''
+  title: Depositor Bot
   type: Tools
   url: https://github.com/lidofinance/depositor-bot
 - group: build
-  title: ''
+  title: Lido Council Daemon
   type: Tools
   url: https://github.com/lidofinance/lido-council-daemon
 - group: build
-  title: ''
+  title: Validator Ejector
   type: Tools
   url: https://github.com/lidofinance/validator-ejector
 - group: build
-  title: ''
+  title: Easy Track (DAO motions)
   type: Tools
   url: https://github.com/lidofinance/easy-track
 - group: build
-  title: ''
+  title: Diffyscan (GitHub vs Etherscan diff)
   type: Tools
   url: https://github.com/lidofinance/diffyscan
 - group: build
-  title: ''
+  title: State Mate (contract state validator)
   type: Tools
   url: https://github.com/lidofinance/state-mate
 - group: other
-  title: ''
+  title: Lido Subgraph
   type: Subgraph
   url: https://github.com/lidofinance/lido-subgraph
 - group: design
-  title: ''
+  title: Lido UI Components
   type: UIComponents
   url: https://github.com/lidofinance/ui
 - group: other
-  title: ''
+  title: Ethereum Staking Widget
   type: Widget
   url: https://github.com/lidofinance/ethereum-staking-widget
 - group: other
-  title: ''
+  title: CSM Widget
   type: Widget
   url: https://github.com/lidofinance/csm-widget
 - group: other
-  title: ''
+  title: Lido Frontend Template
   type: Template
   url: https://github.com/lidofinance/lido-frontend-template
 - group: other
-  title: ''
+  title: Lido Improvement Proposals (LIPs)
   type: ImprovementProposals
   url: https://github.com/lidofinance/lido-improvement-proposals
 - group: docs
-  title: ''
+  title: Deployed Contracts
   type: Documentation
   url: https://docs.lido.fi/deployed-contracts/
 - group: docs
-  title: ''
+  title: Lido Contract
   type: Documentation
   url: https://docs.lido.fi/contracts/lido
 - group: docs
-  title: ''
+  title: wstETH Contract
   type: Documentation
   url: https://docs.lido.fi/contracts/wsteth
 - group: docs
-  title: ''
+  title: WithdrawalQueueERC721
   type: Documentation
   url: https://docs.lido.fi/contracts/withdrawal-queue-erc721
 - group: docs
-  title: ''
+  title: StakingRouter
   type: Documentation
   url: https://docs.lido.fi/contracts/staking-router
 - group: docs
-  title: ''
+  title: Community Staking Module
   type: Documentation
   url: https://docs.lido.fi/staking-modules/csm/intro
 - group: docs
-  title: ''
+  title: Node Operator Guide
   type: Documentation
   url: https://docs.lido.fi/guides/node-operators/general-overview
 - group: docs
-  title: ''
+  title: Oracle Operator Manual
   type: Documentation
   url: https://docs.lido.fi/guides/oracle-operator-manual
 - group: company
@@ -322,15 +334,15 @@ common:
   type: YouTube
   url: https://www.youtube.com/@LidoFinance
 - group: auth
-  title: ''
+  title: stETH (ERC-20)
   type: TokenContract
   url: https://etherscan.io/token/0xae7ab96520de3a18e5e111b5eaab095312d7fe84
 - group: auth
-  title: ''
+  title: wstETH (ERC-20)
   type: TokenContract
   url: https://etherscan.io/token/0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0
 - group: auth
-  title: ''
+  title: LDO (governance)
   type: TokenContract
   url: https://etherscan.io/token/0x5a98fcbea516cf06857215779fd812ca3bef1b32
 created: '2026-05-24'
@@ -364,14 +376,14 @@ modified: '2026-05-24'
 name: Lido
 nav: Providers
 network: true
-overview: 'Lido publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including APR for Eth and stEth API, Estimate API, NFT API, and 9 more. Tagged areas include Liquid Staking, Ethereum, Staking, DeFi, and stETH.
+overview: 'Lido publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including APR for Eth and stEth API, Estimate API, NFT API, and 9 more. Tagged areas include Liquid Staking, Ethereum, Staking, DeFi, and stETH.
 
 
   The Lido catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Lido''s developer surface includes documentation, developer portal, engineering blog, CLI, tooling, YouTube channel, and 54 more developer resources.'
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -387,9 +399,25 @@ rules:
   slug: lido-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    - against: base
+      contribution: -1.0
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 35.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.75
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
@@ -399,14 +427,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 39.9
-    developer_ergonomics: 50.0
-    discoverability: 62.5
-    operational_transparency: 28.9
+    contract_quality: 49.9
+    developer_ergonomics: 51.2
+    discoverability: 69.6
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 30.5
+  previous_composite: 33.8
   provenance:
     contracts:
       callable: 0.0
@@ -418,9 +446,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -431,7 +459,7 @@ security:
 - kind: domain-security
   name: Lido Domain Security
   slug: lido-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Lido Vulnerability Disclosure
   slug: lido-vulnerability-disclosure

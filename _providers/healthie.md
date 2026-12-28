@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Healthie GraphQL API is the single contract behind the entire Healthie platform — the same API that powers the Healthie web, iOS, and Android applications is available to partners building branded
@@ -102,7 +114,7 @@ common:
   type: DomainSecurity
   url: security/healthie-domain-security.yml
 - group: auth
-  title: ''
+  title: Security & Compliance — HIPAA, SOC 2 Type 2, HITRUST r2, ONC Certified, GDPR, PIPEDA
   type: Compliance
   url: https://www.gethealthie.com/security
 - group: design
@@ -111,17 +123,17 @@ common:
   type: Conformance
   url: conformance/healthie-conformance.yml
 - group: docs
-  title: ''
+  title: GraphQL Schema Reference
   type: APIReference
   url: https://docs.gethealthie.com/reference
 - group: docs
   href: https://artifacts.apis.io/healthie/graphql/healthie-schema.graphql
-  title: ''
+  title: Healthie GraphQL Schema (SDL)
   type: GraphQL
   url: graphql/healthie-schema.graphql
 - group: auth
   href: https://artifacts.apis.io/healthie/authentication/healthie-authentication.yml
-  title: ''
+  title: Healthie Authentication Profile
   type: Authentication
   url: authentication/healthie-authentication.yml
 - group: design
@@ -136,7 +148,7 @@ common:
   url: errors/healthie-error-codes.yml
 - group: operate
   href: https://artifacts.apis.io/healthie/rate-limits/healthie-rate-limits.yml
-  title: ''
+  title: Healthie Rate Limits
   type: RateLimits
   url: rate-limits/healthie-rate-limits.yml
 - group: design
@@ -150,17 +162,17 @@ common:
   type: Lifecycle
   url: lifecycle/healthie-lifecycle.yml
 - group: operate
-  title: ''
+  title: API Deprecations — minimum six months notice
   type: Deprecation
   url: https://docs.gethealthie.com/guides/api-concepts/deprecations
 - group: operate
   href: https://artifacts.apis.io/healthie/changelog/healthie-changelog.yml
-  title: ''
+  title: Healthie API Changelog
   type: ChangeLog
   url: changelog/healthie-changelog.yml
 - group: start
   href: https://artifacts.apis.io/healthie/sandbox/healthie-sandbox.yml
-  title: ''
+  title: Healthie Sandbox Profile
   type: Sandbox
   url: sandbox/healthie-sandbox.yml
 - group: build
@@ -170,12 +182,12 @@ common:
   url: packages/healthie-packages.yml
 - group: design
   href: https://artifacts.apis.io/healthie/components/healthie-components.yml
-  title: ''
+  title: Healthie React Components
   type: Components
   url: components/healthie-components.yml
 - group: agent
   href: https://artifacts.apis.io/healthie/mcp/healthie-mcp.yml
-  title: ''
+  title: Healthie Dev Assist (local stdio)
   type: MCPServer
   url: mcp/healthie-mcp.yml
 - group: build
@@ -185,29 +197,29 @@ common:
   url: mcp/healthie-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/healthie/skills/_index.yml
-  title: ''
+  title: Healthie Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: docs
   href: https://artifacts.apis.io/healthie/asyncapi/healthie-subscriptions-asyncapi.yml
-  title: ''
+  title: Healthie GraphQL Subscriptions AsyncAPI 2.6
   type: AsyncAPI
   url: asyncapi/healthie-subscriptions-asyncapi.yml
 - group: commercial
   href: https://artifacts.apis.io/healthie/plans/healthie-plans-pricing.yml
-  title: ''
+  title: Healthie Plans & Pricing
   type: Plans
   url: plans/healthie-plans-pricing.yml
 - group: start
-  title: ''
+  title: Healthie API & Platform
   type: DeveloperPortal
   url: https://www.gethealthie.com/api
 - group: operate
-  title: ''
+  title: Healthie Help Center
   type: Support
   url: https://help.gethealthie.com/
 - group: operate
-  title: ''
+  title: Healthie Product Portal — In Development
   type: Roadmap
   url: https://portal.productboard.com/gethealthie/1-healthie-product-portal/tabs/4-in-development
 - group: start
@@ -226,20 +238,24 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.gethealthie.com/privacy
+- group: build
+  title: Healthie Harbor
+  type: Integrations
+  url: https://harbor.gethealthie.com/
 - group: company
   title: ''
   type: Website
   url: https://www.gethealthie.com/
 - group: start
-  title: ''
+  title: Healthie API & Platform
   type: Portal
   url: https://www.gethealthie.com/api
 - group: docs
-  title: ''
+  title: Healthie Developer Docs
   type: Documentation
   url: https://docs.gethealthie.com/
 - group: docs
-  title: ''
+  title: GraphQL Schema Reference
   type: Documentation
   url: https://docs.gethealthie.com/reference
 - group: auth
@@ -263,15 +279,15 @@ common:
   type: Environments
   url: https://docs.gethealthie.com/guides/api-concepts/environments
 - group: build
-  title: ''
+  title: '@healthie/sdk (npm)'
   type: SDKs
   url: https://www.npmjs.com/org/healthie
 - group: build
-  title: ''
+  title: Healthie Dev Assist (MCP)
   type: Tools
   url: https://github.com/healthie/healthie-dev-assist
 - group: build
-  title: ''
+  title: Healthie Sample Booking Widget
   type: CodeExamples
   url: https://github.com/healthie/healthie_sample_booking_widget
 - group: build
@@ -291,7 +307,7 @@ common:
   type: StatusPage
   url: https://status.gethealthie.com/
 - group: operate
-  title: ''
+  title: API Version History
   type: ChangeLog
   url: https://docs.gethealthie.com/guides/api-concepts/versioning
 - group: commercial
@@ -302,6 +318,36 @@ common:
   title: ''
   type: Plans
   url: https://www.gethealthie.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/healthie/terms/healthie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/healthie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/healthie/privacy/healthie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/healthie-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/healthie/deprecation/healthie-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/healthie-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/healthie/compliance/healthie-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/healthie-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/healthie/eligibility/healthie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/healthie-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/healthie/ai-preferences/healthie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/healthie-ai-preferences.yml
 created: '2026-05-25'
 description: Healthie is a cloud, API-first EHR and practice management platform purpose-built for digital health startups, virtual care companies, and modern clinical practices. Healthie packages an EHR, scheduling, charting, telehealth, intake forms, care plans, online programs, messaging, billing, claims (CMS-1500 / ClaimMD), and patient portal behind a single GraphQL API and modular SDKs that power both the Healthie product UI and partner applications. Healthie targets the digital health ecosystem with a "buy the EHR, build the experience" model — the same API that backs the Healthie web and mobile apps is fully exposed to customers building branded patient and provider experiences on top of the platform.
 features:
@@ -349,7 +395,7 @@ overview: 'Healthie is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Healthie catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Healthie''s developer surface includes getting-started guide, API reference, authentication, changelog, sandbox, support, signup flow, and 49 more developer resources.'
+  Healthie''s developer surface includes getting-started guide, API reference, authentication, changelog, sandbox, support, signup flow, and 56 more developer resources.'
 plans:
 - name: Healthie Plans Pricing
   plan_count: 5
@@ -357,7 +403,7 @@ plans:
 - name: Healthie Price Estimates
   plan_count: 0
   slug: healthie-price-estimates
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 3
   name: Healthie Rate Limits
@@ -377,35 +423,56 @@ rules:
   slug: healthie-asyncapi-spectral-rules
 score:
   band: exemplar
-  composite: 68.7
+  composite: 67.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 12.1
+      score: 19.7
+      weight: 0.15
+    base: 66.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.66
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 67.8
     catalog_earned_first_party: 24.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 87.2
     contract_governance: 29.5
     contract_quality: 51.2
-    developer_ergonomics: 67.3
-    discoverability: 65.8
-    operational_transparency: 86.8
-  previous_composite: 67.6
+    developer_ergonomics: 71.5
+    discoverability: 66.7
+    operational_transparency: 90.5
+  previous_composite: 67.7
   provenance:
     conformance: first-party
     mcp: first-party
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: CA
+      standard: pipeda
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    - jurisdiction: US
+      standard: hitrust
+    jurisdictions_satisfied: 3
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -429,14 +496,19 @@ skill_count: 5
 skills:
 - name: healthie-bill-and-claim
   slug: healthie-bill-and-claim
+  url: https://artifacts.apis.io/healthie/skills/healthie-bill-and-claim.md
 - name: healthie-book-an-appointment
   slug: healthie-book-an-appointment
+  url: https://artifacts.apis.io/healthie/skills/healthie-book-an-appointment.md
 - name: healthie-explore-the-schema
   slug: healthie-explore-the-schema
+  url: https://artifacts.apis.io/healthie/skills/healthie-explore-the-schema.md
 - name: healthie-onboard-a-client
   slug: healthie-onboard-a-client
+  url: https://artifacts.apis.io/healthie/skills/healthie-onboard-a-client.md
 - name: healthie-subscribe-to-events
   slug: healthie-subscribe-to-events
+  url: https://artifacts.apis.io/healthie/skills/healthie-subscribe-to-events.md
 slug: healthie
 tags:
 - API-First

@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'On-demand last-mile delivery: generate binding shipment promises (price + ETA), create deliveries, calculate venueless delivery fees, cancel before courier acceptance, retrieve handshake PINs, and rec'
@@ -88,7 +100,7 @@ common:
   url: https://developer.wolt.com/docs/changelog
 - group: operate
   href: https://artifacts.apis.io/wolt/changelog/wolt-changelog.yml
-  title: ''
+  title: Wolt changelog (captured)
   type: ChangeLog
   url: changelog/wolt-changelog.yml
 - group: auth
@@ -180,6 +192,10 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/wolt-llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/woltapp/browserbug
 created: '2026-07-17'
 description: 'Wolt is a marketplace and last-mile delivery platform (part of DoorDash) operating across Europe and beyond. Its developer surface exposes two production APIs: the Order / Marketplace API, which delivers consumer orders into a merchant POS or in-store system and drives them through accept, ready, and delivered states with refunds and group-order support; and the Wolt Drive API, which provides on-demand last-mile delivery via shipment promises, delivery creation, courier tracking, and webhooks. Authentication is OAuth 2.0 issuing one-hour bearer JWTs (Wolt Drive uses a Merchant Key bearer token), with HMAC-SHA256 / HS256-JWT signed webhooks for order and delivery lifecycle events.'
 image: https://wolt.com/favicon.ico
@@ -194,8 +210,8 @@ overview: 'Wolt is listed with 2 APIs on the [APIs.io](https://apis.io/) network
   The Wolt catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Wolt''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, sandbox, and 20 more developer resources.'
-random_paper: 22
+  Wolt''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, sandbox, and 21 more developer resources.'
+random_paper: 14
 scopes:
 - name: Wolt Scopes
   scope_count: 1
@@ -203,7 +219,18 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 38.0
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.65
+      facet: regulatory
+      mean: 15.1
+      score: 32.8
+      weight: 0.15
+    base: 35.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.76
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -216,10 +243,10 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 38.0
+    operational_transparency: 26.2
+  previous_composite: 37.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -229,9 +256,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -255,8 +282,10 @@ skill_count: 2
 skills:
 - name: Create a Wolt Drive delivery
   slug: wolt-create-drive-delivery
+  url: https://artifacts.apis.io/wolt/skills/wolt-create-drive-delivery.md
 - name: Fulfill a Wolt Marketplace order
   slug: wolt-fulfill-marketplace-order
+  url: https://artifacts.apis.io/wolt/skills/wolt-fulfill-marketplace-order.md
 slug: wolt
 tags:
 - Company

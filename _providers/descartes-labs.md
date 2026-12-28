@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: The historical Descartes Labs Platform — a managed geospatial data refinery and analytics environment exposing imagery catalog, raster access, vector tables, compute functions, and authentication thro
@@ -89,39 +101,39 @@ common:
   type: GitHubOrganization
   url: https://github.com/dlarchives
 - group: build
-  title: ''
+  title: Descartes Labs Python Client (descarteslabs)
   type: SDKs
   url: https://github.com/dlarchives/descarteslabs-python
 - group: build
-  title: ''
+  title: Descartes Labs Dynamic Compute
   type: SDKs
   url: https://github.com/dlarchives/descarteslabs-dynamic-compute
 - group: build
-  title: ''
+  title: Descartes Labs Vector (legacy standalone)
   type: SDKs
   url: https://github.com/dlarchives/descarteslabs-vector
 - group: build
-  title: ''
+  title: Tutorials
   type: CodeExamples
   url: https://github.com/dlarchives/tutorials
 - group: build
-  title: ''
+  title: Example notebooks
   type: CodeExamples
   url: https://github.com/dlarchives/example-notebooks
 - group: build
-  title: ''
+  title: Workflows examples
   type: CodeExamples
   url: https://github.com/dlarchives/workflows-examples
 - group: build
-  title: ''
+  title: Enterprise Accelerator onboarding notebooks
   type: CodeExamples
   url: https://github.com/dlarchives/descarteslabs-ea-notebooks
 - group: other
-  title: ''
+  title: DL-COVID-19 mobility dataset
   type: Dataset
   url: https://github.com/dlarchives/DL-COVID-19
 - group: other
-  title: ''
+  title: Contrastive Sensor Fusion for remote sensing
   type: Research
   url: https://github.com/dlarchives/contrastive_sensor_fusion
 - group: build
@@ -129,23 +141,23 @@ common:
   type: PythonPackage
   url: https://pypi.org/project/descarteslabs/
 - group: build
-  title: ''
+  title: descarteslabs-dynamic-compute on PyPI
   type: PythonPackage
   url: https://pypi.org/project/descarteslabs-dynamic-compute/
 - group: other
-  title: ''
+  title: EarthDaily EarthOne Python client (replaces descarteslabs)
   type: Successor
   url: https://github.com/earthdaily/earthone-python
 - group: other
-  title: ''
+  title: EarthDaily Analytics
   type: Successor
   url: https://earthdaily.com
 - group: other
-  title: ''
+  title: EarthDaily Analytics Announces Acquisition of Descartes Labs (Oct 2024)
   type: Acquisition
   url: https://earthdaily.com/blog/descartes-labs-acquisition
 - group: other
-  title: ''
+  title: PR Newswire — EarthDaily Analytics acquires Descartes Labs
   type: Acquisition
   url: https://www.prnewswire.com/news-releases/earthdaily-analytics-announces-acquisition-of-descartes-labs-302276388.html
 created: '2026-05-24'
@@ -177,7 +189,7 @@ overview: 'Descartes Labs is listed with 6 APIs on the [APIs.io](https://apis.io
 
 
   Descartes Labs'' developer surface includes documentation, support, code examples, and 19 more developer resources.'
-random_paper: 5
+random_paper: 21
 score:
   band: minimal
   composite: 0.0
@@ -198,14 +210,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -235,8 +248,8 @@ tags:
 - Defense
 - Climate
 - Acquired
-- EarthOne
-- EarthDaily
+- Earth One
+- Earth Daily
 - Discontinued
 website: https://www.descarteslabs.com
 ---

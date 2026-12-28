@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -104,7 +116,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/packlink/capabilities/packlink-capability-edges.yml
-  title: ''
+  title: Packlink Business Capability Map
   type: CapabilityMap
   url: capabilities/packlink-capability-edges.yml
 - group: other
@@ -128,6 +140,10 @@ common:
   title: ''
   type: Blog
   url: https://packlink.com/en-GB/blog/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://packlink.com/en-GB/integrations/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -214,6 +230,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/packlink-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/packlink/terms/packlink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/packlink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/packlink/privacy/packlink-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/packlink-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/packlink/eligibility/packlink-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/packlink-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/packlink/data-license/packlink-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/packlink-data-license.yml
 created: '2026-07-17'
 description: Packlink is a multi-carrier shipping comparison and management platform for e-commerce, founded in Spain and backed by Accel. It lets individuals and businesses compare courier services (UPS, DPD, DHL, Evri, Royal Mail and more) and send parcels nationally and internationally at negotiated rates. Its Packlink PRO product adds a business shipping dashboard with marketplace and e-commerce integrations (Shopify, WooCommerce, Magento, PrestaShop, Amazon, eBay). The Packlink PRO Shipping API (api.packlink.com) exposes service comparison, shipment creation, label printing, parcel tracking, warehouse management, customs invoicing, and integration management, and Packlink maintains open-source e-commerce integration modules on GitHub.
 image: http://www.packlink.com
@@ -228,7 +264,7 @@ overview: 'Packlink is listed with 6 APIs on the [APIs.io](https://apis.io/) net
   The Packlink catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Packlink''s developer surface includes developer portal, support, engineering blog, signup flow, authentication, and 19 more developer resources.'
+  Packlink''s developer surface includes developer portal, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
 random_paper: 5
 rules:
 - authorship: generated
@@ -245,9 +281,26 @@ rules:
   slug: packlink-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 20.4
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.28
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -255,13 +308,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 21.1
-    developer_ergonomics: 37.5
+    contract_quality: 22.5
+    developer_ergonomics: 36.6
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 27.8
+    operational_transparency: 11.9
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -277,9 +330,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -298,8 +351,10 @@ skill_count: 2
 skills:
 - name: Quote carrier services and create a shipment
   slug: packlink-quote-and-ship
+  url: https://artifacts.apis.io/packlink/skills/packlink-quote-and-ship.md
 - name: Track a shipment and sync status
   slug: packlink-track-shipment
+  url: https://artifacts.apis.io/packlink/skills/packlink-track-shipment.md
 slug: packlink
 tags:
 - Company

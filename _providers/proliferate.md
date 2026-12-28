@@ -18,28 +18,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 3
+artifact_total: 2
 common:
 - group: other
   href: https://artifacts.apis.io/proliferate/hosts/proliferate-hosts.yml
@@ -86,15 +98,21 @@ name: Proliferate
 nav: Providers
 network: true
 overview: Proliferate is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AGI, Collaboration, and San Francisco.
-random_paper: 5
-scopes:
-- name: Proliferate Scopes
-  scope_count: 0
-  slug: proliferate-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+random_paper: 21
 score:
   band: minimal
-  composite: 5.8
+  composite: 4.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.88
+      facet: regulatory
+      mean: 15.1
+      score: 2.6
+      weight: 0.15
+    base: 5.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.99
   coverage:
     artifact_dirs: 16
     catalog_earned: 25.0
@@ -107,7 +125,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 44.6
     operational_transparency: 0.0
   jurisdiction:
@@ -123,7 +141,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 5.8
+  previous_composite: 4.0
   provenance:
     conformance: unknown
     mcp: derived
@@ -132,9 +150,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +167,7 @@ security:
 - kind: domain-security
   name: Proliferate Domain Security
   slug: proliferate-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: DMARC
 slug: proliferate
 tags:
 - Company

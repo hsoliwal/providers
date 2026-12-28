@@ -21,30 +21,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -66,7 +78,7 @@ apis:
 - description: Development toolkit for building custom Power Query connectors using Visual Studio Code, including project scaffolding, testing, and packaging of .mez connector files.
   name: Power Query SDK
   slug: sdk
-- baseURL: https://learn.microsoft.com/powerquery-m/
+- baseURL: https://api.fabric.microsoft.com/v1
   baseurl_source: declared
   description: The Items API from Power Query — 5 operation(s) for items.
   name: Power Query Items API
@@ -179,7 +191,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/microsoft/DataConnectors/blob/master/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Microsoft/DataConnectors/blob/master/LICENSE
 - group: auth
@@ -400,6 +412,31 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/power-query-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/power-query/terms/power-query-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/power-query-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/power-query/privacy/power-query-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/power-query-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/power-query/eligibility/power-query-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/power-query-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/power-query/ai-preferences/power-query-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/power-query-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/power-query/data-license/power-query-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/power-query-data-license.yml
 created: '2024-01-01'
 description: 'Power Query is Microsoft''s data connectivity and transformation engine, driven by the M formula language. It ships inside Excel, Power BI Desktop, Analysis Services, Azure Data Factory and Microsoft Fabric, and reaches 300+ data sources through built-in and custom connectors built with the MIT-licensed Power Query SDK. Its programmatic surface is the Microsoft Fabric Dataflow REST API on api.fabric.microsoft.com: thirteen Swagger-documented operations that create, read, update and delete dataflows, publish and retrieve their Power Query definitions, discover their parameters, schedule execute and applyChanges jobs, and execute an M query against a dataflow on demand. Authentication is Microsoft Entra ID OAuth 2.0 with delegated Dataflow.* and Item.* scopes layered on top of Fabric workspace roles.'
 features:
@@ -449,13 +486,13 @@ modified: '2026-09-16'
 name: Power Query
 nav: Providers
 network: true
-overview: 'Power Query publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Items API, Background Jobs API, Query Execution API, and 4 more. Tagged areas include Business Intelligence, Data Integration, Data Transformation, ETL, and Microsoft.
+overview: 'Power Query publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Items API, Background Jobs API, Query Execution API, and 4 more. Tagged areas include Business Intelligence, Data Integration, Data Transformation, ETL, and Microsoft.
 
 
   The Power Query catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Power Query''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, support, pricing, signup flow, and 52 more developer resources.'
+  Power Query''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, support, pricing, signup flow, and 57 more developer resources.'
 plans:
 - name: Power Query Plans Pricing
   plan_count: 4
@@ -463,7 +500,7 @@ plans:
 - name: Power Query Price Estimates
   plan_count: 0
   slug: power-query-price-estimates
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Power Query Rate Limits
@@ -488,26 +525,48 @@ scopes:
   summary_line: 10 scopes · authorization_code
 score:
   band: exemplar
-  composite: 76.2
+  composite: 74.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.98
+      facet: regulatory
+      mean: 13.2
+      score: 39.7
+      weight: 0.15
+    - against: base
+      contribution: 0.4
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.71
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 83.8
     catalog_earned_first_party: 24.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 52.4
-    developer_ergonomics: 80.4
-    discoverability: 86.7
-    operational_transparency: 89.5
+    contract_quality: 57.1
+    developer_ergonomics: 80.8
+    discoverability: 80.0
+    operational_transparency: 83.3
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 77.3
+  previous_composite: 74.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -520,12 +579,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: fedramp
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 43.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -552,10 +619,13 @@ skill_count: 3
 skills:
 - name: power-query-execute-a-query
   slug: power-query-execute-a-query
+  url: https://artifacts.apis.io/power-query/skills/power-query-execute-a-query.md
 - name: power-query-publish-a-definition
   slug: power-query-publish-a-definition
+  url: https://artifacts.apis.io/power-query/skills/power-query-publish-a-definition.md
 - name: power-query-run-a-dataflow
   slug: power-query-run-a-dataflow
+  url: https://artifacts.apis.io/power-query/skills/power-query-run-a-dataflow.md
 slug: power-query
 tags:
 - Business Intelligence

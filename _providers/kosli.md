@@ -13,30 +13,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Kosli API as documented publicly: 10 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
@@ -175,6 +187,44 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.kosli.com/getting-started-with-kosli-course/
+- group: commercial
+  href: https://artifacts.apis.io/kosli/terms/kosli-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kosli-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kosli/privacy/kosli-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kosli-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kosli/compliance/kosli-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kosli-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kosli/eligibility/kosli-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kosli-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kosli/ai-preferences/kosli-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kosli-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kosli/data-license/kosli-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kosli-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.kosli.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.kosli.com/.well-known/skills/index.json
 created: '2026-10-29'
 description: Kosli provides governance infrastructure for AI-driven software development lifecycle (SDLC). It offers an append‑only evidence store, automated compliance checks, AI‑powered insights, and integrations with CI pipelines to ensure secure, auditable software delivery. Backed by Heavybit and Deutsche Bank, Kosli helps teams enforce policies, track changes, and achieve continuous compliance across cloud and on‑prem environments.
 image: https://www.kosli.com/images/kosli-sdlc-ai-social.jpg
@@ -213,8 +263,8 @@ overview: 'Kosli is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Kosli catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kosli''s developer surface includes CLI, changelog, API reference, engineering blog, pricing, support, getting-started guide, and 22 more developer resources.'
-random_paper: 18
+  Kosli''s developer surface includes CLI, changelog, API reference, engineering blog, pricing, support, getting-started guide, and 30 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -229,24 +279,35 @@ rules:
     warn: 3
   slug: kosli-rules
 score:
-  band: thin
-  composite: 28.1
+  band: developing
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.39
+      facet: regulatory
+      mean: 15.1
+      score: 31.0
+      weight: 0.15
+    base: 39.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.92
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.4
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 24.7
-    developer_ergonomics: 25.0
-    discoverability: 65.2
-    operational_transparency: 15.8
-  previous_composite: 39.5
+    contract_quality: 27.4
+    developer_ergonomics: 41.2
+    discoverability: 66.1
+    operational_transparency: 28.6
+  previous_composite: 41.9
   provenance:
     conformance: derived
     contracts:
@@ -260,13 +321,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 security:
 - kind: domain-security
   name: Kosli Domain Security
@@ -279,7 +341,7 @@ security:
 - kind: trust-center
   name: Kosli Trust Center
   slug: kosli-trust-center
-  summary_line: SOC 2, HIPAA, GDPR, CSA STAR
+  summary_line: SOC 2
 slug: kosli
 tags:
 - Company

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +77,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://tonikbank.com/terms-and-conditions
+- group: other
+  href: https://artifacts.apis.io/tonik/privacy/tonik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tonik-privacy-policy.yml
 created: '2026-07-17'
 description: Tonik is the first digital-only neobank in the Philippines, operated by Tonik Digital Bank, Inc. under a digital banking license from the Bangko Sentral ng Pilipinas (BSP). Delivered entirely through a consumer mobile app, Tonik offers retail deposit accounts, high-interest savings "Stashes", time deposits, and consumer/quick loans, together with everyday payments and transfers for Filipino customers. The company positions itself around fast, easy, and secure mobile-first banking and is backed by investors including Prosus Ventures. As of this profile Tonik publishes no public developer API, SDKs, or developer portal; this record captures its public web presence and probed security posture and remains a lead awaiting a provider API surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tonik.png
@@ -76,13 +93,24 @@ network: true
 overview: 'Tonik is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Digital Bank, Neobank, and Banking.
 
 
-  Tonik''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 21
+  Tonik''s developer surface includes engineering blog, support, and 5 more developer resources.'
+random_paper: 29
 score:
   band: minimal
-  composite: 9.1
+  composite: 8.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.76
+      facet: regulatory
+      mean: 20.4
+      score: 8.7
+      weight: 0.15
+    base: 10.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.73
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,10 +118,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -103,15 +131,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 9.1
+  previous_composite: 8.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

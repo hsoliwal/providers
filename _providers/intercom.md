@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -53,46 +65,118 @@ apis:
   baseurl_source: declared
   description: Workspace teammates and admin information.
   name: Intercom Admins API
+  phrasing_intents:
+  - id: getMe
+    intent: Identify the admin behind a token
+    question: Which admin user does my access token belong to?
+  - id: listAdmins
+    intent: List all admins in the workspace
+    question: Who are the other admins in our workspace?
+  phrasing_ops: 2
   slug: intercom-admins-api
 - baseURL: https://api.intercom.io
   baseurl_source: declared
   description: Manage Help Center articles.
   name: Intercom Articles API
+  phrasing_intents:
+  - id: listArticles
+    intent: List help center articles
+    question: What articles are published in my help center?
+  - id: createArticle
+    intent: Create a help center article
+    question: How do I add a new article to the knowledge base?
+  phrasing_ops: 2
   slug: intercom-articles-api
 - baseURL: https://api.intercom.io
   baseurl_source: declared
   description: Manage company records associated with contacts.
   name: Intercom Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List companies
+    question: Which companies are in my Intercom account?
+  - id: createOrUpdateCompany
+    intent: Create or update a company
+    question: How do I add a company to Intercom by its company_id?
+  phrasing_ops: 2
   slug: intercom-companies-api
 - baseURL: https://api.intercom.io
   baseurl_source: declared
   description: Manage users and leads in your Intercom workspace.
   name: Intercom Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: Who are all the users and leads in my workspace?
+  - id: createContact
+    intent: Create a contact
+    question: How do I add a new user or lead to Intercom?
+  - id: getContact
+    intent: Retrieve a contact
+    question: What details are stored for one contact?
+  phrasing_ops: 3
   slug: intercom-contacts-api
 - baseURL: https://api.intercom.io
   baseurl_source: declared
   description: Manage conversations between contacts and admins.
   name: Intercom Conversations API
+  phrasing_intents:
+  - id: listConversations
+    intent: List conversations
+    question: What conversations are open with my customers?
+  - id: createConversation
+    intent: Start a new user-initiated conversation
+    question: How do I start a new conversation with a user?
+  - id: getConversation
+    intent: Retrieve a conversation
+    question: What is in a specific conversation?
+  phrasing_ops: 3
   slug: intercom-conversations-api
 - baseURL: https://api.intercom.io
   baseurl_source: declared
   description: Submit and retrieve user activity events.
   name: Intercom Data Events API
+  phrasing_intents:
+  - id: submitEvent
+    intent: Track a custom data event
+    question: How do I track a custom event like a purchase or login?
+  - id: listEvents
+    intent: List data events
+    question: What data events have been recorded for a user?
+  phrasing_ops: 2
   slug: intercom-data-events-api
 - baseURL: https://api.intercom.io
   baseurl_source: declared
   description: Send outbound messages from Intercom to contacts.
   name: Intercom Messages API
+  phrasing_intents:
+  - id: createMessage
+    intent: Send an outbound message to a contact
+    question: How do I send a message to a customer through Intercom?
+  phrasing_ops: 1
   slug: intercom-messages-api
 - baseURL: https://api.intercom.io
   baseurl_source: declared
   description: Manage news items in the Help Desk.
   name: Intercom News API
+  phrasing_intents:
+  - id: listNewsItems
+    intent: List news items
+    question: What news items have been published?
+  - id: createNewsItem
+    intent: Create a news item
+    question: How do I publish a company announcement?
+  phrasing_ops: 2
   slug: intercom-news-api
 - baseURL: https://api.intercom.io
   baseurl_source: declared
   description: Access user and company segments.
   name: Intercom Segments API
+  phrasing_intents:
+  - id: listSegments
+    intent: List customer segments
+    question: Which customer segments are set up in Intercom?
+  phrasing_ops: 1
   slug: intercom-segments-api
 artifact_total: 57
 asyncapis:
@@ -157,7 +241,7 @@ common:
   url: plans/intercom-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/intercom/capabilities/intercom-capability-edges.yml
-  title: ''
+  title: Intercom Business Capability Map
   type: CapabilityMap
   url: capabilities/intercom-capability-edges.yml
 - group: agent
@@ -216,6 +300,14 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.intercom.com/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/intercom/2x-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/intercom/intercom-plugin
 created: '2024-07-02'
 description: Intercom is an AI-powered customer service platform that enables businesses to build seamless customized experiences through its Help Desk and Messenger. The Intercom API allows developers to integrate with the Intercom platform using RESTful APIs and SDKs.
 features:
@@ -285,13 +377,13 @@ modified: '2026-05-30'
 name: Intercom
 nav: Providers
 network: true
-overview: 'Intercom publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admins API, Articles API, Companies API, and 6 more. Tagged areas include Artificial Intelligence, Customer Service, Messaging, Conversational AI, and Help Desk.
+overview: 'Intercom publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Admins API, Articles API, Companies API, and 6 more. Tagged areas include Artificial Intelligence, Customer Service, Messaging, Conversational AI, and Help Desk.
 
 
   The Intercom catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Intercom''s developer surface includes pricing, authentication, developer portal, engineering blog, documentation, support, signup flow, and 12 more developer resources.'
+  Intercom''s developer surface includes pricing, authentication, developer portal, engineering blog, documentation, support, signup flow, and 14 more developer resources.'
 plans:
 - name: Intercom Plans Pricing
   plan_count: 8
@@ -299,7 +391,7 @@ plans:
 - name: Intercom Price Estimates
   plan_count: 0
   slug: intercom-price-estimates
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Intercom Rate Limits
@@ -330,23 +422,40 @@ rules:
   slug: intercom-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 52.5
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.04
+      facet: regulatory
+      mean: 17.9
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 48.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.88
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 70.5
     catalog_earned_first_party: 24.0
     catalog_gap: 44.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 19.7
-    contract_quality: 54.4
-    developer_ergonomics: 38.1
+    contract_quality: 56.2
+    developer_ergonomics: 43.5
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 52.9
+    operational_transparency: 42.9
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     contracts:
@@ -360,13 +469,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/intercom/intercom-2026-06-20T183440.png
 security:
 - kind: authentication

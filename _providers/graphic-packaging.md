@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Read-only HTTP JSON API serving Graphic Packaging International's open job requisitions from careers.graphicpkg.com. Four tools — search_jobs, get_job, list_departments and list_locations — are select
@@ -121,6 +133,21 @@ common:
   title: ''
   type: Plans
   url: plans/graphic-packaging-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/graphic-packaging/terms/graphic-packaging-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/graphic-packaging-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/graphic-packaging/eligibility/graphic-packaging-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/graphic-packaging-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/graphic-packaging/data-license/graphic-packaging-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/graphic-packaging-data-license.yml
 created: '2026-03-21'
 description: Graphic Packaging International is a Fortune 500 global manufacturer of sustainable, paperboard-based consumer packaging. Products include folding cartons, multipack cartons, foodservice packaging (cups, lids, to-go containers), microwave and ovenable packaging, paperboard canisters, and packaging machinery. Markets served include food, beverage, foodservice, household, personal care, healthcare, pharmaceuticals, pet care, beauty, and e-commerce. Graphic Packaging publishes no developer program, no API reference and no machine-readable contract; its digital surfaces for customers and suppliers (ODS order data, ACES, GPI Fiber Furnish Tracker and the Esko WebCenter artwork portal) all sit behind logins. The one unauthenticated JSON surface on a graphicpkg.com host is the careers site job query API, which is a tenant of the AppVault career-site platform rather than a Graphic Packaging product.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/graphic-packaging.png
@@ -132,7 +159,7 @@ network: true
 overview: 'Graphic Packaging is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 500, Packaging, Paperboard, Sustainability, and Manufacturing.
 
 
-  Graphic Packaging''s developer surface includes engineering blog, support, and 15 more developer resources.'
+  Graphic Packaging''s developer surface includes engineering blog, support, and 18 more developer resources.'
 plans:
 - name: Graphic Packaging Plans Pricing
   plan_count: 0
@@ -153,16 +180,27 @@ press:
 - date: ''
   title: '10-K: Annual report [Section 13 and 15(d), not S-K Item 405]'
   url: https://investors.graphicpkg.com/sec-filings/all-sec-filings/content/0001408075-26-000009/gpk-20251231.htm
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: Graphic Packaging Rate Limits
   slug: graphic-packaging-rate-limits
 score:
   band: emerging
-  composite: 23.6
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    base: 20.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.95
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -170,13 +208,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 30.4
+    developer_ergonomics: 29.7
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 23.6
+    operational_transparency: 9.5
+  previous_composite: 24.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -186,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -212,6 +250,7 @@ skill_count: 1
 skills:
 - name: graphic-packaging-find-open-jobs
   slug: graphic-packaging-find-open-jobs
+  url: https://artifacts.apis.io/graphic-packaging/skills/graphic-packaging-find-open-jobs.md
 slug: graphic-packaging
 tags:
 - Fortune 500

@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-06'
+  score: 47.9
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - baseURL: wss://ws.gemini.com
@@ -108,6 +120,7 @@ apis:
   slug: gemini-trust-clearing-api
 - baseURL: https://api.gemini.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Public endpoints for discovering and inspecting combo contracts, plus an authenticated endpoint to create or retrieve a canonical combo. Combos are multi-leg contracts; order entry uses the same place
   name: Gemini Trust Company Combos API
   phrasing_intents:
@@ -209,6 +222,7 @@ apis:
   slug: gemini-trust-margin-trading-api
 - baseURL: https://api.gemini.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Market Data API from Gemini Trust Company — 15 operation(s) for market data.
   name: Gemini Trust Company Market Data API
   phrasing_intents:
@@ -240,6 +254,7 @@ apis:
   slug: gemini-trust-market-data-api
 - baseURL: https://api.gemini.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Public endpoints for browsing prediction markets. **Market Data:** Use these REST endpoints to discover active events and each contract's `instrumentSymbol` (e.g., `GEMI-FEDJAN26-DN25`). For active tr
   name: Gemini Trust Company Markets API
   phrasing_intents:
@@ -331,6 +346,7 @@ apis:
   slug: gemini-trust-positions-api
 - baseURL: https://api.gemini.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Endpoints for the Maker Rebate and Liquidity Rewards programs. - **Maker Rebate** — per-fill rebates earned by resting limit orders that get filled. Rates and rebate multipliers are configured per cat
   name: Gemini Trust Company Rewards API
   phrasing_intents:
@@ -369,6 +385,7 @@ apis:
   slug: gemini-trust-session-api
 - baseURL: https://api.gemini.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Staking API from Gemini Trust Company — 6 operation(s) for staking.
   name: Gemini Trust Company Staking API
   phrasing_intents:
@@ -394,6 +411,7 @@ apis:
   slug: gemini-trust-staking-api
 - baseURL: https://api.gemini.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Read, check, and accept the latest Prediction Markets terms for API key and OAuth trading flows.
   name: Gemini Trust Company Terms API
   phrasing_intents:
@@ -446,6 +464,11 @@ asyncapis:
   name: Gemini WebSocket API
   slug: gemini-trust-websocket-asyncapi
 common:
+- group: other
+  href: https://artifacts.apis.io/gemini-trust/capabilities/gemini-trust-capability-edges.yml
+  title: Gemini Trust Company Business Capability Map
+  type: CapabilityMap
+  url: capabilities/gemini-trust-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/gemini-trust/overlays/gemini-trust-prediction-markets-overlay.yaml
   title: ''
@@ -513,7 +536,7 @@ common:
   type: ChangeLog
   url: changelog/gemini-trust-changelog.yml
 - group: operate
-  title: ''
+  title: Revision History (provider-hosted)
   type: ChangeLog
   url: https://developer.gemini.com/changelog/revision-history
 - group: agent
@@ -593,7 +616,7 @@ common:
   url: errors/gemini-trust-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/gemini-trust/errors/gemini-trust-error-codes.yml
-  title: ''
+  title: Error code registry
   type: ErrorCatalog
   url: errors/gemini-trust-error-codes.yml
 - group: operate
@@ -661,12 +684,22 @@ common:
   title: ''
   type: Overlay
   url: overlays/gemini-trust-rest-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/gemini-trust/privacy/gemini-trust-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gemini-trust-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gemini-trust/compliance/gemini-trust-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gemini-trust-compliance.yml
 created: '2026-09-15'
 description: Gemini Trust Company, LLC is a United States cryptocurrency exchange and custodian, founded in 2014 and headquartered in New York, regulated as a New York State Department of Financial Services trust company. It operates the Gemini Exchange and the Gemini Developer Platform, publishing OpenAPI 3.0.3 contracts for its Crypto Trading REST API and Prediction Markets REST API, an AsyncAPI 3.0.0 contract for the wss://ws.gemini.com WebSocket API, plus a FIX gateway. The platform covers spot, margin, perpetuals, prediction markets, staking, clearing, custody and institutional fund management, with API-key HMAC-SHA384 signing and OAuth 2.0 authorization-code + PKCE, including FDX-namespaced scopes.
 finops:
 - has_sources: true
   method: derived
-  name: Gemini Trust Finops
+  name: Gemini Trust Company Finops
   primary_unit: ''
   service_category: ''
   slug: gemini-trust-finops
@@ -681,21 +714,21 @@ modified: '2026-09-18'
 name: Gemini Trust Company
 nav: Providers
 network: true
-overview: 'Gemini Trust Company publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Gemini WebSocket API, Account Administration API, Clearing API, and 17 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Market Data.
+overview: 'Gemini Trust Company publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Gemini WebSocket API, Account Administration API, Clearing API, and 17 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Market Data.
 
 
   The Gemini Trust Company catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Gemini Trust Company''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
+  Gemini Trust Company''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
 plans:
-- name: Gemini Trust Plans Pricing
+- name: Gemini Trust Company Plans Pricing
   plan_count: 0
   slug: gemini-trust-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 5
-  name: Gemini Trust Rate Limits
+  name: Gemini Trust Company Rate Limits
   slug: gemini-trust-rate-limits
 rules:
 - authorship: generated
@@ -711,15 +744,32 @@ rules:
     warn: 15
   slug: gemini-trust-rules
 scopes:
-- name: Gemini Trust Scopes
+- name: Gemini Trust Company Scopes
   scope_count: 32
   slug: gemini-trust-scopes
   summary_line: 32 scopes
 score:
   band: exemplar
-  composite: 69.2
+  composite: 70.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.28
+      facet: regulatory
+      mean: 20.6
+      score: 55.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.52
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -727,12 +777,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 60.5
-    developer_ergonomics: 85.7
+    contract_quality: 63.5
+    developer_ergonomics: 86.0
     discoverability: 76.7
-    operational_transparency: 76.3
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -740,7 +790,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 69.2
+  previous_composite: 70.5
   provenance:
     conformance: first-party
     contracts:
@@ -752,12 +802,16 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: fdx
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 48.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 55.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -765,29 +819,32 @@ score:
 screenshot: https://apis.io/screenshots/gemini-trust/gemini-trust-2026-10-11T104745.png
 security:
 - kind: authentication
-  name: Gemini Trust Authentication
+  name: Gemini Trust Company Authentication
   slug: gemini-trust-authentication
   summary_line: apiKey/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Gemini Trust Domain Security
+  name: Gemini Trust Company Domain Security
   slug: gemini-trust-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Gemini Trust Vulnerability Disclosure
+  name: Gemini Trust Company Vulnerability Disclosure
   slug: gemini-trust-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Gemini Trust Trust Center
+  name: Gemini Trust Company Trust Center
   slug: gemini-trust-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 3
 skills:
 - name: gemini-candles
   slug: gemini-trust-gemini-candles
+  url: https://artifacts.apis.io/gemini-trust/skills/gemini-trust-gemini-candles.md
 - name: gemini-developer
   slug: gemini-trust-gemini-developer
+  url: https://artifacts.apis.io/gemini-trust/skills/gemini-trust-gemini-developer.md
 - name: integrate-gemini
   slug: gemini-trust-integrate-gemini
+  url: https://artifacts.apis.io/gemini-trust/skills/gemini-trust-integrate-gemini.md
 slug: gemini-trust
 tags:
 - Company

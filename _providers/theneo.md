@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -52,26 +64,69 @@ apis:
   baseurl_source: declared
   description: Import API specifications into projects.
   name: Theneo Import API
+  phrasing_intents:
+  - id: importApiSpecification
+    intent: Import an API specification into a project
+    question: How do I import an OpenAPI file into an existing Theneo project?
+  phrasing_ops: 1
   slug: theneo-import-api
 - baseURL: https://api.theneo.io
   baseurl_source: declared
   description: Manage API documentation projects.
   name: Theneo Projects API
+  phrasing_intents:
+  - id: getAllProjects
+    intent: List my API documentation projects
+    question: Which API documentation projects do I have access to?
+  - id: addNewProject
+    intent: Create an API documentation project
+    question: How do I create a new API documentation project?
+  - id: getProjectById
+    intent: Get an API documentation project
+    question: What are the details of one API documentation project?
+  - id: deleteProject
+    intent: Delete an API documentation project
+    question: How do I delete an API documentation project?
+  phrasing_ops: 4
   slug: theneo-projects-api
 - baseURL: https://api.theneo.io
   baseurl_source: declared
   description: Publish and preview documentation.
   name: Theneo Publishing API
+  phrasing_intents:
+  - id: publishProject
+    intent: Publish a project's documentation
+    question: How do I make my API documentation live at its public URL?
+  - id: getPreviewProjectLink
+    intent: Get a preview link for a project
+    question: Can I see a preview of my project's documentation before publishing?
+  phrasing_ops: 2
   slug: theneo-publishing-api
 - baseURL: https://api.theneo.io
   baseurl_source: declared
   description: Manage user access to projects.
   name: Theneo Users API
+  phrasing_intents:
+  - id: getAccessibleUsers
+    intent: List users with access to a project
+    question: Who has access to a particular API documentation project?
+  - id: shareProject
+    intent: Share a project with a user
+    question: How do I invite a teammate to an API documentation project?
+  - id: changeUserAccess
+    intent: Change a user's access role on a project
+    question: How do I change a collaborator's role on a project?
+  phrasing_ops: 3
   slug: theneo-users-api
 - baseURL: https://api.theneo.io
   baseurl_source: declared
   description: Manage workspaces.
   name: Theneo Workspaces API
+  phrasing_intents:
+  - id: listWorkspaces
+    intent: List my workspaces
+    question: Which workspaces do I have access to?
+  phrasing_ops: 1
   slug: theneo-workspaces-api
 artifact_total: 38
 collections:
@@ -136,7 +191,7 @@ common:
   url: finops/theneo-finops.yml
 - group: other
   href: https://artifacts.apis.io/theneo/capabilities/theneo-capability-edges.yml
-  title: ''
+  title: Theneo Business Capability Map
   type: CapabilityMap
   url: capabilities/theneo-capability-edges.yml
 - group: operate
@@ -256,49 +311,59 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/theneoinc
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/Theneo-Inc
 - group: build
-  title: ''
+  title: Theneo CLI & SDK (theneo-tools)
   type: SDKs
   url: https://github.com/Theneo-Inc/theneo-tools
 - group: build
-  title: ''
+  title: Theneo GitHub Action (api-documentation)
   type: GitHubAction
   url: https://github.com/Theneo-Inc/api-documentation
 - group: other
-  title: ''
+  title: Cartlis - AI-Powered API Governance Agent
   type: Repository
   url: https://github.com/Theneo-Inc/Cartlis
 - group: docs
-  title: ''
+  title: Theneo User Guide
   type: Documentation
   url: https://app.theneo.io/theneo/quickstart/theneo-quickstart-guide
 - group: operate
-  title: ''
+  title: Theneo FAQ
   type: FAQ
   url: https://app.theneo.io/theneo/quickstart/faq-2
 - group: commercial
-  title: ''
+  title: Theneo Pricing
   type: Pricing
   url: https://www.theneo.io/pricing
 - group: company
-  title: ''
+  title: Theneo Blog
   type: Blog
   url: https://www.theneo.io/blog
 - group: auth
-  title: ''
+  title: Theneo Security
   type: Security
   url: https://www.theneo.io/security
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://app.theneo.io/signup
 - group: start
-  title: ''
+  title: Book a Demo
   type: Demo
   url: https://calendly.com/theneo/theneo-demo
+- group: other
+  href: https://artifacts.apis.io/theneo/privacy/theneo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/theneo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/theneo/compliance/theneo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/theneo-compliance.yml
 coverage:
   checked: '2026-10-04'
   detail: Docs at https://docs.theneo.io/openapi.json return HTML instead of a machine‑readable spec.
@@ -355,13 +420,13 @@ modified: '2026-05-22'
 name: Theneo
 nav: Providers
 network: true
-overview: 'Theneo publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Import API, Projects API, Publishing API, and 2 more. Tagged areas include API Documentation, Developer Portal, Developer Tools, Documentation Platform, and Artificial Intelligence.
+overview: 'Theneo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Import API, Projects API, Publishing API, and 2 more. Tagged areas include API Documentation, Developer Portal, Developer Tools, Documentation Platform, and Artificial Intelligence.
 
 
   The Theneo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Theneo''s developer surface includes changelog, signup flow, getting-started guide, API reference, authentication, documentation, FAQ, and 35 more developer resources.'
+  Theneo''s developer surface includes changelog, signup flow, getting-started guide, API reference, authentication, documentation, FAQ, and 37 more developer resources.'
 plans:
 - name: Theneo Plans Pricing
   plan_count: 6
@@ -369,7 +434,7 @@ plans:
 - name: Theneo Price Estimates
   plan_count: 0
   slug: theneo-price-estimates
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 16
   name: Theneo Rate Limits
@@ -399,23 +464,40 @@ rules:
   slug: theneo-rules
 score:
   band: strong
-  composite: 55.5
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.68
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 42
     catalog_earned: 76.8
     catalog_earned_first_party: 12.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 80.9
     contract_governance: 28.0
-    contract_quality: 61.3
-    developer_ergonomics: 48.2
-    discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 62.1
+    contract_quality: 68.8
+    developer_ergonomics: 61.0
+    discoverability: 83.9
+    operational_transparency: 35.7
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -431,10 +513,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -456,10 +538,13 @@ skill_count: 3
 skills:
 - name: theneo-create-project
   slug: theneo-create-project
+  url: https://artifacts.apis.io/theneo/skills/theneo-create-project.md
 - name: projects
   slug: theneo-projects-skill
+  url: https://artifacts.apis.io/theneo/skills/theneo-projects-skill.md
 - name: theneo-publish-and-preview
   slug: theneo-publish-and-preview
+  url: https://artifacts.apis.io/theneo/skills/theneo-publish-and-preview.md
 slug: theneo
 tags:
 - API Documentation

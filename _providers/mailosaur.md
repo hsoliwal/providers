@@ -13,33 +13,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -202,7 +214,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/mailosaur/capabilities/mailosaur-capability-edges.yml
-  title: ''
+  title: Mailosaur Business Capability Map
   type: CapabilityMap
   url: capabilities/mailosaur-capability-edges.yml
 - group: agent
@@ -421,6 +433,39 @@ common:
   title: ''
   type: ServiceLevelAgreement
   url: https://mailosaur.com/legal/enterprise-sla
+- group: commercial
+  href: https://artifacts.apis.io/mailosaur/terms/mailosaur-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailosaur-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailosaur/privacy/mailosaur-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailosaur-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mailosaur/compliance/mailosaur-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mailosaur-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mailosaur/eligibility/mailosaur-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mailosaur-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mailosaur/ai-preferences/mailosaur-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mailosaur-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://mailosaur.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://mailosaur.com/.well-known/skills/index.json
 created: 2026-06-13
 description: Mailosaur is an email and SMS testing platform for developers and QA teams. It provides a REST API for creating test inboxes, capturing and retrieving messages, running assertions, performing deliverability analysis, and integrating email and SMS testing into CI/CD pipelines. The platform supports authentication testing (TOTP/2FA), spam analysis, SPF/DKIM/DMARC validation, and connects via SMTP, POP3, and IMAP protocols.
 examples:
@@ -461,17 +506,17 @@ jsonld:
   property_count: 7
   slug: mailosaur-context
 layout: provider
-modified: 2026-08-14
+modified: '2026-08-14'
 name: Mailosaur
 nav: Providers
 network: true
-overview: 'Mailosaur publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analysis API, Devices API, Files API, and 4 more. Tagged areas include Email Testing, SMS Testing, Developer Tools, QA Automation, and CI/CD.
+overview: 'Mailosaur publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Analysis API, Devices API, Files API, and 4 more. Tagged areas include Email Testing, SMS Testing, Developer Tools, QA Automation, and CI/CD.
 
 
   The Mailosaur catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mailosaur''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, code examples, API reference, and 41 more developer resources.'
+  Mailosaur''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, code examples, API reference, and 48 more developer resources.'
 plans:
 - name: Mailosaur Plans Pricing
   plan_count: 3
@@ -498,9 +543,26 @@ rules:
   slug: mailosaur-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 69.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 15.1
+      score: 26.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.9
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 76.5
     catalog_earned_first_party: 24.0
     catalog_gap: 38.5
@@ -508,13 +570,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 59.1
-    developer_ergonomics: 75.6
+    contract_quality: 64.4
+    developer_ergonomics: 76.2
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 69.3
+    operational_transparency: 52.4
+  previous_composite: 69.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -536,9 +598,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -561,14 +623,19 @@ skill_count: 5
 skills:
 - name: Automate authenticator-app (TOTP) multi-factor login
   slug: mailosaur-automate-totp-mfa
+  url: https://artifacts.apis.io/mailosaur/skills/mailosaur-automate-totp-mfa.md
 - name: Check an email's deliverability and spam score before it ships
   slug: mailosaur-check-deliverability-and-spam
+  url: https://artifacts.apis.io/mailosaur/skills/mailosaur-check-deliverability-and-spam.md
 - name: Provision and tear down a disposable test inbox
   slug: mailosaur-provision-disposable-inbox
+  url: https://artifacts.apis.io/mailosaur/skills/mailosaur-provision-disposable-inbox.md
 - name: Test a password-reset or account-verification link end to end
   slug: mailosaur-test-password-reset-link
+  url: https://artifacts.apis.io/mailosaur/skills/mailosaur-test-password-reset-link.md
 - name: Verify a one-time passcode delivered by email or SMS
   slug: mailosaur-verify-otp-code
+  url: https://artifacts.apis.io/mailosaur/skills/mailosaur-verify-otp-code.md
 slug: mailosaur
 tags:
 - Email Testing

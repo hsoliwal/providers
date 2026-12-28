@@ -14,30 +14,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Kartos Therapeutics website at kartosthera.com: the route index of the site''s content management system, catalogued as one site surface rather than as se'
@@ -45,6 +57,11 @@ apis:
   slug: kartosthera-com-website-wordpress-rest
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/kartos-therapeutics/capabilities/kartos-therapeutics-capability-edges.yml
+  title: Kartos Therapeutics Business Capability Map
+  type: CapabilityMap
+  url: capabilities/kartos-therapeutics-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/kartos-therapeutics/overlays/kartos-therapeutics-content-overlay.yaml
   title: ''
@@ -144,6 +161,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/kartos-therapeutics/privacy/kartos-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kartos-therapeutics-privacy-policy.yml
 created: '2026-08-04'
 description: Kartos Therapeutics, Inc. is a privately held, clinical-stage biopharmaceutical company headquartered at 275 Shoreline Drive, Redwood City, California, developing navtemadlin (KRT-232), an orally administered, potent and selective small-molecule inhibitor of MDM2. The company was founded in 2016 by Wayne Rothbaum, president of Quogue Capital and co-founder of Acerta Pharma, around an MDM2 inhibitor in-licensed from Amgen. Navtemadlin blocks the MDM2 protein that suppresses p53, restoring p53 function in tumours that retain wild-type TP53 and driving cell-cycle arrest through p21 and apoptosis through pro-apoptotic Bcl-2 family proteins. The clinical programme is centred on myelofibrosis and includes the enrolling global Phase 3 POIESIS trial of navtemadlin added to ruxolitinib (NCT06479135), the Phase 1b/2 KRT-232-109 combination study (NCT04485260), and the completed Phase 3 BOREAS study of navtemadlin versus best available therapy in JAK-inhibitor relapsed or refractory myelofibrosis
   (NCT03662126), with reported activity also in acute myeloid leukaemia and Merkel cell carcinoma. Kartos is led by CEO Jesse McGreivy, MD, with Srdan Verstovsek, MD, PhD as chief medical officer, and is backed by Quogue Capital, OrbiMed Advisors, Amgen, SR One, Fidelity, BlackRock, T. Rowe Price, Invus and Soleus Capital. Kartos Therapeutics runs no developer program and publishes no product API, no developer portal and no API documentation; the only machine-readable surface reachable without credentials is the WordPress REST content API behind kartosthera.com, catalogued here.
@@ -156,27 +178,38 @@ network: true
 overview: 'Kartos Therapeutics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Oncology, and Hematology.
 
 
-  Kartos Therapeutics'' developer surface includes support, authentication, and 20 more developer resources.'
-random_paper: 10
+  Kartos Therapeutics'' developer surface includes support, authentication, and 22 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 14.1
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.14
+      facet: regulatory
+      mean: 12.1
+      score: 13.0
+      weight: 0.15
+    base: 14.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.91
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 23.2
+    contract_quality: 2.0
+    developer_ergonomics: 27.3
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 15.0
+  previous_composite: 14.9
   provenance:
     conformance: derived
     contracts:
@@ -190,9 +223,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -207,15 +240,18 @@ security:
 - kind: domain-security
   name: Kartos Therapeutics Domain Security
   slug: kartos-therapeutics-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS
 skill_count: 3
 skills:
 - name: Harvest Kartos Therapeutics corporate pages, media and discovery metadata
   slug: kartos-therapeutics-harvest-corporate-content
+  url: https://artifacts.apis.io/kartos-therapeutics/skills/kartos-therapeutics-harvest-corporate-content.md
 - name: Read the Kartos Therapeutics leadership, board and advisor roster
   slug: kartos-therapeutics-read-leadership-and-board
+  url: https://artifacts.apis.io/kartos-therapeutics/skills/kartos-therapeutics-read-leadership-and-board.md
 - name: Read the Kartos Therapeutics navtemadlin scientific record
   slug: kartos-therapeutics-read-scientific-record
+  url: https://artifacts.apis.io/kartos-therapeutics/skills/kartos-therapeutics-read-scientific-record.md
 slug: kartos-therapeutics
 tags:
 - Company
@@ -227,6 +263,6 @@ tags:
 - Precision Medicine
 - Clinical Trials
 - Life Sciences
-- content-api
+- Content API
 website: https://kartosthera.com/
 ---

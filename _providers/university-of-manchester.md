@@ -11,37 +11,49 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: University Of Manchester Agentic Access
+  name: University of Manchester Agentic Access
   operation_count: 4
   slug: university-of-manchester-agentic-access
   summary_line: 4 operations
@@ -250,7 +262,7 @@ artifact_total: 54
 common:
 - group: other
   href: https://artifacts.apis.io/university-of-manchester/capabilities/university-of-manchester-capability-edges.yml
-  title: ''
+  title: University of Manchester Business Capability Map
   type: CapabilityMap
   url: capabilities/university-of-manchester-capability-edges.yml
 - group: company
@@ -386,23 +398,43 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-manchester/terms/university-of-manchester-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-manchester-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-manchester/privacy/university-of-manchester-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-manchester-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-manchester/eligibility/university-of-manchester-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-manchester-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-manchester/data-license/university-of-manchester-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-manchester-data-license.yml
 created: '2026-06-03'
 description: 'The University of Manchester is a public research university in Manchester, England, a founding member of the Russell Group and, on the QS World University Rankings, a consistent global top-40 institution. Its programmable footprint is small, real, and almost entirely mis-stated by its own domain names. The University operates exactly three machine-readable surfaces of its own: a IIIF Presentation API and a IIIF Image API serving the John Rylands Library''s digitised manuscripts from the University''s own hosts and its own JANET address space, and a Shibboleth SAML 2.0 Identity Provider registered in the Jisc UK Access Management Federation under entityID https://shib.manchester.ac.uk/shibboleth. Everything else that looks like a Manchester API is a tenancy: pure.manchester.ac.uk and research.manchester.ac.uk both CNAME to uom-aws.elsevierpure.com and serve Elsevier''s Pure product API and OAI-PMH implementation; figshare.manchester.ac.uk CNAMEs to figshare.com. Those are Manchester''s
   records on a supplier''s platform, under a supplier''s contract, and they are recorded here as tenant relationships rather than credited as the University''s engineering. There is no central developer portal, no self-service API keys, no open data portal at data.manchester.ac.uk, and no public course, timetable or SIS API. Thirty-six OpenAPI documents previously held in this repository were Elsevier''s Pure 5.35.2-2 specification split by tag and re-titled; they have been quarantined, not counted.'
 examples:
 - key_count: 2
-  name: University Of Manchester Iiif Collection Example
+  name: University of Manchester Iiif Collection Example
   slug: university-of-manchester-iiif-collection-example
 - key_count: 2
-  name: University Of Manchester Iiif Image Info Example
+  name: University of Manchester Iiif Image Info Example
   slug: university-of-manchester-iiif-image-info-example
 - key_count: 2
-  name: University Of Manchester Iiif Manifest Example
+  name: University of Manchester Iiif Manifest Example
   slug: university-of-manchester-iiif-manifest-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Manchester Finops
+  name: University of Manchester Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-manchester-finops
@@ -425,21 +457,21 @@ modified: '2026-08-19'
 name: University of Manchester
 nav: Providers
 network: true
-overview: 'University of Manchester publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Image API, Presentation API, Activity API, and 38 more. Tagged areas include University, Higher Education, Education, Research, and United Kingdom.
+overview: 'University of Manchester publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Image API, Presentation API, Activity API, and 38 more. Tagged areas include University, Higher Education, Education, Research, and United Kingdom.
 
 
   The University of Manchester catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Manchester''s developer surface includes engineering blog, support, GitHub presence, authentication, and 27 more developer resources.'
+  University of Manchester''s developer surface includes engineering blog, support, GitHub presence, authentication, and 31 more developer resources.'
 plans:
-- name: University Of Manchester Plans Pricing
+- name: University of Manchester Plans Pricing
   plan_count: 2
   slug: university-of-manchester-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: University Of Manchester Rate Limits
+  name: University of Manchester Rate Limits
   slug: university-of-manchester-rate-limits
 rules:
 - authorship: derived
@@ -454,23 +486,40 @@ rules:
     warn: 5
   slug: university-of-manchester-rules
 score:
-  band: thin
-  composite: 37.2
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 18.4
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.94
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 61.3
     catalog_earned_first_party: 0.0
     catalog_gap: 53.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 11.4
-    contract_quality: 65.9
-    developer_ergonomics: 28.6
+    contract_quality: 72.6
+    developer_ergonomics: 27.9
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -479,12 +528,12 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 36.0
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 2.6
+      callable: 5.3
       derived: 0
       marker_coverage: 94.7
       total: 38
@@ -493,9 +542,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -503,11 +552,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-manchester/university-of-manchester-2026-06-20T200205.png
 security:
 - kind: authentication
-  name: University Of Manchester Authentication
+  name: University of Manchester Authentication
   slug: university-of-manchester-authentication
   summary_line: saml2/none · 2 schemes
 - kind: domain-security
-  name: University Of Manchester Domain Security
+  name: University of Manchester Domain Security
   slug: university-of-manchester-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-manchester

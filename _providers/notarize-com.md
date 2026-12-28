@@ -15,34 +15,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 55.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 1
-  name: Notarize Com Agentic Access
+  name: Notarize Agentic Access
   operation_count: 111
   slug: notarize-com-agentic-access
   summary_line: 111 operations · 64 acting · 1 human-in-the-loop
@@ -85,6 +97,7 @@ apis:
   slug: notarize-com-notarization-records-api
 - baseURL: https://api.proof.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The OAuth 2.0 API from Notarize — 7 operation(s) for oauth 2.0.
   name: Notarize OAuth 2.0 API
   slug: notarize-com-oauth-2-0-api
@@ -139,6 +152,11 @@ asyncapis:
   name: Notarize Com Webhooks
   slug: notarize-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/notarize-com/capabilities/notarize-com-capability-edges.yml
+  title: Notarize Business Capability Map
+  type: CapabilityMap
+  url: capabilities/notarize-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/notarize-com/agentic-access/notarize-com-agentic-access.yml
   title: ''
@@ -250,14 +268,14 @@ modified: '2026-10-25'
 name: Notarize
 nav: Providers
 network: true
-overview: 'Notarize publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cost Centers API, Documents API, Eligibilities API, and 14 more. Tagged areas include Company, Notarization, Legal Tech, Software-as-a-Service, and Digital Signature.
+overview: 'Notarize publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Cost Centers API, Documents API, Eligibilities API, and 14 more. Tagged areas include Company, Notarization, Legal Tech, Software-as-a-Service, and Digital Signature.
 
 
   The Notarize catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Notarize''s developer surface includes authentication, getting-started guide, documentation, engineering blog, pricing, support, and 15 more developer resources.'
-random_paper: 16
+  Notarize''s developer surface includes authentication, getting-started guide, documentation, engineering blog, pricing, support, and 16 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -273,29 +291,46 @@ rules:
   slug: notarize-com-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.44
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 69.8
-    developer_ergonomics: 28.0
-    discoverability: 66.1
-    operational_transparency: 7.9
+    developer_ergonomics: 30.8
+    discoverability: 76.8
+    operational_transparency: 7.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.3
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,35 +346,40 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/notarize-com/notarize-com-2026-11-03T140315.png
 security:
 - kind: authentication
-  name: Notarize Com Authentication
+  name: Notarize Authentication
   slug: notarize-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Notarize Com Domain Security
+  name: Notarize Domain Security
   slug: notarize-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5
 skills:
 - name: notarize-com-add-and-get-document
   slug: notarize-com-add-and-get-document
+  url: https://artifacts.apis.io/notarize-com/skills/notarize-com-add-and-get-document.md
 - name: notarize-com-create-and-activate-transaction
   slug: notarize-com-create-and-activate-transaction
+  url: https://artifacts.apis.io/notarize-com/skills/notarize-com-create-and-activate-transaction.md
 - name: notarize-com-create-and-update-partner-organization
   slug: notarize-com-create-and-update-partner-organization
+  url: https://artifacts.apis.io/notarize-com/skills/notarize-com-create-and-update-partner-organization.md
 - name: notarize-com-manage-webhook-url
   slug: notarize-com-manage-webhook-url
+  url: https://artifacts.apis.io/notarize-com/skills/notarize-com-manage-webhook-url.md
 - name: notarize-com-notary-lifecycle
   slug: notarize-com-notary-lifecycle
+  url: https://artifacts.apis.io/notarize-com/skills/notarize-com-notary-lifecycle.md
 slug: notarize-com
 tags:
 - Company

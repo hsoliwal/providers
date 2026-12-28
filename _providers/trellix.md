@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -48,11 +60,9 @@ agentic_access:
   summary_line: 21 operations · 6 acting
 api_count: 2
 apis:
-- baseURL: https://your-epo-server:8443/remote
-  baseurl_source: declared
-  description: McAfee ePolicy Orchestrator (ePO) REST API for centralized security management, policy enforcement, and reporting across the enterprise.
+- description: McAfee ePolicy Orchestrator (ePO) REST API for centralized security management, policy enforcement, and reporting across the enterprise.
   name: Trellix ePO API
-  slug: trellix-epo-api
+  slug: trellix-epo-api-2
 - description: The Trellix ePO SaaS API provides cloud-based access to ePolicy Orchestrator management capabilities. It enables programmatic control of devices, events, tags, queries, and response actions through th
   name: Trellix ePO SaaS API
   slug: trellix-epo-saas-api
@@ -96,68 +106,157 @@ apis:
   baseurl_source: declared
   description: Retrieve the history of response actions executed on managed endpoints through the EDR platform.
   name: Trellix Action History API
+  phrasing_intents:
+  - id: listActionHistory
+    intent: List EDR response actions
+    question: Which response actions have been executed on endpoints?
+  phrasing_ops: 1
   slug: trellix-action-history-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Query detection counts, severity rankings, and first detection timestamps for systems affected by threats.
   name: Trellix Affected Hosts API
+  phrasing_intents:
+  - id: listAffectedHosts
+    intent: List hosts affected by threats
+    question: Which hosts were affected by a particular threat?
+  phrasing_ops: 1
   slug: trellix-affected-hosts-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Access discrete detection alerts containing process, user, and host context with trace identifiers and severity scores.
   name: Trellix Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List EDR detection alerts
+    question: What detections has EDR raised on my endpoints?
+  phrasing_ops: 1
   slug: trellix-alerts-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Retrieve individual detection events with process names, command lines, hash identifiers, and domain information.
   name: Trellix Detections API
+  phrasing_intents:
+  - id: listDetections
+    intent: List detections across endpoints
+    question: Which detections have been raised across my managed endpoints?
+  phrasing_ops: 1
   slug: trellix-detections-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Manage and query endpoint devices registered in ePO SaaS, including device attributes, agent status, and system information.
   name: Trellix Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List managed endpoint devices
+    question: Which endpoints are registered and managed in ePO SaaS?
+  - id: getDevice
+    intent: Get a managed device's details
+    question: What hardware and agent status does a specific endpoint have?
+  phrasing_ops: 2
   slug: trellix-devices-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: The Epo API from Trellix — 2 operation(s) for epo.
   name: Trellix Epo API
+  phrasing_intents:
+  - id: listTags
+    intent: List tags in ePO SaaS
+    question: What tags are configured in my ePO SaaS tenant?
+  - id: createTag
+    intent: Create a tag
+    question: How do I create a tag to group devices?
+  - id: getTag
+    intent: Get a tag's details
+    question: What criteria does a particular tag use for automatic assignment?
+  - id: deleteTag
+    intent: Delete a tag
+    question: How do I remove a tag I no longer use?
+  phrasing_ops: 4
   slug: trellix-epo-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Retrieve threat events and security incidents detected across managed endpoints. Events have a 3-day retention period.
   name: Trellix Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List threat events across endpoints
+    question: What malware detections and policy violations have been reported across my endpoints?
+  phrasing_ops: 1
   slug: trellix-events-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Manage device groups and organizational hierarchy within the ePO SaaS console.
   name: Trellix Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List device groups
+    question: What device groups are configured in my ePO SaaS tenant?
+  phrasing_ops: 1
   slug: trellix-groups-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Execute and manage saved queries against the ePO SaaS data store for reporting and analysis.
   name: Trellix Queries API
+  phrasing_intents:
+  - id: listQueries
+    intent: List saved queries
+    question: Which saved queries are available in ePO SaaS?
+  - id: executeQuery
+    intent: Run a saved query
+    question: How do I run a saved query against the data store?
+  phrasing_ops: 2
   slug: trellix-queries-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Execute response actions on endpoints such as killing processes, quarantining files, or isolating hosts.
   name: Trellix Reactions API
+  phrasing_intents:
+  - id: createReaction
+    intent: Run a response reaction on an endpoint
+    question: How do I kill a malicious process on a host?
+  phrasing_ops: 1
   slug: trellix-reactions-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Trigger automated response actions on managed endpoints, including policy enforcement and remediation tasks.
   name: Trellix Response Actions API
+  phrasing_intents:
+  - id: createResponseAction
+    intent: Trigger a response action on devices
+    question: How do I trigger a policy enforcement or scan on several endpoints at once?
+  phrasing_ops: 1
   slug: trellix-response-actions-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Execute real-time searches across managed endpoints to hunt for indicators of compromise and suspicious activity.
   name: Trellix Searches API
+  phrasing_intents:
+  - id: createSearch
+    intent: Start a real-time hunt across endpoints
+    question: How do I hunt for a file hash across all my endpoints right now?
+  - id: listSearches
+    intent: List real-time searches
+    question: Which real-time hunts are currently running across my endpoints?
+  - id: getSearch
+    intent: Get a hunt's results
+    question: Where do I see the results of a hunt I started?
+  phrasing_ops: 3
   slug: trellix-searches-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Query aggregated threat intelligence including threat names, severity rankings, SHA256 hashes, and MITRE ATT&CK mappings.
   name: Trellix Threats API
+  phrasing_intents:
+  - id: listThreats
+    intent: List detected threats
+    question: Which threats have been detected across my endpoints?
+  - id: getThreat
+    intent: Get a threat's details
+    question: What alerts and hosts are associated with a detected threat?
+  phrasing_ops: 2
   slug: trellix-threats-api
-artifact_total: 85
+artifact_total: 97
 collections:
 - collection_type: postman
   name: Trellix EDR Action History API
@@ -244,6 +343,81 @@ collections:
   name: Trellix EDR Action History Threats API
   slug: open-trellix-threats-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/trellix/changelog/trellix-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/trellix-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/trellix/rules/trellix-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trellix-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/trellix/rules/trellix-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trellix-rules.yml
+- group: design
+  href: https://artifacts.apis.io/trellix/rules/trellix-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trellix-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/trellix/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/trellix/data-model/trellix-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/trellix-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/trellix/errors/trellix-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/trellix-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/trellix/conformance/trellix-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/trellix-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/trellix/llms/trellix-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/trellix-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/trellix/well-known/trellix-feapi-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/trellix-feapi-security.txt
+- group: auth
+  href: https://artifacts.apis.io/trellix/well-known/trellix-etp-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/trellix-etp-security.txt
+- group: agent
+  href: https://artifacts.apis.io/trellix/well-known/trellix-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/trellix-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/trellix/hosts/trellix-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trellix-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/trellix/integrations/trellix-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/trellix-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/trellix/vendors/trellix-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trellix-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/trellix/plans/trellix-plans-pricing.yml
   title: ''
@@ -261,7 +435,7 @@ common:
   url: finops/trellix-finops.yml
 - group: other
   href: https://artifacts.apis.io/trellix/capabilities/trellix-capability-edges.yml
-  title: ''
+  title: Trellix Business Capability Map
   type: CapabilityMap
   url: capabilities/trellix-capability-edges.yml
 - group: operate
@@ -371,10 +545,6 @@ common:
   title: ''
   type: PostmanCollection
   url: https://www.postman.com/bmarandel/trellix-api-gateway/documentation/d3e3gan/trellix-api-gateway
-- group: operate
-  title: ''
-  type: ReleaseNotes
-  url: https://docs.trellix.com/bundle/trellix-developer-portal-and-marketplace-release-notes
 - group: docs
   href: https://artifacts.apis.io/trellix/openapi/_original/trellix-edr-openapi.yml
   title: ''
@@ -415,8 +585,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/trellix-vocabulary.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Developer portal pages are SPA JavaScript apps with no accessible OpenAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://developer.manage.trellix.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024'
-description: Trellix is a cybersecurity company that delivers comprehensive, open, and native extended detection and response (XDR) platform. The company provides threat detection, investigation, and response capabilities across endpoints, networks, data, and cloud environments.
+description: Trellix is a leading cybersecurity company offering a comprehensive, open, and native extended detection and response (XDR) platform. It delivers advanced threat detection, investigation, and response capabilities across endpoints, networks, data, and cloud environments, enabling organizations to protect their digital assets, detect sophisticated attacks, and automate remediation at scale.
 examples:
 - key_count: 2
   name: Trellix List Threats Example
@@ -433,7 +611,13 @@ image: https://www.trellix.com/favicon.ico
 json_schemas:
 - name: ActionHistoryEntry
   property_count: 7
+  slug: trellix-action-history-entry
+- name: ActionHistoryEntry
+  property_count: 7
   slug: trellix-actionhistoryentry
+- name: AffectedHost
+  property_count: 8
+  slug: trellix-affected-host
 - name: AffectedHost
   property_count: 8
   slug: trellix-affectedhost
@@ -454,28 +638,46 @@ json_schemas:
   slug: trellix-group
 - name: PaginationMeta
   property_count: 3
+  slug: trellix-pagination-meta
+- name: PaginationMeta
+  property_count: 3
   slug: trellix-paginationmeta
 - name: Query
   property_count: 5
   slug: trellix-query
+- name: ReactionCreate
+  property_count: 3
+  slug: trellix-reaction-create
 - name: Reaction
   property_count: 5
   slug: trellix-reaction
 - name: ReactionCreate
   property_count: 3
   slug: trellix-reactioncreate
+- name: ResponseActionCreate
+  property_count: 3
+  slug: trellix-response-action-create
+- name: ResponseAction
+  property_count: 5
+  slug: trellix-response-action
 - name: ResponseAction
   property_count: 5
   slug: trellix-responseaction
 - name: ResponseActionCreate
   property_count: 3
   slug: trellix-responseactioncreate
+- name: SearchCreate
+  property_count: 2
+  slug: trellix-search-create
 - name: Search
   property_count: 7
   slug: trellix-search
 - name: SearchCreate
   property_count: 2
   slug: trellix-searchcreate
+- name: TagCreate
+  property_count: 3
+  slug: trellix-tag-create
 - name: Tag
   property_count: 4
   slug: trellix-tag
@@ -502,18 +704,18 @@ modified: '2026-05-19'
 name: Trellix
 nav: Providers
 network: true
-overview: 'Trellix publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including ePO API, Action History API, Affected Hosts API, and 24 more. Tagged areas include Cloud Security, Cybersecurity, Endpoint Security, Threat Detection, and Threat Intelligence.
+overview: 'Trellix publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Action History API, Affected Hosts API, Alerts API, and 24 more. Tagged areas include Cloud Security, Cybersecurity, Endpoint Security, Threat Detection, and Threat Intelligence.
 
 
-  The Trellix catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Trellix catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Trellix''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, signup flow, engineering blog, and 32 more developer resources.'
+  Trellix''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, support, signup flow, and 46 more developer resources.'
 plans:
 - name: Trellix Plans Pricing
   plan_count: 1
   slug: trellix-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Trellix Rate Limits
@@ -531,6 +733,18 @@ rules:
     warn: 3
   slug: trellix-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Trellix API Rules
+  rule_count: 68
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 2
+    warn: 4
+  slug: trellix-rules
+- authorship: generated
   effective_rule_count: 58
   extends:
   - spectral:oas
@@ -544,38 +758,58 @@ rules:
   slug: trellix-spectral-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.19
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 54.8
+    artifact_dirs: 37
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.3
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
-    contract_governance: 17.4
-    contract_quality: 56.9
-    developer_ergonomics: 28.6
-    discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 41.8
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 70.6
+    developer_ergonomics: 29.7
+    discoverability: 83.9
+    operational_transparency: 47.6
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 13
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -590,6 +824,17 @@ security:
   name: Trellix Domain Security
   slug: trellix-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: trellix-manage-tags
+  slug: trellix-manage-tags
+  url: https://artifacts.apis.io/trellix/skills/trellix-manage-tags.md
+- name: trellix-queries-run
+  slug: trellix-queries-run
+  url: https://artifacts.apis.io/trellix/skills/trellix-queries-run.md
+- name: trellix-search-create-get-list
+  slug: trellix-search-create-get-list
+  url: https://artifacts.apis.io/trellix/skills/trellix-search-create-get-list.md
 slug: trellix
 tags:
 - Cloud Security

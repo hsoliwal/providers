@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Programmatic access to Grammarly usage and communication-performance analytics for integration into business-intelligence systems.
@@ -201,6 +213,16 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/grammarly-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/grammarly/privacy/grammarly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/grammarly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/grammarly/compliance/grammarly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/grammarly-compliance.yml
 created: '2026-07-17'
 description: Grammarly is an AI writing-assistance company whose enterprise developer platform exposes a set of REST APIs that bring Grammarly's writing intelligence into an organization's own applications, business-intelligence systems, and IT tooling. The Grammarly APIs cover writing-quality scoring, AI generated-content detection, plagiarism detection, communication analytics, and license management, all secured with OAuth 2.0 client credentials and scoped permissions against the base URL https://api.grammarly.com/ecosystem/api/. Certified Readability Score and Tone Analysis APIs are announced as coming soon. Grammarly was surfaced as a portfolio company of IVP.
 finops:
@@ -220,7 +242,7 @@ network: true
 overview: 'Grammarly is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Writing Assistance, Productivity, and Natural Language Processing.
 
 
-  Grammarly''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Grammarly''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Grammarly Plans Pricing
   plan_count: 3
@@ -236,9 +258,20 @@ scopes:
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 49.1
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.48
+      facet: regulatory
+      mean: 15.1
+      score: 38.3
+      weight: 0.15
+    base: 43.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.9
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -246,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 49.1
+    operational_transparency: 35.7
+  previous_composite: 46.9
   provenance:
     conformance: first-party
   regulatory:
@@ -264,9 +297,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -281,7 +314,7 @@ security:
 - kind: domain-security
   name: Grammarly Domain Security
   slug: grammarly-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Grammarly Vulnerability Disclosure
   slug: grammarly-vulnerability-disclosure

@@ -23,30 +23,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Spot By Netapp Agentic Access
+  name: Spot by NetApp Agentic Access
   operation_count: 36
   slug: spot-by-netapp-agentic-access
   summary_line: 36 operations · 18 acting
@@ -185,7 +197,7 @@ common:
   url: finops/spot-by-netapp-finops.yml
 - group: other
   href: https://artifacts.apis.io/spot-by-netapp/capabilities/spot-by-netapp-capability-edges.yml
-  title: ''
+  title: Spot by NetApp Business Capability Map
   type: CapabilityMap
   url: capabilities/spot-by-netapp-capability-edges.yml
 - group: build
@@ -283,7 +295,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Spot By Netapp Finops
+  name: Spot by NetApp Finops
   primary_unit: request
   service_category: API
   slug: spot-by-netapp-finops
@@ -297,7 +309,7 @@ json_schemas:
   property_count: 10
   slug: spot-ocean-cluster
 json_structures:
-- name: Spot By Netapp Structure
+- name: Spot by NetApp Structure
   property_count: 0
   slug: spot-by-netapp-structure
 jsonld:
@@ -310,7 +322,7 @@ modified: '2026-05-19'
 name: Spot by NetApp
 nav: Providers
 network: true
-overview: 'Spot by NetApp publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Service API, Create an API Token API, Elastigroup AWS API, and 7 more. Tagged areas include Cloud Optimization, FinOps, Kubernetes, Amazon Web Services, and Microsoft Azure.
+overview: 'Spot by NetApp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Audit Service API, Create an API Token API, Elastigroup AWS API, and 7 more. Tagged areas include Cloud Optimization, FinOps, Kubernetes, Amazon Web Services, and Microsoft Azure.
 
 
   The Spot by NetApp catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -318,13 +330,13 @@ overview: 'Spot by NetApp publishes 10 API contracts indexed on the [APIs.io](ht
 
   Spot by NetApp''s developer surface includes authentication, developer portal, documentation, GitHub presence, CLI, developer console, engineering blog, and 17 more developer resources.'
 plans:
-- name: Spot By Netapp Plans Pricing
+- name: Spot by NetApp Plans Pricing
   plan_count: 3
   slug: spot-by-netapp-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Spot By Netapp Rate Limits
+  name: Spot by NetApp Rate Limits
   slug: spot-by-netapp-rate-limits
 rules:
 - authorship: generated
@@ -352,9 +364,26 @@ rules:
   slug: spot-by-netapp-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.94
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
@@ -362,13 +391,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 56.6
-    developer_ergonomics: 77.4
+    contract_quality: 61.6
+    developer_ergonomics: 77.9
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 40.7
+    operational_transparency: 11.9
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     contracts:
@@ -381,9 +410,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -391,11 +420,11 @@ score:
 screenshot: https://apis.io/screenshots/spot-by-netapp/spot-by-netapp-2026-06-20T194351.png
 security:
 - kind: authentication
-  name: Spot By Netapp Authentication
+  name: Spot by NetApp Authentication
   slug: spot-by-netapp-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Spot By Netapp Domain Security
+  name: Spot by NetApp Domain Security
   slug: spot-by-netapp-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: spot-by-netapp

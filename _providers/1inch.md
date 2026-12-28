@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.3
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-12-26'
 api_count: 15
 apis:
 - description: Returns optimal swap routes and ready-to-sign transaction calldata across aggregated DEX liquidity. Supports Classic Swap, intent-based Fusion, and cross-chain Fusion+ flows.
@@ -104,7 +116,7 @@ common:
   url: finops/1inch-finops.yml
 - group: other
   href: https://artifacts.apis.io/1inch/a2a/1inch-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/1inch-a2a.yml
 - group: auth
@@ -149,12 +161,21 @@ common:
   title: ''
   type: Support
   url: https://business.1inch.com/contact
+- group: other
+  href: https://artifacts.apis.io/1inch/compliance/1inch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/1inch-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/1inch/1inch-ai
 created: '2026-05-23'
 description: 1inch is a leading DeFi aggregator providing best-execution swaps across decentralized exchanges, an intent-based Fusion order flow, cross-chain Fusion+ swaps, limit orders, and rich market data. The 1inch Developer Portal (business.1inch.com/portal) exposes 13+ REST APIs covering Swap, Orderbook, Spot Price, Token, Token Details, Charts, Balance, Portfolio, Transaction Gateway, History, Traces, Gas Price, Web3 RPC, NFT, and Domains across 14+ EVM and non-EVM chains, distributed under a single API key.
 finops:
 - has_sources: false
   method: generated
-  name: 1Inch Finops
+  name: 1inch Finops
   primary_unit: ''
   service_category: API
   slug: 1inch-finops
@@ -172,21 +193,32 @@ network: true
 overview: '1inch is listed with 15 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include DeFi, DEX Aggregator, Swap, Limit Orders, and Fusion.
 
 
-  1inch''s developer surface includes developer portal, documentation, GitHub presence, engineering blog, support, and 9 more developer resources.'
+  1inch''s developer surface includes developer portal, documentation, GitHub presence, engineering blog, support, and 11 more developer resources.'
 plans:
-- name: 1Inch Plans Pricing
+- name: 1inch Plans Pricing
   plan_count: 1
   slug: 1inch-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 2
-  name: 1Inch Rate Limits
+  name: 1inch Rate Limits
   slug: 1inch-rate-limits
 score:
   band: emerging
-  composite: 21.0
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 20.6
+      score: 12.8
+      weight: 0.15
+    base: 24.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.01
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -194,21 +226,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 29.8
-    developer_ergonomics: 11.9
+    contract_quality: 34.1
+    developer_ergonomics: 17.9
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 21.0
+    operational_transparency: 9.5
+  previous_composite: 23.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -217,11 +250,11 @@ score:
 screenshot: https://apis.io/screenshots/1inch/1inch-2026-06-20T162457.png
 security:
 - kind: domain-security
-  name: 1Inch Domain Security
+  name: 1inch Domain Security
   slug: 1inch-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: 1Inch Trust Center
+  name: 1inch Trust Center
   slug: 1inch-trust-center
   summary_line: SOC 2, ISO 27001
 slug: 1inch

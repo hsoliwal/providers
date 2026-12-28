@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 12
 apis:
 - description: 'The American Express Token Service (AETS) API allows developers to securely tokenize cardholder data, providing a layer of security for online transactions. By generating unique tokens that represent '
@@ -79,6 +91,34 @@ apis:
   slug: american-express-network-loyalty-platform
 artifact_total: 36
 common:
+- group: operate
+  href: https://artifacts.apis.io/american-express/changelog/american-express-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/american-express-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/american-express/hosts/american-express-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/american-express-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/american-express/integrations/american-express-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/american-express-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/american-express/vendors/american-express-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/american-express-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.americanexpress.com/en-us/security/?inav=en_us_menu_rewards_benefits_benefits_and_offers_security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.americanexpress.com/en-us/newsroom/?inav=en_us_footer_About_Newsroom
 - group: commercial
   href: https://artifacts.apis.io/american-express/plans/american-express-plans-pricing.yml
   title: ''
@@ -99,27 +139,27 @@ common:
   type: Website
   url: https://www.americanexpress.com/
 - group: start
-  title: ''
+  title: American Express Developers
   type: DeveloperPortal
   url: https://developer.americanexpress.com/
 - group: start
-  title: ''
+  title: American Express Developers
   type: Portal
   url: https://developer.americanexpress.com/
 - group: docs
-  title: ''
+  title: American Express Developer Documentation
   type: Documentation
   url: https://developer.americanexpress.com/documentation
 - group: other
-  title: ''
+  title: American Express Developers
   type: Products
   url: https://developer.americanexpress.com/products
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://americanexpress.io/
 - group: build
-  title: ''
+  title: GitHub
   type: GitHubOrganization
   url: https://github.com/americanexpress
 - group: company
@@ -127,51 +167,51 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/american-express
 - group: operate
-  title: ''
+  title: American Express Developers
   type: Support
   url: https://developer.americanexpress.com/support
 - group: start
-  title: ''
+  title: American Express Developers
   type: Signup
   url: https://developer.americanexpress.com/signup
 - group: start
-  title: ''
+  title: Log In to My Account | American Express US
   type: Login
   url: https://www.americanexpress.com/en-us/account/light/login?target=https://developer.americanexpress.com/login?redirect%3Dfalse
 - group: start
-  title: ''
+  title: American Express Developers
   type: GettingStarted
   url: https://developer.americanexpress.com/documentation/getting-started
 - group: other
-  title: ''
+  title: American Express Developers
   type: WhatsNew
   url: https://developer.americanexpress.com/documentation/whats-new
 - group: auth
-  title: ''
+  title: API Security - Certificates
   type: Authentication
   url: https://developer.americanexpress.com/documentation/api-security/certificates
 - group: auth
-  title: ''
+  title: API Security - HMAC
   type: Authentication
   url: https://developer.americanexpress.com/documentation/api-security/hmac
 - group: auth
-  title: ''
+  title: API Security - OAuth 2
   type: Authentication
   url: https://developer.americanexpress.com/documentation/api-security/oauth-2
 - group: operate
-  title: ''
+  title: American Express Developers
   type: FAQ
   url: https://developer.americanexpress.com/faq
 - group: commercial
-  title: ''
+  title: Terms of Service - American Express US
   type: TermsOfService
   url: https://www.americanexpress.com/us/legal-disclosures/website-rules-and-regulations.html?inav=footer_Terms_of_Use
 - group: commercial
-  title: ''
+  title: American Express Developers
   type: TermsOfService
   url: https://developer.americanexpress.com/terms
 - group: commercial
-  title: ''
+  title: Online Privacy Statement - American Express US
   type: PrivacyPolicy
   url: https://www.americanexpress.com/us/legal-disclosures/online-privacy-statement.html
 - group: auth
@@ -181,37 +221,68 @@ common:
   url: security/american-express-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/american-express/authentication/american-express-authentication.yml
-  title: ''
+  title: Client libraries
   type: Authentication
   url: authentication/american-express-authentication.yml
-- group: build
-  href: https://artifacts.apis.io/american-express/packages/american-express-packages.yml
-  title: ''
-  type: Packages
-  url: packages/american-express-packages.yml
 - group: design
   href: https://artifacts.apis.io/american-express/conformance/american-express-conformance.yml
-  title: ''
+  title: Standards conformance
   type: Conformance
   url: conformance/american-express-conformance.yml
 - group: design
   href: https://artifacts.apis.io/american-express/lifecycle/american-express-lifecycle.yml
-  title: ''
+  title: Versioning & lifecycle
   type: Lifecycle
   url: lifecycle/american-express-lifecycle.yml
 - group: operate
-  title: ''
+  title: llms.txt
   type: ChangeLog
   url: https://developer.americanexpress.com/documentation/whats-new
-- group: agent
-  href: https://artifacts.apis.io/american-express/llms/american-express-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/american-express-llms.txt
 - group: build
   title: JavaScript SDK
   type: SDKs
   url: https://github.com/americanexpress/targeted-offers-client
+- group: commercial
+  href: https://artifacts.apis.io/american-express/terms/american-express-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/american-express-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/american-express/privacy/american-express-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/american-express-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/american-express/eligibility/american-express-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/american-express-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/american-express/ai-preferences/american-express-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/american-express-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/american-express/data-license/american-express-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/american-express-data-license.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.americanexpress.com/en-us/newsroom/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.americanexpress.com/en-ca/
+coverage:
+  checked: '2026-12-06'
+  detail: OpenAPI endpoint returned HTML page instead of a machine‑readable spec, indicating the docs are rendered via JavaScript.
+  evidence:
+  - status: 200
+    url: https://developer.americanexpress.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-11-15'
 description: American Express is a globally integrated payments company and card network that offers charge and credit cards, merchant acquiring, corporate payments, travel, and Membership Rewards loyalty. Its developer platform at developer.americanexpress.com publishes a partner-oriented catalog of REST APIs spanning tokenization (AETS), fraud prevention (Enhanced Authorization), PSD2 open-banking account, transaction and confirmation-of-funds services, corporate @ Work expense management, Pay with Points redemption, Pay with Bank transfer payment initiation, Payment Account Reference, card-linked Smart Offers, Account Connect card-on-file, and the R42 Network Loyalty Platform. Access is onboarding-gated for registered issuers, merchants, acquirers, and partners rather than open self-service.
 features:
@@ -259,7 +330,7 @@ network: true
 overview: 'American Express is listed with 12 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Credit Cards, Financial Services, Payments, Card Network, and Tokenization.
 
 
-  American Express'' developer surface includes developer portal, documentation, engineering blog, support, signup flow, getting-started guide, authentication, and 24 more developer resources.'
+  American Express'' developer surface includes changelog, developer portal, documentation, engineering blog, support, signup flow, getting-started guide, and 35 more developer resources.'
 plans:
 - name: American Express Plans Pricing
   plan_count: 1
@@ -280,16 +351,27 @@ press:
 - date: ''
   title: How Amex exploits new AI tools
   url: https://www.paymentsdive.com/news/how-amex-exploits-new-ai-tools/816000/
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: American Express Rate Limits
   slug: american-express-rate-limits
 score:
   band: emerging
-  composite: 18.9
+  composite: 22.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.39
+      facet: regulatory
+      mean: 20.4
+      score: 23.0
+      weight: 0.15
+    base: 22.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.64
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -297,22 +379,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 69.6
-    operational_transparency: 7.9
+    developer_ergonomics: 14.0
+    discoverability: 71.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
+    - canada
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.9
+  previous_composite: 22.6
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -322,9 +406,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -352,6 +436,11 @@ tags:
 - Rewards
 - United States
 - Fortune 100
+- Banking
+- Canada
+- Schedule II Bank
+- Foreign Bank Subsidiary
+- Consumer-Driven Banking
 use_cases:
 - description: Tokenizing American Express card data for secure online checkout, reducing PCI scope and preventing card data breaches at merchants.
   name: E-Commerce Payment Security

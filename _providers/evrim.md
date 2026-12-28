@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.evrim.ai
@@ -305,7 +317,7 @@ modified: '2026-08-14'
 name: Evrim
 nav: Providers
 network: true
-overview: 'Evrim publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Answers API, Blank API, Bulk API, and 15 more. Tagged areas include Company, Intelligence, Signals, Data Enrichment, and Profiles.
+overview: 'Evrim publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Answers API, Blank API, Bulk API, and 15 more. Tagged areas include Company, Intelligence, Signals, Data Enrichment, and Profiles.
 
 
   The Evrim catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -316,7 +328,7 @@ plans:
 - name: Evrim Plans Pricing
   plan_count: 0
   slug: evrim-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Evrim Rate Limits
@@ -336,9 +348,26 @@ rules:
   slug: evrim-rules
 score:
   band: thin
-  composite: 29.5
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.3
+      facet: regulatory
+      mean: 13.3
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.56
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -346,13 +375,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 31.8
-    contract_quality: 41.9
-    developer_ergonomics: 25.6
+    contract_quality: 46.2
+    developer_ergonomics: 25.0
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 29.5
+    operational_transparency: 19.0
+  previous_composite: 30.6
   provenance:
     conformance: first-party
     contracts:
@@ -367,9 +396,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -388,10 +417,13 @@ skill_count: 3
 skills:
 - name: Build an intelligence profile from a template
   slug: evrim-build-profile-from-template
+  url: https://artifacts.apis.io/evrim/skills/evrim-build-profile-from-template.md
 - name: Extract values and relationships from source content
   slug: evrim-extract-entities-and-relationships
+  url: https://artifacts.apis.io/evrim/skills/evrim-extract-entities-and-relationships.md
 - name: Snapshot and monitor a profile
   slug: evrim-snapshot-and-monitor-profile
+  url: https://artifacts.apis.io/evrim/skills/evrim-snapshot-and-monitor-profile.md
 slug: evrim
 tags:
 - Company

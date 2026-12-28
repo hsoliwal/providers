@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 16
 common:
@@ -95,7 +107,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Aeropostale Finops
+  name: Aéropostale Finops
   primary_unit: ''
   service_category: Retail / Fashion
   slug: aeropostale-finops
@@ -120,17 +132,28 @@ overview: 'Aéropostale is profiled on the [APIs.io](https://apis.io/) network. 
 
   Aéropostale''s developer surface includes authentication and 6 more developer resources.'
 plans:
-- name: Aeropostale Plans Pricing
+- name: Aéropostale Plans Pricing
   plan_count: 1
   slug: aeropostale-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Aeropostale Rate Limits
+  name: Aéropostale Rate Limits
   slug: aeropostale-rate-limits
 score:
-  band: emerging
-  composite: 11.2
+  band: minimal
+  composite: 10.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 11.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.73
   coverage:
     artifact_dirs: 7
     catalog_earned: 26.0
@@ -140,21 +163,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 19.7
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 39.3
-    operational_transparency: 5.3
-  previous_composite: 11.2
+    operational_transparency: 4.8
+  previous_composite: 10.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -163,7 +187,7 @@ score:
 screenshot: https://apis.io/screenshots/aeropostale/aeropostale-2026-06-20T165520.png
 security:
 - kind: domain-security
-  name: Aeropostale Domain Security
+  name: Aéropostale Domain Security
   slug: aeropostale-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: aeropostale

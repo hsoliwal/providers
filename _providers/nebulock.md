@@ -14,37 +14,49 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 33
+- acting_count: 32
   human_in_the_loop: 1
   name: Nebulock Agentic Access
   operation_count: 55
   slug: nebulock-agentic-access
-  summary_line: 55 operations · 33 acting · 1 human-in-the-loop
+  summary_line: 55 operations · 32 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.nebulock.io
@@ -91,7 +103,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/nebulock/capabilities/nebulock-capability-edges.yml
-  title: ''
+  title: Nebulock Business Capability Map
   type: CapabilityMap
   url: capabilities/nebulock-capability-edges.yml
 - group: docs
@@ -193,18 +205,23 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/nebulock/arazzo/nebulock-run-hunt-and-report.yml
-  title: ''
+  title: Run a Nebulock hunt and generate a report
   type: Arazzo
   url: arazzo/nebulock-run-hunt-and-report.yml
 - group: design
   href: https://artifacts.apis.io/nebulock/arazzo/nebulock-validate-and-deploy-rule.yml
-  title: ''
+  title: Validate and deploy a Nebulock detection rule
   type: Arazzo
   url: arazzo/nebulock-validate-and-deploy-rule.yml
 - group: company
   title: ''
   type: Website
   url: https://nebulock.io/
+- group: other
+  href: https://artifacts.apis.io/nebulock/compliance/nebulock-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nebulock-compliance.yml
 created: '2026-07-17'
 description: Nebulock is an agentic, contextual security-analytics platform built for hunt-first security operations. A swarm of AI agents continuously hunts across cloud, SaaS, network, endpoint, and identity telemetry, maintaining a behavioral Context Graph to surface endpoint- and identity-based threats, close detection coverage gaps, and catch human and agentic insider threats before they escalate into incidents. The platform runs hypothesis-driven investigations, writes and deploys detection rules (Sigma and scheduled SQL), retrohunts historical data, simulates attacks, and maps coverage against MITRE ATT&CK. Nebulock exposes a customer-facing public API for Findings, Entities (actors/users/hosts correlation), Hunts, hunt suggestions and reports, and detection Rules, authenticated with per-organization API keys. The company raised a $25M Series A and is backed by Bain Capital Ventures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nebulock.png
@@ -213,13 +230,13 @@ modified: '2026-07-20'
 name: Nebulock
 nav: Providers
 network: true
-overview: 'Nebulock publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Entities API, Findings API, Hunts API, and 1 more. Tagged areas include Company, Security, Threat Hunting, Threat Detection, and Security Operations.
+overview: 'Nebulock publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Entities API, Findings API, Hunts API, and 1 more. Tagged areas include Company, Security, Threat Hunting, Threat Detection, and Security Operations.
 
 
   The Nebulock catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nebulock''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 19 more developer resources.'
+  Nebulock''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 20 more developer resources.'
 random_paper: 11
 rules:
 - authorship: generated
@@ -236,23 +253,40 @@ rules:
   slug: nebulock-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 15.1
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.0
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 49.0
-    developer_ergonomics: 37.5
+    contract_quality: 55.4
+    developer_ergonomics: 36.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 30.5
+    operational_transparency: 4.8
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -268,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -289,10 +323,13 @@ skill_count: 3
 skills:
 - name: Author and deploy Nebulock detection rules
   slug: nebulock-manage-detection-rules
+  url: https://artifacts.apis.io/nebulock/skills/nebulock-manage-detection-rules.md
 - name: Run a threat hunt and generate a report
   slug: nebulock-run-a-hunt
+  url: https://artifacts.apis.io/nebulock/skills/nebulock-run-a-hunt.md
 - name: Triage Nebulock security findings
   slug: nebulock-triage-findings
+  url: https://artifacts.apis.io/nebulock/skills/nebulock-triage-findings.md
 slug: nebulock
 tags:
 - Company

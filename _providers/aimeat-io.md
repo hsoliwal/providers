@@ -18,37 +18,49 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 70.8
-  scored_at: '2026-11-06'
+  score: 78.4
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 977
-  human_in_the_loop: 63
-  name: Aimeat Io Agentic Access
-  operation_count: 1847
+- acting_count: 1021
+  human_in_the_loop: 59
+  name: AIMEAT Agentic Access
+  operation_count: 1934
   slug: aimeat-io-agentic-access
-  summary_line: 1847 operations · 977 acting · 63 human-in-the-loop
+  summary_line: 1934 operations · 1021 acting · 59 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://aimeat-finland-001-genesis.overscalesolutions.com
@@ -551,8 +563,13 @@ apis:
   description: OpenRouter AI integration for automated generator steps. Owner-only endpoints.
   name: AIMEAT Open Router API
   slug: aimeat-io-open-router-api
-artifact_total: 117
+artifact_total: 178
 common:
+- group: other
+  href: https://artifacts.apis.io/aimeat-io/capabilities/aimeat-io-capability-edges.yml
+  title: AIMEAT Business Capability Map
+  type: CapabilityMap
+  url: capabilities/aimeat-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aimeat-io/agentic-access/aimeat-io-agentic-access.yml
   title: ''
@@ -698,22 +715,234 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/miikkij/aimeat-protocol
+- group: commercial
+  href: https://artifacts.apis.io/aimeat-io/terms/aimeat-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aimeat-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aimeat-io/privacy/aimeat-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aimeat-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aimeat-io/eligibility/aimeat-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aimeat-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aimeat-io/ai-preferences/aimeat-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aimeat-io-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://aimeat.io/.well-known/agent-skills/index.json
 created: '2026-11-01'
 description: AIMEAT is a free demo site that showcases an AI memory exchange and action transfer platform. It allows users to connect their own AI models, run agents, and accelerate AI-driven work. The site provides open access without registration, emphasizing user control over data and models, and presents itself as the "Linux of AI" with a focus on privacy and extensibility.
+finops:
+- has_sources: true
+  method: derived
+  name: AIMEAT Finops
+  primary_unit: seat
+  service_category: ''
+  slug: aimeat-io-finops
+  template: false
 image: https://aimeat.io/og-image-logo.png
 json_schemas:
+- name: ActionDetail
+  property_count: 13
+  slug: aimeat-io-action-detail
+- name: ActionPublish
+  property_count: 12
+  slug: aimeat-io-action-publish
+- name: AddressBookPerson
+  property_count: 10
+  slug: aimeat-io-address-book-person
+- name: AgentCrewPublished
+  property_count: 4
+  slug: aimeat-io-agent-crew-published
+- name: AgentCrewState
+  property_count: 10
+  slug: aimeat-io-agent-crew-state
+- name: AgentDefaults
+  property_count: 2
+  slug: aimeat-io-agent-defaults
+- name: AgentDirectives
+  property_count: 7
+  slug: aimeat-io-agent-directives
+- name: AgentOnboardingRecord
+  property_count: 9
+  slug: aimeat-io-agent-onboarding-record
+- name: AgentPurchaseLimitView
+  property_count: 3
+  slug: aimeat-io-agent-purchase-limit-view
+- name: AgentRefusal
+  property_count: 7
+  slug: aimeat-io-agent-refusal
+- name: AgentScopeRequest
+  property_count: 3
+  slug: aimeat-io-agent-scope-request
+- name: AgentTask
+  property_count: 16
+  slug: aimeat-io-agent-task
+- name: AiCallRole
+  property_count: 0
+  slug: aimeat-io-ai-call-role
+- name: AiImageInput
+  property_count: 2
+  slug: aimeat-io-ai-image-input
 - name: AiProvenanceDeclaration
   property_count: 10
   slug: aimeat-io-ai-provenance-declaration
+- name: AimeatEnvelope
+  property_count: 10
+  slug: aimeat-io-aimeat-envelope
 - name: AppSummary
   property_count: 27
   slug: aimeat-io-app-summary
+- name: AppealRecord
+  property_count: 8
+  slug: aimeat-io-appeal-record
+- name: AppsBackupInspection
+  property_count: 7
+  slug: aimeat-io-apps-backup-inspection
+- name: AppsBackupRestoreSummary
+  property_count: 9
+  slug: aimeat-io-apps-backup-restore-summary
+- name: Catalogue
+  property_count: 5
+  slug: aimeat-io-catalogue
+- name: ClassificationWarnings
+  property_count: 0
+  slug: aimeat-io-classification-warnings
+- name: ConnectionReply
+  property_count: 8
+  slug: aimeat-io-connection-reply
+- name: ConsentGrant
+  property_count: 6
+  slug: aimeat-io-consent-grant
+- name: ContactConsentRecord
+  property_count: 7
+  slug: aimeat-io-contact-consent-record
+- name: ContentFacts
+  property_count: 10
+  slug: aimeat-io-content-facts
+- name: CrewDefDoc
+  property_count: 0
+  slug: aimeat-io-crew-def-doc
+- name: CsmDefinition
+  property_count: 9
+  slug: aimeat-io-csm-definition
+- name: DirectMessageWire
+  property_count: 9
+  slug: aimeat-io-direct-message-wire
+- name: DirectorySearchResult
+  property_count: 3
+  slug: aimeat-io-directory-search-result
+- name: DirectoryStats
+  property_count: 4
+  slug: aimeat-io-directory-stats
+- name: DisputeAuditEntry
+  property_count: 7
+  slug: aimeat-io-dispute-audit-entry
+- name: DisputeOpen
+  property_count: 1
+  slug: aimeat-io-dispute-open
+- name: DisputeThread
+  property_count: 6
+  slug: aimeat-io-dispute-thread
+- name: EcoAutomationRecipe
+  property_count: 10
+  slug: aimeat-io-eco-automation-recipe
+- name: EcoDataAreaGrant
+  property_count: 3
+  slug: aimeat-io-eco-data-area-grant
+- name: ExtensionRecord
+  property_count: 17
+  slug: aimeat-io-extension-record
+- name: FederationHeartbeat
+  property_count: 5
+  slug: aimeat-io-federation-heartbeat
+- name: FlagRecord
+  property_count: 10
+  slug: aimeat-io-flag-record
+- name: FlagRequest
+  property_count: 4
+  slug: aimeat-io-flag-request
+- name: FlagSummary
+  property_count: 5
+  slug: aimeat-io-flag-summary
+- name: GAII
+  property_count: 0
+  slug: aimeat-io-gaii
+- name: GenesisPeerRecord
+  property_count: 11
+  slug: aimeat-io-genesis-peer-record
+- name: MagicLinkRequest
+  property_count: 3
+  slug: aimeat-io-magic-link-request
 - name: MemoryWrite
   property_count: 11
   slug: aimeat-io-memory-write
+- name: MorselPriceDeprecation
+  property_count: 0
+  slug: aimeat-io-morsel-price-deprecation
+- name: OnboardingStepHowTo
+  property_count: 9
+  slug: aimeat-io-onboarding-step-how-to
+- name: OnboardingSummary
+  property_count: 9
+  slug: aimeat-io-onboarding-summary
+- name: OperatorRuling
+  property_count: 3
+  slug: aimeat-io-operator-ruling
+- name: PacingReceipt
+  property_count: 5
+  slug: aimeat-io-pacing-receipt
+- name: PeerInfo
+  property_count: 17
+  slug: aimeat-io-peer-info
+- name: PeeringRequest
+  property_count: 2
+  slug: aimeat-io-peering-request
+- name: PublicConnection
+  property_count: 5
+  slug: aimeat-io-public-connection
+- name: PublicProviderClient
+  property_count: 5
+  slug: aimeat-io-public-provider-client
+- name: PublishHistoryItem
+  property_count: 11
+  slug: aimeat-io-publish-history-item
+- name: PublishMetricSample
+  property_count: 8
+  slug: aimeat-io-publish-metric-sample
+- name: RunningBuild
+  property_count: 5
+  slug: aimeat-io-running-build
 - name: ScheduleCreate
   property_count: 22
   slug: aimeat-io-schedule-create
+- name: SpeechAudio
+  property_count: 4
+  slug: aimeat-io-speech-audio
+- name: TollMorsels
+  property_count: 0
+  slug: aimeat-io-toll-morsels
+- name: Visibility
+  property_count: 0
+  slug: aimeat-io-visibility
+- name: Wallet
+  property_count: 10
+  slug: aimeat-io-wallet
+- name: WebRegistrationRequest
+  property_count: 6
+  slug: aimeat-io-web-registration-request
+- name: WorkDelivery
+  property_count: 2
+  slug: aimeat-io-work-delivery
 - name: WorkflowDefInput
   property_count: 14
   slug: aimeat-io-workflow-def-input
@@ -734,18 +963,18 @@ modified: '2026-11-01'
 name: AIMEAT
 nav: Providers
 network: true
-overview: 'AIMEAT publishes 100 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, Actions API, Admin API, and 97 more. Tagged areas include Artificial Intelligence, Demo, Platform, Open Source, and Productivity.
+overview: 'AIMEAT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 100 APIs, including A2A API, Actions API, Admin API, and 97 more. Tagged areas include Artificial Intelligence, Demo, Platform, Open Source, and Productivity.
 
 
   The AIMEAT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIMEAT''s developer surface includes changelog, authentication, support, documentation, API reference, pricing, and 25 more developer resources.'
+  AIMEAT''s developer surface includes changelog, authentication, support, documentation, API reference, pricing, and 31 more developer resources.'
 plans:
-- name: Aimeat Io Plans Pricing
+- name: AIMEAT Plans Pricing
   plan_count: 1
   slug: aimeat-io-plans-pricing
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -760,24 +989,41 @@ rules:
     warn: 3
   slug: aimeat-io-rules
 score:
-  band: developing
-  composite: 40.9
+  band: strong
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 53.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.99
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 70.8
+    artifact_dirs: 37
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 60.6
-    developer_ergonomics: 36.3
-    discoverability: 65.0
-    operational_transparency: 10.5
-  previous_composite: 49.1
+    contract_quality: 71.0
+    developer_ergonomics: 50.6
+    discoverability: 85.0
+    operational_transparency: 19.0
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -793,33 +1039,37 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 72.2
+screenshot: https://apis.io/screenshots/aimeat-io/aimeat-io-2026-12-08T092200.png
 security:
 - kind: authentication
-  name: Aimeat Io Authentication
+  name: AIMEAT Authentication
   slug: aimeat-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aimeat Io Domain Security
+  name: AIMEAT Domain Security
   slug: aimeat-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
 skills:
 - name: aimeat-io-commerce-declare-and-release-beneficiary
   slug: aimeat-io-commerce-declare-and-release-beneficiary
+  url: https://artifacts.apis.io/aimeat-io/skills/aimeat-io-commerce-declare-and-release-beneficiary.md
 - name: aimeat-io-create-and-send-invoice
   slug: aimeat-io-create-and-send-invoice
+  url: https://artifacts.apis.io/aimeat-io/skills/aimeat-io-create-and-send-invoice.md
 - name: aimeat-io-manage-agent-ai-keys
   slug: aimeat-io-manage-agent-ai-keys
+  url: https://artifacts.apis.io/aimeat-io/skills/aimeat-io-manage-agent-ai-keys.md
 - name: aimeat-io-manage-notifications
   slug: aimeat-io-manage-notifications
+  url: https://artifacts.apis.io/aimeat-io/skills/aimeat-io-manage-notifications.md
 slug: aimeat-io
 tags:
 - Artificial Intelligence

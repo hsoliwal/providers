@@ -1,15 +1,14 @@
 ---
 access_model:
-  confidence: high
+  confidence: medium
   gated: none
   gated_source:
   - onboarding
-  label: Paid · Open access
+  label: Open access
   onboarding: open
-  pricing: paid
+  pricing: unknown
   public: false
   source:
-  - finops
   - authentication
   - rate-limits
   - security
@@ -19,30 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -163,6 +174,10 @@ common:
   title: ''
   type: History
   url: https://www.selenium.dev/history/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.selenium.dev/ecosystem/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -286,14 +301,19 @@ common:
   title: ''
   type: License
   url: https://www.selenium.dev/documentation/about/copyright/
+- group: commercial
+  href: https://artifacts.apis.io/selenium/data-license/selenium-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/selenium-data-license.yml
 created: '2024-01-01'
 description: 'Selenium is the open-source browser automation project behind the W3C WebDriver and WebDriver BiDi standards. It drives real browsers through a vendor-neutral, standardised HTTP wire protocol that the browser vendors implement themselves, with official language bindings for Java, Python, C#, Ruby and JavaScript, all released in lockstep. The suite covers WebDriver (the browser-control protocol), Selenium Grid (distributed, parallel execution across machines and platforms), Selenium Manager (a Rust CLI that resolves and downloads matching browser drivers automatically) and Selenium IDE (record and playback). Selenium is self-hosted software rather than a service: there is no vendor-operated API host, no account and no pricing — the remote end runs on infrastructure the consumer owns, at a documented default of http://localhost:4444, under Apache-2.0 and the stewardship of the Software Freedom Conservancy.'
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Selenium Finops
-  primary_unit: request
-  service_category: API
+  primary_unit: ''
+  service_category: ''
   slug: selenium-finops
   template: true
 image: https://www.selenium.dev/images/selenium-logo.svg
@@ -302,18 +322,18 @@ modified: '2026-08-26'
 name: Selenium
 nav: Providers
 network: true
-overview: 'Selenium publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cookies API, Elements API, Navigation API, and 5 more. Tagged areas include Automation, Browser, End-to-End Testing, Quality Assurance, and Testing.
+overview: 'Selenium publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Cookies API, Elements API, Navigation API, and 5 more. Tagged areas include Automation, Browser, End-to-End Testing, Quality Assurance, and Testing.
 
 
   The Selenium catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Selenium''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, CLI, authentication, and 30 more developer resources.'
+  Selenium''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, CLI, authentication, and 32 more developer resources.'
 plans:
 - name: Selenium Plans Pricing
   plan_count: 0
   slug: selenium-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Selenium Rate Limits
@@ -332,10 +352,27 @@ rules:
     warn: 1
   slug: selenium-rules
 score:
-  band: developing
-  composite: 39.7
+  band: thin
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.13
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -343,13 +380,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 2.1
     contract_governance: 31.8
-    contract_quality: 44.7
-    developer_ergonomics: 73.2
-    discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 39.7
+    contract_quality: 46.3
+    developer_ergonomics: 73.8
+    discoverability: 64.3
+    operational_transparency: 26.2
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -365,9 +402,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -386,10 +423,13 @@ skill_count: 3
 skills:
 - name: selenium-check-grid-capacity
   slug: selenium-check-grid-capacity
+  url: https://artifacts.apis.io/selenium/skills/selenium-check-grid-capacity.md
 - name: selenium-drive-a-browser-session
   slug: selenium-drive-a-browser-session
+  url: https://artifacts.apis.io/selenium/skills/selenium-drive-a-browser-session.md
 - name: selenium-read-page-state
   slug: selenium-read-page-state
+  url: https://artifacts.apis.io/selenium/skills/selenium-read-page-state.md
 slug: selenium
 tags:
 - Automation

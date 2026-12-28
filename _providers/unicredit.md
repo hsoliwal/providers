@@ -18,35 +18,44 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 19.4
+  scored_at: '2026-12-26'
+api_count: 1
 apis:
-- description: Public API catalog for UniCredit developers
-  name: UniCredit API
-  slug: unicredit-api
 - description: The Hydrogen API from UniCredit — 2 operation(s) for hydrogen.
   name: UniCredit Hydrogen API
   slug: unicredit-hydrogen-api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: agent
   href: https://artifacts.apis.io/unicredit/llms/unicredit-llms.txt
@@ -114,6 +123,11 @@ common:
   title: ''
   type: Website
   url: https://www.unicredit.eu
+- group: other
+  href: https://artifacts.apis.io/unicredit/privacy/unicredit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unicredit-privacy-policy.yml
 coverage:
   checked: '2026-10-15'
   detail: Developer portal provides only HTML pages without OpenAPI or other machine-readable contracts.
@@ -141,13 +155,13 @@ modified: '2026-10-14'
 name: UniCredit
 nav: Providers
 network: true
-overview: 'UniCredit is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Hydrogen API, and 1 more. Tagged areas include Company, Banking, Financial Services, Europe, and Corporate Banking.
+overview: 'UniCredit is listed with 1 API on the [APIs.io](https://apis.io/) network: Hydrogen API. Tagged areas include Company, Banking, Financial Services, Europe, and Corporate Banking.
 
 
   The UniCredit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  UniCredit''s developer surface includes authentication, getting-started guide, documentation, and 11 more developer resources.'
+  UniCredit''s developer surface includes authentication, getting-started guide, documentation, and 12 more developer resources.'
 random_paper: 7
 rules:
 - authorship: generated
@@ -164,20 +178,31 @@ rules:
   slug: unicredit-rules
 score:
   band: emerging
-  composite: 20.0
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.28
+      facet: regulatory
+      mean: 20.4
+      score: 18.5
+      weight: 0.15
+    base: 23.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.57
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 14.3
+    access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 18.9
-    developer_ergonomics: 22.6
+    contract_quality: 22.0
+    developer_ergonomics: 22.1
     discoverability: 60.7
     operational_transparency: 0.0
   jurisdiction:
@@ -185,7 +210,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 25.2
+  previous_composite: 23.6
   provenance:
     conformance: derived
     contracts:
@@ -199,10 +224,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -210,11 +235,11 @@ score:
 screenshot: https://apis.io/screenshots/unicredit/unicredit-2026-11-03T145424.png
 security:
 - kind: authentication
-  name: Unicredit Authentication
+  name: UniCredit Authentication
   slug: unicredit-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Unicredit Domain Security
+  name: UniCredit Domain Security
   slug: unicredit-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: unicredit

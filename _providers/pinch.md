@@ -21,33 +21,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
-api_count: 16
+  score: 23.6
+  scored_at: '2026-12-26'
+api_count: 15
 apis:
-- baseURL: https://api.getpinch.com.au
-  baseurl_source: spec
-  description: API for Pinch payments and medical spa services
-  name: Pinch API
-  slug: pinch-api
 - baseURL: https://api.getpinch.com.au
   baseurl_source: declared
   description: The Calculate Fees API from Pinch — 1 operation(s) for calculate fees.
@@ -123,7 +130,7 @@ apis:
   description: The Webhooks API from Pinch — 1 operation(s) for webhooks.
   name: Pinch Webhooks API
   slug: pinch-webhooks-api
-artifact_total: 26
+artifact_total: 35
 common:
 - group: design
   href: https://artifacts.apis.io/pinch/rules/pinch-rules.yml
@@ -239,6 +246,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.bookpinch.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/pinch/terms/pinch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pinch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pinch/privacy/pinch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pinch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pinch/eligibility/pinch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pinch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pinch/ai-preferences/pinch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pinch-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pinch/data-license/pinch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pinch-data-license.yml
 coverage:
   checked: '2026-10-12'
   detail: Docs site returns HTTP 429 rate limit errors, preventing access to machine‑readable spec.
@@ -251,12 +283,30 @@ created: '2026-10-12'
 description: Pinch provides an at‑home medical spa experience combined with a payments platform that enables businesses to accept online payments for aesthetic treatments. The company offers a suite of APIs for managing customers, processing credit‑card and direct‑debit transactions, handling subscriptions, and integrating with third‑party services. Documentation includes guides, reference API specs, and SDKs for multiple languages, supporting developers to build seamless checkout flows for health‑and‑beauty services.
 image: https://cdn.sanity.io/images/98lcnac0/production/0a4bcd959a4eab98b8cf8add62ab1244db0c6462-4000x2667.jpg
 json_schemas:
+- name: GetFeesCalculateResponse
+  property_count: 3
+  slug: pinch-get-fees-calculate-response
+- name: GetTestPlansPlnXxxxxxxxCalculatedPaymentsResponse
+  property_count: 1
+  slug: pinch-get-test-plans-pln-xxxxxxxx-calculated-payments-response
 - name: PostCalculateFeesResponse
   property_count: 4
   slug: pinch-post-calculate-fees-response
+- name: PostConnectTokenResponse
+  property_count: 3
+  slug: pinch-post-connect-token-response
 - name: PostMerchantsMerchantidRequest
   property_count: 6
   slug: pinch-post-merchants-merchantid-request
+- name: PostPayersPayeridSourcesRequest
+  property_count: 1
+  slug: pinch-post-payers-payerid-sources-request
+- name: PostPaymentsRealtimeRequest
+  property_count: 1
+  slug: pinch-post-payments-realtime-request
+- name: PostPaymentsRequest
+  property_count: 1
+  slug: pinch-post-payments-request
 - name: PostPlansRequest
   property_count: 3
   slug: pinch-post-plans-request
@@ -266,9 +316,21 @@ json_schemas:
 - name: PostRefundsResponse
   property_count: 2
   slug: pinch-post-refunds-response
+- name: PostSourcesRequest
+  property_count: 2
+  slug: pinch-post-sources-request
+- name: PostSourcesResponse
+  property_count: 6
+  slug: pinch-post-sources-response
 - name: PostSubscriptionsRequest
   property_count: 6
   slug: pinch-post-subscriptions-request
+- name: PostTestTestidResponse
+  property_count: 4
+  slug: pinch-post-test-testid-response
+- name: PostWebhooksRequest
+  property_count: 3
+  slug: pinch-post-webhooks-request
 jsonld:
 - class_count: 25
   name: Pinch Context
@@ -279,14 +341,14 @@ modified: '2026-10-12'
 name: Pinch
 nav: Providers
 network: true
-overview: 'Pinch is listed with 16 APIs on the [APIs.io](https://apis.io/) network, including Calculate Fees API, Connect API, and 14 more. Tagged areas include Company, Payments, Medical Spa, and Health Tech.
+overview: 'Pinch is listed with 15 APIs on the [APIs.io](https://apis.io/) network, including Calculate Fees API, Connect API, Fees API, and 12 more. Tagged areas include Company, Payments, Medical Spa, and Health Tech.
 
 
   The Pinch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Pinch''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 18 more developer resources.'
-random_paper: 2
+  Pinch''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -302,23 +364,40 @@ rules:
   slug: pinch-rules
 score:
   band: thin
-  composite: 30.2
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 19.5
+      score: 9.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 31.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.6
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 55.8
+    artifact_dirs: 26
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.3
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 22.0
-    contract_quality: 25.6
-    developer_ergonomics: 40.5
-    discoverability: 60.7
-    operational_transparency: 18.4
-  previous_composite: 37.5
+    contract_quality: 29.4
+    developer_ergonomics: 41.9
+    discoverability: 69.6
+    operational_transparency: 19.0
+  previous_composite: 31.6
   provenance:
     conformance: derived
     contracts:
@@ -332,10 +411,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

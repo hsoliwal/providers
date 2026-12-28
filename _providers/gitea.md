@@ -17,40 +17,53 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 39.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 470
-  human_in_the_loop: 12
+- acting_count: 236
+  human_in_the_loop: 6
   name: Gitea Agentic Access
-  operation_count: 944
+  operation_count: 473
   slug: gitea-agentic-access
-  summary_line: 944 operations · 470 acting · 12 human-in-the-loop
-api_count: 3
+  summary_line: 473 operations · 236 acting · 6 human-in-the-loop
+api_count: 4
 apis:
 - description: GitHub-Actions-compatible workflow engine embedded in Gitea. The Actions API surface is exposed under the main REST API (/repos/{owner}/{repo}/actions/* and /admin/actions/*) for managing workflows, r
   name: Gitea Actions API
@@ -386,7 +399,11 @@ arazzos:
 - description: Create a milestone and label, open an issue under them, and apply the label.
   name: Gitea Sprint Issue Setup
   slug: gitea-sprint-issue-setup-workflow
-artifact_total: 141
+artifact_total: 142
+asyncapis:
+- description: ''
+  name: Gitea Webhooks
+  slug: gitea-webhooks
 collections:
 - collection_type: postman
   name: Gitea API
@@ -425,9 +442,78 @@ collections:
   name: Gitea admin user API
   slug: open-gitea-user-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/gitea/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://about.gitea.com/terms-of-service/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://about.gitea.com/privacy-policy
+- group: design
+  href: https://artifacts.apis.io/gitea/rules/gitea-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/gitea-rules.yml
+- group: design
+  href: https://artifacts.apis.io/gitea/rules/gitea-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/gitea-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/gitea/rules/gitea-gitea-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/gitea-gitea-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/gitea/asyncapi/gitea-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/gitea-webhooks.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://blog.gitea.com/
+- group: other
+  href: https://artifacts.apis.io/gitea/grpc/gitea-ping-v1-messages.proto
+  title: ''
+  type: Protobuf
+  url: grpc/gitea-ping-v1-messages.proto
+- group: other
+  href: https://artifacts.apis.io/gitea/hosts/gitea-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gitea-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/gitea/integrations/gitea-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/gitea-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/gitea/vendors/gitea-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gitea-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://about.gitea.com/news
+- group: start
+  title: ''
+  type: Login
+  url: https://gitea.com/user/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.gitea.com/usage/actions/quickstart/
 - group: other
   href: https://artifacts.apis.io/gitea/capabilities/gitea-capability-edges.yml
-  title: ''
+  title: Gitea Business Capability Map
   type: CapabilityMap
   url: capabilities/gitea-capability-edges.yml
 - group: operate
@@ -451,7 +537,7 @@ common:
   type: ContributionGuide
   url: https://github.com/go-gitea/gitea/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/go-gitea/gitea/blob/main/LICENSE
 - group: agent
@@ -516,17 +602,17 @@ common:
   url: overlays/gitea-rest-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/gitea/grpc/gitea-runner-v1-services.proto
-  title: ''
+  title: Gitea Actions Runner Service (gRPC)
   type: Protobuf
   url: grpc/gitea-runner-v1-services.proto
 - group: other
   href: https://artifacts.apis.io/gitea/grpc/gitea-runner-v1-messages.proto
-  title: ''
+  title: Gitea Actions Runner Messages (gRPC)
   type: Protobuf
   url: grpc/gitea-runner-v1-messages.proto
 - group: other
   href: https://artifacts.apis.io/gitea/grpc/gitea-ping-v1-services.proto
-  title: ''
+  title: Gitea Ping Service (gRPC)
   type: Protobuf
   url: grpc/gitea-ping-v1-services.proto
 - group: design
@@ -556,7 +642,7 @@ common:
   url: changelog/gitea-changelog.yml
 - group: build
   href: https://artifacts.apis.io/gitea/cli/gitea-cli.yml
-  title: ''
+  title: Tea CLI command surface
   type: CLI
   url: cli/gitea-cli.yml
 - group: design
@@ -570,97 +656,97 @@ common:
   url: https://www.postman.com/kinlaneapi/gitea/overview
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-bootstrap-repo-with-tracking-issue-workflow.yml
-  title: ''
+  title: Gitea Bootstrap Repository With Tracking Issue
   type: Arazzo
   url: arazzo/gitea-bootstrap-repo-with-tracking-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-branch-pull-request-merge-workflow.yml
-  title: ''
+  title: Gitea Feature Branch To Merged Pull Request
   type: Arazzo
   url: arazzo/gitea-branch-pull-request-merge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-comment-and-close-issue-workflow.yml
-  title: ''
+  title: Gitea Comment And Close Issue
   type: Arazzo
   url: arazzo/gitea-comment-and-close-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-commit-file-and-open-pr-workflow.yml
-  title: ''
+  title: Gitea Commit File On New Branch And Open Pull Request
   type: Arazzo
   url: arazzo/gitea-commit-file-and-open-pr-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-create-branch-and-await-workflow.yml
-  title: ''
+  title: Gitea Create Branch And Await Availability
   type: Arazzo
   url: arazzo/gitea-create-branch-and-await-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-draft-then-publish-release-workflow.yml
-  title: ''
+  title: Gitea Draft Then Publish Release
   type: Arazzo
   url: arazzo/gitea-draft-then-publish-release-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-label-create-and-apply-workflow.yml
-  title: ''
+  title: Gitea Create Label And Apply To Issue
   type: Arazzo
   url: arazzo/gitea-label-create-and-apply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-milestone-with-issue-workflow.yml
-  title: ''
+  title: Gitea Create Milestone With Tracked Issue
   type: Arazzo
   url: arazzo/gitea-milestone-with-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-mirror-sync-workflow.yml
-  title: ''
+  title: Gitea Sync Mirror And Confirm Branch
   type: Arazzo
   url: arazzo/gitea-mirror-sync-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-open-and-triage-pull-request-workflow.yml
-  title: ''
+  title: Gitea Open And Triage Pull Request
   type: Arazzo
   url: arazzo/gitea-open-and-triage-pull-request-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-org-bootstrap-with-label-workflow.yml
-  title: ''
+  title: Gitea Bootstrap Organization With Shared Label
   type: Arazzo
   url: arazzo/gitea-org-bootstrap-with-label-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-org-repo-with-webhook-workflow.yml
-  title: ''
+  title: Gitea Provision Organization Repository With Webhook
   type: Arazzo
   url: arazzo/gitea-org-repo-with-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-org-with-webhook-workflow.yml
-  title: ''
+  title: Gitea Create Organization With Webhook
   type: Arazzo
   url: arazzo/gitea-org-with-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-release-and-verify-by-tag-workflow.yml
-  title: ''
+  title: Gitea Create Release And Verify By Tag
   type: Arazzo
   url: arazzo/gitea-release-and-verify-by-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-release-with-asset-workflow.yml
-  title: ''
+  title: Gitea Publish Release With Asset
   type: Arazzo
   url: arazzo/gitea-release-with-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-repo-with-labeled-issue-workflow.yml
-  title: ''
+  title: Gitea Create Repository With A Labeled Issue
   type: Arazzo
   url: arazzo/gitea-repo-with-labeled-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-repo-with-webhook-workflow.yml
-  title: ''
+  title: Gitea Create Repository With Webhook
   type: Arazzo
   url: arazzo/gitea-repo-with-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-report-issue-to-existing-repo-workflow.yml
-  title: ''
+  title: Gitea Report Issue To Existing Repository
   type: Arazzo
   url: arazzo/gitea-report-issue-to-existing-repo-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitea/arazzo/gitea-sprint-issue-setup-workflow.yml
-  title: ''
+  title: Gitea Sprint Issue Setup
   type: Arazzo
   url: arazzo/gitea-sprint-issue-setup-workflow.yml
 - group: company
@@ -710,88 +796,64 @@ common:
   title: ''
   type: FinOps
   url: finops/gitea-finops.yml
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://about.gitea.com/legal/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://about.gitea.com/legal/privacy-policy
 - group: operate
   title: ''
   type: Support
   url: https://forum.gitea.com/
 - group: operate
   title: ''
-  type: FAQ
-  url: https://about.gitea.com/about/faq
-- group: operate
-  title: ''
   type: ReleaseNotes
   url: https://blog.gitea.com/
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://github.com/go-gitea/gitea/blob/main/CHANGELOG.md
 - group: operate
   title: ''
   type: StatusPage
   url: https://status.gitea.com/
 - group: auth
   title: ''
-  type: Security
-  url: https://docs.gitea.com/administration/security
-- group: auth
-  title: ''
   type: Compliance
   url: https://about.gitea.com/products/cloud
 - group: build
-  title: ''
+  title: Gitea Go SDK
   type: SDKs
   url: https://gitea.com/gitea/go-sdk
 - group: build
-  title: ''
+  title: gitea-js (TypeScript / JavaScript SDK)
   type: SDKs
   url: https://www.npmjs.com/package/gitea-js
 - group: build
-  title: ''
+  title: py-gitea (Python SDK)
   type: SDKs
   url: https://pypi.org/project/py-gitea/
 - group: build
-  title: ''
-  type: SDKs
-  url: https://github.com/hypermodeinc/gitea4j
-- group: build
-  title: ''
+  title: Tea CLI
   type: CLI
   url: https://gitea.com/gitea/tea
 - group: build
-  title: ''
+  title: act_runner (Gitea Actions Runner)
   type: CLI
   url: https://gitea.com/gitea/runner
 - group: build
-  title: ''
+  title: Terraform Provider for Gitea
   type: GitHubRepository
   url: https://github.com/go-gitea/terraform-provider-gitea
 - group: build
-  title: ''
+  title: Helm Chart for Gitea
   type: GitHubRepository
   url: https://gitea.com/gitea/helm-gitea
 - group: build
-  title: ''
+  title: Helm Chart for Gitea Actions
   type: GitHubRepository
   url: https://gitea.com/gitea/helm-actions
 - group: other
-  title: ''
+  title: Awesome Gitea (curated list)
   type: Resources
   url: https://gitea.com/gitea/awesome-gitea
 - group: other
-  title: ''
+  title: Gitea Discord Community
   type: Hub
   url: https://discord.gg/gitea
 - group: operate
-  title: ''
+  title: Gitea Community Forum
   type: Forums
   url: https://forum.gitea.com/
 - group: design
@@ -813,6 +875,24 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/go-gitea/gitea/blob/76aabbff9f0644743b30882b5910d9e1d818ec2e/.spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/gitea/terms/gitea-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gitea-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/gitea/data-license/gitea-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gitea-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Docs are served as a JavaScript application requiring rendering to access the OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://gitea.com/swagger.v1.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-06'
 description: Gitea is an open-source, self-hosted Git service and all-in-one DevOps platform written in Go and licensed under the MIT License. It provides Git hosting, code review, team collaboration, an integrated package registry across 24+ formats, issue tracking, project boards, and GitHub-Actions-compatible CI/CD via Gitea Actions. Gitea ships with a comprehensive Swagger 2.0 / OpenAPI-described REST API at /api/v1/ exposing roughly 300 operations across repositories, users, organizations, issues, packages, notifications, admin, and miscellaneous tags. The project is governed by CommitGo, Inc., which also offers Gitea Enterprise (self-managed, with SSO, audit logs and Kubernetes auto-scaling runners) and Gitea Cloud (single-tenant fully-managed hosting in multiple regions).
 examples:
@@ -1044,13 +1124,13 @@ modified: '2026-06-20'
 name: Gitea
 nav: Providers
 network: true
-overview: 'Gitea publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Issue API, Miscellaneous API, and 10 more. Tagged areas include Gitea, Version Control, DevOps, CI/CD, and Code Hosting.
+overview: 'Gitea publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Admin API, Issue API, Miscellaneous API, and 10 more. Tagged areas include Gitea, Version Control, DevOps, CI/CD, and Code Hosting.
 
 
-  The Gitea catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The Gitea catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Gitea''s developer surface includes authentication, changelog, CLI, documentation, API reference, engineering blog, signup flow, and 78 more developer resources.'
+  Gitea''s developer surface includes getting-started guide, authentication, changelog, CLI, documentation, API reference, engineering blog, and 89 more developer resources.'
 plans:
 - name: Gitea Plans Pricing
   plan_count: 2
@@ -1058,7 +1138,7 @@ plans:
 - name: Gitea Price Estimates
   plan_count: 0
   slug: gitea-price-estimates
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Gitea Rate Limits
@@ -1101,48 +1181,77 @@ rules:
   slug: gitea-rules
 scopes:
 - name: Gitea Scopes
-  scope_count: 0
+  scope_count: 23
   slug: gitea-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 23 scopes
 score:
   band: exemplar
-  composite: 69.8
+  composite: 70.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: base
+      contribution: 3.8
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 61.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.46
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 75.0
+    artifact_dirs: 48
+    catalog_earned: 72.5
     catalog_earned_first_party: 8.0
-    catalog_gap: 40.0
+    catalog_gap: 42.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 68.4
-    contract_governance: 31.8
-    contract_quality: 60.8
-    developer_ergonomics: 79.8
-    discoverability: 69.6
-    operational_transparency: 42.1
+    access_clarity: 61.7
+    contract_governance: 24.2
+    contract_quality: 70.9
+    developer_ergonomics: 86.5
+    discoverability: 64.3
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 69.9
+  previous_composite: 70.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 5.0
+      callable: 0.0
       derived: 0
-      marker_coverage: 0.0
-      total: 20
+      marker_coverage: 66.7
+      total: 9
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1164,7 +1273,7 @@ security:
 - kind: trust-center
   name: Gitea Trust Center
   slug: gitea-trust-center
-  summary_line: SOC 2
+  summary_line: trust center published
 slug: gitea
 solutions:
 - description: Free, MIT-licensed self-hosted edition with the complete feature set and unlimited users.

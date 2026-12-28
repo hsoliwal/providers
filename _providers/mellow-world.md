@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'mellow-world API as documented publicly: 6 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
@@ -172,6 +184,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.mellow.world/terms
+- group: commercial
+  href: https://artifacts.apis.io/mellow-world/terms/mellow-world-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mellow-world-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mellow-world/privacy/mellow-world-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mellow-world-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/mellow-world/ai-preferences/mellow-world-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mellow-world-ai-preferences.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation pages are HTML without machine‑readable OpenAPI or other contract files.
@@ -212,12 +239,12 @@ overview: 'mellow-world is listed with 1 API on the [APIs.io](https://apis.io/) 
   The mellow-world catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  mellow-world''s developer surface includes authentication, getting-started guide, documentation, pricing, signup flow, support, and 21 more developer resources.'
+  mellow-world''s developer surface includes authentication, getting-started guide, documentation, pricing, signup flow, support, and 24 more developer resources.'
 plans:
-- name: Mellow World Plans Pricing
+- name: mellow-world Plans Pricing
   plan_count: 3
   slug: mellow-world-plans-pricing
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -232,24 +259,35 @@ rules:
     warn: 1
   slug: mellow-world-rules
 score:
-  band: thin
-  composite: 32.7
+  band: developing
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 39.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.79
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 22.1
-    developer_ergonomics: 25.0
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 40.4
+    contract_quality: 24.6
+    developer_ergonomics: 37.2
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 41.8
   provenance:
     conformance: derived
     contracts:
@@ -263,10 +301,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -274,15 +312,15 @@ score:
 screenshot: https://apis.io/screenshots/mellow-world/mellow-world-2026-11-03T135445.png
 security:
 - kind: authentication
-  name: Mellow World Authentication
+  name: mellow-world Authentication
   slug: mellow-world-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mellow World Domain Security
+  name: mellow-world Domain Security
   slug: mellow-world-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mellow World Vulnerability Disclosure
+  name: mellow-world Vulnerability Disclosure
   slug: mellow-world-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: mellow-world

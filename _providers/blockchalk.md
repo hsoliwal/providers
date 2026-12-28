@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: http://blockchalk.com/api
@@ -107,7 +119,7 @@ overview: 'BlockChalk publishes 1 API contract indexed on the [APIs.io](https://
 
 
   BlockChalk''s developer surface includes documentation, API reference, and 6 more developer resources.'
-random_paper: 6
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -125,7 +137,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -153,9 +165,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -164,13 +176,13 @@ score:
 screenshot: https://apis.io/screenshots/blockchalk/blockchalk-2026-07-25T203346.png
 security:
 - kind: authentication
-  name: Blockchalk Authentication
+  name: BlockChalk Authentication
   slug: blockchalk-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Blockchalk Domain Security
+  name: BlockChalk Domain Security
   slug: blockchalk-domain-security
-  summary_line: HSTS
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: blockchalk
 tags:
 - Company

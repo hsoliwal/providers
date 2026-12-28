@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Official hosted Model Context Protocol (MCP) server that acts as the task layer for AI agents. Exposes tools to add, get, update, complete, delete, move, assign, label, and search tasks and lists, plu
@@ -155,6 +167,33 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/superlist/terms/superlist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/superlist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/superlist/privacy/superlist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/superlist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/superlist/eligibility/superlist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/superlist-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/superlistapp/superlist-assist
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/superlistapp/superlist-assist-codex
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/superlistapp/superlist-mcp
 created: '2026-07-17'
 description: Superlist is an AI-powered task and list management application from the team behind Wunderlist, combining to-dos, notes, and lightweight project planning in a single collaborative workspace across Mac, Web, iOS, and Android. Its primary programmatic surface is an official hosted Model Context Protocol (MCP) server that lets Claude, ChatGPT, Cursor, and any MCP-compatible agent read and manage tasks, lists, labels, and views over natural language. The MCP endpoint is secured with a standards-based OAuth 2.0 authorization server (PKCE, dynamic client registration, RFC 8414 / RFC 9728 discovery). Superlist does not publish a traditional public REST API or OpenAPI; the MCP server is the agent-native integration layer.
 image: https://framerusercontent.com/assets/xlouachsGTVuJaHXsYmxxI66e2s.png
@@ -170,13 +209,24 @@ network: true
 overview: 'Superlist is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Project Management Sector, Task Management, Productivity, and To-Do Lists.
 
 
-  Superlist''s developer surface includes documentation, support, engineering blog, changelog, pricing, signup flow, authentication, and 17 more developer resources.'
-random_paper: 19
+  Superlist''s developer surface includes documentation, support, engineering blog, changelog, pricing, signup flow, authentication, and 23 more developer resources.'
+random_paper: 3
 score:
   band: thin
-  composite: 30.7
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.62
+      facet: regulatory
+      mean: 17.9
+      score: 22.0
+      weight: 0.15
+    base: 29.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.55
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -184,13 +234,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 39.9
+    developer_ergonomics: 39.0
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 30.7
+    operational_transparency: 23.8
+  previous_composite: 30.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -200,9 +250,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -222,10 +272,13 @@ skill_count: 3
 skills:
 - name: Capture and organize tasks into lists
   slug: superlist-capture-and-organize
+  url: https://artifacts.apis.io/superlist/skills/superlist-capture-and-organize.md
 - name: Connect an agent to Superlist over MCP
   slug: superlist-connect-and-authenticate
+  url: https://artifacts.apis.io/superlist/skills/superlist-connect-and-authenticate.md
 - name: Run a daily planning review
   slug: superlist-daily-planning
+  url: https://artifacts.apis.io/superlist/skills/superlist-daily-planning.md
 slug: superlist
 tags:
 - Company

@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.apptimize.com
@@ -62,11 +74,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/apptimize/capabilities/apptimize-capability-edges.yml
-  title: ''
+  title: Apptimize Business Capability Map
   type: CapabilityMap
   url: capabilities/apptimize-capability-edges.yml
 - group: other
-  title: ''
+  title: Airship
   type: ParentCompany
   url: https://apis.io/providers/airship/
 - group: other
@@ -162,7 +174,7 @@ modified: '2026-07-18'
 name: Apptimize
 nav: Providers
 network: true
-overview: 'Apptimize publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Events API and Experiments API. Tagged areas include Company, A/B Testing, Feature Flags, Feature Management, and Experimentation.
+overview: 'Apptimize publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Events API and Experiments API. Tagged areas include Company, A/B Testing, Feature Flags, Feature Management, and Experimentation.
 
 
   The Apptimize catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -185,9 +197,26 @@ rules:
   slug: apptimize-rules
 score:
   band: thin
-  composite: 32.5
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.26
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -197,11 +226,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 52.3
-    developer_ergonomics: 51.8
+    contract_quality: 59.0
+    developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 32.5
+  previous_composite: 33.3
   provenance:
     conformance: derived
     contracts:
@@ -216,9 +245,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -237,8 +266,10 @@ skill_count: 2
 skills:
 - name: Resolve Apptimize experiments for a user
   slug: apptimize-resolve-experiments
+  url: https://artifacts.apis.io/apptimize/skills/apptimize-resolve-experiments.md
 - name: Track an Apptimize event for a user
   slug: apptimize-track-event
+  url: https://artifacts.apis.io/apptimize/skills/apptimize-track-event.md
 slug: apptimize
 tags:
 - Company

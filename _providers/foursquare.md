@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -67,41 +79,81 @@ apis:
   baseurl_source: declared
   description: Natural-language place search with justifications
   name: Foursquare Ask API
+  phrasing_intents:
+  - id: askPlaces
+    intent: Answer a natural-language place question
+    question: Which cafes near me would be good for a coffee date?
+  phrasing_ops: 1
   slug: foursquare-ask-api
 - baseURL: https://places-api.foursquare.com
   baseurl_source: declared
   description: Type-ahead search for places, addresses, and geographies
   name: Foursquare Autocomplete API
+  phrasing_intents:
+  - id: autocomplete
+    intent: Suggest places as you type
+    question: What places match the name I'm typing?
+  phrasing_ops: 1
   slug: foursquare-autocomplete-api
 - baseURL: https://places-api.foursquare.com
   baseurl_source: declared
   description: Retrieve attributes for a specific place
   name: Foursquare Details API
+  phrasing_intents:
+  - id: getPlace
+    intent: Get details for a place
+    question: How do I get the details of a specific venue by its Foursquare place ID?
+  phrasing_ops: 1
   slug: foursquare-details-api
 - baseURL: https://places-api.foursquare.com
   baseurl_source: declared
   description: Resolve a coordinate to the most likely place (Place Snap)
   name: Foursquare Geotagging API
+  phrasing_intents:
+  - id: geotaggingCandidates
+    intent: Find places a user is likely at
+    question: Which places is my device most likely at right now?
+  phrasing_ops: 1
   slug: foursquare-geotagging-api
 - baseURL: https://places-api.foursquare.com
   baseurl_source: declared
   description: Match an external POI record to a Foursquare place
   name: Foursquare Match API
+  phrasing_intents:
+  - id: matchPlace
+    intent: Match an external place to a Foursquare place
+    question: How do I find the canonical Foursquare place for a business by name and address?
+  phrasing_ops: 1
   slug: foursquare-match-api
 - baseURL: https://places-api.foursquare.com
   baseurl_source: declared
   description: Photos associated with a place
   name: Foursquare Photos API
+  phrasing_intents:
+  - id: getPlacePhotos
+    intent: Get photos of a place
+    question: What photos are posted for a venue?
+  phrasing_ops: 1
   slug: foursquare-photos-api
 - baseURL: https://places-api.foursquare.com
   baseurl_source: declared
   description: Find and explore places
   name: Foursquare Search API
+  phrasing_intents:
+  - id: searchPlaces
+    intent: Search for places
+    question: How do I find coffee shops near a location?
+  phrasing_ops: 1
   slug: foursquare-search-api
 - baseURL: https://places-api.foursquare.com
   baseurl_source: declared
   description: User tips associated with a place
   name: Foursquare Tips API
+  phrasing_intents:
+  - id: getPlaceTips
+    intent: Get tips left for a place
+    question: What tips have users left for a venue?
+  phrasing_ops: 1
   slug: foursquare-tips-api
 artifact_total: 47
 collections:
@@ -135,7 +187,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/foursquare/capabilities/foursquare-capability-edges.yml
-  title: ''
+  title: Foursquare Business Capability Map
   type: CapabilityMap
   url: capabilities/foursquare-capability-edges.yml
 - group: commercial
@@ -177,23 +229,23 @@ common:
   type: Tools
   url: https://github.com/foursquare/foursquare-places-mcp
 - group: build
-  title: ''
+  title: Movement SDK (iOS - Swift Package Manager)
   type: SDKs
   url: https://github.com/foursquare/movementsdk-ios-spm
 - group: build
-  title: ''
+  title: Movement SDK (React Native)
   type: SDKs
   url: https://github.com/foursquare/movement-sdk-react-native
 - group: build
-  title: ''
+  title: Spatial / Studio SDK Examples
   type: SDKs
   url: https://github.com/foursquare/fsq-studio-sdk-examples
 - group: build
-  title: ''
+  title: Places API Samples
   type: SampleCode
   url: https://github.com/foursquare/foursquare-places-api-samples
 - group: build
-  title: ''
+  title: Places API Postman Collection
   type: Postman
   url: https://github.com/foursquare/Place-API-Postman-Collection
 - group: company
@@ -217,13 +269,17 @@ common:
   type: Documentation
   url: https://docs.foursquare.com/developer/reference/places-api-overview
 - group: operate
-  title: ''
+  title: Foursquare Developer Community
   type: Discord
   url: https://discord.gg/foursquare
 - group: company
   title: ''
   type: Blog
   url: https://location.foursquare.com/resources/blog/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://foursquare.com/company/partners/
 - group: agent
   title: ''
   type: LlmsText
@@ -300,13 +356,13 @@ modified: '2026-06-02'
 name: Foursquare
 nav: Providers
 network: true
-overview: 'Foursquare publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ask API, Autocomplete API, Details API, and 9 more. Tagged areas include Restaurant, Location, Places, Geocoding, and Recommendations.
+overview: 'Foursquare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Ask API, Autocomplete API, Details API, and 9 more. Tagged areas include Restaurant, Location, Places, Geocoding, and Recommendations.
 
 
   The Foursquare catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Foursquare''s developer surface includes authentication, tooling, signup flow, documentation, engineering blog, and 17 more developer resources.'
+  Foursquare''s developer surface includes authentication, tooling, signup flow, documentation, engineering blog, and 18 more developer resources.'
 plans:
 - name: Foursquare Plans Pricing
   plan_count: 18
@@ -344,23 +400,34 @@ rules:
   slug: foursquare-places-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 46.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.01
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 73.8
     catalog_earned_first_party: 12.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 42.6
     contract_governance: 23.5
-    contract_quality: 63.0
-    developer_ergonomics: 54.8
+    contract_quality: 70.6
+    developer_ergonomics: 48.8
     discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 46.8
+    operational_transparency: 9.5
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     contracts:
@@ -373,9 +440,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

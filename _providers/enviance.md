@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.5
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 171
   human_in_the_loop: 2
@@ -367,12 +379,12 @@ common:
   type: Website
   url: https://enviance.com
 - group: other
-  title: ''
+  title: Cority
   type: ParentCompany
   url: https://apis.io/providers/cority/
 - group: other
   href: https://artifacts.apis.io/enviance/capabilities/enviance-capability-edges.yml
-  title: ''
+  title: Enviance Business Capability Map
   type: CapabilityMap
   url: capabilities/enviance-capability-edges.yml
 - group: auth
@@ -455,7 +467,7 @@ modified: '2026-09-16'
 name: Enviance
 nav: Providers
 network: true
-overview: 'Enviance publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Authentication API, BatchRequest API, and 36 more. Tagged areas include Company, Environmental, Compliance, EHS, and Sustainability.
+overview: 'Enviance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Activity API, Authentication API, BatchRequest API, and 36 more. Tagged areas include Company, Environmental, Compliance, EHS, and Sustainability.
 
 
   The Enviance catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -478,9 +490,26 @@ rules:
   slug: enviance-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.9
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -490,11 +519,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 40.0
-    developer_ergonomics: 39.9
+    contract_quality: 43.5
+    developer_ergonomics: 39.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 29.8
+  previous_composite: 26.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -510,13 +539,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/enviance/enviance-2026-07-25T213455.png
 security:
 - kind: authentication
@@ -526,13 +555,15 @@ security:
 - kind: domain-security
   name: Enviance Domain Security
   slug: enviance-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Authenticate and open an Enviance session
   slug: enviance-authenticate-session
+  url: https://artifacts.apis.io/enviance/skills/enviance-authenticate-session.md
 - name: Create a compliance requirement and track its task
   slug: enviance-compliance-task
+  url: https://artifacts.apis.io/enviance/skills/enviance-compliance-task.md
 slug: enviance
 tags:
 - Company

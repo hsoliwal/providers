@@ -16,26 +16,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
 common:
@@ -48,15 +60,15 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/brewster-inc
 - group: company
-  title: ''
+  title: Union Square Ventures portfolio announcement
   type: InvestorProfile
   url: https://usv.com/blog/brewster
 - group: company
-  title: ''
+  title: FullContact buys Brewster's technology (TechCrunch, 2016-03-23)
   type: NewsCoverage
   url: https://techcrunch.com/2016/03/23/fullcontact-buys-brewsters-technology-after-team-gets-acqui-hired-by-burger-king-owner-rbi/
 - group: company
-  title: ''
+  title: Brewster team acqui-hired by RBI (TechCrunch, 2015-10-23)
   type: NewsCoverage
   url: https://techcrunch.com/2015/10/23/brewster-contacts-app-team-gets-acqui-hired-by-burger-king-owner-rbi/
 created: '2026-07-17'
@@ -68,7 +80,7 @@ name: Brewster
 nav: Providers
 network: true
 overview: Brewster is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Defunct, Contacts, Address Book, and Mobile.
-random_paper: 14
+random_paper: 38
 score:
   band: minimal
   composite: 0.0
@@ -104,14 +116,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -16,41 +16,81 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://app.strongdm.com
   baseurl_source: declared
   description: The StrongDM control-plane API for automating management of resources, accounts, roles, access grants, gateways, relays, secret stores, and audit logs. The transport is gRPC with request signing; Stro
   name: StrongDM Admin API
+  phrasing_intents:
+  - id: get_admin_resources_clouds_aws_md
+    intent: Get the AWS cloud documentation page
+    question: What does the AWS cloud page in the admin docs cover?
+  - id: get_admin_resources_clusters_clusterid
+    intent: Get an EKS cluster's documentation
+    question: How do I add an EKS cluster to StrongDM?
+  - id: get_admin_resources_datasources_db2i_md
+    intent: Get the Db2i datasource documentation
+    question: How do I add Db2i as a datasource?
+  - id: get_admin_resources_resourceid
+    intent: Ask a question about a cloud resource
+    question: Is there a way to ask a question about a cloud resource and get a tailored answer back?
+  phrasing_ops: 4
   slug: strongdm-admin-api
 - baseURL: https://app.strongdm.com
   baseurl_source: declared
   description: The Admin API from StrongDM — 4 operation(s) for admin.
   name: StrongDM Admin API
+  phrasing_intents:
+  - id: get_admin_resources_clouds_aws_md
+    intent: Get the AWS cloud documentation page
+    question: What does the AWS cloud page in the admin docs cover?
+  - id: get_admin_resources_clusters_clusterid
+    intent: Get an EKS cluster's documentation
+    question: How do I add an EKS cluster to StrongDM?
+  - id: get_admin_resources_datasources_db2i_md
+    intent: Get the Db2i datasource documentation
+    question: How do I add Db2i as a datasource?
+  - id: get_admin_resources_resourceid
+    intent: Ask a question about a cloud resource
+    question: Is there a way to ask a question about a cloud resource and get a tailored answer back?
+  phrasing_ops: 4
   slug: strongdm-admin-api
 artifact_total: 11
 common:
@@ -171,12 +211,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/strongdm-llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/strongdm/agentic-auth
 created: '2026-07-17'
 description: StrongDM is a Zero Trust Privileged Access Management (PAM) platform that brokers and governs access to infrastructure — databases, servers, Kubernetes clusters, cloud resources, network devices, and internal web apps — through a central control plane. It enforces policy and authorization continuously with adaptive action controls, full session recording and audit, and no standing privileges. Automation is exposed through the StrongDM Admin API, a gRPC-based control-plane API that first-party SDKs (Go, Java, Python, Ruby, C#) wrap with REST-like ergonomics and request signing, plus a Terraform provider and the sdm command-line client. This profile was enriched by the API Evangelist pipeline from StrongDM's public developer surface.
 finops:
 - has_sources: true
   method: derived
-  name: Strongdm Finops
+  name: StrongDM Finops
   primary_unit: ''
   service_category: ''
   slug: strongdm-finops
@@ -202,15 +246,15 @@ overview: 'StrongDM is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The StrongDM catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  StrongDM''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, signup flow, and 19 more developer resources.'
+  StrongDM''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, signup flow, and 20 more developer resources.'
 plans:
-- name: Strongdm Plans Pricing
+- name: StrongDM Plans Pricing
   plan_count: 3
   slug: strongdm-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 4
-  name: Strongdm Rate Limits
+  name: StrongDM Rate Limits
   slug: strongdm-rate-limits
 rules:
 - authorship: generated
@@ -227,9 +271,20 @@ rules:
   slug: strongdm-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 15.1
+      score: 17.0
+      weight: 0.15
+    base: 45.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.58
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 70.5
     catalog_earned_first_party: 24.0
     catalog_gap: 44.5
@@ -237,13 +292,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 13.9
+    contract_quality: 16.7
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 65.8
-  previous_composite: 50.0
+    operational_transparency: 61.9
+  previous_composite: 45.6
   provenance:
     conformance: first-party
     contracts:
@@ -261,9 +316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -272,15 +327,15 @@ score:
 screenshot: https://apis.io/screenshots/strongdm/strongdm-2026-09-02T161023.png
 security:
 - kind: authentication
-  name: Strongdm Authentication
+  name: StrongDM Authentication
   slug: strongdm-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Strongdm Domain Security
+  name: StrongDM Domain Security
   slug: strongdm-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 - kind: trust-center
-  name: Strongdm Trust Center
+  name: StrongDM Trust Center
   slug: strongdm-trust-center
   summary_line: SOC 2, PCI DSS, GDPR
 slug: strongdm

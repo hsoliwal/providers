@@ -19,146 +19,575 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 30
-  human_in_the_loop: 4
+- acting_count: 77
+  human_in_the_loop: 6
   name: Amazon Inspector Agentic Access
-  operation_count: 49
+  operation_count: 125
   slug: amazon-inspector-agentic-access
-  summary_line: 49 operations · 30 acting · 4 human-in-the-loop
-api_count: 2
+  summary_line: 125 operations · 77 acting · 6 human-in-the-loop
+api_count: 31
 apis:
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Accountpermissions API from Amazon Inspector — 1 operation(s) for accountpermissions.
   name: Amazon Inspector Accountpermissions API
+  phrasing_intents:
+  - id: ListAccountPermissions
+    intent: List permissions for Inspector account settings
+    question: What permissions does my account have to configure Inspector?
+  phrasing_ops: 1
   slug: amazon-inspector-accountpermissions-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Codesnippet API from Amazon Inspector — 1 operation(s) for codesnippet.
   name: Amazon Inspector Codesnippet API
+  phrasing_intents:
+  - id: BatchGetCodeSnippet
+    intent: Get code snippets from findings
+    question: Can I pull the actual code snippets from findings that had code vulnerabilities?
+  phrasing_ops: 1
   slug: amazon-inspector-codesnippet-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Configuration API from Amazon Inspector — 2 operation(s) for configuration.
   name: Amazon Inspector Configuration API
+  phrasing_intents:
+  - id: GetConfiguration
+    intent: Get the scan configuration
+    question: What scan settings are configured for my account?
+  - id: UpdateConfiguration
+    intent: Update the scan configuration
+    question: How do I change the scan settings for my account?
+  phrasing_ops: 2
   slug: amazon-inspector-configuration-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Coverage API from Amazon Inspector — 2 operation(s) for coverage.
   name: Amazon Inspector Coverage API
+  phrasing_intents:
+  - id: ListCoverage
+    intent: List Inspector coverage details
+    question: Which resources in my environment are covered by Inspector scanning?
+  - id: ListCoverageStatistics
+    intent: List Inspector coverage statistics
+    question: What percentage of my resources are covered by Inspector scanning?
+  phrasing_ops: 2
   slug: amazon-inspector-coverage-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Delegatedadminaccounts API from Amazon Inspector — 4 operation(s) for delegatedadminaccounts.
   name: Amazon Inspector Delegatedadminaccounts API
+  phrasing_intents:
+  - id: DisableDelegatedAdminAccount
+    intent: Disable the delegated administrator for Inspector2
+    question: How do I remove the delegated Inspector2 administrator for my organization?
+  - id: EnableDelegatedAdminAccount
+    intent: Enable the delegated admin account
+    question: How do I make Inspector the delegated administrator for my organization?
+  - id: GetDelegatedAdminAccount
+    intent: Get the delegated admin account
+    question: Which account is currently the Inspector delegated administrator?
+  - id: ListDelegatedAdminAccounts
+    intent: List delegated admin accounts
+    question: Which accounts have been set up as Inspector delegated administrators?
+  phrasing_ops: 4
   slug: amazon-inspector-delegatedadminaccounts-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Disable API from Amazon Inspector — 1 operation(s) for disable.
   name: Amazon Inspector Disable API
+  phrasing_intents:
+  - id: Disable
+    intent: Disable Inspector scans for accounts
+    question: How do I turn off Amazon Inspector scans for my accounts?
+  phrasing_ops: 1
   slug: amazon-inspector-disable-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Ec2deepinspectionconfiguration API from Amazon Inspector — 3 operation(s) for ec2deepinspectionconfiguration.
   name: Amazon Inspector Ec2deepinspectionconfiguration API
+  phrasing_intents:
+  - id: GetEc2DeepInspectionConfiguration
+    intent: Get EC2 deep inspection settings
+    question: Is EC2 deep inspection turned on for my account?
+  - id: UpdateEc2DeepInspectionConfiguration
+    intent: Turn EC2 deep inspection on or off
+    question: How do I turn on EC2 deep inspection for my account?
+  - id: UpdateOrgEc2DeepInspectionConfiguration
+    intent: Update organization deep inspection paths
+    question: How do I set custom paths for deep inspection across my organization?
+  phrasing_ops: 3
   slug: amazon-inspector-ec2deepinspectionconfiguration-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Ec2deepinspectionstatus API from Amazon Inspector — 2 operation(s) for ec2deepinspectionstatus.
   name: Amazon Inspector Ec2deepinspectionstatus API
+  phrasing_intents:
+  - id: BatchGetMemberEc2DeepInspectionStatus
+    intent: Get deep inspection status for member accounts
+    question: Is deep inspection turned on for the member accounts in my organization?
+  - id: BatchUpdateMemberEc2DeepInspectionStatus
+    intent: Activate or deactivate deep inspection for members
+    question: How do I turn on deep inspection for several member accounts?
+  phrasing_ops: 2
   slug: amazon-inspector-ec2deepinspectionstatus-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Enable API from Amazon Inspector — 1 operation(s) for enable.
   name: Amazon Inspector Enable API
+  phrasing_intents:
+  - id: Enable
+    intent: Enable Inspector scans for accounts
+    question: How do I turn on Amazon Inspector scans for my accounts?
+  phrasing_ops: 1
   slug: amazon-inspector-enable-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Encryptionkey API from Amazon Inspector — 3 operation(s) for encryptionkey.
   name: Amazon Inspector Encryptionkey API
+  phrasing_intents:
+  - id: GetEncryptionKey
+    intent: Get the encryption key for a scan type
+    question: Which KMS key is used to encrypt findings for a given scan type?
+  - id: ResetEncryptionKey
+    intent: Reset the encryption key back to AWS-owned
+    question: How do I stop using my own KMS key for encryption?
+  - id: UpdateEncryptionKey
+    intent: Use a different KMS key for encryption
+    question: Can I switch the KMS key used to encrypt findings?
+  phrasing_ops: 3
   slug: amazon-inspector-encryptionkey-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Filters API from Amazon Inspector — 4 operation(s) for filters.
   name: Amazon Inspector Filters API
+  phrasing_intents:
+  - id: CreateFilter
+    intent: Create a filter or suppression rule
+    question: How do I create a filter that suppresses findings matching certain criteria?
+  - id: DeleteFilter
+    intent: Delete a filter
+    question: How do I delete a filter I no longer need?
+  - id: ListFilters
+    intent: List filters and suppression rules
+    question: Which filters and suppression rules exist in my account?
+  - id: UpdateFilter
+    intent: Change a filter's action
+    question: How do I change the action a filter applies to matched findings?
+  phrasing_ops: 4
   slug: amazon-inspector-filters-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Findings API from Amazon Inspector — 4 operation(s) for findings.
   name: Amazon Inspector Findings API
+  phrasing_intents:
+  - id: BatchGetFindingDetails
+    intent: Get vulnerability details for findings
+    question: How do I get the vulnerability details for several findings at once?
+  - id: ListFindingAggregations
+    intent: Aggregate finding data across accounts
+    question: How do I get aggregated finding counts across my accounts?
+  - id: ListFindings
+    intent: List findings for the environment
+    question: What findings exist across my whole environment?
+  - id: DescribeFindings
+    intent: Describe findings by ARN
+    question: How do I get the full description of a finding by its ARN?
+  - id: ListFindings
+    intent: List findings from assessment runs
+    question: Which findings came from specific assessment runs?
+  - id: GetFindingsReportStatus
+    intent: Check a findings report's status
+    question: Has my findings report finished generating?
+  phrasing_ops: 6
   slug: amazon-inspector-findings-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Freetrialinfo API from Amazon Inspector — 1 operation(s) for freetrialinfo.
   name: Amazon Inspector Freetrialinfo API
+  phrasing_intents:
+  - id: BatchGetFreeTrialInfo
+    intent: Check free trial status for several accounts
+    question: Which of my linked accounts are still on a free trial?
+  phrasing_ops: 1
   slug: amazon-inspector-freetrialinfo-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Members API from Amazon Inspector — 4 operation(s) for members.
   name: Amazon Inspector Members API
+  phrasing_intents:
+  - id: AssociateMember
+    intent: Make a member account an Inspector delegated administrator
+    question: How do I make another AWS account an Inspector delegated administrator?
+  - id: DisassociateMember
+    intent: Remove a member account from the delegated administrator
+    question: How do I stop a member account from being an Inspector delegated administrator?
+  - id: GetMember
+    intent: Get information about a member account
+    question: What is the status of a specific member account in my Inspector organization?
+  - id: ListMembers
+    intent: List member accounts in the organization
+    question: Which member accounts are associated with my Inspector delegated administrator?
+  phrasing_ops: 4
   slug: amazon-inspector-members-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Reporting API from Amazon Inspector — 3 operation(s) for reporting.
   name: Amazon Inspector Reporting API
+  phrasing_intents:
+  - id: CancelFindingsReport
+    intent: Cancel a findings report
+    question: How do I cancel a findings report I no longer need?
+  - id: CreateFindingsReport
+    intent: Create a findings report
+    question: How do I generate a report of my findings?
+  - id: GetFindingsReportStatus
+    intent: Get a findings report's status
+    question: Has my findings report finished generating?
+  phrasing_ops: 3
   slug: amazon-inspector-reporting-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Sbomexport API from Amazon Inspector — 3 operation(s) for sbomexport.
   name: Amazon Inspector Sbomexport API
+  phrasing_intents:
+  - id: CancelSbomExport
+    intent: Cancel an SBOM export
+    question: How do I stop a software bill of materials report that is still running?
+  - id: CreateSbomExport
+    intent: Create a software bill of materials report
+    question: How do I generate a software bill of materials report for my images?
+  - id: GetSbomExport
+    intent: Get an SBOM export
+    question: What is the status of a software bill of materials report?
+  phrasing_ops: 3
   slug: amazon-inspector-sbomexport-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: Operations for enabling and managing vulnerability scanning
   name: Amazon Inspector Scanning API
+  phrasing_intents:
+  - id: Disable
+    intent: Disable Inspector scans for accounts
+    question: How do I stop Inspector scans for several accounts at once?
+  - id: Enable
+    intent: Enable Inspector scans for accounts
+    question: How do I turn on Inspector scans for my accounts?
+  phrasing_ops: 2
   slug: amazon-inspector-scanning-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Status API from Amazon Inspector — 1 operation(s) for status.
   name: Amazon Inspector Status API
+  phrasing_intents:
+  - id: BatchGetAccountStatus
+    intent: Check Amazon Inspector status across accounts
+    question: Is Amazon Inspector enabled in several accounts at once?
+  phrasing_ops: 1
   slug: amazon-inspector-status-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Inspector — 2 operation(s) for tags.
   name: Amazon Inspector Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: What tags are attached to an Inspector2 resource?
+  - id: TagResource
+    intent: Add tags to a resource
+    question: How do I tag an Inspector2 resource with a key and value?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag from a resource?
+  - id: ListTagsForResource
+    intent: List tags on an assessment template
+    question: Which tags are set on an assessment template?
+  - id: SetTagsForResource
+    intent: Set tags on an assessment template
+    question: How do I set tags on an assessment template?
+  phrasing_ops: 5
   slug: amazon-inspector-tags-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Usage API from Amazon Inspector — 1 operation(s) for usage.
   name: Amazon Inspector Usage API
+  phrasing_intents:
+  - id: ListUsageTotals
+    intent: Get Inspector usage totals over the last 30 days
+    question: How much Amazon Inspector usage have I racked up in the last 30 days?
+  phrasing_ops: 1
   slug: amazon-inspector-usage-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Vulnerabilities API from Amazon Inspector — 1 operation(s) for vulnerabilities.
   name: Amazon Inspector Vulnerabilities API
+  phrasing_intents:
+  - id: SearchVulnerabilities
+    intent: Get coverage details for a vulnerability
+    question: How do I see which resources are covered for a given vulnerability?
+  phrasing_ops: 1
   slug: amazon-inspector-vulnerabilities-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Assessment Run API from Amazon Inspector — 5 operation(s) for inspector assessment run.
+  name: Amazon Inspector Inspector Assessment Run API
+  phrasing_intents:
+  - id: DeleteAssessmentRun
+    intent: Delete an assessment run
+    question: How do I delete an assessment run I no longer need?
+  - id: DescribeAssessmentRuns
+    intent: Describe several assessment runs
+    question: What are the details of the assessment runs I passed in?
+  - id: ListAssessmentRuns
+    intent: List assessment runs for templates
+    question: Which assessment runs were created from my assessment templates?
+  - id: StartAssessmentRun
+    intent: Start an assessment run
+    question: How do I kick off a new assessment run from a template?
+  - id: StopAssessmentRun
+    intent: Stop an assessment run
+    question: How do I stop an assessment run that's still running?
+  phrasing_ops: 5
+  slug: amazon-inspector-assessment-run-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Assessment Target API from Amazon Inspector — 5 operation(s) for inspector assessment target.
+  name: Amazon Inspector Inspector Assessment Target API
+  phrasing_intents:
+  - id: CreateAssessmentTarget
+    intent: Create an assessment target
+    question: How do I create an assessment target for a resource group?
+  - id: DeleteAssessmentTarget
+    intent: Delete an assessment target
+    question: How do I remove an assessment target?
+  - id: DescribeAssessmentTargets
+    intent: Describe assessment targets
+    question: What is the resource group behind an assessment target?
+  - id: ListAssessmentTargets
+    intent: List assessment targets
+    question: Which assessment targets exist in my account?
+  - id: UpdateAssessmentTarget
+    intent: Update an assessment target
+    question: How do I change the resource group on an assessment target?
+  phrasing_ops: 5
+  slug: amazon-inspector-assessment-target-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Assessment Template API from Amazon Inspector — 4 operation(s) for inspector assessment template.
+  name: Amazon Inspector Inspector Assessment Template API
+  phrasing_intents:
+  - id: CreateAssessmentTemplate
+    intent: Create an assessment template
+    question: How do I create an assessment template for an assessment target?
+  - id: DeleteAssessmentTemplate
+    intent: Delete an assessment template
+    question: How do I delete an assessment template?
+  - id: DescribeAssessmentTemplates
+    intent: Describe assessment templates
+    question: What are the settings of specific assessment templates?
+  - id: ListAssessmentTemplates
+    intent: List assessment templates
+    question: Which assessment templates exist for my assessment targets?
+  phrasing_ops: 4
+  slug: amazon-inspector-assessment-template-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Cis API from Amazon Inspector — 9 operation(s) for inspector cis.
+  name: Amazon Inspector Inspector Cis API
+  phrasing_intents:
+  - id: CreateCisScanConfiguration
+    intent: Create a CIS scan configuration
+    question: How do I create a CIS scan configuration that runs on a schedule?
+  - id: DeleteCisScanConfiguration
+    intent: Delete a CIS scan configuration
+    question: How do I delete a CIS scan configuration?
+  - id: GetCisScanReport
+    intent: Get a CIS scan report
+    question: Can I download a CIS scan report as a PDF or CSV?
+  - id: GetCisScanResultDetails
+    intent: Get CIS scan results for a resource
+    question: What did a CIS scan find on a specific resource?
+  - id: ListCisScanConfigurations
+    intent: List CIS scan configurations
+    question: Which CIS scan configurations exist in my account?
+  - id: ListCisScanResultsAggregatedByChecks
+    intent: List CIS scan results grouped by check
+    question: Which CIS checks failed across my resources?
+  - id: ListCisScanResultsAggregatedByTargetResource
+    intent: List CIS scan results grouped by target resource
+    question: Which of my resources had the most CIS findings in a scan?
+  - id: ListCisScans
+    intent: List CIS scans
+    question: What CIS scans have run in my account?
+  phrasing_ops: 9
+  slug: amazon-inspector-cis-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Cissession API from Amazon Inspector — 4 operation(s) for inspector cissession.
+  name: Amazon Inspector Inspector Cissession API
+  phrasing_intents:
+  - id: SendCisSessionHealth
+    intent: Send a CIS session health report
+    question: How does the Inspector SSM plugin report CIS session health?
+  - id: SendCisSessionTelemetry
+    intent: Send CIS session telemetry
+    question: How do I send telemetry messages for a CIS session?
+  - id: StartCisSession
+    intent: Start a CIS session
+    question: How does the SSM plugin start a CIS scan session?
+  - id: StopCisSession
+    intent: Stop a CIS session
+    question: How do I stop a CIS session?
+  phrasing_ops: 4
+  slug: amazon-inspector-cissession-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Codesecurity API from Amazon Inspector — 15 operation(s) for inspector codesecurity.
+  name: Amazon Inspector Inspector Codesecurity API
+  phrasing_intents:
+  - id: BatchAssociateCodeSecurityScanConfiguration
+    intent: Associate repos with a code scan config
+    question: How do I attach several code repositories to one code security scan configuration at once?
+  - id: BatchDisassociateCodeSecurityScanConfiguration
+    intent: Disassociate repos from a code scan config
+    question: How do I detach several code repositories from a scan configuration?
+  - id: CreateCodeSecurityIntegration
+    intent: Create a code security integration
+    question: How do I connect a source code repository provider to Inspector2 for code scanning?
+  - id: CreateCodeSecurityScanConfiguration
+    intent: Create a code security scan configuration
+    question: How do I define a new code security scan configuration with a security level?
+  - id: DeleteCodeSecurityIntegration
+    intent: Delete a code security integration
+    question: How do I remove a code security integration I no longer use?
+  - id: DeleteCodeSecurityScanConfiguration
+    intent: Delete a code security scan configuration
+    question: How do I delete a code security scan configuration?
+  - id: GetCodeSecurityIntegration
+    intent: Get a code security integration
+    question: What type and details does a code security integration have?
+  - id: GetCodeSecurityScan
+    intent: Get a code security scan
+    question: How do I check the results of a specific code security scan?
+  phrasing_ops: 15
+  slug: amazon-inspector-codesecurity-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Connector API from Amazon Inspector — 4 operation(s) for inspector connector.
+  name: Amazon Inspector Inspector Connector API
+  phrasing_intents:
+  - id: CreateConnector
+    intent: Create a cloud provider connector
+    question: How do I link an external cloud provider to Inspector for vulnerability scanning?
+  - id: DeleteConnector
+    intent: Delete a connector
+    question: How do I remove a cloud provider connector from my account?
+  - id: ListConnectors
+    intent: List connectors in my account
+    question: Which cloud provider connectors are linked to my account?
+  - id: UpdateConnector
+    intent: Update a connector's description or provider details
+    question: How do I change the description of an existing connector?
+  phrasing_ops: 4
+  slug: amazon-inspector-connector-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Ondemand API from Amazon Inspector — 3 operation(s) for inspector ondemand.
+  name: Amazon Inspector Inspector Ondemand API
+  phrasing_intents:
+  - id: GetOnDemandScanStatus
+    intent: Check the status of an on-demand scan
+    question: Has my on-demand scan finished yet?
+  - id: ListOnDemandScans
+    intent: List on-demand scans for a resource
+    question: Which on-demand scans have been run against this resource?
+  - id: StartOnDemandScan
+    intent: Start an on-demand scan of a resource
+    question: How do I kick off a one-off scan of an AMI?
+  phrasing_ops: 3
+  slug: amazon-inspector-ondemand-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Operations API from Amazon Inspector — 23 operation(s) for inspector operations.
+  name: Amazon Inspector Inspector Operations API
+  phrasing_intents:
+  - id: PreviewAgents
+    intent: Preview agents on an assessment target
+    question: Which EC2 instances have agents installed for an assessment target?
+  - id: SubscribeToEvent
+    intent: Subscribe an SNS topic to an event
+    question: How do I get SNS notifications when a specified event happens?
+  - id: UnsubscribeFromEvent
+    intent: Unsubscribe an SNS topic from an event
+    question: How do I stop getting SNS notifications about an event?
+  - id: GetClustersForImage
+    intent: List clusters in an image
+    question: What clusters and metadata are associated with an image?
+  - id: ListConnectorScanConfigurations
+    intent: List Config connector scan configurations
+    question: Which scan configurations are set up for Config connectors?
+  - id: UpdateConnectorScanConfiguration
+    intent: Update a Config connector scan configuration
+    question: How do I change the scan settings for a Config connector?
+  - id: AddAttributesToFindings
+    intent: Assign attributes to findings
+    question: How do I tag findings with custom attributes?
+  - id: RemoveAttributesFromFindings
+    intent: Remove attributes from findings
+    question: How do I remove an attribute from findings?
+  phrasing_ops: 23
+  slug: amazon-inspector-operations-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
   description: The Organization Configuration API from Amazon Inspector — 2 operation(s) for organization configuration.
   name: Amazon Inspector Organization Configuration API
+  phrasing_intents:
+  - id: DescribeOrganizationConfiguration
+    intent: Get the organization's Inspector configuration
+    question: What auto-enable settings does my organization have for Inspector2?
+  - id: UpdateOrganizationConfiguration
+    intent: Update the organization's Inspector configuration
+    question: How do I turn on auto-enable for Inspector scanning across my organization?
+  phrasing_ops: 2
   slug: amazon-inspector-organization-configuration-api
-artifact_total: 663
+artifact_total: 811
+asyncapis:
+- description: ''
+  name: Amazon Inspector Webhooks
+  slug: amazon-inspector-webhooks
 collections:
 - collection_type: postman
   name: Inspector2 Accountpermissions API
@@ -296,6 +725,102 @@ collections:
   name: Amazon Inspector API
   slug: open-amazon-inspector
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/rules/amazon-inspector-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-inspector-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/rules/amazon-inspector-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-inspector-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/rules/amazon-inspector-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-inspector-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/vocabulary/amazon-inspector-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-inspector-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/asyncapi/amazon-inspector-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/amazon-inspector-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/data-model/amazon-inspector-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-inspector-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/errors/amazon-inspector-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-inspector-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/conformance/amazon-inspector-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-inspector-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-inspector/llms/amazon-inspector-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-inspector-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-inspector/well-known/amazon-inspector-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-inspector-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-inspector/well-known/amazon-inspector-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-inspector-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-inspector/hosts/amazon-inspector-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-inspector-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-inspector/integrations/amazon-inspector-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-inspector-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-inspector/vendors/amazon-inspector-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-inspector-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-inspector/packages/amazon-inspector-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-inspector-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-inspector/packages/amazon-inspector-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-inspector-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-inspector/plans/amazon-inspector-plans-pricing.yml
   title: ''
@@ -313,7 +838,7 @@ common:
   url: finops/amazon-inspector-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-inspector/capabilities/amazon-inspector-capability-edges.yml
-  title: ''
+  title: Amazon Inspector Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-inspector-capability-edges.yml
 - group: build
@@ -412,6 +937,20 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-inspector-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-inspector/terms/amazon-inspector-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-inspector-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-inspector/compliance/amazon-inspector-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-inspector-compliance.yml
 created: '2026-03-16'
 description: Amazon Inspector is an automated vulnerability management service that continually scans AWS workloads for software vulnerabilities and unintended network exposure, providing detailed findings and prioritized remediation guidance.
 examples:
@@ -958,10 +1497,419 @@ finops:
   slug: amazon-inspector-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-inspector.png
+integrations:
+- description: Automatically scans container images stored in Elastic Container Registry.
+  name: Amazon ECR
+- description: Sends all findings to Security Hub for centralized visibility.
+  name: AWS Security Hub
+- description: Manages Inspector across all organizational accounts.
+  name: AWS Organizations
 json_schemas:
+- name: AssociateMemberRequest
+  property_count: 1
+  slug: amazon-inspector-associate-member-request
+- name: AssociateMemberResponse
+  property_count: 1
+  slug: amazon-inspector-associate-member-response
+- name: BatchGetAccountStatusRequest
+  property_count: 1
+  slug: amazon-inspector-batch-get-account-status-request
+- name: BatchGetAccountStatusResponse
+  property_count: 2
+  slug: amazon-inspector-batch-get-account-status-response
+- name: BatchGetCodeSnippetRequest
+  property_count: 1
+  slug: amazon-inspector-batch-get-code-snippet-request
+- name: BatchGetCodeSnippetResponse
+  property_count: 2
+  slug: amazon-inspector-batch-get-code-snippet-response
+- name: BatchGetFreeTrialInfoRequest
+  property_count: 1
+  slug: amazon-inspector-batch-get-free-trial-info-request
+- name: BatchGetFreeTrialInfoResponse
+  property_count: 2
+  slug: amazon-inspector-batch-get-free-trial-info-response
+- name: BatchGetMemberEc2DeepInspectionStatusRequest
+  property_count: 1
+  slug: amazon-inspector-batch-get-member-ec2-deep-inspection-status-request
+- name: BatchGetMemberEc2DeepInspectionStatusResponse
+  property_count: 2
+  slug: amazon-inspector-batch-get-member-ec2-deep-inspection-status-response
+- name: BatchUpdateMemberEc2DeepInspectionStatusRequest
+  property_count: 1
+  slug: amazon-inspector-batch-update-member-ec2-deep-inspection-status-request
+- name: BatchUpdateMemberEc2DeepInspectionStatusResponse
+  property_count: 2
+  slug: amazon-inspector-batch-update-member-ec2-deep-inspection-status-response
+- name: CancelSbomExportRequest
+  property_count: 1
+  slug: amazon-inspector-cancel-sbom-export-request
+- name: CancelSbomExportResponse
+  property_count: 1
+  slug: amazon-inspector-cancel-sbom-export-response
+- name: CreateAssessmentTargetRequest
+  property_count: 2
+  slug: amazon-inspector-create-assessment-target-request
+- name: CreateAssessmentTemplateRequest
+  property_count: 5
+  slug: amazon-inspector-create-assessment-template-request
+- name: CreateAssessmentTemplateResponse
+  property_count: 1
+  slug: amazon-inspector-create-assessment-template-response
+- name: CreateCisScanConfigurationRequest
+  property_count: 5
+  slug: amazon-inspector-create-cis-scan-configuration-request
+- name: CreateConnectorRequest
+  property_count: 6
+  slug: amazon-inspector-create-connector-request
+- name: CreateConnectorResponse
+  property_count: 1
+  slug: amazon-inspector-create-connector-response
+- name: CreateFilterRequest
+  property_count: 6
+  slug: amazon-inspector-create-filter-request
+- name: CreateFilterResponse
+  property_count: 1
+  slug: amazon-inspector-create-filter-response
+- name: CreateFindingsReportRequest
+  property_count: 3
+  slug: amazon-inspector-create-findings-report-request
+- name: CreateSbomExportRequest
+  property_count: 3
+  slug: amazon-inspector-create-sbom-export-request
+- name: CreateSbomExportResponse
+  property_count: 1
+  slug: amazon-inspector-create-sbom-export-response
+- name: DeleteAssessmentTemplateRequest
+  property_count: 1
+  slug: amazon-inspector-delete-assessment-template-request
+- name: DeleteConnectorRequest
+  property_count: 1
+  slug: amazon-inspector-delete-connector-request
+- name: DeleteFilterResponse
+  property_count: 1
+  slug: amazon-inspector-delete-filter-response
+- name: DescribeAssessmentRunsRequest
+  property_count: 1
+  slug: amazon-inspector-describe-assessment-runs-request
+- name: DescribeAssessmentRunsResponse
+  property_count: 2
+  slug: amazon-inspector-describe-assessment-runs-response
+- name: DescribeAssessmentTargetsRequest
+  property_count: 1
+  slug: amazon-inspector-describe-assessment-targets-request
+- name: DescribeAssessmentTargetsResponse
+  property_count: 2
+  slug: amazon-inspector-describe-assessment-targets-response
+- name: DescribeAssessmentTemplatesResponse
+  property_count: 2
+  slug: amazon-inspector-describe-assessment-templates-response
+- name: DescribeOrganizationConfigurationRequest
+  property_count: 0
+  slug: amazon-inspector-describe-organization-configuration-request
+- name: DescribeOrganizationConfigurationResponse
+  property_count: 2
+  slug: amazon-inspector-describe-organization-configuration-response
+- name: DisableDelegatedAdminAccountRequest
+  property_count: 1
+  slug: amazon-inspector-disable-delegated-admin-account-request
+- name: DisableDelegatedAdminAccountResponse
+  property_count: 1
+  slug: amazon-inspector-disable-delegated-admin-account-response
+- name: DisableRequest
+  property_count: 2
+  slug: amazon-inspector-disable-request
+- name: DisableResponse
+  property_count: 2
+  slug: amazon-inspector-disable-response
+- name: DisassociateMemberResponse
+  property_count: 1
+  slug: amazon-inspector-disassociate-member-response
+- name: EnableDelegatedAdminAccountRequest
+  property_count: 2
+  slug: amazon-inspector-enable-delegated-admin-account-request
+- name: EnableDelegatedAdminAccountResponse
+  property_count: 1
+  slug: amazon-inspector-enable-delegated-admin-account-response
+- name: EnableRequest
+  property_count: 3
+  slug: amazon-inspector-enable-request
+- name: EnableResponse
+  property_count: 2
+  slug: amazon-inspector-enable-response
+- name: GetCisScanResultDetailsRequest
+  property_count: 8
+  slug: amazon-inspector-get-cis-scan-result-details-request
+- name: GetCodeSecurityIntegrationResponse
+  property_count: 9
+  slug: amazon-inspector-get-code-security-integration-response
+- name: GetCodeSecurityScanConfigurationResponse
+  property_count: 8
+  slug: amazon-inspector-get-code-security-scan-configuration-response
+- name: GetCodeSecurityScanResponse
+  property_count: 8
+  slug: amazon-inspector-get-code-security-scan-response
+- name: GetConfigurationRequest
+  property_count: 1
+  slug: amazon-inspector-get-configuration-request
+- name: GetConfigurationResponse
+  property_count: 3
+  slug: amazon-inspector-get-configuration-response
+- name: GetEc2DeepInspectionConfigurationRequest
+  property_count: 0
+  slug: amazon-inspector-get-ec2-deep-inspection-configuration-request
+- name: GetEc2DeepInspectionConfigurationResponse
+  property_count: 4
+  slug: amazon-inspector-get-ec2-deep-inspection-configuration-response
+- name: GetEncryptionKeyRequest
+  property_count: 2
+  slug: amazon-inspector-get-encryption-key-request
+- name: GetEncryptionKeyResponse
+  property_count: 1
+  slug: amazon-inspector-get-encryption-key-response
+- name: GetExclusionsPreviewRequest
+  property_count: 5
+  slug: amazon-inspector-get-exclusions-preview-request
+- name: GetExclusionsPreviewResponse
+  property_count: 3
+  slug: amazon-inspector-get-exclusions-preview-response
+- name: GetFindingsReportStatusResponse
+  property_count: 6
+  slug: amazon-inspector-get-findings-report-status-response
+- name: GetMemberRequest
+  property_count: 1
+  slug: amazon-inspector-get-member-request
+- name: GetOnDemandScanStatusRequest
+  property_count: 3
+  slug: amazon-inspector-get-on-demand-scan-status-request
+- name: GetOnDemandScanStatusResponse
+  property_count: 7
+  slug: amazon-inspector-get-on-demand-scan-status-response
+- name: GetSbomExportRequest
+  property_count: 1
+  slug: amazon-inspector-get-sbom-export-request
+- name: GetSbomExportResponse
+  property_count: 7
+  slug: amazon-inspector-get-sbom-export-response
+- name: InspectorListFindingsRequest
+  property_count: 4
+  slug: amazon-inspector-inspector-list-findings-request
+- name: InspectorListFindingsResponse
+  property_count: 2
+  slug: amazon-inspector-inspector-list-findings-response
+- name: InspectorListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-inspector-inspector-list-tags-for-resource-request
+- name: InspectorListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-inspector-inspector-list-tags-for-resource-response
+- name: ListAccountPermissionsRequest
+  property_count: 3
+  slug: amazon-inspector-list-account-permissions-request
+- name: ListAccountPermissionsResponse
+  property_count: 2
+  slug: amazon-inspector-list-account-permissions-response
+- name: ListAssessmentRunAgentsRequest
+  property_count: 4
+  slug: amazon-inspector-list-assessment-run-agents-request
+- name: ListAssessmentRunsRequest
+  property_count: 4
+  slug: amazon-inspector-list-assessment-runs-request
+- name: ListAssessmentRunsResponse
+  property_count: 2
+  slug: amazon-inspector-list-assessment-runs-response
+- name: ListAssessmentTargetsRequest
+  property_count: 3
+  slug: amazon-inspector-list-assessment-targets-request
+- name: ListAssessmentTargetsResponse
+  property_count: 2
+  slug: amazon-inspector-list-assessment-targets-response
+- name: ListAssessmentTemplatesRequest
+  property_count: 4
+  slug: amazon-inspector-list-assessment-templates-request
+- name: ListAssessmentTemplatesResponse
+  property_count: 2
+  slug: amazon-inspector-list-assessment-templates-response
+- name: ListCisScanConfigurationsRequest
+  property_count: 5
+  slug: amazon-inspector-list-cis-scan-configurations-request
+- name: ListCisScanResultsAggregatedByChecksRequest
+  property_count: 6
+  slug: amazon-inspector-list-cis-scan-results-aggregated-by-checks-request
+- name: ListCisScanResultsAggregatedByTargetResourceRequest
+  property_count: 6
+  slug: amazon-inspector-list-cis-scan-results-aggregated-by-target-resource-request
+- name: ListCisScansRequest
+  property_count: 6
+  slug: amazon-inspector-list-cis-scans-request
+- name: ListCodeSecurityScanConfigurationAssociationsRequest
+  property_count: 3
+  slug: amazon-inspector-list-code-security-scan-configuration-associations-request
+- name: ListConnectorsRequest
+  property_count: 3
+  slug: amazon-inspector-list-connectors-request
+- name: ListConnectorsResponse
+  property_count: 2
+  slug: amazon-inspector-list-connectors-response
+- name: ListCoverageRequest
+  property_count: 3
+  slug: amazon-inspector-list-coverage-request
+- name: ListCoverageResponse
+  property_count: 2
+  slug: amazon-inspector-list-coverage-response
+- name: ListCoverageStatisticsRequest
+  property_count: 3
+  slug: amazon-inspector-list-coverage-statistics-request
+- name: ListCoverageStatisticsResponse
+  property_count: 3
+  slug: amazon-inspector-list-coverage-statistics-response
+- name: ListDelegatedAdminAccountsRequest
+  property_count: 2
+  slug: amazon-inspector-list-delegated-admin-accounts-request
+- name: ListDelegatedAdminAccountsResponse
+  property_count: 2
+  slug: amazon-inspector-list-delegated-admin-accounts-response
+- name: ListEventSubscriptionsRequest
+  property_count: 3
+  slug: amazon-inspector-list-event-subscriptions-request
+- name: ListExclusionsRequest
+  property_count: 3
+  slug: amazon-inspector-list-exclusions-request
+- name: ListFiltersRequest
+  property_count: 4
+  slug: amazon-inspector-list-filters-request
+- name: ListFiltersResponse
+  property_count: 2
+  slug: amazon-inspector-list-filters-response
+- name: ListFindingAggregationsRequest
+  property_count: 5
+  slug: amazon-inspector-list-finding-aggregations-request
+- name: ListFindingAggregationsResponse
+  property_count: 3
+  slug: amazon-inspector-list-finding-aggregations-response
+- name: ListFindingsRequest
+  property_count: 4
+  slug: amazon-inspector-list-findings-request
+- name: ListFindingsResponse
+  property_count: 2
+  slug: amazon-inspector-list-findings-response
+- name: ListMembersRequest
+  property_count: 3
+  slug: amazon-inspector-list-members-request
+- name: ListMembersResponse
+  property_count: 2
+  slug: amazon-inspector-list-members-response
+- name: ListOnDemandScansRequest
+  property_count: 4
+  slug: amazon-inspector-list-on-demand-scans-request
+- name: ListOnDemandScansResponse
+  property_count: 2
+  slug: amazon-inspector-list-on-demand-scans-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-inspector-list-tags-for-resource-request
+- name: ListUsageTotalsRequest
+  property_count: 3
+  slug: amazon-inspector-list-usage-totals-request
+- name: ListUsageTotalsResponse
+  property_count: 2
+  slug: amazon-inspector-list-usage-totals-response
+- name: PreviewAgentsRequest
+  property_count: 3
+  slug: amazon-inspector-preview-agents-request
+- name: ResetEncryptionKeyRequest
+  property_count: 2
+  slug: amazon-inspector-reset-encryption-key-request
+- name: ResetEncryptionKeyResponse
+  property_count: 0
+  slug: amazon-inspector-reset-encryption-key-response
 - name: Amazon Inspector Finding Definition
   property_count: 15
   slug: amazon-inspector
+- name: SearchVulnerabilitiesRequest
+  property_count: 2
+  slug: amazon-inspector-search-vulnerabilities-request
+- name: SearchVulnerabilitiesResponse
+  property_count: 2
+  slug: amazon-inspector-search-vulnerabilities-response
+- name: SendCisSessionHealthRequest
+  property_count: 2
+  slug: amazon-inspector-send-cis-session-health-request
+- name: SendCisSessionHealthResponse
+  property_count: 0
+  slug: amazon-inspector-send-cis-session-health-response
+- name: SendCisSessionTelemetryRequest
+  property_count: 3
+  slug: amazon-inspector-send-cis-session-telemetry-request
+- name: SendCisSessionTelemetryResponse
+  property_count: 0
+  slug: amazon-inspector-send-cis-session-telemetry-response
+- name: SetTagsForResourceRequest
+  property_count: 2
+  slug: amazon-inspector-set-tags-for-resource-request
+- name: StartAssessmentRunRequest
+  property_count: 2
+  slug: amazon-inspector-start-assessment-run-request
+- name: StartCisSessionRequest
+  property_count: 2
+  slug: amazon-inspector-start-cis-session-request
+- name: StartOnDemandScanRequest
+  property_count: 3
+  slug: amazon-inspector-start-on-demand-scan-request
+- name: StartOnDemandScanResponse
+  property_count: 1
+  slug: amazon-inspector-start-on-demand-scan-response
+- name: StopAssessmentRunRequest
+  property_count: 2
+  slug: amazon-inspector-stop-assessment-run-request
+- name: StopCisSessionRequest
+  property_count: 3
+  slug: amazon-inspector-stop-cis-session-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-inspector-tag-resource-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-inspector-untag-resource-request
+- name: UpdateAssessmentTargetRequest
+  property_count: 3
+  slug: amazon-inspector-update-assessment-target-request
+- name: UpdateConfigurationRequest
+  property_count: 5
+  slug: amazon-inspector-update-configuration-request
+- name: UpdateConfigurationResponse
+  property_count: 0
+  slug: amazon-inspector-update-configuration-response
+- name: UpdateConnectorRequest
+  property_count: 3
+  slug: amazon-inspector-update-connector-request
+- name: UpdateEc2DeepInspectionConfigurationRequest
+  property_count: 2
+  slug: amazon-inspector-update-ec2-deep-inspection-configuration-request
+- name: UpdateEc2DeepInspectionConfigurationResponse
+  property_count: 4
+  slug: amazon-inspector-update-ec2-deep-inspection-configuration-response
+- name: UpdateEncryptionKeyRequest
+  property_count: 3
+  slug: amazon-inspector-update-encryption-key-request
+- name: UpdateEncryptionKeyResponse
+  property_count: 0
+  slug: amazon-inspector-update-encryption-key-response
+- name: UpdateFilterRequest
+  property_count: 6
+  slug: amazon-inspector-update-filter-request
+- name: UpdateOrgEc2DeepInspectionConfigurationRequest
+  property_count: 1
+  slug: amazon-inspector-update-org-ec2-deep-inspection-configuration-request
+- name: UpdateOrgEc2DeepInspectionConfigurationResponse
+  property_count: 0
+  slug: amazon-inspector-update-org-ec2-deep-inspection-configuration-response
+- name: UpdateOrganizationConfigurationRequest
+  property_count: 1
+  slug: amazon-inspector-update-organization-configuration-request
+- name: UpdateOrganizationConfigurationResponse
+  property_count: 1
+  slug: amazon-inspector-update-organization-configuration-response
 - name: AccountAggregationResponse
   property_count: 2
   slug: inspector-account-aggregation-response
@@ -2176,13 +3124,13 @@ modified: '2026-05-19'
 name: Amazon Inspector
 nav: Providers
 network: true
-overview: 'Amazon Inspector publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accountpermissions API, Codesnippet API, Configuration API, and 19 more. Tagged areas include Amazon Web Services, Compliance, Container Security, EC2, and Lambda.
+overview: 'Amazon Inspector is listed with 31 APIs on the [APIs.io](https://apis.io/) network, including Accountpermissions API, Codesnippet API, Configuration API, and 28 more. Tagged areas include Amazon Web Services, Compliance, Container Security, EC2, and Lambda.
 
 
-  The Amazon Inspector catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Inspector catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Amazon Inspector''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 19 more developer resources.'
+  Amazon Inspector''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 42 more developer resources.'
 plans:
 - name: Amazon Inspector Plans Pricing
   plan_count: 11
@@ -2190,7 +3138,7 @@ plans:
 - name: Amazon Inspector Price Estimates
   plan_count: 0
   slug: amazon-inspector-price-estimates
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: Amazon Inspector Rate Limits
@@ -2208,6 +3156,18 @@ rules:
     warn: 4
   slug: amazon-inspector-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Amazon Inspector API Rules
+  rule_count: 65
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 2
+    warn: 4
+  slug: amazon-inspector-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -2220,39 +3180,58 @@ rules:
     warn: 10
   slug: amazon-inspector-spectral-rules
 score:
-  band: strong
-  composite: 61.3
+  band: exemplar
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.29
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
+    artifact_dirs: 41
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 62.2
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 61.3
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 82.3
+    developer_ergonomics: 64.0
+    discoverability: 91.1
+    operational_transparency: 42.9
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 22
+      marker_coverage: 100.0
+      total: 31
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

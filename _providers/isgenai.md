@@ -18,34 +18,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: false
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 55.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Isgenai Agentic Access
+  name: isGenAI Agentic Access
   operation_count: 7
   slug: isgenai-agentic-access
   summary_line: 7 operations · 5 acting
@@ -63,6 +75,7 @@ apis:
   slug: isgenai-content-credentials-api
 - baseURL: https://isgenai.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Service liveness
   name: isGenAI Health API
   slug: isgenai-health-api
@@ -76,8 +89,13 @@ apis:
   description: Read supported saved image prompts or request optional reconstruction when available
   name: isGenAI Prompts API
   slug: isgenai-prompts-api
-artifact_total: 25
+artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/isgenai/capabilities/isgenai-capability-edges.yml
+  title: isGenAI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/isgenai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/isgenai/agentic-access/isgenai-agentic-access.yml
   title: ''
@@ -208,6 +226,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://isgenai.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/isgenai/terms/isgenai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/isgenai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/isgenai/privacy/isgenai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/isgenai-privacy-policy.yml
 created: '2026-11-02'
 description: isGenAI provides a free AI detection service for images, text, code and links. It analyses uploaded files or URLs and returns evidence such as Content Credentials (C2PA), AI labels, saved prompts, and AI‑use statements. The service is private by default, requires no API key or account, and offers a public HTTP API that returns JSON with detection results, supporting formats PNG, JPG, WEBP, AVIF, TIFF and up to 16 000 characters of text. The platform also supplies tools for image metadata, prompt extraction, and workflow inspection, all accessible via a web interface.
 image: https://isgenai.com/icon-512.png
@@ -218,12 +246,21 @@ json_schemas:
 - name: CheckResponse
   property_count: 18
   slug: isgenai-check-response
+- name: Health
+  property_count: 4
+  slug: isgenai-health
 - name: JsonCheckInput
   property_count: 10
   slug: isgenai-json-check-input
 - name: JsonPromptInput
   property_count: 6
   slug: isgenai-json-prompt-input
+- name: JsonRpcMessage
+  property_count: 0
+  slug: isgenai-json-rpc-message
+- name: JsonRpcResponse
+  property_count: 0
+  slug: isgenai-json-rpc-response
 - name: MultipartCheckInput
   property_count: 9
   slug: isgenai-multipart-check-input
@@ -244,17 +281,17 @@ modified: '2026-11-02'
 name: isGenAI
 nav: Providers
 network: true
-overview: 'isGenAI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checks API, Content Credentials API, Health API, and 2 more. Tagged areas include Artificial Intelligence, Detector, Image, Text, and Code.
+overview: 'isGenAI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Checks API, Content Credentials API, Health API, and 2 more. Tagged areas include Artificial Intelligence, Detector, Image, Text, and Code.
 
 
   The isGenAI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  isGenAI''s developer surface includes changelog, documentation, API reference, getting-started guide, support, pricing, and 22 more developer resources.'
+  isGenAI''s developer surface includes changelog, documentation, API reference, getting-started guide, support, pricing, and 25 more developer resources.'
 random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Isgenai Rate Limits
+  name: isGenAI Rate Limits
   slug: isgenai-rate-limits
 rules:
 - authorship: generated
@@ -269,28 +306,42 @@ rules:
     info: 4
     warn: 3
   slug: isgenai-rules
-scopes:
-- name: Isgenai Scopes
-  scope_count: 0
-  slug: isgenai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.62
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 62.1
-    developer_ergonomics: 27.9
-    discoverability: 65.0
-    operational_transparency: 18.4
+    contract_quality: 69.6
+    developer_ergonomics: 48.1
+    discoverability: 85.0
+    operational_transparency: 23.8
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -306,38 +357,44 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/isgenai/isgenai-2026-12-08T221339.png
 security:
 - kind: authentication
-  name: Isgenai Authentication
+  name: isGenAI Authentication
   slug: isgenai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Isgenai Domain Security
+  name: isGenAI Domain Security
   slug: isgenai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Isgenai Vulnerability Disclosure
+  name: isGenAI Vulnerability Disclosure
   slug: isgenai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5
 skills:
 - name: check-image
   slug: isgenai-check-image
+  url: https://artifacts.apis.io/isgenai/skills/isgenai-check-image.md
 - name: check-text
   slug: isgenai-check-text
+  url: https://artifacts.apis.io/isgenai/skills/isgenai-check-text.md
 - name: check-url
   slug: isgenai-check-url
+  url: https://artifacts.apis.io/isgenai/skills/isgenai-check-url.md
 - name: extract-saved-prompt
   slug: isgenai-extract-saved-prompt
+  url: https://artifacts.apis.io/isgenai/skills/isgenai-extract-saved-prompt.md
 - name: read-content-credentials
   slug: isgenai-read-content-credentials
+  url: https://artifacts.apis.io/isgenai/skills/isgenai-read-content-credentials.md
 slug: isgenai
 tags:
 - Artificial Intelligence

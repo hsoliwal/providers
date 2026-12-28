@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,30 +21,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Kegg Agentic Access
+  name: Kyoto Encyclopedia of Genes and Genomes (KEGG) Agentic Access
   operation_count: 13
   slug: kegg-agentic-access
   summary_line: 13 operations
@@ -138,6 +153,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kegg-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/kegg/terms/kegg-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kegg-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kegg/eligibility/kegg-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kegg-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kegg/data-license/kegg-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kegg-data-license.yml
 created: '2026-06-13'
 description: The Kyoto Encyclopedia of Genes and Genomes (KEGG) is an integrated database resource for understanding high-level functions and utilities of biological systems from molecular-level information derived from genome sequencing and other high-throughput experiments. The KEGG REST API at rest.kegg.jp provides programmatic access to KEGG databases covering biological pathways, metabolic networks, molecular interactions, drug targets, disease associations, chemical compounds, genomic sequences, and functional orthologs across thousands of organisms. The API exposes seven core operations — info, list, find, get, conv, link, and ddi — enabling identifier conversion, cross-database linking, keyword and structure searches, and full entry retrieval in text, KGML, and JSON formats. Academic use is free via the REST API; FTP and commercial access require subscriptions managed through NPO Bioinformatics Japan and Pathway Solutions.
 finops:
@@ -154,18 +184,18 @@ modified: '2026-09-16'
 name: Kyoto Encyclopedia of Genes and Genomes (KEGG)
 nav: Providers
 network: true
-overview: 'Kyoto Encyclopedia of Genes and Genomes (KEGG) publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including conv API, ddi API, Find API, and 5 more. Tagged areas include Bioinformatics, Genomics, Life Sciences, Pathways, and Metabolomics.
+overview: 'Kyoto Encyclopedia of Genes and Genomes (KEGG) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including conv API, ddi API, Find API, and 5 more. Tagged areas include Bioinformatics, Genomics, Life Sciences, Pathways, and Metabolomics.
 
 
   The Kyoto Encyclopedia of Genes and Genomes (KEGG) catalog on APIs.io includes 1 Spectral governance ruleset.'
 plans:
-- name: Kegg Rest Api
+- name: Kyoto Encyclopedia of Genes and Genomes (KEGG) Rest Api
   plan_count: 4
   slug: kegg-rest-api
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Kegg Rest Api
+  name: Kyoto Encyclopedia of Genes and Genomes (KEGG) Rest Api
   slug: kegg-rest-api
 rules:
 - authorship: generated
@@ -182,9 +212,20 @@ rules:
   slug: kegg-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 12.1
+      score: 3.9
+      weight: 0.15
+    base: 29.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.08
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -192,13 +233,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 48.4
-    developer_ergonomics: 9.5
-    discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 26.7
+    contract_quality: 55.6
+    developer_ergonomics: 9.3
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 28.1
   provenance:
     agentic_access: derived
     contracts:
@@ -211,9 +252,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -222,7 +263,7 @@ score:
 screenshot: https://apis.io/screenshots/kegg/kegg-2026-06-20T183941.png
 security:
 - kind: domain-security
-  name: Kegg Domain Security
+  name: Kyoto Encyclopedia of Genes and Genomes (KEGG) Domain Security
   slug: kegg-domain-security
   summary_line: TLSv1.2
 slug: kegg

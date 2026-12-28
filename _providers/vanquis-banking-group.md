@@ -14,33 +14,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -162,7 +174,7 @@ artifact_total: 29
 common:
 - group: other
   href: https://artifacts.apis.io/vanquis-banking-group/capabilities/vanquis-banking-group-capability-edges.yml
-  title: ''
+  title: Vanquis Banking Group Business Capability Map
   type: CapabilityMap
   url: capabilities/vanquis-banking-group-capability-edges.yml
 - group: auth
@@ -190,7 +202,7 @@ common:
   type: Website
   url: https://www.vanquis.com/
 - group: company
-  title: ''
+  title: Group / Investor site
   type: Website
   url: https://www.vanquisbankinggroup.com/
 - group: start
@@ -267,17 +279,17 @@ common:
   url: llms/vanquis-banking-group-llms.txt
 - group: other
   href: https://artifacts.apis.io/vanquis-banking-group/overlays/vanquis-banking-group-aisp-overlay.yaml
-  title: ''
+  title: Account and Transaction (AIS) enhancements
   type: Overlay
   url: overlays/vanquis-banking-group-aisp-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/vanquis-banking-group/overlays/vanquis-banking-group-pisp-overlay.yaml
-  title: ''
+  title: Payment Initiation (PIS) enhancements
   type: Overlay
   url: overlays/vanquis-banking-group-pisp-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/vanquis-banking-group/overlays/vanquis-banking-group-cbpii-overlay.yaml
-  title: ''
+  title: Confirmation of Funds (CBPII) enhancements
   type: Overlay
   url: overlays/vanquis-banking-group-cbpii-overlay.yaml
 - group: design
@@ -287,14 +299,34 @@ common:
   url: data-model/vanquis-banking-group-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/vanquis-banking-group/skills/vanquis-read-account-transactions.md
-  title: ''
+  title: Read Vanquis account and transaction data (AIS)
   type: AgentSkill
   url: skills/vanquis-read-account-transactions.md
 - group: agent
   href: https://artifacts.apis.io/vanquis-banking-group/skills/vanquis-initiate-domestic-payment.md
-  title: ''
+  title: Initiate a domestic payment from Vanquis (PIS)
   type: AgentSkill
   url: skills/vanquis-initiate-domestic-payment.md
+- group: commercial
+  href: https://artifacts.apis.io/vanquis-banking-group/terms/vanquis-banking-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vanquis-banking-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vanquis-banking-group/eligibility/vanquis-banking-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vanquis-banking-group-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vanquis-banking-group/ai-preferences/vanquis-banking-group-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vanquis-banking-group-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vanquis-banking-group/data-license/vanquis-banking-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vanquis-banking-group-data-license.yml
 created: '2026-07-23'
 description: Vanquis Banking Group plc (formerly Provident Financial plc, rebranded 2023) is a UK specialist non-prime lender and savings bank headquartered in Bradford, England, listed on the London Stock Exchange under the ticker VANQ and serving around 1.75 million customers under the Vanquis, Moneybarn and Snoop brands. It offers credit cards, unsecured personal loans, second-charge mortgages, retail savings (easy-access, fixed-rate, notice and ISA accounts) and consumer vehicle finance to customers underserved by mainstream lenders. Its banking subsidiary, Vanquis Bank Limited, is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority (Financial Services Register no. 221156) and, as an FCA-authorised ASPSP, is a UK Open Banking participant (not one of the CMA9). Vanquis exposes the OBIE Read/Write API family - Account and Transaction Information (AIS), Payment Initiation (PIS) and Confirmation of Funds (CBPII) at v3.1.10 - plus Dynamic Client
   Registration, onboarded and secured through the Open Banking Directory under the PSD2 / FAPI security profile (OAuth2/OIDC, mutual-TLS and strong customer authentication). As a credit-card and savings specialist with no branch or current-account estate, Vanquis publishes no public Open Data (ATM/Branch/PCA/BCA) API.
@@ -304,14 +336,14 @@ modified: '2026-07-23'
 name: Vanquis Banking Group
 nav: Providers
 network: true
-overview: 'Vanquis Banking Group publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access API, Accounts API, Balances API, and 19 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Vanquis Banking Group publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account Access API, Accounts API, Balances API, and 19 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Vanquis Banking Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Vanquis Banking Group''s developer surface includes authentication, documentation, signup flow, support, and 25 more developer resources.'
-random_paper: 16
+  Vanquis Banking Group''s developer surface includes authentication, documentation, signup flow, support, and 29 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -333,8 +365,25 @@ scopes:
 score:
   band: developing
   composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 20.4
+      score: 34.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.87
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -342,12 +391,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 44.4
-    developer_ergonomics: 44.6
+    contract_quality: 48.3
+    developer_ergonomics: 43.6
     discoverability: 69.6
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -372,13 +421,15 @@ score:
     jurisdictions:
     - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: uk-open-banking
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 44.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -397,8 +448,10 @@ skill_count: 2
 skills:
 - name: Initiate a domestic payment from Vanquis (PIS)
   slug: vanquis-initiate-domestic-payment
+  url: https://artifacts.apis.io/vanquis-banking-group/skills/vanquis-initiate-domestic-payment.md
 - name: Read Vanquis account and transaction data (AIS)
   slug: vanquis-read-account-transactions
+  url: https://artifacts.apis.io/vanquis-banking-group/skills/vanquis-read-account-transactions.md
 slug: vanquis-banking-group
 tags:
 - Financial Services

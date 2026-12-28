@@ -13,30 +13,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 3.2
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,6 +69,10 @@ common:
   title: ''
   type: Website
   url: https://www.hewlett-packard.com
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/hewlettpackard/cmf
 description: Hewlett-Packard was a multinational information technology company that developed and provided a wide variety of hardware components, software, and related services before splitting into HP Inc. and Hewlett Packard Enterprise.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hewlett-packard.png
 layout: provider
@@ -65,10 +81,21 @@ name: Hewlett-Packard
 nav: Providers
 network: true
 overview: Hewlett-Packard is profiled on the [APIs.io](https://apis.io/) network.
-random_paper: 0
+random_paper: 16
 score:
   band: minimal
-  composite: 2.3
+  composite: 3.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 5.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.17
   coverage:
     artifact_dirs: 4
     catalog_earned: 19.0
@@ -81,18 +108,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
+    developer_ergonomics: 6.3
     discoverability: 33.9
-    operational_transparency: 2.6
-  previous_composite: 2.3
+    operational_transparency: 4.8
+  previous_composite: 3.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -101,7 +129,7 @@ score:
 screenshot: https://apis.io/screenshots/hewlett-packard/hewlett-packard-2026-06-20T182702.png
 security:
 - kind: domain-security
-  name: Hewlett Packard Domain Security
+  name: Hewlett-Packard Domain Security
   slug: hewlett-packard-domain-security
   summary_line: DMARC
 slug: hewlett-packard

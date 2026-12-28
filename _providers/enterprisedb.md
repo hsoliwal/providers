@@ -11,36 +11,49 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 40.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Enterprisedb Agentic Access
+  name: EDB Agentic Access
   operation_count: 2
   slug: enterprisedb-agentic-access
   summary_line: 2 operations
@@ -48,6 +61,14 @@ api_count: 1
 apis:
 - description: The utility API from EDB — 2 operation(s) for utility.
   name: EDB Utility API
+  phrasing_intents:
+  - id: diagnose
+    intent: Get barman diagnose information
+    question: Is barman configured correctly for my Postgres backups?
+  - id: status
+    intent: Check the Postgres Backup API App status
+    question: Is the Postgres Backup API App up and running?
+  phrasing_ops: 2
   slug: enterprisedb-utility-api
 artifact_total: 10
 common:
@@ -218,12 +239,36 @@ common:
   title: ''
   type: Blog
   url: https://www.enterprisedb.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/enterprisedb/terms/enterprisedb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/enterprisedb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/enterprisedb/privacy/enterprisedb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/enterprisedb-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/enterprisedb/eligibility/enterprisedb-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/enterprisedb-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/enterprisedb/ai-preferences/enterprisedb-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/enterprisedb-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/enterprisedb/edb-agent-skills
 created: '2026-10-03'
 description: EnterpriseDB (EDB) provides enterprise-class PostgreSQL solutions, including the EDB Postgres Platform, advanced management tools, and support services. The company helps organizations deploy, manage, and scale PostgreSQL databases on-premises, in the cloud, and in hybrid environments, offering features like high availability, performance optimization, and AI-driven analytics. EDB’s portfolio includes EDB Postgres Advanced Server, EDB Postgres Distributed, and cloud-native offerings, catering to enterprises seeking robust, open-source database solutions with enterprise-grade support and tooling.
 finops:
 - has_sources: true
   method: derived
-  name: Enterprisedb Finops
+  name: EDB Finops
   primary_unit: ''
   service_category: ''
   slug: enterprisedb-finops
@@ -249,12 +294,12 @@ overview: 'EDB publishes 1 API contract indexed on the [APIs.io](https://apis.io
   The EDB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EDB''s developer surface includes changelog, support, pricing, getting-started guide, documentation, engineering blog, and 30 more developer resources.'
+  EDB''s developer surface includes changelog, support, pricing, getting-started guide, documentation, engineering blog, and 35 more developer resources.'
 plans:
-- name: Enterprisedb Plans Pricing
+- name: EDB Plans Pricing
   plan_count: 0
   slug: enterprisedb-plans-pricing
-random_paper: 15
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -269,24 +314,35 @@ rules:
     warn: 1
   slug: enterprisedb-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 15.1
+      score: 37.8
+      weight: 0.15
+    base: 49.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.63
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 54.2
     catalog_earned_first_party: 0.0
     catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 47.9
-    developer_ergonomics: 21.4
-    discoverability: 65.2
-    operational_transparency: 34.2
-  previous_composite: 49.0
+    contract_quality: 53.5
+    developer_ergonomics: 41.2
+    discoverability: 76.8
+    operational_transparency: 38.1
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -301,10 +357,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -312,15 +368,15 @@ score:
 screenshot: https://apis.io/screenshots/enterprisedb/enterprisedb-2026-10-11T104218.png
 security:
 - kind: domain-security
-  name: Enterprisedb Domain Security
+  name: EDB Domain Security
   slug: enterprisedb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Enterprisedb Vulnerability Disclosure
+  name: EDB Vulnerability Disclosure
   slug: enterprisedb-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Enterprisedb Trust Center
+  name: EDB Trust Center
   slug: enterprisedb-trust-center
   summary_line: SOC 2, GDPR, CSA STAR
 slug: enterprisedb

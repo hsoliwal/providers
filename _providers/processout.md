@@ -16,88 +16,201 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-11-06'
+  score: 46.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Processout Agentic Access
-  operation_count: 26
+  name: ProcessOut Agentic Access
+  operation_count: 27
   slug: processout-agentic-access
-  summary_line: 26 operations · 16 acting
+  summary_line: 27 operations · 16 acting
 api_count: 1
 apis:
 - baseURL: https://api.processout.com
   baseurl_source: declared
   description: The Balances API from ProcessOut — 1 operation(s) for balances.
   name: ProcessOut Balances API
+  phrasing_intents:
+  - id: fetch-a-token-balance
+    intent: Get a customer token's balance
+    question: How much money is available on a customer's token?
+  phrasing_ops: 1
   slug: processout-balances-api
 - baseURL: https://api.processout.com
   baseurl_source: declared
   description: The Cards API from ProcessOut — 2 operation(s) for cards.
   name: ProcessOut Cards API
+  phrasing_intents:
+  - id: creating-a-card
+    intent: Tokenize a card
+    question: How do I tokenize a card number so I can charge it later?
+  - id: updating-a-card
+    intent: Update a card token
+    question: Can I change the CVC on a card token?
+  phrasing_ops: 2
   slug: processout-cards-api
 - baseURL: https://api.processout.com
   baseurl_source: declared
   description: The Customers API from ProcessOut — 3 operation(s) for customers.
   name: ProcessOut Customers API
+  phrasing_intents:
+  - id: creating-a-customer
+    intent: Create a customer
+    question: How do I create a customer record with a name and email?
+  - id: creating-a-token
+    intent: Create a token for a customer
+    question: How do I create a token for a customer to pay later?
+  - id: fetching-a-token
+    intent: Get a customer's token
+    question: What details are stored on a customer's token?
+  - id: update-a-token
+    intent: Update a customer's token
+    question: How do I change the card details on a customer's token?
+  phrasing_ops: 4
   slug: processout-customers-api
 - baseURL: https://api.processout.com
   baseurl_source: declared
   description: The Events API from ProcessOut — 1 operation(s) for events.
   name: ProcessOut Events API
+  phrasing_intents:
+  - id: fetching-an-event
+    intent: Get a webhook event
+    question: How do I look up a webhook event by its ID?
+  phrasing_ops: 1
   slug: processout-events-api
 - baseURL: https://api.processout.com
   baseurl_source: declared
   description: The Invoices API from ProcessOut — 6 operation(s) for invoices.
   name: ProcessOut Invoices API
+  phrasing_intents:
+  - id: authorizing-an-invoice
+    intent: Authorize an invoice
+    question: How do I authorize a customer's invoice before capturing it?
+  - id: capture-an-invoice
+    intent: Capture an invoice
+    question: How do I capture the amount on an authorized invoice?
+  - id: create-an-invoice
+    intent: Create an invoice
+    question: How do I create a new invoice for a customer?
+  - id: delete-an-invoice
+    intent: Delete an unpaid invoice
+    question: Can I delete an invoice that hasn't had a payment started yet?
+  - id: fetch-an-invoice
+    intent: Get an invoice
+    question: What is the status of a specific invoice?
+  - id: increment-an-invoice
+    intent: Increase an authorized invoice amount
+    question: Can I increase the amount of an authorization on an invoice?
+  - id: refund-an-invoice
+    intent: Refund an invoice
+    question: How do I refund a customer's invoice?
+  phrasing_ops: 7
   slug: processout-invoices-api
 - baseURL: https://api.processout.com
   baseurl_source: declared
   description: The Network Tokens API from ProcessOut — 1 operation(s) for network tokens.
   name: ProcessOut Network Tokens API
+  phrasing_intents:
+  - id: provisioning-network-token
+    intent: Provision a network token for a card
+    question: How do I tokenize a card to use for future payments?
+  phrasing_ops: 1
   slug: processout-network-tokens-api
 - baseURL: https://api.processout.com
   baseurl_source: declared
   description: The Payouts API from ProcessOut — 3 operation(s) for payouts.
   name: ProcessOut Payouts API
+  phrasing_intents:
+  - id: deleting-payout
+    intent: Delete a payout
+    question: How do I cancel a payout I sent by mistake?
+  - id: fetching-a-payout
+    intent: Get a payout
+    question: How do I look up one payout by its ID?
+  - id: listing-payout-items
+    intent: List the items in a payout
+    question: Which charges made up a particular payout?
+  - id: listing-payouts
+    intent: List payouts
+    question: How do I see all my payouts?
+  phrasing_ops: 4
   slug: processout-payouts-api
 - baseURL: https://api.processout.com
   baseurl_source: declared
   description: The Projects API from ProcessOut — 1 operation(s) for projects.
   name: ProcessOut Projects API
+  phrasing_intents:
+  - id: deleting-sftp-payouts-export
+    intent: Delete SFTP payout export settings
+    question: How do I stop exporting payouts to SFTP?
+  - id: setting-up-sftp-payouts-export
+    intent: Set up SFTP for payout exports
+    question: How do I export payouts to an SFTP server?
+  phrasing_ops: 2
   slug: processout-projects-api
 - baseURL: https://api.processout.com
   baseurl_source: declared
   description: The Transactions API from ProcessOut — 1 operation(s) for transactions.
   name: ProcessOut Transactions API
+  phrasing_intents:
+  - id: fetching-a-transaction
+    intent: Get a transaction
+    question: How do I look up one transaction by ID?
+  phrasing_ops: 1
   slug: processout-transactions-api
 - baseURL: https://api.processout.com
   baseurl_source: declared
   description: The Uploads API from ProcessOut — 3 operation(s) for uploads.
   name: ProcessOut Uploads API
+  phrasing_intents:
+  - id: deleting-uploaded-report
+    intent: Delete an uploaded report
+    question: How do I delete a report I uploaded?
+  - id: fetching-report
+    intent: Get an uploaded report
+    question: How do I fetch an uploaded report by its ID?
+  - id: downloading-raw-psp-report
+    intent: Download the raw PSP report
+    question: How do I download the raw report a PSP uploaded?
+  - id: listing-reports
+    intent: List uploaded reports
+    question: Which reports have I uploaded?
+  phrasing_ops: 4
   slug: processout-uploads-api
 artifact_total: 32
 asyncapis:
@@ -136,11 +249,46 @@ collections:
   name: ProcessOut Balances Uploads API
   slug: open-processout-uploads-api
 common:
+- group: other
+  href: https://artifacts.apis.io/processout/capabilities/processout-capability-edges.yml
+  title: ProcessOut Business Capability Map
+  type: CapabilityMap
+  url: capabilities/processout-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/processout/rate-limits/processout-rate-limits.yml
   title: ''
   type: RateLimits
   url: rate-limits/processout-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/processout/terms/processout-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/processout-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/processout/privacy/processout-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/processout-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/processout/compliance/processout-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/processout-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/processout/eligibility/processout-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/processout-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/processout/ai-preferences/processout-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/processout-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/processout/data-license/processout-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/processout-data-license.yml
 - group: docs
   href: https://artifacts.apis.io/processout/openapi/_original/processout-openapi.json
   title: ''
@@ -336,17 +484,17 @@ modified: '2026-07-20'
 name: ProcessOut
 nav: Providers
 network: true
-overview: 'ProcessOut publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balances API, Cards API, Customers API, and 7 more. Tagged areas include Payments, Payment Orchestration, Smart Routing, Tokenization, and Checkout.
+overview: 'ProcessOut publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Balances API, Cards API, Customers API, and 7 more. Tagged areas include Payments, Payment Orchestration, Smart Routing, Tokenization, and Checkout.
 
 
   The ProcessOut catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ProcessOut''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 34 more developer resources.'
-random_paper: 7
+  ProcessOut''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 41 more developer resources.'
+random_paper: 31
 rate_limits:
 - limit_count: 1
-  name: Processout Rate Limits
+  name: ProcessOut Rate Limits
   slug: processout-rate-limits
 rules:
 - authorship: generated
@@ -362,29 +510,46 @@ rules:
     warn: 6
   slug: processout-rules
 score:
-  band: developing
-  composite: 53.4
+  band: strong
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.73
+      facet: regulatory
+      mean: 19.5
+      score: 44.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.25
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 54.6
-    developer_ergonomics: 60.1
+    contract_quality: 59.4
+    developer_ergonomics: 58.7
     discoverability: 71.7
-    operational_transparency: 60.5
-  previous_composite: 51.7
+    operational_transparency: 54.8
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
@@ -399,9 +564,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 44.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -409,27 +574,31 @@ score:
 screenshot: https://apis.io/screenshots/processout/processout-2026-08-17T081342.png
 security:
 - kind: authentication
-  name: Processout Authentication
+  name: ProcessOut Authentication
   slug: processout-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Processout Domain Security
+  name: ProcessOut Domain Security
   slug: processout-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Processout Vulnerability Disclosure
+  name: ProcessOut Vulnerability Disclosure
   slug: processout-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 4
 skills:
 - name: Accept a card payment
   slug: processout-accept-card-payment
+  url: https://artifacts.apis.io/processout/skills/processout-accept-card-payment.md
 - name: Handle a webhook event
   slug: processout-handle-webhook-event
+  url: https://artifacts.apis.io/processout/skills/processout-handle-webhook-event.md
 - name: Reconcile payouts and reports
   slug: processout-reconcile-payouts
+  url: https://artifacts.apis.io/processout/skills/processout-reconcile-payouts.md
 - name: Save a token and charge for future payments
   slug: processout-save-token-and-charge
+  url: https://artifacts.apis.io/processout/skills/processout-save-token-and-charge.md
 slug: processout
 tags:
 - Payments

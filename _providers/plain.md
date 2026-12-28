@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.1
-  scored_at: '2026-11-06'
+  score: 52.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Plain's Core GraphQL API — the same API the Plain product is built on. Manage customers, companies, tenants, threads, messaging, help center, labels, tiers/SLAs, snippets, tasks, events, and webhook t
@@ -202,6 +214,44 @@ common:
   title: ''
   type: TrustCenter
   url: security/plain-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/plain/terms/plain-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plain-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plain/privacy/plain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plain-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plain/compliance/plain-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/plain-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/plain/eligibility/plain-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plain-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/plain/ai-preferences/plain-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/plain-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/plain/data-license/plain-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/plain-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.plain.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://plain.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Plain is a customer support platform for B2B and technical SaaS companies, built entirely on its own public GraphQL API so there is full parity between what the product UI and the API can do. It unifies support across email, chat, Slack, and API-created threads, with customers, companies, tenants, tiers and SLAs, labels, help center articles, snippets, tasks, and events as first-class entities. Developers integrate via a Relay-style GraphQL API (bearer API keys with fine-grained permissions), typed TypeScript and Go SDKs, a CLI, customer-card UI components, HMAC-signed webhooks, a hosted MCP server, and an official agent skill. This profile was enriched from Plain's public developer surface.
 finops:
@@ -228,7 +278,7 @@ overview: 'Plain is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Plain catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Plain''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, changelog, and 26 more developer resources.'
+  Plain''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, changelog, and 34 more developer resources.'
 plans:
 - name: Plain Plans Pricing
   plan_count: 3
@@ -236,12 +286,23 @@ plans:
 - name: Plain Price Estimates
   plan_count: 0
   slug: plain-price-estimates
-random_paper: 4
+random_paper: 12
 score:
   band: strong
-  composite: 61.2
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 15.1
+      score: 26.7
+      weight: 0.15
+    base: 60.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.34
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -249,13 +310,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 93.6
     contract_governance: 4.5
     contract_quality: 51.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 61.2
+    operational_transparency: 40.5
+  previous_composite: 62.3
   provenance:
     conformance: derived
     mcp: first-party
@@ -265,9 +326,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -282,7 +343,7 @@ security:
 - kind: domain-security
   name: Plain Domain Security
   slug: plain-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: Plain Trust Center
   slug: plain-trust-center
@@ -291,6 +352,7 @@ skill_count: 1
 skills:
 - name: plain-support
   slug: plain-support
+  url: https://artifacts.apis.io/plain/skills/plain-support.md
 slug: plain
 tags:
 - Company

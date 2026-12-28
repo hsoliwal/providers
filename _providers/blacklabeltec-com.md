@@ -15,37 +15,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Blacklabeltec Com Agentic Access
+  name: blacklabeltec-com Agentic Access
   operation_count: 4
   slug: blacklabeltec-com-agentic-access
   summary_line: 4 operations
@@ -54,7 +66,7 @@ apis:
 - description: Read-only access to canonical company facts, the public product catalog, and released research datasets.
   name: BlackLabel Public Evidence API
   slug: blacklabel-public-evidence-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: agent
   href: https://artifacts.apis.io/blacklabeltec-com/agentic-access/blacklabeltec-com-agentic-access.yml
@@ -198,6 +210,30 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/black-label-tec
+- group: commercial
+  href: https://artifacts.apis.io/blacklabeltec-com/terms/blacklabeltec-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blacklabeltec-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blacklabeltec-com/privacy/blacklabeltec-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blacklabeltec-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blacklabeltec-com/eligibility/blacklabeltec-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blacklabeltec-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blacklabeltec-com/ai-preferences/blacklabeltec-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blacklabeltec-com-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://blacklabeltec.com/.well-known/agent-skills/index.json
 created: '2026-10-29'
 description: BlackLabel Tech is a Gulf Shores, Alabama-based software, cybersecurity and AI automation company that builds custom desktop, mobile and web applications, AI assistants, workflow automation tools, and business platforms. It offers products such as AI Front Desk, Sales Operator, and provides custom software development services. The company operates under the trade name of Black Label Trading L.L.C., Newnan, Georgia.
 image: https://blacklabeltec.com/brand/bl-mark.png?v=3
@@ -216,15 +252,15 @@ overview: 'blacklabeltec-com is listed with 1 API on the [APIs.io](https://apis.
   The blacklabeltec-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  blacklabeltec-com''s developer surface includes getting-started guide, documentation, API reference, pricing, support, and 26 more developer resources.'
+  blacklabeltec-com''s developer surface includes getting-started guide, documentation, API reference, pricing, support, and 31 more developer resources.'
 plans:
-- name: Blacklabeltec Com Plans Pricing
+- name: blacklabeltec-com Plans Pricing
   plan_count: 3
   slug: blacklabeltec-com-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Blacklabeltec Com Rate Limits
+  name: blacklabeltec-com Rate Limits
   slug: blacklabeltec-com-rate-limits
 rules:
 - authorship: generated
@@ -239,29 +275,35 @@ rules:
     info: 1
     warn: 1
   slug: blacklabeltec-com-rules
-scopes:
-- name: Blacklabeltec Com Scopes
-  scope_count: 0
-  slug: blacklabeltec-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.4
+  band: developing
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    base: 44.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.16
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 35.0
-    discoverability: 75.8
-    operational_transparency: 7.9
+    contract_quality: 28.6
+    developer_ergonomics: 55.1
+    discoverability: 86.7
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -275,7 +317,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.6
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -286,37 +328,41 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Blacklabeltec Com Authentication
+  name: blacklabeltec-com Authentication
   slug: blacklabeltec-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Blacklabeltec Com Domain Security
+  name: blacklabeltec-com Domain Security
   slug: blacklabeltec-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Blacklabeltec Com Vulnerability Disclosure
+  name: blacklabeltec-com Vulnerability Disclosure
   slug: blacklabeltec-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4
 skills:
 - name: get-build-evidence
   slug: blacklabeltec-com-get-build-evidence
+  url: https://artifacts.apis.io/blacklabeltec-com/skills/blacklabeltec-com-get-build-evidence.md
 - name: get-company-facts
   slug: blacklabeltec-com-get-company-facts
+  url: https://artifacts.apis.io/blacklabeltec-com/skills/blacklabeltec-com-get-company-facts.md
 - name: get-product
   slug: blacklabeltec-com-get-product
+  url: https://artifacts.apis.io/blacklabeltec-com/skills/blacklabeltec-com-get-product.md
 - name: list-products
   slug: blacklabeltec-com-list-products
+  url: https://artifacts.apis.io/blacklabeltec-com/skills/blacklabeltec-com-list-products.md
 slug: blacklabeltec-com
 tags:
 - Software

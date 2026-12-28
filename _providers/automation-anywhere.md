@@ -22,30 +22,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.6
-  scored_at: '2026-11-06'
+  score: 48.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -409,7 +421,7 @@ apis:
     question: Can I load many work items into a queue from a spreadsheet?
   phrasing_ops: 2
   slug: automation-anywhere-work-items-api
-artifact_total: 169
+artifact_total: 174
 asyncapis:
 - description: ''
   name: Automation Anywhere Webhooks
@@ -502,7 +514,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/automation-anywhere/capabilities/automation-anywhere-capability-edges.yml
-  title: ''
+  title: Automation Anywhere Business Capability Map
   type: CapabilityMap
   url: capabilities/automation-anywhere-capability-edges.yml
 - group: other
@@ -687,7 +699,7 @@ common:
   url: llms/automation-anywhere-llms.txt
 - group: agent
   href: https://artifacts.apis.io/automation-anywhere/llms/automation-anywhere-ekb-llms.txt
-  title: ''
+  title: llms.txt (Enterprise Knowledge docs)
   type: LLMsTxt
   url: llms/automation-anywhere-ekb-llms.txt
 - group: agent
@@ -765,6 +777,45 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/automation-anywhere-work-item-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.automationanywhere.com/integrations
+- group: commercial
+  href: https://artifacts.apis.io/automation-anywhere/terms/automation-anywhere-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/automation-anywhere-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/automation-anywhere/privacy/automation-anywhere-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/automation-anywhere-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/automation-anywhere/deprecation/automation-anywhere-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/automation-anywhere-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/automation-anywhere/compliance/automation-anywhere-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/automation-anywhere-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/automation-anywhere/eligibility/automation-anywhere-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/automation-anywhere-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/automation-anywhere/ai-preferences/automation-anywhere-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/automation-anywhere-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/automation-anywhere/data-license/automation-anywhere-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/automation-anywhere-data-license.yml
 created: '2026-05-04'
 description: Automation Anywhere is an enterprise robotic process automation (RPA) platform that enables organizations to automate business processes using software bots. Their developer platform, centered around the Automation 360 Control Room, provides a comprehensive suite of REST APIs for managing bot deployment, workload queues, credentials, repositories, and analytics, as well as an SDK for building custom action packages.
 features:
@@ -787,6 +838,17 @@ finops:
   slug: automation-anywhere-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/automation-anywhere.png
+integrations:
+- description: Pre-built SAP integration package for Automation 360 enabling bots to interact with SAP GUI, SAP BAPIs, and S/4HANA REST APIs.
+  name: SAP
+- description: Automation Anywhere connector for Salesforce CRM enabling bots to create, update, and query Salesforce records via REST APIs.
+  name: Salesforce
+- description: Integration with ServiceNow for IT service automation including incident creation, ticket routing, and CMDB updates from RPA bots.
+  name: ServiceNow
+- description: Action packages for interacting with Microsoft 365 services including Outlook, SharePoint, Teams, and Excel via Microsoft Graph API.
+  name: Microsoft Office 365
+- description: Migration APIs for moving automations from other RPA platforms to Automation 360 with bot conversion and compatibility tooling.
+  name: Blue Prism and UiPath
 json_schemas:
 - name: AccessDetailsRequest
   property_count: 1
@@ -1088,18 +1150,18 @@ modified: '2026-09-17'
 name: Automation Anywhere
 nav: Providers
 network: true
-overview: 'Automation Anywhere publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including automation-anywhere AccessDetails API, automation-anywhere Allocations API, automation-anywhere AuditData API, and 19 more. Tagged areas include RPA, Intelligent Automation, Agentic Process Automation, AI Agents, and Workflow Automation.
+overview: 'Automation Anywhere publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including automation-anywhere AccessDetails API, automation-anywhere Allocations API, automation-anywhere AuditData API, and 19 more. Tagged areas include RPA, Intelligent Automation, Agentic Process Automation, AI Agents, and Workflow Automation.
 
 
   The Automation Anywhere catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Automation Anywhere''s developer surface includes signup flow, getting-started guide, API reference, sandbox, changelog, authentication, developer portal, and 50 more developer resources.'
+  Automation Anywhere''s developer surface includes signup flow, getting-started guide, API reference, sandbox, changelog, authentication, developer portal, and 58 more developer resources.'
 plans:
 - name: Automation Anywhere Plans Pricing
   plan_count: 4
   slug: automation-anywhere-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Automation Anywhere Rate Limits
@@ -1123,9 +1185,26 @@ scopes:
   summary_line: 2 scopes · authorization_code/refresh_token
 score:
   band: exemplar
-  composite: 74.6
+  composite: 77.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 71.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.5
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 49
     catalog_earned: 75.8
     catalog_earned_first_party: 8.0
     catalog_gap: 39.3
@@ -1133,23 +1212,23 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 66.0
     contract_governance: 41.7
-    contract_quality: 70.5
-    developer_ergonomics: 78.6
+    contract_quality: 75.4
+    developer_ergonomics: 76.7
     discoverability: 80.0
-    operational_transparency: 81.6
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.6
+  previous_composite: 77.5
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 21
@@ -1160,9 +1239,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1189,6 +1268,7 @@ skill_count: 1
 skills:
 - name: automationanywhere
   slug: automation-anywhere-ekb-platform
+  url: https://artifacts.apis.io/automation-anywhere/skills/automation-anywhere-ekb-platform.md
 slug: automation-anywhere
 tags:
 - RPA

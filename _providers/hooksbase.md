@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Hooksbase API as documented publicly: 92 operations. Contract generated from the documentation by API Evangelist (2026-10-18); not the provider''s own document.'
@@ -174,6 +186,21 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/hooksbase/workspace
+- group: commercial
+  href: https://artifacts.apis.io/hooksbase/terms/hooksbase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hooksbase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hooksbase/privacy/hooksbase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hooksbase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hooksbase/eligibility/hooksbase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hooksbase-eligibility.yml
 coverage:
   checked: '2026-10-18'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract found on any discovered host.
@@ -196,12 +223,12 @@ overview: 'Hooksbase is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Hooksbase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hooksbase''s developer surface includes getting-started guide, CLI, authentication, documentation, API reference, engineering blog, pricing, and 21 more developer resources.'
+  Hooksbase''s developer surface includes getting-started guide, CLI, authentication, documentation, API reference, engineering blog, pricing, and 24 more developer resources.'
 plans:
 - name: Hooksbase Plans Pricing
   plan_count: 5
   slug: hooksbase-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 5
   name: Hooksbase Rate Limits
@@ -220,24 +247,35 @@ rules:
     warn: 1
   slug: hooksbase-rules
 score:
-  band: thin
-  composite: 36.9
+  band: developing
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    base: 44.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.49
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 61.8
     catalog_earned_first_party: 24.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 9.9
-    developer_ergonomics: 48.8
+    contract_quality: 8.3
+    developer_ergonomics: 69.8
     discoverability: 64.3
-    operational_transparency: 38.2
-  previous_composite: 47.4
+    operational_transparency: 40.5
+  previous_composite: 45.5
   provenance:
     conformance: derived
     contracts:
@@ -251,13 +289,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/hooksbase/hooksbase-2026-11-03T133448.png
 security:
 - kind: authentication

@@ -15,37 +15,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.9
-  scored_at: '2026-11-06'
+  score: 51.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 22
+- acting_count: 36
   human_in_the_loop: 0
   name: Aptly Agentic Access
-  operation_count: 51
+  operation_count: 81
   slug: aptly-agentic-access
-  summary_line: 51 operations · 22 acting
+  summary_line: 81 operations · 36 acting
 api_count: 1
 apis:
 - baseURL: https://core-api.getaptly.com
@@ -188,7 +200,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/aptly/capabilities/aptly-capability-edges.yml
-  title: ''
+  title: Aptly Business Capability Map
   type: CapabilityMap
   url: capabilities/aptly-capability-edges.yml
 - group: commercial
@@ -236,11 +248,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/getaptly
-- group: docs
-  href: https://artifacts.apis.io/aptly/openapi/_original/aptly-openapi-original.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/aptly-openapi-original.yml
 - group: agent
   href: https://artifacts.apis.io/aptly/mcp/aptly-mcp.yml
   title: ''
@@ -325,6 +332,31 @@ common:
   title: ''
   type: Website
   url: https://www.getaptly.com
+- group: commercial
+  href: https://artifacts.apis.io/aptly/terms/aptly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aptly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aptly/privacy/aptly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aptly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aptly/eligibility/aptly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aptly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aptly/ai-preferences/aptly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aptly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptly/data-license/aptly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aptly-data-license.yml
 created: '2026-07-17'
 description: Aptly is the AI operations layer for property management, built by Invisible Apps, Inc. It unifies resident and owner communication (calls, texts, emails, and chat) with board-based workflows, automation, and AI agents that handle leasing inquiries, maintenance requests, and around-the-clock resident communication, and it syncs bidirectionally with property management systems including Yardi, RealPage, Entrata, and AppFolio. The Aptly Core API (https://core-api.getaptly.com) gives external systems and AI agents direct read/write access to boards, cards, contacts, tasks, inboxes, calendars, files, and knowledge documents using a per-company API key, and Aptly ships an official hosted MCP server (https://mcp.getaptly.com/mcp) as the recommended way to connect LLMs. A separate Portal API powers the rental-application screening portal.
 finops:
@@ -345,18 +377,18 @@ modified: '2026-07-18'
 name: Aptly
 nav: Providers
 network: true
-overview: 'Aptly publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including App API, Board API, Boards API, and 15 more. Tagged areas include Company, Cloud Saas, Property Management, Real Estate, and PropTech.
+overview: 'Aptly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including App API, Board API, Boards API, and 15 more. Tagged areas include Company, Cloud Saas, Property Management, Real Estate, and PropTech.
 
 
   The Aptly catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aptly''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 23 more developer resources.'
+  Aptly''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
 plans:
 - name: Aptly Plans Pricing
   plan_count: 0
   slug: aptly-plans-pricing
-random_paper: 2
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -372,31 +404,48 @@ rules:
   slug: aptly-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.04
+      facet: regulatory
+      mean: 15.1
+      score: 22.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 48.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.37
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 51.9
-    developer_ergonomics: 54.2
+    contract_quality: 59.3
+    developer_ergonomics: 52.9
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 49.2
+    operational_transparency: 26.2
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 52.9
-      total: 34
+      marker_coverage: 100.0
+      total: 18
     mcp: first-party
     skills: derived
   regulatory:
@@ -404,9 +453,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -425,12 +474,16 @@ skill_count: 4
 skills:
 - name: Create and update an Aptly card
   slug: aptly-create-and-update-card
+  url: https://artifacts.apis.io/aptly/skills/aptly-create-and-update-card.md
 - name: Look up and upsert Aptly contacts
   slug: aptly-manage-contacts
+  url: https://artifacts.apis.io/aptly/skills/aptly-manage-contacts.md
 - name: Draft and send Aptly email
   slug: aptly-send-email
+  url: https://artifacts.apis.io/aptly/skills/aptly-send-email.md
 - name: Search and manage Aptly tasks
   slug: aptly-track-tasks
+  url: https://artifacts.apis.io/aptly/skills/aptly-track-tasks.md
 slug: aptly
 tags:
 - Company

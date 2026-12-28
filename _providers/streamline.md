@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -107,6 +119,26 @@ common:
   title: ''
   type: Blog
   url: https://www.streamline.ai/resources/blog
+- group: commercial
+  href: https://artifacts.apis.io/streamline/terms/streamline-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/streamline-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/streamline/privacy/streamline-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/streamline-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/streamline/eligibility/streamline-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/streamline-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/streamline/ai-preferences/streamline-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/streamline-ai-preferences.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -125,31 +157,42 @@ network: true
 overview: 'Streamline is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Legal Tech, Automation, Artificial Intelligence, Workflows, and Document Generation.
 
 
-  Streamline''s developer surface includes support, getting-started guide, documentation, pricing, engineering blog, and 10 more developer resources.'
+  Streamline''s developer surface includes support, getting-started guide, documentation, pricing, engineering blog, and 14 more developer resources.'
 plans:
 - name: Streamline Plans Pricing
   plan_count: 2
   slug: streamline-plans-pricing
-random_paper: 20
+random_paper: 36
 score:
-  band: emerging
-  composite: 18.5
+  band: thin
+  composite: 26.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 15.1
+      score: 25.7
+      weight: 0.15
+    base: 24.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.47
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 27.9
     discoverability: 48.2
-    operational_transparency: 5.3
-  previous_composite: 25.7
+    operational_transparency: 9.5
+  previous_composite: 26.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -162,10 +205,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

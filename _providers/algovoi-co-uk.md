@@ -20,37 +20,49 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.9
-  scored_at: '2026-11-06'
+  score: 52.1
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 84
+- acting_count: 81
   human_in_the_loop: 1
-  name: Algovoi Co Uk Agentic Access
-  operation_count: 151
+  name: AlgoVoi Agentic Access
+  operation_count: 146
   slug: algovoi-co-uk-agentic-access
-  summary_line: 151 operations · 84 acting · 1 human-in-the-loop
+  summary_line: 146 operations · 81 acting · 1 human-in-the-loop
 api_count: 5
 apis:
 - baseURL: https://pay.algovoi.co.uk
@@ -233,6 +245,7 @@ apis:
   slug: algovoi-co-uk-customers-api
 - baseURL: https://pay.algovoi.co.uk
   baseurl_source: declared
+  conformant_ops: 1
   description: Resource discovery and manifest endpoints
   name: AlgoVoi Discovery API
   phrasing_intents:
@@ -295,6 +308,7 @@ apis:
   slug: algovoi-co-uk-mesh-federation-api
 - baseURL: https://pay.algovoi.co.uk
   baseurl_source: declared
+  conformant_ops: 1
   description: Service metadata and health
   name: AlgoVoi Meta API
   phrasing_intents:
@@ -413,6 +427,7 @@ apis:
   slug: algovoi-co-uk-payouts-api
 - baseURL: https://pay.algovoi.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: Payable and free bench profiles
   name: AlgoVoi Profiles API
   phrasing_intents:
@@ -690,7 +705,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/algovoi-co-uk/capabilities/algovoi-co-uk-capability-edges.yml
-  title: ''
+  title: AlgoVoi Business Capability Map
   type: CapabilityMap
   url: capabilities/algovoi-co-uk-capability-edges.yml
 - group: other
@@ -784,7 +799,7 @@ common:
   type: Pricing
   url: https://algovoi.co.uk/pricing.html
 - group: commercial
-  title: ''
+  title: Trial and pricing (gateway)
   type: Pricing
   url: https://docs.algovoi.co.uk/trial-and-pricing
 - group: start
@@ -808,7 +823,7 @@ common:
   type: Compliance
   url: https://algovoi.co.uk/compliance.html
 - group: auth
-  title: ''
+  title: Machine-readable compliance attestation
   type: Compliance
   url: https://api.algovoi.co.uk/compliance/attestation
 - group: auth
@@ -821,7 +836,7 @@ common:
   type: SecurityTxt
   url: well-known/algovoi-co-uk-security.txt
 - group: auth
-  title: ''
+  title: security.txt (provider-hosted)
   type: SecurityTxt
   url: https://algovoi.co.uk/.well-known/security.txt
 - group: auth
@@ -835,7 +850,7 @@ common:
   type: ChangeLog
   url: changelog/algovoi-co-uk-changelog.yml
 - group: operate
-  title: ''
+  title: Changelog (provider-hosted)
   type: ChangeLog
   url: https://docs.algovoi.co.uk/changelog
 - group: design
@@ -849,16 +864,16 @@ common:
   type: LLMsTxt
   url: llms/algovoi-co-uk-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted, apex)
   type: LLMsTxt
   url: https://algovoi.co.uk/llms.txt
 - group: agent
   href: https://artifacts.apis.io/algovoi-co-uk/llms/algovoi-co-uk-docs-llms.txt
-  title: ''
+  title: llms.txt (docs)
   type: LLMsTxt
   url: llms/algovoi-co-uk-docs-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted, docs)
   type: LLMsTxt
   url: https://docs.algovoi.co.uk/llms.txt
 - group: other
@@ -887,7 +902,7 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: Agent Skill (provider-hosted)
   type: AgentSkill
   url: https://docs.algovoi.co.uk/.well-known/agent-skills/algovoi/skill.md
 - group: design
@@ -946,7 +961,7 @@ common:
   type: SDKs
   url: packages/algovoi-co-uk-packages.yml
 - group: build
-  title: ''
+  title: Native SDKs (Go, PHP, Python, Rust)
   type: SDKs
   url: https://docs.algovoi.co.uk/integrations/native-sdks
 - group: design
@@ -986,16 +1001,46 @@ common:
   type: RegulatoryPosture
   url: regulatory/algovoi-co-uk-regulatory-posture.yml
 - group: other
-  title: ''
+  title: Suite store
   type: Store
   url: https://api.algovoi.co.uk/suite-store
+- group: commercial
+  href: https://artifacts.apis.io/algovoi-co-uk/terms/algovoi-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/algovoi-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/algovoi-co-uk/privacy/algovoi-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/algovoi-co-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/algovoi-co-uk/compliance/algovoi-co-uk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/algovoi-co-uk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/algovoi-co-uk/eligibility/algovoi-co-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/algovoi-co-uk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/algovoi-co-uk/ai-preferences/algovoi-co-uk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/algovoi-co-uk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/algovoi-co-uk/data-license/algovoi-co-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/algovoi-co-uk-data-license.yml
 created: '2026-09-19'
 description: 'AlgoVoi (AlgoVoi Ltd, UK; founder Christopher Hopley) builds compliance-aware, offline-verifiable payment and evidence infrastructure for AI agents across twelve mainnet chains, answering all four agent-payment protocols — x402, A2A, MPP and AP2 — from one settlement core. It runs two hosted doors: AlgoVoi Pay at pay.algovoi.co.uk, a tenant-free rail that charges 0.01 USDC per call with no account or API key (payment is the credential) and returns an Ed25519 receipt anyone can verify offline, and the multi-tenant Gateway at api.algovoi.co.uk (Bearer key + X-Tenant-Id, hosted checkout, recurring authorities, sanctions screening, hash-chained audit trail, Stripe-shaped signed webhooks). Around them sit an anonymous RFC 9421 signing clinic reachable over REST, A2A and a hosted MCP server, the Agent Trust Bench (187 adversarial x402 research profiles), an audit-bundle verifier, five OpenAPI 3.1 contracts, A2A agent cards on five hosts, a published Agent Skill, llms.txt on four
   hosts, did:web identities, and a large Apache-2.0 reference layer on npm and PyPI (RFC 9421 signer/verifier, JCS substrate, receipt formats, an MCP server). Self-hosted products (Payment Rails, Verifiable Compliance Suite, post-quantum Reseal and Evidence Auditor) sell on perpetual licences paid in USDC.'
 finops:
 - has_sources: true
   method: derived
-  name: Algovoi Co Uk Finops
+  name: AlgoVoi Finops
   primary_unit: module licence
   service_category: ''
   slug: algovoi-co-uk-finops
@@ -1013,24 +1058,24 @@ modified: '2026-09-19'
 name: AlgoVoi
 nav: Providers
 network: true
-overview: 'AlgoVoi publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Agent Auth API, AlgoVoi Audit Verifier API, and 35 more. Tagged areas include Payments, Agentic Commerce, x402, A2A, and MCP.
+overview: 'AlgoVoi publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including A2a API, Agent Auth API, AlgoVoi Audit Verifier API, and 35 more. Tagged areas include Payments, Agentic Commerce, x402, A2A, and MCP.
 
 
   The AlgoVoi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AlgoVoi''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, changelog, and 59 more developer resources.'
+  AlgoVoi''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, changelog, and 65 more developer resources.'
 plans:
-- name: Algovoi Co Uk Plans Pricing
+- name: AlgoVoi Plans Pricing
   plan_count: 8
   slug: algovoi-co-uk-plans-pricing
-- name: Algovoi Co Uk Price Estimates
+- name: AlgoVoi Price Estimates
   plan_count: 0
   slug: algovoi-co-uk-price-estimates
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 7
-  name: Algovoi Co Uk Rate Limits
+  name: AlgoVoi Rate Limits
   slug: algovoi-co-uk-rate-limits
 rules:
 - authorship: generated
@@ -1046,23 +1091,40 @@ rules:
     warn: 9
   slug: algovoi-co-uk-rules
 score:
-  band: strong
-  composite: 58.0
+  band: exemplar
+  composite: 70.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.24
+      facet: regulatory
+      mean: 19.5
+      score: 47.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.64
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.9
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 47.4
-    developer_ergonomics: 48.8
+    contract_quality: 49.3
+    developer_ergonomics: 74.4
     discoverability: 90.0
-    operational_transparency: 59.2
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1071,7 +1133,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 70.9
+  previous_composite: 70.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1087,37 +1149,41 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 42.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 47.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/algovoi-co-uk/algovoi-co-uk-2026-10-11T093625.png
 security:
 - kind: authentication
-  name: Algovoi Co Uk Authentication
+  name: AlgoVoi Authentication
   slug: algovoi-co-uk-authentication
   summary_line: http-bearer/apiKey(header)/payment-as-auth(x402)/payment-as-auth(mpp)/hmac-webhook-signature/session-token/none · 9 schemes
 - kind: domain-security
-  name: Algovoi Co Uk Domain Security
+  name: AlgoVoi Domain Security
   slug: algovoi-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Algovoi Co Uk Vulnerability Disclosure
+  name: AlgoVoi Vulnerability Disclosure
   slug: algovoi-co-uk-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 4
 skills:
 - name: algovoi
   slug: algovoi-co-uk-algovoi
+  url: https://artifacts.apis.io/algovoi-co-uk/skills/algovoi-co-uk-algovoi.md
 - name: algovoi-hosted-checkout
   slug: algovoi-co-uk-hosted-checkout
+  url: https://artifacts.apis.io/algovoi-co-uk/skills/algovoi-co-uk-hosted-checkout.md
 - name: algovoi-pay-per-call-verification
   slug: algovoi-co-uk-pay-per-call-verification
+  url: https://artifacts.apis.io/algovoi-co-uk/skills/algovoi-co-uk-pay-per-call-verification.md
 - name: algovoi-rfc9421-clinic
   slug: algovoi-co-uk-rfc9421-clinic
+  url: https://artifacts.apis.io/algovoi-co-uk/skills/algovoi-co-uk-rfc9421-clinic.md
 slug: algovoi-co-uk
 tags:
 - Payments

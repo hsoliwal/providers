@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -67,61 +79,184 @@ apis:
   baseurl_source: declared
   description: OAuth2 token management.
   name: Ansible Auth API
+  phrasing_intents:
+  - id: listTokens
+    intent: List my personal access tokens
+    question: Which personal access tokens have I created?
+  - id: createToken
+    intent: Create a personal access token
+    question: How do I generate a personal access token for the API?
+  phrasing_ops: 2
   slug: ansible-auth-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Credentials API from Ansible — 1 operation(s) for credentials.
   name: Ansible Credentials API
+  phrasing_intents:
+  - id: listCredentials
+    intent: List credentials
+    question: Which credentials are stored in Automation Controller?
+  - id: createCredential
+    intent: Create a credential
+    question: How do I add a new credential for an inventory?
+  phrasing_ops: 2
   slug: ansible-credentials-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Hosts API from Ansible — 1 operation(s) for hosts.
   name: Ansible Hosts API
+  phrasing_intents:
+  - id: listHosts
+    intent: List hosts in an inventory
+    question: Which hosts are in my inventory?
+  - id: createHost
+    intent: Add a host to an inventory
+    question: How do I add a new host to an inventory?
+  phrasing_ops: 2
   slug: ansible-hosts-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Inventories API from Ansible — 2 operation(s) for inventories.
   name: Ansible Inventories API
+  phrasing_intents:
+  - id: listInventories
+    intent: List inventories
+    question: Which inventories exist in my Automation Controller?
+  - id: createInventory
+    intent: Create an inventory
+    question: How do I create a new inventory for my hosts?
+  - id: getInventory
+    intent: Retrieve an inventory
+    question: What variables and groups are in one inventory?
+  - id: deleteInventory
+    intent: Delete an inventory
+    question: How do I delete an inventory I no longer use?
+  phrasing_ops: 4
   slug: ansible-inventories-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Job Templates API from Ansible — 3 operation(s) for job templates.
   name: Ansible Job Templates API
+  phrasing_intents:
+  - id: listJobTemplates
+    intent: List job templates
+    question: Which job templates are available in Automation Controller?
+  - id: createJobTemplate
+    intent: Create a job template
+    question: How do I create a job template that runs a playbook on an inventory?
+  - id: getJobTemplate
+    intent: Get a job template
+    question: What playbook and inventory does a given job template use?
+  - id: launchJobTemplate
+    intent: Launch a job template
+    question: How do I run a job template against a specific inventory?
+  phrasing_ops: 4
   slug: ansible-job-templates-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Jobs API from Ansible — 4 operation(s) for jobs.
   name: Ansible Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List jobs
+    question: Which jobs have run on my Automation Controller instance?
+  - id: getJob
+    intent: Get a job
+    question: What is the status of a specific job?
+  - id: cancelJob
+    intent: Cancel a job
+    question: How do I stop a job that is still running?
+  - id: getJobStdout
+    intent: Get a job's output
+    question: Where do I read the output of a job?
+  phrasing_ops: 4
   slug: ansible-jobs-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Organizations API from Ansible — 2 operation(s) for organizations.
   name: Ansible Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations
+    question: Which organizations exist in my Automation Controller?
+  - id: createOrganization
+    intent: Create an organization
+    question: How do I create a new organization for teams to work in?
+  - id: getOrganization
+    intent: Get an organization
+    question: What are the details of one organization?
+  - id: patchOrganization
+    intent: Rename or resize an organization
+    question: How do I rename an organization?
+  - id: deleteOrganization
+    intent: Delete an organization
+    question: How do I delete an organization?
+  phrasing_ops: 5
   slug: ansible-organizations-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Projects API from Ansible — 3 operation(s) for projects.
   name: Ansible Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List SCM projects
+    question: Which SCM projects are configured in Automation Controller?
+  - id: createProject
+    intent: Create an SCM project
+    question: How do I add a new source control project?
+  - id: getProject
+    intent: Get an SCM project
+    question: What branch and SCM type does a project use?
+  - id: updateProject
+    intent: Update an SCM project
+    question: How do I refresh a project's SCM content?
+  phrasing_ops: 4
   slug: ansible-projects-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Schedules API from Ansible — 1 operation(s) for schedules.
   name: Ansible Schedules API
+  phrasing_intents:
+  - id: listSchedules
+    intent: List schedules
+    question: Which schedules are configured in Automation Controller?
+  phrasing_ops: 1
   slug: ansible-schedules-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Users API from Ansible — 1 operation(s) for users.
   name: Ansible Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users
+    question: Who are the users in my Automation Controller instance?
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new user to Automation Controller?
+  phrasing_ops: 2
   slug: ansible-users-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Workflow Job Templates API from Ansible — 2 operation(s) for workflow job templates.
   name: Ansible Workflow Job Templates API
+  phrasing_intents:
+  - id: listWorkflowJobTemplates
+    intent: List workflow job templates
+    question: Which workflow job templates are available in my Automation Controller?
+  - id: launchWorkflowJobTemplate
+    intent: Launch a workflow job template
+    question: How do I run a workflow job template?
+  phrasing_ops: 2
   slug: ansible-workflow-job-templates-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Workflow Jobs API from Ansible — 1 operation(s) for workflow jobs.
   name: Ansible Workflow Jobs API
+  phrasing_intents:
+  - id: listWorkflowJobs
+    intent: List workflow jobs
+    question: Which workflow jobs have run on my automation controller?
+  phrasing_ops: 1
   slug: ansible-workflow-jobs-api
 artifact_total: 71
 collections:
@@ -218,7 +353,7 @@ common:
   url: finops/ansible-finops.yml
 - group: other
   href: https://artifacts.apis.io/ansible/capabilities/ansible-capability-edges.yml
-  title: ''
+  title: Ansible Business Capability Map
   type: CapabilityMap
   url: capabilities/ansible-capability-edges.yml
 - group: company
@@ -330,13 +465,45 @@ common:
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/ansible/refs/heads/main/vocabulary/ansible-vocabulary.yaml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/ansible/aap-mcp-server
 - group: design
   title: ''
   type: SpectralRules
   url: https://github.com/ansible/ansible-backstage-plugins/blob/ac1d3fc3500137b6a88fcd43eaa53c6b1363407d/api/.spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ansible/terms/ansible-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ansible-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ansible/eligibility/ansible-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ansible-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ansible/ai-preferences/ansible-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ansible-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ansible/data-license/ansible-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ansible-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ansible/aap-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ansible/tox-ansible
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ansible/apme
 created: '2024-01-01'
 description: Ansible is an open-source IT automation platform developed by Red Hat that provides agentless configuration management, application deployment, cloud provisioning, and orchestration. Using YAML-based playbooks and an SSH-native architecture, Ansible automates infrastructure at scale without requiring agents or custom security infrastructure on managed nodes.
 examples:
@@ -398,13 +565,13 @@ modified: '2026-09-16'
 name: Ansible
 nav: Providers
 network: true
-overview: 'Ansible publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Credentials API, Hosts API, and 13 more. Tagged areas include Ansible, Automation, Configuration Management, DevOps, and Infrastructure as Code.
+overview: 'Ansible publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Auth API, Credentials API, Hosts API, and 13 more. Tagged areas include Ansible, Automation, Configuration Management, DevOps, and Infrastructure as Code.
 
 
   The Ansible catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ansible''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, support, training material, and 25 more developer resources.'
+  Ansible''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, support, training material, and 32 more developer resources.'
 plans:
 - name: Ansible Plans Pricing
   plan_count: 3
@@ -422,10 +589,10 @@ rules:
   name: Ansible — ansible backstage plugins rules
   rule_count: 0
   severity_counts:
-    error: 0
+    error: 4
     hint: 0
     info: 0
-    warn: 0
+    warn: 1
   slug: ansible-ansible-backstage-plugins-spectral-rules
 - authorship: generated
   effective_rule_count: 5
@@ -440,23 +607,40 @@ rules:
   slug: ansible-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.75
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 63.5
+    artifact_dirs: 30
+    catalog_earned: 59.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 51.5
+    catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 37.9
-    contract_quality: 49.0
-    developer_ergonomics: 63.1
+    access_clarity: 34.0
+    contract_governance: 24.2
+    contract_quality: 55.3
+    developer_ergonomics: 67.9
     discoverability: 65.0
-    operational_transparency: 36.8
-  previous_composite: 48.1
+    operational_transparency: 35.7
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     contracts:
@@ -469,9 +653,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

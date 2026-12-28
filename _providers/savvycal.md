@@ -19,34 +19,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 57.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Savvycal Agentic Access
+  name: SavvyCal Agentic Access
   operation_count: 16
   slug: savvycal-agentic-access
   summary_line: 16 operations · 5 acting
@@ -105,7 +117,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/savvycal/capabilities/savvycal-capability-edges.yml
-  title: ''
+  title: SavvyCal Business Capability Map
   type: CapabilityMap
   url: capabilities/savvycal-capability-edges.yml
 - group: agent
@@ -214,22 +226,26 @@ common:
   title: ''
   type: BlogFeed
   url: https://savvycal.com/feed.xml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://savvycal.com/.well-known/agent-skills/index.json
 created: 2026-06-13
 description: SavvyCal is a scheduling platform that provides a REST API for managing scheduling links, availability, calendar connections, overlay scheduling, and booking page customization. The API follows REST conventions, communicates in JSON, and supports both personal access tokens and OAuth 2.0 for authentication. Developers can build integrations that create and manage scheduling links, handle event bookings, configure webhooks for real-time notifications, and manage workflows. SavvyCal also offers a JavaScript embed library for embedding scheduling experiences directly into web applications.
 examples:
 - key_count: 14
-  name: Savvycal Event Example
+  name: SavvyCal Event Example
   slug: savvycal-event-example
 - key_count: 13
-  name: Savvycal Link Example
+  name: SavvyCal Link Example
   slug: savvycal-link-example
 - key_count: 7
-  name: Savvycal Webhook Example
+  name: SavvyCal Webhook Example
   slug: savvycal-webhook-example
 finops:
 - has_sources: false
   method: generated
-  name: Savvycal Finops
+  name: SavvyCal Finops
   primary_unit: ''
   service_category: ''
   slug: savvycal-finops
@@ -258,25 +274,25 @@ mcp_servers:
 - description: Remote MCP server at savvycal.com over HTTP.
   name: SavvyCal MCP Server
   slug: savvycal
-modified: 2026-06-13
+modified: '2026-06-13'
 name: SavvyCal
 nav: Providers
 network: true
-overview: 'SavvyCal publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Current User API, Events API, Scheduling Links API, and 3 more. Tagged areas include Scheduling, Calendar, Appointments, Availability, and Booking.
+overview: 'SavvyCal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Current User API, Events API, Scheduling Links API, and 3 more. Tagged areas include Scheduling, Calendar, Appointments, Availability, and Booking.
 
 
   The SavvyCal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SavvyCal''s developer surface includes authentication, documentation, engineering blog, pricing, and 20 more developer resources.'
+  SavvyCal''s developer surface includes authentication, documentation, engineering blog, pricing, and 21 more developer resources.'
 plans:
-- name: Savvycal Plans Pricing
+- name: SavvyCal Plans Pricing
   plan_count: 3
   slug: savvycal-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 2
-  name: Savvycal Rate Limits
+  name: SavvyCal Rate Limits
   slug: savvycal-rate-limits
 rules:
 - authorship: generated
@@ -292,9 +308,26 @@ rules:
   slug: savvycal-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.4
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.13
+      facet: regulatory
+      mean: 15.1
+      score: 29.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.58
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -302,13 +335,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 23.5
-    contract_quality: 57.1
-    developer_ergonomics: 21.4
-    discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 37.4
+    contract_quality: 63.6
+    developer_ergonomics: 17.9
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 38.6
   provenance:
     agentic_access: derived
     contracts:
@@ -322,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -332,19 +365,19 @@ score:
 screenshot: https://apis.io/screenshots/savvycal/savvycal-2026-06-20T193443.png
 security:
 - kind: authentication
-  name: Savvycal Authentication
+  name: SavvyCal Authentication
   slug: savvycal-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Savvycal Domain Security
+  name: SavvyCal Domain Security
   slug: savvycal-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Savvycal Vulnerability Disclosure
+  name: SavvyCal Vulnerability Disclosure
   slug: savvycal-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Savvycal Trust Center
+  name: SavvyCal Trust Center
   slug: savvycal-trust-center
   summary_line: SOC 2, ISO 27001
 slug: savvycal

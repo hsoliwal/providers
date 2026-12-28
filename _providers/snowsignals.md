@@ -20,30 +20,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.9
-  scored_at: '2026-11-06'
+  score: 58.0
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://snowsignals.io/v1
@@ -53,16 +65,19 @@ apis:
   slug: snowsignals-notifications-api
 - baseURL: https://snowsignals.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Phase API from SnowSignals — 6 operation(s) for phase.
   name: SnowSignals Phase API
   slug: snowsignals-phase-api
 - baseURL: https://snowsignals.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Phases API from SnowSignals — 2 operation(s) for phases.
   name: SnowSignals Phases API
   slug: snowsignals-phases-api
 - baseURL: https://snowsignals.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Time API from SnowSignals — 1 operation(s) for time.
   name: SnowSignals Time API
   slug: snowsignals-time-api
@@ -75,7 +90,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/snowsignals/capabilities/snowsignals-capability-edges.yml
-  title: ''
+  title: SnowSignals Business Capability Map
   type: CapabilityMap
   url: capabilities/snowsignals-capability-edges.yml
 - group: company
@@ -188,6 +203,16 @@ common:
   title: ''
   type: Packages
   url: packages/snowsignals-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/snowsignals/terms/snowsignals-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snowsignals-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snowsignals/eligibility/snowsignals-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snowsignals-eligibility.yml
 created: '2026-09-10'
 description: 'SnowSignals is a crypto market-data platform (data-as-a-service) whose TrendVane product serves multi-timeframe market-phase (regime) classifications — market state, not trade signals — for BTC, ETH, GRAM, SOL and TRX over a metered REST API and a hosted, OAuth-gated MCP server. Pricing is prepaid in stablecoin and served in-band by a free, no-auth discovery call, so an agent can compute the exact cost of a read before spending; a free phase-resolution model (successor-transition probabilities, continuation rates, MFE/MAE) supports interpreting each reading. The platform is deliberately agent-native: first-party llms.txt, self-hosted APIs.json, RFC 8414/9728 OAuth discovery, and an official MCP registry listing. A first-party x402 gateway (pay.snowsignals.io, live 2026-09-10) additionally sells the same phase reads pay-per-call in USDC on Base with no account at all.'
 image: https://snowsignals.io/og-image.png
@@ -200,21 +225,21 @@ modified: '2026-10-06'
 name: SnowSignals
 nav: Providers
 network: true
-overview: 'SnowSignals publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Notifications API, Phase API, Phases API, and 2 more. Tagged areas include Cryptocurrency, Market Data, Bitcoin, Analytics, and market-phase.
+overview: 'SnowSignals publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Notifications API, Phase API, Phases API, and 2 more. Tagged areas include Cryptocurrency, Market Data, Bitcoin, Analytics, and Market Phase.
 
 
   The SnowSignals catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SnowSignals'' developer surface includes engineering blog, authentication, and 22 more developer resources.'
+  SnowSignals'' developer surface includes engineering blog, authentication, and 24 more developer resources.'
 plans:
-- name: Snowsignals Plans Pricing
+- name: SnowSignals Plans Pricing
   plan_count: 2
   slug: snowsignals-plans-pricing
 random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Snowsignals Rate Limits
+  name: SnowSignals Rate Limits
   slug: snowsignals-rate-limits
 rules:
 - authorship: generated
@@ -230,29 +255,46 @@ rules:
     warn: 1
   slug: snowsignals-rules
 scopes:
-- name: Snowsignals Scopes
+- name: SnowSignals Scopes
   scope_count: 1
   slug: snowsignals-scopes
   summary_line: 1 scope
 score:
   band: thin
-  composite: 33.8
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 20.6
+      score: 29.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.91
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 46.5
     catalog_earned_first_party: 8.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 48.8
-    developer_ergonomics: 25.6
-    discoverability: 70.0
-    operational_transparency: 5.3
-  previous_composite: 33.1
+    contract_quality: 55.3
+    developer_ergonomics: 25.0
+    discoverability: 76.7
+    operational_transparency: 4.8
+  previous_composite: 37.9
   provenance:
     conformance: first-party
     contracts:
@@ -267,9 +309,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 30.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -277,27 +319,29 @@ score:
 screenshot: https://apis.io/screenshots/snowsignals/snowsignals-2026-10-11T130027.png
 security:
 - kind: authentication
-  name: Snowsignals Authentication
+  name: SnowSignals Authentication
   slug: snowsignals-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Snowsignals Domain Security
+  name: SnowSignals Domain Security
   slug: snowsignals-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: snowsignals-manage-prepaid-balance
   slug: snowsignals-manage-prepaid-balance
+  url: https://artifacts.apis.io/snowsignals/skills/snowsignals-manage-prepaid-balance.md
 - name: snowsignals-read-market-phase
   slug: snowsignals-read-market-phase
+  url: https://artifacts.apis.io/snowsignals/skills/snowsignals-read-market-phase.md
 slug: snowsignals
 tags:
 - Cryptocurrency
 - Market Data
 - Bitcoin
 - Analytics
-- market-phase
-- regime
+- Market Phase
+- Regime
 - trendvane
 - DaaS
 - MCP

@@ -20,30 +20,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - baseURL: https://api.deluxe.com/dpp/v1
@@ -293,6 +305,31 @@ common:
   title: ''
   type: Website
   url: https://www.deluxe.com
+- group: commercial
+  href: https://artifacts.apis.io/deluxe/terms/deluxe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deluxe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deluxe/privacy/deluxe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deluxe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deluxe/eligibility/deluxe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deluxe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deluxe/ai-preferences/deluxe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deluxe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deluxe/data-license/deluxe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deluxe-data-license.yml
 created: '2026-04-19'
 description: 'Deluxe Corporation (NYSE: DLX) is a US payments and data company that has moved from its origin as a check printer into merchant services, treasury management, payroll and marketing data. Its developer surface is the Deluxe Payments Platform (DPP), a gateway sold to independent software vendors and merchants and documented at developer.deluxe.com. DPP publishes three RAML 1.0 APIs covering 56 operations: a Gateway Experience API for card and ACH/EFT sales, authorizations, captures, voids, refunds, batches, EMV card-present processing on Ingenico terminals, customer vault and tokenization, subscriptions, payment links and an eight-event webhook surface; a Reports Experience API for daily card and ACH settlement, monthly fee statements and authorized/captured/settled transaction reports; and an Invoice Experience API for drafting, editing, sharing, cloning and downloading invoices. Deluxe also ships two browser-embeddable payment surfaces — a Hosted Payment Form and an Embedded
   Payments JavaScript SDK — both of which keep the integrator out of PCI DSS scope. Access is not self-serve: credentials are issued by the Deluxe integrations team after an email request, and no pricing is published.'
@@ -310,18 +347,18 @@ modified: '2026-09-16'
 name: Deluxe
 nav: Providers
 network: true
-overview: 'Deluxe publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Corporation American API, Corporation Batches API, Corporation Customers API, and 10 more. Tagged areas include Payments, Merchant Services, Card Processing, ACH, and Invoicing.
+overview: 'Deluxe publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Corporation American API, Corporation Batches API, Corporation Customers API, and 10 more. Tagged areas include Payments, Merchant Services, Card Processing, ACH, and Invoicing.
 
 
   The Deluxe catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Deluxe''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
+  Deluxe''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 33 more developer resources.'
 plans:
 - name: Deluxe Plans Pricing
   plan_count: 0
   slug: deluxe-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Deluxe Rate Limits
@@ -341,23 +378,40 @@ rules:
   slug: deluxe-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 19.5
+      score: 21.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.7
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.7
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 22.8
-    developer_ergonomics: 62.5
+    developer_ergonomics: 61.0
     discoverability: 71.4
-    operational_transparency: 7.9
-  previous_composite: 25.7
+    operational_transparency: 7.1
+  previous_composite: 33.7
   provenance:
     conformance: derived
     contracts:
@@ -372,10 +426,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 21.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -393,16 +447,22 @@ skill_count: 6
 skills:
 - name: deluxe-authenticate
   slug: deluxe-authenticate
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-authenticate.md
 - name: deluxe-issue-an-invoice
   slug: deluxe-issue-an-invoice
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-issue-an-invoice.md
 - name: deluxe-pull-settlement-reports
   slug: deluxe-pull-settlement-reports
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-pull-settlement-reports.md
 - name: deluxe-subscribe-to-events
   slug: deluxe-subscribe-to-events
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-subscribe-to-events.md
 - name: deluxe-take-a-card-payment
   slug: deluxe-take-a-card-payment
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-take-a-card-payment.md
 - name: deluxe-vault-a-customer
   slug: deluxe-vault-a-customer
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-vault-a-customer.md
 slug: deluxe
 tags:
 - Payments

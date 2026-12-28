@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -288,19 +300,19 @@ common:
   type: PrivacyPolicy
   url: https://www.truefit.com/privacy-policy-and-choices
 - group: other
-  title: ''
+  title: Shopify App Store listing
   type: Marketplace
   url: https://apps.shopify.com/truefit
 - group: docs
-  title: ''
+  title: Fit Intelligence technical specification
   type: TechnicalSpecification
   url: https://www.truefit.com/fit-intelligence-spec
 - group: auth
-  title: ''
+  title: GDPR FAQ
   type: Compliance
   url: https://www.truefit.com/gdpr-faq
 - group: auth
-  title: ''
+  title: US state privacy disclosures
   type: PrivacyDisclosures
   url: https://www.truefit.com/us-state-privacy-disclosures
 - group: operate
@@ -313,7 +325,7 @@ common:
   url: https://techdocs.truefitcorp.com/changelog
 - group: operate
   href: https://artifacts.apis.io/true-fit/changelog/true-fit-changelog.yml
-  title: ''
+  title: True Fit changelog (captured)
   type: ChangeLog
   url: changelog/true-fit-changelog.yml
 - group: design
@@ -352,7 +364,7 @@ common:
   type: SDKs
   url: packages/true-fit-packages.yml
 - group: other
-  title: ''
+  title: tf-integration.js loader
   type: CDN
   url: https://cdn.truefitcorp.com/fitrec/global/js/tf-integration.js
 - group: design
@@ -392,14 +404,24 @@ common:
   url: llms/true-fit-llms.txt
 - group: agent
   href: https://artifacts.apis.io/true-fit/llms/true-fit-techdocs-llms.txt
-  title: ''
+  title: Integration documentation llms.txt
   type: LLMsTxt
   url: llms/true-fit-techdocs-llms.txt
 - group: other
   href: https://artifacts.apis.io/true-fit/well-known/true-fit-robots.txt
-  title: ''
+  title: robots.txt Content-Signal (ai-train=no, search=yes, ai-input=no)
   type: ContentSignal
   url: well-known/true-fit-robots.txt
+- group: other
+  href: https://artifacts.apis.io/true-fit/privacy/true-fit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/true-fit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/true-fit/compliance/true-fit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/true-fit-compliance.yml
 created: '2026-08-05'
 description: True Fit Corporation is an AI-powered fit and sizing intelligence platform for apparel and footwear ecommerce. Its Fashion Genome dataset is built on roughly two decades of real purchase-and-return outcomes across 100M+ registered shoppers, 60M unique products and 91K+ brands, and powers size recommendations, fit confidence scores, cross-brand size calibration and shopper fit profiles. True Fit ships as a product-detail-page JavaScript widget, a Shopify app, native iOS/Android/React Native SDKs, a documented Partner REST API and Consumer REST API, a 360 Member View data API, and a Fit Intelligence Layer exposed to AI agents over the Model Context Protocol.
 finops:
@@ -416,18 +438,18 @@ modified: '2026-09-16'
 name: True Fit
 nav: Providers
 network: true
-overview: 'True Fit publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Auth API, Bra Sizes API, and 19 more. Tagged areas include Company, Fit and Sizing, Apparel, Footwear, and Retail.
+overview: 'True Fit publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Analytics API, Auth API, Bra Sizes API, and 19 more. Tagged areas include Company, Fit and Sizing, Apparel, Footwear, and Retail.
 
 
   The True Fit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  True Fit''s developer surface includes pricing, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
+  True Fit''s developer surface includes pricing, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 34 more developer resources.'
 plans:
 - name: True Fit Plans Pricing
   plan_count: 0
   slug: true-fit-plans-pricing
-random_paper: 0
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -443,23 +465,40 @@ rules:
   slug: true-fit-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 45.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.95
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 43.7
-    developer_ergonomics: 62.5
+    contract_quality: 48.8
+    developer_ergonomics: 61.0
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 44.5
+    operational_transparency: 26.2
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -475,9 +514,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -496,10 +535,13 @@ skill_count: 3
 skills:
 - name: Answer "does this run small?" with no shopper profile
   slug: true-fit-anonymous-fit-guidance
+  url: https://artifacts.apis.io/true-fit/skills/true-fit-anonymous-fit-guidance.md
 - name: Manage a shopper's fit profile, measurements and closet
   slug: true-fit-manage-fit-profile
+  url: https://artifacts.apis.io/true-fit/skills/true-fit-manage-fit-profile.md
 - name: Size a shopper for a retailer product
   slug: true-fit-size-a-shopper
+  url: https://artifacts.apis.io/true-fit/skills/true-fit-size-a-shopper.md
 slug: true-fit
 tags:
 - Company

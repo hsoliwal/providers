@@ -19,34 +19,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Cspriceapi Com Agentic Access
+  name: cspriceapi-com Agentic Access
   operation_count: 14
   slug: cspriceapi-com-agentic-access
   summary_line: 14 operations · 1 acting
@@ -56,38 +68,94 @@ apis:
   baseurl_source: declared
   description: 'Buy-order price data from supported marketplaces. **Plan: Pro** (included in Enterprise).'
   name: cspriceapi-com Buyorder Prices API
+  phrasing_intents:
+  - id: getYoupinBuyorders
+    intent: Get YouPin buy-order prices for all skins
+    question: What is the highest YouPin buy order for every tracked skin right now?
+  - id: getYoupinFloatBuyorders
+    intent: Get YouPin buy orders per float, phase or fade
+    question: What is the highest YouPin buy order for a specific float range?
+  - id: getBuffBuyorders
+    intent: Get Buff163 buy-order prices
+    question: What are the current buy-order prices on Buff163?
+  - id: getBuffFloatBuyorders
+    intent: Get Buff163 buy orders per float or fade range
+    question: What is the highest Buff163 buy order for a specific float range?
+  phrasing_ops: 4
   slug: cspriceapi-com-buyorder-prices-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: 'Float-range filtered listing prices (buckets such as `0.00-0.07`), including listing counts, phase translations for Doppler skins, and fade percentage for Fade skins. **Plan: Pro** (included in Enterp'
   name: cspriceapi-com Float Ranged API
+  phrasing_intents:
+  - id: getFloatRangedPricesV2
+    intent: Get float-ranged listing prices
+    question: What price is a given float range of a CS2 skin selling for right now?
+  - id: getBuffFloatRangedPrices
+    intent: Get Buff163 float-ranged prices
+    question: What are the lowest and average Buff163 listings per float range?
+  phrasing_ops: 2
   slug: cspriceapi-com-float-ranged-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: 'Aggregate YouPin market-cap time series for the CS2 skin economy (`price × listing count`, outlier-filtered). Same series as the public Market Index page. **Plan: Enterprise**.'
   name: cspriceapi-com Indexes API
+  phrasing_intents:
+  - id: getYoupinMarketCap
+    intent: Get YouPin total market cap
+    question: What is the total YouPin market cap in CNY?
+  phrasing_ops: 1
   slug: cspriceapi-com-indexes-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: 'Latest listing prices across marketplaces via `/v1/prices/latest`, plus the single-skin `/v1/prices/search` helper. **Plan: Basic** (included in Pro and Enterprise).'
   name: cspriceapi-com Listing Prices API
+  phrasing_intents:
+  - id: getLatestPrices
+    intent: Get latest prices across all marketplaces
+    question: What is the most recent price for every item across YouPin, Buff163 and Skinport?
+  - id: postLatestPrices
+    intent: Get latest prices for selected items
+    question: Can I get the latest price for a specific set of skins in one request?
+  - id: searchSkin
+    intent: Look up one skin's price across all markets
+    question: What is the current price of a single skin across every marketplace?
+  phrasing_ops: 3
   slug: cspriceapi-com-listing-prices-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: Historical listing prices per marketplace. Use `resolution=hourly` for up to ~100 days (≈24 points/day) or `resolution=daily` for the full daily series (1 point/day). Exactly one `market_hash_name` pe
   name: cspriceapi-com Price History API
+  phrasing_intents:
+  - id: getMarketPriceHistory
+    intent: Get a skin's historical prices
+    question: How has the price of a skin changed on a marketplace over time?
+  phrasing_ops: 1
   slug: cspriceapi-com-price-history-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: 'Daily ZIP/CSV bulk export of historical marketplace sales. Requires a subscription API key scoped to `/v1/market-sales/export`. **Plan: Enterprise** (includes all API endpoints).'
   name: cspriceapi-com Sales Data API
+  phrasing_intents:
+  - id: searchMarketSales
+    intent: Look up recent sales for skins
+    question: What did a specific CS2 skin sell for recently?
+  - id: exportMarketSalesZip
+    intent: Download the last 24 hours of sales
+    question: Can I download every marketplace sale from the last day?
+  phrasing_ops: 2
   slug: cspriceapi-com-sales-data-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: 'Steam Community Market data from **`itemordershistogram`**: best ask/bid, spread, order-book depth, and internal liquidity. Requires `item_nameid`. **Plan: Basic** (included in Pro and Enterprise). Le'
   name: cspriceapi-com Steam API
+  phrasing_intents:
+  - id: getSteamMarket
+    intent: Get Steam Community Market prices
+    question: What is the best ask and best bid on the Steam Community Market?
+  phrasing_ops: 1
   slug: cspriceapi-com-steam-api
-artifact_total: 30
+artifact_total: 31
 common:
 - group: agent
   href: https://artifacts.apis.io/cspriceapi-com/agentic-access/cspriceapi-com-agentic-access.yml
@@ -214,8 +282,31 @@ common:
   title: ''
   type: Support
   url: https://cspriceapi.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/cspriceapi-com/terms/cspriceapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cspriceapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cspriceapi-com/privacy/cspriceapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cspriceapi-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/cspriceapi-com/data-license/cspriceapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cspriceapi-com-data-license.yml
 created: '2026-10-30'
 description: CSPriceAPI provides a real-time price data API for CS2 and CS:GO skin marketplaces, aggregating data from 13 Chinese and global marketplaces. It offers a unified JSON schema for price listings, buy orders, and item details, supporting developers building trading bots, dashboards, and price comparison tools. The service includes a Chrome extension, market hub, and extensive documentation for easy integration.
+finops:
+- has_sources: true
+  method: derived
+  name: cspriceapi-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: cspriceapi-com-finops
+  template: false
 image: https://cspriceapi.com/opengraph-image
 json_schemas:
 - name: BuffBuyorderResponse
@@ -268,18 +359,18 @@ modified: '2026-10-30'
 name: cspriceapi-com
 nav: Providers
 network: true
-overview: 'cspriceapi-com publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buyorder Prices API, Float Ranged API, Indexes API, and 4 more. Tagged areas include Company, Gaming, Price Data, and Marketplace.
+overview: 'cspriceapi-com publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Buyorder Prices API, Float Ranged API, Indexes API, and 4 more. Tagged areas include Company, Gaming, Price Data, and Marketplace.
 
 
   The cspriceapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  cspriceapi-com''s developer surface includes changelog, authentication, API reference, documentation, pricing, getting-started guide, support, and 20 more developer resources.'
+  cspriceapi-com''s developer surface includes changelog, authentication, API reference, documentation, pricing, getting-started guide, support, and 23 more developer resources.'
 plans:
-- name: Cspriceapi Com Plans Pricing
+- name: cspriceapi-com Plans Pricing
   plan_count: 10
   slug: cspriceapi-com-plans-pricing
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -294,24 +385,41 @@ rules:
     warn: 1
   slug: cspriceapi-com-rules
 score:
-  band: developing
-  composite: 47.2
+  band: strong
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.2
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 72.8
+    artifact_dirs: 34
+    catalog_earned: 75.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.3
+    catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 67.1
-    developer_ergonomics: 39.8
-    discoverability: 61.7
-    operational_transparency: 15.8
-  previous_composite: 57.4
+    contract_quality: 75.1
+    developer_ergonomics: 55.1
+    discoverability: 81.7
+    operational_transparency: 14.3
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -327,34 +435,37 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/cspriceapi-com/cspriceapi-com-2026-11-03T125725.png
 security:
 - kind: authentication
-  name: Cspriceapi Com Authentication
+  name: cspriceapi-com Authentication
   slug: cspriceapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cspriceapi Com Domain Security
+  name: cspriceapi-com Domain Security
   slug: cspriceapi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: export-market-sales-zip
   slug: cspriceapi-com-exportMarketSalesZip
+  url: https://artifacts.apis.io/cspriceapi-com/skills/cspriceapi-com-exportMarketSalesZip.md
 - name: get-latest-prices
   slug: cspriceapi-com-getLatestPrices
+  url: https://artifacts.apis.io/cspriceapi-com/skills/cspriceapi-com-getLatestPrices.md
 - name: get-market-price-history
   slug: cspriceapi-com-getMarketPriceHistory
+  url: https://artifacts.apis.io/cspriceapi-com/skills/cspriceapi-com-getMarketPriceHistory.md
 - name: get-steam-market
   slug: cspriceapi-com-getSteamMarket
+  url: https://artifacts.apis.io/cspriceapi-com/skills/cspriceapi-com-getSteamMarket.md
 slug: cspriceapi-com
 tags:
 - Company

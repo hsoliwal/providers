@@ -13,34 +13,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 12.1
-  scored_at: '2026-11-06'
+  score: 12.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Agentindex App Agentic Access
+  name: AgentIndex Agentic Access
   operation_count: 3
   slug: agentindex-app-agentic-access
   summary_line: 3 operations · 1 acting
@@ -126,6 +138,35 @@ common:
   title: ''
   type: Website
   url: https://agentindex.app/
+- group: commercial
+  href: https://artifacts.apis.io/agentindex-app/terms/agentindex-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentindex-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentindex-app/privacy/agentindex-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentindex-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentindex-app/eligibility/agentindex-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentindex-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentindex-app/ai-preferences/agentindex-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentindex-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentindex-app/data-license/agentindex-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentindex-app-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://agentindex.app/.well-known/agent-skills/index.json
 created: '2026-11-01'
 description: AgentIndex is a curated directory of over 3,000 open-source AI agents, MCP servers, and agent frameworks. Updated daily, it provides reviews, selection guides, and detailed listings to help users discover and compare AI tools across categories. The platform also offers insights into MCP server implementations and community-driven rankings, serving developers, researchers, and enterprises seeking the best AI solutions in 2026.
 image: https://agentindex.app/en/opengraph-image?d8eaa465c6d634ef
@@ -144,8 +185,8 @@ overview: 'AgentIndex is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The AgentIndex catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AgentIndex''s developer surface includes documentation, API reference, and 14 more developer resources.'
-random_paper: 13
+  AgentIndex''s developer surface includes documentation, API reference, and 20 more developer resources.'
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -161,23 +202,40 @@ rules:
   slug: agentindex-app-rules
 score:
   band: emerging
-  composite: 13.5
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    base: 21.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.31
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.8
-    discoverability: 65.0
+    developer_ergonomics: 22.6
+    discoverability: 85.0
     operational_transparency: 0.0
-  previous_composite: 17.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 21.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -188,17 +246,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agentindex-app/agentindex-app-2026-12-08T091723.png
 security:
 - kind: domain-security
-  name: Agentindex App Domain Security
+  name: AgentIndex Domain Security
   slug: agentindex-app-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: agentindex-app

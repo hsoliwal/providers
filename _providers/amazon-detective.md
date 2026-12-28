@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -15,33 +15,45 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -55,36 +67,152 @@ apis:
   baseurl_source: declared
   description: Behavior graph management operations
   name: Amazon Detective Graph API
+  phrasing_intents:
+  - id: BatchGetGraphMemberDatasources
+    intent: Get data source package info for member accounts
+    question: Which data source packages are enabled for the accounts in my behavior graph?
+  - id: CreateGraph
+    intent: Create a new behavior graph
+    question: How do I enable Detective for my account by creating a behavior graph?
+  - id: CreateMembers
+    intent: Invite accounts as member accounts
+    question: How do I invite other accounts to join my behavior graph?
+  - id: DeleteGraph
+    intent: Delete a behavior graph
+    question: How do I delete a behavior graph I no longer use?
+  - id: DeleteMembers
+    intent: Remove member accounts from a graph
+    question: How do I stop certain accounts from contributing data to my behavior graph?
+  - id: GetMembers
+    intent: Get membership details for accounts
+    question: What is the status of specific member accounts in my behavior graph?
+  - id: ListDatasourcePackages
+    intent: List data source packages in a graph
+    question: Which data source packages are available in my behavior graph?
+  - id: ListGraphs
+    intent: List behavior graphs I administer
+    question: Which behavior graphs is my account the administrator of?
+  phrasing_ops: 11
   slug: amazon-detective-graph-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: Security investigation operations
   name: Amazon Detective Investigations API
+  phrasing_intents:
+  - id: GetInvestigation
+    intent: Get the results of an IAM investigation
+    question: What did Detective find in an investigation of a suspicious IAM user?
+  - id: ListIndicators
+    intent: List indicators from an investigation
+    question: Which indicators of compromise were found in an investigation?
+  - id: ListInvestigations
+    intent: List active IAM investigations
+    question: What active investigations are open on my behavior graph?
+  - id: StartInvestigation
+    intent: Start an investigation on an IAM entity
+    question: How do I start an investigation into a suspicious IAM user?
+  - id: UpdateInvestigationState
+    intent: Close or archive an investigation
+    question: How do I mark an investigation as completed?
+  phrasing_ops: 5
   slug: amazon-detective-investigations-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: Invitation management for member accounts
   name: Amazon Detective Invitations API
+  phrasing_intents:
+  - id: AcceptInvitation
+    intent: Accept a Detective invitation
+    question: How does a member account accept an invitation to contribute data to a behavior graph?
+  - id: ListInvitations
+    intent: List Detective invitations
+    question: Which Detective behavior graphs have invited my account?
+  - id: RejectInvitation
+    intent: Reject a Detective invitation
+    question: How do I decline an invitation to contribute to a Detective behavior graph?
+  - id: DisassociateMembership
+    intent: Remove a member from a Detective graph
+    question: How do I stop contributing my data to a Detective behavior graph?
+  phrasing_ops: 4
   slug: amazon-detective-invitations-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: Member account management operations
   name: Amazon Detective Members API
+  phrasing_intents:
+  - id: CreateMembers
+    intent: Invite accounts as member accounts
+    question: How do I invite other AWS accounts to join my Detective behavior graph?
+  - id: DeleteMembers
+    intent: Remove member accounts from a graph
+    question: How do I stop a member account from sending data to my Detective graph?
+  - id: GetMembers
+    intent: Get details of specific member accounts
+    question: What is the status of a particular member account in my graph?
+  - id: ListMembers
+    intent: List member accounts in a graph
+    question: Which accounts are currently members of my Detective behavior graph?
+  - id: StartMonitoringMember
+    intent: Enable data ingest for a disabled member
+    question: How do I start collecting data from a member account that's accepted but disabled?
+  phrasing_ops: 5
   slug: amazon-detective-members-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: AWS Organizations integration operations
   name: Amazon Detective Organizations API
+  phrasing_intents:
+  - id: DescribeOrganizationConfiguration
+    intent: Describe the organization behavior graph configuration
+    question: Is automatic member account enablement turned on for my organization graph?
+  - id: DisableOrganizationAdminAccount
+    intent: Remove the Detective administrator account
+    question: How do I remove the Detective administrator account for my organization?
+  - id: EnableOrganizationAdminAccount
+    intent: Designate a Detective administrator account
+    question: How do I make a specific account the Detective administrator for my organization?
+  - id: ListOrganizationAdminAccounts
+    intent: List Detective administrator accounts
+    question: Which accounts are currently Detective administrator accounts for my organization?
+  - id: UpdateOrganizationConfiguration
+    intent: Update the organization behavior graph configuration
+    question: How do I turn on automatic member account enablement for my organization graph?
+  phrasing_ops: 5
   slug: amazon-detective-organizations-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: Resource tagging operations
   name: Amazon Detective Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a behavior graph
+    question: What tags are assigned to a Detective behavior graph?
+  - id: TagResource
+    intent: Tag a behavior graph
+    question: How do I tag a Detective behavior graph?
+  - id: UntagResource
+    intent: Untag a behavior graph
+    question: How do I remove tags from a Detective behavior graph?
+  phrasing_ops: 3
   slug: amazon-detective-tags-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: Data source package management operations
   name: Amazon Detective Data Sources API
+  phrasing_intents:
+  - id: BatchGetGraphMemberDatasources
+    intent: Get data source package info for accounts
+    question: How do I see which data source packages are enabled for each member account of a behavior graph?
+  - id: ListDatasourcePackages
+    intent: List data source packages in a graph
+    question: Which data source packages are available in my Detective behavior graph?
+  - id: UpdateDatasourcePackages
+    intent: Start data source packages in a graph
+    question: How do I turn on a data source package for a Detective behavior graph?
+  - id: BatchGetMembershipDatasources
+    intent: Get data source history for an account
+    question: How do I see the data source package history for an account that joined a graph?
+  phrasing_ops: 4
   slug: amazon-detective-data-sources-api
 arazzos:
 - description: Find a behavior graph's investigations, inspect one, and archive it when it has succeeded.
@@ -108,7 +236,7 @@ arazzos:
 - description: Discover behavior graphs, apply tag values to one, and read the tags back.
   name: Amazon Detective Tag a Behavior Graph
   slug: amazon-detective-tag-behavior-graph-workflow
-artifact_total: 210
+artifact_total: 217
 collections:
 - collection_type: postman
   name: Amazon Detective
@@ -138,6 +266,87 @@ collections:
   name: Amazon Detective
   slug: open-amazon-detective
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/conventions/amazon-detective-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-detective-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/rules/amazon-detective-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-detective-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/rules/amazon-detective-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-detective-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/rules/amazon-detective-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-detective-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/vocabulary/amazon-detective-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-detective-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/data-model/amazon-detective-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-detective-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/errors/amazon-detective-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-detective-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-detective/conformance/amazon-detective-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-detective-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-detective/llms/amazon-detective-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-detective-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-detective/well-known/amazon-detective-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-detective-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-detective/well-known/amazon-detective-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-detective-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-detective/hosts/amazon-detective-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-detective-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-detective/vendors/amazon-detective-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-detective-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-detective/plans/amazon-detective-plans-pricing.yml
   title: ''
@@ -184,37 +393,37 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-detective/overview
 - group: design
   href: https://artifacts.apis.io/amazon-detective/arazzo/amazon-detective-archive-resolved-investigation-workflow.yml
-  title: ''
+  title: Amazon Detective Archive a Resolved Investigation
   type: Arazzo
   url: arazzo/amazon-detective-archive-resolved-investigation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-detective/arazzo/amazon-detective-enable-datasource-package-workflow.yml
-  title: ''
+  title: Amazon Detective Enable a Data Source Package
   type: Arazzo
   url: arazzo/amazon-detective-enable-datasource-package-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-detective/arazzo/amazon-detective-graph-onboard-members-workflow.yml
-  title: ''
+  title: Amazon Detective Onboard a Behavior Graph with Member Accounts
   type: Arazzo
   url: arazzo/amazon-detective-graph-onboard-members-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-detective/arazzo/amazon-detective-member-accept-invitation-workflow.yml
-  title: ''
+  title: Amazon Detective Member Accepts a Behavior Graph Invitation
   type: Arazzo
   url: arazzo/amazon-detective-member-accept-invitation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-detective/arazzo/amazon-detective-run-investigation-workflow.yml
-  title: ''
+  title: Amazon Detective Run an Investigation and Collect Indicators
   type: Arazzo
   url: arazzo/amazon-detective-run-investigation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-detective/arazzo/amazon-detective-start-monitoring-member-workflow.yml
-  title: ''
+  title: Amazon Detective Start Monitoring a Member Account
   type: Arazzo
   url: arazzo/amazon-detective-start-monitoring-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-detective/arazzo/amazon-detective-tag-behavior-graph-workflow.yml
-  title: ''
+  title: Amazon Detective Tag a Behavior Graph
   type: Arazzo
   url: arazzo/amazon-detective-tag-behavior-graph-workflow.yml
 - group: start
@@ -283,6 +492,30 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-detective-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-detective/terms/amazon-detective-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-detective-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-detective/compliance/amazon-detective-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-detective-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-detective/eligibility/amazon-detective-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-detective-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-detective/ai-preferences/amazon-detective-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-detective-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Detective is a security investigation service that makes it easy to analyze, investigate, and quickly identify the root cause of potential security issues or suspicious activities. It automatically collects log data from your AWS resources and uses machine learning, statistical analysis, and graph theory to build interactive visualizations that help you conduct faster and more efficient security investigations.
 examples:
@@ -474,6 +707,19 @@ finops:
   slug: amazon-detective-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Automatically ingests GuardDuty findings into the behavior graph for deeper investigation context.
+  name: Amazon GuardDuty
+- description: Ingests CloudTrail API call logs to track user and service activity across your AWS environment.
+  name: AWS CloudTrail
+- description: Analyzes VPC flow logs to identify network communication patterns and anomalies.
+  name: Amazon VPC Flow Logs
+- description: Optionally ingests EKS audit logs to monitor Kubernetes API server activity.
+  name: Amazon EKS
+- description: Integrates with AWS Organizations to manage multi-account behavior graphs and auto-enable new accounts.
+  name: AWS Organizations
+- description: Surfaces Detective investigation context within Security Hub for consolidated security findings.
+  name: AWS Security Hub
 json_schemas:
 - name: AcceptInvitationRequest
   property_count: 1
@@ -813,10 +1059,10 @@ network: true
 overview: 'Amazon Detective is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Graph API, Investigations API, Invitations API, and 4 more. Tagged areas include Amazon Web Services, Forensics, Investigations, and Security.
 
 
-  The Amazon Detective catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Detective catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Detective''s developer surface includes authentication, developer portal, documentation, support, developer console, signup flow, engineering blog, and 25 more developer resources.'
+  Amazon Detective''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, developer console, signup flow, and 47 more developer resources.'
 plans:
 - name: Amazon Detective Plans Pricing
   plan_count: 5
@@ -824,7 +1070,7 @@ plans:
 - name: Amazon Detective Price Estimates
   plan_count: 0
   slug: amazon-detective-price-estimates
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Amazon Detective Rate Limits
@@ -842,6 +1088,18 @@ rules:
     warn: 4
   slug: amazon-detective-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon Detective API Rules
+  rule_count: 59
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-detective-rules
+- authorship: generated
   effective_rule_count: 87
   extends:
   - spectral:oas
@@ -854,10 +1112,27 @@ rules:
     warn: 19
   slug: amazon-detective-spectral-rules
 score:
-  band: strong
-  composite: 56.1
+  band: exemplar
+  composite: 72.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.48
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 43
     catalog_earned: 82.0
     catalog_earned_first_party: 12.0
     catalog_gap: 33.0
@@ -865,28 +1140,30 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 31.7
-    developer_ergonomics: 58.3
-    discoverability: 69.6
-    operational_transparency: 52.6
-  previous_composite: 56.1
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 85.2
+    developer_ergonomics: 57.0
+    discoverability: 82.1
+    operational_transparency: 50.0
+  previous_composite: 72.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
-      derived: 8
+      derived: 0
       marker_coverage: 100.0
-      total: 8
+      total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

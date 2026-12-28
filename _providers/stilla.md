@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Programmatic access to Stilla's capabilities. The REST API and the remote MCP server are protected by OAuth 2.0 / OIDC (WorkOS AuthKit). The OpenAPI document is served at api.stilla.ai/openapi.json bu
@@ -82,7 +94,7 @@ common:
   type: ChangeLog
   url: changelog/stilla-changelog.yml
 - group: operate
-  title: ''
+  title: Changelog (site)
   type: ChangeLog
   url: https://stilla.ai/changelog
 - group: operate
@@ -139,7 +151,7 @@ common:
   url: well-known/stilla-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/stilla/well-known/stilla-well-known.yml
-  title: ''
+  title: OAuth protected-resource + authorization-server metadata
   type: SecurityTxt
   url: well-known/stilla-well-known.yml
 - group: agent
@@ -180,6 +192,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/stilla-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/stilla/terms/stilla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stilla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stilla/privacy/stilla-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stilla-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stilla/compliance/stilla-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/stilla-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/stilla/eligibility/stilla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stilla-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stilla/ai-preferences/stilla-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stilla-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stilla/data-license/stilla-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stilla-data-license.yml
 created: '2026-07-17'
 description: 'Stilla is an AI teammate for the whole company — an AI agent that connects to a team''s tools (Slack, Microsoft Teams, GitHub, Linear, Notion, Google Workspace and 3,000+ more) and turns chats, meetings, and conversations into finished work: ads, code, reports, tasks, and documents. Team members mention @Stilla to delegate work, and reusable agents configured in natural language search across connected tools, take actions, transcribe meetings, and persist context in collaborative canvases. Stilla exposes a REST API and an official remote Model Context Protocol (MCP) server so external AI tools (Claude Code, Cursor, and other MCP clients) can access a workspace''s notes, decisions, and workflow outputs. Built by the team behind Shop Pay at Shopify, Stilla is SOC 2 Type II certified, GDPR compliant, and CASA Tier 2 assessed. Backed by General Catalyst.'
 finops:
@@ -203,12 +245,12 @@ network: true
 overview: 'Stilla is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Productivity, and Collaboration.
 
 
-  Stilla''s developer surface includes documentation, getting-started guide, support, engineering blog, changelog, pricing, signup flow, and 23 more developer resources.'
+  Stilla''s developer surface includes documentation, getting-started guide, support, engineering blog, changelog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Stilla Plans Pricing
   plan_count: 2
   slug: stilla-plans-pricing
-random_paper: 1
+random_paper: 9
 scopes:
 - name: Stilla Scopes
   scope_count: 4
@@ -216,9 +258,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode
 score:
   band: developing
-  composite: 42.9
+  composite: 43.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.38
+      facet: regulatory
+      mean: 15.1
+      score: 37.6
+      weight: 0.15
+    base: 40.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.72
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -226,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 42.9
+    operational_transparency: 42.9
+  previous_composite: 43.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -241,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

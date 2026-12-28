@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Eli Lilly
   type: ParentCompany
   url: https://apis.io/providers/eli-lilly/
 created: '2026-07-17'

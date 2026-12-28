@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.2
-  scored_at: '2026-11-06'
+  score: 65.2
+  scored_at: '2026-12-26'
 api_count: 30
 apis:
 - description: Hosted, OAuth-secured Model Context Protocol server that lets AI assistants build campaign drafts, author content, create and count segments, read and analyze flows, browse dashboards, search campaign
@@ -819,7 +831,7 @@ common:
   url: https://www.moengage.com/feed/
 - group: other
   href: https://artifacts.apis.io/moengage/capabilities/moengage-capability-edges.yml
-  title: ''
+  title: MoEngage Business Capability Map
   type: CapabilityMap
   url: capabilities/moengage-capability-edges.yml
 - group: other
@@ -1154,13 +1166,53 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/moengage-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/moengage/terms/moengage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moengage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moengage/privacy/moengage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moengage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moengage/compliance/moengage-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moengage-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/moengage/eligibility/moengage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moengage-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/moengage/iOS-PluginBase
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/moengage/apple-plugin-geofence
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/moengage/apple-plugin-inbox
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/moengage/apple-plugin-cards
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/moengage/Flutter-SDK
 created: '2026-08-01'
 description: MoEngage is an insights-led customer engagement and cross-channel marketing automation platform used by consumer brands to unify customer data, segment audiences, and orchestrate personalized messaging across push notifications, email, SMS, WhatsApp, in-app messages, on-site messaging, app inbox cards, and web push. The platform exposes a broad REST API surface across seven regional data centers (DC-01 through DC-06 and DC-101) covering user and event ingestion, bulk import, business events, GDPR/CCPA data requests, campaign creation and lifecycle management, file- and filter-based segments, cohort sync, content blocks and channel templates, product catalogs, recommendations, coupon lists, offer decisioning, subscription and opt-in preferences, transactional alerts (Inform), iOS Live Activities, personalization experiences, campaign statistics, message archival, and custom analytics dashboards. MoEngage also ships native mobile and web SDKs for Android, iOS, Web, React Native,
   Flutter, Unity, Cordova and Capacitor, and operates a hosted, OAuth-secured Model Context Protocol (MCP) server so AI assistants can draft campaigns, manage segments and flows, and analyze performance conversationally.
 finops:
 - has_sources: true
   method: derived
-  name: Moengage Finops
+  name: MoEngage Finops
   primary_unit: ''
   service_category: ''
   slug: moengage-finops
@@ -1175,21 +1227,21 @@ modified: '2026-10-06'
 name: MoEngage
 nav: Providers
 network: true
-overview: 'MoEngage publishes 46 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk API, Business Events API, Campaign Reports API, and 43 more. Tagged areas include Customer Engagement, Marketing Automation, Customer Data Platform, Push Notifications, and Email.
+overview: 'MoEngage publishes 30 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Bulk API, Business Events API, Campaign Reports API, and 43 more. Tagged areas include Customer Engagement, Marketing Automation, Customer Data Platform, Push Notifications, and Email.
 
 
   The MoEngage catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MoEngage''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 65 more developer resources.'
+  MoEngage''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 74 more developer resources.'
 plans:
-- name: Moengage Plans Pricing
+- name: MoEngage Plans Pricing
   plan_count: 2
   slug: moengage-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 0
-  name: Moengage Rate Limits
+  name: MoEngage Rate Limits
   slug: moengage-rate-limits
 rules:
 - authorship: generated
@@ -1205,15 +1257,32 @@ rules:
     warn: 19
   slug: moengage-rules
 scopes:
-- name: Moengage Scopes
+- name: MoEngage Scopes
   scope_count: 5
   slug: moengage-scopes
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 68.5
+  composite: 66.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 20.4
+      score: 38.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.77
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -1221,13 +1290,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 62.0
-    developer_ergonomics: 75.6
+    contract_quality: 62.1
+    developer_ergonomics: 73.8
     discoverability: 80.0
-    operational_transparency: 52.6
-  previous_composite: 68.5
+    operational_transparency: 50.0
+  previous_composite: 66.8
   provenance:
     conformance: first-party
     contracts:
@@ -1248,9 +1317,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1258,33 +1327,38 @@ score:
 screenshot: https://apis.io/screenshots/moengage/moengage-2026-08-07T184040.png
 security:
 - kind: authentication
-  name: Moengage Authentication
+  name: MoEngage Authentication
   slug: moengage-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Moengage Domain Security
+  name: MoEngage Domain Security
   slug: moengage-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Moengage Vulnerability Disclosure
+  name: MoEngage Vulnerability Disclosure
   slug: moengage-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Moengage Trust Center
+  name: MoEngage Trust Center
   slug: moengage-trust-center
   summary_line: SOC 2 Type 2, CSA STAR Level 2, ISO/IEC 27001:2022, ISO/IEC 27701:2019, ISO 22301:2019, HIPAA, GDPR, CCPA
 skill_count: 5
 skills:
 - name: Build, validate, test and publish a MoEngage campaign
   slug: moengage-build-and-send-a-campaign
+  url: https://artifacts.apis.io/moengage/skills/moengage-build-and-send-a-campaign.md
 - name: Ingest users and events into MoEngage
   slug: moengage-ingest-users-and-events
+  url: https://artifacts.apis.io/moengage/skills/moengage-ingest-users-and-events.md
 - name: Manage MoEngage catalogs, recommendations, coupons and offers
   slug: moengage-manage-catalog-and-offers
+  url: https://artifacts.apis.io/moengage/skills/moengage-manage-catalog-and-offers.md
 - name: Manage MoEngage segments and flows
   slug: moengage-manage-segments-and-flows
+  url: https://artifacts.apis.io/moengage/skills/moengage-manage-segments-and-flows.md
 - name: Send MoEngage transactional push and alerts
   slug: moengage-send-transactional-messages
+  url: https://artifacts.apis.io/moengage/skills/moengage-send-transactional-messages.md
 slug: moengage
 tags:
 - Customer Engagement

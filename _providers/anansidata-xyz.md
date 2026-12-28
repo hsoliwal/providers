@@ -21,30 +21,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Anansidata Xyz Agentic Access
+  name: Anansi Data Agentic Access
   operation_count: 29
   slug: anansidata-xyz-agentic-access
   summary_line: 29 operations · 3 acting
@@ -62,21 +74,25 @@ apis:
   slug: anansidata-xyz-anansi-data-api
 - baseURL: https://anansidata.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalog API from Anansi Data — 1 operation(s) for catalog.
   name: Anansi Data Catalog API
   slug: anansidata-xyz-catalog-api
 - baseURL: https://anansidata.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Datasets API from Anansi Data — 1 operation(s) for datasets.
   name: Anansi Data Datasets API
   slug: anansidata-xyz-datasets-api
 - baseURL: https://anansidata.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Free API from Anansi Data — 4 operation(s) for free.
   name: Anansi Data Free API
   slug: anansidata-xyz-free-api
 - baseURL: https://anansidata.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Holder API from Anansi Data — 3 operation(s) for holder.
   name: Anansi Data Holder API
   slug: anansidata-xyz-holder-api
@@ -97,16 +113,23 @@ apis:
   slug: anansidata-xyz-paid-api
 - baseURL: https://anansidata.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from Anansi Data — 1 operation(s) for stats.
   name: Anansi Data Stats API
   slug: anansidata-xyz-stats-api
 - baseURL: https://anansidata.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from Anansi Data — 2 operation(s) for .well known.
   name: Anansi Data .well Known API
   slug: anansidata-xyz-well-known-api
-artifact_total: 21
+artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/anansidata-xyz/capabilities/anansidata-xyz-capability-edges.yml
+  title: Anansi Data Business Capability Map
+  type: CapabilityMap
+  url: capabilities/anansidata-xyz-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/anansidata-xyz/agentic-access/anansidata-xyz-agentic-access.yml
   title: ''
@@ -203,21 +226,21 @@ modified: '2026-11-01'
 name: Anansi Data
 nav: Providers
 network: true
-overview: 'Anansi Data publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Anansi Data API, Catalog API, and 8 more. Tagged areas include Data, Blockchain, Payments, and Marketplace.
+overview: 'Anansi Data publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Admin API, Anansi Data API, Catalog API, and 8 more. Tagged areas include Data, Blockchain, Payments, and Marketplace.
 
 
   The Anansi Data catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Anansi Data''s developer surface includes documentation, API reference, support, and 13 more developer resources.'
+  Anansi Data''s developer surface includes documentation, API reference, support, and 14 more developer resources.'
 plans:
-- name: Anansidata Xyz Plans Pricing
+- name: Anansi Data Plans Pricing
   plan_count: 0
   slug: anansidata-xyz-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Anansidata Xyz Rate Limits
+  name: Anansi Data Rate Limits
   slug: anansidata-xyz-rate-limits
 rules:
 - authorship: generated
@@ -232,30 +255,48 @@ rules:
     info: 2
     warn: 2
   slug: anansidata-xyz-rules
-scopes:
-- name: Anansidata Xyz Scopes
-  scope_count: 0
-  slug: anansidata-xyz-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 24.1
+  band: thin
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.13
+      facet: regulatory
+      mean: 19.5
+      score: 5.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.91
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 29
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 51.1
-    developer_ergonomics: 15.5
-    discoverability: 56.7
+    contract_quality: 57.6
+    developer_ergonomics: 30.2
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 28.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -270,21 +311,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/anansidata-xyz/anansidata-xyz-2026-12-08T192210.png
 security:
 - kind: authentication
-  name: Anansidata Xyz Authentication
+  name: Anansi Data Authentication
   slug: anansidata-xyz-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Anansidata Xyz Domain Security
+  name: Anansi Data Domain Security
   slug: anansidata-xyz-domain-security
   summary_line: TLSv1.3
 slug: anansidata-xyz

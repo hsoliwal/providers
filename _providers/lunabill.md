@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,6 +86,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lunabill-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lunabill/terms/lunabill-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lunabill-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lunabill/privacy/lunabill-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lunabill-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lunabill/compliance/lunabill-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lunabill-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lunabill/eligibility/lunabill-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lunabill-eligibility.yml
 created: '2026-07-17'
 description: LunaBill is an AI revenue cycle management (RCM) platform for hospitals, health systems, and RCM/BPO firms, built by LunaHealth Technologies, Inc. and backed by Y Combinator. A coordinated team of AI agents works the entire accounts receivable queue end to end — placing real calls to payers and waiting on hold, navigating IVR phone trees, checking payer portals (Availity, Waystar), working denials, filing appeals, and resubmitting claims — while running inside the EHR and clearinghouses a provider already uses (Epic, Cerner, GoRev, Waystar, Availity) and leaving a full audit trail on every claim. Pricing is performance based (1.5% of net collections recovered, nothing upfront). LunaBill is HIPAA compliant and SOC 2 Type I (Type II in progress). It does not currently publish a public developer API; integration is delivered through EHR and clearinghouse connectors rather than a documented API surface.
 image: https://www.lunabill.com/opengraph-image
@@ -85,35 +117,47 @@ network: true
 overview: 'Lunabill is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Revenue Cycle Management, Medical Billing, and Insurance Claims.
 
 
-  Lunabill''s developer surface includes engineering blog and 7 more developer resources.'
+  Lunabill''s developer surface includes engineering blog and 11 more developer resources.'
 random_paper: 11
 score:
   band: emerging
-  composite: 12.2
+  composite: 13.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 12.1
+      score: 12.4
+      weight: 0.15
+    base: 13.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.71
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 13.0
+  previous_composite: 13.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: 'mConsole is CODE24''s modern EPD (electronic health record). CODE24 states that the record has a software interface (API) with which other care systems can read and write care data back into mConsole, '
@@ -143,6 +155,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/code24-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/code24/privacy/code24-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/code24-privacy-policy.yml
 coverage:
   checked: '2026-09-02'
   detail: CODE24 states plainly that mConsole has a read/write API and that Connect24 is a FHIR REST API, but every reference for them sits behind a customer login — klanten.code24.nl 303-redirects every anonymous request to /login and support.code24.nl lands on an Atlassian Jira Service Management sign-in — while www.code24.nl is a Squarespace marketing site with no developer section and no api./developer./docs. subdomain resolving.
@@ -169,21 +186,32 @@ network: true
 overview: 'Code24 is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Electronic Health Records, openEHR, and FHIR.
 
 
-  Code24''s developer surface includes documentation, support, engineering blog, FAQ, and 17 more developer resources.'
+  Code24''s developer surface includes documentation, support, engineering blog, FAQ, and 18 more developer resources.'
 plans:
 - name: Code24 Plans Pricing
   plan_count: 0
   slug: code24-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: Code24 Rate Limits
   slug: code24-rate-limits
 score:
   band: emerging
-  composite: 21.4
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 12.1
+      score: 29.0
+      weight: 0.15
+    base: 20.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.76
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -191,12 +219,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 69.6
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -205,7 +233,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 21.4
+  previous_composite: 22.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -214,9 +242,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -239,7 +267,7 @@ tags:
 - Electronic Health Records
 - openEHR
 - FHIR
-- MedMij
+- Med Mij
 - Interoperability
 - Mental Health
 - Netherlands

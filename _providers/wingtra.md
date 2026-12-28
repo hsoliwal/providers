@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The GraphQL API behind my.wingtra.com, Wingtra's customer and partner portal. The schema answers anonymous introspection and returns 84 types, 38 query root fields and 33 mutations covering drone regi
@@ -166,6 +178,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/wingtra-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/wingtra/terms/wingtra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wingtra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wingtra/privacy/wingtra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wingtra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wingtra/eligibility/wingtra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wingtra-eligibility.yml
 created: '2026-09-04'
 description: 'Wingtra AG is a Swiss drone manufacturer headquartered at Giesshübelstrasse 40 in Zürich, with a second office in Fort Lauderdale, Florida. It builds the WingtraOne GEN II and WingtraRAY VTOL tail-sitter mapping drones — fixed-wing aircraft that take off and land vertically — together with the RGB, multispectral and LiDAR payloads they carry, the WingtraGROUND GNSS base station, and the software that turns a flight into survey-grade output: the tablet-based Wingtra App for flight planning and capture, and the browser-based WingtraCLOUD for site organization, PPK geotagging, coordinate transformation across 6,500-plus published coordinate systems, photogrammetry processing and sharing, sold in WingtraESSENTIAL, WingtraPRO and WingtraUNLIMITED tiers. Wingtra publishes no developer portal, API reference, SDK or partner API program. Its machine-readable surface is incidental rather than offered: the customer and partner portal at my.wingtra.com is backed by a GraphQL API at api.my.wingtra.com
   whose schema answers anonymous introspection, and the WingtraCLOUD web client calls a versioned REST API at api.sky.wingtra.com that is closed to unauthenticated callers. Integration with the wider geospatial toolchain is delivered as file exchange — Trimble Business Center, ArcGIS Online, Propeller, Pix4D, Bentley iTwin and DroneDeploy — not as an API.'
@@ -186,12 +213,12 @@ network: true
 overview: 'Wingtra is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Drones, UAV, Aerial Surveying, and Mapping.
 
 
-  Wingtra''s developer surface includes documentation, support, engineering blog, pricing, changelog, authentication, and 19 more developer resources.'
+  Wingtra''s developer surface includes documentation, support, engineering blog, pricing, changelog, authentication, and 22 more developer resources.'
 plans:
 - name: Wingtra Plans Pricing
   plan_count: 3
   slug: wingtra-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Wingtra Rate Limits
@@ -203,9 +230,20 @@ scopes:
   summary_line: 14 scopes
 score:
   band: developing
-  composite: 44.8
+  composite: 43.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    base: 40.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.72
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -213,12 +251,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 35.1
-    developer_ergonomics: 28.6
+    contract_quality: 40.2
+    developer_ergonomics: 27.9
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -227,7 +265,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 44.8
+  previous_composite: 43.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -236,9 +274,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

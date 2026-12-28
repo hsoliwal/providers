@@ -16,50 +16,73 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 167
+- acting_count: 146
   human_in_the_loop: 2
   name: Discord Agentic Access
-  operation_count: 298
+  operation_count: 250
   slug: discord-agentic-access
-  summary_line: 298 operations · 167 acting · 2 human-in-the-loop
-api_count: 1
+  summary_line: 250 operations · 146 acting · 2 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://discord.com/api/v10
   baseurl_source: spec
   description: The Discord Interactions API enables applications to create and respond to application commands (slash commands), message components, and modals. It supports both Gateway-based and webhook-based inter
   name: Discord Interactions API
+  phrasing_intents:
+  - id: create_interaction_response
+    intent: Respond to an interaction
+    question: How do I send a reply to a user's slash command?
+  phrasing_ops: 1
   slug: discord-interactions-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: spec
   description: The Discord Webhook Events API provides HTTP-based outgoing webhook events that allow applications to receive notifications for specific events without maintaining a persistent connection. Supported e
   name: Discord Webhook Events API
+  phrasing_intents:
+  - id: receiveWebhookEvent
+    intent: Receive Discord interaction webhook events
+    question: How do I receive slash command interactions from Discord?
+  phrasing_ops: 1
   slug: discord-webhook-events-api
 - description: 'The Discord Embedded App SDK lets you build rich, multiplayer experiences as Activities inside Discord. It handles RPC calls between your application and Discord, enabling interactive activities like '
   name: Discord Embedded App SDK
@@ -71,83 +94,361 @@ apis:
   baseurl_source: declared
   description: The Applications API from Discord — 12 operation(s) for applications.
   name: Discord Applications API
+  phrasing_intents:
+  - id: get_my_application
+    intent: Get my own application
+    question: How do I see the details of the application I own?
+  - id: update_my_application
+    intent: Update my own application
+    question: How do I change the icon or description of the application I own?
+  - id: get_application
+    intent: Get another application
+    question: How do I look up the details of an application I don't own?
+  - id: update_application
+    intent: Update another application
+    question: How do I change the icon or description of an application I don't own?
+  - id: applications_get_activity_instance
+    intent: Get an activity instance
+    question: How do I read the details of an activity instance on my application?
+  - id: upload_application_attachment
+    intent: Upload an attachment to an application
+    question: How do I upload an image file to attach to my application?
+  - id: list_application_commands
+    intent: List an application's commands
+    question: What slash commands does my application have?
+  - id: bulk_set_application_commands
+    intent: Replace an application's commands
+    question: How do I replace all the slash commands on my application at once?
+  phrasing_ops: 33
   slug: discord-applications-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Channels API from Discord — 26 operation(s) for channels.
   name: Discord Channels API
+  phrasing_intents:
+  - id: get_channel
+    intent: Get a channel's details
+    question: What are the settings of a particular channel?
+  - id: delete_channel
+    intent: Delete a channel
+    question: How do I delete a channel?
+  - id: update_channel
+    intent: Update a channel's settings
+    question: How do I rename a channel or change its topic?
+  - id: follow_channel
+    intent: Follow a channel to another channel
+    question: How do I forward messages from one channel to another?
+  - id: list_channel_invites
+    intent: List a channel's invites
+    question: What invites exist for a channel?
+  - id: create_channel_invite
+    intent: Create a channel invite
+    question: How do I create an invite to a channel?
+  - id: list_messages
+    intent: List messages in a channel
+    question: What messages are in a channel?
+  - id: create_message
+    intent: Send a message to a channel
+    question: How do I post a message in a channel?
+  phrasing_ops: 48
   slug: discord-channels-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
+  conformant_ops: 1
   description: The Discord Gateway API provides persistent, stateful WebSocket connections between your client and Discord servers. These connections are used for sending and receiving real-time events your client c
   name: Discord Gateway API
+  phrasing_intents:
+  - id: get_gateway
+    intent: Get the gateway URL for the Discord API
+    question: What is the gateway URL for the Discord API?
+  - id: get_bot_gateway
+    intent: Get the bot gateway URL
+    question: What gateway URL should my bot connect to?
+  phrasing_ops: 2
   slug: discord-gateway-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Guilds API from Discord — 45 operation(s) for guilds.
   name: Discord Guilds API
+  phrasing_intents:
+  - id: get_guild_template
+    intent: Get a guild template
+    question: How do I fetch a guild template by its code?
+  - id: get_guild
+    intent: Get a guild
+    question: How do I look up a guild's settings and member counts?
+  - id: update_guild
+    intent: Update a guild's settings
+    question: How do I rename a guild or change its region?
+  - id: list_guild_audit_log_entries
+    intent: List a guild's audit log
+    question: Who changed what in my guild recently?
+  - id: list_auto_moderation_rules
+    intent: List a guild's auto moderation rules
+    question: What auto moderation rules are set up in my guild?
+  - id: create_auto_moderation_rule
+    intent: Create an auto moderation rule
+    question: How do I block messages containing offensive words in my guild?
+  - id: get_auto_moderation_rule
+    intent: Get an auto moderation rule
+    question: How do I read one auto moderation rule on a guild?
+  - id: delete_auto_moderation_rule
+    intent: Delete an auto moderation rule
+    question: How do I remove a moderation rule from my guild?
+  phrasing_ops: 91
   slug: discord-guilds-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Invites API from Discord — 3 operation(s) for invites.
   name: Discord Invites API
+  phrasing_intents:
+  - id: invite_resolve
+    intent: Look up a public invite
+    question: How do I see which server a public invite code leads to?
+  - id: invite_revoke
+    intent: Revoke a public invite
+    question: How do I revoke a public invite so it stops working?
+  - id: get_invite_target_users
+    intent: List users a targeted invite targets
+    question: Which users is a targeted invite currently set to target?
+  - id: update_invite_target_users
+    intent: Replace the users a targeted invite targets
+    question: How do I overwrite the target user list on an invite?
+  - id: bulk_add_invite_target_users
+    intent: Add many users to an invite's target list
+    question: How do I add several users to an invite at once?
+  - id: bulk_remove_invite_target_users
+    intent: Remove many users from an invite's target list
+    question: How do I stop targeting several users on an invite?
+  - id: get_invite_target_users_job_status
+    intent: Check a bulk target user job
+    question: Has the bulk target user job on my invite finished?
+  - id: add_invite_target_user
+    intent: Target one user on an invite
+    question: How do I add a single user to an invite's target list?
+  phrasing_ops: 9
   slug: discord-invites-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Stage Instances API from Discord — 2 operation(s) for stage instances.
   name: Discord Stage Instances API
+  phrasing_intents:
+  - id: create_stage_instance
+    intent: Create a stage channel instance
+    question: How do I create a stage channel for a voice channel?
+  - id: get_stage_instance
+    intent: Get a stage instance
+    question: Is there a stage instance running in a channel?
+  - id: delete_stage_instance
+    intent: Delete a stage instance
+    question: How do I end a stage channel early?
+  - id: update_stage_instance
+    intent: Update a stage instance
+    question: Can I change the topic of an existing stage instance?
+  phrasing_ops: 4
   slug: discord-stage-instances-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
+  conformant_ops: 1
   description: The Sticker Packs API from Discord — 1 operation(s) for sticker packs.
   name: Discord Sticker Packs API
+  phrasing_intents:
+  - id: list_sticker_packs
+    intent: List sticker packs
+    question: Which sticker packs are available?
+  - id: get_sticker_pack
+    intent: Get a sticker pack
+    question: How do I get the details of one sticker pack?
+  phrasing_ops: 2
   slug: discord-sticker-packs-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Stickers API from Discord — 3 operation(s) for stickers.
   name: Discord Stickers API
+  phrasing_intents:
+  - id: get_sticker
+    intent: Get a sticker
+    question: How do I fetch a sticker by its ID?
+  phrasing_ops: 1
   slug: discord-stickers-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Users API from Discord — 9 operation(s) for users.
   name: Discord Users API
+  phrasing_intents:
+  - id: get_my_user
+    intent: Get my own Discord user profile
+    question: What is my own Discord username and avatar?
+  - id: update_my_user
+    intent: Update my own user profile
+    question: How do I change my own Discord username?
+  - id: get_current_user_application_entitlements
+    intent: List my app entitlements
+    question: Which in-app purchases or subscriptions do I have?
+  - id: get_application_user_role_connection
+    intent: Get my role connection for an app
+    question: What role connection do I have with a game or app?
+  - id: update_application_user_role_connection
+    intent: Update my role connection for an app
+    question: How do I link my Discord account to a game account?
+  - id: delete_application_user_role_connection
+    intent: Remove my role connection for an app
+    question: How do I unlink my Discord account from a game?
+  - id: create_dm
+    intent: Open a direct message with someone
+    question: How do I start a DM with a friend?
+  - id: list_my_connections
+    intent: List my connected accounts
+    question: Which social media accounts are connected to my Discord?
+  phrasing_ops: 12
   slug: discord-users-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Discord Voice API provides the protocol for establishing and managing voice connections between clients and Discord voice servers. It handles UDP-based voice data transmission, encryption with XSa
   name: Discord Voice API
+  phrasing_intents:
+  - id: list_voice_regions
+    intent: List voice regions
+    question: Which voice regions can I connect to for a voice channel?
+  phrasing_ops: 1
   slug: discord-voice-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Webhooks API from Discord — 8 operation(s) for webhooks.
   name: Discord Webhooks API
+  phrasing_intents:
+  - id: get_webhook
+    intent: Get a webhook's details
+    question: What name and avatar does a webhook have?
+  - id: delete_webhook
+    intent: Delete a webhook
+    question: How do I delete a webhook I no longer need?
+  - id: update_webhook
+    intent: Rename or change a webhook's avatar
+    question: Can I rename a webhook or change its avatar?
+  - id: get_webhook_by_token
+    intent: Get a webhook's details from its token
+    question: Can I fetch a webhook's details using only its token?
+  - id: execute_webhook
+    intent: Send a message through a webhook
+    question: How do I post a message into a channel using a webhook?
+  - id: delete_webhook_by_token
+    intent: Delete a webhook using its token
+    question: Can I delete a webhook when I only have its token?
+  - id: update_webhook_by_token
+    intent: Rename or change a webhook's avatar using its token
+    question: Can I rename a webhook or change its avatar using only its token?
+  - id: execute_github_compatible_webhook
+    intent: Send a GitHub-style webhook event
+    question: How do I send a GitHub push or pull request event through a webhook?
+  phrasing_ops: 15
   slug: discord-webhooks-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
+  conformant_ops: 1
   description: The Oauth2 API from Discord — 3 operation(s) for oauth2.
   name: Discord Oauth2 API
+  phrasing_intents:
+  - id: get_my_oauth2_authorization
+    intent: Get my own OAuth2 authorization
+    question: Which scopes and application did my own Discord OAuth2 token authorize?
+  - id: get_my_oauth2_application
+    intent: Get my own OAuth2 application
+    question: What application did my current OAuth2 token come from?
+  - id: get_public_keys
+    intent: Get OAuth2 public keys
+    question: Where do I get the public keys for verifying OAuth2 tokens?
+  - id: get_openid_connect_userinfo
+    intent: Get OpenID Connect user info
+    question: How do I get the user's profile from an OpenID Connect token?
+  - id: authorize
+    intent: Start the OAuth2 authorization flow
+    question: How do I send a user to Discord to log in and grant scopes?
+  - id: getToken
+    intent: Exchange an authorization code for a token
+    question: How do I turn an authorization code into an access token?
+  - id: revokeToken
+    intent: Revoke an access or refresh token
+    question: How do I invalidate an access token?
+  phrasing_ops: 7
   slug: discord-oauth2-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Lobbies API from Discord — 10 operation(s) for lobbies.
   name: Discord Lobbies API
+  phrasing_intents:
+  - id: create_or_join_lobby
+    intent: Create or join a lobby with a secret
+    question: How do I create a new lobby or join an existing one with a secret?
+  - id: create_lobby
+    intent: Create a lobby with members
+    question: How do I create a lobby and add members to it at the same time?
+  - id: get_lobby
+    intent: Get a lobby
+    question: What are the details of a lobby?
+  - id: delete_lobby
+    intent: Delete a lobby
+    question: How do I delete a lobby?
+  - id: edit_lobby
+    intent: Edit a lobby's members or metadata
+    question: How do I change the members or metadata of an existing lobby?
+  - id: edit_lobby_channel_link
+    intent: Link a channel to a lobby
+    question: How do I link a channel to a lobby?
+  - id: leave_lobby
+    intent: Leave a lobby
+    question: How do I leave a lobby?
+  - id: create_linked_lobby_guild_invite_for_self
+    intent: Create a guild invite for myself in a lobby
+    question: How do I get a guild invite to a lobby I'm in?
+  phrasing_ops: 15
   slug: discord-lobbies-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Partner Sdk API from Discord — 5 operation(s) for partner sdk.
   name: Discord Partner Sdk API
+  phrasing_intents:
+  - id: update_user_message_external_moderation_metadata
+    intent: Update moderation metadata on a DM message
+    question: How do I mark a direct message as flagged for moderation?
+  - id: partner_sdk_unmerge_provisional_account
+    intent: Unmerge a provisional account (partner)
+    question: How do I unmerge a provisional account as a partner?
+  - id: bot_partner_sdk_unmerge_provisional_account
+    intent: Unmerge a provisional account (bot)
+    question: How do I unmerge a provisional account from a bot?
+  - id: partner_sdk_token
+    intent: Get a provisional account token (partner)
+    question: How does a partner get a provisional account token?
+  - id: bot_partner_sdk_token
+    intent: Get a provisional account token (bot)
+    question: How does a bot get a provisional account token?
+  phrasing_ops: 5
   slug: discord-partner-sdk-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Skus API from Discord — 2 operation(s) for skus.
   name: Discord Skus API
+  phrasing_intents:
+  - id: get_sku_subscriptions
+    intent: List subscriptions to a SKU
+    question: Which subscriptions include a particular subscription SKU?
+  - id: get_sku_subscription
+    intent: Get one subscription to a SKU
+    question: How do I look up a single subscription to a subscription SKU?
+  phrasing_ops: 2
   slug: discord-skus-api
 - baseURL: https://discord.com/api/v10
   baseurl_source: declared
   description: The Soundboard Default Sounds API from Discord — 1 operation(s) for soundboard default sounds.
   name: Discord Soundboard Default Sounds API
+  phrasing_intents:
+  - id: get_soundboard_default_sounds
+    intent: List default soundboard sounds
+    question: What default sounds come with Discord soundboards?
+  phrasing_ops: 1
   slug: discord-soundboard-default-sounds-api
-artifact_total: 539
+artifact_total: 606
 asyncapis:
 - description: The Discord Gateway API provides persistent, stateful WebSocket connections between your client and Discord servers. These connections are used for sending and receiving real-time events your client c
   name: Discord Gateway API
@@ -313,6 +614,75 @@ collections:
   name: Discord Interactions Application Commands Webhooks API
   slug: open-discord-webhooks-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/discord/rate-limits/discord-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/discord-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/discord/rules/discord-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/discord-rules.yml
+- group: design
+  href: https://artifacts.apis.io/discord/rules/discord-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/discord-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/discord/rules/discord-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/discord-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/discord/vocabulary/discord-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/discord-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/discord/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/discord/data-model/discord-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/discord-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://discord.com/security
+- group: design
+  href: https://artifacts.apis.io/discord/errors/discord-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/discord-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/discord/conformance/discord-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/discord-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/discord/overlays/discord-applications-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/discord-applications-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/discord/hosts/discord-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/discord-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/discord/integrations/discord-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/discord-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/discord/vendors/discord-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/discord-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/discord/plans/discord-plans-pricing.yml
   title: ''
@@ -334,7 +704,7 @@ common:
   url: https://www.discord.com/
 - group: other
   href: https://artifacts.apis.io/discord/capabilities/discord-capability-edges.yml
-  title: ''
+  title: Discord Business Capability Map
   type: CapabilityMap
   url: capabilities/discord-capability-edges.yml
 - group: operate
@@ -346,7 +716,7 @@ common:
   type: Releases
   url: https://github.com/discord/embedded-app-sdk/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/discord/embedded-app-sdk/blob/main/LICENSE
 - group: build
@@ -570,6 +940,35 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/discord-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/discord/terms/discord-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/discord-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/discord/privacy/discord-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/discord-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/discord/eligibility/discord-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/discord-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/discord/ai-preferences/discord-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/discord-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/discord/data-license/discord-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/discord-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/discord/claude-code-tutorial
 created: '2024-04-14'
 description: Discord is a voice, video and text communication service used by hundreds of millions of people to hang out and talk with their communities and friends.
 features:
@@ -601,6 +1000,9 @@ image: https://discord.com/assets/fc0b01fe10a0b8c602fb0106d8189d9b.png
 json_schemas:
 - name: AccessTokenResponse
   property_count: 7
+  slug: discord-access-token-response
+- name: AccessTokenResponse
+  property_count: 7
   slug: discord-accesstokenresponse
 - name: AccountResponse
   property_count: 2
@@ -614,6 +1016,27 @@ json_schemas:
 - name: AllowedMentionTypes
   property_count: 0
   slug: discord-allowedmentiontypes
+- name: ApplicationCommandAutocompleteCallbackRequest
+  property_count: 2
+  slug: discord-application-command-autocomplete-callback-request
+- name: ApplicationCommandCreateRequest
+  property_count: 11
+  slug: discord-application-command-create-request
+- name: ApplicationCommandPatchRequestPartial
+  property_count: 10
+  slug: discord-application-command-patch-request-partial
+- name: ApplicationCommandResponse
+  property_count: 18
+  slug: discord-application-command-response
+- name: ApplicationCommandUpdateRequest
+  property_count: 12
+  slug: discord-application-command-update-request
+- name: ApplicationFormPartial
+  property_count: 17
+  slug: discord-application-form-partial
+- name: ApplicationIdentityProviderAuthType
+  property_count: 0
+  slug: discord-application-identity-provider-auth-type
 - name: Application
   property_count: 8
   slug: discord-application
@@ -836,6 +1259,9 @@ json_schemas:
 - name: BotAccountPatchRequest
   property_count: 3
   slug: discord-botaccountpatchrequest
+- name: BulkLobbyMemberRequest
+  property_count: 5
+  slug: discord-bulk-lobby-member-request
 - name: BulkBanUsersResponse
   property_count: 2
   slug: discord-bulkbanusersresponse
@@ -845,6 +1271,9 @@ json_schemas:
 - name: ButtonStyleTypes
   property_count: 0
   slug: discord-buttonstyletypes
+- name: ChannelFollowerWebhookResponse
+  property_count: 10
+  slug: discord-channel-follower-webhook-response
 - name: Discord Channel
   property_count: 28
   slug: discord-channel
@@ -881,6 +1310,9 @@ json_schemas:
 - name: Component
   property_count: 12
   slug: discord-component
+- name: ConnectedAccountResponse
+  property_count: 10
+  slug: discord-connected-account-response
 - name: ConnectedAccountGuildResponse
   property_count: 3
   slug: discord-connectedaccountguildresponse
@@ -899,6 +1331,9 @@ json_schemas:
 - name: Connection
   property_count: 9
   slug: discord-connection
+- name: CreateMessageInteractionCallbackRequest
+  property_count: 2
+  slug: discord-create-message-interaction-callback-request
 - name: CreateApplicationCommandRequest
   property_count: 9
   slug: discord-createapplicationcommandrequest
@@ -998,6 +1433,9 @@ json_schemas:
 - name: EmojiResponse
   property_count: 8
   slug: discord-emojiresponse
+- name: EntitlementResponse
+  property_count: 14
+  slug: discord-entitlement-response
 - name: Entitlement
   property_count: 9
   slug: discord-entitlement
@@ -1046,6 +1484,9 @@ json_schemas:
 - name: ExecuteWebhookRequest
   property_count: 9
   slug: discord-executewebhookrequest
+- name: ExternalScheduledEventResponse
+  property_count: 19
+  slug: discord-external-scheduled-event-response
 - name: ExternalConnectionIntegrationResponse
   property_count: 14
   slug: discord-externalconnectionintegrationresponse
@@ -1078,7 +1519,16 @@ json_schemas:
   slug: discord-forumtagresponse
 - name: FriendInviteResponse
   property_count: 12
+  slug: discord-friend-invite-response
+- name: FriendInviteResponse
+  property_count: 12
   slug: discord-friendinviteresponse
+- name: GatewayBotResponse
+  property_count: 3
+  slug: discord-gateway-bot-response
+- name: GatewayResponse
+  property_count: 1
+  slug: discord-gateway-response
 - name: GatewayBotResponse
   property_count: 3
   slug: discord-gatewaybotresponse
@@ -1088,6 +1538,9 @@ json_schemas:
 - name: GatewayResponse
   property_count: 1
   slug: discord-gatewayresponse
+- name: GithubWebhook
+  property_count: 20
+  slug: discord-github-webhook
 - name: GithubAuthor
   property_count: 2
   slug: discord-githubauthor
@@ -1135,10 +1588,31 @@ json_schemas:
   slug: discord-githubwebhook
 - name: GroupDMInviteResponse
   property_count: 8
+  slug: discord-group-dminvite-response
+- name: GroupDMInviteResponse
+  property_count: 8
   slug: discord-groupdminviteresponse
+- name: GuildChannelResponse
+  property_count: 25
+  slug: discord-guild-channel-response
+- name: GuildIncomingWebhookResponse
+  property_count: 10
+  slug: discord-guild-incoming-webhook-response
+- name: GuildInviteResponse
+  property_count: 24
+  slug: discord-guild-invite-response
+- name: GuildResponse
+  property_count: 41
+  slug: discord-guild-response
 - name: Discord Guild
   property_count: 39
   slug: discord-guild
+- name: GuildStickerResponse
+  property_count: 9
+  slug: discord-guild-sticker-response
+- name: GuildWithCountsResponse
+  property_count: 43
+  slug: discord-guild-with-counts-response
 - name: GuildApplicationCommandPermissions
   property_count: 4
   slug: discord-guildapplicationcommandpermissions
@@ -1262,6 +1736,12 @@ json_schemas:
 - name: IconEmojiResponse
   property_count: 0
   slug: discord-iconemojiresponse
+- name: IncomingWebhookRequestPartial
+  property_count: 12
+  slug: discord-incoming-webhook-request-partial
+- name: IncomingWebhookUpdateRequestPartial
+  property_count: 7
+  slug: discord-incoming-webhook-update-request-partial
 - name: IncomingWebhookInteractionRequest
   property_count: 7
   slug: discord-incomingwebhookinteractionrequest
@@ -1295,6 +1775,9 @@ json_schemas:
 - name: IntegrationTypes
   property_count: 0
   slug: discord-integrationtypes
+- name: InteractionCallbackResponse
+  property_count: 2
+  slug: discord-interaction-callback-response
 - name: InteractionApplicationCommandAutocompleteCallbackIntegerData
   property_count: 1
   slug: discord-interactionapplicationcommandautocompletecallbackintegerdata
@@ -1358,6 +1841,18 @@ json_schemas:
 - name: KeywordUpsertRequestPartial
   property_count: 8
   slug: discord-keywordupsertrequestpartial
+- name: LobbyMemberRequest
+  property_count: 4
+  slug: discord-lobby-member-request
+- name: LobbyMemberResponse
+  property_count: 4
+  slug: discord-lobby-member-response
+- name: LobbyMessageResponse
+  property_count: 11
+  slug: discord-lobby-message-response
+- name: LobbyResponse
+  property_count: 7
+  slug: discord-lobby-response
 - name: MentionableSelect
   property_count: 7
   slug: discord-mentionableselect
@@ -1376,6 +1871,12 @@ json_schemas:
 - name: MentionSpamUpsertRequestPartial
   property_count: 8
   slug: discord-mentionspamupsertrequestpartial
+- name: MessageCreateRequest
+  property_count: 13
+  slug: discord-message-create-request
+- name: MessageResponse
+  property_count: 40
+  slug: discord-message-response
 - name: Discord Message
   property_count: 24
   slug: discord-message
@@ -1505,6 +2006,9 @@ json_schemas:
 - name: MLSpamUpsertRequestPartial
   property_count: 8
   slug: discord-mlspamupsertrequestpartial
+- name: ModalInteractionCallbackRequest
+  property_count: 2
+  slug: discord-modal-interaction-callback-request
 - name: ModalInteractionCallbackData
   property_count: 3
   slug: discord-modalinteractioncallbackdata
@@ -1526,6 +2030,15 @@ json_schemas:
 - name: NewMemberActionType
   property_count: 0
   slug: discord-newmemberactiontype
+- name: OAuth2GetAuthorizationResponse
+  property_count: 4
+  slug: discord-oauth2-get-authorization-response
+- name: OAuth2GetKeys
+  property_count: 1
+  slug: discord-oauth2-get-keys
+- name: OAuth2GetOpenIDConnectUserInfoResponse
+  property_count: 7
+  slug: discord-oauth2-get-open-idconnect-user-info-response
 - name: OAuth2GetAuthorizationResponse
   property_count: 4
   slug: discord-oauth2getauthorizationresponse
@@ -1575,6 +2088,15 @@ json_schemas:
   property_count: 0
   slug: discord-premiumtypes
 - name: PrivateApplicationResponse
+  property_count: 38
+  slug: discord-private-application-response
+- name: PrivateGroupChannelResponse
+  property_count: 11
+  slug: discord-private-group-channel-response
+- name: PrivateGuildMemberResponse
+  property_count: 15
+  slug: discord-private-guild-member-response
+- name: PrivateApplicationResponse
   property_count: 27
   slug: discord-privateapplicationresponse
 - name: PrivateChannelRequestPartial
@@ -1589,6 +2111,9 @@ json_schemas:
 - name: PrivateGuildMemberResponse
   property_count: 13
   slug: discord-privateguildmemberresponse
+- name: ProvisionalTokenResponse
+  property_count: 8
+  slug: discord-provisional-token-response
 - name: PurchaseNotificationResponse
   property_count: 2
   slug: discord-purchasenotificationresponse
@@ -1661,6 +2186,9 @@ json_schemas:
 - name: ScheduledEventUserResponse
   property_count: 4
   slug: discord-scheduledeventuserresponse
+- name: SDKMessageRequest
+  property_count: 13
+  slug: discord-sdkmessage-request
 - name: SelectOption
   property_count: 5
   slug: discord-selectoption
@@ -1676,18 +2204,36 @@ json_schemas:
 - name: Snowflake
   property_count: 0
   slug: discord-snowflake
+- name: SnowflakeType
+  property_count: 0
+  slug: discord-snowflake-type
 - name: SnowflakeSelectDefaultValueTypes
   property_count: 0
   slug: discord-snowflakeselectdefaultvaluetypes
 - name: SnowflakeType
   property_count: 0
   slug: discord-snowflaketype
+- name: SocialLayerSKUPurchaseEligibilityInteractionCallbackRequest
+  property_count: 2
+  slug: discord-social-layer-skupurchase-eligibility-interaction-callback-request
+- name: SoundboardSoundResponse
+  property_count: 8
+  slug: discord-soundboard-sound-response
 - name: SpamLinkRuleResponse
   property_count: 11
   slug: discord-spamlinkruleresponse
 - name: SpamLinkTriggerMetadataResponse
   property_count: 0
   slug: discord-spamlinktriggermetadataresponse
+- name: StageInstanceResponse
+  property_count: 7
+  slug: discord-stage-instance-response
+- name: StageInstancesPrivacyLevels
+  property_count: 0
+  slug: discord-stage-instances-privacy-levels
+- name: StageScheduledEventResponse
+  property_count: 19
+  slug: discord-stage-scheduled-event-response
 - name: StageInstance
   property_count: 7
   slug: discord-stageinstance
@@ -1708,10 +2254,19 @@ json_schemas:
   slug: discord-stagescheduledeventresponse
 - name: StandardStickerResponse
   property_count: 8
+  slug: discord-standard-sticker-response
+- name: StandardStickerResponse
+  property_count: 8
   slug: discord-standardstickerresponse
 - name: StartThreadRequest
   property_count: 5
   slug: discord-startthreadrequest
+- name: StickerPackCollectionResponse
+  property_count: 1
+  slug: discord-sticker-pack-collection-response
+- name: StickerPackResponse
+  property_count: 7
+  slug: discord-sticker-pack-response
 - name: Sticker
   property_count: 11
   slug: discord-sticker
@@ -1733,6 +2288,12 @@ json_schemas:
 - name: StringSelect
   property_count: 7
   slug: discord-stringselect
+- name: SubscriptionResponse
+  property_count: 10
+  slug: discord-subscription-response
+- name: TargetUsersJobStatusResponse
+  property_count: 6
+  slug: discord-target-users-job-status-response
 - name: TeamMemberResponse
   property_count: 3
   slug: discord-teammemberresponse
@@ -1772,6 +2333,12 @@ json_schemas:
 - name: UInt32Type
   property_count: 0
   slug: discord-uint32type
+- name: UpdateGuildChannelRequestPartial
+  property_count: 20
+  slug: discord-update-guild-channel-request-partial
+- name: UpdateMessageInteractionCallbackRequest
+  property_count: 2
+  slug: discord-update-message-interaction-callback-request
 - name: UpdateApplicationRoleConnectionRequest
   property_count: 3
   slug: discord-updateapplicationroleconnectionrequest
@@ -1796,6 +2363,12 @@ json_schemas:
 - name: UpdateThreadTagRequest
   property_count: 5
   slug: discord-updatethreadtagrequest
+- name: UserPIIResponse
+  property_count: 18
+  slug: discord-user-piiresponse
+- name: UserResponse
+  property_count: 13
+  slug: discord-user-response
 - name: Discord User
   property_count: 17
   slug: discord-user
@@ -1844,6 +2417,12 @@ json_schemas:
 - name: VideoQualityModes
   property_count: 0
   slug: discord-videoqualitymodes
+- name: VoiceRegionResponse
+  property_count: 5
+  slug: discord-voice-region-response
+- name: VoiceScheduledEventResponse
+  property_count: 19
+  slug: discord-voice-scheduled-event-response
 - name: VoiceRegion
   property_count: 5
   slug: discord-voiceregion
@@ -1859,6 +2438,9 @@ json_schemas:
 - name: VoiceScheduledEventResponse
   property_count: 17
   slug: discord-voicescheduledeventresponse
+- name: WebhookEvent
+  property_count: 4
+  slug: discord-webhook-event
 - name: Discord Webhook
   property_count: 12
   slug: discord-webhook
@@ -1924,18 +2506,18 @@ modified: '2026-05-19'
 name: Discord
 nav: Providers
 network: true
-overview: 'Discord publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Interactions API, Webhook Events API, Applications API, and 17 more. Tagged areas include Discord, Chat, Communications, Gaming, and Messaging.
+overview: 'Discord publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Interactions API, Webhook Events API, Applications API, and 17 more. Tagged areas include Discord, Chat, Communications, Gaming, and Messaging.
 
 
-  The Discord catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Discord catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Discord''s developer surface includes authentication, developer portal, engineering blog, documentation, getting-started guide, changelog, support, and 53 more developer resources.'
+  Discord''s developer surface includes authentication, developer portal, engineering blog, documentation, getting-started guide, changelog, support, and 73 more developer resources.'
 plans:
 - name: Discord Plans Pricing
   plan_count: 3
   slug: discord-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Discord Rate Limits
@@ -1964,6 +2546,18 @@ rules:
     info: 1
     warn: 4
   slug: discord-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Discord API Rules
+  rule_count: 65
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 2
+    warn: 17
+  slug: discord-rules
 scopes:
 - name: Discord Scopes
   scope_count: 33
@@ -1971,41 +2565,66 @@ scopes:
   summary_line: 33 scopes · implicit/clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 46.9
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.1
+      facet: regulatory
+      mean: 15.1
+      score: 42.4
+      weight: 0.15
+    - against: base
+      contribution: -2.7
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.65
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 45.5
+    artifact_dirs: 45
+    catalog_earned: 59.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 13.6
-    contract_quality: 62.4
-    developer_ergonomics: 54.8
+    access_clarity: 38.3
+    contract_governance: 31.8
+    contract_quality: 72.5
+    developer_ergonomics: 55.2
     discoverability: 48.2
-    operational_transparency: 55.3
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 46.4
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 47.1
-      total: 34
+      marker_coverage: 88.9
+      total: 18
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2024,6 +2643,23 @@ security:
   name: Discord Vulnerability Disclosure
   slug: discord-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: discord-get-my-user-and-list-my-guilds
+  slug: discord-get-my-user-and-list-my-guilds
+  url: https://artifacts.apis.io/discord/skills/discord-get-my-user-and-list-my-guilds.md
+- name: discord-guild-ban-management
+  slug: discord-guild-ban-management
+  url: https://artifacts.apis.io/discord/skills/discord-guild-ban-management.md
+- name: discord-invite-revoke
+  slug: discord-invite-revoke
+  url: https://artifacts.apis.io/discord/skills/discord-invite-revoke.md
+- name: discord-send-and-pin-message
+  slug: discord-send-and-pin-message
+  url: https://artifacts.apis.io/discord/skills/discord-send-and-pin-message.md
+- name: discord-webhooks-send-message
+  slug: discord-webhooks-send-message
+  url: https://artifacts.apis.io/discord/skills/discord-webhooks-send-message.md
 slug: discord
 tags:
 - Discord

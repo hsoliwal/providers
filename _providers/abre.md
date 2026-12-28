@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -70,6 +82,10 @@ common:
   title: ''
   type: HelpCenter
   url: https://help.abre.io/hc/en-us
+- group: build
+  title: Abre help center — Integrations section
+  type: Integrations
+  url: https://help.abre.io/hc/en-us/sections/1260802908289-Integrations
 - group: operate
   title: ''
   type: StatusPage
@@ -107,7 +123,7 @@ common:
   type: Careers
   url: https://abre.com/join-our-team/
 - group: company
-  title: ''
+  title: Abre Marketplace
   type: Partners
   url: https://marketplace.abre.com/
 - group: agent
@@ -140,6 +156,31 @@ common:
   title: ''
   type: Packages
   url: packages/abre-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/abre/terms/abre-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abre-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abre/privacy/abre-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abre-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abre/eligibility/abre-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/abre-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/abre/ai-preferences/abre-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/abre-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/abre/data-license/abre-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/abre-data-license.yml
 coverage:
   checked: '2026-09-06'
   detail: Abre sells a managed Data-as-a-Service engagement to K-12 districts and is a client of other people's APIs rather than a publisher of one — its help center's six "API" articles are all guides for calling INTO Abre's ingestion (OneRoster 1.1, ClassLink, SchoolDay/GG4L, third-party assessment feeds), the only real API host candidate, auth.abre.io, is a catch-all that answers 200 "Please provide authentication parameters" even for a negative-control path that cannot exist, and developers.abre.com / docs.abre.com / api.abre.com are all unmapped Cloudways placeholder domains.
@@ -174,21 +215,32 @@ network: true
 overview: 'Abre is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, K-12, EdTech, and Education Data.
 
 
-  Abre''s developer surface includes engineering blog, support, pricing, and 20 more developer resources.'
+  Abre''s developer surface includes engineering blog, support, pricing, and 26 more developer resources.'
 plans:
 - name: Abre Plans Pricing
   plan_count: 0
   slug: abre-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Abre Rate Limits
   slug: abre-rate-limits
 score:
   band: emerging
-  composite: 19.5
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.08
+      facet: regulatory
+      mean: 18.4
+      score: 18.9
+      weight: 0.15
+    base: 20.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.47
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -196,23 +248,29 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 4.7
     discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 19.5
+    operational_transparency: 23.8
+  previous_composite: 20.5
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: coppa
+    - jurisdiction: US
+      standard: ferpa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

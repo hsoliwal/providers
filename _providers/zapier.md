@@ -20,30 +20,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.2
-  scored_at: '2026-11-06'
+  score: 65.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -66,51 +78,155 @@ apis:
   baseurl_source: declared
   description: Refers to resources interacting with 'Accounts' associated resources
   name: Zapier Accounts API
+  phrasing_intents:
+  - id: v1_profiles_me_list
+    intent: Get the signed-in user's profile
+    question: What profile information is available for the user who is signed in?
+  - id: v2_authorize_list
+    intent: Create a new user and get an access token
+    question: How do I create a new Zapier user and get an access token in one step?
+  phrasing_ops: 2
   slug: zapier-accounts-api
 - baseURL: https://api.zapier.com
   baseurl_source: declared
   description: Refers to resources interacting with 'Actions' associated resources
   name: Zapier Actions API
+  phrasing_intents:
+  - id: get-actions
+    intent: List an app's actions
+    question: What actions does my app expose for Zapier steps?
+  - id: get-fields-inputs
+    intent: Get input fields for an action
+    question: What input fields does a step expect before I build a Zap?
+  - id: get-choices
+    intent: Get select options for an input
+    question: What values can I pick for a select field in a step?
+  - id: get-fields-outputs
+    intent: Get output fields for an action
+    question: What output fields does a step return after it runs?
+  - id: test-action
+    intent: Test a step against the third-party API
+    question: Can I test a Zap step against the real third-party API before saving?
+  phrasing_ops: 5
   slug: zapier-actions-api
 - baseURL: https://api.zapier.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Refers to resources interacting with 'Apps' associated resources
   name: Zapier Apps API
+  phrasing_intents:
+  - id: v1_apps_list
+    intent: List popular apps by category
+    question: Which apps are most popular in a given category?
+  - id: get-actions
+    intent: List an app's actions
+    question: What actions can my app perform?
+  - id: get-v2-apps
+    intent: List popular apps
+    question: What apps are most popular overall?
+  - id: v2-whitelabel-apps-list
+    intent: List whitelabel apps
+    question: Which apps can my whitelabel customer connect?
+  phrasing_ops: 4
   slug: zapier-apps-api
 - baseURL: https://api.zapier.com
   baseurl_source: declared
   description: Refers to resources interacting with 'Authentications' associated resources
   name: Zapier Authentications API
+  phrasing_intents:
+  - id: get-authentications
+    intent: List my authentications for an app
+    question: Which authentications do I have for a given app?
+  - id: create-authentication
+    intent: Create an authentication for an app
+    question: How do I create a new authentication for an app?
+  phrasing_ops: 2
   slug: zapier-authentications-api
 - baseURL: https://api.zapier.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Refers to resources interacting with 'Categories' associated resources
   name: Zapier Categories API
+  phrasing_intents:
+  - id: v1_categories_list
+    intent: List Zap categories
+    question: What categories of Zaps are available to users?
+  phrasing_ops: 1
   slug: zapier-categories-api
 - baseURL: https://api.zapier.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Refers to resources interacting with 'Experimental' associated resources
   name: Zapier Experimental API
+  phrasing_intents:
+  - id: create-action-run
+    intent: Run an action step in a connected app
+    question: How do I run an action step in a third-party app through the partner API?
+  - id: retrieve-action-run
+    intent: Check the status of an action run
+    question: Has my action step run finished, and what did it return?
+  - id: v2-whitelabel-apps-list
+    intent: List whitelabel apps for a partner
+    question: Which apps can a whitelabel customer connect through the partner API?
+  - id: get-zap-runs
+    intent: List runs of a Zap
+    question: Which runs of a Zap succeeded or failed in a date range?
+  phrasing_ops: 4
   slug: zapier-experimental-api
 - baseURL: https://api.zapier.com
   baseurl_source: declared
   description: Refers to resources interacting with 'Inputs' associated resources
   name: Zapier Inputs API
+  phrasing_intents:
+  - id: get-fields-inputs
+    intent: Get an action's input fields
+    question: What input fields does an action need before a user builds a Zap?
+  - id: get-choices
+    intent: Get the options for a select input
+    question: What values can a select input field take?
+  phrasing_ops: 2
   slug: zapier-inputs-api
 - baseURL: https://api.zapier.com
   baseurl_source: declared
   description: Refers to resources interacting with 'Outputs' associated resources
   name: Zapier Outputs API
+  phrasing_intents:
+  - id: get-fields-outputs
+    intent: Get output fields for an action
+    question: What output fields does an action return for my inputs?
+  phrasing_ops: 1
   slug: zapier-outputs-api
 - baseURL: https://api.zapier.com
   baseurl_source: declared
   description: Refers to resources interacting with 'Zap Templates' associated resources
   name: Zapier Zap Templates API
+  phrasing_intents:
+  - id: v1_zap_templates_list
+    intent: List popular Zap templates for my app
+    question: Which Zap templates are most popular for my app?
+  phrasing_ops: 1
   slug: zapier-zap-templates-api
 - baseURL: https://api.zapier.com
   baseurl_source: declared
   description: Refers to resources interacting with 'Zaps' associated resources
   name: Zapier Zaps API
+  phrasing_intents:
+  - id: v1_zaps_list
+    intent: List Zaps (v1)
+    question: How do I list the Zaps in my account using the v1 API?
+  - id: create-zap-guess
+    intent: Suggest a Zap from a prompt
+    question: Can I get a suggested Zap and pre-filled URL from a plain-language prompt?
+  - id: get-zap-runs
+    intent: List Zap runs
+    question: How do I see the runs of my Zaps?
+  - id: get-v2-zaps
+    intent: List Zaps (v2)
+    question: How do I list Zaps with the v2 API?
+  - id: post-zaps
+    intent: Create a Zap
+    question: How do I create a Zap from a set of steps and a title?
+  phrasing_ops: 5
   slug: zapier-zaps-api
 arazzos:
 - description: Create an authentication for an app, list its actions, and test an action against the live third-party API.
@@ -171,6 +287,11 @@ collections:
   name: Partner Accounts Zaps API
   slug: open-zapier-zaps-api
 common:
+- group: other
+  href: https://artifacts.apis.io/zapier/capabilities/zapier-capability-edges.yml
+  title: Zapier Business Capability Map
+  type: CapabilityMap
+  url: capabilities/zapier-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/zapier/finops/zapier-finops.yml
   title: ''
@@ -368,32 +489,32 @@ common:
   url: https://www.postman.com/kinlaneapi/zapier/overview
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-connect-and-test-action-workflow.yml
-  title: ''
+  title: Zapier Connect and Test an Action
   type: Arazzo
   url: arazzo/zapier-connect-and-test-action-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-create-zap-from-actions-workflow.yml
-  title: ''
+  title: Zapier Create a Zap from Actions
   type: Arazzo
   url: arazzo/zapier-create-zap-from-actions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-discover-and-configure-action-workflow.yml
-  title: ''
+  title: Zapier Discover and Configure an Action
   type: Arazzo
   url: arazzo/zapier-discover-and-configure-action-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-inspect-action-schema-workflow.yml
-  title: ''
+  title: Zapier Inspect an Action Schema
   type: Arazzo
   url: arazzo/zapier-inspect-action-schema-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-monitor-zap-runs-workflow.yml
-  title: ''
+  title: Zapier Monitor Zap Runs
   type: Arazzo
   url: arazzo/zapier-monitor-zap-runs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-run-ai-action-workflow.yml
-  title: ''
+  title: Zapier Run an AI Action
   type: Arazzo
   url: arazzo/zapier-run-ai-action-workflow.yml
 - group: company
@@ -401,121 +522,133 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/zapier
 - group: company
-  title: ''
+  title: 'Zapier: Automate AI Workflows, Agents, and Apps'
   type: Website
   url: https://zapier.com/
 - group: company
-  title: ''
+  title: Productivity Tips & Workflow Automation Guides | Zapier Blog
   type: Blog
   url: https://zapier.com/blog/
 - group: other
-  title: ''
+  title: See automation in action | Zapier customer stories
   type: Customers
   url: https://zapier.com/customer-stories
 - group: design
-  title: ''
+  title: What are webhooks? | Zapier
   type: Webhooks
   url: https://zapier.com/blog/what-are-webhooks/
 - group: docs
-  title: ''
+  title: Zapier guides
   type: Guide
   url: https://zapier.com/resources/guides
 - group: learn
-  title: ''
+  title: Webinars & events | Zapier
   type: Webinars
   url: https://zapier.com/resources/events
 - group: operate
-  title: ''
+  title: Zapier
   type: Support
   url: https://help.zapier.com/hc/en-us
 - group: company
-  title: ''
+  title: Experts Directory
   type: Partners
   url: https://zapier.com/experts
 - group: operate
-  title: ''
+  title: Zapier Customer Support
   type: Support
   url: https://zapier.com/l/support
 - group: operate
-  title: ''
+  title: Support Services | Zapier
   type: Support
   url: https://zapier.com/l/support-services
 - group: docs
-  title: ''
+  title: Welcome - Zapier
   type: Documentation
   url: https://docs.zapier.com/platform/home
 - group: start
-  title: ''
+  title: Build your integration on Zapier - Zapier
   type: GettingStarted
   url: https://docs.zapier.com/platform/quickstart/build-integration
 - group: other
-  title: ''
+  title: Zapier Glossary - Zapier
   type: Glossary
   url: https://docs.zapier.com/platform/quickstart/glossary
 - group: build
-  title: ''
+  title: Build with CLI - Zapier
   type: CLI
   url: https://docs.zapier.com/platform/build-cli/overview
+- group: other
+  title: Zapier integration structure for a forms app - Zapier
+  type: UseCases
+  url: https://docs.zapier.com/platform/reference/forms-app
 - group: start
-  title: ''
+  title: Login | Zapier
   type: Login
   url: https://zapier.com/app/login?next=%2Fapp%2Fdeveloper%2F
 - group: start
-  title: ''
+  title: Sign up | Zapier
   type: Signup
   url: https://zapier.com/sign-up?next=%2Fapp%2Fdeveloper%2F
 - group: commercial
-  title: ''
+  title: Plans & Pricing | Zapier
   type: Pricing
   url: https://zapier.com/pricing
 - group: operate
-  title: ''
+  title: Zapier Status
   type: StatusPage
   url: https://status.zapier.com
 - group: operate
-  title: ''
+  title: Zapier Community
   type: Forums
   url: https://community.zapier.com
 - group: commercial
-  title: ''
+  title: Legal at Zapier
   type: TermsOfService
   url: https://zapier.com/legal
 - group: commercial
-  title: ''
+  title: Data Privacy Overview | Zapier
   type: PrivacyPolicy
   url: https://zapier.com/legal/data-privacy
 - group: commercial
-  title: ''
+  title: Zapier Developer Platform Terms
   type: TermsOfService
   url: https://zapier.com/developer-platform/tos
 - group: start
-  title: ''
+  title: Zapier Developer Platform
   type: DeveloperPortal
   url: https://zapier.com/developer-platform
 - group: company
-  title: ''
+  title: Zapier Integration Partner Program
   type: PartnerProgram
   url: https://zapier.com/developer-platform/partner-program
 - group: build
-  title: ''
+  title: Zapier Platform SDK - GitHub
   type: GitHubOrg
   url: https://github.com/zapier/zapier-platform
 - group: docs
-  title: ''
+  title: Zapier Platform Schema Documentation
   type: Schema
   url: https://zapier.github.io/zapier-platform-schema/build/schema.html
+- group: other
+  title: Zapier Partner Embed Gallery
+  type: UseCases
+  url: https://zapier.com/developer-platform/partner-embeds
 - group: design
-  title: ''
+  title: Zapier Spectral Ruleset
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/zapier/refs/heads/main/rules/zapier-rules.yml
 - group: design
-  title: ''
+  title: Zapier Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/zapier/refs/heads/main/vocabulary/zapier-vocabulary.yml
 - group: docs
-  title: ''
+  title: Zapier Platform Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/zapier/refs/heads/main/json-schema/zapier-platform-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://zapier.com/apps
 - group: agent
   title: ''
   type: LlmsText
@@ -525,6 +658,84 @@ common:
   title: ''
   type: AICatalog
   url: ai-catalog/zapier-ai-catalog.yml
+- group: commercial
+  href: https://artifacts.apis.io/zapier/terms/zapier-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zapier-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zapier/privacy/zapier-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zapier-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/zapier/deprecation/zapier-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/zapier-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zapier/compliance/zapier-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zapier-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zapier/eligibility/zapier-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zapier-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zapier/data-license/zapier-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zapier-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zapier/mcp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zapier/gtm-cheat-codes
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zapier/connectors
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zapier/wade-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zapier/agent-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zapier/awesome-zaps
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zapier/community-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zapier/featured-customer-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zapier/sdk
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://zapier.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.zapier.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.zapier.com/.well-known/skills/index.json
 created: '2025-06-06T00:00:00.000Z'
 description: Zapier is an automation platform that connects different apps and services to automate workflows without requiring coding knowledge. It acts as a bridge between thousands of popular applications like Gmail, Slack, Salesforce, Google Sheets, Trello, and many others.
 examples:
@@ -1538,13 +1749,13 @@ modified: '2026-06-20'
 name: Zapier
 nav: Providers
 network: true
-overview: 'Zapier publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Actions API, Apps API, and 10 more. Tagged areas include Zapier, Integration, iPaaS, Workflow Automation, and Automation.
+overview: 'Zapier publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Accounts API, Actions API, Apps API, and 10 more. Tagged areas include Zapier, Integration, iPaaS, Workflow Automation, and Automation.
 
 
   The Zapier catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Zapier''s developer surface includes authentication, changelog, CLI, sandbox, engineering blog, support, documentation, and 71 more developer resources.'
+  Zapier''s developer surface includes authentication, changelog, CLI, sandbox, engineering blog, support, documentation, and 93 more developer resources.'
 plans:
 - name: Zapier Plans Pricing
   plan_count: 11
@@ -1552,7 +1763,7 @@ plans:
 - name: Zapier Price Estimates
   plan_count: 0
   slug: zapier-price-estimates
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Zapier Rate Limits
@@ -1587,28 +1798,45 @@ scopes:
   summary_line: 10 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 72.0
+  composite: 71.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 15.1
+      score: 30.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.73
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 56
     catalog_earned: 74.2
     catalog_earned_first_party: 12.0
     catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
-    access_clarity: 96.1
+    access_clarity: 91.5
     contract_governance: 28.0
-    contract_quality: 71.5
-    developer_ergonomics: 74.4
-    discoverability: 67.5
-    operational_transparency: 56.6
+    contract_quality: 73.3
+    developer_ergonomics: 75.0
+    discoverability: 68.3
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.7
+  previous_composite: 71.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1628,9 +1856,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1653,10 +1881,13 @@ skill_count: 3
 skills:
 - name: zapier-authentications-create-and-list
   slug: zapier-authentications-create-and-list
+  url: https://artifacts.apis.io/zapier/skills/zapier-authentications-create-and-list.md
 - name: zapier-create-and-list-zaps
   slug: zapier-create-and-list-zaps
+  url: https://artifacts.apis.io/zapier/skills/zapier-create-and-list-zaps.md
 - name: zapier-get-input-fields-and-choices
   slug: zapier-get-input-fields-and-choices
+  url: https://artifacts.apis.io/zapier/skills/zapier-get-input-fields-and-choices.md
 slug: zapier
 tags:
 - Zapier

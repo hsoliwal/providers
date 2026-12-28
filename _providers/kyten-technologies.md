@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -47,7 +59,7 @@ common:
   url: security/kyten-technologies-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/kyten-technologies/llms/kyten-technologies-llms.txt
-  title: ''
+  title: llms.txt for Kyten Technologies
   type: LLMsTxt
   url: llms/kyten-technologies-llms.txt
 - group: company
@@ -55,7 +67,7 @@ common:
   type: Website
   url: https://kytentech.com
 - group: company
-  title: ''
+  title: Y Combinator company profile
   type: About
   url: https://www.ycombinator.com/companies/kyten-technologies
 created: '2026-07-17'
@@ -67,10 +79,21 @@ name: Kyten Technologies
 nav: Providers
 network: true
 overview: Kyten Technologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hardware, Manufacturing, Aerospace, and Batteries.
-random_paper: 12
+random_paper: 4
 score:
   band: minimal
-  composite: 4.3
+  composite: 4.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 13.2
+      score: 2.8
+      weight: 0.15
+    base: 5.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.98
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -86,15 +109,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 4.3
+  previous_composite: 4.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

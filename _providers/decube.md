@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Decube Public API (BETA, v1) exposes a Data API (assets, glossary, lineage, monitors, ACL, reports, recon, custom attributes, virtual sources) and a Control API (users) for automating data catalog
@@ -180,6 +192,26 @@ common:
   title: ''
   type: ChangeLog
   url: https://docs.decube.io/overview/changelog
+- group: commercial
+  href: https://artifacts.apis.io/decube/terms/decube-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/decube-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/decube/privacy/decube-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/decube-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/decube/compliance/decube-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/decube-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/decube/eligibility/decube-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/decube-eligibility.yml
 created: '2026-07-17'
 description: Decube is a unified data trust platform that combines data observability, discovery, cataloging, and governance for regulated industries such as banking, financial services, insurance, and telecom. It provides metadata management, column-level lineage, data quality monitoring, anomaly and schema-change detection, decentralized data products, and pipeline observability, plus Trusty AI for governed data context. Decube exposes a BETA Public REST API (a Data API and a Control API) authenticated with an X-Decube-Api-Key header across regional endpoints, a webhooks integration for incident alerts, and a fully hosted MCP server (OAuth) so AI clients can search the catalog, inspect lineage, manage monitors, and act on incidents.
 finops:
@@ -206,7 +238,7 @@ overview: 'Decube is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Decube catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Decube''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Decube''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Decube Plans Pricing
   plan_count: 6
@@ -217,9 +249,20 @@ plans:
 random_paper: 16
 score:
   band: strong
-  composite: 59.4
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    base: 54.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.76
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -227,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 59.4
+    operational_transparency: 38.1
+  previous_composite: 57.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -248,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -16,32 +16,45 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -96,7 +109,7 @@ apis:
   description: Cross-product event subscriptions and deliveries.
   name: Planning Center Webhooks API
   slug: planning-center-webhooks-api
-artifact_total: 29
+artifact_total: 34
 collections:
 - collection_type: open
   name: Planning Center Calendar API
@@ -129,9 +142,123 @@ collections:
   name: Planning Center API
   slug: open-planning-center
 common:
+- group: agent
+  href: https://artifacts.apis.io/planning-center/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/planning-center/lifecycle/planning-center-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/planning-center-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/planning-center/rules/planning-center-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/planning-center-rules.yml
+- group: design
+  href: https://artifacts.apis.io/planning-center/json-ld/planning-center-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/planning-center-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/planning-center/vocabulary/planning-center-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/planning-center-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/planning-center/data-model/planning-center-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/planning-center-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.planningcenter.com/security
+- group: design
+  href: https://artifacts.apis.io/planning-center/errors/planning-center-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/planning-center-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/planning-center/conformance/planning-center-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/planning-center-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/planning-center/well-known/planning-center-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/planning-center-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/planning-center/hosts/planning-center-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/planning-center-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/planning-center/integrations/planning-center-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/planning-center-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/planning-center/vendors/planning-center-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/planning-center-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/planning-center/packages/planning-center-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/planning-center-packages.yml
+- group: build
+  href: https://artifacts.apis.io/planning-center/packages/planning-center-packages.yml
+  title: ''
+  type: Packages
+  url: packages/planning-center-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.planningcenter.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.planningcenter.com/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.planningcenter.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.planningcenter.com/blog/2012/10/signup-sheets
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.planningcenter.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.planningcenter.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.planningcenter.com/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.planningcenter.com/getting-started
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.planningcenter.com/changelog
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.planningcenteronline.com/docs
 - group: other
   href: https://artifacts.apis.io/planning-center/capabilities/planning-center-capability-edges.yml
-  title: ''
+  title: Planning Center Business Capability Map
   type: CapabilityMap
   url: capabilities/planning-center-capability-edges.yml
 - group: agent
@@ -170,10 +297,6 @@ common:
   url: https://github.com/planningcenter
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/planning-center
-- group: company
-  title: ''
   type: Website
   url: https://www.planningcenter.com
 - group: docs
@@ -199,6 +322,19 @@ common:
   title: ''
   type: Blog
   url: https://www.planningcenter.com/feed
+- group: other
+  href: https://artifacts.apis.io/planning-center/compliance/planning-center-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/planning-center-compliance.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation pages like https://help.planningcenter.com/en/api return HTML/JS shells and no OpenAPI spec.
+  evidence:
+  - status: error
+    url: https://help.planningcenter.com/en/api
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-03'
 description: Planning Center is a suite of church management software products - People, Services, Giving, Groups, Check-Ins, Calendar, Registrations, and Publishing - used by churches to organize their people, plan worship services, process online giving, run small groups, manage attendance and check-in, schedule facilities and events, handle event registrations, and publish sermons. Each product exposes a documented public REST API under a shared base URL (https://api.planningcenteronline.com), authenticated with OAuth 2.0 or a Personal Access Token and returning data in the JSON:API 1.0 format. A Webhooks API delivers create/update/destroy events across the products. The APIs are free to use with a Planning Center account; each product is subscribed to separately.
 finops:
@@ -210,23 +346,28 @@ finops:
   slug: planning-center-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/planning-center.png
+jsonld:
+- class_count: 4
+  name: Planning Center Context
+  property_count: 9
+  slug: planning-center-context
 layout: provider
 modified: '2026-07-03'
 name: Planning Center
 nav: Providers
 network: true
-overview: 'Planning Center publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendar API, Check-Ins API, Giving API, and 6 more. Tagged areas include Church Management, ChMS, Faith, Giving, and Event.
+overview: 'Planning Center publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Calendar API, Check-Ins API, Giving API, and 6 more. Tagged areas include Church Management, ChMS, Faith, Giving, and Event.
 
 
-  The Planning Center catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Planning Center catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Planning Center''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
+  Planning Center''s developer surface includes support, signup flow, pricing, getting-started guide, changelog, authentication, documentation, and 33 more developer resources.'
 plans:
 - name: Planning Center Plans Pricing
   plan_count: 5
   slug: planning-center-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Planning Center Rate Limits
@@ -250,39 +391,59 @@ scopes:
   slug: planning-center-scopes
   summary_line: 8 scopes · authorizationCode
 score:
-  band: thin
-  composite: 33.6
+  band: strong
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.54
+      facet: regulatory
+      mean: 15.1
+      score: 45.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.81
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 46.5
+    artifact_dirs: 34
+    catalog_earned: 52.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 15.8
-    contract_governance: 13.6
-    contract_quality: 46.1
-    developer_ergonomics: 32.1
+    access_clarity: 59.6
+    contract_governance: 22.0
+    contract_quality: 53.9
+    developer_ergonomics: 65.7
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 33.6
+    operational_transparency: 47.6
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -305,6 +466,20 @@ security:
   name: Planning Center Trust Center
   slug: planning-center-trust-center
   summary_line: SOC 2, PCI DSS, GDPR
+skill_count: 4
+skills:
+- name: planning-center-add-group-member
+  slug: planning-center-add-group-member
+  url: https://artifacts.apis.io/planning-center/skills/planning-center-add-group-member.md
+- name: planning-center-get-plan-details
+  slug: planning-center-get-plan-details
+  url: https://artifacts.apis.io/planning-center/skills/planning-center-get-plan-details.md
+- name: planning-center-giving-create-donation
+  slug: planning-center-giving-create-donation
+  url: https://artifacts.apis.io/planning-center/skills/planning-center-giving-create-donation.md
+- name: planning-center-people-create-and-retrieve
+  slug: planning-center-people-create-and-retrieve
+  url: https://artifacts.apis.io/planning-center/skills/planning-center-people-create-and-retrieve.md
 slug: planning-center
 tags:
 - Church Management

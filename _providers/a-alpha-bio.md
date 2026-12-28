@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.atlas.aalphabio.com
@@ -61,7 +73,7 @@ common:
   type: IssueTracker
   url: https://github.com/A-Alpha-Bio/alphabind/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/A-Alpha-Bio/alphabind/blob/main/LICENSE
 - group: auth
@@ -183,18 +195,43 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/a-alpha-bio/terms/a-alpha-bio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/a-alpha-bio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/a-alpha-bio/privacy/a-alpha-bio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/a-alpha-bio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/a-alpha-bio/eligibility/a-alpha-bio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/a-alpha-bio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/a-alpha-bio/ai-preferences/a-alpha-bio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/a-alpha-bio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/a-alpha-bio/data-license/a-alpha-bio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/a-alpha-bio-data-license.yml
 created: '2026-08-06'
 description: A-Alpha Bio is a Seattle biotechnology company, founded in 2017 out of the University of Washington's Institute for Protein Design and Center for Synthetic Biology, that measures, predicts and engineers protein-protein interactions. Its experimental platform AlphaSeq reprograms yeast mating to quantify millions of protein-protein binding affinities in a single experiment, and its computational platform AlphaBind is a domain-specific deep-learning model trained on hundreds of millions of those affinity measurements to predict and optimize antibody-antigen binding from sequence. In July 2026 the company launched Atlas, a web platform and data ecosystem that publishes ML-ready protein interaction "Data Blocks" for licensing, custom on-demand data generation, and a quarterly-release Atlas Consortium whose founding members include GSK, Boltz, Cradle and Dyno Therapeutics. Atlas is backed by a public HTTP API — the Data Product API at api.atlas.aalphabio.com — which serves dataset
   discovery, dataset metadata and structured Data Cards anonymously, and gates CSV data, CSV schemas and structure (.cif) files behind a bearer token issued through AWS Cognito sign-in.
 examples:
 - key_count: 3
-  name: A Alpha Bio Get Dataset Datacard Response
+  name: A-Alpha Bio Get Dataset Datacard Response
   slug: a-alpha-bio-get-dataset-datacard-response
 - key_count: 1
-  name: A Alpha Bio Get Dataset Response
+  name: A-Alpha Bio Get Dataset Response
   slug: a-alpha-bio-get-dataset-response
 - key_count: 1
-  name: A Alpha Bio List Datasets Response
+  name: A-Alpha Bio List Datasets Response
   slug: a-alpha-bio-list-datasets-response
 image: https://www.aalphabio.com/icons/icon-512x512.png
 json_schemas:
@@ -212,14 +249,14 @@ modified: '2026-08-06'
 name: A-Alpha Bio
 nav: Providers
 network: true
-overview: 'A-Alpha Bio publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Datasets API. Tagged areas include protein-interactions, Biotechnology, Drug Discovery, Antibody Engineering, and Synthetic Biology.
+overview: 'A-Alpha Bio publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Datasets API. Tagged areas include Protein Interactions, Biotechnology, Drug Discovery, Antibody Engineering, and Synthetic Biology.
 
 
   The A-Alpha Bio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  A-Alpha Bio''s developer surface includes signup flow, engineering blog, product news, support, authentication, CLI, and 24 more developer resources.'
-random_paper: 11
+  A-Alpha Bio''s developer surface includes signup flow, engineering blog, product news, support, authentication, CLI, and 29 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -235,23 +272,42 @@ rules:
   slug: a-alpha-bio-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 12.1
+      score: 15.1
+      weight: 0.15
+    - against: base
+      contribution: -3.97
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 39.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.21
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 60.5
-    developer_ergonomics: 28.0
-    discoverability: 74.1
-    operational_transparency: 2.6
-  previous_composite: 34.5
+    contract_quality: 68.4
+    developer_ergonomics: 29.7
+    discoverability: 75.0
+    operational_transparency: 4.8
+  open_source:
+    applies: true
+    score: 0.0
+  previous_composite: 36.2
   provenance:
     conformance: derived
     contracts:
@@ -266,9 +322,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -277,22 +333,24 @@ score:
 screenshot: https://apis.io/screenshots/a-alpha-bio/a-alpha-bio-2026-08-07T160731.png
 security:
 - kind: authentication
-  name: A Alpha Bio Authentication
+  name: A-Alpha Bio Authentication
   slug: a-alpha-bio-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: A Alpha Bio Domain Security
+  name: A-Alpha Bio Domain Security
   slug: a-alpha-bio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: browse-atlas-catalog
   slug: a-alpha-bio-browse-atlas-catalog
+  url: https://artifacts.apis.io/a-alpha-bio/skills/a-alpha-bio-browse-atlas-catalog.md
 - name: load-data-block-into-pandas
   slug: a-alpha-bio-load-data-block-into-pandas
+  url: https://artifacts.apis.io/a-alpha-bio/skills/a-alpha-bio-load-data-block-into-pandas.md
 slug: a-alpha-bio
 tags:
-- protein-interactions
+- Protein Interactions
 - Biotechnology
 - Drug Discovery
 - Antibody Engineering

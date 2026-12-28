@@ -13,30 +13,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -152,6 +164,82 @@ common:
   title: ''
   type: Releases
   url: https://github.com/alibaba/Sentinel/releases
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/open-code-review
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/nacos
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/skill-up
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/atrex-kernel-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/arthas
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/page-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/spring-ai-alibaba
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/UnifiedModel
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/loongsuite-pilot
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/qz-browser-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/neug
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/open-guardrail
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/webmcp-nexus
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/obz-cli
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/tron-one-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/MNN
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/lumenx
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/rtp-llm
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alibaba/tair-kvcache
 created: '2026-03-26'
 description: Alibaba Sentinel is a powerful open source flow control component enabling reliability, resilience, and monitoring for microservices. Originally developed by Alibaba and used in production at Alibaba for over 10 years, Sentinel provides flow control, traffic shaping, concurrency limiting, circuit breaking, and system adaptive overload protection. The project is written primarily in Java with a Go implementation (sentinel-golang) also available. Sentinel integrates with major frameworks including Spring Cloud, Dubbo, gRPC, Apache RocketMQ, and Servlet. It provides a real-time monitoring dashboard for visualizing metrics and configuring rules dynamically. The project is hosted on GitHub under the Alibaba organization and is widely adopted in cloud-native microservice architectures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alibaba-sentinel.png
@@ -167,14 +255,14 @@ modified: '2026-06-20'
 name: Alibaba Sentinel
 nav: Providers
 network: true
-overview: 'Alibaba Sentinel publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authority Rules API, Degrade Rules API, Flow Rules API, and 1 more. Tagged areas include Alibaba, Circuit Breaker, Flow Control, Java, and Microservices.
+overview: 'Alibaba Sentinel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authority Rules API, Degrade Rules API, Flow Rules API, and 1 more. Tagged areas include Alibaba, Circuit Breaker, Flow Control, Java, and Microservices.
 
 
   The Alibaba Sentinel catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Alibaba Sentinel''s developer surface includes documentation, getting-started guide, GitHub presence, and 13 more developer resources.'
-random_paper: 3
+  Alibaba Sentinel''s developer surface includes documentation, getting-started guide, GitHub presence, and 32 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -189,9 +277,26 @@ rules:
   slug: alibaba-sentinel-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 23.4
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.58
+      facet: regulatory
+      mean: 15.1
+      score: 4.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.24
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 44.3
     catalog_earned_first_party: 0.0
     catalog_gap: 70.8
@@ -201,16 +306,16 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 14.4
-    contract_quality: 41.0
-    developer_ergonomics: 21.4
+    contract_quality: 44.7
+    developer_ergonomics: 27.2
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 23.4
+  previous_composite: 24.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -225,9 +330,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

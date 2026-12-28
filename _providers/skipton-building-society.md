@@ -1,16 +1,12 @@
 ---
 access_model:
   confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
-  onboarding: open
+  label: No public developer portal identified
+  onboarding: unknown
   pricing: unknown
-  public: true
+  public: false
   source:
-  - authentication
-  - security
+  - manual-research
   trial: false
   try_now: false
 agent_readiness:
@@ -21,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Account and Transaction Information Services (AIS) as defined by the OBIE Read/Write API Standard - FAPI-secured (OAuth2/OIDC, mutual-TLS, PSD2 strong customer authentication). Represented here as the
@@ -90,7 +98,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/skipton-building-society/capabilities/skipton-building-society-capability-edges.yml
-  title: ''
+  title: Skipton Building Society Business Capability Map
   type: CapabilityMap
   url: capabilities/skipton-building-society-capability-edges.yml
 - group: auth
@@ -135,11 +143,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/skipton-building-society
 - group: other
-  title: ''
+  title: OBIE Open Data API Specification
   type: Standard
   url: https://github.com/OpenBankingUK/opendata-api-spec-compiled
 - group: other
-  title: ''
+  title: OBIE Read/Write API Specification
   type: Standard
   url: https://github.com/OpenBankingUK/read-write-api-specs
 - group: auth
@@ -177,6 +185,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/skipton-building-society-obie-opendata-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/skipton-building-society/terms/skipton-building-society-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skipton-building-society-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skipton-building-society/privacy/skipton-building-society-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skipton-building-society-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skipton-building-society/eligibility/skipton-building-society-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skipton-building-society-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/skipton-building-society/data-license/skipton-building-society-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/skipton-building-society-data-license.yml
 created: '2026-07-23'
 description: Skipton Building Society is a UK mutual building society founded in 1853 and headquartered in Skipton, North Yorkshire. It is the fourth-largest building society in the United Kingdom, owned by and run for the benefit of its members rather than shareholders, and is the parent of the wider Skipton Group (which includes the Connells estate-agency group and Skipton International). Skipton is authorised by the Prudential Regulation Authority (PRA) and regulated by the Financial Conduct Authority (FCA) and PRA, and is a member of the Building Societies Association. Its core business is retail savings and residential mortgages together with financial advice; it does not offer personal current accounts. Within UK Open Banking (PSD2 / OBIE) Skipton has historically acted as a consumer of Open Banking data - notably using Experian's Open Banking service to verify mortgage-affordability from applicant bank data - rather than as an account-servicing payment service provider (ASPSP) publishing
   a public developer platform. As of this profile Skipton exposes no public developer portal and is not listed among the CMA9 or the wider set of banks and building societies that publish live UK Open Banking Open Data or Read/Write APIs; the Open Banking API entries below are represented as the shared OBIE standard the society would conform to if it published these surfaces, and are explicitly unverified for Skipton.
@@ -186,14 +214,14 @@ modified: '2026-07-23'
 name: Skipton Building Society
 nav: Providers
 network: true
-overview: 'Skipton Building Society publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including ATM API, BCA API, Branch API, and 6 more. Tagged areas include Financial Services, Banking, Building Society, Open Banking, and PSD2.
+overview: 'Skipton Building Society publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including ATM API, BCA API, Branch API, and 6 more. Tagged areas include Financial Services, Banking, Building Society, Open Banking, and PSD2.
 
 
   The Skipton Building Society catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Skipton Building Society''s developer surface includes support, engineering blog, authentication, and 17 more developer resources.'
-random_paper: 8
+  Skipton Building Society''s developer surface includes support, engineering blog, authentication, and 21 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -208,10 +236,21 @@ rules:
     warn: 1
   slug: skipton-building-society-rules
 score:
-  band: thin
-  composite: 37.3
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 20.4
+      score: 32.0
+      weight: 0.15
+    base: 38.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.42
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
@@ -219,12 +258,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 60.9
     contract_governance: 18.2
-    contract_quality: 35.5
-    developer_ergonomics: 35.7
+    contract_quality: 38.7
+    developer_ergonomics: 34.9
     discoverability: 64.3
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -233,7 +272,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 37.3
+  previous_composite: 40.4
   provenance:
     conformance: derived
     contracts:
@@ -243,12 +282,16 @@ score:
       total: 6
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: UK
+      standard: obie
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

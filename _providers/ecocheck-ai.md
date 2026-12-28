@@ -15,34 +15,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: true
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 58.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ecocheck Ai Agentic Access
+  name: EcoCheck Agentic Access
   operation_count: 12
   slug: ecocheck-ai-agentic-access
   summary_line: 12 operations
@@ -93,8 +105,13 @@ apis:
   description: The Services API from EcoCheck — 1 operation(s) for services.
   name: EcoCheck Services API
   slug: ecocheck-ai-services-api
-artifact_total: 15
+artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/ecocheck-ai/capabilities/ecocheck-ai-capability-edges.yml
+  title: EcoCheck Business Capability Map
+  type: CapabilityMap
+  url: capabilities/ecocheck-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ecocheck-ai/agentic-access/ecocheck-ai-agentic-access.yml
   title: ''
@@ -203,6 +220,14 @@ common:
   url: https://ecocheck.ai/
 created: '2026-11-06'
 description: EcoCheck provides greenhouse gas emissions inventory and management software for Vietnamese enterprises, automating Scope 1, 2, 3 calculations, generating reports compliant with Vietnamese regulations (NĐ 06/TT 38) and international standards (ISO 14064, ISO 14067, CBAM). The platform offers tiered pricing, integrates with AWS Cognito, and supports carbon footprint tracking for products and operations.
+finops:
+- has_sources: true
+  method: derived
+  name: EcoCheck Finops
+  primary_unit: ''
+  service_category: ''
+  slug: ecocheck-ai-finops
+  template: true
 image: https://ecocheck.ai/assets/og-default.png
 layout: provider
 mcp_servers:
@@ -213,18 +238,18 @@ modified: '2026-11-06'
 name: EcoCheck
 nav: Providers
 network: true
-overview: 'EcoCheck publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including About API, Articles API, Cbam API, and 6 more. Tagged areas include Company, Greenhouse Gas, Emissions, Vietnam, and Software-as-a-Service.
+overview: 'EcoCheck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including About API, Articles API, Cbam API, and 6 more. Tagged areas include Company, Greenhouse Gas, Emissions, Vietnam, and Software-as-a-Service.
 
 
   The EcoCheck catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  EcoCheck''s developer surface includes pricing, documentation, engineering blog, API reference, and 19 more developer resources.'
+  EcoCheck''s developer surface includes pricing, documentation, engineering blog, API reference, and 20 more developer resources.'
 plans:
-- name: Ecocheck Ai Plans Pricing
+- name: EcoCheck Plans Pricing
   plan_count: 4
   slug: ecocheck-ai-plans-pricing
-random_paper: 12
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -240,21 +265,47 @@ rules:
   slug: ecocheck-ai-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 13.2
+      score: 28.0
+      weight: 0.15
+    base: 39.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.95
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 41.3
-    developer_ergonomics: 19.0
-    discoverability: 65.0
-    operational_transparency: 10.5
+    contract_quality: 47.0
+    developer_ergonomics: 18.6
+    discoverability: 85.0
+    operational_transparency: 9.5
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - vietnam
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - southeast-asia
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -269,20 +320,21 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 25.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Ecocheck Ai Domain Security
+  name: EcoCheck Domain Security
   slug: ecocheck-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ecocheck Ai Vulnerability Disclosure
+  name: EcoCheck Vulnerability Disclosure
   slug: ecocheck-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ecocheck-ai

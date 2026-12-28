@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 1
@@ -228,6 +240,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/galatea-bio-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/galatea-bio/compliance/galatea-bio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/galatea-bio-compliance.yml
 created: '2026-08-16'
 description: Galatea Bio is a Miami Lakes, Florida genomics company that operates a CLIA-CMS certified, CAP-accredited high-complexity clinical laboratory alongside the Biobank of the Americas, working to close the ancestry gap in genomic medicine by sequencing populations under-represented in existing reference panels. Its developer surface is the Octopod Ancestry API, a REST API at https://api.galatea.bio/api/v1 that lets clinical and research customers upload genomic source files (VCF) over HTTPS or SFTP, submit execution orders against named analysis models including the StrataRisk polygenic risk score, organize work with tags, receive HMAC-signed webhook deliveries when a file validates or an order completes, and download ancestry, PRS, JSON and PDF report results. The same API also exposes organization administration, SFTP user and SSH key management, credit/tariff accounting, dashboards and statistics.
 image: https://galatea.bio/favicon.png
@@ -236,18 +253,18 @@ modified: '2026-08-16'
 name: Galatea Bio
 nav: Providers
 network: true
-overview: 'Galatea Bio publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Credit API, Dashboard API, and 7 more. Tagged areas include Genomics, Bioinformatics, Ancestry, Precision Medicine, and polygenic-risk-score.
+overview: 'Galatea Bio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Auth API, Credit API, Dashboard API, and 7 more. Tagged areas include Genomics, Bioinformatics, Ancestry, Precision Medicine, and Polygenic Risk Score.
 
 
   The Galatea Bio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Galatea Bio''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, CLI, and 20 more developer resources.'
+  Galatea Bio''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, CLI, and 21 more developer resources.'
 plans:
 - name: Galatea Bio Plans Pricing
   plan_count: 0
   slug: galatea-bio-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Galatea Bio Rate Limits
@@ -267,9 +284,26 @@ rules:
   slug: galatea-bio-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.31
+      facet: regulatory
+      mean: 12.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.88
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -277,13 +311,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 14.9
     contract_governance: 31.8
     contract_quality: 54.5
-    developer_ergonomics: 35.1
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 33.8
+    operational_transparency: 11.9
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -299,9 +333,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -320,21 +354,26 @@ skill_count: 5
 skills:
 - name: Authenticate against the Galatea Bio Octopod Ancestry API
   slug: galatea-bio-authenticate
+  url: https://artifacts.apis.io/galatea-bio/skills/galatea-bio-authenticate.md
 - name: Configure and verify Octopod webhook deliveries
   slug: galatea-bio-configure-webhooks
+  url: https://artifacts.apis.io/galatea-bio/skills/galatea-bio-configure-webhooks.md
 - name: Request and download PRS and ancestry PDF reports
   slug: galatea-bio-request-pdf-reports
+  url: https://artifacts.apis.io/galatea-bio/skills/galatea-bio-request-pdf-reports.md
 - name: Retrieve ancestry and PRS results for a completed order
   slug: galatea-bio-retrieve-results
+  url: https://artifacts.apis.io/galatea-bio/skills/galatea-bio-retrieve-results.md
 - name: Upload a genomic file and submit an analysis order
   slug: galatea-bio-upload-and-submit-order
+  url: https://artifacts.apis.io/galatea-bio/skills/galatea-bio-upload-and-submit-order.md
 slug: galatea-bio
 tags:
 - Genomics
 - Bioinformatics
 - Ancestry
 - Precision Medicine
-- polygenic-risk-score
+- Polygenic Risk Score
 - Clinical Laboratory
 - Genetic Testing
 - Biobank

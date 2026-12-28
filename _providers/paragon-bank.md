@@ -14,33 +14,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 44.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -228,7 +240,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/paragon-bank/capabilities/paragon-bank-capability-edges.yml
-  title: ''
+  title: Paragon Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/paragon-bank-capability-edges.yml
 - group: agent
@@ -260,7 +272,7 @@ common:
   type: About
   url: https://www.paragonbank.co.uk/who-we-are
 - group: company
-  title: ''
+  title: Paragon Banking Group (parent)
   type: Website
   url: https://www.paragonbankinggroup.co.uk/
 - group: company
@@ -272,7 +284,7 @@ common:
   type: Support
   url: https://www.paragonbank.co.uk/contact-us
 - group: commercial
-  title: ''
+  title: Savings rates
   type: Pricing
   url: https://www.paragonbank.co.uk/savings
 - group: commercial
@@ -326,22 +338,22 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/paragon-bank/overlays/paragon-bank-account-info-overlay.yaml
-  title: ''
+  title: Account Info overlay
   type: Overlay
   url: overlays/paragon-bank-account-info-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/paragon-bank/overlays/paragon-bank-payment-initiation-overlay.yaml
-  title: ''
+  title: Payment Initiation overlay
   type: Overlay
   url: overlays/paragon-bank-payment-initiation-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/paragon-bank/overlays/paragon-bank-confirmation-funds-overlay.yaml
-  title: ''
+  title: Confirmation of Funds overlay
   type: Overlay
   url: overlays/paragon-bank-confirmation-funds-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/paragon-bank/overlays/paragon-bank-opendata-overlay.yaml
-  title: ''
+  title: Open Data overlay
   type: Overlay
   url: overlays/paragon-bank-opendata-overlay.yaml
 created: '2026-07-23'
@@ -357,7 +369,7 @@ modified: '2026-07-23'
 name: Paragon Bank
 nav: Providers
 network: true
-overview: 'Paragon Bank publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Savings, Mortgage, and Specialist Lender.
+overview: 'Paragon Bank publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Savings, Mortgage, and Specialist Lender.
 
 
   The Paragon Bank catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -385,9 +397,26 @@ scopes:
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 33.5
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 20.4
+      score: 26.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.86
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -395,10 +424,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 46.9
-    developer_ergonomics: 35.1
+    contract_quality: 53.3
+    developer_ergonomics: 34.3
     discoverability: 69.6
     operational_transparency: 0.0
   jurisdiction:
@@ -409,7 +438,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 33.5
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -429,9 +458,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -450,10 +479,13 @@ skill_count: 3
 skills:
 - name: Access customer account and transaction data (AIS)
   slug: paragon-bank-access-account-information
+  url: https://artifacts.apis.io/paragon-bank/skills/paragon-bank-access-account-information.md
 - name: Confirm available funds (CBPII)
   slug: paragon-bank-confirm-funds
+  url: https://artifacts.apis.io/paragon-bank/skills/paragon-bank-confirm-funds.md
 - name: Initiate a domestic payment (PIS)
   slug: paragon-bank-initiate-domestic-payment
+  url: https://artifacts.apis.io/paragon-bank/skills/paragon-bank-initiate-domestic-payment.md
 slug: paragon-bank
 tags:
 - Financial Services

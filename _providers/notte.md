@@ -20,30 +20,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.6
-  scored_at: '2026-11-06'
+  score: 48.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 2
@@ -60,6 +72,7 @@ apis:
   slug: notte-agents-api
 - baseURL: https://api.notte.cc
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health check.
   name: Notte Health API
   slug: notte-health-api
@@ -117,7 +130,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/notte/capabilities/notte-capability-edges.yml
-  title: ''
+  title: Notte Business Capability Map
   type: CapabilityMap
   url: capabilities/notte-capability-edges.yml
 - group: commercial
@@ -174,6 +187,14 @@ common:
   title: ''
   type: FinOps
   url: finops/notte-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nottelabs/notte-skills
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://notte.cc/.well-known/agent-skills/index.json
 created: '2026-06-20'
 description: Notte is web browser and agent infrastructure for AI. The REST API at api.notte.cc provisions cloud browser sessions, runs autonomous web agents from natural-language tasks, observes and acts on pages, scrapes structured data, and manages personas, vaults, profiles, and serverless functions. The core framework is open source (SSPL-1.0) on GitHub under nottelabs.
 finops:
@@ -194,18 +215,18 @@ modified: '2026-10-06'
 name: Notte
 nav: Providers
 network: true
-overview: 'Notte publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Health API, Page API, and 4 more. Tagged areas include Artificial Intelligence, Web Agents, Browser Automation, Sessions, and Web Scraping.
+overview: 'Notte publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Agents API, Health API, Page API, and 4 more. Tagged areas include Artificial Intelligence, Web Agents, Browser Automation, Sessions, and Web Scraping.
 
 
   The Notte catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Notte''s developer surface includes pricing, engineering blog, authentication, documentation, and 9 more developer resources.'
+  Notte''s developer surface includes pricing, engineering blog, authentication, documentation, and 11 more developer resources.'
 plans:
 - name: Notte Plans Pricing
   plan_count: 8
   slug: notte-plans-pricing
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: Notte Rate Limits
@@ -225,7 +246,24 @@ rules:
   slug: notte-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 15.1
+      score: 7.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.3
   coverage:
     artifact_dirs: 18
     catalog_earned: 53.5
@@ -233,15 +271,15 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 48.9
-    developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 34.5
+    contract_quality: 53.4
+    developer_ergonomics: 21.4
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
     contracts:
@@ -255,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -12,40 +12,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
-api_count: 10
+  score: 30.1
+  scored_at: '2026-12-26'
+api_count: 9
 apis:
-- baseURL: https://api.precoro.com
-  baseurl_source: spec
-  description: API documentation is not publicly machine‑readable; the developer portal provides help articles but no OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL contracts.
-  name: Precoro API
-  slug: precoro-api
 - baseURL: https://api.precoro.com
   baseurl_source: declared
   description: The Invoices API from Precoro — 1 operation(s) for invoices.
@@ -91,7 +98,7 @@ apis:
   description: The Taxes API from Precoro — 1 operation(s) for taxes.
   name: Precoro Taxes API
   slug: precoro-taxes-api
-artifact_total: 24
+artifact_total: 23
 common:
 - group: operate
   href: https://artifacts.apis.io/precoro/rate-limits/precoro-rate-limits.yml
@@ -206,6 +213,44 @@ common:
   title: ''
   type: Website
   url: https://www.precoro.com
+- group: commercial
+  href: https://artifacts.apis.io/precoro/terms/precoro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/precoro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/precoro/privacy/precoro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/precoro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/precoro/compliance/precoro-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/precoro-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/precoro/eligibility/precoro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/precoro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/precoro/ai-preferences/precoro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/precoro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/precoro/data-license/precoro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/precoro-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://precoro.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.precoro.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-13'
   detail: The help site provides articles but no machine‑readable API specification.
@@ -220,7 +265,7 @@ finops:
 - has_sources: true
   method: derived
   name: Precoro Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: precoro-finops
   template: false
@@ -254,13 +299,13 @@ modified: '2026-10-13'
 name: Precoro
 nav: Providers
 network: true
-overview: 'Precoro is listed with 10 APIs on the [APIs.io](https://apis.io/) network, including Invoices API, Items API, and 8 more. Tagged areas include Procurement, Spend Management, Vendor Management, Purchase-To-Pay, and AP Automation.
+overview: 'Precoro is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Invoices API, Items API, Legalentities API, and 6 more. Tagged areas include Procurement, Spend Management, Vendor Management, Purchase-To-Pay, and AP Automation.
 
 
   The Precoro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Precoro''s developer surface includes pricing, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
+  Precoro''s developer surface includes pricing, engineering blog, getting-started guide, documentation, and 29 more developer resources.'
 plans:
 - name: Precoro Plans Pricing
   plan_count: 4
@@ -268,7 +313,7 @@ plans:
 - name: Precoro Price Estimates
   plan_count: 0
   slug: precoro-price-estimates
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Precoro Rate Limits
@@ -288,23 +333,40 @@ rules:
   slug: precoro-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.29
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 84.8
+    artifact_dirs: 32
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 30.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 100.0
     contract_governance: 22.0
-    contract_quality: 22.8
-    developer_ergonomics: 11.9
-    discoverability: 70.5
-    operational_transparency: 39.5
-  previous_composite: 50.6
+    contract_quality: 26.4
+    developer_ergonomics: 29.5
+    discoverability: 80.4
+    operational_transparency: 42.9
+  previous_composite: 50.3
   provenance:
     conformance: derived
     contracts:
@@ -318,13 +380,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/precoro/precoro-2026-11-03T141438.png
 security:
 - kind: domain-security

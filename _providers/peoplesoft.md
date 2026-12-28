@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Peoplesoft Agentic Access
+  name: PeopleSoft Agentic Access
   operation_count: 60
   slug: peoplesoft-agentic-access
   summary_line: 60 operations · 15 acting
@@ -82,191 +94,447 @@ apis:
   baseurl_source: declared
   description: Accounts payable operations
   name: PeopleSoft Accounts Payable API
+  phrasing_intents:
+  - id: listVouchers
+    intent: List accounts payable vouchers
+    question: Which invoices have been paid in accounts payable?
+  phrasing_ops: 1
   slug: peoplesoft-accounts-payable-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Accounts receivable operations
   name: PeopleSoft Accounts Receivable API
+  phrasing_intents:
+  - id: listARItems
+    intent: List accounts receivable items
+    question: Which customer invoices are still open in accounts receivable?
+  phrasing_ops: 1
   slug: peoplesoft-accounts-receivable-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Admissions operations
   name: PeopleSoft Admissions API
+  phrasing_intents:
+  - id: listAdmissionApplications
+    intent: List admission applications
+    question: Which students have applied to our program?
+  phrasing_ops: 1
   slug: peoplesoft-admissions-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Analytics and reporting operations
   name: PeopleSoft Analytics API
+  phrasing_intents:
+  - id: listAnalyticsReports
+    intent: List performance analytics reports
+    question: Which performance analytics reports are available?
+  phrasing_ops: 1
   slug: peoplesoft-analytics-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Approval workflow operations
   name: PeopleSoft Approvals API
+  phrasing_intents:
+  - id: listPendingApprovals
+    intent: List my pending approvals
+    question: Which approval requests are waiting for me to act?
+  - id: processApproval
+    intent: Approve, deny or push back an approval
+    question: How do I approve an approval request?
+  phrasing_ops: 2
   slug: peoplesoft-approvals-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Benefits administration operations
   name: PeopleSoft Benefits API
+  phrasing_intents:
+  - id: listBenefitEnrollments
+    intent: List benefit enrollments
+    question: Which employees are enrolled in which benefits?
+  phrasing_ops: 1
   slug: peoplesoft-benefits-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Branding and theme operations
   name: PeopleSoft Branding API
+  phrasing_intents:
+  - id: listThemes
+    intent: List branding themes
+    question: Which branding themes are available for my portal?
+  phrasing_ops: 1
   slug: peoplesoft-branding-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Budget management operations
   name: PeopleSoft Budgets API
+  phrasing_intents:
+  - id: listBudgets
+    intent: List budget definitions and data
+    question: What budget definitions exist for a fiscal year?
+  phrasing_ops: 1
   slug: peoplesoft-budgets-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Candidate and application operations
   name: PeopleSoft Candidates API
+  phrasing_intents:
+  - id: submitApplication
+    intent: Apply for a job as a candidate
+    question: How do I apply for a job through the candidate gateway?
+  phrasing_ops: 1
   slug: peoplesoft-candidates-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Case management operations
   name: PeopleSoft Cases API
+  phrasing_intents:
+  - id: listCases
+    intent: List support and service cases
+    question: What support cases are open for a customer?
+  - id: createCase
+    intent: Open a new support case
+    question: How do I open a new support case for a customer?
+  phrasing_ops: 2
   slug: peoplesoft-cases-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Chatbot integration operations
   name: PeopleSoft Chatbot API
+  phrasing_intents:
+  - id: listIntents
+    intent: List chatbot intents
+    question: Which chatbot intents are configured for my bot?
+  - id: fulfillIntent
+    intent: Fulfill a chatbot intent
+    question: How does the bot process a user's intent?
+  phrasing_ops: 2
   slug: peoplesoft-chatbot-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Component interface operations
   name: PeopleSoft Component Interfaces API
+  phrasing_intents:
+  - id: getComponentData
+    intent: Read a PeopleSoft component interface
+    question: How do I read the data behind a PeopleSoft component interface?
+  - id: createComponentData
+    intent: Create a record via a PeopleSoft component interface
+    question: How do I create a new record using a PeopleSoft component interface?
+  - id: updateComponentData
+    intent: Update a PeopleSoft component interface
+    question: How do I change existing data through a PeopleSoft component interface?
+  phrasing_ops: 3
   slug: peoplesoft-component-interfaces-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Content management operations
   name: PeopleSoft Content API
+  phrasing_intents:
+  - id: listContent
+    intent: List portal content items
+    question: What content items are published on the portal?
+  - id: createContent
+    intent: Create a portal content item
+    question: How do I add a new page or announcement to the portal?
+  phrasing_ops: 2
   slug: peoplesoft-content-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Customer data operations
   name: PeopleSoft Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers
+    question: How do I find a customer by name or ID?
+  - id: getCustomer
+    intent: Get a customer
+    question: How do I look up one customer's details?
+  phrasing_ops: 2
   slug: peoplesoft-customers-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Employee data operations
   name: PeopleSoft Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees
+    question: Which employees work in a given department?
+  - id: getEmployee
+    intent: Get an employee's record
+    question: What are the details of a specific employee?
+  phrasing_ops: 2
   slug: peoplesoft-employees-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Enrollment operations
   name: PeopleSoft Enrollment API
+  phrasing_intents:
+  - id: listClasses
+    intent: List class schedules and enrollment data
+    question: What classes are offered in a given term?
+  phrasing_ops: 1
   slug: peoplesoft-enrollment-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Environment provisioning and management
   name: PeopleSoft Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List provisioned PeopleSoft environments
+    question: Which PeopleSoft environments have been provisioned on OCI?
+  - id: provisionEnvironment
+    intent: Provision a new PeopleSoft environment
+    question: How do I provision a new PeopleSoft environment on OCI?
+  phrasing_ops: 2
   slug: peoplesoft-environments-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Expense management operations
   name: PeopleSoft Expenses API
+  phrasing_intents:
+  - id: listExpenseReports
+    intent: List expense reports
+    question: Which expense reports have I submitted?
+  phrasing_ops: 1
   slug: peoplesoft-expenses-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Financial aid operations
   name: PeopleSoft Financial Aid API
+  phrasing_intents:
+  - id: listFinancialAidAwards
+    intent: List financial aid awards
+    question: Which financial aid awards have been granted to a student?
+  phrasing_ops: 1
   slug: peoplesoft-financial-aid-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Forecasting operations
   name: PeopleSoft Forecasts API
+  phrasing_intents:
+  - id: listForecasts
+    intent: List forecasts and projections
+    question: What forecasts and projections are available?
+  phrasing_ops: 1
   slug: peoplesoft-forecasts-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: General ledger operations
   name: PeopleSoft General Ledger API
+  phrasing_intents:
+  - id: listJournalEntries
+    intent: List general ledger journal entries
+    question: How do I pull the general ledger journal entries for a business unit?
+  phrasing_ops: 1
   slug: peoplesoft-general-ledger-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Inventory management operations
   name: PeopleSoft Inventory API
+  phrasing_intents:
+  - id: listInventoryItems
+    intent: List inventory items and stock levels
+    question: What stock levels do we have for each item in a business unit?
+  phrasing_ops: 1
   slug: peoplesoft-inventory-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Job posting and search operations
   name: PeopleSoft Jobs API
+  phrasing_intents:
+  - id: searchJobs
+    intent: Search job postings
+    question: Which open jobs match a keyword and location?
+  - id: getJobDetails
+    intent: Get a job posting's details
+    question: What are the details of a specific job posting?
+  phrasing_ops: 2
   slug: peoplesoft-jobs-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Notification management operations
   name: PeopleSoft Notifications API
+  phrasing_intents:
+  - id: listNotifications
+    intent: List my notifications
+    question: What notifications have been sent to me?
+  - id: sendNotification
+    intent: Send a notification
+    question: How do I send an email or text notification to a user?
+  phrasing_ops: 2
   slug: peoplesoft-notifications-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Order fulfillment operations
   name: PeopleSoft Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List order fulfillment records
+    question: Which orders are currently being fulfilled?
+  phrasing_ops: 1
   slug: peoplesoft-orders-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Payroll operations
   name: PeopleSoft Payroll API
+  phrasing_intents:
+  - id: listPayrollRuns
+    intent: List payroll runs and their status
+    question: Which payroll runs have been processed and what is their status?
+  phrasing_ops: 1
   slug: peoplesoft-payroll-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Pivot grid and dashboard operations
   name: PeopleSoft Pivot Grids API
+  phrasing_intents:
+  - id: listPivotGrids
+    intent: List pivot grid definitions
+    question: Which pivot grids are available for reporting?
+  - id: getPivotGridData
+    intent: Get data for a pivot grid
+    question: How do I pull the data behind a pivot grid?
+  phrasing_ops: 2
   slug: peoplesoft-pivot-grids-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Process scheduling and monitoring operations
   name: PeopleSoft Processes API
+  phrasing_intents:
+  - id: listProcesses
+    intent: List scheduled batch processes
+    question: Which batch processes are scheduled in PeopleSoft right now?
+  - id: submitProcess
+    intent: Submit a new batch process request
+    question: How do I schedule a new batch process to run at a later time?
+  - id: getProcessStatus
+    intent: Get the status of a batch process
+    question: Has my batch process finished running yet?
+  phrasing_ops: 3
   slug: peoplesoft-processes-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Procurement and purchasing operations
   name: PeopleSoft Procurement API
+  phrasing_intents:
+  - id: listRequisitions
+    intent: List procurement requisitions
+    question: What requisitions have I raised for procurement?
+  - id: listPurchaseOrders
+    intent: List purchase orders
+    question: Which purchase orders have been issued?
+  phrasing_ops: 2
   slug: peoplesoft-procurement-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Query execution and management operations
   name: PeopleSoft Queries API
+  phrasing_intents:
+  - id: listQueries
+    intent: List available PeopleSoft queries
+    question: Which PeopleSoft queries are available to run?
+  - id: executeQuery
+    intent: Run a PeopleSoft query and get results
+    question: How do I run a PeopleSoft query by name and get its results?
+  phrasing_ops: 2
   slug: peoplesoft-queries-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: PeopleSoft REST resource operations
   name: PeopleSoft Resources API
+  phrasing_intents:
+  - id: getResource
+    intent: Get PeopleSoft resource data
+    question: How do I read PeopleSoft data through the REST API?
+  - id: createResource
+    intent: Create a PeopleSoft resource
+    question: How do I create a new PeopleSoft record through REST?
+  phrasing_ops: 2
   slug: peoplesoft-resources-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Sales operations
   name: PeopleSoft Sales API
+  phrasing_intents:
+  - id: listOpportunities
+    intent: List sales opportunities
+    question: What sales opportunities do we have in PeopleSoft CRM?
+  phrasing_ops: 1
   slug: peoplesoft-sales-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Search and indexing operations
   name: PeopleSoft Search API
+  phrasing_intents:
+  - id: searchContent
+    intent: Search PeopleSoft content
+    question: How do I search PeopleSoft content for a keyword?
+  - id: triggerIndexBuild
+    intent: Build or rebuild a search index
+    question: How do I rebuild the PeopleSoft search index?
+  phrasing_ops: 2
   slug: peoplesoft-search-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Integration Broker service operations
   name: PeopleSoft Service Operations API
+  phrasing_intents:
+  - id: getServiceOperation
+    intent: Invoke a synchronous service operation via GET
+    question: How do I call a synchronous Integration Broker service operation over GET?
+  - id: postServiceOperation
+    intent: Invoke an Integration Broker service operation
+    question: How do I call an Integration Broker service operation over REST?
+  phrasing_ops: 2
   slug: peoplesoft-service-operations-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: ASF service operations
   name: PeopleSoft Services API
+  phrasing_intents:
+  - id: getServiceResource
+    intent: Get a PeopleSoft service resource
+    question: How do I read data from a PeopleSoft service using its OpenAPI name?
+  - id: createServiceResource
+    intent: Create a resource through a PeopleSoft service
+    question: How do I create a new record through an ASF-defined PeopleSoft service?
+  phrasing_ops: 2
   slug: peoplesoft-services-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Student record operations
   name: PeopleSoft Students API
+  phrasing_intents:
+  - id: listStudents
+    intent: List student records
+    question: Which students are enrolled in a given term?
+  - id: getStudent
+    intent: Get a student's record
+    question: What are the details for one student?
+  phrasing_ops: 2
   slug: peoplesoft-students-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Provisioning template operations
   name: PeopleSoft Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List provisioning templates
+    question: Which provisioning templates are available for my PeopleSoft environments?
+  phrasing_ops: 1
   slug: peoplesoft-templates-api
 - baseURL: https://{hostname}:{port}/psft/api/v1
   baseurl_source: declared
   description: Update and patch management operations
   name: PeopleSoft Updates API
+  phrasing_intents:
+  - id: listUpdates
+    intent: List available updates and change packages
+    question: Which PeopleSoft updates and change packages are available to apply?
+  - id: applyUpdate
+    intent: Apply an update or change package
+    question: How do I apply a specific change package to my PeopleSoft instance?
+  phrasing_ops: 2
   slug: peoplesoft-updates-api
 arazzos:
 - description: List the user's pending approvals and approve, deny, or push back the first one when present.
@@ -305,7 +573,7 @@ arazzos:
 - description: Find a student in a term, pull their record, then review class enrollment and financial aid awards.
   name: PeopleSoft Student Enrollment and Aid Review
   slug: peoplesoft-student-enrollment-review-workflow
-artifact_total: 207
+artifact_total: 209
 collections:
 - collection_type: postman
   name: PeopleSoft Application Services Framework API
@@ -548,6 +816,79 @@ collections:
   name: PeopleSoft Update Manager API
   slug: open-update-manager
 common:
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/rules/peoplesoft-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/peoplesoft-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/rules/peoplesoft-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/peoplesoft-rules.yml
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/rules/peoplesoft-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/peoplesoft-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/json-ld/peoplesoft-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/peoplesoft-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/vocabulary/peoplesoft-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/peoplesoft-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/peoplesoft/security/peoplesoft-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/peoplesoft-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/errors/peoplesoft-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/peoplesoft-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/conformance/peoplesoft-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/peoplesoft-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/peoplesoft/hosts/peoplesoft-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/peoplesoft-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/peoplesoft/integrations/peoplesoft-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/peoplesoft-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/peoplesoft/vendors/peoplesoft-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/peoplesoft-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/peoplesoft/packages/peoplesoft-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/peoplesoft-packages.yml
+- group: build
+  href: https://artifacts.apis.io/peoplesoft/packages/peoplesoft-packages.yml
+  title: ''
+  type: Packages
+  url: packages/peoplesoft-packages.yml
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.oracle.com/mysql/roadmap/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/oracle
 - group: commercial
   href: https://artifacts.apis.io/peoplesoft/plans/peoplesoft-plans-pricing.yml
   title: ''
@@ -565,11 +906,11 @@ common:
   url: finops/peoplesoft-finops.yml
 - group: other
   href: https://artifacts.apis.io/peoplesoft/capabilities/peoplesoft-capability-edges.yml
-  title: ''
+  title: PeopleSoft Business Capability Map
   type: CapabilityMap
   url: capabilities/peoplesoft-capability-edges.yml
 - group: other
-  title: ''
+  title: Oracle
   type: ParentCompany
   url: https://apis.io/providers/oracle/
 - group: agent
@@ -587,73 +928,68 @@ common:
   title: ''
   type: Authentication
   url: authentication/peoplesoft-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/peoplesoft/scopes/peoplesoft-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/peoplesoft-scopes.yml
 - group: build
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/peoplesoft/overview
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-approval-process-workflow.yml
-  title: ''
+  title: PeopleSoft Process a Pending Approval
   type: Arazzo
   url: arazzo/peoplesoft-approval-process-workflow.yml
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-component-upsert-workflow.yml
-  title: ''
+  title: PeopleSoft Component Interface Upsert
   type: Arazzo
   url: arazzo/peoplesoft-component-upsert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-customer-case-workflow.yml
-  title: ''
+  title: PeopleSoft Find a Customer and Open a Case
   type: Arazzo
   url: arazzo/peoplesoft-customer-case-workflow.yml
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-employee-payroll-review-workflow.yml
-  title: ''
+  title: PeopleSoft Employee Payroll and Benefits Review
   type: Arazzo
   url: arazzo/peoplesoft-employee-payroll-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-env-provision-notify-workflow.yml
-  title: ''
+  title: PeopleSoft Provision Environment and Notify
   type: Arazzo
   url: arazzo/peoplesoft-env-provision-notify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-financial-period-review-workflow.yml
-  title: ''
+  title: PeopleSoft Financial Period Review
   type: Arazzo
   url: arazzo/peoplesoft-financial-period-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-pivot-grid-dashboard-workflow.yml
-  title: ''
+  title: PeopleSoft Pivot Grid Dashboard Pull
   type: Arazzo
   url: arazzo/peoplesoft-pivot-grid-dashboard-workflow.yml
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-query-export-workflow.yml
-  title: ''
+  title: PeopleSoft List and Execute a Query
   type: Arazzo
   url: arazzo/peoplesoft-query-export-workflow.yml
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-recruiting-apply-workflow.yml
-  title: ''
+  title: PeopleSoft Search Jobs and Submit Application
   type: Arazzo
   url: arazzo/peoplesoft-recruiting-apply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-scheduled-process-poll-workflow.yml
-  title: ''
+  title: PeopleSoft Submit Process and Poll to Completion
   type: Arazzo
   url: arazzo/peoplesoft-scheduled-process-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-search-reindex-workflow.yml
-  title: ''
+  title: PeopleSoft Rebuild Search Index and Verify
   type: Arazzo
   url: arazzo/peoplesoft-search-reindex-workflow.yml
 - group: design
   href: https://artifacts.apis.io/peoplesoft/arazzo/peoplesoft-student-enrollment-review-workflow.yml
-  title: ''
+  title: PeopleSoft Student Enrollment and Aid Review
   type: Arazzo
   url: arazzo/peoplesoft-student-enrollment-review-workflow.yml
 - group: company
@@ -764,28 +1100,28 @@ created: '2024-01-15'
 description: Collection of Oracle PeopleSoft Enterprise application APIs for Human Capital Management, Financial Management, Supply Chain Management, CRM, Campus Solutions, and engineering intelligence across PeopleTools platform services.
 examples:
 - key_count: 10
-  name: Peoplesoft Campus Solutions Class Enrollment Example
+  name: PeopleSoft Campus Solutions Class Enrollment Example
   slug: peoplesoft-campus-solutions-class-enrollment-example
 - key_count: 13
-  name: Peoplesoft Campus Solutions Student Example
+  name: PeopleSoft Campus Solutions Student Example
   slug: peoplesoft-campus-solutions-student-example
 - key_count: 10
-  name: Peoplesoft Crm Case Example
+  name: PeopleSoft Crm Case Example
   slug: peoplesoft-crm-case-example
 - key_count: 10
-  name: Peoplesoft Financials Journal Entry Example
+  name: PeopleSoft Financials Journal Entry Example
   slug: peoplesoft-financials-journal-entry-example
 - key_count: 9
-  name: Peoplesoft Financials Voucher Example
+  name: PeopleSoft Financials Voucher Example
   slug: peoplesoft-financials-voucher-example
 - key_count: 15
-  name: Peoplesoft Hcm Employee Example
+  name: PeopleSoft Hcm Employee Example
   slug: peoplesoft-hcm-employee-example
 - key_count: 9
-  name: Peoplesoft Hcm Position Example
+  name: PeopleSoft Hcm Position Example
   slug: peoplesoft-hcm-position-example
 - key_count: 9
-  name: Peoplesoft Supply Chain Management Purchase Order Example
+  name: PeopleSoft Supply Chain Management Purchase Order Example
   slug: peoplesoft-supply-chain-management-purchase-order-example
 features:
 - description: RESTful APIs via PeopleTools Integration Broker for JSON-based integration with external systems.
@@ -815,7 +1151,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Peoplesoft Finops
+  name: PeopleSoft Finops
   primary_unit: ''
   service_category: Enterprise Software
   slug: peoplesoft-finops
@@ -871,31 +1207,31 @@ json_schemas:
   property_count: 9
   slug: peoplesoft-voucher
 json_structures:
-- name: Peoplesoft Campus Solutions Class Enrollment Structure
+- name: PeopleSoft Campus Solutions Class Enrollment Structure
   property_count: 10
   slug: peoplesoft-campus-solutions-class-enrollment-structure
-- name: Peoplesoft Campus Solutions Student Structure
+- name: PeopleSoft Campus Solutions Student Structure
   property_count: 13
   slug: peoplesoft-campus-solutions-student-structure
-- name: Peoplesoft Crm Case Structure
+- name: PeopleSoft Crm Case Structure
   property_count: 10
   slug: peoplesoft-crm-case-structure
-- name: Peoplesoft Financials Journal Entry Structure
+- name: PeopleSoft Financials Journal Entry Structure
   property_count: 10
   slug: peoplesoft-financials-journal-entry-structure
-- name: Peoplesoft Financials Voucher Structure
+- name: PeopleSoft Financials Voucher Structure
   property_count: 9
   slug: peoplesoft-financials-voucher-structure
-- name: Peoplesoft Hcm Employee Structure
+- name: PeopleSoft Hcm Employee Structure
   property_count: 26
   slug: peoplesoft-hcm-employee-structure
-- name: Peoplesoft Hcm Position Structure
+- name: PeopleSoft Hcm Position Structure
   property_count: 9
   slug: peoplesoft-hcm-position-structure
-- name: Peoplesoft Structure
+- name: PeopleSoft Structure
   property_count: 0
   slug: peoplesoft-structure
-- name: Peoplesoft Supply Chain Management Purchase Order Structure
+- name: PeopleSoft Supply Chain Management Purchase Order Structure
   property_count: 9
   slug: peoplesoft-supply-chain-management-purchase-order-structure
 jsonld:
@@ -908,21 +1244,21 @@ modified: '2026-08-21'
 name: PeopleSoft
 nav: Providers
 network: true
-overview: 'PeopleSoft publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts Payable API, Accounts Receivable API, Admissions API, and 45 more. Tagged areas include Campus Solutions, CRM, Enterprise Software, ERP, and Financial Management.
+overview: 'PeopleSoft publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Accounts Payable API, Accounts Receivable API, Admissions API, and 45 more. Tagged areas include Campus Solutions, CRM, Enterprise Software, ERP, and Financial Management.
 
 
-  The PeopleSoft catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The PeopleSoft catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  PeopleSoft''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, support, and 41 more developer resources.'
+  PeopleSoft''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, support, and 55 more developer resources.'
 plans:
-- name: Peoplesoft Plans Pricing
+- name: PeopleSoft Plans Pricing
   plan_count: 1
   slug: peoplesoft-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Peoplesoft Rate Limits
+  name: PeopleSoft Rate Limits
   slug: peoplesoft-rate-limits
 rules:
 - authorship: generated
@@ -937,6 +1273,18 @@ rules:
     warn: 4
   slug: peoplesoft-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: PeopleSoft API Rules
+  rule_count: 71
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 10
+  slug: peoplesoft-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -949,44 +1297,63 @@ rules:
     warn: 9
   slug: peoplesoft-spectral-rules
 scopes:
-- name: Peoplesoft Scopes
+- name: PeopleSoft Scopes
   scope_count: 0
   slug: peoplesoft-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.8
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.37
+      facet: regulatory
+      mean: 18.8
+      score: 41.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.3
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 59.5
+    artifact_dirs: 37
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.5
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
-    contract_governance: 13.6
-    contract_quality: 56.7
-    developer_ergonomics: 58.3
-    discoverability: 72.3
-    operational_transparency: 47.4
-  previous_composite: 49.8
+    access_clarity: 29.8
+    contract_governance: 31.8
+    contract_quality: 63.7
+    developer_ergonomics: 64.0
+    discoverability: 73.2
+    operational_transparency: 52.4
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 38
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -994,13 +1361,17 @@ score:
 screenshot: https://apis.io/screenshots/peoplesoft/peoplesoft-2026-06-20T191552.png
 security:
 - kind: authentication
-  name: Peoplesoft Authentication
+  name: PeopleSoft Authentication
   slug: peoplesoft-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Peoplesoft Domain Security
+  name: PeopleSoft Domain Security
   slug: peoplesoft-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: PeopleSoft Vulnerability Disclosure
+  slug: peoplesoft-vulnerability-disclosure
+  summary_line: contact published
 slug: peoplesoft
 solutions:
 - description: Human Capital Management for workforce administration, benefits, payroll, talent, and workforce planning.

@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - security
   trial: true
   try_now: true
 agent_readiness:
@@ -22,30 +23,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Happyscribe Agentic Access
+  name: Happy Scribe Agentic Access
   operation_count: 20
   slug: happyscribe-agentic-access
   summary_line: 20 operations · 10 acting
@@ -86,7 +99,7 @@ apis:
   description: Signed upload URLs for local media files.
   name: Happy Scribe Uploads API
   slug: happyscribe-uploads-api
-artifact_total: 22
+artifact_total: 23
 collections:
 - collection_type: open
   name: Happy Scribe Exports API
@@ -113,9 +126,14 @@ collections:
   name: Happy Scribe API
   slug: open-happyscribe
 common:
+- group: auth
+  href: https://artifacts.apis.io/happyscribe/security/happyscribe-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/happyscribe-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/happyscribe/capabilities/happyscribe-capability-edges.yml
-  title: ''
+  title: Happy Scribe Business Capability Map
   type: CapabilityMap
   url: capabilities/happyscribe-capability-edges.yml
 - group: agent
@@ -164,7 +182,7 @@ description: Happy Scribe is a transcription, subtitling, and translation platfo
 finops:
 - has_sources: true
   method: generated
-  name: Happyscribe Finops
+  name: Happy Scribe Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: happyscribe-finops
@@ -179,21 +197,21 @@ modified: '2026-07-11'
 name: Happy Scribe
 nav: Providers
 network: true
-overview: 'Happy Scribe publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Exports API, Glossaries and Style Guides API, Orders API, and 4 more. Tagged areas include Audio Transcription, Transcription, Speech-to-Text, Subtitles, and Captions.
+overview: 'Happy Scribe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Exports API, Glossaries and Style Guides API, Orders API, and 4 more. Tagged areas include Audio Transcription, Transcription, Speech-to-Text, Subtitles, and Captions.
 
 
   The Happy Scribe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Happy Scribe''s developer surface includes authentication, documentation, engineering blog, and 7 more developer resources.'
+  Happy Scribe''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Happyscribe Plans Pricing
+- name: Happy Scribe Plans Pricing
   plan_count: 5
   slug: happyscribe-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 4
-  name: Happyscribe Rate Limits
+  name: Happy Scribe Rate Limits
   slug: happyscribe-rate-limits
 rules:
 - authorship: generated
@@ -210,9 +228,26 @@ rules:
   slug: happyscribe-rules
 score:
   band: thin
-  composite: 28.6
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.6
+      facet: regulatory
+      mean: 15.1
+      score: 11.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.67
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -220,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 53.6
-    developer_ergonomics: 31.0
-    discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 28.6
+    contract_quality: 58.4
+    developer_ergonomics: 30.2
+    discoverability: 75.0
+    operational_transparency: 7.1
+  previous_composite: 30.7
   provenance:
     agentic_access: derived
     contracts:
@@ -240,9 +275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -250,9 +285,13 @@ score:
 screenshot: https://apis.io/screenshots/happyscribe/happyscribe-2026-07-25T220659.png
 security:
 - kind: authentication
-  name: Happyscribe Authentication
+  name: Happy Scribe Authentication
   slug: happyscribe-authentication
   summary_line: http · 1 scheme
+- kind: domain-security
+  name: Happy Scribe Domain Security
+  slug: happyscribe-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: happyscribe
 tags:
 - Audio Transcription

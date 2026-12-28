@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -89,7 +101,7 @@ common:
   url: https://www.loopreturns.com/blog/
 - group: other
   href: https://artifacts.apis.io/wonderment/capabilities/wonderment-capability-edges.yml
-  title: ''
+  title: Wonderment Business Capability Map
   type: CapabilityMap
   url: capabilities/wonderment-capability-edges.yml
 - group: other
@@ -179,7 +191,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/wonderment/arazzo/wonderment-report-export.yml
-  title: ''
+  title: Export and download a shipment report
   type: Arazzo
   url: arazzo/wonderment-report-export.yml
 - group: auth
@@ -199,7 +211,7 @@ modified: '2026-10-06'
 name: Wonderment
 nav: Providers
 network: true
-overview: 'Wonderment publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Delivery Promise API, Reports API, and Shipments API. Tagged areas include Company, E-Commerce, Order Tracking, Post-Purchase, and Shipping.
+overview: 'Wonderment publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Delivery Promise API, Reports API, and Shipments API. Tagged areas include Company, E-Commerce, Order Tracking, Post-Purchase, and Shipping.
 
 
   The Wonderment catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -222,9 +234,20 @@ rules:
   slug: wonderment-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    base: 33.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.88
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -232,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 58.0
-    developer_ergonomics: 49.4
+    developer_ergonomics: 32.0
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 36.5
+    operational_transparency: 7.1
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -254,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -276,10 +299,13 @@ skill_count: 3
 skills:
 - name: Quote a delivery date
   slug: wonderment-delivery-promise
+  url: https://artifacts.apis.io/wonderment/skills/wonderment-delivery-promise.md
 - name: Export and download a shipment report
   slug: wonderment-export-report
+  url: https://artifacts.apis.io/wonderment/skills/wonderment-export-report.md
 - name: Track a shipment
   slug: wonderment-track-shipment
+  url: https://artifacts.apis.io/wonderment/skills/wonderment-track-shipment.md
 slug: wonderment
 tags:
 - Company

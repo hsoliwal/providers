@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 23.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -247,14 +259,14 @@ modified: '2026-08-02'
 name: Positron
 nav: Providers
 network: true
-overview: 'Positron publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Tokens API, Completion API, Models API, and 2 more. Tagged areas include Artificial Intelligence, Inference, Inference Hardware, AI Accelerators, and LLM.
+overview: 'Positron publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Access Tokens API, Completion API, Models API, and 2 more. Tagged areas include Artificial Intelligence, Inference, Inference Hardware, AI Accelerators, and LLM.
 
 
   The Positron catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Positron''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, and 25 more developer resources.'
-random_paper: 6
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -270,9 +282,26 @@ rules:
   slug: positron-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 15.1
+      score: 10.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.5
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -282,10 +311,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 44.8
-    developer_ergonomics: 56.5
-    discoverability: 74.1
-    operational_transparency: 18.4
+    contract_quality: 50.8
+    developer_ergonomics: 55.2
+    discoverability: 75.0
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -293,7 +322,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.8
+  previous_composite: 34.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,9 +338,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -330,10 +359,13 @@ skill_count: 3
 skills:
 - name: Issue and revoke Positron access tokens
   slug: positron-issue-and-revoke-access-tokens
+  url: https://artifacts.apis.io/positron/skills/positron-issue-and-revoke-access-tokens.md
 - name: Manage Positron models and service nodes
   slug: positron-manage-models-and-nodes
+  url: https://artifacts.apis.io/positron/skills/positron-manage-models-and-nodes.md
 - name: Run a chat completion on Positron
   slug: positron-run-chat-completion
+  url: https://artifacts.apis.io/positron/skills/positron-run-chat-completion.md
 slug: positron
 tags:
 - Artificial Intelligence
@@ -346,7 +378,7 @@ tags:
 - Machine Learning
 - Semiconductors
 - Data Center
-- llm-serving
+- Llm Serving
 - Model Hosting
 website: https://www.positron.ai/
 ---

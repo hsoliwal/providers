@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 4
 common:
@@ -84,6 +96,10 @@ common:
   title: ''
   type: Login
   url: https://auth.bekhealth.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.bekhealth.com/partners/
 - group: other
   title: ''
   type: KnowledgeBase
@@ -143,6 +159,31 @@ common:
   title: ''
   type: Compliance
   url: conformance/bekhealth-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/bekhealth/terms/bekhealth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bekhealth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bekhealth/privacy/bekhealth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bekhealth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bekhealth/eligibility/bekhealth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bekhealth-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bekhealth/ai-preferences/bekhealth-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bekhealth-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bekhealth/data-license/bekhealth-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bekhealth-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: BEKhealth runs a real documentation portal at docs.bekhealth.com, but every path on it — the root, /openapi.json, /llms.txt, even /.well-known/agent-card.json — returns a 302 into the company's Auth0 tenant at auth.bekhealth.com, so the contract is readable only by an existing customer with a signed BAA/DUA; nothing on the public marketing site names an API at all.
@@ -173,22 +214,33 @@ network: true
 overview: 'BEKHealth is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Clinical Trials, Clinical Research, and Electronic Health Records.
 
 
-  BEKHealth''s developer surface includes engineering blog, support, pricing, FAQ, authentication, and 18 more developer resources.'
+  BEKHealth''s developer surface includes engineering blog, support, pricing, FAQ, authentication, and 24 more developer resources.'
 plans:
-- name: Bekhealth Plans Pricing
+- name: BEKHealth Plans Pricing
   plan_count: 0
   slug: bekhealth-plans-pricing
-random_paper: 0
+random_paper: 16
 scopes:
-- name: Bekhealth Scopes
+- name: BEKHealth Scopes
   scope_count: 14
   slug: bekhealth-scopes
   summary_line: 14 scopes
 score:
   band: emerging
-  composite: 24.9
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 12.1
+      score: 26.5
+      weight: 0.15
+    base: 23.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.25
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -196,13 +248,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 56.3
+    developer_ergonomics: 18.6
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 24.9
+  previous_composite: 25.3
   provenance:
     conformance: first-party
   regulatory:
@@ -210,9 +262,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 39.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -221,13 +273,13 @@ score:
 screenshot: https://apis.io/screenshots/bekhealth/bekhealth-2026-08-07T162257.png
 security:
 - kind: authentication
-  name: Bekhealth Authentication
+  name: BEKHealth Authentication
   slug: bekhealth-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Bekhealth Domain Security
+  name: BEKHealth Domain Security
   slug: bekhealth-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: bekhealth
 tags:
 - Company

@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -76,11 +88,27 @@ apis:
   baseurl_source: declared
   description: The Jobs API from Carto — 2 operation(s) for jobs.
   name: Carto Jobs API
+  phrasing_intents:
+  - id: submitJob
+    intent: Run an asynchronous SQL query
+    question: How do I run a long-running SQL query without waiting for the result?
+  - id: getJobStatus
+    intent: Check an asynchronous SQL job
+    question: Has my long-running SQL job finished?
+  phrasing_ops: 2
   slug: carto-jobs-api
 - baseURL: https://gcp-us-east1.api.carto.com
   baseurl_source: declared
   description: The SQL API from Carto — 1 operation(s) for sql.
   name: Carto SQL API
+  phrasing_intents:
+  - id: runQuery
+    intent: Run a synchronous SQL query on a connection
+    question: How do I run a SQL query against a data warehouse connection synchronously?
+  - id: runQueryPost
+    intent: Run a synchronous SQL query with a POST body
+    question: Can I send a long SQL query body in a POST request to a connection?
+  phrasing_ops: 2
   slug: carto-sql-api
 artifact_total: 46
 collections:
@@ -125,7 +153,7 @@ common:
   type: Authentication
   url: authentication/carto-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/CartoDB/agent-skills
 - group: company
@@ -137,11 +165,11 @@ common:
   type: Website
   url: https://carto.com
 - group: start
-  title: ''
+  title: CARTO Documentation
   type: Portal
   url: https://docs.carto.com/
 - group: other
-  title: ''
+  title: CARTO for Developers
   type: Developer
   url: https://docs.carto.com/carto-for-developers
 - group: start
@@ -208,14 +236,23 @@ common:
   title: ''
   type: GitHubOrg
   url: https://github.com/CartoDB
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://carto.com/integrations/index.html
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://carto.com/blog/carto-mcp-server-turn-your-ai-agents-into-geospatial-experts/
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.carto.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/carto/privacy/carto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carto-privacy-policy.yml
 created: '2025-01-08'
 description: CARTO is a cloud-native location intelligence platform that lets developers and analysts build spatial applications directly on top of modern data warehouses (BigQuery, Snowflake, Redshift, Databricks). It exposes a Maps API for vector and tileset map data, an SQL API for spatial analytics, a Workflows API for executing no-code spatial pipelines, an Import API for data ingestion, and the Data Observatory for curated third-party spatial datasets — all backed by OAuth access tokens and API access tokens.
 finops:
@@ -244,18 +281,18 @@ modified: '2026-05-19'
 name: Carto
 nav: Providers
 network: true
-overview: 'Carto publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Jobs API, SQL API, and 8 more. Tagged areas include Location Intelligence, Geospatial, Mapping, GIS, and SQL.
+overview: 'Carto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Jobs API, SQL API, and 8 more. Tagged areas include Location Intelligence, Geospatial, Mapping, GIS, and SQL.
 
 
   The Carto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Carto''s developer surface includes authentication, developer portal, getting-started guide, FAQ, engineering blog, pricing, support, and 22 more developer resources.'
+  Carto''s developer surface includes authentication, developer portal, getting-started guide, FAQ, engineering blog, pricing, support, and 24 more developer resources.'
 plans:
 - name: Carto Plans Pricing
   plan_count: 4
   slug: carto-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Carto Rate Limits
@@ -275,9 +312,26 @@ rules:
   slug: carto-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.04
+      facet: regulatory
+      mean: 15.1
+      score: 22.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.97
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -285,13 +339,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 57.4
     contract_governance: 13.6
-    contract_quality: 48.7
-    developer_ergonomics: 44.5
+    contract_quality: 55.0
+    developer_ergonomics: 43.5
     discoverability: 66.7
-    operational_transparency: 28.9
-  previous_composite: 47.8
+    operational_transparency: 26.2
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     contracts:
@@ -305,9 +359,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

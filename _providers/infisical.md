@@ -16,42 +16,57 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 1166
-  human_in_the_loop: 7
+- acting_count: 1465
+  human_in_the_loop: 10
   name: Infisical Agentic Access
-  operation_count: 1996
+  operation_count: 2486
   slug: infisical-agentic-access
-  summary_line: 1996 operations · 1166 acting · 7 human-in-the-loop
+  summary_line: 2486 operations · 1465 acting · 10 human-in-the-loop
 api_count: 1
 apis:
+- description: Core API covering all primary endpoints.
+  name: Infisical Core API
+  slug: infisical-core-api
 - baseURL: https://app.infisical.com
   baseurl_source: declared
   description: The Admin API from Infisical — 1 operation(s) for admin.
@@ -452,7 +467,7 @@ apis:
   description: The Secret Validation Rules API from Infisical — 7 operation(s) for secret validation rules.
   name: Infisical Secret Validation Rules API
   slug: infisical-secret-validation-rules-api
-artifact_total: 171
+artifact_total: 174
 collections:
 - collection_type: open
   name: Infisical Admin API
@@ -674,9 +689,121 @@ collections:
   name: Infisical Admin Universal Auth API
   slug: open-infisical-universal-auth-api
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://app.infisical.com/login
+- group: design
+  href: https://artifacts.apis.io/infisical/rules/infisical-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/infisical-rules.yml
+- group: design
+  href: https://artifacts.apis.io/infisical/rules/infisical-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/infisical-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/infisical/json-ld/infisical-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/infisical-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/infisical/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/infisical/conventions/infisical-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/infisical-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://infisical.com/vulnerability-disclosure
+- group: design
+  href: https://artifacts.apis.io/infisical/errors/infisical-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/infisical-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/infisical/conformance/infisical-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/infisical-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/infisical/overlays/infisical-agent-vault-access-bundles-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/infisical-agent-vault-access-bundles-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/infisical/llms/infisical-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/infisical-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/infisical/well-known/infisical-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/infisical-security.txt
+- group: agent
+  href: https://artifacts.apis.io/infisical/well-known/infisical-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/infisical-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/infisical/hosts/infisical-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/infisical-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/infisical/integrations/infisical-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/infisical-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/infisical/vendors/infisical-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/infisical-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/infisical/packages/infisical-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/infisical-packages.yml
+- group: build
+  href: https://artifacts.apis.io/infisical/packages/infisical-packages.yml
+  title: ''
+  type: Packages
+  url: packages/infisical-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.infisical.com
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://infisical.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://infisical.com/privacy
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://github.com/Infisical/infisical/releases
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://infisical.com/docs/documentation/getting-started/overview
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://infisical.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/infisical/capabilities/infisical-capability-edges.yml
-  title: ''
+  title: Infisical Business Capability Map
   type: CapabilityMap
   url: capabilities/infisical-capability-edges.yml
 - group: agent
@@ -796,7 +923,23 @@ common:
   title: ''
   type: Examples
   url: examples/infisical-dynamic-secret-create-example.json
-created: 2026-06-13
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/infisical/ai-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/infisical/infisical
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/infisical/agent-vault
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/infisical/codex-plugins
+created: '2026-06-13'
 description: Infisical is an open-source secrets management platform that provides developers with a centralized, end-to-end encrypted vault for storing, syncing, and rotating secrets across teams, environments, and cloud infrastructure. The platform offers a REST API enabling programmatic management of secrets, machine identities, PKI certificates, and privileged access controls. Infisical integrates with CI/CD pipelines, Kubernetes, cloud providers, and developer toolchains through official SDKs for Node.js, Python, Go, Java, Ruby, .NET, Rust, C++, and PHP. Available as both a managed cloud service and a self-hostable open-source deployment, Infisical (YC W23) supports audit logging, SAML SSO, SCIM, dynamic secrets, and secret rotation workflows for enterprise teams.
 examples:
 - key_count: 4
@@ -839,17 +982,17 @@ jsonld:
   property_count: 51
   slug: infisical-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: Infisical
 nav: Providers
 network: true
-overview: 'Infisical publishes 80 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Alibaba Cloud Auth API, App Connections API, and 77 more. Tagged areas include Secrets Management, Security, DevOps, Developer Tools, and Open Source.
+overview: 'Infisical publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 81 APIs, including Admin API, Alibaba Cloud Auth API, App Connections API, and 78 more. Tagged areas include Secrets Management, Security, DevOps, Developer Tools, and Open Source.
 
 
-  The Infisical catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Infisical catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Infisical''s developer surface includes authentication, documentation, engineering blog, pricing, code examples, and 21 more developer resources.'
+  Infisical''s developer surface includes changelog, getting-started guide, API reference, authentication, documentation, engineering blog, pricing, and 47 more developer resources.'
 plans:
 - name: Infisical Plans Pricing
   plan_count: 8
@@ -857,7 +1000,7 @@ plans:
 - name: Infisical Price Estimates
   plan_count: 0
   slug: infisical-price-estimates
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 8
   name: Infisical Rate Limits
@@ -874,40 +1017,78 @@ rules:
     info: 2
     warn: 3
   slug: infisical-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Infisical API Rules
+  rule_count: 53
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 2
+    warn: 11
+  slug: infisical-rules
 score:
-  band: developing
-  composite: 47.5
+  band: exemplar
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.57
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 79.8
+    artifact_dirs: 39
+    catalog_earned: 81.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 35.3
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 50.0
-    contract_governance: 23.5
-    contract_quality: 58.7
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 63.2
-  previous_composite: 46.9
+    access_clarity: 74.5
+    contract_governance: 31.8
+    contract_quality: 66.5
+    developer_ergonomics: 55.1
+    discoverability: 83.9
+    operational_transparency: 71.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 99.4
+      callable: 100.0
       derived: 0
-      marker_coverage: 51.3
-      total: 154
+      marker_coverage: 98.8
+      total: 80
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -925,7 +1106,12 @@ security:
 - kind: vulnerability-disclosure
   name: Infisical Vulnerability Disclosure
   slug: infisical-vulnerability-disclosure
-  summary_line: security.txt · contact published
+  summary_line: Bugcrowd · security.txt · contact published
+skill_count: 1
+skills:
+- name: agent-vault-access-bundles
+  slug: infisical-agent-vault-access-bundles
+  url: https://artifacts.apis.io/infisical/skills/infisical-agent-vault-access-bundles.md
 slug: infisical
 tags:
 - Secrets Management

@@ -15,34 +15,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
-  name: Keycorp Agentic Access
+  name: KeyCorp Agentic Access
   operation_count: 37
   slug: keycorp-agentic-access
   summary_line: 37 operations · 17 acting · 1 human-in-the-loop
@@ -192,7 +204,7 @@ common:
   url: finops/keycorp-finops.yml
 - group: other
   href: https://artifacts.apis.io/keycorp/capabilities/keycorp-capability-edges.yml
-  title: ''
+  title: KeyCorp Business Capability Map
   type: CapabilityMap
   url: capabilities/keycorp-capability-edges.yml
 - group: agent
@@ -316,12 +328,27 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/keybank
+- group: commercial
+  href: https://artifacts.apis.io/keycorp/terms/keycorp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/keycorp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/keycorp/eligibility/keycorp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/keycorp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/keycorp/data-license/keycorp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/keycorp-data-license.yml
 created: '2026-03-21'
 description: KeyCorp (KeyBank) is one of the nation's largest bank-based financial services companies and a super-regional commercial bank headquartered in Cleveland, Ohio, providing deposit, lending, cash management, treasury, and investment services to individuals, small businesses, and middle-market companies. The KeyBank Developer Portal at developer.key.com publishes a self-service catalog of commercial and embedded-banking APIs covering account information reporting, ACH origination, RTP and wire payments, account validation, ACH/wire/RTP inquiry, check services, and payment event webhooks. Each product ships a downloadable OpenAPI 3.1 definition and is secured with OAuth2 bearer tokens, mutual TLS client certificates, and FAPI-style interaction-id headers.
 finops:
 - has_sources: true
   method: generated
-  name: Keycorp Finops
+  name: KeyCorp Finops
   primary_unit: ''
   service_category: Banking
   slug: keycorp-finops
@@ -332,15 +359,15 @@ modified: '2026-07-23'
 name: KeyCorp
 nav: Providers
 network: true
-overview: 'KeyCorp publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Information API, Account Transactions API, Accounts API, and 15 more. Tagged areas include Banking, Commercial Banking, Financial Services, Fortune 500, and Payments.
+overview: 'KeyCorp publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account Information API, Account Transactions API, Accounts API, and 15 more. Tagged areas include Banking, Commercial Banking, Financial Services, Fortune 500, and Payments.
 
 
   The KeyCorp catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  KeyCorp''s developer surface includes getting-started guide, signup flow, authentication, sandbox, documentation, support, and 24 more developer resources.'
+  KeyCorp''s developer surface includes getting-started guide, signup flow, authentication, sandbox, documentation, support, and 27 more developer resources.'
 plans:
-- name: Keycorp Plans Pricing
+- name: KeyCorp Plans Pricing
   plan_count: 1
   slug: keycorp-plans-pricing
 press:
@@ -359,10 +386,10 @@ press:
 - date: ''
   title: Yesterday, we announced KeyCorp's First Quarter 2026 ...
   url: https://www.facebook.com/keybank/posts/yesterday-we-announced-keycorps-first-quarter-2026-earnings-learn-more-at/1351056593721210/
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Keycorp Rate Limits
+  name: KeyCorp Rate Limits
   slug: keycorp-rate-limits
 rules:
 - authorship: generated
@@ -380,8 +407,25 @@ rules:
 score:
   band: developing
   composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 20.4
+      score: 19.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.12
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -389,12 +433,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 62.9
-    developer_ergonomics: 47.0
+    contract_quality: 63.3
+    developer_ergonomics: 45.9
     discoverability: 78.6
-    operational_transparency: 13.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -418,9 +462,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -428,23 +472,27 @@ score:
 screenshot: https://apis.io/screenshots/keycorp/keycorp-2026-06-20T184017.png
 security:
 - kind: authentication
-  name: Keycorp Authentication
+  name: KeyCorp Authentication
   slug: keycorp-authentication
   summary_line: http/mutualTLS · 2 schemes
 - kind: domain-security
-  name: Keycorp Domain Security
+  name: KeyCorp Domain Security
   slug: keycorp-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 4
 skills:
 - name: Originate and track an ACH payment
   slug: keycorp-originate-ach-payment
+  url: https://artifacts.apis.io/keycorp/skills/keycorp-originate-ach-payment.md
 - name: Report on commercial account activity
   slug: keycorp-report-account-activity
+  url: https://artifacts.apis.io/keycorp/skills/keycorp-report-account-activity.md
 - name: Send an RTP or Wire payment
   slug: keycorp-send-rtp-or-wire-payment
+  url: https://artifacts.apis.io/keycorp/skills/keycorp-send-rtp-or-wire-payment.md
 - name: Validate an account before payment
   slug: keycorp-validate-account
+  url: https://artifacts.apis.io/keycorp/skills/keycorp-validate-account.md
 slug: keycorp
 tags:
 - Banking

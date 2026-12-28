@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -101,7 +113,7 @@ common:
   url: finops/mailtrap-finops.yml
 - group: other
   href: https://artifacts.apis.io/mailtrap/capabilities/mailtrap-capability-edges.yml
-  title: ''
+  title: Mailtrap Business Capability Map
   type: CapabilityMap
   url: capabilities/mailtrap-capability-edges.yml
 - group: company
@@ -179,6 +191,14 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/mailtrap/mailtrap-openapi/blob/4e2f059c72ebaeb85202188ca7f361e02d0341ad/.spectral.yaml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailtrap/mailtrap-skills
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://mailtrap.io/.well-known/agent-skills/index.json
 created: '2025-02-06'
 description: Mailtrap provides a RESTful email infrastructure API with high deliverability rates, an email sandbox for safe testing, and actionable analytics. It offers SDKs for smooth integration and supports both transactional sending and bulk email delivery.
 finops:
@@ -195,13 +215,13 @@ modified: '2026-09-16'
 name: Mailtrap
 nav: Providers
 network: true
-overview: 'Mailtrap publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Inboxes API, Messages API, and Send API. Tagged areas include Email, Email Delivery, Email Sandbox, Email Testing, and Transactional Email.
+overview: 'Mailtrap publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Inboxes API, Messages API, and Send API. Tagged areas include Email, Email Delivery, Email Sandbox, Email Testing, and Transactional Email.
 
 
   The Mailtrap catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mailtrap''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, support, engineering blog, and 15 more developer resources.'
+  Mailtrap''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, support, engineering blog, and 17 more developer resources.'
 plans:
 - name: Mailtrap Plans Pricing
   plan_count: 3
@@ -225,8 +245,25 @@ rules:
     warn: 0
   slug: mailtrap-mailtrap-openapi-spectral-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.94
   coverage:
     artifact_dirs: 17
     catalog_earned: 48.0
@@ -236,13 +273,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 25.5
     contract_governance: 15.2
-    contract_quality: 48.0
-    developer_ergonomics: 52.4
+    contract_quality: 54.2
+    developer_ergonomics: 57.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 37.8
+    operational_transparency: 19.0
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     contracts:
@@ -255,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

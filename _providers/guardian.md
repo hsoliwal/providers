@@ -15,37 +15,49 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Guardian Agentic Access
+  name: The Guardian Agentic Access
   operation_count: 5
   slug: guardian-agentic-access
   summary_line: 5 operations
@@ -77,7 +89,7 @@ apis:
 - description: Access all the content the Guardian creates, categorised by tags and section
   name: The Guardian
   slug: the-guardian
-artifact_total: 33
+artifact_total: 39
 collections:
 - collection_type: open
   name: The Guardian Content API
@@ -92,6 +104,83 @@ collections:
   name: The Guardian Content Tags API
   slug: open-guardian-tags-api
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.theguardian.com/join-the-team.html
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.theguardian.com/open-platform/terms-and-conditions
+- group: design
+  href: https://artifacts.apis.io/guardian/rules/guardian-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/guardian-rules.yml
+- group: design
+  href: https://artifacts.apis.io/guardian/rules/guardian-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/guardian-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/guardian/json-ld/guardian-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/guardian-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/guardian/vocabulary/guardian-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/guardian-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/guardian/data-model/guardian-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/guardian-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/guardian/security/guardian-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/guardian-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/guardian/errors/guardian-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/guardian-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/guardian/conformance/guardian-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/guardian-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/guardian/well-known/guardian-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/guardian-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/guardian/well-known/guardian-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/guardian-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/guardian/hosts/guardian-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/guardian-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/guardian/integrations/guardian-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/guardian-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/guardian/vendors/guardian-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/guardian-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.theguardian.com/info/privacy
 - group: commercial
   href: https://artifacts.apis.io/guardian/plans/guardian-plans-pricing.yml
   title: ''
@@ -143,16 +232,20 @@ common:
   title: ''
   type: Support
   url: https://groups.google.com/g/guardian-api-talk
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://open-platform.theguardian.com/legal/terms/
 - group: company
   title: ''
   type: Blog
   url: https://www.theguardian.com/info/series/digital-blog/rss
+coverage:
+  checked: '2026-12-09'
+  detail: Documentation pages exist but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://open-platform.theguardian.com/documentation/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
-description: The Guardian newspaper REST API providing access to 2M+ articles, news content, sections, tags, editions, and real-time breaking news from Guardian journalists worldwide. The API covers all articles published since 1999 and supports advanced search, filtering by section, tag, date range, and edition (UK, US, Australia).
+description: The Guardian newspaper REST API provides programmatic access to the Guardian’s extensive archive of over two million articles, news stories, multimedia, and editorial content dating back to 1999. Developers can search by keywords, filter by sections, tags, dates, and geographic editions (UK, US, Australia), and retrieve full article bodies with rich metadata. The platform supports both free and commercial usage, offering a self‑serve registration for developers and tailored licensing for larger projects, enabling the creation of news‑driven applications, research tools, and content‑curation services.
 examples:
 - key_count: 1
   name: Content Item
@@ -169,7 +262,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Guardian Finops
+  name: The Guardian Finops
   primary_unit: ''
   service_category: News & Media Content
   slug: guardian-finops
@@ -188,6 +281,21 @@ json_schemas:
 - name: ErrorResponse
   property_count: 1
   slug: errorresponse
+- name: EditionsResponse
+  property_count: 1
+  slug: guardian-editions-response
+- name: ItemResponse
+  property_count: 1
+  slug: guardian-item-response
+- name: SearchResponse
+  property_count: 1
+  slug: guardian-search-response
+- name: SectionsResponse
+  property_count: 1
+  slug: guardian-sections-response
+- name: TagsResponse
+  property_count: 1
+  slug: guardian-tags-response
 - name: ItemResponse
   property_count: 1
   slug: itemresponse
@@ -216,21 +324,21 @@ modified: '2026-06-13'
 name: The Guardian
 nav: Providers
 network: true
-overview: 'The Guardian publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Content API, Editions API, Sections API, and 3 more. Tagged areas include News, Media, Content, Articles, and Journalism.
+overview: 'The Guardian publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Content API, Editions API, Sections API, and 3 more. Tagged areas include News, Media, Content, Articles, and Journalism.
 
 
-  The The Guardian catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The The Guardian catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  The Guardian''s developer surface includes authentication, documentation, support, engineering blog, and 9 more developer resources.'
+  The Guardian''s developer surface includes authentication, documentation, support, engineering blog, and 24 more developer resources.'
 plans:
-- name: Guardian Plans Pricing
+- name: The Guardian Plans Pricing
   plan_count: 2
   slug: guardian-plans-pricing
 random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Guardian Rate Limits
+  name: The Guardian Rate Limits
   slug: guardian-rate-limits
 rules:
 - authorship: generated
@@ -244,40 +352,65 @@ rules:
     info: 2
     warn: 3
   slug: guardian-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: The Guardian API Rules
+  rule_count: 60
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 3
+  slug: guardian-rules
 score:
-  band: thin
-  composite: 31.5
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 15.1
+      score: 27.2
+      weight: 0.15
+    base: 38.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.92
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 51.3
+    artifact_dirs: 28
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 9.8
-    contract_quality: 54.5
-    developer_ergonomics: 28.6
-    discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 31.5
+    access_clarity: 12.8
+    contract_governance: 22.0
+    contract_quality: 66.0
+    developer_ergonomics: 37.2
+    discoverability: 67.9
+    operational_transparency: 16.7
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -286,15 +419,15 @@ score:
 screenshot: https://apis.io/screenshots/guardian/guardian-2026-06-20T182423.png
 security:
 - kind: authentication
-  name: Guardian Authentication
+  name: The Guardian Authentication
   slug: guardian-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Guardian Domain Security
+  name: The Guardian Domain Security
   slug: guardian-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Guardian Vulnerability Disclosure
+  name: The Guardian Vulnerability Disclosure
   slug: guardian-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: guardian

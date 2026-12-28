@@ -14,33 +14,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 7.5
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: Checks a contractor's license by number or business name in official licensing-board records.
@@ -61,7 +73,7 @@ apis:
 - description: 'What labs, regulators and recalls have found in US packaged foods: lab results for metals and plastic chemicals, FDA recalls, additive rules, and FDA''s typical levels for each kind of food.'
   name: Spoon Scout
   slug: spoon-scout
-artifact_total: 11
+artifact_total: 10
 common:
 - group: agent
   href: https://artifacts.apis.io/agentlookups-ai/llms/agentlookups-ai-llms.txt
@@ -112,6 +124,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://agentlookups.ai/terms/
+- group: commercial
+  href: https://artifacts.apis.io/agentlookups-ai/terms/agentlookups-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentlookups-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentlookups-ai/privacy/agentlookups-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentlookups-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentlookups-ai/eligibility/agentlookups-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentlookups-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentlookups-ai/ai-preferences/agentlookups-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentlookups-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentlookups-ai/data-license/agentlookups-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentlookups-ai-data-license.yml
 created: '2026-10-29'
 description: agentlookups.ai provides a suite of public‑record lookup tools for consumers and agents, offering APIs for contractor license verification, drug price transparency, environmental record access, and property‑assessment fairness. The platform hosts six services—license, drug price, environmental, property, food, and water—each exposed via a simple, unauthenticated MCP (Machine‑Connect‑Protocol) endpoint that returns JSON. Documentation is available at /docs/, with privacy and terms pages. The service is operated by TopHat Monkey Software LLC and aims to champion open data for everyday decisions.
 image: https://agentlookups.ai/favicon.svg
@@ -127,33 +164,39 @@ network: true
 overview: 'agentlookups-ai is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Public Records, Consumer Tools, Data, and Beta.
 
 
-  agentlookups-ai''s developer surface includes documentation, API reference, getting-started guide, and 8 more developer resources.'
+  agentlookups-ai''s developer surface includes documentation, API reference, getting-started guide, and 13 more developer resources.'
 plans:
-- name: Agentlookups Ai Plans Pricing
+- name: agentlookups-ai Plans Pricing
   plan_count: 0
   slug: agentlookups-ai-plans-pricing
-random_paper: 19
-scopes:
-- name: Agentlookups Ai Scopes
-  scope_count: 0
-  slug: agentlookups-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+random_paper: 35
 score:
   band: emerging
-  composite: 12.8
+  composite: 18.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 15.1
+      score: 9.6
+      weight: 0.15
+    base: 19.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.31
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 27.9
     discoverability: 71.7
     operational_transparency: 0.0
   needs_work:
@@ -162,7 +205,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 19.2
+  previous_composite: 18.3
   provenance:
     conformance: unknown
     mcp: first-party
@@ -171,10 +214,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -182,13 +225,13 @@ score:
 screenshot: https://apis.io/screenshots/agentlookups-ai/agentlookups-ai-2026-11-03T120403.png
 security:
 - kind: authentication
-  name: Agentlookups Ai Authentication
+  name: agentlookups-ai Authentication
   slug: agentlookups-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentlookups Ai Domain Security
+  name: agentlookups-ai Domain Security
   slug: agentlookups-ai-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 slug: agentlookups-ai
 tags:
 - Public Records

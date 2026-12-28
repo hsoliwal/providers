@@ -13,30 +13,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 4.4
+  scored_at: '2026-12-26'
 api_count: 8
 apis:
 - description: REST API for Pasqal Cloud Services — submit and manage quantum Batches and Jobs on Pasqal Fresnel QPUs and on emulator backends (EMU-FREE, EMU-TN, EMU-MPS, EMU-SV), query Devices and Device Specificat
@@ -65,6 +77,37 @@ apis:
   slug: emulators
 artifact_total: 45
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://community.pasqal.com/terms
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.pasqal.com/onboarding/
+- group: other
+  href: https://artifacts.apis.io/pasqal/hosts/pasqal-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/pasqal-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pasqal/integrations/pasqal-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/pasqal-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/pasqal/packages/pasqal-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pasqal-packages.yml
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.pasqal.com/technology/roadmap/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://investors.pasqal.com/corporate-governance/leadership
 - group: company
   title: ''
   type: Website
@@ -84,10 +127,6 @@ common:
   url: https://docs.pasqal.com
 - group: start
   title: ''
-  type: GettingStarted
-  url: https://docs.pasqal.com/cloud/usage/
-- group: start
-  title: ''
   type: Signup
   url: https://portal.pasqal.cloud/
 - group: start
@@ -95,21 +134,13 @@ common:
   type: Console
   url: https://portal.pasqal.cloud/
 - group: start
-  title: ''
+  title: Pulser Studio
   type: Sandbox
   url: https://studio.pasqal.cloud/
 - group: docs
   title: ''
   type: APIReference
   url: https://docs.pasqal.com/cloud/api/
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://docs.pasqal.com/cloud/usage/authentication/
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.pasqal.com/quantum-computing-as-a-service/
 - group: company
   title: ''
   type: Blog
@@ -127,7 +158,7 @@ common:
   type: Contact
   url: https://www.pasqal.com/contact-us/
 - group: operate
-  title: ''
+  title: Pasqal Community
   type: Forums
   url: https://community.pasqal.com/
 - group: build
@@ -135,59 +166,75 @@ common:
   type: GitHubOrganization
   url: https://github.com/pasqal-io
 - group: build
-  title: ''
+  title: pasqal-cloud Python SDK
   type: SDKs
   url: https://github.com/pasqal-io/pasqal-cloud
 - group: build
-  title: ''
+  title: Pulser SDK
   type: SDKs
   url: https://github.com/pasqal-io/Pulser
 - group: build
-  title: ''
+  title: Qadence SDK
   type: SDKs
   url: https://github.com/pasqal-io/qadence
 - group: build
-  title: ''
+  title: QoolQit SDK
   type: SDKs
   url: https://github.com/pasqal-io/qoolqit
 - group: build
-  title: ''
+  title: pulser-azure (Azure Quantum provider)
   type: SDKs
   url: https://github.com/pasqal-io/pulser-azure
 - group: build
-  title: ''
+  title: Pulser-myQLM (Atos QLM integration)
   type: SDKs
   url: https://github.com/pasqal-io/Pulser-myQLM
 - group: build
-  title: ''
+  title: Pulser Studio
   type: Tools
   url: https://studio.pasqal.cloud/
 - group: build
-  title: ''
+  title: pyqtorch (PyTorch quantum simulator)
   type: Tools
   url: https://github.com/pasqal-io/pyqtorch
 - group: build
-  title: ''
+  title: horqrux (JAX quantum simulator)
   type: Tools
   url: https://github.com/pasqal-io/horqrux
 - group: build
-  title: ''
+  title: Quantum Evolution Kernel (QEK)
   type: Library
   url: https://github.com/pasqal-io/quantum-evolution-kernel
 - group: build
-  title: ''
+  title: QUBO Solver
   type: Library
   url: https://github.com/pasqal-io/qubo-solver
 - group: build
-  title: ''
+  title: Maximum Independent Set Solver
   type: Library
   url: https://github.com/pasqal-io/maximum-independent-set
 - group: build
-  title: ''
+  title: Emulators (EMU-MPS / EMU-SV)
   type: Library
   url: https://github.com/pasqal-io/emulators
+- group: build
+  title: NVIDIA CUDA-Q
+  type: Integrations
+  url: https://developer.nvidia.com/cuda-q
+- group: build
+  title: Microsoft Azure Quantum
+  type: Integrations
+  url: https://azure.microsoft.com/en-us/products/quantum
+- group: build
+  title: Google Cloud Marketplace
+  type: Integrations
+  url: https://cloud.google.com/
+- group: build
+  title: OVHcloud Quantum Computing
+  type: Integrations
+  url: https://www.ovhcloud.com/en/public-cloud/quantum-computing/
 - group: learn
-  title: ''
+  title: Quantum Quest
   type: Training
   url: https://community.pasqal.com/quantum-quest
 - group: company
@@ -203,13 +250,26 @@ common:
   type: YouTube
   url: https://www.youtube.com/@Pasqal
 - group: commercial
+  href: https://artifacts.apis.io/pasqal/terms/pasqal-terms-of-service.yml
   title: ''
-  type: TermsOfService
-  url: https://www.pasqal.com/terms-of-use/
+  type: UsageTerms
+  url: terms/pasqal-terms-of-service.yml
 - group: commercial
+  href: https://artifacts.apis.io/pasqal/data-license/pasqal-data-license.yml
   title: ''
-  type: PrivacyPolicy
-  url: https://www.pasqal.com/privacy-policy/
+  type: DataLicense
+  url: data-license/pasqal-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pasqal-io/agent-marketplace
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 200
+    url: https://pasqal.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-24'
 description: Pasqal is a French neutral-atom quantum computing company headquartered in Palaiseau, France and co-founded in 2019 by 2022 Physics Nobel Laureate Alain Aspect. Pasqal builds commercial-grade neutral-atom quantum processors (the Fresnel QPU family) that use arrays of laser-trapped Rydberg atoms to run both analog and digital quantum programs, and packages them as on-premise systems and as Pasqal Cloud Services — a pay-as-you-go quantum computing platform also distributed through Google Cloud, Microsoft Azure Quantum, OVHcloud, and AWS partners. The developer surface is anchored by Pulser, the open-source (Apache-2.0) Python library for pulse-level/analog programming of neutral-atom devices, the pasqal-cloud Python SDK for submitting Pulser sequences and workloads to QPUs and emulators, and the Pasqal Cloud Services REST API (with Auth0-based authentication and v1/v2 endpoints for batches, jobs, devices, workloads, projects, members, billing, and OVH integrations). The broader
   ecosystem includes Qadence (digital-analog programming), Pulser Studio (no-code visual programming), the EMU-MPS and EMU-SV GPU-accelerated emulators, and quantum application libraries — QEK (Quantum Evolution Kernel for graph ML), QUBO-Solver, Maximum-Independent-Set, and QoolQit (Rydberg analog algorithm development). Pasqal serves 35+ commercial engagements across energy, finance, logistics, automotive, and pharma — including BMW, Thales, Capgemini, Sumitomo, Aramco, CMA CGM, and KAIST — and partners with NVIDIA (CUDA-Q), IBM, Google, and Microsoft. In May 2026 Pasqal demonstrated logical qubits outperforming physical qubits on differential equations, and in March 2026 announced 340M+ euros of new financing ahead of going public via business combination with Bleichroeder Acquisition Corp II.
@@ -272,26 +332,37 @@ network: true
 overview: 'Pasqal is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Quantum Computing, Neutral Atom, Quantum, QPU, and Rydberg.
 
 
-  Pasqal''s developer surface includes developer portal, documentation, getting-started guide, signup flow, developer console, sandbox, API reference, and 29 more developer resources.'
-random_paper: 18
+  Pasqal''s developer surface includes getting-started guide, developer portal, documentation, signup flow, developer console, sandbox, API reference, and 38 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 18.8
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    base: 22.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.34
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 13
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
-    access_clarity: 13.2
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 50.0
-    discoverability: 63.4
-    operational_transparency: 2.6
+    developer_ergonomics: 55.1
+    discoverability: 66.1
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -300,15 +371,16 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 18.8
+  previous_composite: 20.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -319,7 +391,7 @@ security:
 - kind: domain-security
   name: Pasqal Domain Security
   slug: pasqal-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: pasqal
 solutions:
 - description: Pay-as-you-go cloud access to Pasqal Fresnel QPUs and emulator backends via REST API and Python SDK.

@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,31 +67,106 @@ apis:
   baseurl_source: declared
   description: The Addresses API from Shovels — 4 operation(s) for addresses.
   name: Shovels Addresses API
+  phrasing_intents:
+  - id: searchAddresses
+    intent: Find addresses with permits
+    question: Which addresses have at least one building permit?
+  - id: getAddressMetricsCurrent
+    intent: Get current metrics for an address
+    question: What are the current metrics for a specific address?
+  - id: getAddressMetricsMonthly
+    intent: Get monthly metrics for an address
+    question: What were the monthly metrics for an address over time?
+  - id: getAddressResidents
+    intent: Get residents of an address
+    question: Who lives at a given address?
+  phrasing_ops: 4
   slug: shovels-addresses-api
 - baseURL: https://api.shovels.ai/v2
   baseurl_source: declared
   description: The Contractors API from Shovels — 5 operation(s) for contractors.
   name: Shovels Contractors API
+  phrasing_intents:
+  - id: searchContractors
+    intent: Find contractors in a location
+    question: Which electricians have worked in a zip code over the past year?
+  - id: getContractorById
+    intent: Get a contractor's profile
+    question: What license and contact details does a contractor have?
+  - id: getContractorPermits
+    intent: List a contractor's permits
+    question: What permits has a contractor worked on?
+  - id: getContractorEmployees
+    intent: List a contractor's employees
+    question: Who are the employees at a contractor's company?
+  - id: getContractorMetrics
+    intent: Get a contractor's performance metrics
+    question: What are a contractor's performance metrics?
+  phrasing_ops: 5
   slug: shovels-contractors-api
 - baseURL: https://api.shovels.ai/v2
   baseurl_source: declared
   description: The Geography API from Shovels — 7 operation(s) for geography.
   name: Shovels Geography API
+  phrasing_intents:
+  - id: searchCities
+    intent: Find a city's geo ID
+    question: How do I get the geo ID for a city so I can look up its permit metrics?
+  - id: getCityById
+    intent: Get a city's location hierarchy
+    question: What is the location hierarchy for a city, like its state and metro area?
+  - id: getCityMetricsCurrent
+    intent: Get a city's current permit activity
+    question: How active are building permits in a city right now?
+  - id: searchCounties
+    intent: Find a county by name
+    question: How do I find a county's FIPS code for a permit lookup?
+  - id: searchJurisdictions
+    intent: Find a building permit jurisdiction
+    question: Which jurisdiction issues permits for a given city?
+  - id: searchStates
+    intent: Find a US state
+    question: How do I find a state's code for a permit lookup?
+  - id: searchZipcodes
+    intent: Find a US zip code
+    question: How do I find a zip code for a permit lookup?
+  phrasing_ops: 7
   slug: shovels-geography-api
 - baseURL: https://api.shovels.ai/v2
   baseurl_source: declared
   description: The Lists API from Shovels — 1 operation(s) for lists.
   name: Shovels Lists API
+  phrasing_intents:
+  - id: getTags
+    intent: List permit and contractor search tags
+    question: What permit tags can I use to filter searches?
+  phrasing_ops: 1
   slug: shovels-lists-api
 - baseURL: https://api.shovels.ai/v2
   baseurl_source: declared
   description: The Meta API from Shovels — 2 operation(s) for meta.
   name: Shovels Meta API
+  phrasing_intents:
+  - id: getMetaReleaseDate
+    intent: Get the current data release date
+    question: When was the latest Shovels data release published?
+  - id: getUsage
+    intent: Check rolling 30-day credit usage
+    question: How many credits have I used in the last 30 days?
+  phrasing_ops: 2
   slug: shovels-meta-api
 - baseURL: https://api.shovels.ai/v2
   baseurl_source: declared
   description: The Permits API from Shovels — 2 operation(s) for permits.
   name: Shovels Permits API
+  phrasing_intents:
+  - id: searchPermits
+    intent: Search building permits by location and date
+    question: How many permits were issued in a zip code last year?
+  - id: getPermitById
+    intent: Get a permit by ID
+    question: How do I look up one permit record by its ID?
+  phrasing_ops: 2
   slug: shovels-permits-api
 artifact_total: 29
 collections:
@@ -107,7 +194,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/shovels/capabilities/shovels-capability-edges.yml
-  title: ''
+  title: Shovels Business Capability Map
   type: CapabilityMap
   url: capabilities/shovels-capability-edges.yml
 - group: commercial
@@ -161,6 +248,11 @@ common:
   title: ''
   type: Blog
   url: https://www.shovels.ai/feeds/all.atom.xml
+- group: other
+  href: https://artifacts.apis.io/shovels/compliance/shovels-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/shovels-compliance.yml
 created: '2026-05-02'
 description: Shovels is the intelligence layer for the built world, providing building permit data and contractor intelligence aggregated from 1,800+ jurisdictions across the United States. The platform offers 130M+ building permits, 2.3M+ contractor profiles, property details, resident information, and geographic market metrics. Shovels helps materials suppliers, construction tech companies, energy and climate firms, home services companies, real estate professionals, and telecommunications providers identify qualified contractors, understand work history, and power sales and marketing with rich permit data.
 examples:
@@ -200,13 +292,13 @@ modified: '2026-05-19'
 name: Shovels
 nav: Providers
 network: true
-overview: 'Shovels publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Contractors API, Geography API, and 3 more. Tagged areas include Construction, Building Permits, Contractors, Real Estate, and Property Data.
+overview: 'Shovels publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Addresses API, Contractors API, Geography API, and 3 more. Tagged areas include Construction, Building Permits, Contractors, Real Estate, and Property Data.
 
 
   The Shovels catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Shovels'' developer surface includes authentication, engineering blog, and 10 more developer resources.'
+  Shovels'' developer surface includes authentication, engineering blog, and 11 more developer resources.'
 plans:
 - name: Shovels Plans Pricing
   plan_count: 4
@@ -214,7 +306,7 @@ plans:
 - name: Shovels Price Estimates
   plan_count: 0
   slug: shovels-price-estimates
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Shovels Rate Limits
@@ -245,9 +337,20 @@ rules:
   slug: shovels-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.12
+      facet: regulatory
+      mean: 15.1
+      score: 15.9
+      weight: 0.15
+    base: 49.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.48
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
@@ -255,13 +358,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 61.7
     contract_governance: 27.3
-    contract_quality: 63.9
-    developer_ergonomics: 35.7
+    contract_quality: 71.6
+    developer_ergonomics: 34.9
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 48.2
+    operational_transparency: 11.9
+  previous_composite: 49.5
   provenance:
     agentic_access: derived
     contracts:
@@ -274,9 +377,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -291,7 +394,7 @@ security:
 - kind: domain-security
   name: Shovels Domain Security
   slug: shovels-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Shovels Trust Center
   slug: shovels-trust-center

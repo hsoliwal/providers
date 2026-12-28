@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -98,12 +110,23 @@ press:
 - date: ''
   title: HARMAN and Baidu DuerOS Collaborate on AI Solutions for ...
   url: https://news.harman.com/releases/harman-and-baidu-dueros-collaborate-on-ai-solutions-for-china-automotive-market
-random_paper: 3
+random_paper: 19
 score:
   band: minimal
-  composite: 3.8
+  composite: 3.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    base: 5.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.51
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,16 +139,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 3.8
+    operational_transparency: 4.8
+  previous_composite: 3.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -134,7 +158,7 @@ score:
 screenshot: https://apis.io/screenshots/harman-international-industries/harman-international-industries-2026-06-20T182520.png
 security:
 - kind: domain-security
-  name: Harman International Industries Domain Security
+  name: Harman International Domain Security
   slug: harman-international-industries-domain-security
   summary_line: DMARC
 slug: harman-international-industries

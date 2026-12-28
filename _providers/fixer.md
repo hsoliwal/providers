@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,26 +67,54 @@ apis:
   baseurl_source: declared
   description: On-demand currency amount conversion.
   name: Fixer Conversion API
+  phrasing_intents:
+  - id: convertCurrency
+    intent: Convert an amount between currencies
+    question: How do I convert 100 US dollars into euros?
+  phrasing_ops: 1
   slug: fixer-conversion-api
 - baseURL: https://api.apilayer.com/fixer
   baseurl_source: declared
   description: Currency fluctuation analysis between two dates.
   name: Fixer Fluctuation API
+  phrasing_intents:
+  - id: getFluctuation
+    intent: Get currency rate fluctuation between dates
+    question: How much has the euro changed against the dollar between two dates?
+  phrasing_ops: 1
   slug: fixer-fluctuation-api
 - baseURL: https://api.apilayer.com/fixer
   baseurl_source: declared
   description: Real-time and historical foreign exchange rate operations.
   name: Fixer Rates API
+  phrasing_intents:
+  - id: getLatest
+    intent: Get the latest exchange rates
+    question: What is the exchange rate from USD to EUR right now?
+  - id: getHistorical
+    intent: Get exchange rates for a past date
+    question: What were the exchange rates on a specific day in the past?
+  phrasing_ops: 2
   slug: fixer-rates-api
 - baseURL: https://api.apilayer.com/fixer
   baseurl_source: declared
   description: Discovery of supported currency symbols.
   name: Fixer Symbols API
+  phrasing_intents:
+  - id: getSymbols
+    intent: List supported currency symbols
+    question: Which currencies does Fixer support for exchange rates?
+  phrasing_ops: 1
   slug: fixer-symbols-api
 - baseURL: https://api.apilayer.com/fixer
   baseurl_source: declared
   description: Daily historical rates between two dates.
   name: Fixer Time Series API
+  phrasing_intents:
+  - id: getTimeSeries
+    intent: Get daily exchange rates between two dates
+    question: Can I get daily exchange rates between two dates?
+  phrasing_ops: 1
   slug: fixer-time-series-api
 artifact_total: 69
 collections:
@@ -114,11 +154,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/fixer/capabilities/fixer-capability-edges.yml
-  title: ''
+  title: Fixer Business Capability Map
   type: CapabilityMap
   url: capabilities/fixer-capability-edges.yml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/apilayer/fixer/blob/master/LICENSE
 - group: build
@@ -217,6 +257,11 @@ common:
   title: ''
   type: FinOps
   url: finops/fixer-finops.yml
+- group: other
+  href: https://artifacts.apis.io/fixer/privacy/fixer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fixer-privacy-policy.yml
 created: '2026-05-28'
 description: Fixer is a lightweight JSON API for real-time and historical foreign exchange rates and currency conversion. Built on top of European Central Bank reference rates and 15+ additional data sources, Fixer supports 170+ world currencies and is delivered through the APILayer marketplace under a freemium subscription model.
 examples:
@@ -324,13 +369,13 @@ modified: '2026-05-29'
 name: Fixer
 nav: Providers
 network: true
-overview: 'Fixer publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversion API, Fluctuation API, Rates API, and 2 more. Tagged areas include Foreign Exchange, ECB, Conversion, Historical Rates, and Time Series.
+overview: 'Fixer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Conversion API, Fluctuation API, Rates API, and 2 more. Tagged areas include Foreign Exchange, ECB, Conversion, Historical Rates, and Time Series.
 
 
   The Fixer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Fixer''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 17 more developer resources.'
+  Fixer''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 18 more developer resources.'
 plans:
 - name: Fixer Plans Pricing
   plan_count: 5
@@ -338,7 +383,7 @@ plans:
 - name: Fixer Price Estimates
   plan_count: 0
   slug: fixer-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Fixer Rate Limits
@@ -368,10 +413,21 @@ rules:
     warn: 8
   slug: fixer-rules
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 54.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.7
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
@@ -379,13 +435,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 67.1
-    developer_ergonomics: 47.6
+    contract_quality: 75.1
+    developer_ergonomics: 47.7
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 54.2
+    operational_transparency: 4.8
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     contracts:
@@ -398,9 +454,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

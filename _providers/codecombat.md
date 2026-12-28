@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.5
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://codecombat.com/api
@@ -92,7 +104,7 @@ common:
   url: https://www.codecombat.com/
 - group: other
   href: https://artifacts.apis.io/codecombat/capabilities/codecombat-capability-edges.yml
-  title: ''
+  title: CodeCombat Business Capability Map
   type: CapabilityMap
   url: capabilities/codecombat-capability-edges.yml
 - group: auth
@@ -199,6 +211,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/codecombat/terms/codecombat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/codecombat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/codecombat/privacy/codecombat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/codecombat-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/codecombat/data-license/codecombat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/codecombat-data-license.yml
 created: '2026-07-17'
 description: CodeCombat is a game-based computer science platform where students learn to code by playing a real programming game, writing Python or JavaScript to control heroes through levels. Its Partner API (a Fern-generated REST API at https://codecombat.com/api, secured with HTTP Basic authentication) lets learning platforms and school districts provision and manage users, create and administer classrooms, enroll students in courses, grant and shorten licenses and Home subscriptions, link OAuth2 SSO identities, manage clans, and pull playtime, license, and per-member progress statistics. CodeCombat is backed by a16z and Y Combinator and publishes official Node, Python, Java, and Go SDKs plus a Postman collection generated from its public OpenAPI description.
 image: https://avatars.githubusercontent.com/u/5795842?v=4
@@ -207,14 +234,14 @@ modified: '2026-07-18'
 name: CodeCombat
 nav: Providers
 network: true
-overview: 'CodeCombat publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Clans API, Classrooms API, and 2 more. Tagged areas include Company, Education, EdTech, Coding, and Learning.
+overview: 'CodeCombat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Auth API, Clans API, Classrooms API, and 2 more. Tagged areas include Company, Education, EdTech, Coding, and Learning.
 
 
   The CodeCombat catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CodeCombat''s developer surface includes authentication, documentation, API reference, pricing, support, engineering blog, and 19 more developer resources.'
-random_paper: 9
+  CodeCombat''s developer surface includes authentication, documentation, API reference, pricing, support, engineering blog, and 22 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -229,24 +256,41 @@ rules:
     warn: 2
   slug: codecombat-rules
 score:
-  band: thin
-  composite: 35.4
+  band: developing
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 18.4
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 41.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.82
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 51.2
-    developer_ergonomics: 25.6
+    contract_quality: 55.7
+    developer_ergonomics: 50.6
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 34.1
+    operational_transparency: 16.7
+  previous_composite: 42.8
   provenance:
     conformance: derived
     contracts:
@@ -261,9 +305,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -271,21 +315,24 @@ score:
 screenshot: https://apis.io/screenshots/codecombat/codecombat-2026-07-25T205918.png
 security:
 - kind: authentication
-  name: Codecombat Authentication
+  name: CodeCombat Authentication
   slug: codecombat-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Codecombat Domain Security
+  name: CodeCombat Domain Security
   slug: codecombat-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: Provision a user and grant a classroom license
   slug: codecombat-provision-and-license-user
+  url: https://artifacts.apis.io/codecombat/skills/codecombat-provision-and-license-user.md
 - name: Pull classroom progress and playtime stats
   slug: codecombat-pull-progress-stats
+  url: https://artifacts.apis.io/codecombat/skills/codecombat-pull-progress-stats.md
 - name: Create a classroom and enroll a student in a course
   slug: codecombat-setup-classroom-and-enroll
+  url: https://artifacts.apis.io/codecombat/skills/codecombat-setup-classroom-and-enroll.md
 slug: codecombat
 tags:
 - Company

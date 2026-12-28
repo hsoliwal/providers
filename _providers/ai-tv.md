@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The AI.TV API provides developers with secure access to platform resources such as videos, channels, and categories.
@@ -137,6 +149,31 @@ common:
   title: ''
   type: Website
   url: https://ai.tv/
+- group: commercial
+  href: https://artifacts.apis.io/ai-tv/terms/ai-tv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ai-tv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ai-tv/privacy/ai-tv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ai-tv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ai-tv/eligibility/ai-tv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ai-tv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ai-tv/ai-preferences/ai-tv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ai-tv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ai-tv/data-license/ai-tv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ai-tv-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: API documentation is rendered via JavaScript and provides no machine‑readable OpenAPI or other contract.
@@ -165,17 +202,17 @@ modified: '2026-11-01'
 name: AI.TV
 nav: Providers
 network: true
-overview: 'AI.TV is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Video, Streaming, Entertainment, and AI-Generated.
+overview: 'AI.TV is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Video, Streaming, Entertainment, and AI-generated.
 
 
   The AI.TV catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI.TV''s developer surface includes authentication and 17 more developer resources.'
+  AI.TV''s developer surface includes authentication and 22 more developer resources.'
 random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Ai Tv Rate Limits
+  name: AI.TV Rate Limits
   slug: ai-tv-rate-limits
 rules:
 - authorship: generated
@@ -192,23 +229,40 @@ rules:
   slug: ai-tv-rules
 score:
   band: emerging
-  composite: 20.3
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    base: 25.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.34
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 19.9
-    developer_ergonomics: 16.7
-    discoverability: 66.1
+    contract_quality: 21.9
+    developer_ergonomics: 20.9
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 23.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.3
   provenance:
     conformance: derived
     contracts:
@@ -222,21 +276,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/ai-tv/ai-tv-2026-12-08T092024.png
 security:
 - kind: authentication
-  name: Ai Tv Authentication
+  name: AI.TV Authentication
   slug: ai-tv-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ai Tv Domain Security
+  name: AI.TV Domain Security
   slug: ai-tv-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: ai-tv
@@ -245,6 +300,6 @@ tags:
 - Video
 - Streaming
 - Entertainment
-- AI-Generated
+- AI-generated
 website: https://ai.tv/
 ---

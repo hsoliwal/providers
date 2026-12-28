@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -55,21 +67,47 @@ apis:
   baseurl_source: declared
   description: Insert new visits into an existing optimized solution.
   name: Routific Fix API
+  phrasing_intents:
+  - id: fixVrp
+    intent: Insert new visits into an existing VRP solution
+    question: How do I add new stops to an existing vehicle routing solution without re-solving everything?
+  - id: fixPdp
+    intent: Insert new pickup-and-delivery visits into a PDP solution
+    question: How do I add new pickup-and-delivery pairs to an existing PDP solution?
+  phrasing_ops: 2
   slug: routific-fix-api
 - baseURL: https://api.routific.com
   baseurl_source: declared
   description: Asynchronous long-running optimization jobs.
   name: Routific Jobs API
+  phrasing_intents:
+  - id: getJob
+    intent: Check a routing job's status
+    question: Has my long-running VRP or PDP job finished?
+  phrasing_ops: 1
   slug: routific-jobs-api
 - baseURL: https://api.routific.com
   baseurl_source: declared
   description: Pickup and Delivery Problem — paired pickup/dropoff routing.
   name: Routific PDP API
+  phrasing_intents:
+  - id: solvePdpLong
+    intent: Solve a pickup-and-delivery routing problem
+    question: How do I route pickups and deliveries with time windows?
+  phrasing_ops: 1
   slug: routific-pdp-api
 - baseURL: https://api.routific.com
   baseurl_source: declared
   description: Vehicle Routing Problem — assign and order visits across a fleet.
   name: Routific VRP API
+  phrasing_intents:
+  - id: solveVrp
+    intent: Solve a vehicle routing problem synchronously
+    question: How do I get the best delivery routes for my fleet in one call?
+  - id: solveVrpLong
+    intent: Submit a large VRP for async processing
+    question: How do I solve a VRP with more than 60 visits?
+  phrasing_ops: 2
   slug: routific-vrp-api
 artifact_total: 31
 collections:
@@ -107,7 +145,7 @@ common:
   url: https://www.routific.com/
 - group: other
   href: https://artifacts.apis.io/routific/capabilities/routific-capability-edges.yml
-  title: ''
+  title: Routific Business Capability Map
   type: CapabilityMap
   url: capabilities/routific-capability-edges.yml
 - group: build
@@ -138,55 +176,55 @@ common:
   type: Twitter
   url: https://twitter.com/routific
 - group: build
-  title: ''
+  title: Routific On GitHub
   type: GitHub
   url: https://github.com/routific
 - group: start
-  title: ''
+  title: Routific Home
   type: Portal
   url: https://routific.com
 - group: other
-  title: ''
+  title: Developer Portal
   type: Developer
   url: https://dev.routific.com
 - group: start
-  title: ''
+  title: Developer Signup
   type: Signup
   url: https://dev.routific.com/signup
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://docs.routific.com
 - group: docs
-  title: ''
+  title: Quickstart
   type: Documentation
   url: https://docs.routific.com/reference/getting-started
 - group: design
-  title: ''
+  title: Error Codes
   type: ErrorCodes
   url: https://docs.routific.com/reference/error-codes
 - group: operate
-  title: ''
+  title: Routific Status
   type: StatusPage
   url: https://status.routific.com
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://help.routific.com
 - group: company
-  title: ''
+  title: Routific Blog
   type: Blog
   url: https://routific.com/blog
 - group: commercial
-  title: ''
+  title: Routific Pricing
   type: Pricing
   url: https://routific.com/pricing
 - group: docs
-  title: ''
+  title: Routific Academy
   type: Documentation
   url: https://academy.routific.com
 - group: operate
-  title: ''
+  title: Support Email
   type: Support
   url: mailto:support@routific.com
 - group: commercial
@@ -257,7 +295,7 @@ modified: '2026-05-25'
 name: Routific
 nav: Providers
 network: true
-overview: 'Routific publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fix API, Jobs API, PDP API, and 1 more. Tagged areas include Route Optimization, VRP, Pickup and Delivery, Logistics, and Last Mile Delivery.
+overview: 'Routific publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Fix API, Jobs API, PDP API, and 1 more. Tagged areas include Route Optimization, VRP, Pickup and Delivery, Logistics, and Last Mile Delivery.
 
 
   The Routific catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -271,7 +309,7 @@ plans:
 - name: Routific Price Estimates
   plan_count: 0
   slug: routific-price-estimates
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 1
   name: Routific Rate Limits
@@ -295,29 +333,46 @@ rules:
   name: Routific API Rules
   rule_count: 4
   severity_counts:
-    error: 1
+    error: 3
     hint: 0
     info: 0
     warn: 3
   slug: routific-rules
 score:
   band: developing
-  composite: 51.0
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 15.1
+      score: 14.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.73
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 80.0
     catalog_earned_first_party: 12.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 67.7
-    developer_ergonomics: 39.3
+    contract_quality: 75.7
+    developer_ergonomics: 38.4
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -325,7 +380,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.0
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     contracts:
@@ -338,9 +393,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

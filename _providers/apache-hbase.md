@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Apache Hbase Agentic Access
+  name: Apache HBase Agentic Access
   operation_count: 13
   slug: apache-hbase-agentic-access
   summary_line: 13 operations · 6 acting
@@ -70,7 +82,7 @@ apis:
   description: Table management operations
   name: Apache HBase Tables API
   slug: apache-hbase-tables-api
-artifact_total: 61
+artifact_total: 64
 collections:
 - collection_type: open
   name: Apache HBase REST Regions API
@@ -120,7 +132,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/hbase/blob/master/LICENSE
 - group: agent
@@ -211,7 +223,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Hbase Finops
+  name: Apache HBase Finops
   primary_unit: request
   service_category: API
   slug: apache-hbase-finops
@@ -229,6 +241,15 @@ integrations:
 - description: Flink HBase connector for reading and writing HBase tables in streaming pipelines.
   name: Apache Flink
 json_schemas:
+- name: CellSet
+  property_count: 1
+  slug: apache-hbase-cell-set
+- name: Scanner
+  property_count: 6
+  slug: apache-hbase-scanner
+- name: TableRegions
+  property_count: 2
+  slug: apache-hbase-table-regions
 - name: Cell
   property_count: 3
   slug: hbase-rest-cell
@@ -288,7 +309,7 @@ modified: '2026-05-19'
 name: Apache HBase
 nav: Providers
 network: true
-overview: 'Apache HBase publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Regions API, Rows API, Scans API, and 2 more. Tagged areas include Apache, Big Data, Bigtable, Database, and Hadoop.
+overview: 'Apache HBase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Regions API, Rows API, Scans API, and 2 more. Tagged areas include Apache, Big Data, Bigtable, Database, and Hadoop.
 
 
   The Apache HBase catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -296,13 +317,13 @@ overview: 'Apache HBase publishes 5 API contracts indexed on the [APIs.io](https
 
   Apache HBase''s developer surface includes documentation, getting-started guide, and 15 more developer resources.'
 plans:
-- name: Apache Hbase Plans Pricing
+- name: Apache HBase Plans Pricing
   plan_count: 3
   slug: apache-hbase-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Apache Hbase Rate Limits
+  name: Apache HBase Rate Limits
   slug: apache-hbase-rate-limits
 rules:
 - authorship: generated
@@ -329,27 +350,49 @@ rules:
     warn: 9
   slug: apache-hbase-spectral-rules
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 15.1
+      score: 21.3
+      weight: 0.15
+    - against: base
+      contribution: 4.0
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 35.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.45
   coverage:
     artifact_dirs: 17
-    catalog_earned: 60.4
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.6
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 48.9
-    developer_ergonomics: 28.6
+    contract_quality: 58.1
+    developer_ergonomics: 27.9
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 39.2
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     contracts:
@@ -362,9 +405,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -372,11 +415,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-hbase/apache-hbase-2026-06-20T172109.png
 security:
 - kind: domain-security
-  name: Apache Hbase Domain Security
+  name: Apache HBase Domain Security
   slug: apache-hbase-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Hbase Vulnerability Disclosure
+  name: Apache HBase Vulnerability Disclosure
   slug: apache-hbase-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-hbase

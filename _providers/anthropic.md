@@ -21,41 +21,54 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-11-06'
+  score: 52.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 139
-  human_in_the_loop: 9
+- acting_count: 138
+  human_in_the_loop: 1
   name: Anthropic Agentic Access
   operation_count: 258
   slug: anthropic-agentic-access
-  summary_line: 258 operations · 139 acting · 9 human-in-the-loop
+  summary_line: 258 operations · 138 acting · 1 human-in-the-loop
 api_count: 5
 apis:
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 4
   description: Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation. The Messages API supports text, images, tool use, extended th
   name: Anthropic Messages API
   phrasing_intents:
@@ -85,8 +98,9 @@ apis:
     question: How do I get the responses back from a completed message batch?
   phrasing_ops: 16
   slug: anthropic-messages-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 2
   description: List and inspect Claude models including Opus 4.7, Sonnet 4.6, and Haiku 4.5. The response includes max_input_tokens, max_tokens, and a capabilities object for every model so clients can discover mode
   name: Anthropic Models API
   phrasing_intents:
@@ -104,8 +118,9 @@ apis:
     question: Which models does the ?beta=true model listing return?
   phrasing_ops: 4
   slug: anthropic-models-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 2
   description: 'The Files API lets you upload and manage files for reuse across Messages, Batches, code execution, and Managed Agents without re-uploading content. 500 MB request limit; supports PDFs, images, Office '
   name: Anthropic Files API
   phrasing_intents:
@@ -135,8 +150,9 @@ apis:
     question: Can I delete an uploaded file through the beta files endpoint?
   phrasing_ops: 10
   slug: anthropic-files-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 3
   description: Create and manage custom Agent Skills. Skills are filesystem-based directories of instructions, scripts, and resources that Claude loads on demand via progressive disclosure. Workspace-wide sharing. T
   name: Anthropic Skills API
   phrasing_intents:
@@ -166,8 +182,8 @@ apis:
     question: How do I delete an old version of a skill without the beta query flag?
   phrasing_ops: 17
   slug: anthropic-skills-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: Reusable, versioned agent configurations
   name: Anthropic Agents API
   phrasing_intents:
@@ -213,8 +229,8 @@ apis:
     question: How do I deactivate an API key without deleting it?
   phrasing_ops: 3
   slug: anthropic-api-keys-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: Service-level cost reporting
   name: Anthropic Cost API
   phrasing_intents:
@@ -223,8 +239,8 @@ apis:
     question: How much has my organization spent on Claude this month?
   phrasing_ops: 1
   slug: anthropic-cost-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: Container configuration for agent sessions
   name: Anthropic Environments API
   phrasing_intents:
@@ -254,8 +270,8 @@ apis:
     question: Can I attach or change metadata on a work item in an environment queue?
   phrasing_ops: 19
   slug: anthropic-environments-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: User messages and tool results sent to a session
   name: Anthropic Events API
   phrasing_intents:
@@ -269,6 +285,7 @@ apis:
   slug: anthropic-events-api
 - baseURL: https://api.anthropic.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Retrieve organization information and settings
   name: Anthropic Organization API
   phrasing_intents:
@@ -315,8 +332,8 @@ apis:
     question: How do I take someone out of my organization?
   phrasing_ops: 4
   slug: anthropic-organization-members-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: APIs for generating well-written prompts for specified tasks
   name: Anthropic Prompt Generation API
   phrasing_intents:
@@ -325,8 +342,8 @@ apis:
     question: Can Claude write a good prompt for me if I just describe the task?
   phrasing_ops: 1
   slug: anthropic-prompt-generation-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: APIs for enhancing existing prompts with feedback
   name: Anthropic Prompt Improvement API
   phrasing_intents:
@@ -335,8 +352,8 @@ apis:
     question: How can I get an existing prompt rewritten to work better?
   phrasing_ops: 1
   slug: anthropic-prompt-improvement-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: APIs for converting prompts into reusable templates with variables
   name: Anthropic Prompt Templatization API
   phrasing_intents:
@@ -345,8 +362,8 @@ apis:
     question: How can I pull the specific values out of a prompt into template variables?
   phrasing_ops: 1
   slug: anthropic-prompt-templatization-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: Stateful agent execution instances
   name: Anthropic Sessions API
   phrasing_intents:
@@ -376,8 +393,8 @@ apis:
     question: Which resources are currently mounted on my agent session?
   phrasing_ops: 25
   slug: anthropic-sessions-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: Token usage and consumption reporting
   name: Anthropic Usage API
   phrasing_intents:
@@ -430,13 +447,8 @@ apis:
     question: What happens to a workspace when I archive it?
   phrasing_ops: 5
   slug: anthropic-workspaces-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
-  description: The Anthropic API API from Anthropic — 0 operation(s) for anthropic api.
-  name: Anthropic API
-  slug: anthropic-anthropic-api-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Complete API from Anthropic — 1 operation(s) for complete.
   name: Anthropic Complete API
   phrasing_intents:
@@ -445,8 +457,8 @@ apis:
     question: Is there still a legacy endpoint that completes a raw Human/Assistant prompt?
   phrasing_ops: 1
   slug: anthropic-complete-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Deployment Runs API from Anthropic — 1 operation(s) for deployment runs.
   name: Anthropic Deployment Runs API
   phrasing_intents:
@@ -458,8 +470,8 @@ apis:
     question: Which runs has a deployment made recently?
   phrasing_ops: 2
   slug: anthropic-deployment-runs-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Deployments API from Anthropic — 5 operation(s) for deployments.
   name: Anthropic Deployments API
   phrasing_intents:
@@ -489,8 +501,8 @@ apis:
     question: Which deployments are set up for a given agent?
   phrasing_ops: 8
   slug: anthropic-deployments-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Dreams API from Anthropic — 3 operation(s) for dreams.
   name: Anthropic Dreams API
   phrasing_intents:
@@ -511,8 +523,8 @@ apis:
     question: Which dreams have I run recently?
   phrasing_ops: 5
   slug: anthropic-dreams-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Memory Stores API from Anthropic — 7 operation(s) for memory stores.
   name: Anthropic Memory Stores API
   phrasing_intents:
@@ -542,8 +554,9 @@ apis:
     question: What did a memory look like at a specific earlier version?
   phrasing_ops: 14
   slug: anthropic-memory-stores-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Organizations API from Anthropic — 43 operation(s) for organizations.
   name: Anthropic Organizations API
   phrasing_intents:
@@ -573,8 +586,8 @@ apis:
     question: Why would deleting an external key config be rejected?
   phrasing_ops: 68
   slug: anthropic-organizations-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Tunnels API from Anthropic — 7 operation(s) for tunnels.
   name: Anthropic Tunnels API
   phrasing_intents:
@@ -604,8 +617,9 @@ apis:
     question: What hostname was allocated to one of my tunnels?
   phrasing_ops: 10
   slug: anthropic-tunnels-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The User Profiles API from Anthropic — 2 operation(s) for user profiles.
   name: Anthropic User Profiles API
   phrasing_intents:
@@ -626,8 +640,8 @@ apis:
     question: Which user profiles have I created?
   phrasing_ops: 5
   slug: anthropic-user-profiles-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Vaults API from Anthropic — 6 operation(s) for vaults.
   name: Anthropic Vaults API
   phrasing_intents:
@@ -691,7 +705,7 @@ arazzos:
 - description: Upload a file, read back its metadata, and download its content when it is downloadable.
   name: Anthropic Upload, Verify, and Download a File
   slug: anthropic-upload-verify-download-file-workflow
-artifact_total: 247
+artifact_total: 246
 asyncapis:
 - description: 'AsyncAPI specification modeling the Server-Sent Events (SSE) stream produced by Anthropic''s Messages API when `"stream": true` is set on a POST to `/v1/messages`. Transport: HTTP/1.1 with `Content-Typ'
   name: Anthropic Messages Streaming API
@@ -818,6 +832,55 @@ collections:
   name: Anthropic Admin Agents Workspaces API
   slug: open-anthropic-workspaces-api
 common:
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://trust.anthropic.com/subprocessors
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers
+- group: learn
+  title: ''
+  type: TrainingDataSummary
+  url: https://www.anthropic.com/transparency/model-report
+- group: other
+  title: ''
+  type: TransparencyReport
+  url: https://www.anthropic.com/transparency/system-trust-reporting
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://www.anthropic.com/legal/privacy
+- group: other
+  title: ''
+  type: ExitAssistance
+  url: https://privacy.claude.com/en/articles/13346720-export-your-organization-s-data
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://privacy.claude.com/en/articles/7996901-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it
+- group: operate
+  title: ''
+  type: IncidentNotification
+  url: https://www.anthropic.com/legal/data-processing-addendum
+- group: other
+  title: ''
+  type: AgeAssurance
+  url: https://support.claude.com/en/articles/15171100-age-assurance-on-claude
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://www.anthropic.com/legal/privacy
+- group: operate
+  title: ''
+  type: SupportLifetime
+  url: https://platform.claude.com/docs/en/about-claude/model-deprecations
+- group: build
+  href: https://artifacts.apis.io/anthropic/mcp/anthropic-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/anthropic-tool-crosswalk.yml
 - group: design
   href: https://artifacts.apis.io/anthropic/rules/anthropic-spectral-rules.yml
   title: ''
@@ -831,7 +894,7 @@ common:
 - group: commercial
   title: ''
   type: Pricing
-  url: https://claude.com/pricing
+  url: https://platform.claude.com/docs/en/about-claude/pricing
 - group: design
   href: https://artifacts.apis.io/anthropic/conventions/anthropic-conventions.yml
   title: ''
@@ -886,7 +949,7 @@ common:
   url: https://www.anthropic.com/
 - group: other
   href: https://artifacts.apis.io/anthropic/capabilities/anthropic-capability-edges.yml
-  title: ''
+  title: Anthropic Business Capability Map
   type: CapabilityMap
   url: capabilities/anthropic-capability-edges.yml
 - group: agent
@@ -1000,57 +1063,57 @@ common:
   url: https://www.postman.com/kinlaneapi/anthropic/overview
 - group: design
   href: https://artifacts.apis.io/anthropic/arazzo/anthropic-batch-cancel-and-confirm-workflow.yml
-  title: ''
+  title: Anthropic Cancel a Message Batch and Confirm
   type: Arazzo
   url: arazzo/anthropic-batch-cancel-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/anthropic/arazzo/anthropic-batch-create-poll-results-workflow.yml
-  title: ''
+  title: Anthropic Create Batch, Poll, and Retrieve Results
   type: Arazzo
   url: arazzo/anthropic-batch-create-poll-results-workflow.yml
 - group: design
   href: https://artifacts.apis.io/anthropic/arazzo/anthropic-count-tokens-then-message-workflow.yml
-  title: ''
+  title: Anthropic Count Tokens Then Create Message
   type: Arazzo
   url: arazzo/anthropic-count-tokens-then-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/anthropic/arazzo/anthropic-create-workspace-and-add-member-workflow.yml
-  title: ''
+  title: Anthropic Create Workspace and Add a Member
   type: Arazzo
   url: arazzo/anthropic-create-workspace-and-add-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/anthropic/arazzo/anthropic-discover-model-and-message-workflow.yml
-  title: ''
+  title: Anthropic Discover a Model and Send a Message
   type: Arazzo
   url: arazzo/anthropic-discover-model-and-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/anthropic/arazzo/anthropic-invite-org-member-and-confirm-workflow.yml
-  title: ''
+  title: Anthropic Invite an Org Member and Confirm
   type: Arazzo
   url: arazzo/anthropic-invite-org-member-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/anthropic/arazzo/anthropic-list-batches-and-fetch-latest-results-workflow.yml
-  title: ''
+  title: Anthropic List Batches and Fetch Latest Results
   type: Arazzo
   url: arazzo/anthropic-list-batches-and-fetch-latest-results-workflow.yml
 - group: design
   href: https://artifacts.apis.io/anthropic/arazzo/anthropic-onboard-member-to-workspace-workflow.yml
-  title: ''
+  title: Anthropic Onboard an Org Member into a Workspace
   type: Arazzo
   url: arazzo/anthropic-onboard-member-to-workspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/anthropic/arazzo/anthropic-provision-and-promote-workspace-member-workflow.yml
-  title: ''
+  title: Anthropic Provision and Promote a Workspace Member
   type: Arazzo
   url: arazzo/anthropic-provision-and-promote-workspace-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/anthropic/arazzo/anthropic-upload-list-and-cleanup-file-workflow.yml
-  title: ''
+  title: Anthropic Upload, List, and Clean Up a File
   type: Arazzo
   url: arazzo/anthropic-upload-list-and-cleanup-file-workflow.yml
 - group: design
   href: https://artifacts.apis.io/anthropic/arazzo/anthropic-upload-verify-download-file-workflow.yml
-  title: ''
+  title: Anthropic Upload, Verify, and Download a File
   type: Arazzo
   url: arazzo/anthropic-upload-verify-download-file-workflow.yml
 - group: company
@@ -1058,75 +1121,75 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/anthropicresearch
 - group: docs
-  title: ''
+  title: Quickstarts
   type: Documentation
   url: https://github.com/anthropics/anthropic-quickstarts
 - group: start
-  title: ''
+  title: Claude API Docs
   type: Portal
   url: https://platform.claude.com/docs/en/home
 - group: docs
-  title: ''
+  title: Messages - Anthropic
   type: Documentation
   url: https://docs.anthropic.com/en/api/messages
 - group: operate
-  title: ''
+  title: Anthropic Status
   type: StatusPage
   url: https://status.anthropic.com/
 - group: operate
-  title: ''
+  title: Claude Platform Release Notes
   type: ChangeLog
   url: https://platform.claude.com/docs/en/release-notes/overview
 - group: docs
-  title: ''
+  title: Claude Console
   type: Documentation
   url: https://platform.claude.com/login
 - group: operate
-  title: ''
+  title: Rate limits - Anthropic
   type: RateLimits
   url: https://docs.anthropic.com/en/api/rate-limits
 - group: other
-  title: ''
+  title: Service tiers - Anthropic
   type: Tiers
   url: https://docs.anthropic.com/en/api/service-tiers
 - group: design
-  title: ''
+  title: Errors - Anthropic
   type: ErrorCodes
   url: https://docs.anthropic.com/en/api/errors
 - group: docs
-  title: ''
+  title: Client SDKs - Anthropic
   type: Documentation
   url: https://docs.anthropic.com/en/api/client-sdks
 - group: design
-  title: ''
+  title: Versions - Anthropic
   type: Versioning
   url: https://docs.anthropic.com/en/api/versioning
 - group: other
-  title: ''
+  title: Supported regions - Anthropic
   type: Regions
   url: https://docs.anthropic.com/en/api/supported-regions
 - group: operate
-  title: ''
+  title: Getting help - Anthropic
   type: Support
   url: https://support.claude.com/en/collections/4078531-api
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://www.anthropic.com/pricing
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.anthropic.com/pricing#api
 - group: start
-  title: ''
+  title: Build with Claude
   type: Portal
   url: https://www.anthropic.com/api
 - group: start
-  title: ''
+  title: Get started with Claude
   type: GettingStarted
   url: https://docs.anthropic.com/en/docs/get-started
 - group: other
-  title: ''
+  title: Glossary
   type: Glossary
   url: https://docs.anthropic.com/en/docs/about-claude/glossary
 - group: docs
@@ -1158,7 +1221,7 @@ common:
   type: Signup
   url: https://console.anthropic.com/
 - group: start
-  title: ''
+  title: Claude Console
   type: Signup
   url: https://platform.claude.com/
 - group: start
@@ -1194,75 +1257,75 @@ common:
   type: GitHubOrganization
   url: https://github.com/anthropics
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/anthropics/anthropic-sdk-python
 - group: build
-  title: ''
+  title: TypeScript SDK
   type: SDKs
   url: https://github.com/anthropics/anthropic-sdk-typescript
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/anthropics/anthropic-sdk-java
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/anthropics/anthropic-sdk-go
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/anthropics/anthropic-sdk-ruby
 - group: build
-  title: ''
+  title: C# SDK
   type: SDKs
   url: https://github.com/anthropics/anthropic-sdk-csharp
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/anthropics/anthropic-sdk-php
 - group: build
-  title: ''
+  title: Claude Agent SDK (Python)
   type: SDKs
   url: https://github.com/anthropics/claude-agent-sdk-python
 - group: build
-  title: ''
+  title: Claude Code
   type: Tools
   url: https://github.com/anthropics/claude-code
 - group: build
-  title: ''
+  title: Claude Code GitHub Action
   type: Tools
   url: https://github.com/anthropics/claude-code-action
 - group: build
-  title: ''
+  title: Public Skills repository
   type: Tools
   url: https://github.com/anthropics/skills
 - group: build
-  title: ''
+  title: Claude Cookbooks
   type: CodeExamples
   url: https://github.com/anthropics/claude-cookbooks
 - group: learn
-  title: ''
+  title: Anthropic Courses
   type: Courses
   url: https://github.com/anthropics/courses
 - group: learn
-  title: ''
+  title: Prompt Engineering Interactive Tutorial
   type: Courses
   url: https://github.com/anthropics/prompt-eng-interactive-tutorial
 - group: build
-  title: ''
+  title: Official Claude Plugins
   type: Plugins
   url: https://github.com/anthropics/claude-plugins-official
 - group: build
-  title: ''
+  title: Financial Services solutions
   type: CodeExamples
   url: https://github.com/anthropics/financial-services
 - group: build
-  title: ''
+  title: Claude for Legal
   type: CodeExamples
   url: https://github.com/anthropics/claude-for-legal
 - group: build
-  title: ''
+  title: Knowledge Work Plugins for Claude Cowork
   type: Plugins
   url: https://github.com/anthropics/knowledge-work-plugins
 - group: learn
@@ -1274,7 +1337,7 @@ common:
   type: Forums
   url: https://discord.com/invite/6PPFFzqPDZ
 - group: docs
-  title: ''
+  title: Postman Workspace
   type: Documentation
   url: https://www.postman.com/postman/anthropic-apis/overview
 - group: docs
@@ -1350,19 +1413,19 @@ common:
   type: Models
   url: https://docs.anthropic.com/en/docs/about-claude/models/all-models
 - group: build
-  title: ''
+  title: Claude Code SDK
   type: SDKs
   url: https://docs.anthropic.com/en/docs/claude-code/sdk
 - group: build
-  title: ''
+  title: ant CLI
   type: SDKs
   url: https://docs.anthropic.com/en/api/sdks/cli
 - group: docs
-  title: ''
+  title: Model Context Protocol
   type: Documentation
   url: https://modelcontextprotocol.io
 - group: build
-  title: ''
+  title: Model Context Protocol GitHub
   type: GitHubOrganization
   url: https://github.com/modelcontextprotocol
 - group: docs
@@ -1447,7 +1510,7 @@ common:
   type: DeveloperPortal
   url: https://platform.claude.com/docs/en/home
 - group: operate
-  title: ''
+  title: Responsible Scaling Policy Roadmap
   type: Roadmap
   url: https://www.anthropic.com/responsible-scaling-policy/roadmap
 - group: design
@@ -1455,14 +1518,31 @@ common:
   title: ''
   type: SpectralRules
   url: rules/anthropic-spectral-rules.yml
-coverage:
-  checked: '2026-10-04'
-  detail: Docs at https://docs.anthropic.com/en/api return a JavaScript shell with no OpenAPI JSON
-  evidence:
-  - status: 200
-    url: https://docs.anthropic.com/en/api/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/anthropic/terms/anthropic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anthropic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anthropic/privacy/anthropic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anthropic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anthropic/compliance/anthropic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/anthropic-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/anthropic/eligibility/anthropic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anthropic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anthropic/ai-preferences/anthropic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anthropic-ai-preferences.yml
 created: '2025-08-14T00:00:00.000Z'
 description: 'Anthropic is an AI safety company and the creator of the Claude family of large language models (Opus, Sonnet, Haiku, and the Fable/Mythos frontier line). The Claude Developer Platform exposes them through a single REST API at api.anthropic.com: the Messages API for text, vision, tool use, thinking, streaming and structured outputs; Message Batches for asynchronous work at half price; Files, Token Counting, Models, and experimental Prompt Tools; Managed Agents with sessions, environments, memory stores, vaults and scheduled deployments; a Skills API; and an Admin API for organizations, workspaces, members, invites and API keys. Authentication is x-api-key with a required anthropic-version date header and dated anthropic-beta opt-ins. Anthropic also authors two of the open standards the agent ecosystem runs on — the Model Context Protocol and the Agent Skills specification — and ships Claude Code, the terminal agentic coding tool, which doubles as a first-party stdio MCP server.'
 features:
@@ -1872,13 +1952,13 @@ modified: '2026-09-23'
 name: Anthropic
 nav: Providers
 network: true
-overview: 'Anthropic publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Messages API, Models API, Files API, and 26 more. Tagged areas include LLM, Anthropic, Artificial Intelligence, Claude, and Foundation Models.
+overview: 'Anthropic publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Messages API, Models API, Files API, and 25 more. Tagged areas include LLM, Anthropic, Artificial Intelligence, Claude, and Foundation Models.
 
 
   The Anthropic catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Anthropic''s developer surface includes pricing, authentication, changelog, CLI, documentation, developer portal, support, and 139 more developer resources.'
+  Anthropic''s developer surface includes pricing, authentication, changelog, CLI, documentation, developer portal, support, and 156 more developer resources.'
 plans:
 - name: Anthropic Plans Pricing
   plan_count: 15
@@ -1916,16 +1996,16 @@ rules:
     warn: 5
   slug: anthropic-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 52
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Anthropic API Rules
-  rule_count: 11
+  rule_count: 58
   severity_counts:
-    error: 8
+    error: 44
     hint: 0
-    info: 1
-    warn: 2
+    info: 2
+    warn: 12
   slug: anthropic-rules
 - authorship: generated
   effective_rule_count: 60
@@ -1941,28 +2021,51 @@ rules:
   slug: anthropic-spectral-rules
 score:
   band: exemplar
-  composite: 87.5
+  composite: 86.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 9.32
+      facet: regulatory
+      mean: 17.9
+      score: 80.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 76.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 86.33
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 89.8
+    artifact_dirs: 53
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.3
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.0
   facets:
-    access_clarity: 94.7
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 70.9
-    developer_ergonomics: 96.4
-    discoverability: 81.3
-    operational_transparency: 97.4
+    contract_quality: 73.4
+    developer_ergonomics: 84.2
+    discoverability: 75.0
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 89.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 86.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1970,9 +2073,9 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 34
+      total: 28
     mcp: derived
-    skills: first-party
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -1984,13 +2087,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 40.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 80.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/anthropic/anthropic-2026-06-20T172029.png
 security:
 - kind: authentication
@@ -2013,16 +2116,22 @@ skill_count: 6
 skills:
 - name: anthropic-admin-workspace-provisioning
   slug: anthropic-admin-workspace-provisioning
+  url: https://artifacts.apis.io/anthropic/skills/anthropic-admin-workspace-provisioning.md
 - name: anthropic-batch-processing
   slug: anthropic-batch-processing
+  url: https://artifacts.apis.io/anthropic/skills/anthropic-batch-processing.md
 - name: claude-api
   slug: anthropic-claude-api
+  url: https://artifacts.apis.io/anthropic/skills/anthropic-claude-api.md
 - name: anthropic-files-workflow
   slug: anthropic-files-workflow
+  url: https://artifacts.apis.io/anthropic/skills/anthropic-files-workflow.md
 - name: mcp-builder
   slug: anthropic-mcp-builder
+  url: https://artifacts.apis.io/anthropic/skills/anthropic-mcp-builder.md
 - name: skill-creator
   slug: anthropic-skill-creator
+  url: https://artifacts.apis.io/anthropic/skills/anthropic-skill-creator.md
 slug: anthropic
 tags:
 - LLM
@@ -2033,5 +2142,6 @@ tags:
 - Machine Learning
 - MCP
 - Agents
+- Safety
 website: https://www.anthropic.com/
 ---

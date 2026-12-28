@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -51,6 +63,29 @@ apis:
   baseurl_source: declared
   description: The external API from Minicor — 7 operation(s) for external.
   name: Minicor External API
+  phrasing_intents:
+  - id: executeExternalFlow
+    intent: Run a desktop automation workflow
+    question: Can I trigger a desktop automation workflow from an external API key?
+  - id: createConfigurationStoreExternal
+    intent: Create a configuration store
+    question: How do I create a new configuration store from an external API key?
+  - id: deleteConfigurationStoreExternal
+    intent: Archive a configuration store
+    question: Can I archive a configuration store using an external API key?
+  - id: restoreConfigurationStoreExternal
+    intent: Restore an archived configuration store
+    question: Can I bring back a configuration store I archived?
+  - id: getConfigurationKeysExternal
+    intent: List keys in a configuration store
+    question: Which property keys are defined in a configuration store?
+  - id: bulkUpdatePropertiesExternal
+    intent: Update several properties in a config store
+    question: Can I update many properties in a configuration store at once?
+  - id: removePropertyExternal
+    intent: Remove a property from a config store
+    question: How do I delete one property from a configuration store?
+  phrasing_ops: 7
   slug: minicor-external-api
 artifact_total: 16
 asyncapis:
@@ -136,7 +171,7 @@ common:
   url: https://docs.laminar.run/get-in-touch/changelog
 - group: operate
   href: https://artifacts.apis.io/minicor/changelog/minicor-changelog.yml
-  title: ''
+  title: Minicor changelog (structured)
   type: ChangeLog
   url: changelog/minicor-changelog.yml
 - group: design
@@ -237,6 +272,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/minicor-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/minicor/terms/minicor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/minicor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/minicor/privacy/minicor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/minicor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/minicor/eligibility/minicor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/minicor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/minicor/ai-preferences/minicor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/minicor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/minicor/data-license/minicor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/minicor-data-license.yml
 created: '2026-07-17'
 description: 'Minicor (operated by Laminar Run, Inc.) is a platform for building and running desktop automations at scale using computer-use AI agents. Legacy desktop software such as EHRs, ERPs, DMS, WMS and PMS systems often has no API, so the only way to read or write data is to drive the desktop like a human. Minicor automates these systems reliably: install a desktop client on the machines running the legacy software, record a workflow, and trigger a full desktop workflow on a Windows VM with a single API call that returns structured JSON. Automations are stored as deterministic code for speed while a reasoning model, grounding model, reflection agent and OCR handle recovery, adaptation and edge cases, self-healing when UIs change. The developer-facing surface is the Laminar API (api.laminar.run) for executing workflows and managing configuration stores, authenticated with an API key. Minicor is SOC 2 Type II and HIPAA compliant and is a Y Combinator (X26) company.'
 image: https://minicor.com/images/logo-minicor.svg
@@ -255,8 +315,8 @@ overview: 'Minicor publishes 1 API contract indexed on the [APIs.io](https://api
   The Minicor catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Minicor''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 28 more developer resources.'
-random_paper: 9
+  Minicor''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 33 more developer resources.'
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -272,23 +332,40 @@ rules:
   slug: minicor-rules
 score:
   band: strong
-  composite: 56.8
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.92
+      facet: regulatory
+      mean: 12.1
+      score: 24.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 54.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.45
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 63.1
-    developer_ergonomics: 67.3
+    developer_ergonomics: 68.0
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 55.4
+    operational_transparency: 42.9
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -308,9 +385,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -337,6 +414,7 @@ skill_count: 1
 skills:
 - name: Execute a Minicor desktop-automation workflow
   slug: minicor-execute-workflow
+  url: https://artifacts.apis.io/minicor/skills/minicor-execute-workflow.md
 slug: minicor
 tags:
 - Company

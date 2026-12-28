@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Keda Agentic Access
+  name: KEDA Agentic Access
   operation_count: 1
   slug: keda-agentic-access
   summary_line: 1 operation
@@ -110,7 +122,7 @@ common:
   type: ContributionGuide
   url: https://github.com/kedacore/keda/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/kedacore/keda/blob/main/LICENSE
 - group: agent
@@ -192,12 +204,22 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/keda-cloud-event-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/keda/terms/keda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/keda-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/keda/data-license/keda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/keda-data-license.yml
 created: '2025-01-01'
 description: KEDA (Kubernetes Event Driven Autoscaling) is a CNCF graduated application autoscaler that drives scaling of any container in Kubernetes based on the number of events needing to be processed. It extends Kubernetes with custom resources for defining scaling behavior and supports over 50 built-in scalers for event sources including Kafka, RabbitMQ, AWS SQS, Azure Service Bus, and Prometheus.
 finops:
 - has_sources: true
   method: generated
-  name: Keda Finops
+  name: KEDA Finops
   primary_unit: ''
   service_category: Open-Source Kubernetes Autoscaling
   slug: keda-finops
@@ -226,15 +248,15 @@ overview: 'KEDA is listed with 5 APIs on the [APIs.io](https://apis.io/) network
   The KEDA catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  KEDA''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, Stack Overflow tag, and 20 more developer resources.'
+  KEDA''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, Stack Overflow tag, and 22 more developer resources.'
 plans:
-- name: Keda Plans Pricing
+- name: KEDA Plans Pricing
   plan_count: 1
   slug: keda-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: Keda Rate Limits
+  name: KEDA Rate Limits
   slug: keda-rate-limits
 rules:
 - authorship: generated
@@ -262,9 +284,25 @@ rules:
   slug: keda-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 15.1
+      score: 16.9
+      weight: 0.15
+    - against: base
+      contribution: 5.85
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 41.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.63
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 60.5
     catalog_earned_first_party: 0.0
     catalog_gap: 54.5
@@ -272,16 +310,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 67.3
-    developer_ergonomics: 45.2
+    contract_quality: 71.5
+    developer_ergonomics: 46.5
     discoverability: 62.5
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 45.6
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     contracts:
@@ -294,9 +332,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -305,11 +343,11 @@ score:
 screenshot: https://apis.io/screenshots/keda/keda-2026-06-20T183939.png
 security:
 - kind: authentication
-  name: Keda Authentication
+  name: KEDA Authentication
   slug: keda-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Keda Domain Security
+  name: KEDA Domain Security
   slug: keda-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: keda

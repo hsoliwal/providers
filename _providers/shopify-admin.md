@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Shopify Admin Agentic Access
+  name: Shopify Admin API Agentic Access
   operation_count: 22
   slug: shopify-admin-agentic-access
   summary_line: 22 operations · 9 acting
@@ -140,7 +152,7 @@ common:
   url: finops/shopify-admin-finops.yml
 - group: other
   href: https://artifacts.apis.io/shopify-admin/capabilities/shopify-admin-capability-edges.yml
-  title: ''
+  title: Shopify Admin API Business Capability Map
   type: CapabilityMap
   url: capabilities/shopify-admin-capability-edges.yml
 - group: agent
@@ -239,6 +251,10 @@ common:
   title: ''
   type: SpectralRules
   url: rules/shopify-admin-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://shopify.dev/docs/apps/build
 - group: agent
   title: ''
   type: LlmsText
@@ -247,15 +263,15 @@ created: '2026-05-02'
 description: The Shopify Admin API provides programmatic access to manage Shopify store administration. It enables app developers and merchants to manage products, customers, orders, inventory, shipping, fulfillment, collections, webhooks, and store settings. The Admin API is available in both REST and GraphQL formats. Shopify is transitioning from REST to GraphQL as the primary API, with GraphQL recommended for all new development.
 examples:
 - key_count: 4
-  name: Shopify Admin Create Order Example
+  name: Shopify Admin API Create Order Example
   slug: shopify-admin-create-order-example
 - key_count: 4
-  name: Shopify Admin List Products Example
+  name: Shopify Admin API List Products Example
   slug: shopify-admin-list-products-example
 finops:
 - has_sources: true
   method: generated
-  name: Shopify Admin Finops
+  name: Shopify Admin API Finops
   primary_unit: ''
   service_category: Commerce
   slug: shopify-admin-finops
@@ -276,7 +292,7 @@ json_schemas:
   property_count: 14
   slug: shopify-admin-product
 json_structures:
-- name: Shopify Admin Product Structure
+- name: Shopify Admin API Product Structure
   property_count: 0
   slug: shopify-admin-product-structure
 jsonld:
@@ -289,21 +305,21 @@ modified: '2026-05-30'
 name: Shopify Admin API
 nav: Providers
 network: true
-overview: 'Shopify Admin API publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Shopify Webhooks, Collections API, Customers API, and 7 more. Tagged areas include Commerce, E-Commerce, Admin, Product, and Order.
+overview: 'Shopify Admin API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Shopify Webhooks, Collections API, Customers API, and 7 more. Tagged areas include Commerce, E-Commerce, Admin, Product, and Order.
 
 
   The Shopify Admin API catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Shopify Admin API''s developer surface includes authentication, documentation, changelog, engineering blog, GitHub presence, code examples, and 19 more developer resources.'
+  Shopify Admin API''s developer surface includes authentication, documentation, changelog, engineering blog, GitHub presence, code examples, and 20 more developer resources.'
 plans:
-- name: Shopify Admin Plans Pricing
+- name: Shopify Admin API Plans Pricing
   plan_count: 5
   slug: shopify-admin-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 13
-  name: Shopify Admin Rate Limits
+  name: Shopify Admin API Rate Limits
   slug: shopify-admin-rate-limits
 rules:
 - authorship: generated
@@ -343,7 +359,24 @@ rules:
   slug: shopify-admin-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.75
   coverage:
     artifact_dirs: 23
     catalog_earned: 64.0
@@ -353,13 +386,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 73.4
-    developer_ergonomics: 16.7
+    contract_quality: 75.0
+    developer_ergonomics: 18.6
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 36.3
+    operational_transparency: 26.2
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     contracts:
@@ -372,9 +405,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -382,11 +415,11 @@ score:
 screenshot: https://apis.io/screenshots/shopify-admin/shopify-admin-2026-06-20T193830.png
 security:
 - kind: authentication
-  name: Shopify Admin Authentication
+  name: Shopify Admin API Authentication
   slug: shopify-admin-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Shopify Admin Domain Security
+  name: Shopify Admin API Domain Security
   slug: shopify-admin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: shopify-admin

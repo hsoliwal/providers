@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.8
-  scored_at: '2026-11-06'
+  score: 13.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Production RedotPay HTTP API surface behind the redotpay CLI and the redotpay-payment MCP server. Provides OAuth2 device-flow authentication and the agentic Machine Payments Protocol (MPP) endpoint th
@@ -139,6 +151,10 @@ common:
   title: ''
   type: WellKnown
   url: well-known/redotpay-well-known.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/redotpay/redotpay-payment-skill
 created: '2026-07-17'
 description: 'RedotPay is a global stablecoin-based payment fintech that integrates blockchain solutions with traditional banking and finance infrastructures. The platform lets millions of people spend and send digital assets through a crypto-backed Visa card, a multi-currency wallet, P2P trading, international transfers, and stablecoin earning. Its developer-facing surface is agentic: a first-party Rust CLI (redotpay) and a local MCP server / Agent Skill (redotpay-payment) that let AI agents settle HTTP 402 "Payment Required" challenges over the Machine Payments Protocol (MPP), using OAuth2 device-flow login and per-payment idempotency against the production RedotPay API.'
 image: https://www.redotpay.com/logo.svg
@@ -154,8 +170,8 @@ network: true
 overview: 'Redotpay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Fintech, Stablecoins, and Cryptocurrency.
 
 
-  Redotpay''s developer surface includes documentation, support, engineering blog, signup flow, CLI, authentication, and 14 more developer resources.'
-random_paper: 8
+  Redotpay''s developer surface includes documentation, support, engineering blog, signup flow, CLI, authentication, and 15 more developer resources.'
+random_paper: 32
 scopes:
 - name: Redotpay Scopes
   scope_count: 1
@@ -163,7 +179,18 @@ scopes:
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 18.4
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 19.5
+      score: 19.8
+      weight: 0.15
+    base: 17.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.81
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -173,13 +200,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 34.9
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 18.4
+    operational_transparency: 4.8
+  previous_composite: 17.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -189,9 +216,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -211,6 +238,7 @@ skill_count: 1
 skills:
 - name: redotpay-payment
   slug: redotpay-payment
+  url: https://artifacts.apis.io/redotpay/skills/redotpay-payment.md
 slug: redotpay
 tags:
 - Company

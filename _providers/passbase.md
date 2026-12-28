@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -162,7 +174,7 @@ modified: '2026-07-20'
 name: Passbase
 nav: Providers
 network: true
-overview: 'Passbase publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Identity API and Project API. Tagged areas include Company, Security, Identity Verification, KYC, and Biometrics.
+overview: 'Passbase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Identity API and Project API. Tagged areas include Company, Security, Identity Verification, KYC, and Biometrics.
 
 
   The Passbase catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -185,9 +197,20 @@ rules:
   slug: passbase-rules
 score:
   band: thin
-  composite: 28.6
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 17.9
+      score: 10.9
+      weight: 0.15
+    base: 28.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.94
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -198,10 +221,10 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 55.5
-    developer_ergonomics: 20.8
+    developer_ergonomics: 20.3
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 28.6
+    operational_transparency: 11.9
+  previous_composite: 27.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -217,9 +240,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -239,8 +262,10 @@ skill_count: 2
 skills:
 - name: Fetch a verified identity and its resources
   slug: passbase-fetch-verified-identity
+  url: https://artifacts.apis.io/passbase/skills/passbase-fetch-verified-identity.md
 - name: Read project verification settings
   slug: passbase-read-project-settings
+  url: https://artifacts.apis.io/passbase/skills/passbase-read-project-settings.md
 slug: passbase
 tags:
 - Company

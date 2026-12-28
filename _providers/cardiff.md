@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cardiff Agentic Access
+  name: Cardiff University Agentic Access
   operation_count: 26
   slug: cardiff-agentic-access
   summary_line: 26 operations
@@ -142,7 +154,7 @@ apis:
 - description: librarysearch.cardiff.ac.uk is Cardiff's discovery layer, an Ex Libris Primo view (vid=44WHELF_CAR:CAR) sitting on the WHELF shared Alma library management system; the IT status page lists ALMA, Primo
   name: Cardiff LibrarySearch (Ex Libris Primo tenancy)
   slug: cardiff-librarysearch
-artifact_total: 58
+artifact_total: 59
 collections:
 - collection_type: open
   name: CoursesApi Assessments API
@@ -193,6 +205,61 @@ collections:
   name: CoursesApi Assessments Years API
   slug: open-cardiff-years-api
 common:
+- group: design
+  href: https://artifacts.apis.io/cardiff/rules/cardiff-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cardiff-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cardiff/rules/cardiff-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cardiff-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cardiff/json-ld/cardiff-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cardiff-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cardiff/vocabulary/cardiff-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cardiff-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cardiff/data-model/cardiff-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cardiff-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cardiff/conformance/cardiff-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cardiff-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/cardiff/well-known/cardiff-orca-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cardiff-orca-security.txt
+- group: agent
+  href: https://artifacts.apis.io/cardiff/well-known/cardiff-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cardiff-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cardiff/hosts/cardiff-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/cardiff-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cardiff/integrations/cardiff-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/cardiff-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cardiff/vendors/cardiff-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/cardiff-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -210,19 +277,19 @@ common:
   type: OpenData
   url: https://data.cardiff.ac.uk/
 - group: other
-  title: ''
+  title: Cardiff University Shibboleth IdP (UK Access Management Federation)
   type: IdentityFederation
   url: https://idp.cardiff.ac.uk/idp/shibboleth
 - group: other
-  title: ''
+  title: UK Access Management Federation metadata aggregate (carries Cardiff's curated entity)
   type: IdentityFederation
   url: http://metadata.ukfederation.org.uk/ukfederation-metadata.xml
 - group: other
-  title: ''
+  title: ORCA - Online Research @ Cardiff (EPrints)
   type: ResearchRepository
   url: https://orca.cardiff.ac.uk/
 - group: other
-  title: ''
+  title: Cardiff University Research Data Repository
   type: ResearchRepository
   url: https://research-data.cardiff.ac.uk/
 - group: build
@@ -230,11 +297,11 @@ common:
   type: LibraryCatalog
   url: https://librarysearch.cardiff.ac.uk/
 - group: learn
-  title: ''
+  title: Courses, Modules and Lookups APIs on the Cardiff gateway
   type: CourseCatalog
   url: https://data.cardiff.ac.uk/devportal/
 - group: other
-  title: ''
+  title: Advanced Research Computing @ Cardiff (ARCCA)
   type: ResearchComputing
   url: https://arcca.github.io/
 - group: build
@@ -242,7 +309,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/ARCCA
 - group: build
-  title: ''
+  title: Cardiff NLP research group
   type: GitHubOrganization
   url: https://github.com/cardiffnlp
 - group: operate
@@ -250,7 +317,7 @@ common:
   type: Status
   url: https://status.cardiff.ac.uk/
 - group: other
-  title: ''
+  title: Cardiff Information Literacy Resource Bank - generative AI guidance
   type: AIPolicy
   url: https://sites.cardiff.ac.uk/ilrb/using-gen-ai-to-support-your-literature-searching/
 - group: commercial
@@ -263,13 +330,13 @@ common:
   url: https://www.linkedin.com/school/cardiff-university/
 - group: design
   href: https://artifacts.apis.io/cardiff/conformance/cardiff-education-standards.yml
-  title: ''
+  title: Education-regime domain standard conformance
   type: Conformance
   url: conformance/cardiff-education-standards.yml
 - group: other
   href: https://artifacts.apis.io/cardiff/capabilities/cardiff-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Cardiff University Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/cardiff-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cardiff/agentic-access/cardiff-agentic-access.yml
@@ -316,27 +383,30 @@ description: 'Cardiff University is a public research university in Cardiff, Wal
   genuinely institution-operated machine-readable surfaces are its Shibboleth identity federation membership (a registered UK Access Management Federation IdP), the OAI-PMH interface of its own EPrints repository ORCA, its DataCite repository client and DOI prefix 10.17035, and the ARCCA research-computing GitHub organisation. Its research data repository, research portal and library discovery layer are vendor platforms running under Cardiff subdomains - Figshare, Clarivate Converis and Ex Libris respectively - and are recorded here as tenant relationships, not as Cardiff''s engineering.'
 examples:
 - key_count: 2
-  name: Cardiff Courses List Example
+  name: Cardiff University Courses List Example
   slug: cardiff-courses-list-example
 - key_count: 2
-  name: Cardiff Lookups Schools Example
+  name: Cardiff University Lookups Schools Example
   slug: cardiff-lookups-schools-example
 - key_count: 2
-  name: Cardiff Modules List Example
+  name: Cardiff University Modules List Example
   slug: cardiff-modules-list-example
 - key_count: 2
-  name: Cardiff Publications List Example
+  name: Cardiff University Publications List Example
   slug: cardiff-publications-list-example
 finops:
 - has_sources: true
   method: generated
-  name: Cardiff Finops
+  name: Cardiff University Finops
   primary_unit: ''
   service_category: Education
   slug: cardiff-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cardiff.png
 json_schemas:
+- name: assessment
+  property_count: 11
+  slug: cardiff-assessment
 - name: Course
   property_count: 19
   slug: cardiff-course
@@ -350,13 +420,13 @@ json_schemas:
   property_count: 31
   slug: cardiff-publication
 json_structures:
-- name: Cardiff Course Structure
+- name: Cardiff University Course Structure
   property_count: 13
   slug: cardiff-course-structure
-- name: Cardiff Module Structure
+- name: Cardiff University Module Structure
   property_count: 10
   slug: cardiff-module-structure
-- name: Cardiff Publication Structure
+- name: Cardiff University Publication Structure
   property_count: 16
   slug: cardiff-publication-structure
 jsonld:
@@ -369,21 +439,21 @@ modified: '2026-10-06'
 name: Cardiff University
 nav: Providers
 network: true
-overview: 'Cardiff University publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Courses API, Clearing Adjustments API, Groups API, and 18 more. Tagged areas include Education, Higher Education, University, Public Research University, and United Kingdom.
+overview: 'Cardiff University publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Courses API, Clearing Adjustments API, Groups API, and 18 more. Tagged areas include Education, Higher Education, University, Public Research University, and United Kingdom.
 
 
   The Cardiff University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Cardiff University''s developer surface includes engineering blog, status page, authentication, and 24 more developer resources.'
+  Cardiff University''s developer surface includes engineering blog, status page, authentication, and 35 more developer resources.'
 plans:
-- name: Cardiff Plans Pricing
+- name: Cardiff University Plans Pricing
   plan_count: 2
   slug: cardiff-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 1
-  name: Cardiff Rate Limits
+  name: Cardiff University Rate Limits
   slug: cardiff-rate-limits
 rules:
 - authorship: generated
@@ -409,28 +479,39 @@ rules:
     warn: 4
   slug: cardiff-rules
 scopes:
-- name: Cardiff Scopes
+- name: Cardiff University Scopes
   scope_count: 2
   slug: cardiff-scopes
   summary_line: 2 scopes · implicit
 score:
   band: thin
-  composite: 31.9
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 18.4
+      score: 29.8
+      weight: 0.15
+    base: 37.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.75
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 50.3
+    artifact_dirs: 30
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.8
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 47.7
-    developer_ergonomics: 33.3
-    discoverability: 62.5
-    operational_transparency: 7.9
+    access_clarity: 23.4
+    contract_governance: 28.0
+    contract_quality: 58.2
+    developer_ergonomics: 23.3
+    discoverability: 73.2
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -439,24 +520,25 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 31.9
+  previous_composite: 31.8
   provenance:
     agentic_access: derived
-    conformance: first-party
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 29.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -464,13 +546,13 @@ score:
 screenshot: https://apis.io/screenshots/cardiff/cardiff-2026-06-20T173956.png
 security:
 - kind: authentication
-  name: Cardiff Authentication
+  name: Cardiff University Authentication
   slug: cardiff-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Cardiff Domain Security
+  name: Cardiff University Domain Security
   slug: cardiff-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: cardiff
 tags:
 - Education

@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -72,10 +84,21 @@ name: US Dept. of Defense/DISA
 nav: Providers
 network: true
 overview: US Dept. of Defense/DISA is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Defense, Government, Cybersecurity, and IT Services.
-random_paper: 17
+random_paper: 1
 score:
   band: minimal
-  composite: 4.2
+  composite: 4.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.5
+      facet: regulatory
+      mean: 13.3
+      score: 10.0
+      weight: 0.15
+    base: 4.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.97
   coverage:
     artifact_dirs: 7
     catalog_earned: 25.0
@@ -97,7 +120,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 4.2
+  previous_composite: 4.0
   provenance:
     mcp: unknown
   regulatory:
@@ -105,9 +128,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -116,7 +139,7 @@ score:
 screenshot: https://apis.io/screenshots/us-dept-of-defense-disa/us-dept-of-defense-disa-2026-11-03T145650.png
 security:
 - kind: domain-security
-  name: Us Dept Of Defense Disa Domain Security
+  name: US Dept. of Defense/DISA Domain Security
   slug: us-dept-of-defense-disa-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: us-dept-of-defense-disa

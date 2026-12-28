@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -16,29 +17,46 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
+- group: auth
+  href: https://artifacts.apis.io/physera/security/physera-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/physera-domain-security.yml
 - group: company
   title: ''
   type: Blog
@@ -66,13 +84,24 @@ network: true
 overview: 'Physera is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Physical Therapy, Musculoskeletal, and Telehealth.
 
 
-  Physera''s developer surface includes engineering blog, support, and 2 more developer resources.'
-random_paper: 20
+  Physera''s developer surface includes engineering blog, support, and 3 more developer resources.'
+random_paper: 4
 score:
   band: minimal
-  composite: 4.4
+  composite: 4.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 12.1
+      score: 2.7
+      weight: 0.15
+    base: 6.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.81
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 4
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -83,30 +112,30 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
-  previous_composite: 4.4
+  previous_composite: 4.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/physera/physera-2026-09-02T151203.png
+security:
+- kind: domain-security
+  name: Physera Domain Security
+  slug: physera-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: physera
 tags:
 - Company

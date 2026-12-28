@@ -20,30 +20,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cat Facts Catfact Agentic Access
+  name: Cat Facts (catfact.ninja) Agentic Access
   operation_count: 3
   slug: cat-facts-catfact-agentic-access
   summary_line: 3 operations
@@ -51,11 +63,13 @@ api_count: 2
 apis:
 - baseURL: https://catfact.ninja
   baseurl_source: spec
+  conformant_ops: 1
   description: Catalog of cat breeds with country, origin, coat, and pattern.
   name: Cat Facts (catfact.ninja) Breeds API
   slug: cat-facts-catfact-breeds-api
 - baseURL: https://catfact.ninja
   baseurl_source: spec
+  conformant_ops: 2
   description: Random cat trivia, individually or in paginated lists.
   name: Cat Facts (catfact.ninja) Facts API
   slug: cat-facts-catfact-facts-api
@@ -136,19 +150,19 @@ created: '2026-05-28'
 description: Cat Facts is a free, no-authentication community REST API at catfact.ninja that serves random cat trivia and a catalog of cat breeds. It exposes three documented endpoints — a single random fact, a paginated list of facts, and a paginated list of breeds — and ships a Swagger UI based OpenAPI 3.0 document at /docs. The service is widely used in API onboarding tutorials, demos, and sample apps because it requires no API key and returns small, predictable JSON payloads.
 examples:
 - key_count: 5
-  name: Cat Facts Catfact Breed Example
+  name: Cat Facts (catfact.ninja) Breed Example
   slug: cat-facts-catfact-breed-example
 - key_count: 13
-  name: Cat Facts Catfact Breed List Example
+  name: Cat Facts (catfact.ninja) Breed List Example
   slug: cat-facts-catfact-breed-list-example
 - key_count: 2
-  name: Cat Facts Catfact Cat Fact Example
+  name: Cat Facts (catfact.ninja) Cat Fact Example
   slug: cat-facts-catfact-cat-fact-example
 - key_count: 13
-  name: Cat Facts Catfact Cat Fact List Example
+  name: Cat Facts (catfact.ninja) Cat Fact List Example
   slug: cat-facts-catfact-cat-fact-list-example
 - key_count: 3
-  name: Cat Facts Catfact Pagination Link Example
+  name: Cat Facts (catfact.ninja) Pagination Link Example
   slug: cat-facts-catfact-pagination-link-example
 image: https://catfact.ninja/docs/asset/favicon-32x32.png
 json_schemas:
@@ -168,19 +182,19 @@ json_schemas:
   property_count: 3
   slug: cat-facts-catfact-pagination-link
 json_structures:
-- name: Cat Facts Catfact Breed List Structure
+- name: Cat Facts (catfact.ninja) Breed List Structure
   property_count: 13
   slug: cat-facts-catfact-breed-list-structure
-- name: Cat Facts Catfact Breed Structure
+- name: Cat Facts (catfact.ninja) Breed Structure
   property_count: 5
   slug: cat-facts-catfact-breed-structure
-- name: Cat Facts Catfact Cat Fact List Structure
+- name: Cat Facts (catfact.ninja) Cat Fact List Structure
   property_count: 13
   slug: cat-facts-catfact-cat-fact-list-structure
-- name: Cat Facts Catfact Cat Fact Structure
+- name: Cat Facts (catfact.ninja) Cat Fact Structure
   property_count: 2
   slug: cat-facts-catfact-cat-fact-structure
-- name: Cat Facts Catfact Pagination Link Structure
+- name: Cat Facts (catfact.ninja) Pagination Link Structure
   property_count: 3
   slug: cat-facts-catfact-pagination-link-structure
 jsonld:
@@ -200,7 +214,7 @@ overview: 'Cat Facts (catfact.ninja) is listed with 2 APIs on the [APIs.io](http
 
 
   Cat Facts (catfact.ninja)''s developer surface includes authentication, tooling, and 12 more developer resources.'
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -227,9 +241,20 @@ rules:
   slug: cat-facts-catfact-rules
 score:
   band: emerging
-  composite: 19.5
+  composite: 18.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    base: 19.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.67
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
@@ -239,11 +264,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 20.9
-    developer_ergonomics: 21.4
-    discoverability: 64.3
+    contract_quality: 24.3
+    developer_ergonomics: 20.9
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 19.5
+  previous_composite: 18.7
   provenance:
     agentic_access: derived
     contracts:
@@ -256,9 +281,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -267,7 +292,7 @@ score:
 screenshot: https://apis.io/screenshots/cat-facts-catfact/cat-facts-catfact-2026-06-20T174040.png
 security:
 - kind: domain-security
-  name: Cat Facts Catfact Domain Security
+  name: Cat Facts (catfact.ninja) Domain Security
   slug: cat-facts-catfact-domain-security
   summary_line: TLSv1.3
 slug: cat-facts-catfact

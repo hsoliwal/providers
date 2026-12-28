@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 6
@@ -274,7 +286,7 @@ common:
   url: finops/kion-finops.yml
 - group: other
   href: https://artifacts.apis.io/kion/capabilities/kion-capability-edges.yml
-  title: ''
+  title: Kion Business Capability Map
   type: CapabilityMap
   url: capabilities/kion-capability-edges.yml
 - group: agent
@@ -306,35 +318,35 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/kionsoftware
 - group: company
-  title: ''
+  title: Kion – FinOps automated governance, self-hosted in AWS, Azure, GCP, and OCI.
   type: Website
   url: https://kion.io/
 - group: company
-  title: ''
+  title: Blog – Kion
   type: Blog
   url: https://kion.io/blog/?Type=blog
 - group: other
-  title: ''
+  title: Case Studies – Kion
   type: CaseStudies
   url: https://kion.io/resources/case-studies/?Type=case-study
 - group: other
-  title: ''
+  title: The Glossary | Kion – Kion
   type: Glossary
   url: https://kion.io/resources/glossary/
 - group: operate
-  title: ''
+  title: Support – Kion
   type: Support
   url: https://kion.io/resources/support/
 - group: company
-  title: ''
+  title: Kion | Partners – Kion
   type: Partners
   url: https://kion.io/partners/providers/
 - group: commercial
-  title: ''
+  title: Pricing and Licensing | Kion – Kion
   type: Pricing
   url: https://kion.io/why-kion/pricing-and-licensing/
 - group: start
-  title: ''
+  title: Request Demo of Cloud Operations Software | Kion – Kion
   type: RequestDemo
   url: https://kion.io/platform/request-a-demo/
 created: '2026-01-02'
@@ -407,7 +419,7 @@ modified: '2026-05-19'
 name: Kion
 nav: Providers
 network: true
-overview: 'Kion publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, App Configuration API, Azure ARM Templates API, and 22 more. Tagged areas include Cloud Operations, Compliance, Costs, FinOps, and Governance.
+overview: 'Kion publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Accounts API, App Configuration API, Azure ARM Templates API, and 22 more. Tagged areas include Cloud Operations, Compliance, Costs, FinOps, and Governance.
 
 
   The Kion catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -418,7 +430,7 @@ plans:
 - name: Kion Plans Pricing
   plan_count: 3
   slug: kion-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Kion Rate Limits
@@ -437,7 +449,24 @@ rules:
   slug: kion-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 15.1
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 36.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.46
   coverage:
     artifact_dirs: 18
     catalog_earned: 63.3
@@ -447,13 +476,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 9.8
-    contract_quality: 62.7
-    developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 37.2
+    contract_quality: 66.9
+    developer_ergonomics: 27.9
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     contracts:
@@ -466,9 +495,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

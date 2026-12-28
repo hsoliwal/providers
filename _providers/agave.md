@@ -13,40 +13,53 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
-    event_surface_described: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 226
-  human_in_the_loop: 3
+  human_in_the_loop: 2
   name: Agave Agentic Access
   operation_count: 438
   slug: agave-agentic-access
-  summary_line: 438 operations · 226 acting · 3 human-in-the-loop
+  summary_line: 438 operations · 226 acting · 2 human-in-the-loop
 api_count: 18
 apis:
 - description: 'Agave Link is a front-end component that enables users to select source systems, authenticate with their construction software accounts, and share data with your application, handling OAuth flows for '
@@ -59,61 +72,190 @@ apis:
   baseurl_source: declared
   description: Project budget and cost management resources.
   name: Agave Budgets API
+  phrasing_intents:
+  - id: listBudgets
+    intent: List budget line items for a project
+    question: How do I see the budget line items for a construction project?
+  phrasing_ops: 1
   slug: agave-budgets-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Prime contracts and commitment management.
   name: Agave Contracts API
+  phrasing_intents:
+  - id: listContracts
+    intent: List prime contracts
+    question: What prime contracts are set up in my source system?
+  phrasing_ops: 1
   slug: agave-contracts-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Job cost codes and cost types.
   name: Agave Cost Codes API
+  phrasing_intents:
+  - id: listCostCodes
+    intent: List job cost codes
+    question: What cost codes are set up for a project?
+  phrasing_ops: 1
   slug: agave-cost-codes-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Employee records and workforce management.
   name: Agave Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees from a source system
+    question: How do I pull employee records from a connected construction accounting system?
+  phrasing_ops: 1
   slug: agave-employees-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Accounts payable invoices and billing.
   name: Agave Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List accounts payable invoices
+    question: How do I pull the bills I owe from my accounting system?
+  - id: createInvoice
+    intent: Create an accounts payable invoice
+    question: How do I record a new bill from a vendor?
+  phrasing_ops: 2
   slug: agave-invoices-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Agave Link session management for user authentication.
   name: Agave Link Sessions API
+  phrasing_intents:
+  - id: createLinkSession
+    intent: Start a link session for a source system
+    question: How do I get a user's accounting system linked to Agave?
+  phrasing_ops: 1
   slug: agave-link-sessions-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Construction project management resources.
   name: Agave Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List construction projects
+    question: Which construction projects are set up in my accounting system?
+  - id: getProject
+    intent: Get a construction project
+    question: How do I look up one construction project by ID?
+  phrasing_ops: 2
   slug: agave-projects-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Employee timesheet and labor tracking.
   name: Agave Timesheets API
+  phrasing_intents:
+  - id: listTimesheets
+    intent: List employee timesheets
+    question: How do I pull employee timesheets from a linked accounting system?
+  phrasing_ops: 1
   slug: agave-timesheets-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Vendor and subcontractor management.
   name: Agave Vendors API
+  phrasing_intents:
+  - id: listVendors
+    intent: List vendors and subcontractors
+    question: Which vendors and subcontractors are in my source accounting system?
+  phrasing_ops: 1
   slug: agave-vendors-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Common resources in the Agave unified construction API.
   name: Agave Common API
+  phrasing_intents:
+  - id: getPing
+    intent: Ping the Agave Link service
+    question: Is the Agave Link service up and responding?
+  - id: postLinkTokenCreate
+    intent: Create a link token
+    question: How do I get a link token for a user to connect their bank account?
+  - id: postLinkTokenExchange
+    intent: Exchange a link token for a connection
+    question: How do I turn a link token into a connected account?
+  - id: postLinkSessions
+    intent: Create a link session (Link Mode)
+    question: Can I create a link session so people can connect their bank accounts?
+  - id: getLinkSessions
+    intent: List active link sessions
+    question: Which account linking sessions are currently active?
+  - id: postLinkSessionsXxxExtend
+    intent: Extend a link session
+    question: Can I extend an existing link session?
+  - id: postLinkSessionsXxxExpire
+    intent: Expire a link session
+    question: How do I close an account linking session early?
+  - id: getLinkAccount
+    intent: Get the linked account
+    question: Which bank account is my user linked to?
+  phrasing_ops: 30
   slug: agave-common-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Customer Management resources in the Agave unified construction API.
   name: Agave Customer Management API
+  phrasing_intents:
+  - id: getActivities
+    intent: List customer activities
+    question: What activities have been logged for a customer?
+  - id: postActivities
+    intent: Log a new activity
+    question: How do I record a new activity against a customer?
+  - id: getActivitiesByActivityId
+    intent: Show a customer activity
+    question: What details are on a specific customer activity?
+  - id: putActivitiesByActivityId
+    intent: Update a customer activity
+    question: Can I edit an activity I already logged?
+  - id: deleteActivitiesByActivityId
+    intent: Delete a customer activity
+    question: Can I remove an old activity from a customer's record?
+  - id: postActivitiesByActivityIdAttachments
+    intent: Attach a file to an activity
+    question: How do I attach a document to a customer activity?
+  - id: getAppointments
+    intent: List customer appointments
+    question: What appointments are scheduled for a customer?
+  - id: getAppointmentsByAppointmentId
+    intent: Show a customer appointment
+    question: What are the details of a specific customer appointment?
+  phrasing_ops: 20
   slug: agave-customer-management-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: File Management resources in the Agave unified construction API.
   name: Agave File Management API
+  phrasing_intents:
+  - id: getRootFolder
+    intent: List the root folder
+    question: What is the root folder of my Agave file storage?
+  - id: getFoldersByFolderId
+    intent: Show a folder
+    question: How do I look up a folder by its ID?
+  - id: putFoldersByFolderId
+    intent: Rename or update a folder
+    question: Can I rename a folder or change its details?
+  - id: deleteFoldersByFolderId
+    intent: Delete a folder
+    question: How do I delete a folder?
+  - id: postFolders
+    intent: Create a folder
+    question: How do I create a new folder in my storage?
+  - id: getFoldersByFolderIdFiles
+    intent: List files in a folder
+    question: Which files are inside a particular folder?
+  - id: postFoldersByFolderIdFiles
+    intent: Upload a file to a folder
+    question: How do I upload a file into a folder?
+  - id: getFilesByFileId
+    intent: Show a file
+    question: How do I look up a file by its ID?
+  phrasing_ops: 21
   slug: agave-file-management-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
@@ -124,18 +266,84 @@ apis:
   baseurl_source: declared
   description: Project Management resources in the Agave unified construction API.
   name: Agave Project Management API
+  phrasing_intents:
+  - id: getProjects
+    intent: List projects
+    question: Which construction projects exist in our Agave account?
+  - id: postProjects
+    intent: Create a construction project
+    question: How do I create a new construction project?
+  - id: getProjectsByProjectId
+    intent: Show a construction project
+    question: What are the details of one construction project?
+  - id: putProjectsByProjectId
+    intent: Update a construction project
+    question: Can I change the name or status of an existing project?
+  - id: deleteProjectsByProjectId
+    intent: Delete a construction project
+    question: How do I delete a construction project?
+  - id: getChecklists
+    intent: List checklists
+    question: Which checklists are available?
+  - id: getChecklistsByChecklistId
+    intent: Show a checklist
+    question: What does one checklist contain?
+  - id: getChecklistTemplates
+    intent: List checklist templates
+    question: What checklist templates can I reuse?
+  phrasing_ops: 73
   slug: agave-project-management-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Service Management resources in the Agave unified construction API.
   name: Agave Service Management API
+  phrasing_intents:
+  - id: getJobs
+    intent: List construction jobs
+    question: Which construction jobs are open on my Agave account?
+  - id: getJobsByJobId
+    intent: Show a construction job
+    question: What are the details of a specific construction job?
+  - id: getWorkOrders
+    intent: List work orders
+    question: Which work orders have been issued for my jobs?
+  - id: postWorkOrders
+    intent: Create a work order
+    question: How do I create a new work order for a job?
+  - id: getWorkOrdersByWorkOrderId
+    intent: Show a work order
+    question: What are the details of a specific work order?
+  - id: putWorkOrdersByWorkOrderId
+    intent: Update a work order
+    question: How do I change the status of an existing work order?
+  - id: deleteWorkOrdersByWorkOrderId
+    intent: Delete a work order
+    question: How do I cancel a work order I issued by mistake?
+  - id: getServiceSites
+    intent: List service sites
+    question: Which service sites are registered on my account?
+  phrasing_ops: 12
   slug: agave-service-management-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Webhooks resources in the Agave unified construction API.
   name: Agave Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured on my account?
+  - id: postWebhooks
+    intent: Create a webhook
+    question: How do I send a webhook to a URL when a payment is captured?
+  - id: getWebhooksByWebhookId
+    intent: Show a webhook
+    question: What URL and events does a specific webhook send to?
+  - id: deleteWebhooksByWebhookId
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 4
   slug: agave-webhooks-api
-artifact_total: 115
+artifact_total: 125
 asyncapis:
 - description: ''
   name: Agave Webhooks
@@ -235,7 +443,7 @@ common:
   url: https://github.com/agave-api
 - group: build
   href: https://artifacts.apis.io/agave/packages/agave-packages.yml
-  title: ''
+  title: Agave client libraries (1 npm package, 1 unpinned CDN script - both first-party)
   type: SDKs
   url: packages/agave-packages.yml
 - group: build
@@ -244,12 +452,12 @@ common:
   url: https://github.com/agave-api/react-agave-link
 - group: docs
   href: https://artifacts.apis.io/agave/openapi/_ae-authored/agave-unified-api-from-postman-openapi.yml
-  title: ''
+  title: Agave Unified Construction API (derived from Agave's published Postman collection)
   type: OpenAPI
   url: openapi/_ae-authored/agave-unified-api-from-postman-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/agave/openapi/_ae-authored/agave-unified-api-openapi.yml
-  title: ''
+  title: Agave Unified Construction API (API Evangelist, from documentation)
   type: OpenAPI
   url: openapi/_ae-authored/agave-unified-api-openapi.yml
 - group: docs
@@ -563,12 +771,12 @@ common:
   url: packages/agave-packages.yml
 - group: agent
   href: https://artifacts.apis.io/agave/well-known/agave-well-known.yml
-  title: ''
+  title: /.well-known/ probe - no document served on any Agave host (403 on the API host, 404 elsewhere)
   type: WellKnownProbe
   url: well-known/agave-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/agave/mcp/agave-mcp.yml
-  title: ''
+  title: Agave MCP - shipped product, endpoint not published
   type: MCPServer
   url: mcp/agave-mcp.yml
 - group: build
@@ -592,7 +800,7 @@ common:
   type: Conformance
   url: conformance/agave-conformance.yml
 - group: auth
-  title: ''
+  title: Agave security and compliance portal - SOC 2, GDPR
   type: Compliance
   url: https://security.agaveapi.com/
 - group: design
@@ -615,7 +823,7 @@ common:
   type: ChangeLog
   url: changelog/agave-changelog.yml
 - group: operate
-  title: ''
+  title: Agave Product Updates
   type: ChangeLog
   url: https://useagave.com/product-updates
 - group: design
@@ -625,7 +833,7 @@ common:
   url: conventions/agave-conventions.yml
 - group: design
   href: https://artifacts.apis.io/agave/conventions/agave-conventions.yml
-  title: ''
+  title: Idempotency - enforced (409 on a repeated key) but the header name is not published
   type: Idempotency
   url: conventions/agave-conventions.yml
 - group: operate
@@ -655,7 +863,7 @@ common:
   url: data-model/agave-data-model.yml
 - group: design
   href: https://artifacts.apis.io/agave/asyncapi/agave-webhooks.yml
-  title: ''
+  title: Agave webhooks - 7 of 100+ source systems, unsigned delivery
   type: Webhooks
   url: asyncapi/agave-webhooks.yml
 - group: agent
@@ -664,12 +872,12 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: build
-  title: ''
+  title: Agave Postman Collection (437 requests) - Agave's only machine-readable contract
   type: Postman
   url: https://docs.agaveapi.com/agave-api/postman-collection
 - group: build
   href: https://artifacts.apis.io/agave/collections/agave-api-provider.postman_collection.json
-  title: ''
+  title: Agave-published Postman collection, saved verbatim
   type: PostmanCollection
   url: collections/agave-api-provider.postman_collection.json
 - group: docs
@@ -685,7 +893,7 @@ common:
   type: APIReference
   url: https://docs.agaveapi.com/reference
 - group: operate
-  title: ''
+  title: Agave API support
   type: Support
   url: mailto:api-support@agaveapi.com
 - group: start
@@ -708,6 +916,35 @@ common:
   title: ''
   type: Website
   url: https://useagave.com
+- group: build
+  title: Agave source-system integrations
+  type: Integrations
+  url: https://useagave.com/integrations
+- group: commercial
+  href: https://artifacts.apis.io/agave/terms/agave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agave/privacy/agave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agave-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agave/eligibility/agave-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agave-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agave/ai-preferences/agave-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agave-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agave/data-license/agave-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agave-data-license.yml
 created: '2025-03-01'
 description: Agave is a unified API platform for the construction industry, enabling software companies and contractors to read and write data across 100+ construction and accounting software systems including Procore, Autodesk Build, QuickBooks, Sage, Viewpoint, and more.
 examples:
@@ -794,6 +1031,27 @@ finops:
   slug: agave-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/agave.png
+integrations:
+- description: Full read/write integration with Procore for projects, budgets, contracts, commitments, and documents.
+  name: Procore
+- description: Integration with Autodesk Build for project management and document storage.
+  name: Autodesk Build
+- description: Integration with QuickBooks Online for job costing, invoices, and financial data.
+  name: QuickBooks Online
+- description: Integration with Sage 100 Contractor for construction job costing and accounting.
+  name: Sage 100 Contractor
+- description: Integration with Sage Intacct cloud ERP for construction financial management.
+  name: Sage Intacct
+- description: Integration with Viewpoint Vista for construction ERP including SQL-based data access.
+  name: Viewpoint Vista
+- description: Integration with ServiceTitan for field service management and job costing.
+  name: ServiceTitan
+- description: Integration with Acumatica cloud ERP for construction financial management.
+  name: Acumatica
+- description: Integration with Foundation construction accounting software.
+  name: Foundation
+- description: Integration with CMiC enterprise construction ERP platform.
+  name: CMiC
 json_schemas:
 - name: BudgetList
   property_count: 3
@@ -930,12 +1188,12 @@ overview: 'Agave is listed with 18 APIs on the [APIs.io](https://apis.io/) netwo
   The Agave catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Agave''s developer surface includes authentication, developer portal, getting-started guide, pricing, code examples, engineering blog, changelog, and 105 more developer resources.'
+  Agave''s developer surface includes authentication, developer portal, getting-started guide, pricing, code examples, engineering blog, changelog, and 111 more developer resources.'
 plans:
 - name: Agave Plans Pricing
   plan_count: 0
   slug: agave-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 4
   name: Agave Rate Limits
@@ -966,9 +1224,26 @@ rules:
   slug: agave-spectral-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 59.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.07
+      facet: regulatory
+      mean: 15.1
+      score: 28.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.62
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
@@ -976,13 +1251,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 35.6
-    developer_ergonomics: 78.0
+    contract_quality: 36.9
+    developer_ergonomics: 76.2
     discoverability: 70.0
-    operational_transparency: 84.2
-  previous_composite: 59.8
+    operational_transparency: 78.6
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1002,9 +1277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1018,7 +1293,7 @@ security:
 - kind: domain-security
   name: Agave Domain Security
   slug: agave-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Agave Trust Center
   slug: agave-trust-center
@@ -1027,12 +1302,16 @@ skill_count: 4
 skills:
 - name: Link a construction source system to Agave
   slug: agave-link-a-source-system
+  url: https://artifacts.apis.io/agave/skills/agave-link-a-source-system.md
 - name: Post an AP invoice with line items into the customer's ERP
   slug: agave-post-ap-invoice
+  url: https://artifacts.apis.io/agave/skills/agave-post-ap-invoice.md
 - name: Read a project's job-cost position
   slug: agave-read-job-cost-position
+  url: https://artifacts.apis.io/agave/skills/agave-read-job-cost-position.md
 - name: Subscribe to Agave webhooks and verify what arrives
   slug: agave-subscribe-to-webhooks
+  url: https://artifacts.apis.io/agave/skills/agave-subscribe-to-webhooks.md
 slug: agave
 tags:
 - Accounting

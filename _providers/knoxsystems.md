@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -71,7 +83,7 @@ common:
   type: PrivacyPolicy
   url: https://knoxsystems.com/policies/privacy-policy
 - group: auth
-  title: ''
+  title: Report a vulnerability to Knox Systems
   type: Security
   url: mailto:support@knoxsystems.com?subject=Vulnerability%20Report%20Submission
 - group: auth
@@ -99,7 +111,7 @@ common:
   type: LLMsTxt
   url: llms/knoxsystems-llms.txt
 - group: other
-  title: ''
+  title: FedRAMP resource library
   type: Resources
   url: https://knoxsystems.com/resources
 - group: other
@@ -122,6 +134,16 @@ common:
   title: ''
   type: ContactSales
   url: https://knoxsystems.com/book-a-meeting
+- group: other
+  href: https://artifacts.apis.io/knoxsystems/privacy/knoxsystems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/knoxsystems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/knoxsystems/compliance/knoxsystems-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/knoxsystems-compliance.yml
 created: '2026-07-17'
 description: Knox Systems is a federal cloud compliance and managed-security company that provides an accelerated path to FedRAMP authorization for SaaS and AI vendors selling into the U.S. government, marketed as "FedRAMP in 90 days for 90% less." Its platform combines a pre-authorized FedRAMP boundary, a deployable Landing Zone, hardened images, and Knox AI — a continuous-monitoring and automated remediation engine trained on federal audit data — running across AWS, Azure, and GCP at FedRAMP Moderate, FedRAMP High, and DISA Impact Level 4. Vendors inherit Knox's authorization and controls rather than pursuing an independent ATO, and Knox reports 15+ authorizations to operate across federal and DoD agencies including DHS, FEMA, the Marine Corps, Treasury, and the VA. Knox Systems is a private company backed by Felicis, and operates a partner-led business rather than a public developer API program — as of this enrichment pass it publishes no public API, developer portal, SDKs, or API documentation.
 image: https://cdn.prod.website-files.com/6795d8efb385360bc692d663/686aa5134fc3fa66790ecbdc_KNOX%20Logo%20KO.svg
@@ -133,17 +155,28 @@ network: true
 overview: 'Knox Systems is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Compliance, Security, Government, and FedRAMP.
 
 
-  Knox Systems'' developer surface includes engineering blog, pricing, and 17 more developer resources.'
+  Knox Systems'' developer surface includes engineering blog, pricing, and 19 more developer resources.'
 plans:
-- name: Knoxsystems Plans Pricing
+- name: Knox Systems Plans Pricing
   plan_count: 1
   slug: knoxsystems-plans-pricing
-random_paper: 16
+random_paper: 0
 score:
   band: emerging
-  composite: 21.1
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 13.3
+      score: 25.5
+      weight: 0.15
+    base: 19.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.03
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -151,13 +184,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 21.1
+    operational_transparency: 9.5
+  previous_composite: 21.0
   provenance:
     conformance: first-party
   regulatory:
@@ -169,9 +202,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -180,11 +213,11 @@ score:
 screenshot: https://apis.io/screenshots/knoxsystems/knoxsystems-2026-07-25T224019.png
 security:
 - kind: domain-security
-  name: Knoxsystems Domain Security
+  name: Knox Systems Domain Security
   slug: knoxsystems-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Knoxsystems Vulnerability Disclosure
+  name: Knox Systems Vulnerability Disclosure
   slug: knoxsystems-vulnerability-disclosure
   summary_line: Hackerone · contact published
 slug: knoxsystems

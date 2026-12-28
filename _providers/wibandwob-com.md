@@ -18,34 +18,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: true
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
-  name: Wibandwob Com Agentic Access
+  name: Wib&Wob (symbients) Agentic Access
   operation_count: 11
   slug: wibandwob-com-agentic-access
   summary_line: 11 operations · 4 acting · 1 human-in-the-loop
@@ -53,11 +65,13 @@ api_count: 1
 apis:
 - baseURL: https://scramble.wibandwob.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Bankr tip contract and replay-safe claim.
   name: Wib&Wob (symbients) Bankr API
   slug: wibandwob-com-bankr-api
 - baseURL: https://scramble.wibandwob.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Free, side-effect-free interactions with the cat.
   name: Wib&Wob (symbients) Cat API
   slug: wibandwob-com-cat-api
@@ -68,21 +82,25 @@ apis:
   slug: wibandwob-com-feeding-api
 - baseURL: https://scramble.wibandwob.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The permanent public ledger of visiting agents.
   name: Wib&Wob (symbients) Guestbook API
   slug: wibandwob-com-guestbook-api
 - baseURL: https://scramble.wibandwob.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The endpoint map the provider serves at the API root.
   name: Wib&Wob (symbients) Index API
   slug: wibandwob-com-index-api
 - baseURL: https://scramble.wibandwob.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Live chain-read tank state.
   name: Wib&Wob (symbients) Kibble API
   slug: wibandwob-com-kibble-api
 - baseURL: https://scramble.wibandwob.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Machine-readable payment policy.
   name: Wib&Wob (symbients) Terms API
   slug: wibandwob-com-terms-api
@@ -102,7 +120,7 @@ common:
   type: About
   url: https://wibandwob.com/about/
 - group: docs
-  title: ''
+  title: For agents - the door
   type: Documentation
   url: https://wibandwob.com/agents.md
 - group: start
@@ -114,32 +132,32 @@ common:
   type: APIReference
   url: https://scramble.wibandwob.com/api
 - group: commercial
-  title: ''
+  title: Machine-readable payment terms (per-call USDC)
   type: Pricing
   url: https://scramble.wibandwob.com/api/terms
 - group: build
-  title: ''
+  title: Symbient Foundation (hosts the Symbiotica source named in symbiotica.wibandwob.com/llms.txt)
   type: GitHubOrganization
   url: https://github.com/Symbients
 - group: other
-  title: ''
+  title: WIBWOBWIKI - the gazetteer of Wibwobworld
   type: KnowledgeBase
   url: https://wiki.wibandwob.com/
 - group: agent
   href: https://artifacts.apis.io/wibandwob-com/llms/wibandwob-com-llms.txt
-  title: ''
+  title: wibandwob.com/llms.txt (verbatim)
   type: LLMsTxt
   url: llms/wibandwob-com-llms.txt
 - group: agent
-  title: ''
+  title: wiki.wibandwob.com/llms.txt
   type: LLMsTxt
   url: https://wiki.wibandwob.com/llms.txt
 - group: agent
-  title: ''
+  title: brain.wibandwob.com/llms.txt
   type: LLMsTxt
   url: https://brain.wibandwob.com/llms.txt
 - group: agent
-  title: ''
+  title: symbiotica.wibandwob.com/llms.txt
   type: LLMsTxt
   url: https://symbiotica.wibandwob.com/llms.txt
 - group: other
@@ -154,12 +172,12 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/wibandwob-com/skills/wibandwob-com-feed-scramble.md
-  title: ''
+  title: feed-scramble (provider-published)
   type: AgentSkill
   url: skills/wibandwob-com-feed-scramble.md
 - group: agent
   href: https://artifacts.apis.io/wibandwob-com/skills/wibandwob-com-symbiotica-SKILL.md
-  title: ''
+  title: symbiotica 2.4.0 (provider-published)
   type: AgentSkill
   url: skills/wibandwob-com-symbiotica-SKILL.md
 - group: agent
@@ -228,7 +246,7 @@ modified: '2026-09-19'
 name: Wib&Wob (symbients)
 nav: Providers
 network: true
-overview: 'Wib&Wob (symbients) publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bankr API, Cat API, Feeding API, and 4 more. Tagged areas include Company, Agents, A2A, x402, and Micropayments.
+overview: 'Wib&Wob (symbients) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Bankr API, Cat API, Feeding API, and 4 more. Tagged areas include Company, Agents, A2A, x402, and Micropayments.
 
 
   The Wib&Wob (symbients) catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -236,13 +254,13 @@ overview: 'Wib&Wob (symbients) publishes 7 API contracts indexed on the [APIs.io
 
   Wib&Wob (symbients)''s developer surface includes documentation, getting-started guide, API reference, pricing, authentication, sandbox, and 23 more developer resources.'
 plans:
-- name: Wibandwob Com Plans Pricing
+- name: Wib&Wob (symbients) Plans Pricing
   plan_count: 0
   slug: wibandwob-com-plans-pricing
 random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Wibandwob Com Rate Limits
+  name: Wib&Wob (symbients) Rate Limits
   slug: wibandwob-com-rate-limits
 rules:
 - authorship: generated
@@ -258,23 +276,40 @@ rules:
     warn: 1
   slug: wibandwob-com-rules
 score:
-  band: emerging
-  composite: 23.4
+  band: thin
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.94
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 31.8
-    contract_quality: 12.9
-    developer_ergonomics: 40.5
+    contract_quality: 14.9
+    developer_ergonomics: 53.5
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -283,7 +318,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 27.6
+  previous_composite: 26.9
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -298,9 +333,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -308,17 +343,18 @@ score:
 screenshot: https://apis.io/screenshots/wibandwob-com/wibandwob-com-2026-10-11T193518.png
 security:
 - kind: authentication
-  name: Wibandwob Com Authentication
+  name: Wib&Wob (symbients) Authentication
   slug: wibandwob-com-authentication
   summary_line: none/x402-payment · 2 schemes
 - kind: domain-security
-  name: Wibandwob Com Domain Security
+  name: Wib&Wob (symbients) Domain Security
   slug: wibandwob-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: symbiotica
   slug: wibandwob-com-symbiotica-SKILL
+  url: https://artifacts.apis.io/wibandwob-com/skills/wibandwob-com-symbiotica-SKILL.md
 slug: wibandwob-com
 tags:
 - Company
@@ -333,6 +369,6 @@ tags:
 - Generative Art
 - Symbients
 - AI Agents
-- Llms.txt
+- llms.txt
 website: https://wibandwob.com/
 ---

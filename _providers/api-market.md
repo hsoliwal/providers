@@ -25,26 +25,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-12-26'
 api_count: 15
 apis:
 - description: 'Hosted remote MCP server (Streamable HTTP) that lets AI agents discover and call the APIs listed on API.market through five tools: search_apis, get_api_tools, call_api, check_usage and manage_subscrip'
@@ -58,62 +70,62 @@ apis:
   slug: api-market-usage-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The API.market API API from API.market — 2 operation(s) for api.market api.
+  description: The API.market API API from API.market, for api.market api.
   name: API.market API.market API
   slug: api-market-api-market-api-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The Bridgeml API from API.market — 2 operation(s) for bridgeml.
+  description: The Bridgeml API from API.market, for bridgeml.
   name: API.market Bridgeml API
   slug: api-market-bridgeml-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The Images API from API.market — 2 operation(s) for images.
+  description: The Images API from API.market, for images.
   name: API.market Images API
   slug: api-market-images-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The Magicapi API from API.market — 33 operation(s) for magicapi.
+  description: The Magicapi API from API.market, for magicapi.
   name: API.market Magicapi API
   slug: api-market-magicapi-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The MCP API from API.market — 1 operation(s) for mcp.
+  description: The MCP API from API.market, for mcp.
   name: API.market MCP API
   slug: api-market-mcp-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The Models API from API.market — 1 operation(s) for models.
+  description: The Models API from API.market, for models.
   name: API.market Models API
   slug: api-market-models-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The Pipfeed API from API.market — 3 operation(s) for pipfeed.
+  description: The Pipfeed API from API.market, for pipfeed.
   name: API.market Pipfeed API
   slug: api-market-pipfeed-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The Predictions API from API.market — 1 operation(s) for predictions.
+  description: The Predictions API from API.market, for predictions.
   name: API.market Predictions API
   slug: api-market-predictions-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The Status API from API.market — 1 operation(s) for status.
+  description: The Status API from API.market, for status.
   name: API.market Status API
   slug: api-market-status-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The Subscription API from API.market — 2 operation(s) for subscription.
+  description: The Subscription API from API.market, for subscription.
   name: API.market Subscription API
   slug: api-market-subscription-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The Toonme Api API from API.market — 4 operation(s) for toonme api.
+  description: The Toonme Api API from API.market, for toonme api.
   name: API.market Toonme API
   slug: api-market-toonme-api-api
 - baseURL: https://prod.api.market
   baseurl_source: declared
-  description: The User API from API.market — 3 operation(s) for user.
+  description: The User API from API.market, for user.
   name: API.market User API
   slug: api-market-user-api
 artifact_total: 23
@@ -284,12 +296,37 @@ common:
   title: ''
   type: GettingStarted
   url: https://api.market/mcp
+- group: commercial
+  href: https://artifacts.apis.io/api-market/terms/api-market-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/api-market-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/api-market/privacy/api-market-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/api-market-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/api-market/eligibility/api-market-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/api-market-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/api-market/ai-preferences/api-market-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/api-market-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/api-market/data-license/api-market-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/api-market-data-license.yml
 created: '2026-09-25'
 description: API.market (Noveum) is an API marketplace launched in April 2024 where developers discover, subscribe to and call third-party APIs and AI models with one account, one x-api-market-key and unified billing, and where sellers import an OpenAPI source, set pricing plans and get paid. The platform itself exposes a hosted MCP gateway at https://api.market/api/mcp/gateway (Streamable HTTP, OAuth 2.1 with dynamic client registration, or API key) with five tools (search_apis, get_api_tools, call_api, check_usage, manage_subscription), a Subscription Management REST API and a read-only Usage API. Individual APIs sold on the marketplace belong to their own providers and are not listed here.
 finops:
 - has_sources: true
   method: derived
-  name: Api Market Finops
+  name: API.market Finops
   primary_unit: ''
   service_category: ''
   slug: api-market-finops
@@ -310,15 +347,15 @@ overview: 'API.market is listed with 15 APIs on the [APIs.io](https://apis.io/) 
   The API.market catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  API.market''s developer surface includes pricing, changelog, authentication, documentation, getting-started guide, engineering blog, support, and 30 more developer resources.'
+  API.market''s developer surface includes pricing, changelog, authentication, documentation, getting-started guide, engineering blog, support, and 35 more developer resources.'
 plans:
-- name: Api Market Plans Pricing
+- name: API.market Plans Pricing
   plan_count: 1
   slug: api-market-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 2
-  name: Api Market Rate Limits
+  name: API.market Rate Limits
   slug: api-market-rate-limits
 rules:
 - authorship: generated
@@ -334,29 +371,46 @@ rules:
     warn: 4
   slug: api-market-rules
 scopes:
-- name: Api Market Scopes
+- name: API.market Scopes
   scope_count: 2
   slug: api-market-scopes
   summary_line: 2 scopes
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.03
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 12.5
-    developer_ergonomics: 33.3
+    contract_quality: 9.9
+    developer_ergonomics: 46.5
     discoverability: 80.0
-    operational_transparency: 47.4
-  previous_composite: 44.6
+    operational_transparency: 57.1
+  previous_composite: 46.0
   provenance:
     conformance: first-party
     contracts:
@@ -370,21 +424,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/api-market/api-market-2026-10-11T095936.png
 security:
 - kind: authentication
-  name: Api Market Authentication
+  name: API.market Authentication
   slug: api-market-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Api Market Domain Security
+  name: API.market Domain Security
   slug: api-market-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: api-market

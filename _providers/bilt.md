@@ -10,34 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: External backend contract for integrators using the Bilt Checkout SDK, documented at developers.bilt.com. No owned OpenAPI spec found on Bilt's own domain.
@@ -64,6 +75,11 @@ asyncapis:
   name: Bilt Webhooks
   slug: bilt-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/bilt/capabilities/bilt-capability-edges.yml
+  title: BILT Business Capability Map
+  type: CapabilityMap
+  url: capabilities/bilt-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/bilt/rules/bilt-rules.yml
   title: ''
@@ -150,6 +166,11 @@ common:
   title: ''
   type: Website
   url: https://www.bilt.com
+- group: other
+  href: https://artifacts.apis.io/bilt/compliance/bilt-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bilt-compliance.yml
 coverage:
   checked: '2026-09-28'
   detail: The only OpenAPI spec found is hosted at partnerapi.biltrewards.com, not on Bilt's own domain.
@@ -171,14 +192,14 @@ modified: '2026-09-28'
 name: BILT
 nav: Providers
 network: true
-overview: 'BILT publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Default payment method API, Headless payments API, One-time payments API, and 1 more. Tagged areas include Fintech, Loyalty, Payments, RentRewards, and Credit Cards.
+overview: 'BILT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Default payment method API, Headless payments API, One-time payments API, and 1 more. Tagged areas include Fintech, Loyalty, Payments, Rent Rewards, and Credit Cards.
 
 
   The BILT catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BILT''s developer surface includes documentation, API reference, and 16 more developer resources.'
-random_paper: 19
+  BILT''s developer surface includes documentation, API reference, and 18 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -194,23 +215,40 @@ rules:
   slug: bilt-rules
 score:
   band: emerging
-  composite: 18.0
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 19.5
+      score: 10.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 22.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.59
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
-    access_clarity: 3.9
+    access_clarity: 10.6
     contract_governance: 22.0
     contract_quality: 29.1
-    developer_ergonomics: 8.3
+    developer_ergonomics: 16.3
     discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 20.8
+    operational_transparency: 7.1
+  previous_composite: 20.6
   provenance:
     conformance: derived
     contracts:
@@ -224,9 +262,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -234,7 +272,7 @@ score:
 screenshot: https://apis.io/screenshots/bilt/bilt-2026-10-11T102217.png
 security:
 - kind: domain-security
-  name: Bilt Domain Security
+  name: BILT Domain Security
   slug: bilt-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: bilt
@@ -242,7 +280,7 @@ tags:
 - Fintech
 - Loyalty
 - Payments
-- RentRewards
+- Rent Rewards
 - Credit Cards
 - Real Estate
 website: https://www.bilt.com

@@ -17,54 +17,92 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - baseURL: https://api.suzanne3d.com
   baseurl_source: declared
   description: Submit text-to-3D and photo-to-3D jobs
   name: Suzanne Generations API
+  phrasing_intents:
+  - id: createTextTo3dGeneration
+    intent: Generate a textured 3D mesh from a text prompt
+    question: How do I turn a text description into a textured 3D mesh?
+  - id: createPhotoTo3dGeneration
+    intent: Generate a textured 3D mesh from photos
+    question: Can I turn a photo into a textured 3D model?
+  phrasing_ops: 2
   slug: suzanne3d-generations-api
 - baseURL: https://api.suzanne3d.com
   baseurl_source: declared
   description: Poll and cancel jobs
   name: Suzanne Jobs API
+  phrasing_intents:
+  - id: getJob
+    intent: Check a 3D job's status
+    question: Has my textured 3D mesh finished processing?
+  - id: cancelJob
+    intent: Cancel a 3D job
+    question: Can I cancel a 3D job that is still queued or running?
+  phrasing_ops: 2
   slug: suzanne3d-jobs-api
 - baseURL: https://api.suzanne3d.com
   baseurl_source: declared
   description: Download finished meshes
   name: Suzanne Models API
+  phrasing_intents:
+  - id: downloadModel
+    intent: Download a generated 3D model
+    question: How do I download the textured mesh from a finished Suzanne job?
+  phrasing_ops: 1
   slug: suzanne3d-models-api
 - baseURL: https://api.suzanne3d.com
   baseurl_source: declared
   description: Presigned image uploads
   name: Suzanne Uploads API
+  phrasing_intents:
+  - id: createUpload
+    intent: Get a presigned URL to upload an image
+    question: How do I upload a JPEG or PNG so Suzanne can turn it into a 3D mesh?
+  phrasing_ops: 1
   slug: suzanne3d-uploads-api
 artifact_total: 21
 common:
@@ -236,6 +274,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/suzanne3d-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/suzanne3d/terms/suzanne3d-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/suzanne3d-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/suzanne3d/privacy/suzanne3d-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/suzanne3d-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/suzanne3d/eligibility/suzanne3d-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/suzanne3d-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/suzanne3d/data-license/suzanne3d-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/suzanne3d-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -248,7 +306,7 @@ description: 'Suzanne (Suzanne 3D Inc., San Francisco) is an AI industrial-desig
 finops:
 - has_sources: true
   method: derived
-  name: Suzanne3D Finops
+  name: Suzanne Finops
   primary_unit: subscription
   service_category: ''
   slug: suzanne3d-finops
@@ -289,18 +347,18 @@ overview: 'Suzanne is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
   The Suzanne catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Suzanne''s developer surface includes pricing, sandbox, authentication, documentation, API reference, getting-started guide, signup flow, and 30 more developer resources.'
+  Suzanne''s developer surface includes pricing, sandbox, authentication, documentation, API reference, getting-started guide, signup flow, and 34 more developer resources.'
 plans:
-- name: Suzanne3D Plans Pricing
+- name: Suzanne Plans Pricing
   plan_count: 3
   slug: suzanne3d-plans-pricing
-- name: Suzanne3D Price Estimates
+- name: Suzanne Price Estimates
   plan_count: 0
   slug: suzanne3d-price-estimates
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 8
-  name: Suzanne3D Rate Limits
+  name: Suzanne Rate Limits
   slug: suzanne3d-rate-limits
 rules:
 - authorship: generated
@@ -317,23 +375,40 @@ rules:
   slug: suzanne3d-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 17.9
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.04
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.5
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 29.9
-    developer_ergonomics: 37.5
+    contract_quality: 34.0
+    developer_ergonomics: 57.6
     discoverability: 71.4
-    operational_transparency: 44.7
-  previous_composite: 55.7
+    operational_transparency: 28.6
+  previous_composite: 42.0
   provenance:
     conformance: derived
     contracts:
@@ -348,33 +423,35 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/suzanne3d/suzanne3d-2026-10-11T130510.png
 security:
 - kind: authentication
-  name: Suzanne3D Authentication
+  name: Suzanne Authentication
   slug: suzanne3d-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Suzanne3D Domain Security
+  name: Suzanne Domain Security
   slug: suzanne3d-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Suzanne3D Vulnerability Disclosure
+  name: Suzanne Vulnerability Disclosure
   slug: suzanne3d-vulnerability-disclosure
   summary_line: contact published
 skill_count: 2
 skills:
 - name: suzanne3d-generate-mesh-from-photos
   slug: suzanne3d-generate-mesh-from-photos
+  url: https://artifacts.apis.io/suzanne3d/skills/suzanne3d-generate-mesh-from-photos.md
 - name: suzanne3d-generate-mesh-from-text
   slug: suzanne3d-generate-mesh-from-text
+  url: https://artifacts.apis.io/suzanne3d/skills/suzanne3d-generate-mesh-from-text.md
 slug: suzanne3d
 tags:
 - Company

@@ -19,37 +19,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-06'
+  score: 62.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 52
+- acting_count: 54
   human_in_the_loop: 2
-  name: Mux Com Agentic Access
-  operation_count: 124
+  name: Mux Agentic Access
+  operation_count: 128
   slug: mux-com-agentic-access
-  summary_line: 124 operations · 52 acting · 2 human-in-the-loop
+  summary_line: 128 operations · 54 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - description: Mux Webhooks deliver signed HTTP callbacks for asset, upload, live stream, and robots job lifecycle events (video.asset.created, video.asset.ready, video.live_stream.active, video.upload.asset_created
@@ -102,37 +114,6 @@ apis:
   slug: mux-com-ask-questions-api
 - baseURL: https://api.mux.com
   baseurl_source: declared
-  description: An asset refers to a piece of media content that is stored or is being live streamed through the Mux system. An asset always has a duration and one or more tracks (audio, video, and text data). The me
-  name: Mux Assets API
-  phrasing_intents:
-  - id: listAssets
-    intent: List video assets
-    question: Which video assets are in my Mux environment?
-  - id: createAsset
-    intent: Create a video asset
-    question: How do I create a new video asset in Mux from a file?
-  - id: getAsset
-    intent: Get a video asset's details
-    question: Is my video asset ready to play yet?
-  - id: updateAsset
-    intent: Update a video asset
-    question: Can I change settings on a video asset after it's created?
-  - id: deleteAsset
-    intent: Delete a video asset
-    question: How do I permanently delete a video from Mux?
-  - id: get-asset-input-info
-    intent: See the inputs used to create an asset
-    question: What source files and input settings were used to build this asset?
-  - id: create-asset-playback-id
-    intent: Add a playback ID to an asset
-    question: How do I get a new playback ID so viewers can stream my asset?
-  - id: get-asset-playback-id
-    intent: Get an asset's playback ID details
-    question: What policy is set on a particular playback ID of my asset?
-  phrasing_ops: 17
-  slug: mux-com-assets-api
-- baseURL: https://api.mux.com
-  baseurl_source: declared
   description: APIs for retrieving captions and transcripts from videos hosted using Mux that have had captions generated automatically.
   name: Mux Captions and Transcripts API
   phrasing_intents:
@@ -170,25 +151,6 @@ apis:
     question: How do I see individual CDN hops in the video_cdn_trace dimension?
   phrasing_ops: 3
   slug: mux-com-dimensions-api
-- baseURL: https://api.mux.com
-  baseurl_source: declared
-  description: Direct upload allows you to push assets directly to Mux storage instead of needing to go through your own first. When you create a new direct upload, we'll give you back a signed URL for a Google Clou
-  name: Mux Direct Uploads API
-  phrasing_intents:
-  - id: listUploads
-    intent: List direct uploads
-    question: Which direct uploads have been created in my environment?
-  - id: createUpload
-    intent: Create a direct upload URL
-    question: How do I let users upload a video straight from their browser?
-  - id: getUpload
-    intent: Check a direct upload's status
-    question: Has a user's direct upload finished and turned into an asset?
-  - id: cancel-direct-upload
-    intent: Cancel a pending direct upload
-    question: How do I stop a direct upload that hasn't completed yet?
-  phrasing_ops: 4
-  slug: mux-com-direct-uploads-api
 - baseURL: https://api.mux.com
   baseurl_source: declared
   description: DRM Configurations allow you to adjust the security level of content delivered through Mux Video's Digital Rights Management (DRM) feature.
@@ -306,37 +268,6 @@ apis:
     question: How do I stop an AI job that's still processing?
   phrasing_ops: 2
   slug: mux-com-jobs-api
-- baseURL: https://api.mux.com
-  baseurl_source: declared
-  description: A Live Stream represents a unique live stream of video being pushed to Mux. It includes configuration details (a Stream Key) for live broadcasting software/hardware and a Playback ID for playing the s
-  name: Mux Live Streams API
-  phrasing_intents:
-  - id: listLiveStreams
-    intent: List live streams (live_streams path)
-    question: Is there an older underscore live_streams route to list my streams?
-  - id: createLiveStream
-    intent: Create a live stream (live_streams path)
-    question: Can I create a live stream through the live_streams underscore route?
-  - id: getLiveStream
-    intent: Get a live stream (live_streams path)
-    question: Can I fetch a stream's details through the underscore live_streams route?
-  - id: create-live-stream
-    intent: Create a live stream
-    question: How do I set up a new live stream my encoder can broadcast to?
-  - id: list-live-streams
-    intent: List live streams
-    question: Which of my live streams are currently active?
-  - id: get-live-stream
-    intent: Get a live stream's details
-    question: What's the stream key and status of one of my live streams?
-  - id: delete-live-stream
-    intent: Delete a live stream
-    question: What happens to an active broadcast if I delete the live stream?
-  - id: update-live-stream
-    intent: Update a live stream's settings
-    question: Can I change the latency mode of a stream I already created?
-  phrasing_ops: 22
-  slug: mux-com-live-streams-api
 - baseURL: https://api.mux.com
   baseurl_source: declared
   description: Historical metrics are used for tracking KPIs, diagnosing issues, and measuring viewers' quality of experience. Metrics are calculated using the video views that have been completed and are bucketed o
@@ -602,9 +533,85 @@ apis:
   slug: mux-com-playback-ids-api
 - baseURL: https://api.mux.com
   baseurl_source: declared
-  description: The Mux API API from Mux — 0 operation(s) for mux api.
-  name: Mux API
-  slug: mux-com-mux-api-api
+  description: Manage video on-demand assets.
+  name: Mux Assets API
+  phrasing_intents:
+  - id: create-asset
+    intent: Create a video asset
+    question: How do I create a new video asset in Mux from a file?
+  - id: list-assets
+    intent: List video assets
+    question: Which video assets are in my Mux environment?
+  - id: get-asset
+    intent: Get a video asset's details
+    question: Is my video asset ready to play yet?
+  - id: delete-asset
+    intent: Delete a video asset
+    question: How do I permanently delete a video from Mux?
+  - id: update-asset
+    intent: Update a video asset
+    question: Can I change settings on a video asset after it's created?
+  - id: get-asset-input-info
+    intent: See the inputs used to create an asset
+    question: What source files and input settings were used to build this asset?
+  - id: create-asset-playback-id
+    intent: Add a playback ID to an asset
+    question: How do I get a new playback ID so viewers can stream my asset?
+  - id: get-asset-playback-id
+    intent: Get an asset's playback ID details
+    question: What policy is set on a particular playback ID of my asset?
+  phrasing_ops: 17
+  slug: mux-com-assets-api
+- baseURL: https://api.mux.com
+  baseurl_source: declared
+  description: Create direct upload URLs and inspect upload status.
+  name: Mux Direct Uploads API
+  phrasing_intents:
+  - id: create-direct-upload
+    intent: Create a direct upload URL
+    question: How do I let users upload a video straight from their browser?
+  - id: list-direct-uploads
+    intent: List direct uploads
+    question: Which direct uploads have been created in my environment?
+  - id: get-direct-upload
+    intent: Check a direct upload's status
+    question: Has a user's direct upload finished and turned into an asset?
+  - id: cancel-direct-upload
+    intent: Cancel a pending direct upload
+    question: How do I stop a direct upload that hasn't completed yet?
+  phrasing_ops: 4
+  slug: mux-com-direct-uploads-api
+- baseURL: https://api.mux.com
+  baseurl_source: declared
+  description: Create and manage live streams.
+  name: Mux Live Streams API
+  phrasing_intents:
+  - id: create-live-stream
+    intent: Create a live stream
+    question: How do I set up a new live stream my encoder can broadcast to?
+  - id: list-live-streams
+    intent: List live streams
+    question: Which of my live streams are currently active?
+  - id: get-live-stream
+    intent: Get a live stream's details
+    question: What's the stream key and status of one of my live streams?
+  - id: delete-live-stream
+    intent: Delete a live stream
+    question: What happens to an active broadcast if I delete the live stream?
+  - id: update-live-stream
+    intent: Update a live stream's settings
+    question: Can I change the latency mode of a stream I already created?
+  - id: create-live-stream-playback-id
+    intent: Add a playback ID to a live stream
+    question: How do I get another playback URL for viewers of my live stream?
+  - id: get-live-stream-playback-id
+    intent: Get a live stream's playback ID
+    question: What policy does one of my live stream's playback IDs use?
+  - id: delete-live-stream-playback-id
+    intent: Remove a playback ID from a live stream
+    question: Will deleting a live stream's playback ID stop the broadcast ingest?
+  phrasing_ops: 22
+  slug: mux-com-live-streams-api
 - baseURL: https://api.mux.com
   baseurl_source: declared
   description: 'The Mux Data Real-time API has been deprecated, please refer to the Mux Data `Monitoring` APIs which provide the same functionality. Mux Data Monitoring metrics are available to Mux Data customers on '
@@ -706,7 +713,11 @@ arazzos:
 - description: List recent video views in a timeframe, then fetch the full detail of the first matching view.
   name: Mux Video View Drilldown
   slug: mux-com-video-view-drilldown-workflow
-artifact_total: 155
+artifact_total: 234
+asyncapis:
+- description: ''
+  name: Mux Com Webhooks
+  slug: mux-com-webhooks
 collections:
 - collection_type: postman
   name: Mux API
@@ -823,9 +834,111 @@ collections:
   name: Mux API
   slug: open-mux
 common:
+- group: build
+  href: https://artifacts.apis.io/mux-com/cli/mux-com-cli.yml
+  title: ''
+  type: CLI
+  url: cli/mux-com-cli.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://dashboard.mux.com/login
+- group: design
+  href: https://artifacts.apis.io/mux-com/rules/mux-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mux-com-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/mux-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/mux-com/asyncapi/mux-com-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/mux-com-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/mux-com/data-model/mux-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/mux-com-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/mux-com/changelog/mux-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/mux-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/mux-com/errors/mux-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mux-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mux-com/conformance/mux-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mux-com-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/mux-com/overlays/mux-com-animated-images-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mux-com-animated-images-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/mux-com/llms/mux-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mux-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/mux-com/mcp/mux-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/mux-com-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/mux-com/well-known/mux-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mux-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/mux-com/well-known/mux-com-mux-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mux-com-mux-security.txt
+- group: auth
+  href: https://artifacts.apis.io/mux-com/well-known/mux-com-data-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mux-com-data-security.txt
+- group: agent
+  href: https://artifacts.apis.io/mux-com/well-known/mux-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mux-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mux-com/hosts/mux-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mux-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/mux-com/integrations/mux-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/mux-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/mux-com/vendors/mux-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mux-com-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.mux.com/video-glossary/webhook
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.mux.com/team
 - group: other
   href: https://artifacts.apis.io/mux-com/capabilities/mux-com-capability-edges.yml
-  title: ''
+  title: Mux Business Capability Map
   type: CapabilityMap
   url: capabilities/mux-com-capability-edges.yml
 - group: agent
@@ -859,268 +972,268 @@ common:
   url: https://www.postman.com/kinlaneapi/mux/overview
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-account-delivery-usage-workflow.yml
-  title: ''
+  title: Mux Account Delivery Usage Audit
   type: Arazzo
   url: arazzo/mux-com-account-delivery-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-ai-summarize-asset-workflow.yml
-  title: ''
+  title: Mux AI Summarize Asset
   type: Arazzo
   url: arazzo/mux-com-ai-summarize-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-annotation-manage-workflow.yml
-  title: ''
+  title: Mux Manage Data Annotation
   type: Arazzo
   url: arazzo/mux-com-annotation-manage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-asset-add-caption-track-workflow.yml
-  title: ''
+  title: Mux Add Caption Track to Asset
   type: Arazzo
   url: arazzo/mux-com-asset-add-caption-track-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-asset-add-playback-id-workflow.yml
-  title: ''
+  title: Mux Add Playback ID to Asset
   type: Arazzo
   url: arazzo/mux-com-asset-add-playback-id-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-asset-library-drilldown-workflow.yml
-  title: ''
+  title: Mux Asset Library Drilldown
   type: Arazzo
   url: arazzo/mux-com-asset-library-drilldown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-asset-mp4-rendition-workflow.yml
-  title: ''
+  title: Mux Generate Downloadable Static Rendition
   type: Arazzo
   url: arazzo/mux-com-asset-mp4-rendition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-asset-tag-and-cleanup-workflow.yml
-  title: ''
+  title: Mux Asset Tag and Cleanup
   type: Arazzo
   url: arazzo/mux-com-asset-tag-and-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-create-asset-from-url-workflow.yml
-  title: ''
+  title: Mux Create Asset From URL
   type: Arazzo
   url: arazzo/mux-com-create-asset-from-url-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-dimension-exploration-workflow.yml
-  title: ''
+  title: Mux Dimension Exploration
   type: Arazzo
   url: arazzo/mux-com-dimension-exploration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-direct-upload-to-asset-workflow.yml
-  title: ''
+  title: Mux Direct Upload to Ready Asset
   type: Arazzo
   url: arazzo/mux-com-direct-upload-to-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-errors-impact-analysis-workflow.yml
-  title: ''
+  title: Mux Errors Impact Analysis
   type: Arazzo
   url: arazzo/mux-com-errors-impact-analysis-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-incident-drilldown-workflow.yml
-  title: ''
+  title: Mux Incident Drilldown
   type: Arazzo
   url: arazzo/mux-com-incident-drilldown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-live-stream-add-playback-id-workflow.yml
-  title: ''
+  title: Mux Add Playback ID to Live Stream
   type: Arazzo
   url: arazzo/mux-com-live-stream-add-playback-id-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-live-stream-generated-subtitles-workflow.yml
-  title: ''
+  title: Mux Live Stream Generated Subtitles
   type: Arazzo
   url: arazzo/mux-com-live-stream-generated-subtitles-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-live-stream-lifecycle-workflow.yml
-  title: ''
+  title: Mux Live Stream Lifecycle Control
   type: Arazzo
   url: arazzo/mux-com-live-stream-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-live-stream-with-simulcast-workflow.yml
-  title: ''
+  title: Mux Live Stream With Simulcast Target
   type: Arazzo
   url: arazzo/mux-com-live-stream-with-simulcast-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-metric-breakdown-analysis-workflow.yml
-  title: ''
+  title: Mux Metric Breakdown Analysis
   type: Arazzo
   url: arazzo/mux-com-metric-breakdown-analysis-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-metric-timeseries-trend-workflow.yml
-  title: ''
+  title: Mux Metric Timeseries Trend
   type: Arazzo
   url: arazzo/mux-com-metric-timeseries-trend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-monitoring-breakdown-workflow.yml
-  title: ''
+  title: Mux Monitoring Metric Breakdown
   type: Arazzo
   url: arazzo/mux-com-monitoring-breakdown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-playback-restriction-setup-workflow.yml
-  title: ''
+  title: Mux Configure Playback Restriction
   type: Arazzo
   url: arazzo/mux-com-playback-restriction-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-realtime-breakdown-workflow.yml
-  title: ''
+  title: Mux Real-Time Metric Breakdown
   type: Arazzo
   url: arazzo/mux-com-realtime-breakdown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-reset-stream-key-workflow.yml
-  title: ''
+  title: Mux Rotate Live Stream Key
   type: Arazzo
   url: arazzo/mux-com-reset-stream-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-system-signing-key-rotation-workflow.yml
-  title: ''
+  title: Mux Rotate System Signing Key
   type: Arazzo
   url: arazzo/mux-com-system-signing-key-rotation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-url-signing-key-rotation-workflow.yml
-  title: ''
+  title: Mux Rotate URL Signing Key
   type: Arazzo
   url: arazzo/mux-com-url-signing-key-rotation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-video-view-drilldown-workflow.yml
-  title: ''
+  title: Mux Video View Drilldown
   type: Arazzo
   url: arazzo/mux-com-video-view-drilldown-workflow.yml
 - group: company
-  title: ''
+  title: Mux
   type: Website
   url: https://www.mux.com/
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://www.mux.com/docs
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://www.mux.com/docs/api-reference
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://www.mux.com/docs/core/make-your-first-api-request
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://www.mux.com/docs/guides/signing-jwts
 - group: start
-  title: ''
+  title: Dashboard
   type: Console
   url: https://dashboard.mux.com/
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://dashboard.mux.com/signup
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.mux.com/pricing/video
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://www.mux.com/docs/changelog
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.mux.com/blog
 - group: operate
-  title: ''
+  title: Status Page
   type: StatusPage
   url: https://status.mux.com/
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://www.mux.com/support
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.mux.com/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.mux.com/privacy
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://www.mux.com/security
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/muxinc
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/mux/
 - group: company
-  title: ''
+  title: X
   type: X-Twitter
   url: https://x.com/MuxHQ
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/@MuxHQ
 - group: build
-  title: ''
+  title: Node SDK
   type: SDKs
   url: https://github.com/muxinc/mux-node-sdk
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/muxinc/mux-python
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/muxinc/mux-ruby
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/muxinc/mux-php
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/muxinc/mux-go
 - group: build
-  title: ''
+  title: Elixir SDK
   type: SDKs
   url: https://github.com/muxinc/mux-elixir
 - group: build
-  title: ''
+  title: Mux CLI
   type: CLI
   url: https://github.com/muxinc/cli
 - group: build
-  title: ''
+  title: UpChunk (Chunked Upload Library)
   type: SDKs
   url: https://github.com/muxinc/upchunk
 - group: build
-  title: ''
+  title: Mux Elements (Web Components)
   type: SDKs
   url: https://github.com/muxinc/elements
 - group: build
-  title: ''
+  title: Media Chrome (Player Controls)
   type: SDKs
   url: https://github.com/muxinc/media-chrome
 - group: build
-  title: ''
+  title: next-video (Next.js Integration)
   type: SDKs
   url: https://github.com/muxinc/next-video
 - group: build
-  title: ''
+  title: Mux Data SDK for AVPlayer (iOS)
   type: SDKs
   url: https://github.com/muxinc/mux-stats-sdk-avplayer
 - group: build
-  title: ''
+  title: Mux Data SDK for ExoPlayer (Android)
   type: SDKs
   url: https://github.com/muxinc/mux-stats-sdk-exoplayer
 - group: build
-  title: ''
+  title: Swift Upload SDK
   type: SDKs
   url: https://github.com/muxinc/swift-upload-sdk
 - group: build
-  title: ''
+  title: Mux Player Swift
   type: SDKs
   url: https://github.com/muxinc/mux-player-swift
 - group: design
@@ -1161,6 +1274,36 @@ common:
   title: ''
   type: OpenAPI
   url: https://www.mux.com/api-spec.json
+- group: commercial
+  href: https://artifacts.apis.io/mux-com/terms/mux-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mux-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mux-com/privacy/mux-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mux-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mux-com/compliance/mux-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mux-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mux-com/eligibility/mux-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mux-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mux-com/ai-preferences/mux-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mux-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mux-com/data-license/mux-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mux-com-data-license.yml
 created: '2026-05-25'
 description: Mux is a video infrastructure platform that gives developers an end-to-end API for ingesting, encoding, storing, delivering, and analyzing video. The platform spans Mux Video (on-demand and live streaming), Mux Data (quality-of-experience analytics), Mux Robots (AI workflows for captions, chapters, summarization, and moderation), and Mux Player (drop-in playback components). Mux exposes a unified REST API at api.mux.com plus delivery hosts at stream.mux.com, image.mux.com, and stats.mux.com, backed by official SDKs in Node, Python, Ruby, PHP, Go, and Elixir, a CLI, and player integrations across web, iOS, Android, Roku, and major HTML5 players.
 features:
@@ -1195,7 +1338,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Mux Com Finops
+  name: Mux Finops
   primary_unit: minute
   service_category: ''
   slug: mux-com-finops
@@ -1232,6 +1375,235 @@ integrations:
   name: Cloudflare
 - description: No-code workflow automation via Zapier connectors.
   name: Zapier
+json_schemas:
+- name: AnnotationInput
+  property_count: 3
+  slug: mux-com-annotation-input
+- name: AnnotationResponse
+  property_count: 1
+  slug: mux-com-annotation-response
+- name: AskQuestionsJobResponse
+  property_count: 1
+  slug: mux-com-ask-questions-job-response
+- name: CancelJobResponse
+  property_count: 1
+  slug: mux-com-cancel-job-response
+- name: CreateAskQuestionsJobRequest
+  property_count: 2
+  slug: mux-com-create-ask-questions-job-request
+- name: CreateEditCaptionsJobRequest
+  property_count: 2
+  slug: mux-com-create-edit-captions-job-request
+- name: CreateFindKeyMomentsJobRequest
+  property_count: 2
+  slug: mux-com-create-find-key-moments-job-request
+- name: CreateGenerateChaptersJobRequest
+  property_count: 2
+  slug: mux-com-create-generate-chapters-job-request
+- name: CreateLiveStreamRequest
+  property_count: 18
+  slug: mux-com-create-live-stream-request
+- name: CreateModerateJobRequest
+  property_count: 2
+  slug: mux-com-create-moderate-job-request
+- name: CreatePlaybackIDRequest
+  property_count: 2
+  slug: mux-com-create-playback-idrequest
+- name: CreatePlaybackRestrictionRequest
+  property_count: 2
+  slug: mux-com-create-playback-restriction-request
+- name: CreateSimulcastTargetRequest
+  property_count: 3
+  slug: mux-com-create-simulcast-target-request
+- name: CreateStaticRenditionRequest
+  property_count: 2
+  slug: mux-com-create-static-rendition-request
+- name: CreateSummarizeJobRequest
+  property_count: 2
+  slug: mux-com-create-summarize-job-request
+- name: CreateTrackRequest
+  property_count: 7
+  slug: mux-com-create-track-request
+- name: CreateTranscriptionVocabularyRequest
+  property_count: 3
+  slug: mux-com-create-transcription-vocabulary-request
+- name: CreateTranslateCaptionsJobRequest
+  property_count: 2
+  slug: mux-com-create-translate-captions-job-request
+- name: DRMConfigurationResponse
+  property_count: 1
+  slug: mux-com-drmconfiguration-response
+- name: EditCaptionsJobResponse
+  property_count: 1
+  slug: mux-com-edit-captions-job-response
+- name: FindKeyMomentsJobResponse
+  property_count: 1
+  slug: mux-com-find-key-moments-job-response
+- name: GenerateChaptersJobResponse
+  property_count: 1
+  slug: mux-com-generate-chapters-job-response
+- name: GenerateTrackSubtitlesRequest
+  property_count: 1
+  slug: mux-com-generate-track-subtitles-request
+- name: GetAssetOrLiveStreamIdResponse
+  property_count: 1
+  slug: mux-com-get-asset-or-live-stream-id-response
+- name: GetMetricTimeseriesDataResponse
+  property_count: 4
+  slug: mux-com-get-metric-timeseries-data-response
+- name: GetMonitoringBreakdownResponse
+  property_count: 3
+  slug: mux-com-get-monitoring-breakdown-response
+- name: GetMonitoringBreakdownTimeseriesResponse
+  property_count: 3
+  slug: mux-com-get-monitoring-breakdown-timeseries-response
+- name: GetMonitoringHistogramTimeseriesResponse
+  property_count: 4
+  slug: mux-com-get-monitoring-histogram-timeseries-response
+- name: GetMonitoringTimeseriesResponse
+  property_count: 3
+  slug: mux-com-get-monitoring-timeseries-response
+- name: GetOverallValuesResponse
+  property_count: 4
+  slug: mux-com-get-overall-values-response
+- name: GetRealTimeBreakdownResponse
+  property_count: 3
+  slug: mux-com-get-real-time-breakdown-response
+- name: GetRealTimeHistogramTimeseriesResponse
+  property_count: 4
+  slug: mux-com-get-real-time-histogram-timeseries-response
+- name: GetRealTimeTimeseriesResponse
+  property_count: 3
+  slug: mux-com-get-real-time-timeseries-response
+- name: IncidentResponse
+  property_count: 3
+  slug: mux-com-incident-response
+- name: ListAllMetricValuesResponse
+  property_count: 3
+  slug: mux-com-list-all-metric-values-response
+- name: ListAnnotationsResponse
+  property_count: 3
+  slug: mux-com-list-annotations-response
+- name: ListBreakdownValuesResponse
+  property_count: 4
+  slug: mux-com-list-breakdown-values-response
+- name: ListDeliveryUsageResponse
+  property_count: 4
+  slug: mux-com-list-delivery-usage-response
+- name: ListDimensionValuesResponse
+  property_count: 3
+  slug: mux-com-list-dimension-values-response
+- name: ListDimensionsResponse
+  property_count: 3
+  slug: mux-com-list-dimensions-response
+- name: ListDRMConfigurationsResponse
+  property_count: 1
+  slug: mux-com-list-drmconfigurations-response
+- name: ListErrorsResponse
+  property_count: 3
+  slug: mux-com-list-errors-response
+- name: ListExportsResponse
+  property_count: 3
+  slug: mux-com-list-exports-response
+- name: ListFilterValuesResponse
+  property_count: 3
+  slug: mux-com-list-filter-values-response
+- name: ListFiltersResponse
+  property_count: 3
+  slug: mux-com-list-filters-response
+- name: ListIncidentsResponse
+  property_count: 3
+  slug: mux-com-list-incidents-response
+- name: ListInsightsResponse
+  property_count: 4
+  slug: mux-com-list-insights-response
+- name: ListJobsResponse
+  property_count: 2
+  slug: mux-com-list-jobs-response
+- name: ListMonitoringDimensionsResponse
+  property_count: 3
+  slug: mux-com-list-monitoring-dimensions-response
+- name: ListMonitoringMetricsResponse
+  property_count: 3
+  slug: mux-com-list-monitoring-metrics-response
+- name: ListPlaybackRestrictionsResponse
+  property_count: 1
+  slug: mux-com-list-playback-restrictions-response
+- name: ListRealTimeDimensionsResponse
+  property_count: 3
+  slug: mux-com-list-real-time-dimensions-response
+- name: ListRealTimeMetricsResponse
+  property_count: 3
+  slug: mux-com-list-real-time-metrics-response
+- name: ListRelatedIncidentsResponse
+  property_count: 3
+  slug: mux-com-list-related-incidents-response
+- name: ListSigningKeysResponse
+  property_count: 1
+  slug: mux-com-list-signing-keys-response
+- name: ListTranscriptionVocabulariesResponse
+  property_count: 1
+  slug: mux-com-list-transcription-vocabularies-response
+- name: ListVideoViewExportsResponse
+  property_count: 3
+  slug: mux-com-list-video-view-exports-response
+- name: ListVideoViewsResponse
+  property_count: 3
+  slug: mux-com-list-video-views-response
+- name: ModerateJobResponse
+  property_count: 1
+  slug: mux-com-moderate-job-response
+- name: PlaybackRestrictionResponse
+  property_count: 1
+  slug: mux-com-playback-restriction-response
+- name: SigningKeyCreateResponse
+  property_count: 1
+  slug: mux-com-signing-key-create-response
+- name: SigningKeyResponse
+  property_count: 1
+  slug: mux-com-signing-key-response
+- name: StatsCountsResponse
+  property_count: 1
+  slug: mux-com-stats-counts-response
+- name: TranscriptionVocabularyResponse
+  property_count: 1
+  slug: mux-com-transcription-vocabulary-response
+- name: TranslateCaptionsJobResponse
+  property_count: 1
+  slug: mux-com-translate-captions-job-response
+- name: UpdateAssetMP4SupportRequest
+  property_count: 1
+  slug: mux-com-update-asset-mp4-support-request
+- name: UpdateAssetTrackRequest
+  property_count: 4
+  slug: mux-com-update-asset-track-request
+- name: UpdateLiveStreamEmbeddedSubtitlesRequest
+  property_count: 1
+  slug: mux-com-update-live-stream-embedded-subtitles-request
+- name: UpdateLiveStreamGeneratedSubtitlesRequest
+  property_count: 1
+  slug: mux-com-update-live-stream-generated-subtitles-request
+- name: UpdateLiveStreamRequest
+  property_count: 8
+  slug: mux-com-update-live-stream-request
+- name: UpdateReferrerDomainRestrictionRequest
+  property_count: 2
+  slug: mux-com-update-referrer-domain-restriction-request
+- name: UpdateTranscriptionVocabularyRequest
+  property_count: 3
+  slug: mux-com-update-transcription-vocabulary-request
+- name: UpdateUserAgentRestrictionRequest
+  property_count: 2
+  slug: mux-com-update-user-agent-restriction-request
+- name: UploadResponse
+  property_count: 1
+  slug: mux-com-upload-response
+- name: VideoViewResponse
+  property_count: 3
+  slug: mux-com-video-view-response
+- name: WhoAmIResponse
+  property_count: 1
+  slug: mux-com-who-am-iresponse
 jsonld:
 - class_count: 45
   name: Mux Com Context
@@ -1246,24 +1618,24 @@ modified: '2026-09-16'
 name: Mux
 nav: Providers
 network: true
-overview: 'Mux publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Animated Images API, Annotations API, Ask Questions API, and 35 more. Tagged areas include Video Infrastructure, Video Streaming, Live Streaming, Video Analytics, and Video AI.
+overview: 'Mux publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Animated Images API, Annotations API, Ask Questions API, and 34 more. Tagged areas include Video Infrastructure, Video Streaming, Live Streaming, Video Analytics, and Video AI.
 
 
-  The Mux catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Mux catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Mux''s developer surface includes authentication, documentation, API reference, getting-started guide, developer console, signup flow, pricing, and 68 more developer resources.'
+  Mux''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, developer console, and 95 more developer resources.'
 plans:
-- name: Mux Com Plans Pricing
+- name: Mux Plans Pricing
   plan_count: 11
   slug: mux-com-plans-pricing
-- name: Mux Com Price Estimates
+- name: Mux Price Estimates
   plan_count: 0
   slug: mux-com-price-estimates
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 5
-  name: Mux Com Rate Limits
+  name: Mux Rate Limits
   slug: mux-com-rate-limits
 rules:
 - authorship: unmarked
@@ -1280,66 +1652,96 @@ rules:
   slug: mux-com-rules
 score:
   band: exemplar
-  composite: 72.2
+  composite: 76.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.95
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 71.3
+    artifact_dirs: 49
+    catalog_earned: 80.3
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.8
+    catalog_gap: 34.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 25.0
-    contract_quality: 60.1
-    developer_ergonomics: 79.8
-    discoverability: 75.0
-    operational_transparency: 55.3
+    access_clarity: 93.6
+    contract_governance: 29.5
+    contract_quality: 75.7
+    developer_ergonomics: 86.5
+    discoverability: 86.7
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.2
+  previous_composite: 76.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 37
+      total: 36
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/mux-com/mux-com-2026-08-07T184502.png
 security:
 - kind: authentication
-  name: Mux Com Authentication
+  name: Mux Authentication
   slug: mux-com-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Mux Com Domain Security
+  name: Mux Domain Security
   slug: mux-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mux Com Vulnerability Disclosure
+  name: Mux Vulnerability Disclosure
   slug: mux-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Mux Com Trust Center
+  name: Mux Trust Center
   slug: mux-com-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
+  summary_line: trust center published
+skill_count: 3
+skills:
+- name: mux-com-cancel-job
+  slug: mux-com-cancel-job
+  url: https://artifacts.apis.io/mux-com/skills/mux-com-cancel-job.md
+- name: mux-com-create-asset-with-playback-id
+  slug: mux-com-create-asset-with-playback-id
+  url: https://artifacts.apis.io/mux-com/skills/mux-com-create-asset-with-playback-id.md
+- name: mux-com-playback-restriction-management
+  slug: mux-com-playback-restriction-management
+  url: https://artifacts.apis.io/mux-com/skills/mux-com-playback-restriction-management.md
 slug: mux-com
 solutions:
 - description: 100K monthly delivery minutes, up to 10 stored videos, on-demand only, no credit card.

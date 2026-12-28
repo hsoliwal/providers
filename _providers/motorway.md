@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -74,6 +86,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://motorway.co.uk/privacy
+- group: commercial
+  href: https://artifacts.apis.io/motorway/terms/motorway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/motorway-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/motorway/privacy/motorway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/motorway-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/motorway/eligibility/motorway-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/motorway-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/motorway/ai-preferences/motorway-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/motorway-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/motorway/data-license/motorway-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/motorway-data-license.yml
 created: '2026-07-17'
 description: 'Motorway is the UK''s fastest-growing used car marketplace, connecting private sellers with a network of more than 8,000 verified car dealers through a daily online auction. Founded in 2017 and headquartered in London and Brighton, the platform provides instant AI-assisted vehicle valuations, a mobile app that builds a sale-ready car profile, nationwide home collection, same-day payment (Motorway Pay), transport (Motorway Move), and outstanding-finance handling. Over one million people have used Motorway to sell a car. It is a consumer and dealer (B2C/B2B) marketplace rather than a public API provider: no developer portal, OpenAPI, or public API surface is published as of this enrichment pass. Backed by Index Ventures, ICONIQ Growth, BMW i Ventures and LocalGlobe.'
 image: https://static.motorway.co.uk/static/assets_seller/og-website-image-5.e59fc584148069c303fb.png
@@ -85,13 +122,24 @@ network: true
 overview: 'Motorway is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketplace, Automotive, Used Cars, and Car Auction.
 
 
-  Motorway''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 10
+  Motorway''s developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 18
 score:
-  band: minimal
-  composite: 10.1
+  band: emerging
+  composite: 11.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    base: 13.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.87
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,10 +147,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -113,15 +161,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 10.1
+  previous_composite: 11.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

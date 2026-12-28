@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 56.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -56,38 +68,136 @@ apis:
   baseurl_source: declared
   description: Photo collection management
   name: Unsplash Collections API
+  phrasing_intents:
+  - id: listCollections
+    intent: List featured photo collections
+    question: What featured collections are available to curate?
+  - id: createCollection
+    intent: Create a new photo collection
+    question: How do I create a new collection of photos?
+  - id: getCollection
+    intent: Get a photo collection
+    question: How do I look up one collection by ID?
+  - id: updateCollection
+    intent: Update a photo collection
+    question: How do I rename or re-describe an existing collection?
+  - id: deleteCollection
+    intent: Delete a photo collection
+    question: How do I delete a collection I no longer need?
+  - id: getCollectionPhotos
+    intent: List photos in a collection
+    question: Which photos belong to a given collection?
+  - id: addPhotoToCollection
+    intent: Add a photo to a collection
+    question: How do I add a photo to an existing collection?
+  - id: removePhotoFromCollection
+    intent: Remove a photo from a collection
+    question: How do I take a photo out of a collection?
+  phrasing_ops: 9
   slug: unsplash-collections-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: Authenticated user operations
   name: Unsplash Current User API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get my own profile
+    question: How do I see the profile of the user I'm authenticated as?
+  - id: updateCurrentUser
+    intent: Update my own profile
+    question: How do I change my own bio or location?
+  phrasing_ops: 2
   slug: unsplash-current-user-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: Photo browsing and management operations
   name: Unsplash Photos API
+  phrasing_intents:
+  - id: listPhotos
+    intent: List editorial photos
+    question: What's the latest editorial photo feed?
+  - id: getPhoto
+    intent: Get a photo by ID
+    question: How do I fetch one photo from the editorial feed?
+  - id: updatePhoto
+    intent: Update a photo's metadata
+    question: Can I change the description or tags on an editorial photo?
+  - id: getRandomPhoto
+    intent: Get random photos
+    question: Can I get a random photo from a specific collection?
+  - id: getPhotoStatistics
+    intent: Get a photo's statistics
+    question: How many downloads and likes has a photo had?
+  - id: trackPhotoDownload
+    intent: Track a photo download
+    question: How do I track a user downloading an editorial photo?
+  phrasing_ops: 6
   slug: unsplash-photos-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: Search photos, collections, and users
   name: Unsplash Search API
+  phrasing_intents:
+  - id: searchPhotos
+    intent: Search photos by keyword
+    question: How do I find photos of a given subject?
+  - id: searchCollections
+    intent: Search collections by keyword
+    question: How do I find collections about a topic?
+  - id: searchUsers
+    intent: Search users by keyword
+    question: How do I find photographers by name?
+  phrasing_ops: 3
   slug: unsplash-search-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: Platform statistics
   name: Unsplash Stats API
+  phrasing_intents:
+  - id: getStatsTotals
+    intent: Get overall platform statistics
+    question: How many photos and downloads has Unsplash had in total?
+  - id: getStatsMonth
+    intent: Get this month's platform statistics
+    question: How many downloads did Unsplash get this month?
+  phrasing_ops: 2
   slug: unsplash-stats-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: Editorial topic operations
   name: Unsplash Topics API
+  phrasing_intents:
+  - id: listTopics
+    intent: List editorial topics
+    question: What editorial topics are available on Unsplash?
+  - id: getTopic
+    intent: Get an editorial topic
+    question: How do I look up one editorial topic by slug?
+  - id: getTopicPhotos
+    intent: List photos in an editorial topic
+    question: Which photos belong to a given editorial topic?
+  phrasing_ops: 3
   slug: unsplash-topics-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: User profile operations
   name: Unsplash Users API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a user's public profile
+    question: What public details are available for a photographer on Unsplash?
+  - id: listUserPhotos
+    intent: List a user's uploaded photos
+    question: Which photos has a particular photographer uploaded?
+  - id: listUserCollections
+    intent: List a user's collections
+    question: What collections has a photographer created?
+  - id: getUserStatistics
+    intent: Get a user's account statistics
+    question: How many downloads, views and likes has a photographer's account received?
+  phrasing_ops: 4
   slug: unsplash-users-api
-artifact_total: 31
+artifact_total: 33
 collections:
 - collection_type: open
   name: Unsplash Collections API
@@ -114,9 +224,99 @@ collections:
   name: Unsplash API
   slug: open-unsplash
 common:
+- group: design
+  href: https://artifacts.apis.io/unsplash/rules/unsplash-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unsplash-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unsplash/rules/unsplash-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unsplash-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unsplash/json-ld/unsplash-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/unsplash-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/unsplash/vocabulary/unsplash-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/unsplash-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/unsplash/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/unsplash/data-model/unsplash-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/unsplash-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/unsplash/security/unsplash-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/unsplash-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/unsplash/errors/unsplash-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/unsplash-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/unsplash/conformance/unsplash-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/unsplash-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/unsplash/overlays/unsplash-collections-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/unsplash-collections-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/unsplash/llms/unsplash-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/unsplash-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/unsplash/mcp/unsplash-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/unsplash-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/unsplash/well-known/unsplash-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/unsplash-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/unsplash/hosts/unsplash-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/unsplash-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/unsplash/integrations/unsplash-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/unsplash-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/unsplash/vendors/unsplash-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/unsplash-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/unsplash/packages/unsplash-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/unsplash-packages.yml
+- group: build
+  href: https://artifacts.apis.io/unsplash/packages/unsplash-packages.yml
+  title: ''
+  type: Packages
+  url: packages/unsplash-packages.yml
 - group: other
   href: https://artifacts.apis.io/unsplash/capabilities/unsplash-capability-edges.yml
-  title: ''
+  title: Unsplash Business Capability Map
   type: CapabilityMap
   url: capabilities/unsplash-capability-edges.yml
 - group: build
@@ -191,14 +391,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://unsplash.com/documentation/changelog
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/unsplash/refs/heads/main/vocabulary/unsplash-vocabulary.yml
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/unsplash/refs/heads/main/json-ld/unsplash-context.jsonld
 - group: company
   title: ''
   type: Blog
@@ -243,18 +435,18 @@ modified: '2026-05-19'
 name: Unsplash
 nav: Providers
 network: true
-overview: 'Unsplash publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Current User API, Photos API, and 4 more. Tagged areas include Photos, Image, Photography, Stock Photos, and Creative.
+overview: 'Unsplash publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Collections API, Current User API, Photos API, and 4 more. Tagged areas include Photos, Image, Photography, Stock Photos, and Creative.
 
 
   The Unsplash catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Unsplash''s developer surface includes authentication, documentation, GitHub presence, changelog, engineering blog, and 15 more developer resources.'
+  Unsplash''s developer surface includes authentication, documentation, GitHub presence, changelog, engineering blog, and 31 more developer resources.'
 plans:
 - name: Unsplash Plans Pricing
   plan_count: 3
   slug: unsplash-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Unsplash Rate Limits
@@ -290,39 +482,62 @@ scopes:
   summary_line: 8 scopes · authorizationCode
 score:
   band: developing
-  composite: 40.2
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.2
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 68.4
+    artifact_dirs: 40
+    catalog_earned: 63.9
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.6
+    catalog_gap: 51.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 7.9
-    contract_governance: 27.3
-    contract_quality: 65.9
-    developer_ergonomics: 25.0
-    discoverability: 68.3
-    operational_transparency: 39.5
-  previous_composite: 40.2
+    access_clarity: 6.4
+    contract_governance: 31.8
+    contract_quality: 73.6
+    developer_ergonomics: 37.7
+    discoverability: 75.0
+    operational_transparency: 35.7
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -341,6 +556,14 @@ security:
   name: Unsplash Vulnerability Disclosure
   slug: unsplash-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: list-photos
+  slug: unsplash-list-photos
+  url: https://artifacts.apis.io/unsplash/skills/unsplash-list-photos.md
+- name: search-photos
+  slug: unsplash-search-photos
+  url: https://artifacts.apis.io/unsplash/skills/unsplash-search-photos.md
 slug: unsplash
 tags:
 - Photos

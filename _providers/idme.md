@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: ID.me's OpenID Connect and OAuth 2.0 identity provider. Supports the authorization code flow (with PKCE), refresh tokens, encrypted ID tokens and userinfo, and returns verified identity attributes and
@@ -74,6 +86,11 @@ asyncapis:
   name: Idme Services Webhooks
   slug: idme-services-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/idme/capabilities/idme-capability-edges.yml
+  title: ID.me Business Capability Map
+  type: CapabilityMap
+  url: capabilities/idme-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/idme/skills/_index.yml
   title: ''
@@ -262,6 +279,11 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/idme-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/idme/compliance/idme-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/idme-compliance.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -343,8 +365,8 @@ overview: 'ID.me is listed with 6 APIs on the [APIs.io](https://apis.io/) networ
   The ID.me catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  ID.me''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 33 more developer resources.'
-random_paper: 7
+  ID.me''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 35 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -359,15 +381,26 @@ rules:
     warn: 2
   slug: idme-rules
 scopes:
-- name: Idme Scopes
+- name: ID.me Scopes
   scope_count: 11
   slug: idme-scopes
   summary_line: 11 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.7
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.95
+      facet: regulatory
+      mean: 13.3
+      score: 39.6
+      weight: 0.15
+    base: 41.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.2
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
@@ -375,18 +408,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 17.0
     contract_governance: 35.6
-    contract_quality: 33.5
-    developer_ergonomics: 73.2
+    contract_quality: 34.0
+    developer_ergonomics: 62.2
     discoverability: 80.0
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 48.7
+  previous_composite: 45.2
   provenance:
     conformance: first-party
     contracts:
@@ -401,37 +434,40 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/idme/idme-2026-08-17T123853.png
 security:
 - kind: authentication
-  name: Idme Authentication
+  name: ID.me Authentication
   slug: idme-authentication
   summary_line: oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Idme Domain Security
+  name: ID.me Domain Security
   slug: idme-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Idme Vulnerability Disclosure
+  name: ID.me Vulnerability Disclosure
   slug: idme-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Idme Trust Center
+  name: ID.me Trust Center
   slug: idme-trust-center
   summary_line: SOC 2, ISO 27001, FedRAMP, GDPR, FIPS 140
 skill_count: 2
 skills:
 - name: idme-document-verification
   slug: idme-document-verification
+  url: https://artifacts.apis.io/idme/skills/idme-document-verification.md
 - name: idme-telecom-phone-verification
   slug: idme-telecom-phone-verification
+  url: https://artifacts.apis.io/idme/skills/idme-telecom-phone-verification.md
 slug: idme
 tags:
 - Company

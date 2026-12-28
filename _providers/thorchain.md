@@ -14,44 +14,58 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 53.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 0
+- acting_count: 1
   human_in_the_loop: 0
-  name: Thorchain Agentic Access
-  operation_count: 132
+  name: THORChain Agentic Access
+  operation_count: 143
   slug: thorchain-agentic-access
-  summary_line: 132 operations
+  summary_line: 143 operations · 1 acting
 api_count: 3
 apis:
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Actions API from THORChain — 1 operation(s) for actions.
   name: THORChain Actions API
   slug: thorchain-actions-api
@@ -92,11 +106,13 @@ apis:
   slug: thorchain-borrower-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Borrowers API from THORChain — 1 operation(s) for borrowers.
   name: THORChain Borrowers API
   slug: thorchain-borrowers-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Churns API from THORChain — 1 operation(s) for churns.
   name: THORChain Churns API
   slug: thorchain-churns-api
@@ -122,16 +138,19 @@ apis:
   slug: thorchain-export-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from THORChain — 2 operation(s) for health.
   name: THORChain Health API
   slug: thorchain-health-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The History API from THORChain — 12 operation(s) for history.
   name: THORChain History API
   slug: thorchain-history-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Holders API from THORChain — 1 operation(s) for holders.
   name: THORChain Holders API
   slug: thorchain-holders-api
@@ -142,6 +161,7 @@ apis:
   slug: thorchain-invariants-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Knownpools API from THORChain — 1 operation(s) for knownpools.
   name: THORChain Knownpools API
   slug: thorchain-knownpools-api
@@ -177,6 +197,7 @@ apis:
   slug: thorchain-member-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Members API from THORChain — 1 operation(s) for members.
   name: THORChain Members API
   slug: thorchain-members-api
@@ -187,11 +208,13 @@ apis:
   slug: thorchain-mimir-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Network API from THORChain — 14 operation(s) for network.
   name: THORChain Network API
   slug: thorchain-network-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Nodes API from THORChain — 3 operation(s) for nodes.
   name: THORChain Nodes API
   slug: thorchain-nodes-api
@@ -207,6 +230,7 @@ apis:
   slug: thorchain-pool-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pools API from THORChain — 5 operation(s) for pools.
   name: THORChain Pools API
   slug: thorchain-pools-api
@@ -272,11 +296,13 @@ apis:
   slug: thorchain-smart-contracts-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Specification API from THORChain — 2 operation(s) for specification.
   name: THORChain Specification API
   slug: thorchain-specification-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from THORChain — 1 operation(s) for stats.
   name: THORChain Stats API
   slug: thorchain-stats-api
@@ -362,11 +388,13 @@ apis:
   slug: thorchain-vaults-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Votes API from THORChain — 1 operation(s) for votes.
   name: THORChain Votes API
   slug: thorchain-votes-api
 - baseURL: https://gateway.liquify.com/chain/thorchain_api
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from THORChain — 3 operation(s) for .well known.
   name: THORChain .well Known API
   slug: thorchain-well-known-api
@@ -568,6 +596,11 @@ collections:
   name: Thornode Auth .well Known API
   slug: open-thorchain-well-known-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/thorchain/mcp/thorchain-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/thorchain-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/thorchain/overlays/thorchain-midgard-overlay.yaml
   title: ''
@@ -689,6 +722,15 @@ common:
   title: ''
   type: Security
   url: security/thorchain-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/thorchain/privacy/thorchain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thorchain-privacy-policy.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://thorchain.org/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: 'THORChain is a permissionless, decentralized cross-chain liquidity protocol (a Cosmos-SDK / CometBFT Layer-1) that enables native asset swaps between independent blockchains — such as Bitcoin, Ethereum, and Cosmos assets — without wrapping, bridging, or centralized custody. Liquidity providers earn fees on continuous liquidity pools denominated against the RUNE settlement asset, and swaps are secured by a rotating set of bonded THORNode validators using threshold-signature (TSS) vaults. For developers, THORChain exposes two open, read-only, unauthenticated HTTPS APIs: the THORNode application REST API (pools, swap quotes with ready-to-use memos and inbound vault addresses, transactions, nodes, vaults, THORNames, savers, trade accounts, RUNEPool and network state) and the Midgard indexer API (time-series history, actions, analytics, and member details). It also publishes an agent-native discovery surface — an MCP server card, AGENTS.md, ai-plugin manifest, and llms.txt.'
 image: https://thorchain.org/favicon.ico
@@ -701,13 +743,13 @@ modified: '2026-09-16'
 name: THORChain
 nav: Providers
 network: true
-overview: 'THORChain publishes 64 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, AGENTS.md API, Auth API, and 61 more. Tagged areas include Company, Web3, Blockchain, DeFi, and Cross-Chain.
+overview: 'THORChain publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 64 APIs, including Actions API, AGENTS.md API, Auth API, and 61 more. Tagged areas include Company, Web3, Blockchain, DeFi, and Cross-Chain.
 
 
   The THORChain catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  THORChain''s developer surface includes documentation, API reference, support, authentication, and 22 more developer resources.'
+  THORChain''s developer surface includes documentation, API reference, support, authentication, and 25 more developer resources.'
 random_paper: 0
 rules:
 - authorship: generated
@@ -724,23 +766,40 @@ rules:
   slug: thorchain-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 20.6
+      score: 26.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.57
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 46.5
-    developer_ergonomics: 44.6
-    discoverability: 78.6
-    operational_transparency: 13.2
-  previous_composite: 33.4
+    contract_quality: 52.1
+    developer_ergonomics: 43.6
+    discoverability: 80.0
+    operational_transparency: 14.3
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -756,9 +815,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -766,25 +825,28 @@ score:
 screenshot: https://apis.io/screenshots/thorchain/thorchain-2026-09-02T163550.png
 security:
 - kind: authentication
-  name: Thorchain Authentication
+  name: THORChain Authentication
   slug: thorchain-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Thorchain Domain Security
+  name: THORChain Domain Security
   slug: thorchain-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Thorchain Vulnerability Disclosure
+  name: THORChain Vulnerability Disclosure
   slug: thorchain-vulnerability-disclosure
   summary_line: contact published
 skill_count: 3
 skills:
 - name: Check THORChain liquidity, savers and RUNEPool positions
   slug: thorchain-check-positions
+  url: https://artifacts.apis.io/thorchain/skills/thorchain-check-positions.md
 - name: Explore THORChain pools, depths and prices
   slug: thorchain-explore-pools-and-prices
+  url: https://artifacts.apis.io/thorchain/skills/thorchain-explore-pools-and-prices.md
 - name: Quote and track a THORChain cross-chain swap
   slug: thorchain-quote-and-track-swap
+  url: https://artifacts.apis.io/thorchain/skills/thorchain-quote-and-track-swap.md
 slug: thorchain
 tags:
 - Company

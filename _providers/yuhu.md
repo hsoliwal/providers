@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.3
-  scored_at: '2026-11-06'
+  score: 8.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'REST API (v1) for integration partners to synchronize property-management data with Yuhu: companies, sites/projects, buildings, unit types, units, site staff, roles and permissions, leases, tenants, s'
@@ -152,6 +164,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/yuhu-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/yuhu/terms/yuhu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yuhu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yuhu/eligibility/yuhu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yuhu-eligibility.yml
 created: '2026-07-17'
 description: Yuhu is a cloud-based rental lifecycle management platform for multifamily and single-family property managers, covering leasing, prospects and applications, tenants and leases, buildings and units, service requests, notices, amenities, showings, rentable items, and rent payments (EFT/ACH pre-authorized debit). Founded in Toronto in 2015 and acquired by HappyCo in November 2022, Yuhu is now part of HappyCo's Happy Property suite. Yuhu exposes a REST Partners API (v1) at api.yuhu.io that lets integration partners and PMS systems synchronize companies, sites, buildings, unit types, units, leases, tenants, service requests, notices, and payments using OAuth 2.0 client-credentials bearer tokens, upsert-style writes, synchronous and asynchronous batch endpoints, and per-resource hourly rate limits.
 image: https://cdn.prod.website-files.com/6414ce4dcbfbc386d105ceb9/64784cb7f5cd8d6fe9023736_HappCo-logo-Navy.svg
@@ -163,17 +185,28 @@ network: true
 overview: 'Yuhu is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Property Management, PropTech, Real Estate, and Multifamily.
 
 
-  Yuhu''s developer surface includes documentation, API reference, signup flow, pricing, support, engineering blog, authentication, and 16 more developer resources.'
-random_paper: 3
+  Yuhu''s developer surface includes documentation, API reference, signup flow, pricing, support, engineering blog, authentication, and 18 more developer resources.'
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Yuhu Rate Limits
   slug: yuhu-rate-limits
 score:
   band: thin
-  composite: 29.0
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 19.5
+      score: 18.0
+      weight: 0.15
+    base: 28.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.8
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -181,13 +214,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 29.0
+    operational_transparency: 28.6
+  previous_composite: 27.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -196,9 +229,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 23.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -213,7 +246,7 @@ security:
 - kind: domain-security
   name: Yuhu Domain Security
   slug: yuhu-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: yuhu
 tags:
 - Company

@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://banking.kanastra.com.br
@@ -218,7 +230,7 @@ common:
   url: https://kanastra.com.br/blog/
 - group: other
   href: https://artifacts.apis.io/kanastra/capabilities/kanastra-capability-edges.yml
-  title: ''
+  title: Kanastra Business Capability Map
   type: CapabilityMap
   url: capabilities/kanastra-capability-edges.yml
 - group: agent
@@ -274,7 +286,7 @@ modified: '2026-10-06'
 name: Kanastra
 nav: Providers
 network: true
-overview: 'Kanastra publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Amendment API, Authentication API, and 17 more. Tagged areas include Company, Banking, Banking as a Service, Payments, and Pix.
+overview: 'Kanastra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, Amendment API, Authentication API, and 17 more. Tagged areas include Company, Banking, Banking as a Service, Payments, and Pix.
 
 
   The Kanastra catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -302,9 +314,26 @@ scopes:
   summary_line: 5 scopes
 score:
   band: thin
-  composite: 37.3
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 20.4
+      score: 25.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.51
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -315,9 +344,9 @@ score:
     access_clarity: 0.0
     contract_governance: 31.8
     contract_quality: 54.3
-    developer_ergonomics: 50.6
+    developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -325,7 +354,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 37.3
+  previous_composite: 35.5
   provenance:
     conformance: first-party
     contracts:
@@ -340,9 +369,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -356,15 +385,18 @@ security:
 - kind: domain-security
   name: Kanastra Domain Security
   slug: kanastra-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Authenticate with Kanastra Banking
   slug: kanastra-authenticate
+  url: https://artifacts.apis.io/kanastra/skills/kanastra-authenticate.md
 - name: Issue and track a boleto (bank slip)
   slug: kanastra-issue-boleto
+  url: https://artifacts.apis.io/kanastra/skills/kanastra-issue-boleto.md
 - name: Register a PIX key and send a PIX transfer
   slug: kanastra-pix-transfer
+  url: https://artifacts.apis.io/kanastra/skills/kanastra-pix-transfer.md
 slug: kanastra
 tags:
 - Company

@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.0
-  scored_at: '2026-11-06'
+  score: 49.7
+  scored_at: '2026-12-26'
 api_count: 11
 apis:
 - description: 'Asynchronous REST API for programmatically pulling Singular''s unified marketing data — attribution, cost, ad revenue, and creative metrics — as standardized, warehouse-ready reports. Create a report, '
@@ -141,6 +153,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.singular.net
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.singular.net/partner-integrations/
 - group: operate
   title: ''
   type: ChangeLog
@@ -244,6 +260,36 @@ common:
   title: ''
   type: WellKnown
   url: well-known/singular-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/singular/terms/singular-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/singular-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/singular/privacy/singular-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/singular-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/singular/compliance/singular-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/singular-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/singular/eligibility/singular-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/singular-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/singular/ai-preferences/singular-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/singular-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/singular/data-license/singular-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/singular-data-license.yml
 created: '2026-07-17'
 description: Singular (Singular Labs, Inc.) is a mobile measurement partner (MMP) and marketing analytics platform that unifies attribution, cost aggregation, fraud prevention, ad monetization, and cross-platform analytics into a single source of truth. It aggregates campaign, cost, ad-revenue, and creative data from 1,200+ sources, measures omnichannel ROI across mobile, web, CTV, PC, and console, and powers deep linking, SKAdNetwork/SKAN reporting, audience activation, and marketing ETL. Singular exposes a broad REST surface under api.singular.net — asynchronous reporting, SKAdNetwork reporting, ad-monetization reporting, tracking-link management, custom fraud rules, and partner configuration — plus server-to-server session/event ingestion at s2s.singular.net, an OpenDSR (GDPR/CCPA) subject-request API at gdpr.singular.net, and a first-party remote MCP server at mcp.singular.net that lets ChatGPT, Claude, Cursor, Copilot, and Gemini query live campaign data in natural language. First-party
   iOS, Android, Unity, Flutter, React Native, Cordova, and Web SDKs instrument attribution on the client side. Used by brands including Airbnb, Lyft, and Rovio.
@@ -271,12 +317,12 @@ overview: 'Singular is listed with 11 APIs on the [APIs.io](https://apis.io/) ne
   The Singular catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Singular''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 29 more developer resources.'
+  Singular''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 36 more developer resources.'
 plans:
 - name: Singular Plans Pricing
   plan_count: 3
   slug: singular-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 11
   name: Singular Rate Limits
@@ -287,10 +333,21 @@ scopes:
   slug: singular-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: exemplar
-  composite: 67.4
+  band: strong
+  composite: 65.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    base: 62.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.65
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
@@ -301,10 +358,10 @@ score:
     access_clarity: 100.0
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 80.0
-    operational_transparency: 73.7
-  previous_composite: 67.4
+    operational_transparency: 69.0
+  previous_composite: 65.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -313,9 +370,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

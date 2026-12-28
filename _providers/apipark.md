@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Apipark Agentic Access
+  name: APIPark Agentic Access
   operation_count: 5
   slug: apipark-agentic-access
   summary_line: 5 operations · 1 acting
@@ -71,7 +83,7 @@ apis:
   description: The Teams API from APIPark — 1 operation(s) for teams.
   name: APIPark Teams API
   slug: apipark-teams-api
-artifact_total: 36
+artifact_total: 37
 collections:
 - collection_type: open
   name: APIPark AI Models API
@@ -86,6 +98,50 @@ collections:
   name: APIPark AI Models Teams API
   slug: open-apipark-teams-api
 common:
+- group: design
+  href: https://artifacts.apis.io/apipark/conventions/apipark-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/apipark-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/apipark/rules/apipark-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apipark-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apipark/rules/apipark-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apipark-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apipark/vocabulary/apipark-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apipark-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/apipark/data-model/apipark-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/apipark-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/apipark/conformance/apipark-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/apipark-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/apipark/hosts/apipark-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apipark-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/apipark/vendors/apipark-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apipark-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.apipark.com/docs/1.1-beta/quick
 - group: commercial
   href: https://artifacts.apis.io/apipark/plans/apipark-plans-pricing.yml
   title: ''
@@ -110,7 +166,7 @@ common:
   type: Releases
   url: https://github.com/APIParkLab/APIPark/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/APIParkLab/APIPark/blob/main/LICENSE
 - group: agent
@@ -128,10 +184,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/apipark-authentication.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/apipark
 - group: company
   title: ''
   type: Website
@@ -156,10 +208,10 @@ created: '2025-03-01'
 description: APIPark is an open-source, cloud-native AI gateway and API developer portal that helps developers and enterprises manage, integrate, and deploy AI and API services. It supports 100+ AI models from all major AI providers, provides API lifecycle management, authentication, rate limiting, and cluster deployment for large-scale traffic. Teams can combine AI models with custom prompts to create new AI-powered services such as sentiment analysis, translation, or data analysis.
 examples:
 - key_count: 5
-  name: Apipark Ai Model Example
+  name: APIPark Ai Model Example
   slug: apipark-ai-model-example
 - key_count: 7
-  name: Apipark Service Example
+  name: APIPark Service Example
   slug: apipark-service-example
 features:
 - description: Unified AI gateway supporting 100+ AI models from OpenAI, Anthropic, Google, Meta, Mistral, and other major providers.
@@ -179,7 +231,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apipark Finops
+  name: APIPark Finops
   primary_unit: request
   service_category: API
   slug: apipark-finops
@@ -193,10 +245,10 @@ json_schemas:
   property_count: 7
   slug: apipark-service
 json_structures:
-- name: Apipark Ai Model Structure
+- name: APIPark Ai Model Structure
   property_count: 5
   slug: apipark-ai-model-structure
-- name: Apipark Service Structure
+- name: APIPark Service Structure
   property_count: 7
   slug: apipark-service-structure
 jsonld:
@@ -209,21 +261,21 @@ modified: '2026-05-19'
 name: APIPark
 nav: Providers
 network: true
-overview: 'APIPark publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Models API, Services API, Subscriptions API, and 1 more. Tagged areas include AI Gateway, API Gateway, API Management, Developer Portal, and LLM.
+overview: 'APIPark publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including AI Models API, Services API, Subscriptions API, and 1 more. Tagged areas include AI Gateway, API Gateway, API Management, Developer Portal, and LLM.
 
 
-  The APIPark catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The APIPark catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  APIPark''s developer surface includes authentication, documentation, engineering blog, changelog, and 11 more developer resources.'
+  APIPark''s developer surface includes getting-started guide, authentication, documentation, engineering blog, changelog, and 18 more developer resources.'
 plans:
-- name: Apipark Plans Pricing
+- name: APIPark Plans Pricing
   plan_count: 3
   slug: apipark-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Apipark Rate Limits
+  name: APIPark Rate Limits
   slug: apipark-rate-limits
 rules:
 - authorship: generated
@@ -237,43 +289,79 @@ rules:
     info: 2
     warn: 3
   slug: apipark-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 93
+  extends:
+  - spectral:oas
+  name: APIPark API Rules
+  rule_count: 52
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 1
+    warn: 1
+  slug: apipark-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: base
+      contribution: -1.39
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.29
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 63.3
+    artifact_dirs: 31
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.8
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 9.8
-    contract_quality: 58.7
-    developer_ergonomics: 23.8
+    access_clarity: 6.4
+    contract_governance: 31.8
+    contract_quality: 67.3
+    developer_ergonomics: 34.9
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 30.9
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -281,11 +369,11 @@ score:
 screenshot: https://apis.io/screenshots/apipark/apipark-2026-06-20T172255.png
 security:
 - kind: authentication
-  name: Apipark Authentication
+  name: APIPark Authentication
   slug: apipark-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Apipark Domain Security
+  name: APIPark Domain Security
   slug: apipark-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: apipark

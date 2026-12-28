@@ -15,37 +15,50 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
-  name: Unify Ai Agentic Access
+  name: Unify Agentic Access
   operation_count: 48
   slug: unify-ai-agentic-access
   summary_line: 48 operations · 32 acting
@@ -91,7 +104,10 @@ apis:
   description: Collaboration spaces for grouping assistants
   name: Unify Spaces API
   slug: unify-ai-spaces-api
-artifact_total: 38
+- description: Core gateway API providing health and trajectory endpoints
+  name: Unify Gateway API
+  slug: unify-ai-gateway-api
+artifact_total: 42
 collections:
 - collection_type: postman
   name: Unify Universal Agent API
@@ -142,9 +158,92 @@ collections:
   name: Unify Universal Agent Spaces API
   slug: open-unify-ai-spaces-api
 common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://unify.ai/security
+- group: design
+  href: https://artifacts.apis.io/unify-ai/rules/unify-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unify-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unify-ai/rules/unify-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unify-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unify-ai/json-ld/unify-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/unify-ai-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/unify-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/unify-ai/data-model/unify-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/unify-ai-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/unify-ai/security/unify-ai-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/unify-ai-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/unify-ai/errors/unify-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/unify-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/unify-ai/conformance/unify-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/unify-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/unify-ai/llms/unify-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/unify-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/unify-ai/well-known/unify-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/unify-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/unify-ai/hosts/unify-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/unify-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/unify-ai/integrations/unify-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/unify-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/unify-ai/vendors/unify-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/unify-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/unify-ai/packages/unify-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/unify-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/unify-ai/packages/unify-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/unify-ai-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://unify.ai/privacy
 - group: other
   href: https://artifacts.apis.io/unify-ai/capabilities/unify-ai-capability-edges.yml
-  title: ''
+  title: Unify Business Capability Map
   type: CapabilityMap
   url: capabilities/unify-ai-capability-edges.yml
 - group: build
@@ -196,10 +295,6 @@ common:
   title: ''
   type: Blog
   url: https://unify.ai/blog
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://unify.ai/pricing
 - group: operate
   title: ''
   type: StatusPage
@@ -237,15 +332,15 @@ created: '2026-06-12'
 description: Unify is an LLM routing and model gateway platform that enables developers to access 100+ large language model providers through a single unified REST API and API key. The platform dynamically routes each prompt to the optimal model based on user-defined preferences across quality, speed, and cost dimensions, using live runtime benchmarks updated continuously across providers including OpenAI, Anthropic, Mistral, Together AI, Replicate, Groq, DeepSeek, and many more. Unify provides an observability dashboard for comparing model and provider performance, automatic fallback routing, and caching capabilities to reduce redundant API calls. Developers can benchmark models on their own prompts using standardized datasets and switch providers without rewriting application code using the unified model@provider endpoint syntax.
 examples:
 - key_count: 4
-  name: Unify Ai Create Log Example
+  name: Unify Create Log Example
   slug: unify-ai-create-log-example
 - key_count: 4
-  name: Unify Ai Send Message Example
+  name: Unify Send Message Example
   slug: unify-ai-send-message-example
 finops:
 - has_sources: false
   method: generated
-  name: Unify Ai Finops
+  name: Unify Finops
   primary_unit: ''
   service_category: ''
   slug: unify-ai-finops
@@ -268,21 +363,21 @@ modified: '2026-06-12'
 name: Unify
 nav: Providers
 network: true
-overview: 'Unify publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Assistants API, Contexts API, and 5 more. Tagged areas include LLM, Artificial Intelligence, LLM Routing, Model Gateway, and AI Gateway.
+overview: 'Unify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agent API, Assistants API, Contexts API, and 6 more. Tagged areas include LLM, Artificial Intelligence, LLM Routing, Model Gateway, and AI Gateway.
 
 
-  The Unify catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Unify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Unify''s developer surface includes authentication, documentation, engineering blog, pricing, and 16 more developer resources.'
+  Unify''s developer surface includes authentication, documentation, engineering blog, and 33 more developer resources.'
 plans:
-- name: Unify Ai Plans Pricing
+- name: Unify Plans Pricing
   plan_count: 3
   slug: unify-ai-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Unify Ai Rate Limits
+  name: Unify Rate Limits
   slug: unify-ai-rate-limits
 rules:
 - authorship: generated
@@ -296,40 +391,72 @@ rules:
     info: 1
     warn: 4
   slug: unify-ai-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Unify API Rules
+  rule_count: 65
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 4
+  slug: unify-ai-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.19
+      facet: regulatory
+      mean: 15.1
+      score: 29.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 44.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.02
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 70.8
+    artifact_dirs: 37
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 44.3
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
-    contract_governance: 23.5
-    contract_quality: 67.4
-    developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 43.6
+    access_clarity: 27.7
+    contract_governance: 31.8
+    contract_quality: 73.4
+    developer_ergonomics: 23.8
+    discoverability: 73.2
+    operational_transparency: 35.7
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -337,21 +464,29 @@ score:
 screenshot: https://apis.io/screenshots/unify-ai/unify-ai-2026-06-20T200030.png
 security:
 - kind: authentication
-  name: Unify Ai Authentication
+  name: Unify Authentication
   slug: unify-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Unify Ai Domain Security
+  name: Unify Domain Security
   slug: unify-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Unify Ai Vulnerability Disclosure
+  name: Unify Vulnerability Disclosure
   slug: unify-ai-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Unify Ai Trust Center
+  name: Unify Trust Center
   slug: unify-ai-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 2
+skills:
+- name: unify-ai-create-project
+  slug: unify-ai-create-project
+  url: https://artifacts.apis.io/unify-ai/skills/unify-ai-create-project.md
+- name: unify-ai-send-and-retrieve-message
+  slug: unify-ai-send-and-retrieve-message
+  url: https://artifacts.apis.io/unify-ai/skills/unify-ai-send-and-retrieve-message.md
 slug: unify-ai
 tags:
 - LLM

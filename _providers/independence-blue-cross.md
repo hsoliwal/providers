@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -20,37 +20,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
   name: Independence Blue Cross Agentic Access
-  operation_count: 60
+  operation_count: 120
   slug: independence-blue-cross-agentic-access
-  summary_line: 60 operations
+  summary_line: 120 operations
 api_count: 4
 apis:
 - description: 'Monthly machine-readable JSON files published under 45 CFR Part Â§147.211 / the Transparency in Coverage rule for three carrier brands operated by Independence Blue Cross: Keystone Health Plan East, Q'
@@ -58,13 +70,67 @@ apis:
   slug: transparency-in-coverage
 - baseURL: https://eapics.ibx.com/formulary/v1/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: Public Da Vinci USDF FHIR R4 drug formulary resources.
   name: Independence Blue Cross Formulary API
+  phrasing_intents:
+  - id: getFormularyV1FhirMetadata
+    intent: Get the formulary FHIR Capability Statement
+    question: Where can I read the FHIR Capability Statement for the formulary?
+  - id: getFormularyV1FhirList
+    intent: List formulary FHIR resources
+    question: How do I list the formulary FHIR resources?
+  - id: getFormularyV1FhirListByRid
+    intent: Get a formulary FHIR resource by ID
+    question: How do I read one formulary FHIR resource by its ID?
+  - id: getFormularyV1FhirMedicationKnowledge
+    intent: Search formulary medications
+    question: Which drugs are on a particular formulary tier?
+  - id: getFormularyV1FhirMedicationKnowledgeByRid
+    intent: Get a formulary medication by ID
+    question: How do I read one formulary medication by its ID?
+  - id: get_metadata
+    intent: Get the formulary Capability Statement
+    question: What does the formulary Capability Statement say?
+  - id: get_List
+    intent: Search the formulary list
+    question: Where do I find the formulary list?
+  - id: get_List_rid
+    intent: Read a formulary List by ID
+    question: How do I read a formulary List by its ID?
+  phrasing_ops: 10
   slug: independence-blue-cross-formulary-api
 - baseURL: https://eapics.ibx.com/patient/v1/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: FHIR R4 Patient Access resources for member-authorized access.
   name: Independence Blue Cross Patient Access API
+  phrasing_intents:
+  - id: getPatientV1FhirMetadata
+    intent: Get the FHIR server metadata
+    question: What FHIR capabilities does the patient access API advertise?
+  - id: getPatientV1FhirWellKnownSmartConfiguration
+    intent: Get the SMART on FHIR configuration
+    question: What SMART on FHIR configuration does the patient API publish?
+  - id: getPatientV1FhirPatient
+    intent: Find a patient by name or birthdate
+    question: How do I find a patient's record by name or birthdate?
+  - id: getPatientV1FhirPatientByRid
+    intent: Get a patient by FHIR resource id
+    question: How do I fetch a patient record when I already have its FHIR resource id?
+  - id: getPatientV1FhirCoverage
+    intent: Look up a patient's insurance coverage (FHIR)
+    question: Can I find a patient's insurance coverage with a FHIR resource id?
+  - id: getPatientV1FhirOrganization
+    intent: Search patient-facing organizations
+    question: How do I find hospitals or clinics a patient has been treated at?
+  - id: getPatientV1FhirOrganizationByRid
+    intent: Get an organization by FHIR resource id
+    question: How do I fetch an organization record when I already have its FHIR resource id?
+  - id: getPatientV1FhirPractitioner
+    intent: Find a healthcare provider
+    question: How do I find a doctor by name?
+  phrasing_ops: 76
   slug: independence-blue-cross-patient-access-api
 - baseURL: https://eapics.ibx.com/provider/v1/fhir
   baseurl_source: declared
@@ -133,7 +199,7 @@ common:
   url: vendors/independence-blue-cross-vendors.yml
 - group: other
   href: https://artifacts.apis.io/independence-blue-cross/capabilities/independence-blue-cross-capability-edges.yml
-  title: ''
+  title: Independence Blue Cross Business Capability Map
   type: CapabilityMap
   url: capabilities/independence-blue-cross-capability-edges.yml
 - group: docs
@@ -399,6 +465,36 @@ common:
   title: ''
   type: Blog
   url: https://news.ibx.com/feed/
+- group: commercial
+  href: https://artifacts.apis.io/independence-blue-cross/terms/independence-blue-cross-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/independence-blue-cross-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/independence-blue-cross/privacy/independence-blue-cross-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/independence-blue-cross-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/independence-blue-cross/compliance/independence-blue-cross-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/independence-blue-cross-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/independence-blue-cross/eligibility/independence-blue-cross-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/independence-blue-cross-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/independence-blue-cross/ai-preferences/independence-blue-cross-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/independence-blue-cross-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/independence-blue-cross/data-license/independence-blue-cross-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/independence-blue-cross-data-license.yml
 created: '2024-01-01'
 description: 'Independence Blue Cross (IBX) is the Blue Cross Blue Shield Association licensee for southeastern Pennsylvania (Bucks, Chester, Delaware, Montgomery, and Philadelphia counties) and a subsidiary of Independence Health Group, Inc., the parent holding company that consolidated IBX, AmeriHealth (commercial, including AmeriHealth New Jersey and the AmeriHealth Administrators TPA business), and the AmeriHealth Caritas family of Medicaid managed care plans in 2013. The company has called Philadelphia home for more than 85 years, serves nearly three million members directly, and — through Independence Health Group — supports roughly nine million covered lives across commercial, Medicare Advantage, Medicaid, CHIP, dental, vision, and behavioral health lines of business. Independence Health Group reported consolidated revenue of $36.3 billion for 2025. To satisfy the CMS Interoperability and Patient Access final rule (CMS-9115-F), IBX publishes three HL7 FHIR R4 (4.0.1) APIs from its
   `eapics.ibx.com` gateway and developer portal at `devportal.ibx.com`: a SMART-on-FHIR / OAuth 2.0 secured Patient Access API for Medicare Advantage and Keystone HMO CHIP members, a public Da Vinci PDex Plan-Net Provider Directory API, and a public Da Vinci US Drug Formulary (USDF) API. The provider also publishes monthly Transparency in Coverage machine-readable files (in-network rates, allowed amounts, prescription drugs) for three carrier brands — Keystone Health Plan East, QCC Insurance Company, and Independence Assurance Co, Inc.'
@@ -507,12 +603,12 @@ overview: 'Independence Blue Cross publishes 4 API contracts indexed on the [API
   The Independence Blue Cross catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Independence Blue Cross'' developer surface includes sandbox, getting-started guide, support, code examples, authentication, developer portal, documentation, and 59 more developer resources.'
+  Independence Blue Cross'' developer surface includes sandbox, getting-started guide, support, code examples, authentication, developer portal, documentation, and 65 more developer resources.'
 plans:
 - name: Independence Blue Cross Plans Pricing
   plan_count: 5
   slug: independence-blue-cross-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Independence Blue Cross Rate Limits
@@ -546,10 +642,21 @@ scopes:
   slug: independence-blue-cross-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: developing
-  composite: 54.0
+  band: strong
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.73
+      facet: regulatory
+      mean: 12.1
+      score: 43.6
+      weight: 0.15
+    base: 52.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.46
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 70.5
     catalog_earned_first_party: 0.0
     catalog_gap: 44.5
@@ -557,13 +664,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 58.8
-    developer_ergonomics: 57.7
+    contract_quality: 64.0
+    developer_ergonomics: 56.4
     discoverability: 78.6
-    operational_transparency: 15.8
-  previous_composite: 54.0
+    operational_transparency: 14.3
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -576,12 +683,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: carin-blue-button
+    - jurisdiction: US
+      standard: hipaa
+    - jurisdiction: US
+      standard: us-core
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 47.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -601,10 +716,13 @@ skill_count: 3
 skills:
 - name: independence-blue-cross-check-drug-coverage
   slug: independence-blue-cross-check-drug-coverage
+  url: https://artifacts.apis.io/independence-blue-cross/skills/independence-blue-cross-check-drug-coverage.md
 - name: independence-blue-cross-find-in-network-provider
   slug: independence-blue-cross-find-in-network-provider
+  url: https://artifacts.apis.io/independence-blue-cross/skills/independence-blue-cross-find-in-network-provider.md
 - name: independence-blue-cross-member-health-record-access
   slug: independence-blue-cross-member-health-record-access
+  url: https://artifacts.apis.io/independence-blue-cross/skills/independence-blue-cross-member-health-record-access.md
 slug: independence-blue-cross
 solutions:
 - description: Group commercial coverage for individuals, families, small and mid-sized businesses, large employers, municipalities, unions, and education boards in southeastern Pennsylvania.

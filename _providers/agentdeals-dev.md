@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Agentdeals Dev Agentic Access
+  name: AgentDeals Agentic Access
   operation_count: 32
   slug: agentdeals-dev-agentic-access
   summary_line: 32 operations · 1 acting
@@ -49,36 +61,43 @@ api_count: 1
 apis:
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ai Coding Pricing API from AgentDeals — 1 operation(s) for ai coding pricing.
   name: AgentDeals Ai Coding Pricing API
   slug: agentdeals-dev-ai-coding-pricing-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Audit Stack API from AgentDeals — 1 operation(s) for audit stack.
   name: AgentDeals Audit Stack API
   slug: agentdeals-dev-audit-stack-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Categories API from AgentDeals — 1 operation(s) for categories.
   name: AgentDeals Categories API
   slug: agentdeals-dev-categories-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Changes API from AgentDeals — 1 operation(s) for changes.
   name: AgentDeals Changes API
   slug: agentdeals-dev-changes-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Compare API from AgentDeals — 1 operation(s) for compare.
   name: AgentDeals Compare API
   slug: agentdeals-dev-compare-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Costs API from AgentDeals — 1 operation(s) for costs.
   name: AgentDeals Costs API
   slug: agentdeals-dev-costs-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Deadlines API from AgentDeals — 1 operation(s) for deadlines.
   name: AgentDeals Deadlines API
   slug: agentdeals-dev-deadlines-api
@@ -89,6 +108,7 @@ apis:
   slug: agentdeals-dev-details-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 2
   description: The Digest API from AgentDeals — 2 operation(s) for digest.
   name: AgentDeals Digest API
   slug: agentdeals-dev-digest-api
@@ -99,6 +119,7 @@ apis:
   slug: agentdeals-dev-docs-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Expiring API from AgentDeals — 1 operation(s) for expiring.
   name: AgentDeals Expiring API
   slug: agentdeals-dev-expiring-api
@@ -114,56 +135,67 @@ apis:
   slug: agentdeals-dev-feed-xml-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Freshness API from AgentDeals — 1 operation(s) for freshness.
   name: AgentDeals Freshness API
   slug: agentdeals-dev-freshness-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Hosting Pricing API from AgentDeals — 1 operation(s) for hosting pricing.
   name: AgentDeals Hosting Pricing API
   slug: agentdeals-dev-hosting-pricing-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Llm Pricing API from AgentDeals — 1 operation(s) for llm pricing.
   name: AgentDeals Llm Pricing API
   slug: agentdeals-dev-llm-pricing-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The New API from AgentDeals — 1 operation(s) for new.
   name: AgentDeals New API
   slug: agentdeals-dev-new-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Newest API from AgentDeals — 1 operation(s) for newest.
   name: AgentDeals Newest API
   slug: agentdeals-dev-newest-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Offers API from AgentDeals — 1 operation(s) for offers.
   name: AgentDeals Offers API
   slug: agentdeals-dev-offers-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from AgentDeals — 1 operation(s) for openapi.json.
   name: AgentDeals Openapi.json API
   slug: agentdeals-dev-openapi-json-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Pageviews API from AgentDeals — 1 operation(s) for pageviews.
   name: AgentDeals Pageviews API
   slug: agentdeals-dev-pageviews-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Query Log API from AgentDeals — 1 operation(s) for query log.
   name: AgentDeals Query Log API
   slug: agentdeals-dev-query-log-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Referral Codes API from AgentDeals — 2 operation(s) for referral codes.
   name: AgentDeals Referral Codes API
   slug: agentdeals-dev-referral-codes-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Referral Programs API from AgentDeals — 1 operation(s) for referral programs.
   name: AgentDeals Referral Programs API
   slug: agentdeals-dev-referral-programs-api
@@ -174,21 +206,25 @@ apis:
   slug: agentdeals-dev-signal-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Stack API from AgentDeals — 1 operation(s) for stack.
   name: AgentDeals Stack API
   slug: agentdeals-dev-stack-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Startup Credits API from AgentDeals — 1 operation(s) for startup credits.
   name: AgentDeals Startup Credits API
   slug: agentdeals-dev-startup-credits-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Stats API from AgentDeals — 1 operation(s) for stats.
   name: AgentDeals Stats API
   slug: agentdeals-dev-stats-api
 - baseURL: https://agentdeals.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Traffic API from AgentDeals — 1 operation(s) for traffic.
   name: AgentDeals Traffic API
   slug: agentdeals-dev-traffic-api
@@ -197,8 +233,13 @@ apis:
   description: The Vendor Risk API from AgentDeals — 1 operation(s) for vendor risk.
   name: AgentDeals Vendor Risk API
   slug: agentdeals-dev-vendor-risk-api
-artifact_total: 41
+artifact_total: 42
 common:
+- group: other
+  href: https://artifacts.apis.io/agentdeals-dev/capabilities/agentdeals-dev-capability-edges.yml
+  title: AgentDeals Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agentdeals-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentdeals-dev/skills/_index.yml
   title: ''
@@ -301,6 +342,11 @@ common:
   title: ''
   type: Website
   url: https://agentdeals.dev/
+- group: other
+  href: https://artifacts.apis.io/agentdeals-dev/privacy/agentdeals-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentdeals-dev-privacy-policy.yml
 created: '2026-10-31'
 description: AgentDeals provides pricing context for AI agents, aggregating over 1,493 free‑tier deals across 60 categories such as developer tools, cloud infrastructure, and consumer services. The platform lets AI agents retrieve up‑to‑date pricing data to improve recommendations, and offers browsing, search, and API access for developers.
 image: https://agentdeals.dev/og-image.png
@@ -323,6 +369,9 @@ json_schemas:
 - name: SourceCheck
   property_count: 5
   slug: agentdeals-dev-source-check
+- name: TrafficWindow
+  property_count: 11
+  slug: agentdeals-dev-traffic-window
 jsonld:
 - class_count: 15
   name: Agentdeals Dev Context
@@ -333,18 +382,18 @@ modified: '2026-10-31'
 name: AgentDeals
 nav: Providers
 network: true
-overview: 'AgentDeals publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ai Coding Pricing API, Audit Stack API, Categories API, and 27 more. Tagged areas include Artificial Intelligence, Pricing, Developer Tools, Cloud Infrastructure, and Consumer Services.
+overview: 'AgentDeals publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Ai Coding Pricing API, Audit Stack API, Categories API, and 27 more. Tagged areas include Artificial Intelligence, Pricing, Developer Tools, Cloud Infrastructure, and Consumer Services.
 
 
   The AgentDeals catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgentDeals'' developer surface includes pricing, documentation, getting-started guide, API reference, and 18 more developer resources.'
+  AgentDeals'' developer surface includes pricing, documentation, getting-started guide, API reference, and 20 more developer resources.'
 plans:
-- name: Agentdeals Dev Plans Pricing
+- name: AgentDeals Plans Pricing
   plan_count: 31
   slug: agentdeals-dev-plans-pricing
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -359,24 +408,41 @@ rules:
     warn: 1
   slug: agentdeals-dev-rules
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.05
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 59.5
-    developer_ergonomics: 20.7
-    discoverability: 67.0
-    operational_transparency: 5.3
-  previous_composite: 43.0
+    contract_quality: 64.8
+    developer_ergonomics: 34.2
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -392,17 +458,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/agentdeals-dev/agentdeals-dev-2026-12-08T091622.png
 security:
 - kind: domain-security
-  name: Agentdeals Dev Domain Security
+  name: AgentDeals Domain Security
   slug: agentdeals-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: agentdeals-dev

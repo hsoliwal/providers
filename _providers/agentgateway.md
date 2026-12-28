@@ -19,34 +19,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
-  name: Agentgateway Agentic Access
+  name: AgentGateway Agentic Access
   operation_count: 9
   slug: agentgateway-agentic-access
   summary_line: 9 operations · 2 acting · 1 human-in-the-loop
@@ -59,31 +71,70 @@ apis:
   baseurl_source: declared
   description: The Config API from AgentGateway — 1 operation(s) for config.
   name: AgentGateway Config API
+  phrasing_intents:
+  - id: getConfigDump
+    intent: Dump the runtime configuration
+    question: How do I see the runtime configuration of my AgentGateway instance?
+  phrasing_ops: 1
   slug: agentgateway-config-api
 - baseURL: http://127.0.0.1:15000
   baseurl_source: declared
   description: The Debug API from AgentGateway — 2 operation(s) for debug.
   name: AgentGateway Debug API
+  phrasing_intents:
+  - id: getDebugTrace
+    intent: Stream a JSON trace of the next request
+    question: How do I capture a JSON trace of the next request to AgentGateway?
+  - id: getDebugTasks
+    intent: Inspect the live tokio task tree
+    question: Which tasks are running on the agent gateway right now?
+  phrasing_ops: 2
   slug: agentgateway-debug-api
 - baseURL: http://127.0.0.1:15000
   baseurl_source: declared
   description: The Lifecycle API from AgentGateway — 1 operation(s) for lifecycle.
   name: AgentGateway Lifecycle API
+  phrasing_intents:
+  - id: postQuitquitquit
+    intent: Shut down AgentGateway gracefully
+    question: How do I shut down AgentGateway without restarting the process?
+  phrasing_ops: 1
   slug: agentgateway-lifecycle-api
 - baseURL: http://127.0.0.1:15000
   baseurl_source: declared
   description: The Logging API from AgentGateway — 1 operation(s) for logging.
   name: AgentGateway Logging API
+  phrasing_intents:
+  - id: getLogging
+    intent: Get the current logging level
+    question: What logging level is AgentGateway running at right now?
+  - id: postLogging
+    intent: Change the logging level at runtime
+    question: How do I turn up logging verbosity without restarting AgentGateway?
+  phrasing_ops: 2
   slug: agentgateway-logging-api
 - baseURL: http://127.0.0.1:15000
   baseurl_source: declared
   description: The Memory API from AgentGateway — 1 operation(s) for memory.
   name: AgentGateway Memory API
+  phrasing_intents:
+  - id: getMemory
+    intent: Get allocator and process memory stats
+    question: How much memory is the agent allocator using right now?
+  phrasing_ops: 1
   slug: agentgateway-memory-api
 - baseURL: http://127.0.0.1:15000
   baseurl_source: declared
   description: The Profiling API from AgentGateway — 2 operation(s) for profiling.
   name: AgentGateway Profiling API
+  phrasing_intents:
+  - id: getDebugPprofProfile
+    intent: Download a CPU profile for debugging
+    question: How do I capture a CPU profile of AgentGateway for profiling?
+  - id: getDebugPprofHeap
+    intent: Download a heap profile for debugging
+    question: How do I capture a heap profile to inspect memory usage?
+  phrasing_ops: 2
   slug: agentgateway-profiling-api
 artifact_total: 61
 collections:
@@ -272,7 +323,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/agentgateway/agentgateway/blob/main/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/agentgateway/agentgateway/blob/main/LICENSE
 - group: agent
@@ -333,17 +384,35 @@ common:
   title: ''
   type: Blog
   url: https://agentgateway.dev/blog/index.xml
+- group: commercial
+  href: https://artifacts.apis.io/agentgateway/terms/agentgateway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentgateway-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentgateway/data-license/agentgateway-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentgateway-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agentgateway/website
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://agentgateway.dev/.well-known/agent-skills/index.json
 created: '2026-03-27'
 description: AgentGateway is an open-source, AI-native proxy and gateway for routing, observing, and governing traffic to and from AI agents, LLM providers, and MCP servers. Built on the A2A and MCP protocols, it provides a unified gateway for LLM consumption, MCP tool federation, agent-to-agent communication, security, and observability. AgentGateway supports multi-provider LLM routing across OpenAI, Anthropic, Google Gemini, AWS Bedrock, and Azure OpenAI with built-in RBAC, JWT authentication, rate limiting, and OpenTelemetry integration.
 examples:
 - key_count: 8
-  name: Agentgateway Llm Backend Example
+  name: AgentGateway Llm Backend Example
   slug: agentgateway-llm-backend-example
 - key_count: 6
-  name: Agentgateway Mcp Target Example
+  name: AgentGateway Mcp Target Example
   slug: agentgateway-mcp-target-example
 - key_count: 5
-  name: Agentgateway Route Example
+  name: AgentGateway Route Example
   slug: agentgateway-route-example
 features:
 - description: Routes traffic to OpenAI, Anthropic, Google Gemini, AWS Bedrock, and Azure OpenAI through a unified API with model aliasing, failover, and load balancing.
@@ -369,7 +438,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Agentgateway Finops
+  name: AgentGateway Finops
   primary_unit: ''
   service_category: ''
   slug: agentgateway-finops
@@ -408,13 +477,13 @@ json_schemas:
   property_count: 5
   slug: agentgateway-route
 json_structures:
-- name: Agentgateway Llm Backend Structure
+- name: AgentGateway Llm Backend Structure
   property_count: 8
   slug: agentgateway-llm-backend-structure
-- name: Agentgateway Mcp Target Structure
+- name: AgentGateway Mcp Target Structure
   property_count: 6
   slug: agentgateway-mcp-target-structure
-- name: Agentgateway Route Structure
+- name: AgentGateway Route Structure
   property_count: 5
   slug: agentgateway-route-structure
 jsonld:
@@ -427,21 +496,21 @@ modified: '2026-08-30'
 name: AgentGateway
 nav: Providers
 network: true
-overview: 'AgentGateway publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Config API, Debug API, Lifecycle API, and 4 more. Tagged areas include AI Gateway, API Gateway, MCP, LLM, and A2A.
+overview: 'AgentGateway publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Config API, Debug API, Lifecycle API, and 4 more. Tagged areas include AI Gateway, API Gateway, MCP, LLM, and A2A.
 
 
   The AgentGateway catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgentGateway''s developer surface includes API reference, code examples, CLI, authentication, changelog, sandbox, developer portal, and 43 more developer resources.'
+  AgentGateway''s developer surface includes API reference, code examples, CLI, authentication, changelog, sandbox, developer portal, and 47 more developer resources.'
 plans:
-- name: Agentgateway Plans Pricing
+- name: AgentGateway Plans Pricing
   plan_count: 0
   slug: agentgateway-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Agentgateway Rate Limits
+  name: AgentGateway Rate Limits
   slug: agentgateway-rate-limits
 rules:
 - authorship: generated
@@ -457,26 +526,48 @@ rules:
   slug: agentgateway-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 52.9
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 15.1
+      score: 26.7
+      weight: 0.15
+    - against: base
+      contribution: 2.91
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.83
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 56.2
+    artifact_dirs: 41
+    catalog_earned: 51.7
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.9
+    catalog_gap: 63.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
-    contract_governance: 41.7
-    contract_quality: 51.7
-    developer_ergonomics: 73.2
+    access_clarity: 23.4
+    contract_governance: 28.0
+    contract_quality: 53.6
+    developer_ergonomics: 62.2
     discoverability: 64.3
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 52.9
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -492,9 +583,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -502,25 +593,28 @@ score:
 screenshot: https://apis.io/screenshots/agentgateway/agentgateway-2026-06-20T170015.png
 security:
 - kind: authentication
-  name: Agentgateway Authentication
+  name: AgentGateway Authentication
   slug: agentgateway-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentgateway Domain Security
+  name: AgentGateway Domain Security
   slug: agentgateway-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Agentgateway Vulnerability Disclosure
+  name: AgentGateway Vulnerability Disclosure
   slug: agentgateway-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 3
 skills:
 - name: agentgateway-change-log-level
   slug: agentgateway-change-log-level
+  url: https://artifacts.apis.io/agentgateway/skills/agentgateway-change-log-level.md
 - name: agentgateway-inspect-running-config
   slug: agentgateway-inspect-running-config
+  url: https://artifacts.apis.io/agentgateway/skills/agentgateway-inspect-running-config.md
 - name: agentgateway-trace-and-profile
   slug: agentgateway-trace-and-profile
+  url: https://artifacts.apis.io/agentgateway/skills/agentgateway-trace-and-profile.md
 slug: agentgateway
 tags:
 - AI Gateway

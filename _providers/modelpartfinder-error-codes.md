@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Lookup appliance and equipment error codes by brand and code, with recommended replacement parts
@@ -73,7 +85,18 @@ overview: ModelPartFinder Error Codes is listed with 1 API on the [APIs.io](http
 random_paper: 10
 score:
   band: minimal
-  composite: 5.4
+  composite: 4.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.83
+      facet: regulatory
+      mean: 13.3
+      score: 1.1
+      weight: 0.15
+    base: 5.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.96
   coverage:
     artifact_dirs: 5
     catalog_earned: 22.0
@@ -86,18 +109,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 46.4
+    developer_ergonomics: 9.3
+    discoverability: 39.3
     operational_transparency: 0.0
-  previous_composite: 5.4
+  previous_composite: 4.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -106,7 +130,7 @@ score:
 screenshot: https://apis.io/screenshots/modelpartfinder-error-codes/modelpartfinder-error-codes-2026-06-20T185648.png
 security:
 - kind: domain-security
-  name: Modelpartfinder Error Codes Domain Security
+  name: ModelPartFinder Error Codes Domain Security
   slug: modelpartfinder-error-codes-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: modelpartfinder-error-codes

@@ -18,34 +18,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.5
-  scored_at: '2026-11-06'
+  score: 49.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Dun And Bradstreet Agentic Access
+  name: Dun & Bradstreet Agentic Access
   operation_count: 14
   slug: dun-and-bradstreet-agentic-access
   summary_line: 14 operations · 6 acting
@@ -79,41 +91,99 @@ apis:
   baseurl_source: declared
   description: OAuth 2.0 token issuance for Direct+.
   name: Dun & Bradstreet Authentication API
+  phrasing_intents:
+  - id: generateAccessToken
+    intent: Get a bearer access token for Direct+
+    question: How do I get a bearer token to call the Direct+ API?
+  phrasing_ops: 1
   slug: dun-and-bradstreet-authentication-api
 - baseURL: https://plus.dnb.com
   baseurl_source: declared
   description: Asynchronous batch file submission, status, and download.
   name: Dun & Bradstreet Data File API
+  phrasing_intents:
+  - id: submitBatchFile
+    intent: Submit a batch file for matching and enrichment
+    question: How do I upload a batch of company records to be matched and enriched?
+  - id: getBatchFileStatus
+    intent: Check the status of a batch file
+    question: Has my submitted batch file finished processing yet?
+  - id: downloadBatchFileResults
+    intent: Download the results of a batch file
+    question: Where do I download the matched and enriched output after a batch completes?
+  phrasing_ops: 3
   slug: dun-and-bradstreet-data-file-api
 - baseURL: https://plus.dnb.com
   baseurl_source: declared
   description: Retrieve Data Blocks for a known D-U-N-S Number.
   name: Dun & Bradstreet Enrich API
+  phrasing_intents:
+  - id: getDataBlocksByDuns
+    intent: Get company data blocks for a D-U-N-S
+    question: Can I pull the company information, principals and financial strength blocks for a D-U-N-S?
+  phrasing_ops: 1
   slug: dun-and-bradstreet-enrich-api
 - baseURL: https://plus.dnb.com
   baseurl_source: declared
   description: Match an input record to a D-U-N-S Number.
   name: Dun & Bradstreet Identity Resolution API
+  phrasing_intents:
+  - id: cleanseMatch
+    intent: Match a business record to a D-U-N-S Number
+    question: How do I find the D-U-N-S Number for a company from its name and address?
+  phrasing_ops: 1
   slug: dun-and-bradstreet-identity-resolution-api
 - baseURL: https://plus.dnb.com
   baseurl_source: declared
   description: Subscribe to and consume change notifications on a portfolio.
   name: Dun & Bradstreet Monitoring API
+  phrasing_intents:
+  - id: createMonitoringRegistration
+    intent: Register D-U-N-S Numbers for change monitoring
+    question: How do I get notified when a company's data changes?
+  - id: addDunsToRegistration
+    intent: Add D-U-N-S Numbers to a monitoring registration
+    question: How do I add more companies to an existing monitoring registration?
+  - id: removeDunsFromRegistration
+    intent: Remove D-U-N-S Numbers from a monitoring registration
+    question: How do I stop monitoring a company without deleting the registration?
+  - id: pullMonitoringNotifications
+    intent: Pull change notifications for a monitoring registration
+    question: What changed on the companies I'm monitoring?
+  phrasing_ops: 4
   slug: dun-and-bradstreet-monitoring-api
 - baseURL: https://plus.dnb.com
   baseurl_source: declared
   description: Combined match plus enrich in a single call.
   name: Dun & Bradstreet Multi-Process API
+  phrasing_intents:
+  - id: multiProcessMatchAndEnrich
+    intent: Match and enrich a company in one call
+    question: Can I resolve a company name and get its data blocks back in one request?
+  phrasing_ops: 1
   slug: dun-and-bradstreet-multi-process-api
 - baseURL: https://plus.dnb.com
   baseurl_source: declared
   description: Retrieve historical responses for audit and reconciliation.
   name: Dun & Bradstreet Research API
+  phrasing_intents:
+  - id: getAuditRecord
+    intent: Get a historical response for a D-U-N-S Number
+    question: How do I pull a historical Direct+ response for a D-U-N-S Number?
+  phrasing_ops: 1
   slug: dun-and-bradstreet-research-api
 - baseURL: https://plus.dnb.com
   baseurl_source: declared
   description: Find companies, principals, and related entities.
   name: Dun & Bradstreet Search API
+  phrasing_intents:
+  - id: searchCompaniesByCriteria
+    intent: Find companies by name or address
+    question: How do I find a company by its name or address in a given country?
+  - id: searchContacts
+    intent: Find named principals or executives
+    question: How do I find a company executive or beneficial owner by name?
+  phrasing_ops: 2
   slug: dun-and-bradstreet-search-api
 arazzos:
 - description: Obtain a Direct+ token, resolve a candidate record to a D-U-N-S Number, and pull its company information block.
@@ -182,12 +252,12 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/capabilities/dun-and-bradstreet-capability-edges.yml
-  title: ''
+  title: Dun & Bradstreet Business Capability Map
   type: CapabilityMap
   url: capabilities/dun-and-bradstreet-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/mcp/dun-and-bradstreet-mcp.yml
-  title: ''
+  title: D&B Risk Analytics + Commercial Graph MCP servers
   type: MCPServer
   url: mcp/dun-and-bradstreet-mcp.yml
 - group: build
@@ -241,7 +311,7 @@ common:
   url: changelog/dun-and-bradstreet-changelog.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/asyncapi/dun-and-bradstreet-status-webhooks.yml
-  title: ''
+  title: D&B Operational Status webhooks
   type: Webhooks
   url: asyncapi/dun-and-bradstreet-status-webhooks.yml
 - group: design
@@ -269,67 +339,67 @@ common:
   url: packages/dun-and-bradstreet-packages.yml
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/skills/_index.yml
-  title: ''
+  title: D&B Direct+ Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-resolve-and-enrich-company.md
-  title: ''
+  title: Resolve a company to a D-U-N-S Number and enrich it
   type: AgentSkill
   url: skills/dun-and-bradstreet-resolve-and-enrich-company.md
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-monitor-a-portfolio.md
-  title: ''
+  title: Monitor a portfolio of companies for change
   type: AgentSkill
   url: skills/dun-and-bradstreet-monitor-a-portfolio.md
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-batch-match-and-enrich.md
-  title: ''
+  title: Batch match and enrich a file of companies
   type: AgentSkill
   url: skills/dun-and-bradstreet-batch-match-and-enrich.md
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-search-and-audit.md
-  title: ''
+  title: Search for companies and contacts, and replay a past response
   type: AgentSkill
   url: skills/dun-and-bradstreet-search-and-audit.md
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-authentication-api-overlay.yaml
-  title: ''
+  title: D&B Authentication Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-authentication-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-data-file-api-overlay.yaml
-  title: ''
+  title: D&B Data File Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-data-file-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-enrich-api-overlay.yaml
-  title: ''
+  title: D&B Enrich Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-enrich-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-identity-resolution-api-overlay.yaml
-  title: ''
+  title: D&B Identity Resolution Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-identity-resolution-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-monitoring-api-overlay.yaml
-  title: ''
+  title: D&B Monitoring Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-monitoring-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-multi-process-api-overlay.yaml
-  title: ''
+  title: D&B Multi Process Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-multi-process-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-research-api-overlay.yaml
-  title: ''
+  title: D&B Research Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-research-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-search-api-overlay.yaml
-  title: ''
+  title: D&B Search Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-search-api-overlay.yaml
 - group: auth
@@ -358,52 +428,52 @@ common:
   url: https://www.postman.com/kinlaneapi/dun-bradstreet/overview
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-authenticate-and-match-company-workflow.yml
-  title: ''
+  title: D&B Authenticate And Match Company
   type: Arazzo
   url: arazzo/dun-and-bradstreet-authenticate-and-match-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-batch-match-enrich-file-workflow.yml
-  title: ''
+  title: D&B Batch Match And Enrich File
   type: Arazzo
   url: arazzo/dun-and-bradstreet-batch-match-enrich-file-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-cleanse-match-and-enrich-workflow.yml
-  title: ''
+  title: D&B Cleanse Match And Enrich
   type: Arazzo
   url: arazzo/dun-and-bradstreet-cleanse-match-and-enrich-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-contact-search-and-enrich-workflow.yml
-  title: ''
+  title: D&B Contact Search And Enrich
   type: Arazzo
   url: arazzo/dun-and-bradstreet-contact-search-and-enrich-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-criteria-search-and-get-company-workflow.yml
-  title: ''
+  title: D&B Criteria Search And Get Company
   type: Arazzo
   url: arazzo/dun-and-bradstreet-criteria-search-and-get-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-manage-portfolio-membership-workflow.yml
-  title: ''
+  title: D&B Manage Portfolio Membership
   type: Arazzo
   url: arazzo/dun-and-bradstreet-manage-portfolio-membership-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-match-and-audit-history-workflow.yml
-  title: ''
+  title: D&B Match And Audit History
   type: Arazzo
   url: arazzo/dun-and-bradstreet-match-and-audit-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-match-and-monitor-company-workflow.yml
-  title: ''
+  title: D&B Match And Monitor Company
   type: Arazzo
   url: arazzo/dun-and-bradstreet-match-and-monitor-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-match-plus-enrich-workflow.yml
-  title: ''
+  title: D&B Match Plus Enrich
   type: Arazzo
   url: arazzo/dun-and-bradstreet-match-plus-enrich-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-register-and-pull-notifications-workflow.yml
-  title: ''
+  title: D&B Register And Pull Notifications
   type: Arazzo
   url: arazzo/dun-and-bradstreet-register-and-pull-notifications-workflow.yml
 - group: company
@@ -509,6 +579,31 @@ common:
   title: ''
   type: FinOps
   url: finops/dun-and-bradstreet-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/dun-and-bradstreet/terms/dun-and-bradstreet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dun-and-bradstreet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dun-and-bradstreet/privacy/dun-and-bradstreet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dun-and-bradstreet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dun-and-bradstreet/compliance/dun-and-bradstreet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dun-and-bradstreet-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dun-and-bradstreet/eligibility/dun-and-bradstreet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dun-and-bradstreet-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dun-and-bradstreet/data-license/dun-and-bradstreet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dun-and-bradstreet-data-license.yml
 created: '2026-05-23'
 description: Dun & Bradstreet is a leading global provider of business decisioning data and analytics, anchored by the D-U-N-S Number — a unique nine-digit identifier assigned to more than 500 million businesses worldwide. Founded in 1841 as The Mercantile Agency in New York City and now headquartered in Jacksonville, Florida, D&B operates the D&B Data Cloud, a master commercial database used by enterprises and governments for credit, risk, supply, master data, sales, marketing, compliance, and third-party due diligence. Its primary developer surface is D&B Direct+, a RESTful API platform that lets customers match, enrich, monitor, and stream company data programmatically using OAuth 2.0 access tokens. D&B was taken private by Clearlake Capital in August 2025 for approximately $7.7 billion (including debt).
 examples:
@@ -574,7 +669,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Dun And Bradstreet Finops
+  name: Dun & Bradstreet Finops
   primary_unit: ''
   service_category: ''
   slug: dun-and-bradstreet-finops
@@ -623,21 +718,21 @@ modified: '2026-08-13'
 name: Dun & Bradstreet
 nav: Providers
 network: true
-overview: 'Dun & Bradstreet publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Data File API, Enrich API, and 13 more. Tagged areas include Business Data, Company Data, D-U-N-S Number, Credit, and Risk Management.
+overview: 'Dun & Bradstreet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Authentication API, Data File API, Enrich API, and 13 more. Tagged areas include Business Data, Company Data, D-U-N-S Number, Credit, and Risk Management.
 
 
   The Dun & Bradstreet catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Dun & Bradstreet''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, signup flow, support, and 63 more developer resources.'
+  Dun & Bradstreet''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, signup flow, support, and 68 more developer resources.'
 plans:
-- name: Dun And Bradstreet Plans Pricing
+- name: Dun & Bradstreet Plans Pricing
   plan_count: 2
   slug: dun-and-bradstreet-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 0
-  name: Dun And Bradstreet Rate Limits
+  name: Dun & Bradstreet Rate Limits
   slug: dun-and-bradstreet-rate-limits
 rules:
 - authorship: unmarked
@@ -664,15 +759,32 @@ rules:
     warn: 3
   slug: dun-and-bradstreet-jsonschema-spectral-rules
 scopes:
-- name: Dun And Bradstreet Scopes
+- name: Dun & Bradstreet Scopes
   scope_count: 6
   slug: dun-and-bradstreet-scopes
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: strong
   composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.78
+      facet: regulatory
+      mean: 15.1
+      score: 47.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.7
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 44
     catalog_earned: 71.0
     catalog_earned_first_party: 8.0
     catalog_gap: 44.0
@@ -680,12 +792,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 83.0
     contract_governance: 45.5
     contract_quality: 73.1
-    developer_ergonomics: 24.4
+    developer_ergonomics: 23.8
     discoverability: 75.0
-    operational_transparency: 34.2
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -709,9 +821,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -719,31 +831,35 @@ score:
 screenshot: https://apis.io/screenshots/dun-and-bradstreet/dun-and-bradstreet-2026-06-20T180319.png
 security:
 - kind: authentication
-  name: Dun And Bradstreet Authentication
+  name: Dun & Bradstreet Authentication
   slug: dun-and-bradstreet-authentication
   summary_line: http/oauth2/apiKey · 4 schemes
 - kind: domain-security
-  name: Dun And Bradstreet Domain Security
+  name: Dun & Bradstreet Domain Security
   slug: dun-and-bradstreet-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dun And Bradstreet Vulnerability Disclosure
+  name: Dun & Bradstreet Vulnerability Disclosure
   slug: dun-and-bradstreet-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Dun And Bradstreet Trust Center
+  name: Dun & Bradstreet Trust Center
   slug: dun-and-bradstreet-trust-center
   summary_line: SOC 2 Type 2, SOC 3, ISO/IEC 27001:2022, ISO/IEC 27701, ISO 22301, PCI DSS, SIG, HIPAA, GDPR
 skill_count: 4
 skills:
 - name: Batch match and enrich a file of companies
   slug: dun-and-bradstreet-batch-match-and-enrich
+  url: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-batch-match-and-enrich.md
 - name: Monitor a portfolio of companies for change
   slug: dun-and-bradstreet-monitor-a-portfolio
+  url: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-monitor-a-portfolio.md
 - name: Resolve a company to a D-U-N-S Number and enrich it
   slug: dun-and-bradstreet-resolve-and-enrich-company
+  url: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-resolve-and-enrich-company.md
 - name: Search for companies and contacts, and replay a past response
   slug: dun-and-bradstreet-search-and-audit
+  url: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-search-and-audit.md
 slug: dun-and-bradstreet
 solutions:
 - description: Credit risk, accounts-receivable, trade payment, and collections solutions powered by Direct+ financial and risk blocks.

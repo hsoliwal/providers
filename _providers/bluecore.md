@@ -15,81 +15,142 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-11-06'
+  score: 53.4
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 6
+- acting_count: 7
   human_in_the_loop: 0
   name: Bluecore Agentic Access
-  operation_count: 9
+  operation_count: 11
   slug: bluecore-agentic-access
-  summary_line: 9 operations · 6 acting
+  summary_line: 11 operations · 7 acting
 api_count: 2
 apis:
 - baseURL: https://a.bluecore.com/api
   baseurl_source: declared
   description: The Authn API from Bluecore — 1 operation(s) for authn.
   name: Bluecore Authn API
+  phrasing_intents:
+  - id: Authn_GetAccessToken
+    intent: Get an access token for the API
+    question: How do I get an access token for the Bluecore API?
+  phrasing_ops: 1
   slug: bluecore-authn-api
 - baseURL: https://a.bluecore.com/api
   baseurl_source: declared
   description: The CampaignsAPIPublic API from Bluecore — 1 operation(s) for campaignsapipublic.
   name: Bluecore CampaignsAPIPublic API
+  phrasing_intents:
+  - id: CampaignsAPIPublic_CreateDirectSendCampaign
+    intent: Create a direct send campaign
+    question: How do I create a direct send campaign for a namespace?
+  phrasing_ops: 1
   slug: bluecore-campaignsapipublic-api
 - baseURL: https://a.bluecore.com/api
   baseurl_source: declared
   description: The Direct send API from Bluecore — 1 operation(s) for direct send.
   name: Bluecore Direct send API
+  phrasing_intents:
+  - id: DirectSend_Send
+    intent: Send direct messages to shoppers
+    question: How do I send a direct message to a shopper?
+  phrasing_ops: 1
   slug: bluecore-direct-send-api
 - baseURL: https://a.bluecore.com/api
   baseurl_source: declared
   description: The Eligibility API from Bluecore — 2 operation(s) for eligibility.
   name: Bluecore Eligibility API
+  phrasing_intents:
+  - id: Eligibility_Get
+    intent: Check a customer's eligibility status
+    question: Is a particular shopper eligible to receive marketing messages?
+  - id: Eligibility_Update
+    intent: Update a shopper's eligibility status
+    question: How do I mark a shopper as unsubscribed?
+  phrasing_ops: 2
   slug: bluecore-eligibility-api
 - baseURL: https://a.bluecore.com/api
   baseurl_source: declared
   description: The Profile API from Bluecore — 1 operation(s) for profile.
   name: Bluecore Profile API
+  phrasing_intents:
+  - id: Profile_Get
+    intent: Look up a shopper's profile
+    question: How do I find a shopper's profile by email?
+  - id: Profile_CreateOrUpdate
+    intent: Create or update a shopper profile
+    question: How do I create a shopper profile with attributes?
+  phrasing_ops: 2
   slug: bluecore-profile-api
 - baseURL: https://a.bluecore.com/api
   baseurl_source: declared
   description: The Transactional API from Bluecore — 1 operation(s) for transactional.
   name: Bluecore Transactional API
+  phrasing_intents:
+  - id: Transactional_Get
+    intent: Check a transactional message's status
+    question: Has the transactional message I sent gone through?
+  - id: Transactional_Send
+    intent: Send a transactional message
+    question: How do I send a transactional message to a customer?
+  phrasing_ops: 2
   slug: bluecore-transactional-api
 - description: Bluecore's event-ingestion API - POST shopper behaviour and identity events (viewed_product, search, add_to_cart, remove_from_cart, wishlist, purchase, customer_patch, identify, optin, unsubscribe, pl
   name: Bluecore Events API
   slug: bluecore-events-api
-- baseURL: https://a.bluecore.com/api
-  baseurl_source: declared
+- baseURL: https://api.bluecore.com/email
+  baseurl_source: contract
   description: The GET STATUS API from Bluecore — 1 operation(s) for get status.
   name: Bluecore GET STATUS API
+  phrasing_intents:
+  - id: getStatusV1ByNamespaceByConversationId
+    intent: Check an email delivery attempt
+    question: Did the email I sent to a customer actually get delivered?
+  phrasing_ops: 1
   slug: bluecore-get-status-api
-- baseURL: https://a.bluecore.com/api
-  baseurl_source: declared
+- baseURL: https://api.bluecore.com/email
+  baseurl_source: contract
   description: The SEND EMAIL API from Bluecore — 1 operation(s) for send email.
   name: Bluecore SEND EMAIL API
+  phrasing_intents:
+  - id: postSendV1ByNamespace
+    intent: Send a transactional or real-time welcome email
+    question: How do I send a one-off transactional email to a customer?
+  phrasing_ops: 1
   slug: bluecore-send-email-api
 arazzos:
 - description: Authenticate, upsert a Customer Profile, opt them into marketing, send a transactional message with an idempotency key, and read its delivery status.
@@ -156,12 +217,13 @@ common:
   type: Vendors
   url: vendors/bluecore-vendors.yml
 - group: company
+  href: https://www.bluecore.com/press/insider-one-acquires-bluecore/
   title: ''
   type: Newsroom
   url: https://www.bluecore.com/press/insider-one-acquires-bluecore/?utm_source=medium&utm_medium=website&utm_campaign=bluecore-acquisition&utm_content=bluecore-sharing&utm_term=website-announcement
 - group: other
   href: https://artifacts.apis.io/bluecore/capabilities/bluecore-capability-edges.yml
-  title: ''
+  title: Bluecore Business Capability Map
   type: CapabilityMap
   url: capabilities/bluecore-capability-edges.yml
 - group: other
@@ -295,7 +357,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/bluecore/arazzo/bluecore-onboard-and-message.arazzo.yml
-  title: ''
+  title: Onboard a Bluecore customer and send a transactional message
   type: Arazzo
   url: arazzo/bluecore-onboard-and-message.arazzo.yml
 - group: agent
@@ -354,6 +416,31 @@ common:
   title: ''
   type: Website
   url: https://bluecore.com
+- group: commercial
+  href: https://artifacts.apis.io/bluecore/terms/bluecore-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bluecore-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bluecore/privacy/bluecore-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bluecore-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bluecore/eligibility/bluecore-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bluecore-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bluecore/ai-preferences/bluecore-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bluecore-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bluecore/data-license/bluecore-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bluecore-data-license.yml
 created: '2026-07-17'
 description: Bluecore is a retail marketing technology platform that unifies shopper identity, behavior, and product data into a customer data platform with 20+ predictive AI models, cross-channel experience orchestration (email, SMS, site, paid media), and AI shopping and marketing agents. Its public developer API (developers.bluecore.com) exposes OAuth 2.0 client-credentials authentication, Customer Profile management, eligibility (consent) management, and Communicate surfaces for transactional and direct-send messaging. Customers include Wayfair, Gap, J.Crew, Lenovo, CVS, and Fender. Backed by Norwest Venture Partners and Techstars. Bluecore's site announces it has been acquired by Insider One (https://www.bluecore.com/press/insider-one-acquires-bluecore/).
 finops:
@@ -424,13 +511,13 @@ modified: '2026-08-13'
 name: Bluecore
 nav: Providers
 network: true
-overview: 'Bluecore publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authn API, CampaignsAPIPublic API, Direct send API, and 6 more. Tagged areas include Company, Retail, Marketing, Customer Data Platform, and Personalization.
+overview: 'Bluecore publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Authn API, CampaignsAPIPublic API, Direct send API, and 6 more. Tagged areas include Company, Retail, Marketing, Customer Data Platform, and Personalization.
 
 
   The Bluecore catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Bluecore''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 43 more developer resources.'
+  Bluecore''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 48 more developer resources.'
 plans:
 - name: Bluecore Plans Pricing
   plan_count: 0
@@ -460,23 +547,46 @@ scopes:
   summary_line: 7 scopes
 score:
   band: strong
-  composite: 60.8
+  composite: 63.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 20.4
+      score: 37.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 59.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.49
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 70.6
-    developer_ergonomics: 58.9
-    discoverability: 74.1
-    operational_transparency: 57.9
-  previous_composite: 57.7
+    contract_quality: 70.9
+    developer_ergonomics: 57.6
+    discoverability: 75.0
+    operational_transparency: 69.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -492,9 +602,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -521,8 +631,10 @@ skill_count: 2
 skills:
 - name: bluecore-manage-customer-consent
   slug: bluecore-manage-customer-consent
+  url: https://artifacts.apis.io/bluecore/skills/bluecore-manage-customer-consent.md
 - name: bluecore-send-transactional-message
   slug: bluecore-send-transactional-message
+  url: https://artifacts.apis.io/bluecore/skills/bluecore-send-transactional-message.md
 slug: bluecore
 tags:
 - Company

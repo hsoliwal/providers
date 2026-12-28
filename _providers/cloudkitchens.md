@@ -18,36 +18,49 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
-  name: Cloudkitchens Agentic Access
+  name: CloudKitchens Agentic Access
   operation_count: 80
   slug: cloudkitchens-agentic-access
   summary_line: 80 operations · 58 acting
@@ -200,7 +213,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/cloudkitchens/capabilities/cloudkitchens-capability-edges.yml
-  title: ''
+  title: CloudKitchens Business Capability Map
   type: CapabilityMap
   url: capabilities/cloudkitchens-capability-edges.yml
 - group: agent
@@ -342,6 +355,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cloudkitchens-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudkitchens/terms/cloudkitchens-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudkitchens-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudkitchens/privacy/cloudkitchens-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudkitchens-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudkitchens/eligibility/cloudkitchens-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudkitchens-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cloudkitchens/ai-preferences/cloudkitchens-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cloudkitchens-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudkitchens/data-license/cloudkitchens-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cloudkitchens-data-license.yml
 created: '2026-08-01'
 description: 'CloudKitchens, operated by City Storage Systems, builds and runs delivery-only "ghost kitchen" facilities and the restaurant technology stack that runs them, with sites across roughly 30 countries. For integration partners it publishes the CloudKitchens Public API — an OpenAPI 3.0.1 contract of 80 operations and 27 webhook events, secured with OAuth 2.0 across 29 scopes and two flows (client credentials and authorization code), backed by an OpenID Connect identity provider at iam.cloudkitchens.com. The API spans order injection and fulfillment, menu upsert and publishing, storefront pause/resume, delivery dispatch callbacks, finance and payout reporting, inventory, reviews, loyalty, and organization/brand/store pairing. Access is partner-gated rather than self-serve: applications, webhook endpoints, and stores are onboarded manually by a CloudKitchens Account Representative, who issues the Application ID and Client Secret for the production and staging environments and provisions
   the partner-specific API base URL.'
@@ -351,17 +389,17 @@ modified: '2026-08-01'
 name: CloudKitchens
 nav: Providers
 network: true
-overview: 'CloudKitchens publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Pairing Endpoints API, Account Pairing Webhooks API, Auth Endpoints API, and 24 more. Tagged areas include Restaurant, Ghost Kitchens, Food Delivery, Order Management, and Menu Management.
+overview: 'CloudKitchens publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Account Pairing Endpoints API, Account Pairing Webhooks API, Auth Endpoints API, and 24 more. Tagged areas include Restaurant, Ghost Kitchens, Food Delivery, Order Management, and Menu Management.
 
 
   The CloudKitchens catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  CloudKitchens'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 24 more developer resources.'
-random_paper: 0
+  CloudKitchens'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 29 more developer resources.'
+random_paper: 32
 rate_limits:
 - limit_count: 3
-  name: Cloudkitchens Rate Limits
+  name: CloudKitchens Rate Limits
   slug: cloudkitchens-rate-limits
 rules:
 - authorship: generated
@@ -377,29 +415,46 @@ rules:
     warn: 11
   slug: cloudkitchens-rules
 scopes:
-- name: Cloudkitchens Scopes
+- name: CloudKitchens Scopes
   scope_count: 31
   slug: cloudkitchens-scopes
   summary_line: 31 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 49.5
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 15.1
+      score: 30.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 43.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.09
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 57.7
-    developer_ergonomics: 39.9
+    contract_quality: 59.5
+    developer_ergonomics: 39.0
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 48.6
+    operational_transparency: 35.7
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -415,37 +470,43 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/cloudkitchens/cloudkitchens-2026-08-07T163508.png
 security:
 - kind: authentication
-  name: Cloudkitchens Authentication
+  name: CloudKitchens Authentication
   slug: cloudkitchens-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Cloudkitchens Domain Security
+  name: CloudKitchens Domain Security
   slug: cloudkitchens-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 6
 skills:
 - name: Authenticate with CloudKitchens and pair stores
   slug: cloudkitchens-authenticate-and-pair-stores
+  url: https://artifacts.apis.io/cloudkitchens/skills/cloudkitchens-authenticate-and-pair-stores.md
 - name: Serve CloudKitchens delivery requests as a delivery provider
   slug: cloudkitchens-fulfill-delivery-requests
+  url: https://artifacts.apis.io/cloudkitchens/skills/cloudkitchens-fulfill-delivery-requests.md
 - name: Generate CloudKitchens reports and reply to reviews
   slug: cloudkitchens-generate-reports-and-reply-to-reviews
+  url: https://artifacts.apis.io/cloudkitchens/skills/cloudkitchens-generate-reports-and-reply-to-reviews.md
 - name: Inject orders into CloudKitchens and drive them to fulfillment
   slug: cloudkitchens-inject-and-fulfill-orders
+  url: https://artifacts.apis.io/cloudkitchens/skills/cloudkitchens-inject-and-fulfill-orders.md
 - name: Pause and resume CloudKitchens storefronts
   slug: cloudkitchens-pause-and-resume-storefronts
+  url: https://artifacts.apis.io/cloudkitchens/skills/cloudkitchens-pause-and-resume-storefronts.md
 - name: Publish menus to CloudKitchens and suspend unavailable items
   slug: cloudkitchens-publish-and-suspend-menus
+  url: https://artifacts.apis.io/cloudkitchens/skills/cloudkitchens-publish-and-suspend-menus.md
 slug: cloudkitchens
 tags:
 - Restaurant

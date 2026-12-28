@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Legacy HL7 FHIR DSTU2 (1.0.2) endpoint operated by Select Medical on the same Epic platform, registered as "Select Medical" in Epic''s public DSTU2 endpoint directory since 2020-06-01 and still listed '
@@ -344,7 +356,7 @@ artifact_total: 69
 common:
 - group: other
   href: https://artifacts.apis.io/select-medical-holdings/capabilities/select-medical-holdings-capability-edges.yml
-  title: ''
+  title: Select Medical Holdings Business Capability Map
   type: CapabilityMap
   url: capabilities/select-medical-holdings-capability-edges.yml
 - group: company
@@ -451,7 +463,7 @@ modified: '2026-08-28'
 name: Select Medical Holdings
 nav: Providers
 network: true
-overview: 'Select Medical Holdings publishes 60 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Adverse Event API, Appointment API, and 57 more. Tagged areas include Healthcare, Hospitals, Rehabilitation, Patient Access, and FHIR.
+overview: 'Select Medical Holdings publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 60 APIs, including Account API, Adverse Event API, Appointment API, and 57 more. Tagged areas include Healthcare, Hospitals, Rehabilitation, Patient Access, and FHIR.
 
 
   The Select Medical Holdings catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -478,7 +490,7 @@ press:
 - date: ''
   title: Select Medical Holdings Corporation Announces ...
   url: https://www.prnewswire.com/news-releases/select-medical-holdings-corporation-announces-expiration-of-hart-scott-rodino-waiting-period-302756311.html
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Select Medical Holdings Rate Limits
@@ -503,9 +515,26 @@ scopes:
   summary_line: 5 scopes
 score:
   band: thin
-  composite: 32.2
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.19
+      facet: regulatory
+      mean: 12.1
+      score: 40.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.43
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -513,13 +542,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 31.8
-    contract_quality: 53.1
-    developer_ergonomics: 13.7
+    contract_quality: 62.9
+    developer_ergonomics: 13.4
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 32.2
+  previous_composite: 34.4
   provenance:
     conformance: first-party
     contracts:
@@ -531,12 +560,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    - jurisdiction: US
+      standard: us-core
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -555,10 +590,13 @@ skill_count: 3
 skills:
 - name: select-medical-clinical-document-retrieval
   slug: select-medical-holdings-clinical-document-retrieval
+  url: https://artifacts.apis.io/select-medical-holdings/skills/select-medical-holdings-clinical-document-retrieval.md
 - name: select-medical-patient-clinical-summary
   slug: select-medical-holdings-patient-clinical-summary
+  url: https://artifacts.apis.io/select-medical-holdings/skills/select-medical-holdings-patient-clinical-summary.md
 - name: select-medical-write-safety
   slug: select-medical-holdings-write-safety
+  url: https://artifacts.apis.io/select-medical-holdings/skills/select-medical-holdings-write-safety.md
 slug: select-medical-holdings
 tags:
 - Healthcare

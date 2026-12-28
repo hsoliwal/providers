@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -142,17 +154,28 @@ overview: 'Elorian AI is profiled on the [APIs.io](https://apis.io/) network. Ta
 
   Elorian AI''s developer surface includes YouTube channel and 15 more developer resources.'
 plans:
-- name: Elorian Ai Plans Pricing
+- name: Elorian AI Plans Pricing
   plan_count: 0
   slug: elorian-ai-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 0
-  name: Elorian Ai Rate Limits
+  name: Elorian AI Rate Limits
   slug: elorian-ai-rate-limits
 score:
   band: minimal
-  composite: 3.4
+  composite: 3.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.53
+      facet: regulatory
+      mean: 17.9
+      score: 1.0
+      weight: 0.15
+    base: 5.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.09
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -166,17 +189,18 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 49.1
-    operational_transparency: 2.6
-  previous_composite: 3.4
+    discoverability: 50.0
+    operational_transparency: 4.8
+  previous_composite: 3.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -185,7 +209,7 @@ score:
 screenshot: https://apis.io/screenshots/elorian-ai/elorian-ai-2026-09-02T145342.png
 security:
 - kind: domain-security
-  name: Elorian Ai Domain Security
+  name: Elorian AI Domain Security
   slug: elorian-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: elorian-ai

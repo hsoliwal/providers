@@ -19,206 +19,481 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 18
-  human_in_the_loop: 0
+- acting_count: 40
+  human_in_the_loop: 4
   name: Amazon Incident Manager Agentic Access
-  operation_count: 29
+  operation_count: 68
   slug: amazon-incident-manager-agentic-access
-  summary_line: 29 operations · 18 acting
-api_count: 1
+  summary_line: 68 operations · 40 acting · 4 human-in-the-loop
+api_count: 34
 apis:
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The DeleteResourcePolicy API from Amazon Incident Manager — 1 operation(s) for deleteresourcepolicy.
   name: Amazon Incident Manager DeleteResourcePolicy API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Delete a resource policy from a shared resource
+    question: How do I stop sharing an Incident Manager resource with another account by deleting its resource policy?
+  phrasing_ops: 1
   slug: amazon-incident-manager-deleteresourcepolicy-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The PutResourcePolicy API from Amazon Incident Manager — 1 operation(s) for putresourcepolicy.
   name: Amazon Incident Manager PutResourcePolicy API
+  phrasing_intents:
+  - id: PutResourcePolicy
+    intent: Share a response plan with RAM
+    question: How do I share a response plan with another account using RAM?
+  phrasing_ops: 1
   slug: amazon-incident-manager-putresourcepolicy-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Incident Manager — 2 operation(s) for tags.
   name: Amazon Incident Manager Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a response plan or incident
+    question: Which tags are attached to a response plan?
+  - id: TagResource
+    intent: Add tags to a response plan
+    question: How do I tag a response plan?
+  - id: UntagResource
+    intent: Remove tags from a response plan
+    question: How do I remove a tag from a response plan?
+  - id: ListTagsForResource
+    intent: List tags on an Incident Manager resource
+    question: Which tags are applied to a contact, escalation plan or rotation?
+  phrasing_ops: 4
   slug: amazon-incident-manager-tags-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The DeleteReplicationSet API from Amazon Incident Manager — 1 operation(s) for deletereplicationset.
   name: Amazon Incident Manager Delete Replication Set API
+  phrasing_intents:
+  - id: DeleteReplicationSet
+    intent: Delete an Incident Manager replication set
+    question: How do I delete a replication set and all its Incident Manager data?
+  phrasing_ops: 1
   slug: amazon-incident-manager-deletereplicationset-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The GetIncidentRecord API from Amazon Incident Manager — 1 operation(s) for getincidentrecord.
   name: Amazon Incident Manager Get Incident Record API
+  phrasing_intents:
+  - id: GetIncidentRecord
+    intent: Get an incident record
+    question: How do I look up the details of an incident record by its ARN?
+  phrasing_ops: 1
   slug: amazon-incident-manager-getincidentrecord-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The GetReplicationSet API from Amazon Incident Manager — 1 operation(s) for getreplicationset.
   name: Amazon Incident Manager Get Replication Set API
+  phrasing_intents:
+  - id: GetReplicationSet
+    intent: Get an Incident Manager replication set
+    question: Which regions does my Incident Manager replication set cover?
+  phrasing_ops: 1
   slug: amazon-incident-manager-getreplicationset-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The GetResourcePolicies API from Amazon Incident Manager — 1 operation(s) for getresourcepolicies.
   name: Amazon Incident Manager Get Resource Policies API
+  phrasing_intents:
+  - id: GetResourcePolicies
+    intent: Get the resource policy on a response plan
+    question: Which resource policy is attached to my response plan?
+  phrasing_ops: 1
   slug: amazon-incident-manager-getresourcepolicies-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The GetResponsePlan API from Amazon Incident Manager — 1 operation(s) for getresponseplan.
   name: Amazon Incident Manager Get Response Plan API
+  phrasing_intents:
+  - id: GetResponsePlan
+    intent: Get a response plan
+    question: How do I look up the details of a response plan by its ARN?
+  phrasing_ops: 1
   slug: amazon-incident-manager-getresponseplan-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The GetTimelineEvent API from Amazon Incident Manager — 1 operation(s) for gettimelineevent.
   name: Amazon Incident Manager Get Timeline Event API
+  phrasing_intents:
+  - id: GetTimelineEvent
+    intent: Get a timeline event on an incident
+    question: How do I read a single timeline event from an incident?
+  phrasing_ops: 1
   slug: amazon-incident-manager-gettimelineevent-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Incident Manager Contact API from Amazon Incident Manager — 5 operation(s) for incident manager contact.
   name: Amazon Incident Manager Incident Manager Contact API
+  phrasing_intents:
+  - id: CreateContact
+    intent: Create a contact or escalation plan
+    question: How do I add a person to Incident Manager so they get notified during an incident?
+  - id: DeleteContact
+    intent: Delete a contact or escalation plan
+    question: How do I remove a contact from Incident Manager?
+  - id: GetContact
+    intent: Get a contact or escalation plan
+    question: What does a particular contact or escalation plan contain?
+  - id: ListContacts
+    intent: List contacts and escalation plans
+    question: Which contacts and escalation plans exist in Incident Manager?
+  - id: UpdateContact
+    intent: Update a contact or escalation plan
+    question: How do I rename a contact?
+  phrasing_ops: 5
   slug: amazon-incident-manager-contact-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Incident Manager Contact Channel API from Amazon Incident Manager — 5 operation(s) for incident manager contact channel.
   name: Amazon Incident Manager Incident Manager Contact Channel API
+  phrasing_intents:
+  - id: CreateContactChannel
+    intent: Add a contact channel to a contact
+    question: How do I add an SMS or email channel so Incident Manager can reach a contact?
+  - id: DeleteContactChannel
+    intent: Delete a contact channel
+    question: How do I stop Incident Manager from engaging a contact channel?
+  - id: GetContactChannel
+    intent: Get a contact channel's details
+    question: What type and address does a specific contact channel use?
+  - id: ListContactChannels
+    intent: List a contact's contact channels
+    question: Which contact channels are set up for a particular contact?
+  - id: UpdateContactChannel
+    intent: Update a contact channel
+    question: How do I change the address of an existing contact channel?
+  phrasing_ops: 5
   slug: amazon-incident-manager-contact-channel-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Incident Manager Engagement API from Amazon Incident Manager — 4 operation(s) for incident manager engagement.
   name: Amazon Incident Manager Incident Manager Engagement API
+  phrasing_intents:
+  - id: DescribeEngagement
+    intent: Describe an incident engagement
+    question: What happened during a specific engagement in an incident?
+  - id: ListEngagements
+    intent: List engagements in an incident
+    question: Which contacts were engaged during an incident?
+  - id: StartEngagement
+    intent: Engage a contact or escalation plan
+    question: How do I notify a contact or escalation plan during an incident?
+  - id: StopEngagement
+    intent: Stop an ongoing engagement
+    question: Can I stop an engagement before it finishes?
+  phrasing_ops: 4
   slug: amazon-incident-manager-engagement-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Incident Manager Operations API from Amazon Incident Manager — 11 operation(s) for incident manager operations.
   name: Amazon Incident Manager Incident Manager Operations API
+  phrasing_intents:
+  - id: ActivateContactChannel
+    intent: Activate a contact channel
+    question: How do I activate a contact channel so Incident Manager can engage it?
+  - id: DeactivateContactChannel
+    intent: Deactivate a contact channel
+    question: How do I stop Incident Manager from engaging a contact channel?
+  - id: BatchGetIncidentFindings
+    intent: Get details of several incident findings
+    question: What changes like CloudFormation or CodeDeploy are listed as findings for an incident?
+  - id: ListIncidentFindings
+    intent: List findings for an incident
+    question: Which recent application changes are listed as findings for an incident?
+  - id: GetContactPolicy
+    intent: Get a contact's resource policy
+    question: What resource policy is attached to a contact or escalation plan?
+  - id: PutContactPolicy
+    intent: Attach a resource policy to a contact
+    question: How do I share a contact or escalation plan with another account?
+  - id: ListPageReceipts
+    intent: List acknowledgements of an engagement
+    question: Which contact channels have acknowledged an engagement?
+  - id: ListPageResolutions
+    intent: Trace the resolution path of an engagement
+    question: Which escalation plan, schedule and contact did an engagement reach?
+  phrasing_ops: 11
   slug: amazon-incident-manager-operations-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Incident Manager Page API from Amazon Incident Manager — 4 operation(s) for incident manager page.
   name: Amazon Incident Manager Incident Manager Page API
+  phrasing_intents:
+  - id: AcceptPage
+    intent: Acknowledge an engagement page
+    question: How do I acknowledge an incident page sent to a contact channel?
+  - id: DescribePage
+    intent: Get details of an engagement page
+    question: What details are recorded for a single page engagement?
+  - id: ListPagesByContact
+    intent: List a contact's page engagements
+    question: Which pages have been sent to a contact's channels?
+  - id: ListPagesByEngagement
+    intent: List pages from one engagement
+    question: What pages were sent during a single engagement?
+  phrasing_ops: 4
   slug: amazon-incident-manager-page-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Incident Manager Rotation API from Amazon Incident Manager — 5 operation(s) for incident manager rotation.
   name: Amazon Incident Manager Incident Manager Rotation API
+  phrasing_intents:
+  - id: CreateRotation
+    intent: Create an on-call rotation
+    question: How do I add a new rotation to an on-call schedule?
+  - id: DeleteRotation
+    intent: Delete an on-call rotation
+    question: How do I remove a rotation from an on-call schedule?
+  - id: GetRotation
+    intent: Get an on-call rotation
+    question: What contacts and recurrence does a rotation have?
+  - id: ListRotations
+    intent: List on-call rotations
+    question: Which rotations are set up in my on-call schedule?
+  - id: UpdateRotation
+    intent: Update an on-call rotation
+    question: How do I change the contacts in an existing rotation?
+  phrasing_ops: 5
   slug: amazon-incident-manager-rotation-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Incident Manager Rotation Override API from Amazon Incident Manager — 4 operation(s) for incident manager rotation override.
   name: Amazon Incident Manager Incident Manager Rotation Override API
+  phrasing_intents:
+  - id: CreateRotationOverride
+    intent: Override who is on call for a rotation
+    question: How do I swap in a different engineer for a rotation override?
+  - id: DeleteRotationOverride
+    intent: Delete an override to a rotation
+    question: How do I remove an override so the original rotation resumes?
+  - id: GetRotationOverride
+    intent: Get one override on a rotation
+    question: What start and end times does a specific rotation override have?
+  - id: ListRotationOverrides
+    intent: List overrides on a rotation
+    question: Which overrides are set on a rotation for a given time range?
+  phrasing_ops: 4
   slug: amazon-incident-manager-rotation-override-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Create Replication Set API from Amazon Incident Manager — 1 operation(s) for create replication set.
   name: Amazon Incident Manager Create Replication Set API
+  phrasing_intents:
+  - id: CreateReplicationSet
+    intent: Create an Incident Manager replication set
+    question: How do I replicate my incident data to several AWS Regions?
+  phrasing_ops: 1
   slug: amazon-incident-manager-create-replication-set-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Create Response Plan API from Amazon Incident Manager — 1 operation(s) for create response plan.
   name: Amazon Incident Manager Create Response Plan API
+  phrasing_intents:
+  - id: CreateResponsePlan
+    intent: Create an incident response plan
+    question: How do I automate the initial response to incidents with a response plan?
+  phrasing_ops: 1
   slug: amazon-incident-manager-create-response-plan-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Create Timeline Event API from Amazon Incident Manager — 1 operation(s) for create timeline event.
   name: Amazon Incident Manager Create Timeline Event API
+  phrasing_intents:
+  - id: CreateTimelineEvent
+    intent: Add a custom event to an incident timeline
+    question: How do I mark a custom event on an incident's timeline?
+  phrasing_ops: 1
   slug: amazon-incident-manager-create-timeline-event-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Delete Incident Record API from Amazon Incident Manager — 1 operation(s) for delete incident record.
   name: Amazon Incident Manager Delete Incident Record API
+  phrasing_intents:
+  - id: DeleteIncidentRecord
+    intent: Delete an incident record
+    question: How do I remove an incident record from Incident Manager?
+  phrasing_ops: 1
   slug: amazon-incident-manager-delete-incident-record-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Delete Response Plan API from Amazon Incident Manager — 1 operation(s) for delete response plan.
   name: Amazon Incident Manager Delete Response Plan API
+  phrasing_intents:
+  - id: DeleteResponsePlan
+    intent: Delete a response plan
+    question: How do I stop alarms from creating incidents with a response plan?
+  phrasing_ops: 1
   slug: amazon-incident-manager-delete-response-plan-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Delete Timeline Event API from Amazon Incident Manager — 1 operation(s) for delete timeline event.
   name: Amazon Incident Manager Delete Timeline Event API
+  phrasing_intents:
+  - id: DeleteTimelineEvent
+    intent: Delete an incident timeline event
+    question: How do I remove an event from an incident's timeline?
+  phrasing_ops: 1
   slug: amazon-incident-manager-delete-timeline-event-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The List Incident Records API from Amazon Incident Manager — 1 operation(s) for list incident records.
   name: Amazon Incident Manager List Incident Records API
+  phrasing_intents:
+  - id: ListIncidentRecords
+    intent: List incident records
+    question: Which incident records exist in my account?
+  phrasing_ops: 1
   slug: amazon-incident-manager-list-incident-records-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The List Related Items API from Amazon Incident Manager — 1 operation(s) for list related items.
   name: Amazon Incident Manager List Related Items API
+  phrasing_intents:
+  - id: ListRelatedItems
+    intent: List items related to an incident
+    question: Which related items are attached to an incident record?
+  phrasing_ops: 1
   slug: amazon-incident-manager-list-related-items-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The List Replication Sets API from Amazon Incident Manager — 1 operation(s) for list replication sets.
   name: Amazon Incident Manager List Replication Sets API
+  phrasing_intents:
+  - id: ListReplicationSets
+    intent: List replication sets
+    question: Which replication sets are configured in my account?
+  phrasing_ops: 1
   slug: amazon-incident-manager-list-replication-sets-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The List Response Plans API from Amazon Incident Manager — 1 operation(s) for list response plans.
   name: Amazon Incident Manager List Response Plans API
+  phrasing_intents:
+  - id: ListResponsePlans
+    intent: List response plans
+    question: Which incident response plans are configured in my account?
+  phrasing_ops: 1
   slug: amazon-incident-manager-list-response-plans-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The List Timeline Events API from Amazon Incident Manager — 1 operation(s) for list timeline events.
   name: Amazon Incident Manager List Timeline Events API
+  phrasing_intents:
+  - id: ListTimelineEvents
+    intent: List events on an incident's timeline
+    question: What has happened on an incident so far, in order?
+  phrasing_ops: 1
   slug: amazon-incident-manager-list-timeline-events-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Start Incident API from Amazon Incident Manager — 1 operation(s) for start incident.
   name: Amazon Incident Manager Start Incident API
+  phrasing_intents:
+  - id: StartIncident
+    intent: Start an incident from an alarm or event
+    question: How do I open an incident from a CloudWatch alarm?
+  phrasing_ops: 1
   slug: amazon-incident-manager-start-incident-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Update Deletion Protection API from Amazon Incident Manager — 1 operation(s) for update deletion protection.
   name: Amazon Incident Manager Update Deletion Protection API
+  phrasing_intents:
+  - id: UpdateDeletionProtection
+    intent: Turn deletion protection on or off for a replication set
+    question: How do I prevent the last Region of a replication set from being deleted?
+  phrasing_ops: 1
   slug: amazon-incident-manager-update-deletion-protection-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Update Incident Record API from Amazon Incident Manager — 1 operation(s) for update incident record.
   name: Amazon Incident Manager Update Incident Record API
+  phrasing_intents:
+  - id: UpdateIncidentRecord
+    intent: Update an incident record
+    question: How do I change the title or summary of an incident record?
+  phrasing_ops: 1
   slug: amazon-incident-manager-update-incident-record-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Update Related Items API from Amazon Incident Manager — 1 operation(s) for update related items.
   name: Amazon Incident Manager Update Related Items API
+  phrasing_intents:
+  - id: UpdateRelatedItems
+    intent: Add or remove related items on an incident
+    question: How do I add a link to a runbook on an incident record?
+  phrasing_ops: 1
   slug: amazon-incident-manager-update-related-items-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Update Replication Set API from Amazon Incident Manager — 1 operation(s) for update replication set.
   name: Amazon Incident Manager Update Replication Set API
+  phrasing_intents:
+  - id: UpdateReplicationSet
+    intent: Add or remove Regions from a replication set
+    question: How do I add a Region to my Incident Manager replication set?
+  phrasing_ops: 1
   slug: amazon-incident-manager-update-replication-set-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Update Response Plan API from Amazon Incident Manager — 1 operation(s) for update response plan.
   name: Amazon Incident Manager Update Response Plan API
+  phrasing_intents:
+  - id: UpdateResponsePlan
+    intent: Update a response plan
+    question: Can I change the title and impact used for new incidents?
+  phrasing_ops: 1
   slug: amazon-incident-manager-update-response-plan-api
 - baseURL: https://ssm-incidents.amazonaws.com
   baseurl_source: declared
   description: The Update Timeline Event API from Amazon Incident Manager — 1 operation(s) for update timeline event.
   name: Amazon Incident Manager Update Timeline Event API
+  phrasing_intents:
+  - id: UpdateTimelineEvent
+    intent: Update an incident timeline event
+    question: Can I change the time or description of an incident timeline event?
+  phrasing_ops: 1
   slug: amazon-incident-manager-update-timeline-event-api
-artifact_total: 477
+artifact_total: 578
 collections:
 - collection_type: postman
   name: AWS Systems Manager Incident Manager CreateReplicationSet API
@@ -383,6 +658,106 @@ collections:
   name: AWS Systems Manager Incident Manager CreateReplicationSet UpdateTimelineEvent API
   slug: open-amazon-incident-manager-updatetimelineevent-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-incident-manager/rules/amazon-incident-manager-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-incident-manager-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-incident-manager/rules/amazon-incident-manager-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-incident-manager-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-incident-manager/rules/amazon-incident-manager-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-incident-manager-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-incident-manager/vocabulary/amazon-incident-manager-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-incident-manager-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-incident-manager/data-model/amazon-incident-manager-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-incident-manager-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-incident-manager/cli/amazon-incident-manager-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-incident-manager-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/incident-manager/latest/userguide/incident-manager-availability-change.html
+- group: design
+  href: https://artifacts.apis.io/amazon-incident-manager/lifecycle/amazon-incident-manager-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-incident-manager-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-incident-manager/errors/amazon-incident-manager-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-incident-manager-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-incident-manager/conformance/amazon-incident-manager-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-incident-manager-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-incident-manager/llms/amazon-incident-manager-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-incident-manager-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-incident-manager/well-known/amazon-incident-manager-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-incident-manager-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-incident-manager/well-known/amazon-incident-manager-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-incident-manager-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-incident-manager/hosts/amazon-incident-manager-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-incident-manager-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-incident-manager/vendors/amazon-incident-manager-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-incident-manager-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-incident-manager/packages/amazon-incident-manager-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-incident-manager-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-incident-manager/packages/amazon-incident-manager-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-incident-manager-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-incident-manager/plans/amazon-incident-manager-plans-pricing.yml
   title: ''
@@ -400,7 +775,7 @@ common:
   url: finops/amazon-incident-manager-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-incident-manager/capabilities/amazon-incident-manager-capability-edges.yml
-  title: ''
+  title: Amazon Incident Manager Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-incident-manager-capability-edges.yml
 - group: build
@@ -456,10 +831,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/mt/tag/aws-systems-manager-incident-manager/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -499,6 +870,35 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-incident-manager-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-incident-manager/terms/amazon-incident-manager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-incident-manager-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-incident-manager/privacy/amazon-incident-manager-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-incident-manager-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-incident-manager/compliance/amazon-incident-manager-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-incident-manager-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-incident-manager/eligibility/amazon-incident-manager-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-incident-manager-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-incident-manager/ai-preferences/amazon-incident-manager-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-incident-manager-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Systems Manager Incident Manager is an incident management console designed to help users mitigate and recover from incidents affecting their AWS-hosted applications. It enables faster incident resolution by automating response plans and engaging responders across notification channels.
 examples:
@@ -875,7 +1275,304 @@ finops:
   slug: amazon-incident-manager-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-incident-manager.png
+integrations:
+- description: Trigger incident response plans automatically from CloudWatch alarms.
+  name: Amazon CloudWatch
+- description: Run automation runbooks as part of incident response workflows.
+  name: AWS Systems Manager Automation
+- description: Integrate with PagerDuty for on-call management and notification.
+  name: PagerDuty
+- description: Receive incident notifications and updates in Slack or Microsoft Teams.
+  name: AWS Chatbot
 json_schemas:
+- name: AcceptPageRequest
+  property_count: 6
+  slug: amazon-incident-manager-accept-page-request
+- name: BatchGetIncidentFindingsOutput
+  property_count: 2
+  slug: amazon-incident-manager-batch-get-incident-findings-output
+- name: CreateContactChannelRequest
+  property_count: 6
+  slug: amazon-incident-manager-create-contact-channel-request
+- name: CreateContactRequest
+  property_count: 6
+  slug: amazon-incident-manager-create-contact-request
+- name: CreateReplicationSetInput
+  property_count: 3
+  slug: amazon-incident-manager-create-replication-set-input
+- name: CreateReplicationSetOutput
+  property_count: 1
+  slug: amazon-incident-manager-create-replication-set-output
+- name: CreateResponsePlanInput
+  property_count: 9
+  slug: amazon-incident-manager-create-response-plan-input
+- name: CreateResponsePlanOutput
+  property_count: 1
+  slug: amazon-incident-manager-create-response-plan-output
+- name: CreateRotationOverrideRequest
+  property_count: 5
+  slug: amazon-incident-manager-create-rotation-override-request
+- name: CreateRotationRequest
+  property_count: 7
+  slug: amazon-incident-manager-create-rotation-request
+- name: CreateTimelineEventInput
+  property_count: 6
+  slug: amazon-incident-manager-create-timeline-event-input
+- name: CreateTimelineEventOutput
+  property_count: 2
+  slug: amazon-incident-manager-create-timeline-event-output
+- name: DeleteIncidentRecordInput
+  property_count: 1
+  slug: amazon-incident-manager-delete-incident-record-input
+- name: DeleteIncidentRecordOutput
+  property_count: 0
+  slug: amazon-incident-manager-delete-incident-record-output
+- name: DeleteReplicationSetInput
+  property_count: 1
+  slug: amazon-incident-manager-delete-replication-set-input
+- name: DeleteReplicationSetOutput
+  property_count: 0
+  slug: amazon-incident-manager-delete-replication-set-output
+- name: DeleteResourcePolicyInput
+  property_count: 2
+  slug: amazon-incident-manager-delete-resource-policy-input
+- name: DeleteResourcePolicyOutput
+  property_count: 0
+  slug: amazon-incident-manager-delete-resource-policy-output
+- name: DeleteResponsePlanInput
+  property_count: 1
+  slug: amazon-incident-manager-delete-response-plan-input
+- name: DeleteResponsePlanOutput
+  property_count: 0
+  slug: amazon-incident-manager-delete-response-plan-output
+- name: DeleteRotationOverrideRequest
+  property_count: 2
+  slug: amazon-incident-manager-delete-rotation-override-request
+- name: DeleteTimelineEventInput
+  property_count: 2
+  slug: amazon-incident-manager-delete-timeline-event-input
+- name: DeleteTimelineEventOutput
+  property_count: 0
+  slug: amazon-incident-manager-delete-timeline-event-output
+- name: DescribeEngagementRequest
+  property_count: 1
+  slug: amazon-incident-manager-describe-engagement-request
+- name: DescribeEngagementResult
+  property_count: 10
+  slug: amazon-incident-manager-describe-engagement-result
+- name: DescribePageResult
+  property_count: 12
+  slug: amazon-incident-manager-describe-page-result
+- name: GetContactChannelRequest
+  property_count: 1
+  slug: amazon-incident-manager-get-contact-channel-request
+- name: GetContactChannelResult
+  property_count: 6
+  slug: amazon-incident-manager-get-contact-channel-result
+- name: GetContactResult
+  property_count: 5
+  slug: amazon-incident-manager-get-contact-result
+- name: GetIncidentRecordInput
+  property_count: 1
+  slug: amazon-incident-manager-get-incident-record-input
+- name: GetIncidentRecordOutput
+  property_count: 1
+  slug: amazon-incident-manager-get-incident-record-output
+- name: GetReplicationSetInput
+  property_count: 1
+  slug: amazon-incident-manager-get-replication-set-input
+- name: GetReplicationSetOutput
+  property_count: 1
+  slug: amazon-incident-manager-get-replication-set-output
+- name: GetResourcePoliciesInput
+  property_count: 3
+  slug: amazon-incident-manager-get-resource-policies-input
+- name: GetResourcePoliciesOutput
+  property_count: 2
+  slug: amazon-incident-manager-get-resource-policies-output
+- name: GetResponsePlanInput
+  property_count: 1
+  slug: amazon-incident-manager-get-response-plan-input
+- name: GetResponsePlanOutput
+  property_count: 8
+  slug: amazon-incident-manager-get-response-plan-output
+- name: GetRotationOverrideRequest
+  property_count: 2
+  slug: amazon-incident-manager-get-rotation-override-request
+- name: GetRotationOverrideResult
+  property_count: 6
+  slug: amazon-incident-manager-get-rotation-override-result
+- name: GetRotationRequest
+  property_count: 1
+  slug: amazon-incident-manager-get-rotation-request
+- name: GetRotationResult
+  property_count: 6
+  slug: amazon-incident-manager-get-rotation-result
+- name: GetTimelineEventInput
+  property_count: 2
+  slug: amazon-incident-manager-get-timeline-event-input
+- name: GetTimelineEventOutput
+  property_count: 1
+  slug: amazon-incident-manager-get-timeline-event-output
+- name: ListContactChannelsRequest
+  property_count: 3
+  slug: amazon-incident-manager-list-contact-channels-request
+- name: ListContactChannelsResult
+  property_count: 2
+  slug: amazon-incident-manager-list-contact-channels-result
+- name: ListEngagementsRequest
+  property_count: 4
+  slug: amazon-incident-manager-list-engagements-request
+- name: ListEngagementsResult
+  property_count: 2
+  slug: amazon-incident-manager-list-engagements-result
+- name: ListIncidentFindingsInput
+  property_count: 3
+  slug: amazon-incident-manager-list-incident-findings-input
+- name: ListIncidentFindingsOutput
+  property_count: 2
+  slug: amazon-incident-manager-list-incident-findings-output
+- name: ListIncidentRecordsInput
+  property_count: 3
+  slug: amazon-incident-manager-list-incident-records-input
+- name: ListIncidentRecordsOutput
+  property_count: 2
+  slug: amazon-incident-manager-list-incident-records-output
+- name: ListPageReceiptsRequest
+  property_count: 3
+  slug: amazon-incident-manager-list-page-receipts-request
+- name: ListPagesByContactRequest
+  property_count: 3
+  slug: amazon-incident-manager-list-pages-by-contact-request
+- name: ListPagesByContactResult
+  property_count: 2
+  slug: amazon-incident-manager-list-pages-by-contact-result
+- name: ListPagesByEngagementRequest
+  property_count: 3
+  slug: amazon-incident-manager-list-pages-by-engagement-request
+- name: ListPagesByEngagementResult
+  property_count: 2
+  slug: amazon-incident-manager-list-pages-by-engagement-result
+- name: ListPreviewRotationShiftsRequest
+  property_count: 9
+  slug: amazon-incident-manager-list-preview-rotation-shifts-request
+- name: ListRelatedItemsInput
+  property_count: 3
+  slug: amazon-incident-manager-list-related-items-input
+- name: ListRelatedItemsOutput
+  property_count: 2
+  slug: amazon-incident-manager-list-related-items-output
+- name: ListReplicationSetsInput
+  property_count: 2
+  slug: amazon-incident-manager-list-replication-sets-input
+- name: ListReplicationSetsOutput
+  property_count: 2
+  slug: amazon-incident-manager-list-replication-sets-output
+- name: ListResponsePlansInput
+  property_count: 2
+  slug: amazon-incident-manager-list-response-plans-input
+- name: ListResponsePlansOutput
+  property_count: 2
+  slug: amazon-incident-manager-list-response-plans-output
+- name: ListRotationOverridesRequest
+  property_count: 5
+  slug: amazon-incident-manager-list-rotation-overrides-request
+- name: ListRotationOverridesResult
+  property_count: 2
+  slug: amazon-incident-manager-list-rotation-overrides-result
+- name: ListRotationShiftsRequest
+  property_count: 5
+  slug: amazon-incident-manager-list-rotation-shifts-request
+- name: ListRotationsRequest
+  property_count: 3
+  slug: amazon-incident-manager-list-rotations-request
+- name: ListRotationsResult
+  property_count: 2
+  slug: amazon-incident-manager-list-rotations-result
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-incident-manager-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-incident-manager-list-tags-for-resource-response
+- name: ListTagsForResourceResult
+  property_count: 1
+  slug: amazon-incident-manager-list-tags-for-resource-result
+- name: ListTimelineEventsInput
+  property_count: 6
+  slug: amazon-incident-manager-list-timeline-events-input
+- name: ListTimelineEventsOutput
+  property_count: 2
+  slug: amazon-incident-manager-list-timeline-events-output
+- name: PutResourcePolicyInput
+  property_count: 2
+  slug: amazon-incident-manager-put-resource-policy-input
+- name: PutResourcePolicyOutput
+  property_count: 1
+  slug: amazon-incident-manager-put-resource-policy-output
+- name: SsmContactsListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-incident-manager-ssm-contacts-list-tags-for-resource-request
+- name: StartEngagementRequest
+  property_count: 8
+  slug: amazon-incident-manager-start-engagement-request
+- name: StartIncidentInput
+  property_count: 6
+  slug: amazon-incident-manager-start-incident-input
+- name: StartIncidentOutput
+  property_count: 1
+  slug: amazon-incident-manager-start-incident-output
+- name: StopEngagementRequest
+  property_count: 2
+  slug: amazon-incident-manager-stop-engagement-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-incident-manager-tag-resource-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-incident-manager-untag-resource-request
+- name: UpdateContactChannelRequest
+  property_count: 3
+  slug: amazon-incident-manager-update-contact-channel-request
+- name: UpdateDeletionProtectionInput
+  property_count: 3
+  slug: amazon-incident-manager-update-deletion-protection-input
+- name: UpdateDeletionProtectionOutput
+  property_count: 0
+  slug: amazon-incident-manager-update-deletion-protection-output
+- name: UpdateIncidentRecordInput
+  property_count: 8
+  slug: amazon-incident-manager-update-incident-record-input
+- name: UpdateIncidentRecordOutput
+  property_count: 0
+  slug: amazon-incident-manager-update-incident-record-output
+- name: UpdateRelatedItemsInput
+  property_count: 3
+  slug: amazon-incident-manager-update-related-items-input
+- name: UpdateRelatedItemsOutput
+  property_count: 0
+  slug: amazon-incident-manager-update-related-items-output
+- name: UpdateReplicationSetInput
+  property_count: 3
+  slug: amazon-incident-manager-update-replication-set-input
+- name: UpdateReplicationSetOutput
+  property_count: 0
+  slug: amazon-incident-manager-update-replication-set-output
+- name: UpdateResponsePlanInput
+  property_count: 13
+  slug: amazon-incident-manager-update-response-plan-input
+- name: UpdateResponsePlanOutput
+  property_count: 0
+  slug: amazon-incident-manager-update-response-plan-output
+- name: UpdateRotationRequest
+  property_count: 5
+  slug: amazon-incident-manager-update-rotation-request
+- name: UpdateTimelineEventInput
+  property_count: 7
+  slug: amazon-incident-manager-update-timeline-event-input
+- name: UpdateTimelineEventOutput
+  property_count: 0
+  slug: amazon-incident-manager-update-timeline-event-output
 - name: Action
   property_count: 1
   slug: incident-manager-action
@@ -1637,13 +2334,13 @@ modified: '2026-05-19'
 name: Amazon Incident Manager
 nav: Providers
 network: true
-overview: 'Amazon Incident Manager publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including DeleteResourcePolicy API, PutResourcePolicy API, Tags API, and 31 more. Tagged areas include Automation, Amazon Web Services, DevOps, and Incident Management.
+overview: 'Amazon Incident Manager is listed with 34 APIs on the [APIs.io](https://apis.io/) network, including DeleteResourcePolicy API, PutResourcePolicy API, Tags API, and 31 more. Tagged areas include Automation, Amazon Web Services, DevOps, and Incident Management.
 
 
-  The Amazon Incident Manager catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Incident Manager catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Incident Manager''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 19 more developer resources.'
+  Amazon Incident Manager''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, developer console, and 45 more developer resources.'
 plans:
 - name: Amazon Incident Manager Plans Pricing
   plan_count: 8
@@ -1651,7 +2348,7 @@ plans:
 - name: Amazon Incident Manager Price Estimates
   plan_count: 0
   slug: amazon-incident-manager-price-estimates
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Amazon Incident Manager Rate Limits
@@ -1669,6 +2366,18 @@ rules:
     warn: 3
   slug: amazon-incident-manager-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Amazon Incident Manager API Rules
+  rule_count: 65
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-incident-manager-rules
+- authorship: generated
   effective_rule_count: 60
   extends:
   - spectral:oas
@@ -1681,39 +2390,58 @@ rules:
     warn: 9
   slug: amazon-incident-manager-spectral-rules
 score:
-  band: strong
-  composite: 59.5
+  band: exemplar
+  composite: 74.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.25
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 70.0
+    artifact_dirs: 45
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 60.3
-    developer_ergonomics: 56.0
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 59.3
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 81.4
+    developer_ergonomics: 70.9
+    discoverability: 82.1
+    operational_transparency: 42.9
+  previous_composite: 74.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 20.6
+      marker_coverage: 100.0
       total: 34
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

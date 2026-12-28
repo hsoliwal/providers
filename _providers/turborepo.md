@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -71,7 +83,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/turborepo/capabilities/turborepo-capability-edges.yml
-  title: ''
+  title: Turborepo Business Capability Map
   type: CapabilityMap
   url: capabilities/turborepo-capability-edges.yml
 - group: company
@@ -106,23 +118,23 @@ common:
   type: GettingStarted
   url: https://turborepo.dev/docs/getting-started/installation
 - group: docs
-  title: ''
+  title: turbo.json Configuration Reference
   type: Documentation
   url: https://turborepo.dev/docs/reference/configuration
 - group: docs
-  title: ''
+  title: CLI Reference
   type: Documentation
   url: https://turborepo.dev/docs/reference
 - group: docs
-  title: ''
+  title: Remote Caching
   type: Documentation
   url: https://turborepo.dev/docs/core-concepts/remote-caching
 - group: docs
-  title: ''
+  title: Crafting Your Repository
   type: Documentation
   url: https://turborepo.dev/docs/crafting-your-repository
 - group: docs
-  title: ''
+  title: Telemetry
   type: Documentation
   url: https://turborepo.dev/docs/telemetry
 - group: company
@@ -130,7 +142,7 @@ common:
   type: Blog
   url: https://turborepo.dev/blog
 - group: docs
-  title: ''
+  title: Showcase
   type: Documentation
   url: https://turborepo.dev/showcase
 - group: build
@@ -138,7 +150,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/vercel/turborepo
 - group: build
-  title: ''
+  title: Turborepo (vercel/turborepo)
   type: SourceCode
   url: https://github.com/vercel/turborepo
 - group: operate
@@ -146,7 +158,7 @@ common:
   type: ChangeLog
   url: https://github.com/vercel/turborepo/releases
 - group: commercial
-  title: ''
+  title: MIT License
   type: License
   url: https://github.com/vercel/turborepo/blob/main/LICENSE
 - group: auth
@@ -158,47 +170,47 @@ common:
   type: CodeOfConduct
   url: https://github.com/vercel/turborepo/blob/main/CODE_OF_CONDUCT.md
 - group: docs
-  title: ''
+  title: Contributing Guide
   type: Documentation
   url: https://github.com/vercel/turborepo/blob/main/CONTRIBUTING.md
 - group: build
-  title: ''
+  title: turbo on npm
   type: Package
   url: https://www.npmjs.com/package/turbo
 - group: build
-  title: ''
+  title: create-turbo on npm
   type: Package
   url: https://www.npmjs.com/package/create-turbo
 - group: build
-  title: ''
+  title: eslint-config-turbo
   type: Package
   url: https://www.npmjs.com/package/eslint-config-turbo
 - group: build
-  title: ''
+  title: eslint-plugin-turbo
   type: Package
   url: https://www.npmjs.com/package/eslint-plugin-turbo
 - group: build
-  title: ''
+  title: turbo-ignore
   type: Package
   url: https://www.npmjs.com/package/turbo-ignore
 - group: build
-  title: ''
+  title: Examples
   type: CodeExamples
   url: https://github.com/vercel/turborepo/tree/main/examples
 - group: docs
-  title: ''
+  title: Turborepo on Vercel
   type: Documentation
   url: https://vercel.com/docs/monorepos/turborepo
 - group: docs
-  title: ''
+  title: Remote Caching on Vercel
   type: Documentation
   url: https://vercel.com/docs/monorepos/remote-caching
 - group: commercial
-  title: ''
+  title: Vercel Pricing (Remote Cache)
   type: Pricing
   url: https://vercel.com/pricing
 - group: auth
-  title: ''
+  title: Vercel Tokens
   type: Authentication
   url: https://vercel.com/account/tokens
 - group: operate
@@ -213,6 +225,16 @@ common:
   title: ''
   type: BlueSky
   url: https://bsky.app/profile/turborepo.com
+- group: commercial
+  href: https://artifacts.apis.io/turborepo/terms/turborepo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/turborepo-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/turborepo/data-license/turborepo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/turborepo-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Turborepo is a high-performance build system for JavaScript and TypeScript codebases, built by Vercel and written in Rust. It accelerates monorepo development by orchestrating task pipelines with explicit dependency graphs, hashing task inputs to skip redundant work, and caching task outputs locally and remotely so the same build/lint/test never runs twice across developers and CI. The project ships the turbo CLI (turbo run, prune, watch, boundaries, ls, query, generate, login, link, telemetry) plus an open Remote Cache HTTP API specification that any server can implement — Vercel's Remote Cache is the reference, and community implementations enable fully self-hosted caching. Turborepo is MIT-licensed open source at github.com/vercel/turborepo.
 features:
@@ -243,14 +265,14 @@ modified: '2026-05-25'
 name: Turborepo
 nav: Providers
 network: true
-overview: 'Turborepo publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Analytics API and Artifacts API. Tagged areas include Build Systems, Monorepo, JavaScript, TypeScript, and Caching.
+overview: 'Turborepo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Analytics API and Artifacts API. Tagged areas include Build Systems, Monorepo, JavaScript, TypeScript, and Caching.
 
 
   The Turborepo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Turborepo''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, code examples, and 28 more developer resources.'
-random_paper: 10
+  Turborepo''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, code examples, and 30 more developer resources.'
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -266,9 +288,26 @@ rules:
   slug: turborepo-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.37
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -276,13 +315,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 54.5
-    developer_ergonomics: 50.0
-    discoverability: 57.1
-    operational_transparency: 31.6
-  previous_composite: 36.0
+    contract_quality: 59.3
+    developer_ergonomics: 48.8
+    discoverability: 64.3
+    operational_transparency: 28.6
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     contracts:
@@ -295,9 +334,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

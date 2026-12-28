@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-06'
+  score: 51.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -47,54 +59,312 @@ agentic_access:
   operation_count: 66
   slug: pinecone-agentic-access
   summary_line: 66 operations · 34 acting
-api_count: 6
+api_count: 14
 apis:
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: Actions that manage API Keys.
   name: Pinecone API Keys API
+  phrasing_intents:
+  - id: list_project_api_keys
+    intent: List API keys in a project
+    question: Which API keys exist in my Pinecone project?
+  - id: create_api_key
+    intent: Create an API key for a project
+    question: How do I create a new API key for my project?
+  - id: fetch_api_key
+    intent: Get an API key's details
+    question: What roles does a given API key have?
+  - id: delete_api_key
+    intent: Delete an API key
+    question: How do I revoke an API key from a project?
+  - id: update_api_key
+    intent: Rename or re-role an API key
+    question: Can I change the name of an existing API key?
+  phrasing_ops: 5
   slug: pinecone-api-keys-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: The Bulk Operations API from Pinecone — 2 operation(s) for bulk operations.
   name: Pinecone Bulk Operations API
+  phrasing_intents:
+  - id: listBulkImports
+    intent: List recent and ongoing bulk imports
+    question: Which bulk import operations have been running recently?
+  - id: startBulkImport
+    intent: Start a bulk import of vectors
+    question: How do I load vectors from object storage into an index in bulk?
+  - id: describeBulkImport
+    intent: Describe a bulk import operation
+    question: What is the status of a bulk import I started?
+  - id: cancelBulkImport
+    intent: Cancel a bulk import
+    question: Can I stop a bulk import that hasn't finished yet?
+  phrasing_ops: 4
   slug: pinecone-bulk-operations-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: Model inference
   name: Pinecone Inference API
+  phrasing_intents:
+  - id: embed
+    intent: Generate vector embeddings for text
+    question: How do I turn a batch of text into vectors for my Pinecone index?
+  - id: rerank
+    intent: Rerank documents by relevance to a query
+    question: How do I rank a list of documents against a search query?
+  - id: list_models
+    intent: List hosted embedding and reranking models
+    question: Which embedding and reranking models does Pinecone host?
+  - id: get_model
+    intent: Describe a hosted model
+    question: What does a specific hosted model support, like its dimensions and vector type?
+  phrasing_ops: 4
   slug: pinecone-inference-api
-- baseURL: https://api.pinecone.io
-  baseurl_source: declared
-  description: Actions that manage Assistants
-  name: Pinecone Manage Assistants API
-  slug: pinecone-manage-assistants-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: Actions that manage indexes
   name: Pinecone Manage Indexes API
+  phrasing_intents:
+  - id: list_indexes
+    intent: List vector indexes in a project
+    question: Which indexes exist in my Pinecone project?
+  - id: create_index
+    intent: Create a regular index
+    question: How do I create a new index with a cloud spec?
+  - id: describe_index
+    intent: Describe an index
+    question: What are the details of one index?
+  - id: delete_index
+    intent: Delete an index
+    question: How do I delete an index I no longer need?
+  - id: configure_index
+    intent: Configure an existing index
+    question: How do I turn on deletion protection for an existing index?
+  - id: list_index_backups
+    intent: List backups of one index
+    question: What backups exist for a single index?
+  - id: create_backup
+    intent: Back up an index
+    question: How do I back up an index before deleting it?
+  - id: list_collections
+    intent: List collections in a project
+    question: What collections are in my project?
+  phrasing_ops: 18
   slug: pinecone-manage-indexes-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: The Namespace Operations API from Pinecone — 2 operation(s) for namespace operations.
   name: Pinecone Namespace Operations API
+  phrasing_intents:
+  - id: listNamespacesOperation
+    intent: List namespaces in a serverless index
+    question: Which namespaces exist in my serverless index?
+  - id: createNamespace
+    intent: Create a namespace
+    question: How do I create a new namespace to organize my vectors?
+  - id: describeNamespace
+    intent: Describe a namespace
+    question: How many vectors are in a particular namespace?
+  - id: deleteNamespace
+    intent: Delete a namespace
+    question: Is deleting a namespace reversible?
+  phrasing_ops: 4
   slug: pinecone-namespace-operations-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: Actions that manage organizations.
   name: Pinecone Organizations API
+  phrasing_intents:
+  - id: list_organizations
+    intent: List organizations on my account
+    question: Which organizations are associated with my account?
+  - id: fetch_organization
+    intent: Get an organization's details
+    question: What are the details of a specific organization?
+  - id: delete_organization
+    intent: Delete an organization
+    question: How do I delete an organization and its configuration?
+  - id: update_organization
+    intent: Rename an organization
+    question: Can I rename an organization?
+  phrasing_ops: 4
   slug: pinecone-organizations-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: Actions that manage projects.
   name: Pinecone Projects API
+  phrasing_intents:
+  - id: list_projects
+    intent: List all projects in an organization
+    question: Which projects exist in my Pinecone organization?
+  - id: create_project
+    intent: Create a new project
+    question: How do I create a new project?
+  - id: fetch_project
+    intent: Get a project's details
+    question: What are the details of a specific project?
+  - id: delete_project
+    intent: Delete a project and its configuration
+    question: How do I delete a project?
+  - id: update_project
+    intent: Update a project's configuration
+    question: Can I rename a project?
+  phrasing_ops: 5
   slug: pinecone-projects-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: The Vector Operations API from Pinecone — 10 operation(s) for vector operations.
   name: Pinecone Vector Operations API
+  phrasing_intents:
+  - id: describeIndexStats
+    intent: Get statistics about an index
+    question: How full is my Pinecone index, and how many vectors are in each namespace?
+  - id: queryVectors
+    intent: Search an index with a vector
+    question: How do I find the most similar vectors to a query vector?
+  - id: deleteVectors
+    intent: Delete vectors by ID
+    question: How do I remove specific vectors from a namespace?
+  - id: fetchVectors
+    intent: Fetch vectors by ID
+    question: How do I retrieve the vector values and metadata for a few IDs?
+  - id: fetch_vectors_by_metadata
+    intent: Fetch vectors matching metadata
+    question: How do I pull vectors whose metadata fields match a filter?
+  - id: listVectors
+    intent: List vector IDs in a namespace
+    question: Which vector IDs exist in a namespace?
+  - id: updateVector
+    intent: Update a vector's values or metadata
+    question: How do I change the vector values of a single vector?
+  - id: upsertVectors
+    intent: Upsert vectors into a namespace
+    question: How do I insert or overwrite vectors in a namespace?
+  phrasing_ops: 10
   slug: pinecone-vector-operations-api
-artifact_total: 237
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Login and identity.
+  name: Pinecone Auth API
+  slug: pinecone-auth-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Project-level links to external source providers (Box, ...). Linked via OAuth or an API key, then used to import source documents into a context.
+  name: Pinecone Connectors API
+  slug: pinecone-connectors-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: A context is sources + a manifest. Curate it explicitly before querying.
+  name: Pinecone Contexts API
+  slug: pinecone-contexts-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Curate workflow trigger, curation ledger, and version-pin primitives.
+  name: Pinecone Curation API
+  slug: pinecone-curation-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Actions that manage invites. An invite's role bindings are first-class and appear in the Role Bindings endpoints with `principal_type=invite`.
+  name: Pinecone Invites API
+  slug: pinecone-invites-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Read-only browse of curated knowledge (chunks + artifacts).
+  name: Pinecone Knowledge API
+  slug: pinecone-knowledge-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Manifest templates and the per-context manifest.
+  name: Pinecone Manifest API
+  slug: pinecone-manifest-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: The active Pinecone project and its disclosure state.
+  name: Pinecone Project API
+  slug: pinecone-project-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: 'The unified KnowQL Query API: run a query turn (`/query`), fetch a turn (`/queries/{id}`), inspect its trace, manage feedback, comparison flags, and multi-turn sessions (`/sessions`).'
+  name: Pinecone Query API
+  slug: pinecone-query-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Actions that manage role bindings.
+  name: Pinecone Role Bindings API
+  slug: pinecone-role-bindings-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Actions that manage service accounts. Role bindings are not included in service account responses; use the Role Bindings endpoints to view them.
+  name: Pinecone Service Accounts API
+  slug: pinecone-service-accounts-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Per-context source imports (upload, connector, public repo) and the source file tree.
+  name: Pinecone Source Files API
+  slug: pinecone-source-files-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Read, list, and delete files from live or archived task containers.
+  name: Pinecone Task Files API
+  slug: pinecone-task-files-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Top-level, project-owned task records for every workflow (optimize, curate, search, work, explore, profile, import, pack, restore, groom).
+  name: Pinecone Tasks API
+  slug: pinecone-tasks-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Actions that manage users. Role bindings are not included in user responses; use the Role Bindings endpoints to view them.
+  name: Pinecone Users API
+  slug: pinecone-users-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: The Document Operations API from Pinecone, for document operations.
+  name: Pinecone Document Operations API
+  slug: pinecone-document-operations-api
+- baseURL: https://prod-1-data.ke.pinecone.io/assistant
+  baseurl_source: declared
+  description: Operations related to evaluation metrics calculation
+  name: Pinecone Metrics API
+  slug: pinecone-metrics-api
+- baseURL: https://api.pinecone.io
+  baseurl_source: declared
+  description: Authentication using the OAuth2 protocol.
+  name: Pinecone OAuth API
+  slug: pinecone-oauth-api
+- baseURL: https://api.pinecone.io/assistant
+  baseurl_source: declared
+  description: Actions that manage Assistants
+  name: Pinecone Manage Assistants API
+  phrasing_intents:
+  - id: list_assistants
+    intent: List all assistants in a project
+    question: Which assistants are defined in my Pinecone project?
+  - id: create_assistant
+    intent: Create an assistant
+    question: How do I create a new assistant that uses a specific model?
+  - id: get_assistant
+    intent: Check an assistant's status
+    question: Is my assistant ready to use yet?
+  - id: delete_assistant
+    intent: Delete an assistant
+    question: How do I delete an assistant I no longer need?
+  - id: update_assistant
+    intent: Update an assistant's instructions
+    question: Can I change the instructions an existing assistant uses?
+  - id: list_files
+    intent: List files in an assistant
+    question: Which files have I uploaded to an assistant?
+  - id: upload_file
+    intent: Upload a file to an assistant
+    question: How do I upload a PDF so an assistant can read it?
+  - id: describe_file
+    intent: Describe an uploaded assistant file
+    question: What is the status and metadata of a file I uploaded to an assistant?
+  phrasing_ops: 12
+  slug: pinecone-manage-assistants-api
+artifact_total: 341
 collections:
 - collection_type: postman
   name: Pinecone Admin API Keys API
@@ -151,6 +421,107 @@ collections:
   name: Pinecone Admin API Keys Vector Operations API
   slug: open-pinecone-vector-operations-api
 common:
+- group: design
+  href: https://artifacts.apis.io/pinecone/rules/pinecone-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pinecone-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pinecone/rules/pinecone-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pinecone-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pinecone/json-ld/pinecone-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pinecone-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/pinecone/vocabulary/pinecone-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pinecone-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/pinecone/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/pinecone/data-model/pinecone-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/pinecone-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/pinecone/cli/pinecone-cli.yml
+  title: ''
+  type: CLI
+  url: cli/pinecone-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.pinecone.io/security/
+- group: design
+  href: https://artifacts.apis.io/pinecone/errors/pinecone-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/pinecone-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/pinecone/conformance/pinecone-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pinecone-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/pinecone/overlays/pinecone-api-keys-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/pinecone-api-keys-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/pinecone/llms/pinecone-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pinecone-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/pinecone/mcp/pinecone-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/pinecone-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/pinecone/well-known/pinecone-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pinecone-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pinecone/hosts/pinecone-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pinecone-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pinecone/integrations/pinecone-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pinecone-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pinecone/vendors/pinecone-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pinecone-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/pinecone/packages/pinecone-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pinecone-packages.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/pinecone-io
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.pinecone.io`
+- group: company
+  title: ''
+  type: Website
+  url: https://www.pinecone.io/
 - group: operate
   href: https://artifacts.apis.io/pinecone/rate-limits/pinecone-rate-limits.yml
   title: ''
@@ -168,7 +539,7 @@ common:
   url: plans/pinecone-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/pinecone/capabilities/pinecone-capability-edges.yml
-  title: ''
+  title: Pinecone Business Capability Map
   type: CapabilityMap
   url: capabilities/pinecone-capability-edges.yml
 - group: operate
@@ -185,7 +556,7 @@ common:
   url: https://www.postman.com/kinlaneapi/pinecone/overview
 - group: other
   href: https://artifacts.apis.io/pinecone/a2a/pinecone-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/pinecone-a2a.yml
 - group: agent
@@ -212,10 +583,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/pinecone-io
-- group: company
-  title: ''
-  type: Website
-  url: https://www.pinecone.io/
 - group: commercial
   title: ''
   type: Pricing
@@ -244,6 +611,10 @@ common:
   title: ''
   type: Examples
   url: https://docs.pinecone.io/examples/notebooks
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.pinecone.io/integrations/overview
 - group: operate
   title: ''
   type: ChangeLog
@@ -280,8 +651,54 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.pinecone.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/pinecone/privacy/pinecone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pinecone-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pinecone/compliance/pinecone-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pinecone-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pinecone-io/pinecone-claude-code-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pinecone-io/cultivar
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pinecone-io/gemini-cli-extension
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pinecone-io/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pinecone-io/pinecone-cursor-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pinecone-io/pinecone-codex-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pinecone-io/examples
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pinecone-io/pg-pinecone-search
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pinecone-io/using-typesafe-and-pinecone
 created: '2024-07-02'
-description: With its vector database at the core, Pinecone is the leading knowledge platform for building accurate, secure, and scalable AI applications. The Pinecone APIs cover Database (vector storage and search), Inference (embeddings and reranking), Assistant (RAG over documents), and Admin (organization and project management).
+description: Pinecone provides a fully managed vector database and similarity search service designed for AI applications. It enables developers to store, index, and query high‑dimensional vectors at scale, supporting use‑cases such as semantic search, recommendation, and retrieval‑augmented generation. The platform offers APIs for managing indexes, performing upserts and queries, handling namespaces, and integrating inference models, all with built‑in security, monitoring, and multi‑tenant isolation.
 examples:
 - key_count: 6
   name: Pinecone Chat Assistant Example
@@ -451,18 +868,33 @@ finops:
   template: false
 image: https://kinlane-productions2.s3.amazonaws.com/apis-json-icons/introduction-pinecone-docs.png
 json_schemas:
+- name: AlignmentRequest
+  property_count: 3
+  slug: pinecone-alignment-request
+- name: AlignmentResponse
+  property_count: 3
+  slug: pinecone-alignment-response
 - name: APIKey
   property_count: 4
   slug: pinecone-apikey
 - name: APIKeyWithSecret
   property_count: 2
+  slug: pinecone-apikey-with-secret
+- name: APIKeyWithSecret
+  property_count: 2
   slug: pinecone-apikeywithsecret
+- name: AssistantFileModel
+  property_count: 10
+  slug: pinecone-assistant-file-model
 - name: Assistant
   property_count: 7
   slug: pinecone-assistant
 - name: AssistantFileModel
   property_count: 10
   slug: pinecone-assistantfilemodel
+- name: BackupModel
+  property_count: 16
+  slug: pinecone-backup-model
 - name: BackupList
   property_count: 2
   slug: pinecone-backuplist
@@ -477,7 +909,16 @@ json_schemas:
   slug: pinecone-byocspecresponse
 - name: CancelImportResponse
   property_count: 0
+  slug: pinecone-cancel-import-response
+- name: CancelImportResponse
+  property_count: 0
   slug: pinecone-cancelimportresponse
+- name: ChatModel
+  property_count: 6
+  slug: pinecone-chat-model
+- name: ChatRequest
+  property_count: 8
+  slug: pinecone-chat-request
 - name: ChatCompletionModel
   property_count: 4
   slug: pinecone-chatcompletionmodel
@@ -504,7 +945,28 @@ json_schemas:
   slug: pinecone-collectionmodel
 - name: ConfigureIndexRequest
   property_count: 4
+  slug: pinecone-configure-index-request
+- name: ConfigureIndexRequest
+  property_count: 4
   slug: pinecone-configureindexrequest
+- name: ConnectorItemList
+  property_count: 2
+  slug: pinecone-connector-item-list
+- name: ConnectorOauthStart
+  property_count: 1
+  slug: pinecone-connector-oauth-start
+- name: ConnectorView
+  property_count: 5
+  slug: pinecone-connector-view
+- name: ContextConnectorView
+  property_count: 6
+  slug: pinecone-context-connector-view
+- name: ContextRequest
+  property_count: 7
+  slug: pinecone-context-request
+- name: ContextResponse
+  property_count: 36
+  slug: pinecone-context-response
 - name: ContextModel
   property_count: 3
   slug: pinecone-contextmodel
@@ -514,6 +976,27 @@ json_schemas:
 - name: ContextRequest
   property_count: 7
   slug: pinecone-contextrequest
+- name: CreateAPIKeyRequest
+  property_count: 2
+  slug: pinecone-create-apikey-request
+- name: CreateConnectorRequest
+  property_count: 2
+  slug: pinecone-create-connector-request
+- name: CreateIndexForModelRequest
+  property_count: 8
+  slug: pinecone-create-index-for-model-request
+- name: CreateIndexRequest
+  property_count: 7
+  slug: pinecone-create-index-request
+- name: CreateNamespaceRequest
+  property_count: 2
+  slug: pinecone-create-namespace-request
+- name: CreateProjectRequest
+  property_count: 3
+  slug: pinecone-create-project-request
+- name: CreateRoleBindingRequest
+  property_count: 5
+  slug: pinecone-create-role-binding-request
 - name: CreateAPIKeyRequest
   property_count: 2
   slug: pinecone-createapikeyrequest
@@ -541,6 +1024,24 @@ json_schemas:
 - name: CreateProjectRequest
   property_count: 3
   slug: pinecone-createprojectrequest
+- name: CurationState
+  property_count: 10
+  slug: pinecone-curation-state
+- name: DeleteRequest
+  property_count: 4
+  slug: pinecone-delete-request
+- name: DeleteResponse
+  property_count: 0
+  slug: pinecone-delete-response
+- name: DeletedConnector
+  property_count: 1
+  slug: pinecone-deleted-connector
+- name: DeletedSourceFile
+  property_count: 2
+  slug: pinecone-deleted-source-file
+- name: DeletedTaskFile
+  property_count: 2
+  slug: pinecone-deleted-task-file
 - name: DeleteRequest
   property_count: 4
   slug: pinecone-deleterequest
@@ -556,15 +1057,24 @@ json_schemas:
 - name: DescribeIndexStatsRequest
   property_count: 1
   slug: pinecone-describeindexstatsrequest
+- name: DirListing
+  property_count: 5
+  slug: pinecone-dir-listing
 - name: Document
   property_count: 0
   slug: pinecone-document
 - name: DocxReferenceModel
   property_count: 3
   slug: pinecone-docxreferencemodel
+- name: EmbedRequest
+  property_count: 3
+  slug: pinecone-embed-request
 - name: Embedding
   property_count: 0
   slug: pinecone-embedding
+- name: EmbeddingsList
+  property_count: 4
+  slug: pinecone-embeddings-list
 - name: EmbeddingsList
   property_count: 4
   slug: pinecone-embeddingslist
@@ -577,6 +1087,9 @@ json_schemas:
 - name: ErrorResponse
   property_count: 2
   slug: pinecone-errorresponse
+- name: FetchByMetadataResponse
+  property_count: 4
+  slug: pinecone-fetch-by-metadata-response
 - name: FetchByMetadataRequest
   property_count: 4
   slug: pinecone-fetchbymetadatarequest
@@ -586,21 +1099,42 @@ json_schemas:
 - name: FetchResponse
   property_count: 3
   slug: pinecone-fetchresponse
+- name: FileBytes
+  property_count: 0
+  slug: pinecone-file-bytes
+- name: FileStats
+  property_count: 3
+  slug: pinecone-file-stats
 - name: HighlightModel
   property_count: 2
   slug: pinecone-highlightmodel
 - name: Hit
   property_count: 3
   slug: pinecone-hit
+- name: IdentityResponse
+  property_count: 5
+  slug: pinecone-identity-response
 - name: ImageModel
   property_count: 3
   slug: pinecone-imagemodel
+- name: ImportContextSourcesRequest
+  property_count: 5
+  slug: pinecone-import-context-sources-request
+- name: ImportModel
+  property_count: 8
+  slug: pinecone-import-model
 - name: ImportErrorMode
   property_count: 1
   slug: pinecone-importerrormode
 - name: ImportModel
   property_count: 8
   slug: pinecone-importmodel
+- name: IndexDescription
+  property_count: 8
+  slug: pinecone-index-description
+- name: IndexModel
+  property_count: 11
+  slug: pinecone-index-model
 - name: IndexDescription
   property_count: 8
   slug: pinecone-indexdescription
@@ -616,9 +1150,21 @@ json_schemas:
 - name: IndexTags
   property_count: 0
   slug: pinecone-indextags
+- name: Invite
+  property_count: 6
+  slug: pinecone-invite
 - name: JsonReferenceModel
   property_count: 2
   slug: pinecone-jsonreferencemodel
+- name: ListApiKeysResponse
+  property_count: 1
+  slug: pinecone-list-api-keys-response
+- name: ListImportsResponse
+  property_count: 2
+  slug: pinecone-list-imports-response
+- name: ListNamespacesResponse
+  property_count: 3
+  slug: pinecone-list-namespaces-response
 - name: ListApiKeysResponse
   property_count: 1
   slug: pinecone-listapikeysresponse
@@ -634,6 +1180,15 @@ json_schemas:
 - name: ListResponse
   property_count: 4
   slug: pinecone-listresponse
+- name: LoginRequest
+  property_count: 1
+  slug: pinecone-login-request
+- name: LoginResponse
+  property_count: 4
+  slug: pinecone-login-response
+- name: ManifestTemplateCatalog
+  property_count: 3
+  slug: pinecone-manifest-template-catalog
 - name: MarkdownReferenceModel
   property_count: 2
   slug: pinecone-markdownreferencemodel
@@ -643,6 +1198,15 @@ json_schemas:
 - name: MetadataSchema
   property_count: 1
   slug: pinecone-metadataschema
+- name: ModelCatalog
+  property_count: 6
+  slug: pinecone-model-catalog
+- name: ModelInfoList
+  property_count: 1
+  slug: pinecone-model-info-list
+- name: ModelInfo
+  property_count: 12
+  slug: pinecone-model-info
 - name: ModelIndexEmbed
   property_count: 7
   slug: pinecone-modelindexembed
@@ -675,10 +1239,19 @@ json_schemas:
   slug: pinecone-multimodalsnippetmodel
 - name: NamespaceDescription
   property_count: 4
+  slug: pinecone-namespace-description
+- name: NamespaceDescription
+  property_count: 4
   slug: pinecone-namespacedescription
 - name: NamespaceSummary
   property_count: 1
   slug: pinecone-namespacesummary
+- name: NullableManifest
+  property_count: 3
+  slug: pinecone-nullable-manifest
+- name: OrganizationList
+  property_count: 1
+  slug: pinecone-organization-list
 - name: Organization
   property_count: 6
   slug: pinecone-organization
@@ -697,15 +1270,30 @@ json_schemas:
 - name: Pod-based
   property_count: 7
   slug: pinecone-podspec
+- name: ProjectList
+  property_count: 1
+  slug: pinecone-project-list
 - name: Project
   property_count: 6
   slug: pinecone-project
+- name: ProjectTaskStats
+  property_count: 7
+  slug: pinecone-project-task-stats
+- name: ProjectWithWorkspaces
+  property_count: 5
+  slug: pinecone-project-with-workspaces
 - name: ProjectList
   property_count: 1
   slug: pinecone-projectlist
 - name: protobufAny
   property_count: 2
   slug: pinecone-protobufany
+- name: QueryRequest
+  property_count: 11
+  slug: pinecone-query-request
+- name: Query turn
+  property_count: 22
+  slug: pinecone-query
 - name: QueryRequest
   property_count: 11
   slug: pinecone-queryrequest
@@ -747,16 +1335,31 @@ json_schemas:
   slug: pinecone-referencemodel
 - name: RerankRequest
   property_count: 7
+  slug: pinecone-rerank-request
+- name: RerankResult
+  property_count: 3
+  slug: pinecone-rerank-result
+- name: RerankRequest
+  property_count: 7
   slug: pinecone-rerankrequest
 - name: RerankResult
   property_count: 3
   slug: pinecone-rerankresult
+- name: RestoreJobModel
+  property_count: 8
+  slug: pinecone-restore-job-model
 - name: RestoreJobList
   property_count: 2
   slug: pinecone-restorejoblist
 - name: RestoreJobModel
   property_count: 8
   slug: pinecone-restorejobmodel
+- name: RoleBindingList
+  property_count: 2
+  slug: pinecone-role-binding-list
+- name: RoleBinding
+  property_count: 7
+  slug: pinecone-role-binding
 - name: rpcStatus
   property_count: 3
   slug: pinecone-rpcstatus
@@ -766,6 +1369,12 @@ json_schemas:
 - name: ScoredVector
   property_count: 5
   slug: pinecone-scoredvector
+- name: SearchCompletions
+  property_count: 5
+  slug: pinecone-search-completions
+- name: SearchRecordsRequest
+  property_count: 3
+  slug: pinecone-search-records-request
 - name: SearchCompletions
   property_count: 5
   slug: pinecone-searchcompletions
@@ -790,18 +1399,36 @@ json_schemas:
 - name: ServerlessSpecResponse
   property_count: 5
   slug: pinecone-serverlessspecresponse
+- name: ServiceAccountList
+  property_count: 2
+  slug: pinecone-service-account-list
+- name: ServiceAccount
+  property_count: 5
+  slug: pinecone-service-account
 - name: The query results for a single `QueryVector`
   property_count: 2
   slug: pinecone-singlequeryresults
 - name: SnippetModel
   property_count: 0
   slug: pinecone-snippetmodel
+- name: SourceFileManifest
+  property_count: 2
+  slug: pinecone-source-file-manifest
+- name: SourceStats
+  property_count: 8
+  slug: pinecone-source-stats
 - name: Sparse embedding
   property_count: 4
   slug: pinecone-sparseembedding
 - name: SparseValues
   property_count: 2
   slug: pinecone-sparsevalues
+- name: StartImportRequest
+  property_count: 3
+  slug: pinecone-start-import-request
+- name: StartImportResponse
+  property_count: 1
+  slug: pinecone-start-import-response
 - name: StartImportRequest
   property_count: 3
   slug: pinecone-startimportrequest
@@ -811,6 +1438,15 @@ json_schemas:
 - name: StreamChatCompletionChunkModel
   property_count: 3
   slug: pinecone-streamchatcompletionchunkmodel
+- name: TaskFileListing
+  property_count: 0
+  slug: pinecone-task-file-listing
+- name: TaskFileMetadata
+  property_count: 0
+  slug: pinecone-task-file-metadata
+- name: TaskResponse
+  property_count: 26
+  slug: pinecone-task-response
 - name: TextReferenceModel
   property_count: 2
   slug: pinecone-textreferencemodel
@@ -820,6 +1456,18 @@ json_schemas:
 - name: TypedReferenceModel
   property_count: 0
   slug: pinecone-typedreferencemodel
+- name: UpdateAPIKeyRequest
+  property_count: 2
+  slug: pinecone-update-apikey-request
+- name: UpdateOrganizationRequest
+  property_count: 1
+  slug: pinecone-update-organization-request
+- name: UpdateProjectRequest
+  property_count: 3
+  slug: pinecone-update-project-request
+- name: UpdateRequest
+  property_count: 7
+  slug: pinecone-update-request
 - name: UpdateAPIKeyRequest
   property_count: 2
   slug: pinecone-updateapikeyrequest
@@ -850,6 +1498,12 @@ json_schemas:
 - name: UsageModel
   property_count: 3
   slug: pinecone-usagemodel
+- name: UserList
+  property_count: 2
+  slug: pinecone-user-list
+- name: User
+  property_count: 3
+  slug: pinecone-user
 - name: Vector
   property_count: 4
   slug: pinecone-vector
@@ -859,10 +1513,18 @@ json_schemas:
 - name: VectorValues
   property_count: 0
   slug: pinecone-vectorvalues
+- name: WorkflowTriggerResponse
+  property_count: 5
+  slug: pinecone-workflow-trigger-response
 json_structures:
 - name: Pinecone Structure
   property_count: 0
   slug: pinecone-structure
+jsonld:
+- class_count: 119
+  name: Pinecone Context
+  property_count: 193
+  slug: pinecone-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at www.pinecone.io over HTTP.
@@ -872,13 +1534,13 @@ modified: '2026-05-19'
 name: Pinecone
 nav: Providers
 network: true
-overview: 'Pinecone publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Bulk Operations API, Inference API, and 6 more. Tagged areas include Vector Search, Artificial Intelligence, Embeddings, RAG, and Database.
+overview: 'Pinecone publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including API Keys API, Bulk Operations API, Inference API, and 24 more. Tagged areas include Vector Search, Artificial Intelligence, Embeddings, RAG, and Database.
 
 
-  The Pinecone catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Pinecone catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Pinecone''s developer surface includes authentication, pricing, engineering blog, documentation, getting-started guide, code examples, changelog, and 23 more developer resources.'
+  Pinecone''s developer surface includes CLI, authentication, pricing, engineering blog, documentation, getting-started guide, code examples, and 55 more developer resources.'
 plans:
 - name: Pinecone Plans Pricing
   plan_count: 6
@@ -903,41 +1565,72 @@ rules:
     info: 1
     warn: 4
   slug: pinecone-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 120
+  extends:
+  - spectral:oas
+  name: Pinecone API Rules
+  rule_count: 79
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 7
+    warn: 16
+  slug: pinecone-rules
 score:
-  band: strong
-  composite: 61.2
+  band: exemplar
+  composite: 75.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 70.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.78
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 61.3
+    artifact_dirs: 44
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 53.8
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 9.8
-    contract_quality: 60.4
-    developer_ergonomics: 44.0
-    discoverability: 80.8
-    operational_transparency: 55.3
-  previous_composite: 60.0
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 79.9
+    developer_ergonomics: 67.9
+    discoverability: 91.7
+    operational_transparency: 50.0
+  previous_composite: 75.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 88.9
-      total: 9
+      marker_coverage: 29.6
+      total: 27
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -955,7 +1648,21 @@ security:
 - kind: trust-center
   name: Pinecone Trust Center
   slug: pinecone-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+  summary_line: SOC 2, HIPAA, GDPR
+skill_count: 4
+skills:
+- name: pinecone-bulk-import-workflow
+  slug: pinecone-bulk-import-workflow
+  url: https://artifacts.apis.io/pinecone/skills/pinecone-bulk-import-workflow.md
+- name: pinecone-manage-indexes
+  slug: pinecone-manage-indexes
+  url: https://artifacts.apis.io/pinecone/skills/pinecone-manage-indexes.md
+- name: pinecone-manage-projects
+  slug: pinecone-manage-projects
+  url: https://artifacts.apis.io/pinecone/skills/pinecone-manage-projects.md
+- name: pinecone-upsert-and-query
+  slug: pinecone-upsert-and-query
+  url: https://artifacts.apis.io/pinecone/skills/pinecone-upsert-and-query.md
 slug: pinecone
 tags:
 - Vector Search

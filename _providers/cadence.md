@@ -20,27 +20,39 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 8.7
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Cadence Design Systems delivers software and IP for electronic design automation, including IC and PCB design, verification, emulation, and system analysis. The EDA product lines (Virtuoso, Allegro X,
@@ -225,6 +237,36 @@ common:
   title: ''
   type: Blog
   url: https://www.eyesopen.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/cadence/terms/cadence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cadence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cadence/privacy/cadence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cadence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cadence/compliance/cadence-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cadence-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cadence/eligibility/cadence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cadence-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cadence/ai-preferences/cadence-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cadence-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cadence/data-license/cadence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cadence-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: Cadence EDA tools are scripted via SKILL/Tcl inside licensed installs; the OpenEye Orion and MMDS services publish only Python client/CLI docs, and no OpenAPI is served (mmds.eyesopen.com/openapi.json and orion.eyesopen.com/openapi.json both 404).
@@ -242,7 +284,7 @@ description: Cadence Design Systems is a multinational electronic design automat
 finops:
 - has_sources: false
   method: generated
-  name: Cadence Finops
+  name: Cadence Design Systems Finops
   primary_unit: request
   service_category: API
   slug: cadence-finops
@@ -256,40 +298,51 @@ network: true
 overview: 'Cadence Design Systems is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Electronic Design Automation, EDA, Semiconductors, Chip Design, and IC Design.
 
 
-  Cadence Design Systems'' developer surface includes support, CLI, authentication, changelog, documentation, API reference, getting-started guide, and 31 more developer resources.'
+  Cadence Design Systems'' developer surface includes support, CLI, authentication, changelog, documentation, API reference, getting-started guide, and 37 more developer resources.'
 plans:
-- name: Cadence Plans Pricing
+- name: Cadence Design Systems Plans Pricing
   plan_count: 0
   slug: cadence-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 0
-  name: Cadence Rate Limits
+  name: Cadence Design Systems Rate Limits
   slug: cadence-rate-limits
 scopes:
-- name: Cadence Scopes
+- name: Cadence Design Systems Scopes
   scope_count: 36
   slug: cadence-scopes
   summary_line: 36 scopes
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.12
+      facet: regulatory
+      mean: 15.1
+      score: 35.9
+      weight: 0.15
+    base: 37.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.91
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
-    discoverability: 70.5
-    operational_transparency: 26.3
-  previous_composite: 36.3
+    developer_ergonomics: 72.1
+    discoverability: 71.4
+    operational_transparency: 26.2
+  previous_composite: 40.9
   provenance:
     conformance: first-party
   regulatory:
@@ -297,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -308,11 +361,11 @@ score:
 screenshot: https://apis.io/screenshots/cadence/cadence-2026-06-20T173836.png
 security:
 - kind: authentication
-  name: Cadence Authentication
+  name: Cadence Design Systems Authentication
   slug: cadence-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Cadence Domain Security
+  name: Cadence Design Systems Domain Security
   slug: cadence-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: cadence

@@ -17,34 +17,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 11.2
-  scored_at: '2026-11-06'
+  score: 5.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Junct Dev Agentic Access
+  name: junct-dev Agentic Access
   operation_count: 4
   slug: junct-dev-agentic-access
   summary_line: 4 operations
@@ -53,7 +65,7 @@ apis:
 - description: Junct is the agent-readiness layer for web3. This API provides access to 28+ hosted MCP servers for DeFi protocols, exchanges, oracles, and data providers. Free to use, no authentication required.
   name: Junct API
   slug: junct-api
-artifact_total: 12
+artifact_total: 11
 common:
 - group: agent
   href: https://artifacts.apis.io/junct-dev/agentic-access/junct-dev-agentic-access.yml
@@ -157,13 +169,13 @@ overview: 'junct-dev is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   junct-dev''s developer surface includes documentation, getting-started guide, engineering blog, pricing, and 15 more developer resources.'
 plans:
-- name: Junct Dev Plans Pricing
+- name: junct-dev Plans Pricing
   plan_count: 0
   slug: junct-dev-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 0
-  name: Junct Dev Rate Limits
+  name: junct-dev Rate Limits
   slug: junct-dev-rate-limits
 rules:
 - authorship: generated
@@ -178,14 +190,20 @@ rules:
     info: 1
     warn: 1
   slug: junct-dev-rules
-scopes:
-- name: Junct Dev Scopes
-  scope_count: 0
-  slug: junct-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 18.8
+  band: minimal
+  composite: 9.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.31
+      facet: regulatory
+      mean: 15.1
+      score: 6.4
+      weight: 0.15
+    base: 10.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.46
   coverage:
     artifact_dirs: 26
     catalog_earned: 41.5
@@ -193,21 +211,21 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.1
+    developer_ergonomics: 6.3
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.2
+  previous_composite: 9.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -218,10 +236,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 6.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -229,23 +247,27 @@ score:
 screenshot: https://apis.io/screenshots/junct-dev/junct-dev-2026-11-03T134244.png
 security:
 - kind: authentication
-  name: Junct Dev Authentication
+  name: junct-dev Authentication
   slug: junct-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Junct Dev Domain Security
+  name: junct-dev Domain Security
   slug: junct-dev-domain-security
   summary_line: TLSv1.3 · DNSSEC
 skill_count: 4
 skills:
 - name: get-llms-full-txt
   slug: junct-dev-get-llms-full-txt
+  url: https://artifacts.apis.io/junct-dev/skills/junct-dev-get-llms-full-txt.md
 - name: get-llms-txt
   slug: junct-dev-get-llms-txt
+  url: https://artifacts.apis.io/junct-dev/skills/junct-dev-get-llms-txt.md
 - name: get-server-details
   slug: junct-dev-get-server-details
+  url: https://artifacts.apis.io/junct-dev/skills/junct-dev-get-server-details.md
 - name: list-servers
   slug: junct-dev-list-servers
+  url: https://artifacts.apis.io/junct-dev/skills/junct-dev-list-servers.md
 slug: junct-dev
 tags:
 - Company

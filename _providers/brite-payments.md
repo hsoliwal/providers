@@ -17,33 +17,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
-api_count: 7
+  score: 35.2
+  scored_at: '2026-12-26'
+api_count: 6
 apis:
-- baseURL: https://sandbox.britepaymentgroup.com
-  baseurl_source: spec
-  description: API documentation for Brite Payments offering Pay by Bank integration.
-  name: Brite Payments API
-  slug: brite-payments-api
 - baseURL: https://sandbox.britepaymentgroup.com
   baseurl_source: declared
   description: The Assets API from Brite Payments — 2 operation(s) for assets.
@@ -74,7 +81,7 @@ apis:
   description: The Transaction API from Brite Payments — 2 operation(s) for transaction.
   name: Brite Payments Transaction API
   slug: brite-payments-transaction-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: design
   href: https://artifacts.apis.io/brite-payments/rules/brite-payments-rules.yml
@@ -162,6 +169,21 @@ common:
   title: ''
   type: Blog
   url: https://britepayments.com/blog/
+- group: commercial
+  href: https://artifacts.apis.io/brite-payments/terms/brite-payments-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brite-payments-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brite-payments/privacy/brite-payments-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brite-payments-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brite-payments/eligibility/brite-payments-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brite-payments-eligibility.yml
 coverage:
   checked: '2026-10-15'
   detail: API documentation page returns HTML but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL files were found.
@@ -202,13 +224,13 @@ modified: '2026-10-15'
 name: Brite Payments
 nav: Providers
 network: true
-overview: 'Brite Payments is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Assets API, Bank Account API, and 5 more. Tagged areas include Company, Payments, Fintech, Europe, and Online Payments.
+overview: 'Brite Payments is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Assets API, Bank Account API, Brite Payments API, and 3 more. Tagged areas include Company, Payments, Fintech, Europe, and Online Payments.
 
 
   The Brite Payments catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Brite Payments'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 14 more developer resources.'
+  Brite Payments'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 17 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -224,29 +246,46 @@ rules:
     warn: 1
   slug: brite-payments-rules
 score:
-  band: emerging
-  composite: 21.0
+  band: thin
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 19.5
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.68
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 60.8
+    artifact_dirs: 22
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 25.7
-    developer_ergonomics: 17.9
-    discoverability: 70.5
+    contract_quality: 29.3
+    developer_ergonomics: 34.9
+    discoverability: 91.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 27.3
+  previous_composite: 30.7
   provenance:
     conformance: derived
     contracts:
@@ -260,10 +299,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -272,7 +311,7 @@ security:
 - kind: domain-security
   name: Brite Payments Domain Security
   slug: brite-payments-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: brite-payments
 tags:
 - Company

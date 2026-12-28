@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
-    event_surface_described: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Beyondtrust Agentic Access
+  name: BeyondTrust Agentic Access
   operation_count: 14
   slug: beyondtrust-agentic-access
   summary_line: 14 operations · 7 acting
@@ -252,41 +264,45 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/beyondtrust/refs/heads/main/vocabulary/beyondtrust-vocabulary.yaml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/beyondtrust/pwning-agentcore-code-interpreter
 created: '2025-02-17'
 description: BeyondTrust is a cybersecurity company specializing in privileged access management (PAM) and vulnerability management solutions. Their products help organizations prevent data breaches, malware attacks, and insider threats by identifying and controlling the access of privileged users, accounts, and credentials across the enterprise.
 examples:
 - key_count: 5
-  name: Beyondtrust Create Request Body Example
+  name: BeyondTrust Create Request Body Example
   slug: beyondtrust-create-request-body-example
 - key_count: 6
-  name: Beyondtrust Create Secret Request Example
+  name: BeyondTrust Create Secret Request Example
   slug: beyondtrust-create-secret-request-example
 - key_count: 2
-  name: Beyondtrust Credential Response Example
+  name: BeyondTrust Credential Response Example
   slug: beyondtrust-credential-response-example
 - key_count: 8
-  name: Beyondtrust Managed Account Example
+  name: BeyondTrust Managed Account Example
   slug: beyondtrust-managed-account-example
 - key_count: 6
-  name: Beyondtrust Managed System Example
+  name: BeyondTrust Managed System Example
   slug: beyondtrust-managed-system-example
 - key_count: 11
-  name: Beyondtrust Request Example
+  name: BeyondTrust Request Example
   slug: beyondtrust-request-example
 - key_count: 7
-  name: Beyondtrust Secret Example
+  name: BeyondTrust Secret Example
   slug: beyondtrust-secret-example
 - key_count: 7
-  name: Beyondtrust Secret With Value Example
+  name: BeyondTrust Secret With Value Example
   slug: beyondtrust-secret-with-value-example
 - key_count: 4
-  name: Beyondtrust Session Response Example
+  name: BeyondTrust Session Response Example
   slug: beyondtrust-session-response-example
 - key_count: 2
-  name: Beyondtrust Sign App In Request Example
+  name: BeyondTrust Sign App In Request Example
   slug: beyondtrust-sign-app-in-request-example
 - key_count: 2
-  name: Beyondtrust Update Request Body Example
+  name: BeyondTrust Update Request Body Example
   slug: beyondtrust-update-request-body-example
 features:
 - description: Automatically discover, manage, and rotate passwords for privileged accounts across systems.
@@ -308,7 +324,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Beyondtrust Finops
+  name: BeyondTrust Finops
   primary_unit: request
   service_category: API
   slug: beyondtrust-finops
@@ -364,37 +380,37 @@ json_schemas:
   property_count: 2
   slug: beyondtrust-update-request-body
 json_structures:
-- name: Beyondtrust Create Request Body Structure
+- name: BeyondTrust Create Request Body Structure
   property_count: 5
   slug: beyondtrust-create-request-body-structure
-- name: Beyondtrust Create Secret Request Structure
+- name: BeyondTrust Create Secret Request Structure
   property_count: 6
   slug: beyondtrust-create-secret-request-structure
-- name: Beyondtrust Credential Response Structure
+- name: BeyondTrust Credential Response Structure
   property_count: 2
   slug: beyondtrust-credential-response-structure
-- name: Beyondtrust Managed Account Structure
+- name: BeyondTrust Managed Account Structure
   property_count: 8
   slug: beyondtrust-managed-account-structure
-- name: Beyondtrust Managed System Structure
+- name: BeyondTrust Managed System Structure
   property_count: 6
   slug: beyondtrust-managed-system-structure
-- name: Beyondtrust Request Structure
+- name: BeyondTrust Request Structure
   property_count: 11
   slug: beyondtrust-request-structure
-- name: Beyondtrust Secret Structure
+- name: BeyondTrust Secret Structure
   property_count: 7
   slug: beyondtrust-secret-structure
-- name: Beyondtrust Secret With Value Structure
+- name: BeyondTrust Secret With Value Structure
   property_count: 7
   slug: beyondtrust-secret-with-value-structure
-- name: Beyondtrust Session Response Structure
+- name: BeyondTrust Session Response Structure
   property_count: 4
   slug: beyondtrust-session-response-structure
-- name: Beyondtrust Sign App In Request Structure
+- name: BeyondTrust Sign App In Request Structure
   property_count: 2
   slug: beyondtrust-sign-app-in-request-structure
-- name: Beyondtrust Update Request Body Structure
+- name: BeyondTrust Update Request Body Structure
   property_count: 2
   slug: beyondtrust-update-request-body-structure
 jsonld:
@@ -413,15 +429,15 @@ overview: 'BeyondTrust is listed with 6 APIs on the [APIs.io](https://apis.io/) 
   The BeyondTrust catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  BeyondTrust''s developer surface includes engineering blog, authentication, developer portal, getting-started guide, and 27 more developer resources.'
+  BeyondTrust''s developer surface includes engineering blog, authentication, developer portal, getting-started guide, and 28 more developer resources.'
 plans:
-- name: Beyondtrust Plans Pricing
+- name: BeyondTrust Plans Pricing
   plan_count: 3
   slug: beyondtrust-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Beyondtrust Rate Limits
+  name: BeyondTrust Rate Limits
   slug: beyondtrust-rate-limits
 rules:
 - authorship: generated
@@ -461,23 +477,40 @@ rules:
   slug: beyondtrust-spectral-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 15.1
+      score: 25.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.58
   coverage:
     artifact_dirs: 31
-    catalog_earned: 75.0
+    catalog_earned: 70.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 40.0
+    catalog_gap: 44.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 45.5
-    contract_quality: 37.7
-    developer_ergonomics: 47.0
-    discoverability: 78.6
-    operational_transparency: 23.7
-  previous_composite: 37.9
+    access_clarity: 6.4
+    contract_governance: 31.8
+    contract_quality: 39.1
+    developer_ergonomics: 45.9
+    discoverability: 89.3
+    operational_transparency: 28.6
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -499,9 +532,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -509,21 +542,22 @@ score:
 screenshot: https://apis.io/screenshots/beyondtrust/beyondtrust-2026-06-20T173216.png
 security:
 - kind: authentication
-  name: Beyondtrust Authentication
+  name: BeyondTrust Authentication
   slug: beyondtrust-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Beyondtrust Domain Security
+  name: BeyondTrust Domain Security
   slug: beyondtrust-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Beyondtrust Vulnerability Disclosure
+  name: BeyondTrust Vulnerability Disclosure
   slug: beyondtrust-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: beyondtrust-authentication-sign-in-out
   slug: beyondtrust-authentication-sign-in-out
+  url: https://artifacts.apis.io/beyondtrust/skills/beyondtrust-authentication-sign-in-out.md
 slug: beyondtrust
 tags:
 - Access

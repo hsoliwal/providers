@@ -13,30 +13,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Public GraphQL endpoint exposing Fluidity's on-chain and webapp data — transactions, rewards, prize-pool and Fluid Asset metrics across Arbitrum, Solana, Sui, and the Superposition devnet.
@@ -122,6 +134,10 @@ common:
   title: ''
   type: Security
   url: https://docs.fluidity.money/docs/security
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/fluidity-money/9lives-buying-skill
 created: '2026-07-17'
 description: Fluidity Money is a decentralized finance (DeFi) protocol that turns idle crypto into "Fluid Assets" (fAssets) — ERC-20-compatible wrapped tokens on Ethereum/Arbitrum and SPL tokens on Solana that pay instant, probabilistic rewards every time they are transferred (the Transfer Reward Function). Yield is sourced from lending protocols such as Compound and AAVE on Ethereum and Solend on Solana, and distributed through "utility mining." Fluidity exposes a public GraphQL API over its webapp and landing-page data, publishes EVM ABIs and Solana program/account structures for on-chain integration, and is governed by the $FLY token. Fluidity Labs sunsetted active protocol development on 2026-04-01 to focus on the Superposition ecosystem; docs, status page, and on-chain contracts remain live.
 image: https://docs.fluidity.money/docs/partnerships-collaboration/partnerships/brand-assets
@@ -133,8 +149,8 @@ network: true
 overview: 'Fluidity is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web3, DeFi, GraphQL, and Ethereum.
 
 
-  Fluidity''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, and 13 more developer resources.'
-random_paper: 10
+  Fluidity''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, and 14 more developer resources.'
+random_paper: 34
 score:
   band: minimal
   composite: 0.0
@@ -155,14 +171,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

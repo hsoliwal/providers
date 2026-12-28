@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -108,7 +120,7 @@ apis:
   description: Retrieve table metadata
   name: Alation Tables API
   slug: alation-tables-api
-artifact_total: 94
+artifact_total: 99
 collections:
 - collection_type: open
   name: Alation Data Catalog Aggregated Context API
@@ -167,7 +179,7 @@ common:
   url: finops/alation-finops.yml
 - group: other
   href: https://artifacts.apis.io/alation/capabilities/alation-capability-edges.yml
-  title: ''
+  title: Alation Business Capability Map
   type: CapabilityMap
   url: capabilities/alation-capability-edges.yml
 - group: agent
@@ -234,6 +246,19 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/alation-alation-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.alation.com/partners/
+- group: other
+  href: https://artifacts.apis.io/alation/compliance/alation-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/alation-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alation/alation-plugins
 created: '2025-01-08'
 description: Alation is a data intelligence platform that helps organizations harness the power of their data by providing a centralized platform for data cataloging, governance, and collaboration. By enabling users to easily search, understand, and trust their data, Alation empowers organizations to make data-driven decisions with confidence. Through advanced analytics and AI capabilities, Alation helps organizations uncover insights, improve data quality, and drive innovation.
 examples:
@@ -308,6 +333,17 @@ finops:
   slug: alation-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alation.png
+integrations:
+- description: Native Snowflake integration for automatic metadata harvesting and query log analysis to build comprehensive data lineage.
+  name: Snowflake
+- description: dbt integration for capturing transformation lineage and linking dbt models to physical tables in the Alation catalog.
+  name: dbt
+- description: BI metadata integration for cataloging Tableau reports and dashboards with lineage to underlying data sources.
+  name: Tableau
+- description: Official Python SDK and AI Agent SDK for programmatic access to Alation catalog APIs and AI agent development.
+  name: Python SDK
+- description: Integration with Apache Atlas for federated metadata management across heterogeneous data platforms.
+  name: Apache Atlas
 json_schemas:
 - name: Column
   property_count: 9
@@ -410,18 +446,18 @@ modified: '2026-05-19'
 name: Alation
 nav: Providers
 network: true
-overview: 'Alation publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregated Context API, Columns API, Custom Fields API, and 9 more. Tagged areas include Data Catalog, Data Governance, Data Intelligence, Data Lineage, and Data Quality.
+overview: 'Alation publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Aggregated Context API, Columns API, Custom Fields API, and 9 more. Tagged areas include Data Catalog, Data Governance, Data Intelligence, Data Lineage, and Data Quality.
 
 
   The Alation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Alation''s developer surface includes authentication, engineering blog, documentation, getting-started guide, and 14 more developer resources.'
+  Alation''s developer surface includes authentication, engineering blog, documentation, getting-started guide, and 17 more developer resources.'
 plans:
 - name: Alation Plans Pricing
   plan_count: 1
   slug: alation-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Alation Rate Limits
@@ -452,9 +488,26 @@ rules:
   slug: alation-spectral-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 15.1
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.85
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
@@ -462,13 +515,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 63.7
-    developer_ergonomics: 26.2
+    contract_quality: 69.3
+    developer_ergonomics: 31.9
     discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 40.6
+    operational_transparency: 19.0
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     contracts:
@@ -481,13 +534,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/alation/alation-2026-06-20T171502.png
 security:
 - kind: authentication

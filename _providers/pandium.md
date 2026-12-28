@@ -17,68 +17,164 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
-  human_in_the_loop: 1
+  human_in_the_loop: 0
   name: Pandium Agentic Access
   operation_count: 29
   slug: pandium-agentic-access
-  summary_line: 29 operations · 14 acting · 1 human-in-the-loop
+  summary_line: 29 operations · 14 acting
 api_count: 2
 apis:
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: Proxy calls to external APIs on behalf of a tenant.
   name: Pandium Connector Calls API
+  phrasing_intents:
+  - id: proxyConnectorCall
+    intent: Proxy a call to an external API
+    question: How do I call an external REST or SOAP API on behalf of a tenant?
+  phrasing_ops: 1
   slug: pandium-connector-calls-api
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: Manage integrations on the Pandium platform.
   name: Pandium Integrations API
+  phrasing_intents:
+  - id: get_many_integrations_v2_integrations_get
+    intent: List my integrations
+    question: Which integrations have I installed?
+  - id: get_one_integration_v2_integrations__integration_id__get
+    intent: Get one integration
+    question: What are the details of a single integration?
+  - id: get_integration_releases_v2_integrations__integration_id__releases_get
+    intent: List releases of an integration
+    question: Which versions have been released for an integration?
+  - id: get_default_integration_release_v2_integrations__integration_id__releases_default_get
+    intent: Get an integration's default release
+    question: Which release is set as the default for an integration?
+  - id: get_latest_release_v2_integrations__integration_id__releases_latest_get
+    intent: Get an integration's latest release
+    question: What is the newest release of an integration?
+  - id: get_one_integration_release_v2_integrations__integration_id__releases__release_id__get
+    intent: Get one integration release
+    question: Can I fetch a specific release of an integration?
+  - id: sync_by_integration_id_v2_integrations__integration_id__sync_post
+    intent: Sync an integration by integration ID
+    question: How do I trigger a sync for an integration my user installed?
+  phrasing_ops: 7
   slug: pandium-integrations-api
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: View run status and trigger syncs.
   name: Pandium Runs API
+  phrasing_intents:
+  - id: get_run_status_from_trigger_v2_runs_triggers__trigger_id__status_get
+    intent: Check a sync trigger's run status
+    question: Has the sync triggered by a particular trigger ID finished yet?
+  - id: get_run_log_v2_runs__run_id__log_get
+    intent: Download a run's log
+    question: How do I download the log for a completed sync run?
+  - id: triggerTenantSync
+    intent: Trigger a sync for a tenant
+    question: How do I kick off a sync for a tenant that already exists?
+  - id: listTenantRuns
+    intent: List a tenant's sync runs
+    question: What sync runs have happened for a tenant?
+  - id: getRunByTriggerId
+    intent: Get a tenant's run by trigger ID
+    question: Can I look up a tenant's sync run by the trigger ID that started it?
+  phrasing_ops: 5
   slug: pandium-runs-api
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: Manage metadata associated with tenants.
   name: Pandium Tenant Metadata API
+  phrasing_intents:
+  - id: getTenantMetadata
+    intent: Get a tenant's metadata
+    question: What metadata is stored for a tenant?
+  - id: updateTenantMetadata
+    intent: Update a tenant's metadata
+    question: How do I update metadata on a tenant?
+  phrasing_ops: 2
   slug: pandium-tenant-metadata-api
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: Manage tenants (customer instances of integrations).
   name: Pandium Tenants API
+  phrasing_intents:
+  - id: get_many_tenants_v2_tenants_get
+    intent: List tenants
+    question: Which tenants do I have set up on Pandium?
+  - id: create_one_v2_tenants_post
+    intent: Create a new tenant
+    question: How do I create a new tenant that starts paused?
+  - id: delete_tenant_v2_tenants__tenant_id__delete
+    intent: Archive a tenant
+    question: How do I archive a tenant?
+  - id: getTenant
+    intent: Get a tenant
+    question: What are the details of one tenant?
+  - id: updateTenant
+    intent: Update a tenant
+    question: Can I pause or unpause a tenant?
+  - id: proxy_connector_call_rest_v2_tenants__tenant_id__connectors__connector_name__call_post
+    intent: Call a connector's REST endpoint
+    question: Can I call a REST endpoint through a tenant's connector?
+  - id: disconnect_tenant_connector_v2_tenants__tenant_id__connectors__connector_name__disconnect_patch
+    intent: Disconnect a tenant's connector
+    question: How do I disconnect a connector from a tenant?
+  - id: proxy_connector_call_soap_v2_tenants__tenant_id__connectors__connector_name__soap_post
+    intent: Call a SOAP connector on a tenant
+    question: How do I call a SOAP endpoint through a connector on a tenant?
+  phrasing_ops: 13
   slug: pandium-tenants-api
 - baseURL: https://api.pandium.io
   baseurl_source: declared
   description: Create builds for integrations from source control; a build can then be used to create a release.
   name: Pandium Builds API
+  phrasing_intents:
+  - id: create_build_v2_v2_sourcecontrol_build_post
+    intent: Build a tagged version of an integration
+    question: How do I build a specific tag of an integration?
+  phrasing_ops: 1
   slug: pandium-builds-api
 artifact_total: 239
 asyncapis:
@@ -127,7 +223,7 @@ common:
   url: finops/pandium-finops.yml
 - group: other
   href: https://artifacts.apis.io/pandium/capabilities/pandium-capability-edges.yml
-  title: ''
+  title: Pandium Business Capability Map
   type: CapabilityMap
   url: capabilities/pandium-capability-edges.yml
 - group: build
@@ -160,75 +256,75 @@ common:
   type: Authentication
   url: authentication/pandium-authentication.yml
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/pandium
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/pandium/
 - group: other
-  title: ''
+  title: Customer Stories | Powering Successful Integration Ecosystems
   type: Customers
   url: https://www.pandium.com/customer-stories
 - group: other
-  title: ''
+  title: eBooks | Guides on B2B Technology Partnerships & Integrations
   type: eBooks
   url: https://www.pandium.com/ebooks
 - group: company
-  title: ''
+  title: Blog | Insights on Integrations, Tech Partnerships & APIs
   type: Blog
   url: https://www.pandium.com/blog
 - group: operate
-  title: ''
+  title: Frequently Asked Questions | Get In-Depth Answers about Pandium
   type: FAQ
   url: https://www.pandium.com/faqs
 - group: other
-  title: ''
+  title: Between Product and Partnerships Podcast
   type: Podcast
   url: https://www.pandium.com/podcast
 - group: docs
-  title: ''
+  title: What is Pandium? | Pandium Docs
   type: Documentation
   url: https://docs.pandium.com/
 - group: other
-  title: ''
+  title: Key Terminology | Pandium Docs
   type: Glossary
   url: https://docs.pandium.com/getting-started/key-terminology
 - group: build
-  title: ''
+  title: Pandium CLI | Pandium Docs
   type: CLI
   url: https://docs.pandium.com/getting-started/pandium-integration-development-kit-idk/pandium-cli
 - group: other
-  title: ''
+  title: Product Updates | Stay Current with Pandium
   type: WhatsNew
   url: https://www.pandium.com/blog/product-updates
 - group: commercial
-  title: ''
+  title: Pricing | Transparent & Predictable Pricing for User-Facing Integrations
   type: Pricing
   url: https://www.pandium.com/pricing
 - group: operate
-  title: ''
+  title: Pandium Status
   type: StatusPage
   url: https://status.pandium.com/
 - group: company
-  title: ''
+  title: Partnerships | Quickly Build Integrations With Technology Partners
   type: Partners
   url: https://www.pandium.com/teams/partnerships
 - group: auth
-  title: ''
+  title: Security | Pandium
   type: Security
   url: https://www.pandium.com/security
 - group: company
-  title: ''
+  title: Pandium - The Only Code-First B2B SaaS Integration Platform (iPaaS)
   type: Website
   url: https://www.pandium.com/
 - group: commercial
-  title: ''
+  title: Terms and Conditions | Pandium
   type: TermsOfService
   url: https://www.pandium.com/terms-and-conditions
 - group: commercial
-  title: ''
+  title: Privacy Policy | Pandium
   type: PrivacyPolicy
   url: https://www.pandium.com/privacy-policy
 - group: agent
@@ -328,6 +424,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.pandium.com/getting-started/pandium-integration-tutorial
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pandium/product-manager-skills
 created: '2025-01-07'
 description: Transform integration development from a fragmented, ad hoc process into a streamlined, repeatable workflow with Pandiums Integration Platform. With Pandium, B2B SaaS companies can meet customer demands, reduce technical debt, and stay ahead in an increasingly connected world.
 features:
@@ -560,13 +660,13 @@ modified: '2026-09-03'
 name: Pandium
 nav: Providers
 network: true
-overview: 'Pandium publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connector Calls API, Integrations API, Runs API, and 3 more. Tagged areas include B2B, Hub, Integration, Workflows, and iPaaS.
+overview: 'Pandium publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Connector Calls API, Integrations API, Runs API, and 3 more. Tagged areas include B2B, Hub, Integration, Workflows, and iPaaS.
 
 
   The Pandium catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Pandium''s developer surface includes authentication, engineering blog, FAQ, documentation, CLI, pricing, sandbox, and 39 more developer resources.'
+  Pandium''s developer surface includes authentication, engineering blog, FAQ, documentation, CLI, pricing, sandbox, and 40 more developer resources.'
 plans:
 - name: Pandium Plans Pricing
   plan_count: 4
@@ -574,7 +674,7 @@ plans:
 - name: Pandium Price Estimates
   plan_count: 0
   slug: pandium-price-estimates
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: Pandium Rate Limits
@@ -592,24 +692,41 @@ rules:
     warn: 4
   slug: pandium-jsonschema-spectral-rules
 score:
-  band: exemplar
-  composite: 67.8
+  band: strong
+  composite: 64.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.5
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 69.3
     catalog_earned_first_party: 12.0
     catalog_gap: 45.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 70.2
     contract_governance: 14.4
-    contract_quality: 75.7
-    developer_ergonomics: 64.8
+    contract_quality: 77.7
+    developer_ergonomics: 65.6
     discoverability: 73.2
-    operational_transparency: 55.3
-  previous_composite: 66.9
+    operational_transparency: 50.0
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -625,9 +742,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -654,10 +771,13 @@ skill_count: 3
 skills:
 - name: integration-prd-spec-writer
   slug: pandium-integration-prd-spec-writer
+  url: https://artifacts.apis.io/pandium/skills/pandium-integration-prd-spec-writer.md
 - name: integration-priority-framework
   slug: pandium-integration-priority-framework
+  url: https://artifacts.apis.io/pandium/skills/pandium-integration-priority-framework.md
 - name: pandium-trigger-and-monitor-sync
   slug: pandium-trigger-and-monitor-sync
+  url: https://artifacts.apis.io/pandium/skills/pandium-trigger-and-monitor-sync.md
 slug: pandium
 tags:
 - B2B

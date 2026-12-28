@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -58,10 +70,21 @@ name: Rawsome Pte. Ltd.
 nav: Providers
 network: true
 overview: Rawsome Pte. Ltd. is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Beverages, Kombucha, Food and Beverage, and E-Commerce.
-random_paper: 21
+random_paper: 29
 score:
   band: minimal
-  composite: 3.7
+  composite: 3.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.48
+      facet: regulatory
+      mean: 12.1
+      score: 2.2
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.34
   coverage:
     artifact_dirs: 4
     catalog_earned: 27.0
@@ -84,15 +107,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 3.7
+  previous_composite: 3.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -101,9 +125,9 @@ score:
 screenshot: https://apis.io/screenshots/rawsome-pte-ltd/rawsome-pte-ltd-2026-09-02T152927.png
 security:
 - kind: domain-security
-  name: Rawsome Pte Ltd Domain Security
+  name: Rawsome Pte. Ltd. Domain Security
   slug: rawsome-pte-ltd-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: DMARC
 slug: rawsome-pte-ltd
 tags:
 - Company

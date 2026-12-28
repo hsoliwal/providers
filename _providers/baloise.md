@@ -9,33 +9,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -86,6 +98,11 @@ apis:
   slug: baloise-vms-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/baloise/capabilities/baloise-capability-edges.yml
+  title: Baloise Business Capability Map
+  type: CapabilityMap
+  url: capabilities/baloise-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/baloise/vendors/baloise-vendors.yml
   title: ''
@@ -184,7 +201,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/baloise-incubator
 - group: build
-  title: ''
+  title: Spectral Ruleset
   type: GitHubRepository
   url: https://github.com/baloise-incubator/spectral-ruleset
 - group: other
@@ -214,13 +231,13 @@ modified: '2026-10-09'
 name: Baloise
 nav: Providers
 network: true
-overview: 'Baloise publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contracts API, DB API, Documents API, and 6 more. Tagged areas include Company, Insurance, Financial Services, Switzerland, and Open Source.
+overview: 'Baloise publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Contracts API, DB API, Documents API, and 6 more. Tagged areas include Company, Insurance, Financial Services, Switzerland, and Open Source.
 
 
   The Baloise catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Baloise''s developer surface includes CLI and 21 more developer resources.'
+  Baloise''s developer surface includes CLI and 22 more developer resources.'
 plans:
 - name: Baloise Plans Pricing
   plan_count: 0
@@ -244,10 +261,27 @@ rules:
     warn: 1
   slug: baloise-rules
 score:
-  band: emerging
-  composite: 24.2
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.83
+      facet: regulatory
+      mean: 16.6
+      score: 4.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.06
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
@@ -257,10 +291,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 57.0
-    developer_ergonomics: 16.1
-    discoverability: 62.5
-    operational_transparency: 2.6
+    contract_quality: 63.1
+    developer_ergonomics: 18.0
+    discoverability: 69.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -269,7 +303,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 24.2
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -286,8 +320,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 4.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -297,12 +331,16 @@ skill_count: 4
 skills:
 - name: cancel-insurance-contract
   slug: baloise-cancel-insurance-contract
+  url: https://artifacts.apis.io/baloise/skills/baloise-cancel-insurance-contract.md
 - name: provision-postgres-database
   slug: baloise-provision-postgres-database
+  url: https://artifacts.apis.io/baloise/skills/baloise-provision-postgres-database.md
 - name: provision-vm
   slug: baloise-provision-vm
+  url: https://artifacts.apis.io/baloise/skills/baloise-provision-vm.md
 - name: submit-insurance-contract
   slug: baloise-submit-insurance-contract
+  url: https://artifacts.apis.io/baloise/skills/baloise-submit-insurance-contract.md
 slug: baloise
 tags:
 - Company

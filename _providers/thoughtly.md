@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: unknown
-    idempotency: false
+    error_semantics: derived
+    event_surface_described: verified
+    idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.0
-  scored_at: '2026-11-06'
+  score: 53.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -56,23 +68,71 @@ apis:
   baseurl_source: declared
   description: Voice and chat agent operations. Agents are referenced as "interviews" in URLs.
   name: Thoughtly Agent API
+  phrasing_intents:
+  - id: getAgents
+    intent: List voice and chat agents
+    question: Which voice agents are in my workspace?
+  - id: searchCalls
+    intent: Search calls for an agent
+    question: How do I find the calls an agent made?
+  phrasing_ops: 2
   slug: thoughtly-agent-api
 - baseURL: https://api.thoughtly.com
   baseurl_source: declared
   description: Contact management — create, retrieve, update, and call contacts.
   name: Thoughtly Contact API
+  phrasing_intents:
+  - id: getContacts
+    intent: List contacts
+    question: Which contacts are tagged with a specific tag?
+  - id: createContact
+    intent: Add a contact
+    question: How do I add a new person to call or message?
+  - id: getContact
+    intent: Get a contact
+    question: What are the details of one contact?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I permanently remove a contact?
+  - id: callContact
+    intent: Call a contact with an agent
+    question: How do I start a call with a contact using a specific agent?
+  phrasing_ops: 5
   slug: thoughtly-contact-api
 - baseURL: https://api.thoughtly.com
   baseurl_source: declared
   description: Authenticated user details.
   name: Thoughtly User API
+  phrasing_intents:
+  - id: getUser
+    intent: Get my user profile
+    question: Which user am I authenticated as in Thoughtly?
+  phrasing_ops: 1
   slug: thoughtly-user-api
 - baseURL: https://api.thoughtly.com
   baseurl_source: declared
   description: Webhook subscription, unsubscription, and automation triggers.
   name: Thoughtly Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List active webhook subscriptions
+    question: Which webhook subscriptions are active in my workspace?
+  - id: subscribeWebhook
+    intent: Subscribe to a webhook event
+    question: How do I get a webhook notification when a call is transferred?
+  - id: unsubscribeWebhook
+    intent: Unsubscribe from a webhook event
+    question: How do I stop receiving webhook notifications for a given event?
+  - id: triggerAutomation
+    intent: Trigger a webhook-triggered automation
+    question: How do I fire a webhook-triggered automation from outside?
+  phrasing_ops: 4
   slug: thoughtly-webhooks-api
-artifact_total: 50
+artifact_total: 53
+asyncapis:
+- description: ''
+  name: Thoughtly Webhooks
+  slug: thoughtly-webhooks
 collections:
 - collection_type: postman
   name: Thoughtly agent API
@@ -102,6 +162,120 @@ collections:
   name: Thoughtly agent webhooks API
   slug: open-thoughtly-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/thoughtly/rules/thoughtly-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thoughtly-rules.yml
+- group: design
+  href: https://artifacts.apis.io/thoughtly/rules/thoughtly-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thoughtly-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/thoughtly/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/thoughtly/asyncapi/thoughtly-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/thoughtly-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/thoughtly/data-model/thoughtly-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/thoughtly-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/thoughtly/changelog/thoughtly-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/thoughtly-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/thoughtly/conventions/thoughtly-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/thoughtly-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/thoughtly/conventions/thoughtly-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/thoughtly-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.thoughtly.com/
+- group: design
+  href: https://artifacts.apis.io/thoughtly/errors/thoughtly-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/thoughtly-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/thoughtly/conformance/thoughtly-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/thoughtly-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/thoughtly/overlays/thoughtly-agent-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/thoughtly-agent-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/thoughtly/llms/thoughtly-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/thoughtly-llms.txt
+- group: other
+  href: https://artifacts.apis.io/thoughtly/a2a/thoughtly-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/thoughtly-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/thoughtly/mcp/thoughtly-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/thoughtly-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/thoughtly/well-known/thoughtly-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/thoughtly-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/thoughtly/hosts/thoughtly-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/thoughtly-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/thoughtly/integrations/thoughtly-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/thoughtly-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/thoughtly/vendors/thoughtly-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/thoughtly-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://thoughtly.com/terms
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.thoughtly.com
+- group: auth
+  title: ''
+  type: Security
+  url: https://thoughtly.com/company/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://thoughtly.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://thoughtly.com/company/press
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -146,14 +320,6 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.thoughtly.com/getting-started/quick-start
-- group: start
-  title: ''
-  type: Signup
-  url: https://app.thoughtly.com/signup
-- group: start
-  title: ''
-  type: Login
-  url: https://app.thoughtly.com/login
 - group: auth
   title: ''
   type: Authentication
@@ -201,6 +367,10 @@ common:
   title: ''
   type: VideoLibrary
   url: https://docs.thoughtly.com/resources/video-library
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/getting-started
 - group: design
   title: ''
   type: Webhooks
@@ -215,10 +385,6 @@ common:
   url: https://docs.thoughtly.com/genius/getting-started
 - group: other
   title: ''
-  type: AgentBuilder
-  url: https://docs.thoughtly.com/build/agent-builder/overview
-- group: other
-  title: ''
   type: PhoneNumbers
   url: https://docs.thoughtly.com/phone-number/getting-started
 - group: other
@@ -226,7 +392,7 @@ common:
   type: Voices
   url: https://docs.thoughtly.com/agents/voices
 - group: company
-  title: ''
+  title: Thoughtly Blog
   type: BlogPost
   url: https://thoughtly.com/blog
 - group: company
@@ -254,6 +420,98 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/thoughtly-vocabulary.yml
+- group: build
+  title: Salesforce
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/salesforce
+- group: build
+  title: HubSpot
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/hubspot
+- group: build
+  title: Zoho CRM
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/zoho
+- group: build
+  title: GoHighLevel
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/highlevel
+- group: build
+  title: Pipedrive
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/pipedrive
+- group: build
+  title: Attio
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/attio
+- group: build
+  title: Keap
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/keap
+- group: build
+  title: Calendly
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/scheduling/calendly
+- group: build
+  title: Acuity Scheduling
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/scheduling/acuity
+- group: build
+  title: Cal.com
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/scheduling/cal-com
+- group: build
+  title: Mindbody
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/scheduling/mindbody
+- group: build
+  title: Gmail
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/communication/gmail
+- group: build
+  title: Slack
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/communication/slack
+- group: build
+  title: WhatsApp Business
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/communication/whatsapp-business
+- group: build
+  title: Zendesk
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/ticketing/zendesk
+- group: build
+  title: Shopify
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/e-commerce/shopify
+- group: build
+  title: Google Sheets
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/productivity/google-sheets
+- group: build
+  title: Airtable
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/productivity/airtable
+- group: build
+  title: Typeform
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/productivity/typeform
+- group: build
+  title: Trello
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/productivity/trello
+- group: build
+  title: Smartsheet
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/productivity/smartsheet
+- group: build
+  title: Zapier
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/automations/zapier
+- group: build
+  title: Make
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/automations/make
 created: '2026-05-24'
 description: Thoughtly is an AI voice and chat agent platform that helps revenue and support teams contact every lead across every channel — voice, SMS, email, WhatsApp, and iMessage. The product combines a no-code agent designer (decision-tree builder, Vibes AI assistant, Genius knowledge base), a managed telephony layer (purchased numbers, branded calling, BYOC, voice cloning), and a public REST API for programmatically creating contacts, triggering outbound calls, and subscribing to call-completion webhooks. Thoughtly integrates natively with Salesforce, HubSpot, Zoho, GoHighLevel, Keap, Pipedrive, Attio, Calendly, Acuity, Cal.com, Mindbody, Gmail, Slack, Zendesk, Shopify, Zapier, and Make.
 examples:
@@ -329,18 +587,18 @@ modified: '2026-05-24'
 name: Thoughtly
 nav: Providers
 network: true
-overview: 'Thoughtly publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Contact API, User API, and 1 more. Tagged areas include Voice AI, Chat AI, Conversational AI, AI Agents, and Outbound Calling.
+overview: 'Thoughtly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agent API, Contact API, User API, and 1 more. Tagged areas include Voice AI, Chat AI, Conversational AI, AI Agents, and Outbound Calling.
 
 
-  The Thoughtly catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Thoughtly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Thoughtly''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, changelog, and 29 more developer resources.'
+  Thoughtly''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, pricing, support, and 74 more developer resources.'
 plans:
 - name: Thoughtly Plans Pricing
   plan_count: 4
   slug: thoughtly-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Thoughtly Rate Limits
@@ -370,41 +628,60 @@ rules:
     warn: 4
   slug: thoughtly-rules
 score:
-  band: developing
-  composite: 48.9
+  band: strong
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 20.4
+      score: 26.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.84
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 41
     catalog_earned: 74.0
     catalog_earned_first_party: 12.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.3
   facets:
-    access_clarity: 56.6
-    contract_governance: 27.3
-    contract_quality: 59.8
-    developer_ergonomics: 48.8
-    discoverability: 68.3
-    operational_transparency: 28.9
-  previous_composite: 48.9
+    access_clarity: 63.8
+    contract_governance: 31.8
+    contract_quality: 67.9
+    developer_ergonomics: 49.4
+    discoverability: 76.7
+    operational_transparency: 50.0
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 18.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 26.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -421,7 +698,15 @@ security:
 - kind: trust-center
   name: Thoughtly Trust Center
   slug: thoughtly-trust-center
-  summary_line: trust center published
+  summary_line: SOC 2
+skill_count: 2
+skills:
+- name: thoughtly-contact-create-and-call
+  slug: thoughtly-contact-create-and-call
+  url: https://artifacts.apis.io/thoughtly/skills/thoughtly-contact-create-and-call.md
+- name: thoughtly-webhook-management
+  slug: thoughtly-webhook-management
+  url: https://artifacts.apis.io/thoughtly/skills/thoughtly-webhook-management.md
 slug: thoughtly
 tags:
 - Voice AI

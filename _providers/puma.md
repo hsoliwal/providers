@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -203,6 +215,16 @@ common:
   title: ''
   type: License
   url: https://github.com/puma/puma/blob/master/LICENSE
+- group: commercial
+  href: https://artifacts.apis.io/puma/terms/puma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/puma-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/puma/data-license/puma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/puma-data-license.yml
 created: '2026-05-11'
 description: Puma is a simple, fast, multi-threaded, and highly parallel HTTP 1.1 server for Ruby/Rack applications. It is the most popular Ruby web server and the default server for Ruby on Rails, supporting SSL, zero-downtime rolling restarts, and a built-in request bufferer. Puma is an open-source application server and not a hosted service, so it does not expose a public REST API; integration is through configuration, Rack middleware, and the Puma control application server.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/puma.png
@@ -211,14 +233,14 @@ modified: '2026-05-11'
 name: Puma
 nav: Providers
 network: true
-overview: 'Puma publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Gc API, Gc Stats API, Halt API, and 8 more. Tagged areas include Web Server, Ruby, Rack, Application Server, and HTTP.
+overview: 'Puma publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Gc API, Gc Stats API, Halt API, and 8 more. Tagged areas include Web Server, Ruby, Rack, Application Server, and HTTP.
 
 
   The Puma catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Puma''s developer surface includes authentication, documentation, and 14 more developer resources.'
-random_paper: 3
+  Puma''s developer surface includes authentication, documentation, and 16 more developer resources.'
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -234,9 +256,25 @@ rules:
   slug: puma-rules
 score:
   band: thin
-  composite: 35.5
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.44
+      facet: regulatory
+      mean: 15.1
+      score: 12.2
+      weight: 0.15
+    - against: base
+      contribution: 6.85
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 31.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.95
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -244,16 +282,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 46.5
-    developer_ergonomics: 26.2
+    contract_quality: 52.7
+    developer_ergonomics: 25.6
     discoverability: 66.1
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 35.5
+  previous_composite: 37.9
   provenance:
     agentic_access: derived
     contracts:
@@ -266,9 +304,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

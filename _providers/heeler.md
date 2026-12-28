@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.6
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 11
 common:
@@ -130,6 +142,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/heeler-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/heeler/terms/heeler-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/heeler-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/heeler/privacy/heeler-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/heeler-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/heeler/compliance/heeler-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/heeler-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/heeler/eligibility/heeler-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/heeler-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/heeler/ai-preferences/heeler-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/heeler-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/heeler/data-license/heeler-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/heeler-data-license.yml
 created: '2026-07-17'
 description: Heeler is the Agentic Development Security Platform — machine-speed security for AI-written code. As coding agents (Claude Code, Cursor, GitHub Copilot) and AI attackers reshape the software development lifecycle, Heeler prevents vulnerabilities during code generation, autonomously fixes dependency and code issues with CI-validated merge-ready pull requests, and continuously audits open source (SCA), code security (SAST), secrets, and agent-skill threats across the AI SDLC. It embeds security policy into coding agents through MCP servers and agent skills, deploys without build modification ("live in a day"), and is SOC 2 Type II certified. Heeler is backed by Norwest Venture Partners.
 image: https://cdn.prod.website-files.com/66cf69c0cc1c2187f845d6c7/6a3c61fb045913ca45e87790_og_B2_revised.png
@@ -141,17 +183,28 @@ network: true
 overview: 'Heeler is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Application Security, DevSecOps, and Artificial Intelligence.
 
 
-  Heeler''s developer surface includes pricing, signup flow, engineering blog, support, CLI, and 15 more developer resources.'
+  Heeler''s developer surface includes pricing, signup flow, engineering blog, support, CLI, and 21 more developer resources.'
 plans:
 - name: Heeler Plans Pricing
   plan_count: 6
   slug: heeler-plans-pricing
-random_paper: 5
+random_paper: 29
 score:
   band: thin
-  composite: 33.8
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 33.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.1
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -159,13 +212,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 23.3
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 33.8
+    operational_transparency: 19.0
+  previous_composite: 34.1
   provenance:
     conformance: first-party
     skills: first-party
@@ -174,9 +227,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -196,20 +249,28 @@ skill_count: 8
 skills:
 - name: heeler-license-check
   slug: heeler-license-check
+  url: https://artifacts.apis.io/heeler/skills/heeler-license-check.md
 - name: heeler-malicious-package-scan
   slug: heeler-malicious-package-scan
+  url: https://artifacts.apis.io/heeler/skills/heeler-malicious-package-scan.md
 - name: heeler-recommended-version
   slug: heeler-recommended-version
+  url: https://artifacts.apis.io/heeler/skills/heeler-recommended-version.md
 - name: heeler-scan-all
   slug: heeler-scan-all
+  url: https://artifacts.apis.io/heeler/skills/heeler-scan-all.md
 - name: heeler-secrets-scan
   slug: heeler-secrets-scan
+  url: https://artifacts.apis.io/heeler/skills/heeler-secrets-scan.md
 - name: heeler-security-review
   slug: heeler-security-review
+  url: https://artifacts.apis.io/heeler/skills/heeler-security-review.md
 - name: heeler-threat-modeling
   slug: heeler-threat-modeling
+  url: https://artifacts.apis.io/heeler/skills/heeler-threat-modeling.md
 - name: heeler-vulnerabilities-scan
   slug: heeler-vulnerabilities-scan
+  url: https://artifacts.apis.io/heeler/skills/heeler-vulnerabilities-scan.md
 slug: heeler
 tags:
 - Company

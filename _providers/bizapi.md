@@ -17,34 +17,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.9
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bizapi Agentic Access
+  name: BizAPI Agentic Access
   operation_count: 2
   slug: bizapi-agentic-access
   summary_line: 2 operations
@@ -211,11 +223,16 @@ common:
   title: ''
   type: DataModel
   url: data-model/bizapi-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/bizapi/privacy/bizapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bizapi-privacy-policy.yml
 created: '2025-02-24'
 description: BizAPI is a real-time Business Intelligence API from the NAICS Association that provides firmographic data on over 220 million US and international business entities. It enables businesses to enrich CRM records, power customer acquisition workflows, and append NAICS codes, SIC codes, DUNS numbers, company details, sales volume, employee counts, and corporate hierarchy information to any business record via a simple REST API.
 examples:
 - key_count: 34
-  name: Bizapi Company Example
+  name: BizAPI Company Example
   slug: bizapi-company-example
 features:
 - description: Returns live firmographic data on over 220 million US and international business entities in real time.
@@ -233,7 +250,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Bizapi Finops
+  name: BizAPI Finops
   primary_unit: request
   service_category: API
   slug: bizapi-finops
@@ -253,7 +270,7 @@ json_schemas:
   property_count: 34
   slug: bizapi-company
 json_structures:
-- name: Bizapi Company Structure
+- name: BizAPI Company Structure
   property_count: 34
   slug: bizapi-company-structure
 jsonld:
@@ -272,15 +289,15 @@ overview: 'BizAPI publishes 1 API contract indexed on the [APIs.io](https://apis
   The BizAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  BizAPI''s developer surface includes authentication, documentation, signup flow, engineering blog, API reference, getting-started guide, support, and 26 more developer resources.'
+  BizAPI''s developer surface includes authentication, documentation, signup flow, engineering blog, API reference, getting-started guide, support, and 27 more developer resources.'
 plans:
-- name: Bizapi Plans Pricing
+- name: BizAPI Plans Pricing
   plan_count: 0
   slug: bizapi-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 2
-  name: Bizapi Rate Limits
+  name: BizAPI Rate Limits
   slug: bizapi-rate-limits
 rules:
 - authorship: generated
@@ -308,9 +325,26 @@ rules:
   slug: bizapi-spectral-rules
 score:
   band: thin
-  composite: 38.7
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.31
+      facet: regulatory
+      mean: 15.1
+      score: 17.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.51
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 57.0
     catalog_earned_first_party: 8.0
     catalog_gap: 58.0
@@ -318,13 +352,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 17.2
-    developer_ergonomics: 70.8
+    contract_quality: 20.5
+    developer_ergonomics: 69.2
     discoverability: 57.1
-    operational_transparency: 28.9
-  previous_composite: 38.7
+    operational_transparency: 31.0
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -335,9 +369,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -345,21 +379,24 @@ score:
 screenshot: https://apis.io/screenshots/bizapi/bizapi-2026-06-20T173328.png
 security:
 - kind: authentication
-  name: Bizapi Authentication
+  name: BizAPI Authentication
   slug: bizapi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bizapi Domain Security
+  name: BizAPI Domain Security
   slug: bizapi-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3
 skills:
 - name: Append firmographic data to a company record
   slug: bizapi-append-company-record
+  url: https://artifacts.apis.io/bizapi/skills/bizapi-append-company-record.md
 - name: Resolve a company's corporate family tree
   slug: bizapi-resolve-corporate-hierarchy
+  url: https://artifacts.apis.io/bizapi/skills/bizapi-resolve-corporate-hierarchy.md
 - name: Validate a BizAPI integration in the sandbox without spending credits
   slug: bizapi-validate-integration-in-sandbox
+  url: https://artifacts.apis.io/bizapi/skills/bizapi-validate-integration-in-sandbox.md
 slug: bizapi
 tags:
 - Business Intelligence

@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -55,46 +67,220 @@ apis:
   baseurl_source: spec_template
   description: Additional names for existing collections.
   name: Qdrant Aliases API
+  phrasing_intents:
+  - id: update_aliases
+    intent: Update collection aliases
+    question: How do I point an alias at a different collection?
+  - id: get_collection_aliases
+    intent: List aliases of a collection
+    question: Which aliases point to a particular collection?
+  - id: get_collections_aliases
+    intent: List all collection aliases
+    question: What aliases exist across all collections?
+  phrasing_ops: 3
   slug: qdrant-aliases-api
 - baseURL_template: '{protocol}://{hostname}:{port}'
   baseurl_source: spec_template
   description: Beta features, do not depend on these yet.
   name: Qdrant Beta API
+  phrasing_intents:
+  - id: get_issues
+    intent: Get performance issues and suggestions
+    question: What performance issues and configuration suggestions does Qdrant report?
+  - id: clear_issues
+    intent: Clear all reported issues
+    question: How do I clear every performance issue and suggestion Qdrant has reported?
+  phrasing_ops: 2
   slug: qdrant-beta-api
 - baseURL_template: '{protocol}://{hostname}:{port}'
   baseurl_source: spec_template
   description: Searchable collections of points.
   name: Qdrant Collections API
+  phrasing_intents:
+  - id: get_collections
+    intent: List vector collections
+    question: Which vector collections exist in my Qdrant instance?
+  - id: get_collection
+    intent: Get a collection's details
+    question: What are the parameters of a specific collection?
+  - id: create_collection
+    intent: Create a vector collection
+    question: How do I create a new collection for storing vectors?
+  - id: update_collection
+    intent: Update a collection's parameters
+    question: Can I change the HNSW or optimizers settings of an existing collection?
+  - id: delete_collection
+    intent: Delete a vector collection
+    question: How do I drop a collection and all its data?
+  - id: collection_exists
+    intent: Check if a collection exists
+    question: Does a collection with this name already exist?
+  - id: get_optimizations
+    intent: Check a collection's optimization progress
+    question: What optimization progress has been made on my collection?
+  phrasing_ops: 7
   slug: qdrant-collections-api
 - baseURL_template: '{protocol}://{hostname}:{port}'
   baseurl_source: spec_template
   description: Service distributed setup.
   name: Qdrant Distributed API
+  phrasing_intents:
+  - id: create_shard_key
+    intent: Create a shard key for a collection
+    question: How do I add a shard key to a collection?
+  - id: list_shard_keys
+    intent: List shard keys of a collection
+    question: Which shard keys are assigned to a collection?
+  - id: delete_shard_key
+    intent: Delete a shard key from a collection
+    question: How do I remove a shard key from a collection?
+  - id: cluster_status
+    intent: Get cluster status
+    question: Is my Qdrant cluster up and what state is it in?
+  - id: cluster_telemetry
+    intent: Collect cluster telemetry
+    question: What is the cluster's telemetry data, like shard transfers and resharding?
+  - id: recover_current_peer
+    intent: Recover the current peer's Raft state
+    question: How do I recover the Raft state of the peer I'm connected to?
+  - id: remove_peer
+    intent: Remove a peer from the cluster
+    question: How do I remove a peer from the cluster?
+  - id: collection_cluster_info
+    intent: Get cluster info for a collection
+    question: Which peers and shards hold a particular collection?
+  phrasing_ops: 9
   slug: qdrant-distributed-api
 - baseURL_template: '{protocol}://{hostname}:{port}'
   baseurl_source: spec_template
   description: Indexes for payloads associated with points.
   name: Qdrant Indexes API
+  phrasing_intents:
+  - id: create_field_index
+    intent: Create an index on a field
+    question: How do I index a field so I can query it efficiently?
+  - id: delete_field_index
+    intent: Delete an index on a field
+    question: How do I drop an index I no longer need on a field?
+  phrasing_ops: 2
   slug: qdrant-indexes-api
 - baseURL_template: '{protocol}://{hostname}:{port}'
   baseurl_source: spec_template
   description: Float-point vectors with payload.
   name: Qdrant Points API
+  phrasing_intents:
+  - id: get_point
+    intent: Get one point by ID
+    question: How do I fetch a single vector point by its ID?
+  - id: get_points
+    intent: Get several points by ID
+    question: How do I fetch multiple points by their IDs at once?
+  - id: upsert_points
+    intent: Insert or update points in a collection
+    question: How do I insert new points into a Qdrant collection?
+  - id: delete_points
+    intent: Delete points from a collection
+    question: How do I delete points by ID from a collection?
+  - id: update_vectors
+    intent: Update named vectors on points
+    question: How do I change the named vectors on existing points?
+  - id: delete_vectors
+    intent: Delete named vectors from points
+    question: How do I remove a named vector from points?
+  - id: set_payload
+    intent: Set payload values on points
+    question: How do I set specific payload fields on points?
+  - id: overwrite_payload
+    intent: Replace a point's full payload
+    question: How do I replace the entire payload of points?
+  phrasing_ops: 14
   slug: qdrant-points-api
 - baseURL_template: '{protocol}://{hostname}:{port}'
   baseurl_source: spec_template
   description: Find points in a collection.
   name: Qdrant Search API
+  phrasing_intents:
+  - id: search_points
+    intent: Find points near a vector in a collection
+    question: How do I find the points in a vector collection closest to a given vector?
+  - id: search_batch_points
+    intent: Search a batch of vectors against a collection
+    question: Can I search several vectors against a collection in one request?
+  - id: search_point_groups
+    intent: Find points near a vector, grouped by a payload field
+    question: How do I group points near a vector by a payload field?
+  - id: recommend_points
+    intent: Recommend points based on positive and negative examples
+    question: How do I recommend points that are close to some examples and far from others?
+  - id: recommend_batch_points
+    intent: Recommend points for a batch of example sets
+    question: Can I recommend points for several sets of positive and negative examples at once?
+  - id: recommend_point_groups
+    intent: Find points near positive and far from negative examples
+    question: How do I recommend point groups in Qdrant that are closer to examples I like and farther from ones I don't?
+  - id: discover_points
+    intent: Discover points using a target and context
+    question: How do I find points similar to a target, constrained by context?
+  - id: discover_batch_points
+    intent: Discover points for a batch of targets and contexts
+    question: Can I discover points for several targets and contexts in one request?
+  phrasing_ops: 13
   slug: qdrant-search-api
 - baseURL_template: '{protocol}://{hostname}:{port}'
   baseurl_source: spec_template
   description: Qdrant service utilities.
   name: Qdrant Service API
+  phrasing_intents:
+  - id: root
+    intent: Get Qdrant instance information
+    question: Which version of Qdrant is my instance running?
+  - id: telemetry
+    intent: Collect telemetry data about Qdrant
+    question: Can I send telemetry data about my Qdrant instance to help improve it?
+  - id: metrics
+    intent: Collect Prometheus metrics for Qdrant
+    question: Can I scrape Prometheus metrics from Qdrant?
+  - id: healthz
+    intent: Check Qdrant is alive
+    question: Is the Qdrant server up and responding?
+  - id: livez
+    intent: Check Qdrant is live
+    question: Is Qdrant live and ready to accept requests?
+  - id: readyz
+    intent: Check Qdrant is ready
+    question: Is Qdrant ready to serve requests?
+  phrasing_ops: 6
   slug: qdrant-service-api
 - baseURL_template: '{protocol}://{hostname}:{port}'
   baseurl_source: spec_template
   description: Storage and collections snapshots.
   name: Qdrant Snapshots API
+  phrasing_intents:
+  - id: recover_from_uploaded_snapshot
+    intent: Recover a collection from an uploaded snapshot
+    question: How do I restore a Qdrant collection from a snapshot I uploaded?
+  - id: recover_from_snapshot
+    intent: Recover a collection from a snapshot at a location
+    question: Can I recover a collection from a snapshot stored at a URL?
+  - id: list_snapshots
+    intent: List snapshots of a collection
+    question: Which snapshots exist for a collection?
+  - id: create_snapshot
+    intent: Create a snapshot of a collection
+    question: How do I take a snapshot of a collection?
+  - id: delete_snapshot
+    intent: Delete a collection snapshot
+    question: Can I delete a snapshot of a collection?
+  - id: get_snapshot
+    intent: Download a collection snapshot
+    question: How do I download a snapshot of a collection?
+  - id: list_full_snapshots
+    intent: List snapshots of the whole storage
+    question: What storage-level snapshots exist?
+  - id: create_full_snapshot
+    intent: Create a snapshot of the whole storage
+    question: How do I snapshot all collections at once?
+  phrasing_ops: 17
   slug: qdrant-snapshots-api
 artifact_total: 430
 collections:
@@ -129,6 +315,11 @@ collections:
   name: Qdrant Aliases Snapshots API
   slug: open-qdrant-snapshots-api
 common:
+- group: other
+  href: https://artifacts.apis.io/qdrant/capabilities/qdrant-capability-edges.yml
+  title: Qdrant Business Capability Map
+  type: CapabilityMap
+  url: capabilities/qdrant-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/qdrant/rate-limits/qdrant-rate-limits.yml
   title: ''
@@ -191,10 +382,26 @@ common:
   title: ''
   type: Website
   url: https://qdrant.tech
+- group: build
+  title: ''
+  type: Integrations
+  url: https://qdrant.tech/partners/
 - group: agent
   title: ''
   type: LlmsText
   url: https://qdrant.tech/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/qdrant/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/qdrant/mcp-server-qdrant
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/qdrant/qdrant
 created: '2024-06-18'
 description: Qdrant is a vector similarity search engine that provides a production-ready service with a convenient API to store, search, and manage points (i.e. vectors) with an additional payload. You can think of the payloads as additional pieces of information that can help you hone in on your search and also receive useful information that you can give to your users.
 features:
@@ -1395,18 +1602,18 @@ modified: '2026-05-19'
 name: Qdrant
 nav: Providers
 network: true
-overview: 'Qdrant publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aliases API, Beta API, Collections API, and 6 more. Tagged areas include Artificial Intelligence, Vector Search, and Database.
+overview: 'Qdrant publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Aliases API, Beta API, Collections API, and 6 more. Tagged areas include Artificial Intelligence, Vector Search, and Database.
 
 
   The Qdrant catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Qdrant''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, and 10 more developer resources.'
+  Qdrant''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, and 15 more developer resources.'
 plans:
 - name: Qdrant Plans Pricing
   plan_count: 4
   slug: qdrant-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: Qdrant Rate Limits
@@ -1424,24 +1631,41 @@ rules:
     warn: 4
   slug: qdrant-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 15.1
+      score: 7.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 38.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.36
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 47.3
     catalog_earned_first_party: 12.0
     catalog_gap: 67.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 15.9
-    contract_quality: 48.7
-    developer_ergonomics: 35.7
+    contract_quality: 58.4
+    developer_ergonomics: 41.2
     discoverability: 58.3
-    operational_transparency: 10.5
-  previous_composite: 38.1
+    operational_transparency: 11.9
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     contracts:
@@ -1455,9 +1679,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

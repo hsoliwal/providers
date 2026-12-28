@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The hila REST APIs provide CRUD operations to deploy, manage, and monitor machine-learning models — drift detection, explainability, model performance, alerts, data profiling, inference tracking, pipe
@@ -136,6 +148,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/vianai-systems-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/vianai-systems/terms/vianai-systems-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vianai-systems-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vianai-systems/privacy/vianai-systems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vianai-systems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vianai-systems/eligibility/vianai-systems-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vianai-systems-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vianai-systems/ai-preferences/vianai-systems-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vianai-systems-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vianai-systems/data-license/vianai-systems-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vianai-systems-data-license.yml
 created: '2026-07-17'
 description: Vianai Systems is an enterprise AI company whose hila platform delivers GenAI-based conversational analytics ("talk to your data") alongside a machine-learning model monitoring, deployment, and observability platform. The hila REST APIs and Python client SDK (vianops-client) let teams deploy, manage, and monitor models — covering drift detection, explainability, model performance, alerts, data profiling, inference tracking, pipelines, and segments — driven from a vianctl command-line interface. hila is delivered as a customer-deployed platform (per-tenant *.vianai.site) and is available in Google Cloud Gemini Enterprise. The company is ISO 27001 and SOC 2 compliant.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/vianai-systems.png
@@ -147,13 +184,24 @@ network: true
 overview: 'Vianai Systems is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Artificial Intelligence, Machine Learning, and MLOps.
 
 
-  Vianai Systems'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, CLI, and 13 more developer resources.'
-random_paper: 5
+  Vianai Systems'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, CLI, and 18 more developer resources.'
+random_paper: 29
 score:
   band: emerging
-  composite: 23.3
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 17.9
+      score: 22.8
+      weight: 0.15
+    base: 24.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.13
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -161,13 +209,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 35.1
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 23.3
+    operational_transparency: 4.8
+  previous_composite: 25.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -177,9 +225,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -199,8 +247,10 @@ skill_count: 2
 skills:
 - name: Authenticate to hila and list projects
   slug: vianai-systems-authenticate-and-list-projects
+  url: https://artifacts.apis.io/vianai-systems/skills/vianai-systems-authenticate-and-list-projects.md
 - name: Register, deploy, and monitor a model
   slug: vianai-systems-deploy-and-monitor-model
+  url: https://artifacts.apis.io/vianai-systems/skills/vianai-systems-deploy-and-monitor-model.md
 slug: vianai-systems
 tags:
 - Company

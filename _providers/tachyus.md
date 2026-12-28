@@ -13,33 +13,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://your-organization.tachyus.com/api/v1
@@ -176,6 +188,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/tachyus/privacy/tachyus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tachyus-privacy-policy.yml
 created: '2026-07-17'
 description: Tachyus provides AI-powered operational optimization and greenhouse-gas emissions management software for the energy and industrial sectors, combining data, reservoir physics, and machine learning. Its Tachapps platform spans Strateon (production and injection allocation), Aqueon (conventional reservoir management and optimization), and Aurion (GHG emissions accounting, monitoring, forecasting, and regulatory reporting). The Tachapps REST API (v1) is organized around Projects, Wells, and Production Data, using Bearer API-token authentication with scopes, JSON over HTTPS, cursor-based pagination, and per-plan rate limits.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tachyus.png
@@ -184,14 +201,14 @@ modified: '2026-10-06'
 name: Tachyus
 nav: Providers
 network: true
-overview: 'Tachyus publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Production Data API, Projects API, and Wells API. Tagged areas include Company, Energy, Oil and Gas, Reservoir Management, and Production Optimization.
+overview: 'Tachyus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Production Data API, Projects API, and Wells API. Tagged areas include Company, Energy, Oil and Gas, Reservoir Management, and Production Optimization.
 
 
   The Tachyus catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tachyus'' developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, authentication, and 17 more developer resources.'
-random_paper: 1
+  Tachyus'' developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, authentication, and 18 more developer resources.'
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Tachyus Rate Limits
@@ -216,9 +233,26 @@ scopes:
   summary_line: 6 scopes
 score:
   band: thin
-  composite: 31.3
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.04
+      facet: regulatory
+      mean: 13.2
+      score: 20.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.33
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -226,13 +260,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 16.7
-    developer_ergonomics: 35.1
-    discoverability: 66.1
-    operational_transparency: 57.9
-  previous_composite: 31.3
+    contract_quality: 18.7
+    developer_ergonomics: 15.7
+    discoverability: 73.2
+    operational_transparency: 54.8
+  previous_composite: 27.3
   provenance:
     conformance: derived
     contracts:
@@ -247,9 +281,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 29.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -268,8 +302,10 @@ skill_count: 2
 skills:
 - name: Ingest and read well production data
   slug: tachyus-ingest-and-read-production
+  url: https://artifacts.apis.io/tachyus/skills/tachyus-ingest-and-read-production.md
 - name: Onboard a project and its wells
   slug: tachyus-onboard-project-and-wells
+  url: https://artifacts.apis.io/tachyus/skills/tachyus-onboard-project-and-wells.md
 slug: tachyus
 tags:
 - Company

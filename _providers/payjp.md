@@ -14,36 +14,49 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
-  name: Payjp Agentic Access
+  name: PAY.JP Agentic Access
   operation_count: 59
   slug: payjp-agentic-access
   summary_line: 59 operations · 30 acting
@@ -324,7 +337,7 @@ apis:
     question: Which charges were settled in a specific payout?
   phrasing_ops: 3
   slug: payjp-transfers-api
-artifact_total: 57
+artifact_total: 58
 asyncapis:
 - description: ''
   name: Payjp Webhooks
@@ -415,9 +428,49 @@ collections:
   name: PAY.JP 3D Secure Transfers API
   slug: open-payjp-transfers-api
 common:
+- group: design
+  href: https://artifacts.apis.io/payjp/rules/payjp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/payjp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/payjp/json-ld/payjp-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/payjp-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/payjp/vocabulary/payjp-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/payjp-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/payjp/security/payjp-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/payjp-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/payjp/errors/payjp-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/payjp-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/payjp/hosts/payjp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/payjp-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/payjp/integrations/payjp-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/payjp-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/payjp/vendors/payjp-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/payjp-vendors.yml
 - group: other
   href: https://artifacts.apis.io/payjp/capabilities/payjp-capability-edges.yml
-  title: ''
+  title: PAY.JP Business Capability Map
   type: CapabilityMap
   url: capabilities/payjp-capability-edges.yml
 - group: build
@@ -609,40 +662,55 @@ common:
   title: ''
   type: Blog
   url: https://pay.jp/info
+- group: other
+  href: https://artifacts.apis.io/payjp/privacy/payjp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/payjp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/payjp/compliance/payjp-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/payjp-compliance.yml
 created: '2026-07-17'
-description: PAY.JP is an online payment service operated by PAY, Inc. (PAY株式会社) in Japan. Its Stripe-style REST API lets merchants create charges, tokenize cards, manage customers, run subscriptions (定期課金), and settle transfers (入金) in Japanese yen, with a Platform API (beta) for marketplace/multi-tenant payouts.
+description: PAY.JP is an online payment service operated by PAY, Inc. (PAY株式会社) in Japan. It provides a Stripe‑style REST API that enables merchants to create charges, tokenize credit cards, manage customer data, handle subscriptions (定期課金), and settle transfers (入金) in Japanese yen. Additionally, PAY.JP offers a Platform API (beta) for marketplace and multi‑tenant payouts, comprehensive reporting, webhook notifications, and robust security features such as 3‑D Secure and PCI‑DSS compliance, making it a versatile solution for businesses operating in the Japanese market.
 finops:
 - has_sources: true
   method: derived
-  name: Payjp Finops
+  name: PAY.JP Finops
   primary_unit: カード決済手数料
   service_category: ''
   slug: payjp-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/payjp.png
+jsonld:
+- class_count: 7
+  name: Payjp Context
+  property_count: 30
+  slug: payjp-context
 layout: provider
 modified: '2026-07-18'
 name: PAY.JP
 nav: Providers
 network: true
-overview: 'PAY.JP publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3D Secure API, Account API, Balances API, and 11 more. Tagged areas include Payments, Fintech, Japan, Credit Cards, and Subscription.
+overview: 'PAY.JP publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including 3D Secure API, Account API, Balances API, and 11 more. Tagged areas include Payments, Fintech, Japan, Credit Cards, and Subscription.
 
 
-  The PAY.JP catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The PAY.JP catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  PAY.JP''s developer surface includes authentication, sandbox, changelog, documentation, getting-started guide, support, pricing, and 35 more developer resources.'
+  PAY.JP''s developer surface includes authentication, sandbox, changelog, documentation, getting-started guide, support, pricing, and 45 more developer resources.'
 plans:
-- name: Payjp Plans Pricing
+- name: PAY.JP Plans Pricing
   plan_count: 9
   slug: payjp-plans-pricing
-- name: Payjp Price Estimates
+- name: PAY.JP Price Estimates
   plan_count: 0
   slug: payjp-price-estimates
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 3
-  name: Payjp Rate Limits
+  name: PAY.JP Rate Limits
   slug: payjp-rate-limits
 rules:
 - authorship: generated
@@ -659,22 +727,39 @@ rules:
   slug: payjp-rules
 score:
   band: exemplar
-  composite: 71.8
+  composite: 72.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.62
+      facet: regulatory
+      mean: 19.5
+      score: 43.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.18
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 59.5
+    artifact_dirs: 44
+    catalog_earned: 71.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
-    contract_governance: 31.8
-    contract_quality: 55.2
-    developer_ergonomics: 74.4
+    access_clarity: 89.4
+    contract_governance: 35.6
+    contract_quality: 64.0
+    developer_ergonomics: 77.2
     discoverability: 73.2
-    operational_transparency: 68.4
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -682,7 +767,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 71.8
+  previous_composite: 72.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -692,15 +777,15 @@ score:
       marker_coverage: 0.0
       total: 14
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 44.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -708,31 +793,35 @@ score:
 screenshot: https://apis.io/screenshots/payjp/payjp-2026-08-07T191639.png
 security:
 - kind: authentication
-  name: Payjp Authentication
+  name: PAY.JP Authentication
   slug: payjp-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Payjp Domain Security
+  name: PAY.JP Domain Security
   slug: payjp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Payjp Vulnerability Disclosure
+  name: PAY.JP Vulnerability Disclosure
   slug: payjp-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Payjp Trust Center
+  name: PAY.JP Trust Center
   slug: payjp-trust-center
   summary_line: PCI DSS
 skill_count: 4
 skills:
-- name: Authorize, capture, and refund a charge
+- name: authorize-capture-and-refund-a-charge
   slug: payjp-authorize-capture-refund
-- name: Create a customer, plan, and subscription
+  url: https://artifacts.apis.io/payjp/skills/payjp-authorize-capture-refund.md
+- name: create-a-customer-plan-and-subscription
   slug: payjp-customer-subscription
-- name: Receive and verify PAY.JP webhooks
+  url: https://artifacts.apis.io/payjp/skills/payjp-customer-subscription.md
+- name: receive-and-verify-pay-jp-webhooks
   slug: payjp-handle-webhooks
-- name: Tokenize a card and create a charge
+  url: https://artifacts.apis.io/payjp/skills/payjp-handle-webhooks.md
+- name: tokenize-a-card-and-create-a-charge
   slug: payjp-tokenize-and-charge
+  url: https://artifacts.apis.io/payjp/skills/payjp-tokenize-and-charge.md
 slug: payjp
 tags:
 - Payments

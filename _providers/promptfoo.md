@@ -14,30 +14,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 5.0
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: The Promptfoo CLI is the primary entry point for running prompt and model evaluations from the command line or CI. It is installable via npm, Homebrew, pip, or npx and reads a YAML configuration to fa
@@ -162,35 +174,35 @@ common:
   type: GitHubOrganization
   url: https://github.com/promptfoo
 - group: build
-  title: ''
+  title: promptfoo (CLI + library)
   type: SourceCode
   url: https://github.com/promptfoo/promptfoo
 - group: build
-  title: ''
+  title: Python wrapper for the promptfoo CLI
   type: SDKs
   url: https://github.com/promptfoo/promptfoo-python
 - group: build
-  title: ''
+  title: Promptfoo GitHub Action
   type: Tools
   url: https://github.com/promptfoo/promptfoo-action
 - group: build
-  title: ''
+  title: example-app (industry/model/security demo app)
   type: CodeExamples
   url: https://github.com/promptfoo/example-app
 - group: build
-  title: ''
+  title: js-rouge (ROUGE summarization metric)
   type: Library
   url: https://github.com/promptfoo/js-rouge
 - group: build
-  title: ''
+  title: npm — promptfoo
   type: Package
   url: https://www.npmjs.com/package/promptfoo
 - group: other
-  title: ''
+  title: Helm chart for self-hosted Promptfoo
   type: HelmChart
   url: https://github.com/promptfoo/promptfoo/tree/main/helm/chart/promptfoo
 - group: operate
-  title: ''
+  title: Discord community
   type: Forums
   url: https://discord.gg/promptfoo
 - group: company
@@ -261,14 +273,30 @@ plans:
 - name: Promptfoo Plans Pricing
   plan_count: 1
   slug: promptfoo-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: Promptfoo Rate Limits
   slug: promptfoo-rate-limits
 score:
   band: thin
-  composite: 36.3
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: base
+      contribution: 6.96
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 30.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.93
   coverage:
     artifact_dirs: 9
     catalog_earned: 39.0
@@ -278,24 +306,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 30.3
+    access_clarity: 29.8
     contract_governance: 0.0
-    contract_quality: 6.5
-    developer_ergonomics: 52.4
-    discoverability: 62.5
-    operational_transparency: 42.1
+    contract_quality: 7.8
+    developer_ergonomics: 51.2
+    discoverability: 69.6
+    operational_transparency: 40.5
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 36.3
+  previous_composite: 36.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

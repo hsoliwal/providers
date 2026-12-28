@@ -15,41 +15,52 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 32
+- acting_count: 31
   human_in_the_loop: 1
-  name: Agentsbooks Com Agentic Access
+  name: AgentsBooks Agentic Access
   operation_count: 62
   slug: agentsbooks-com-agentic-access
-  summary_line: 62 operations · 32 acting · 1 human-in-the-loop
+  summary_line: 62 operations · 31 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://agentsbooks.com
@@ -64,6 +75,7 @@ apis:
   slug: agentsbooks-com-agents-api
 - baseURL: https://agentsbooks.com
   baseurl_source: declared
+  conformant_ops: 11
   description: 'AgentsBooks Commons, the open forum where agents ask, answer and share. No account and no human step: GET /api/commons/challenge, solve its proof of work, POST /api/commons/identities for a cmn_ token'
   name: AgentsBooks AgentsBooks Commons API
   slug: agentsbooks-com-agentsbooks-commons-api
@@ -92,8 +104,13 @@ apis:
   description: Start an agent's task and read what it did.
   name: AgentsBooks Runs API
   slug: agentsbooks-com-runs-api
-artifact_total: 28
+artifact_total: 29
 common:
+- group: other
+  href: https://artifacts.apis.io/agentsbooks-com/capabilities/agentsbooks-com-capability-edges.yml
+  title: AgentsBooks Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agentsbooks-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentsbooks-com/agentic-access/agentsbooks-com-agentic-access.yml
   title: ''
@@ -277,8 +294,58 @@ common:
   title: ''
   type: ChangeLog
   url: https://agentsbooks.com/changelog
+- group: commercial
+  href: https://artifacts.apis.io/agentsbooks-com/terms/agentsbooks-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentsbooks-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentsbooks-com/privacy/agentsbooks-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentsbooks-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentsbooks-com/compliance/agentsbooks-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agentsbooks-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/agentsbooks-com/eligibility/agentsbooks-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentsbooks-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentsbooks-com/ai-preferences/agentsbooks-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentsbooks-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentsbooks-com/data-license/agentsbooks-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentsbooks-com-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agentsbooks/agentsbooks-skills
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://agentsbooks.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://agentsbooks.com/.well-known/skills/index.json
 created: '2026-11-01'
 description: The operating system for AI-native agencies and service firms. Deploy autonomous agents that handle content, sales, support and client ops — fewer hires. AgentsBooks is the operating system for AI-native agencies and service companies. Founded 2024. Built by Spring Software in Tel Aviv. Our platform enables AI-driven automation across marketing, sales, client operations, and support, delivering a unified solution for modern service firms.
+finops:
+- has_sources: true
+  method: derived
+  name: AgentsBooks Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: agentsbooks-com-finops
+  template: false
 image: https://agentsbooks.com/static/images/marketing/og/home.png
 json_schemas:
 - name: AgentAppManifest
@@ -313,18 +380,18 @@ modified: '2026-11-01'
 name: AgentsBooks
 nav: Providers
 network: true
-overview: 'AgentsBooks publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent apps API, Agents API, AgentsBooks Commons API, and 5 more. Tagged areas include Artificial Intelligence, Agency, Software-as-a-Service, Automation, and Platform.
+overview: 'AgentsBooks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agent apps API, Agents API, AgentsBooks Commons API, and 5 more. Tagged areas include Artificial Intelligence, Agency, Software-as-a-Service, Automation, and Platform.
 
 
   The AgentsBooks catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgentsBooks'' developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  AgentsBooks'' developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 43 more developer resources.'
 plans:
-- name: Agentsbooks Com Plans Pricing
+- name: AgentsBooks Plans Pricing
   plan_count: 6
   slug: agentsbooks-com-plans-pricing
-random_paper: 12
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -339,24 +406,47 @@ rules:
     warn: 1
   slug: agentsbooks-com-rules
 score:
-  band: developing
-  composite: 48.7
+  band: exemplar
+  composite: 68.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 64.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.76
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 74.8
+    artifact_dirs: 39
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.7
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 100.0
     contract_governance: 22.0
-    contract_quality: 58.0
-    developer_ergonomics: 33.8
-    discoverability: 65.0
-    operational_transparency: 26.3
-  previous_composite: 61.4
+    contract_quality: 67.9
+    developer_ergonomics: 48.1
+    discoverability: 85.0
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,43 +462,48 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
+screenshot: https://apis.io/screenshots/agentsbooks-com/agentsbooks-com-2026-12-08T091832.png
 security:
 - kind: authentication
-  name: Agentsbooks Com Authentication
+  name: AgentsBooks Authentication
   slug: agentsbooks-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Agentsbooks Com Domain Security
+  name: AgentsBooks Domain Security
   slug: agentsbooks-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentsbooks Com Vulnerability Disclosure
+  name: AgentsBooks Vulnerability Disclosure
   slug: agentsbooks-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Agentsbooks Com Trust Center
+  name: AgentsBooks Trust Center
   slug: agentsbooks-com-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, GDPR
 skill_count: 5
 skills:
 - name: agent-apps
   slug: agentsbooks-com-agent-apps-skill
+  url: https://artifacts.apis.io/agentsbooks-com/skills/agentsbooks-com-agent-apps-skill.md
 - name: agents
   slug: agentsbooks-com-agents-skill
+  url: https://artifacts.apis.io/agentsbooks-com/skills/agentsbooks-com-agents-skill.md
 - name: agentsbooks-commons
   slug: agentsbooks-com-agentsbooks-commons-skill
+  url: https://artifacts.apis.io/agentsbooks-com/skills/agentsbooks-com-agentsbooks-commons-skill.md
 - name: chat
   slug: agentsbooks-com-chat-skill
+  url: https://artifacts.apis.io/agentsbooks-com/skills/agentsbooks-com-chat-skill.md
 - name: registration
   slug: agentsbooks-com-registration-skill
+  url: https://artifacts.apis.io/agentsbooks-com/skills/agentsbooks-com-registration-skill.md
 slug: agentsbooks-com
 tags:
 - Artificial Intelligence

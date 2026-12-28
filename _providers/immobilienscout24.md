@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: REST APIs for real-estate listing import/export, search and exposés, geo services, energy certificates and construction financing, documented on the ImmoScout24 API Developer Portal.
@@ -237,6 +249,31 @@ common:
   title: ''
   type: Imprint
   url: https://www.immobilienscout24.de/impressum.html
+- group: commercial
+  href: https://artifacts.apis.io/immobilienscout24/terms/immobilienscout24-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/immobilienscout24-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/immobilienscout24/privacy/immobilienscout24-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/immobilienscout24-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/immobilienscout24/eligibility/immobilienscout24-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/immobilienscout24-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/immobilienscout24/ai-preferences/immobilienscout24-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/immobilienscout24-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/immobilienscout24/data-license/immobilienscout24-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/immobilienscout24-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: The only machine-readable contract is a WADL with embedded XSD grammars for the Offer (import/export) API at rest.immobilienscout24.de/restapi/api/offer/v1.0/?_wadl (119 methods); no OpenAPI, AsyncAPI or GraphQL contract is published for the offer, search, geo, homeseller-lead, webhook or construction-financing APIs, which are documented only as HTML pages and Postman collections.
@@ -256,6 +293,14 @@ coverage:
   state: unreadable
 created: '2026-10-28'
 description: ImmobilienScout24 (operated by Immobilien Scout GmbH, Berlin) is a German online real-estate marketplace for property listings to buy and rent. Its ImmoScout24 API developer portal at api.immobilienscout24.de documents REST APIs under rest.immobilienscout24.de/restapi/api for importing and exporting real-estate listings (real estates, attachments, contacts, publishing, OnTop placements, projects), search and exposés, geo services, energy certificates and construction financing. Access uses OAuth 1.0a (two- and three-legged) or personal access tokens with API keys created in a business account, offers a sandbox, and production use is charged per the Terms of Use price list.
+finops:
+- has_sources: true
+  method: derived
+  name: ImmobilienScout24 Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: immobilienscout24-finops
+  template: false
 image: https://api.immobilienscout24.de/pic/logo2x.png
 json_schemas:
 - name: GetOfferV10UserUsernameContactResponse
@@ -292,15 +337,15 @@ overview: 'ImmobilienScout24 is listed with 2 APIs on the [APIs.io](https://apis
   The ImmobilienScout24 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ImmobilienScout24''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 33 more developer resources.'
+  ImmobilienScout24''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 38 more developer resources.'
 plans:
-- name: Immobilienscout24 Plans Pricing
+- name: ImmobilienScout24 Plans Pricing
   plan_count: 8
   slug: immobilienscout24-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Immobilienscout24 Rate Limits
+  name: ImmobilienScout24 Rate Limits
   slug: immobilienscout24-rate-limits
 rules:
 - authorship: generated
@@ -315,29 +360,35 @@ rules:
     info: 1
     warn: 2
   slug: immobilienscout24-rules
-scopes:
-- name: Immobilienscout24 Scopes
-  scope_count: 0
-  slug: immobilienscout24-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 56.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 53.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.1
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 82.8
+    artifact_dirs: 40
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 53.0
-    discoverability: 66.1
-    operational_transparency: 42.1
+    contract_quality: 30.1
+    developer_ergonomics: 76.2
+    discoverability: 76.8
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -352,7 +403,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.4
+  previous_composite: 56.1
   provenance:
     conformance: derived
     contracts:
@@ -367,39 +418,45 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 27.8
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/immobilienscout24/immobilienscout24-2026-11-03T133715.png
 security:
 - kind: authentication
-  name: Immobilienscout24 Authentication
+  name: ImmobilienScout24 Authentication
   slug: immobilienscout24-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Immobilienscout24 Domain Security
+  name: ImmobilienScout24 Domain Security
   slug: immobilienscout24-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Immobilienscout24 Vulnerability Disclosure
+  name: ImmobilienScout24 Vulnerability Disclosure
   slug: immobilienscout24-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5
 skills:
 - name: manage-building-projects
   slug: immobilienscout24-manage-building-projects
+  url: https://artifacts.apis.io/immobilienscout24/skills/immobilienscout24-manage-building-projects.md
 - name: manage-contacts
   slug: immobilienscout24-manage-contacts
+  url: https://artifacts.apis.io/immobilienscout24/skills/immobilienscout24-manage-contacts.md
 - name: manage-listing-attachments
   slug: immobilienscout24-manage-listing-attachments
+  url: https://artifacts.apis.io/immobilienscout24/skills/immobilienscout24-manage-listing-attachments.md
 - name: manage-real-estate-listings
   slug: immobilienscout24-manage-real-estate-listings
+  url: https://artifacts.apis.io/immobilienscout24/skills/immobilienscout24-manage-real-estate-listings.md
 - name: publish-real-estate
   slug: immobilienscout24-publish-real-estate
+  url: https://artifacts.apis.io/immobilienscout24/skills/immobilienscout24-publish-real-estate.md
 slug: immobilienscout24
 tags:
 - Company

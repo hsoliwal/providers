@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Cosign is a command-line tool for signing, verifying, and storing container images and OCI artifacts. It supports keyless signing, hardware-backed keys, KMS providers, in-toto and SLSA attestations, a
@@ -231,6 +243,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/cosign-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/cosign/terms/cosign-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cosign-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/cosign/deprecation/cosign-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/cosign-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/cosign/data-license/cosign-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cosign-data-license.yml
 created: '2026-03-26'
 description: Cosign is the command-line client of the Sigstore project for signing, verifying, and storing container images, OCI artifacts, blobs, and in-toto attestations. Cosign supports keyless signing using OpenID Connect identity providers (Google, GitHub, Microsoft) by obtaining short-lived certificates from the Fulcio certificate authority and recording signing events in the Rekor transparency log. Signatures and attestations are stored alongside the signed artifact in any OCI-compliant registry, and cosign integrates with policy controllers, KMS providers, hardware tokens, and SBOM workflows for software supply chain security.
 finops:
@@ -250,38 +277,54 @@ network: true
 overview: 'Cosign is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Sigstore Rekor API (consumed), Sigstore Fulcio API (consumed), and 1 more. Tagged areas include Apache 2.0, Attestation, CLI, Code Signing, and Containers.
 
 
-  Cosign''s developer surface includes documentation, getting-started guide, release notes, engineering blog, CLI, changelog, sandbox, and 32 more developer resources.'
+  Cosign''s developer surface includes documentation, getting-started guide, release notes, engineering blog, CLI, changelog, sandbox, and 35 more developer resources.'
 plans:
 - name: Cosign Plans Pricing
   plan_count: 0
   slug: cosign-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Cosign Rate Limits
   slug: cosign-rate-limits
 score:
   band: developing
-  composite: 41.1
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 15.1
+      score: 24.6
+      weight: 0.15
+    - against: base
+      contribution: 3.55
+      facet: open_source
+      score: 76.0
+      weight: 0.1
+    base: 40.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.52
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 78.0
+    contract_quality: 28.6
+    developer_ergonomics: 80.8
     discoverability: 69.6
-    operational_transparency: 50.0
+    operational_transparency: 52.4
   open_source:
     applies: true
-    score: 65.0
-  previous_composite: 41.1
+    score: 76.0
+  previous_composite: 45.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -291,9 +334,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -317,10 +360,13 @@ skill_count: 3
 skills:
 - name: Attest an SBOM and verify it
   slug: cosign-attest-and-verify-sbom
+  url: https://artifacts.apis.io/cosign/skills/cosign-attest-and-verify-sbom.md
 - name: Sign a container image keylessly
   slug: cosign-sign-container-image-keyless
+  url: https://artifacts.apis.io/cosign/skills/cosign-sign-container-image-keyless.md
 - name: Verify a container image signature
   slug: cosign-verify-container-image
+  url: https://artifacts.apis.io/cosign/skills/cosign-verify-container-image.md
 slug: cosign
 tags:
 - Apache 2.0

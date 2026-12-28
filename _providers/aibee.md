@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The hosted map-data surface behind Aibee's indoor map and wayfinding products. It is not documented as a public API and has no published reference or specification; it is recorded here because Aibee's
@@ -132,6 +144,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.aibee.cn/clause.html
+- group: other
+  href: https://artifacts.apis.io/aibee/privacy/aibee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aibee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aibee/eligibility/aibee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aibee-eligibility.yml
 created: '2026-09-13'
 description: 'Aibee (爱笔智能, 爱笔（北京）智能科技有限公司) is a Beijing-based artificial-intelligence company founded in November 2017 by Dr. Yuanqing Lin, the former head of Baidu Research, that digitizes and automates physical commercial space. It fuses computer vision, multi-modal sensing, indoor positioning, 3D reconstruction, speech and big-data analytics into AI Mall OS and AI Parking OS — indoor 3D "reality maps", AR wayfinding, smart parking and find-my-car, and precise footfall/customer-flow analytics — deployed across shopping malls, parking garages, office towers, bank branches, automotive 4S dealerships, chain retail stores, airports, scenic areas and high-speed-rail stations. Its public developer surface is client-side rather than a REST platform: a first-party @aibee npm scope of indoor-map, AR-navigation and React Native navigation SDKs, and a public SDK reference at map.aibee.cn. No OpenAPI, GraphQL SDL, MCP server or agent card is published.'
 image: https://www.aibee.cn/logo-blue.9fb45835.png
@@ -143,7 +165,7 @@ network: true
 overview: 'Aibee is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Computer Vision, Indoor Mapping, and Indoor Navigation.
 
 
-  Aibee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 14 more developer resources.'
+  Aibee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 16 more developer resources.'
 plans:
 - name: Aibee Plans Pricing
   plan_count: 0
@@ -155,9 +177,20 @@ rate_limits:
   slug: aibee-rate-limits
 score:
   band: emerging
-  composite: 18.8
+  composite: 18.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.39
+      facet: regulatory
+      mean: 15.1
+      score: 12.5
+      weight: 0.15
+    base: 18.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.34
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -165,10 +198,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
@@ -178,7 +211,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 18.8
+  previous_composite: 18.3
   provenance:
     conformance: first-party
   regulatory:
@@ -186,9 +219,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

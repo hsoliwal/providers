@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Developer API with broad read and write coverage across the GPX platform — investor data, fund accounting, payments, compliance, and reporting. Used to sync investor and fund data into CRMs (Salesforc
@@ -142,12 +154,39 @@ common:
   title: ''
   type: Conformance
   url: conformance/junipersquare-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/junipersquare/terms/junipersquare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/junipersquare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/junipersquare/privacy/junipersquare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/junipersquare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/junipersquare/eligibility/junipersquare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/junipersquare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/junipersquare/ai-preferences/junipersquare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/junipersquare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/junipersquare/data-license/junipersquare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/junipersquare-data-license.yml
 coverage:
-  checked: '2026-10-20'
-  detail: Juniper Square says its REST APIs and webhooks are built to OpenAPI and its Headless GPX MCP server is live, but neither a reference nor a spec is public; access comes through a 'Book an intro call' developer-led engagement and api.junipersquare.com answers 403 anonymously.
+  checked: '2026-12-02'
+  detail: Juniper Square's APIs & Integrations page says its REST APIs and webhooks are "built in alignment with OpenAPI specifications", but no API reference or spec is public; developer.junipersquare.com 302s to the marketing homepage and api.junipersquare.com answers 403 to anonymous GETs.
   evidence:
   - status: 200
     url: https://www.junipersquare.com/gpx/apis-and-integrations
+  - status: 302
+    url: https://developer.junipersquare.com/
   - status: 403
     url: https://api.junipersquare.com/openapi.json
   reason: customer-only-docs
@@ -167,27 +206,38 @@ network: true
 overview: 'Juniper Square is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Investment Management, Private Markets, Fund Administration, and Fund Accounting.
 
 
-  Juniper Square''s developer surface includes getting-started guide, engineering blog, documentation, and 19 more developer resources.'
-random_paper: 6
+  Juniper Square''s developer surface includes getting-started guide, engineering blog, documentation, and 24 more developer resources.'
+random_paper: 22
 score:
   band: thin
-  composite: 29.7
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.07
+      facet: regulatory
+      mean: 15.1
+      score: 28.9
+      weight: 0.15
+    base: 30.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.05
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 27.4
-    discoverability: 74.1
-    operational_transparency: 28.9
-  previous_composite: 30.9
+    developer_ergonomics: 32.6
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 33.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -202,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -213,11 +263,11 @@ score:
 screenshot: https://apis.io/screenshots/junipersquare/junipersquare-2026-07-25T223322.png
 security:
 - kind: domain-security
-  name: Junipersquare Domain Security
+  name: Juniper Square Domain Security
   slug: junipersquare-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Junipersquare Trust Center
+  name: Juniper Square Trust Center
   slug: junipersquare-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, GDPR
 slug: junipersquare

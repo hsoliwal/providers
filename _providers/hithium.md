@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -93,6 +105,11 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://www.hiive.com/securities/hithium-stock
+- group: other
+  href: https://artifacts.apis.io/hithium/privacy/hithium-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hithium-privacy-policy.yml
 coverage:
   detail: 'HiTHIUM sells battery cells and containerised storage systems, not software: there is no developer surface anywhere on its estate - eleven candidate API/docs subdomains of hithium.com fail to resolve, every /.well-known/* path 404s on all three live hosts, the HeroEE brand site answers 200 with the same Next.js HTML shell for /openapi.json and /llms.txt (a soft-200, not a document), there is no GitHub organisation, and the only integration documentation that exists - the Modbus/CAN datasheets and manuals - sits behind the download centre''s "Please login to download this datasheet" account gate.'
   evidence:
@@ -128,17 +145,28 @@ network: true
 overview: 'Hithium is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy Storage, Battery, Lithium Iron Phosphate, and Renewable Energy.
 
 
-  Hithium''s developer surface includes support, engineering blog, and 10 more developer resources.'
+  Hithium''s developer surface includes support, engineering blog, and 11 more developer resources.'
 plans:
 - name: Hithium Plans Pricing
   plan_count: 0
   slug: hithium-plans-pricing
-random_paper: 16
+random_paper: 0
 score:
   band: emerging
-  composite: 12.5
+  composite: 12.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 13.2
+      score: 22.2
+      weight: 0.15
+    base: 11.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.63
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -146,18 +174,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - china
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 12.5
+  previous_composite: 12.6
   provenance:
     conformance: first-party
   regulatory:
@@ -165,9 +193,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -178,7 +206,7 @@ security:
 - kind: domain-security
   name: Hithium Domain Security
   slug: hithium-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.2 · DMARC
 - kind: vulnerability-disclosure
   name: Hithium Vulnerability Disclosure
   slug: hithium-vulnerability-disclosure

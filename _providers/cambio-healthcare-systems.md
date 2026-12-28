@@ -18,30 +18,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-12-26'
 api_count: 38
 apis:
 - description: HL7 FHIR R4 (4.0.1) server exposing Cambio COSMIC clinical data through 24 FHIR resource types — Patient, Practitioner, Organization, Encounter, Condition, Observation, MedicationRequest, MedicationDi
@@ -51,29 +63,72 @@ apis:
   baseurl_source: declared
   description: The Booked Appointments API from Cambio Healthcare Systems — 1 operation(s) for booked appointments.
   name: Cambio Healthcare Systems Booked Appointments API
+  phrasing_intents:
+  - id: get-bookings
+    intent: List a patient's booked appointments
+    question: Which appointments has a patient booked with the practice?
+  - id: update-appointment
+    intent: Mark a booked appointment as arrived
+    question: How do I record that a patient has arrived for an appointment?
+  phrasing_ops: 2
   slug: cambio-healthcare-systems-booked-appointments-api
 - baseURL: https://api.openservices.cambio.se/api/open/attentionsignals
   baseurl_source: declared
   description: The * API from Cambio Healthcare Systems — 1 operation(s) for *.
   name: Cambio Healthcare Systems * API
+  phrasing_intents:
+  - id: fhir-get
+    intent: Read FHIR resources
+    question: How do I read a FHIR resource like a Questionnaire or Observation?
+  - id: fhir-post
+    intent: Create a FHIR resource
+    question: How do I create a new FHIR resource?
+  - id: fhir-put
+    intent: Update a FHIR resource
+    question: How do I update an existing FHIR resource?
+  phrasing_ops: 3
   slug: cambio-healthcare-systems-default-api
 - baseURL: https://api.openservices.cambio.se/api/open/attentionsignals
   baseurl_source: declared
   description: The Payment Notice API from Cambio Healthcare Systems — 1 operation(s) for payment notice.
   name: Cambio Healthcare Systems Payment Notice API
+  phrasing_intents:
+  - id: register-payment
+    intent: Record a payment for an appointment
+    question: How do I mark an appointment as paid for a patient?
+  phrasing_ops: 1
   slug: cambio-healthcare-systems-payment-notice-api
 - baseURL: https://api.openservices.cambio.se/api/open/attentionsignals
   baseurl_source: declared
   description: The Protocol API from Cambio Healthcare Systems — 2 operation(s) for protocol.
   name: Cambio Healthcare Systems Protocol API
+  phrasing_intents:
+  - id: get-open-id-connect
+    intent: Fetch OpenID Connect discovery
+    question: Where is the OpenID Connect discovery document for the authorizer?
+  - id: token-endpoint
+    intent: Exchange a code for an access token
+    question: How do I exchange an authorization code for an access token?
+  phrasing_ops: 2
   slug: cambio-healthcare-systems-protocol-api
 - baseURL: https://api.openservices.cambio.se/api/open/attentionsignals
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from Cambio Healthcare Systems — 1 operation(s) for .well known.
   name: Cambio Healthcare Systems .well Known API
+  phrasing_intents:
+  - id: openid-configuration
+    intent: Get the OpenID Connect configuration
+    question: Where is the OpenID Connect discovery document for my client?
+  phrasing_ops: 1
   slug: cambio-healthcare-systems-well-known-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/cambio-healthcare-systems/capabilities/cambio-healthcare-systems-capability-edges.yml
+  title: Cambio Healthcare Systems Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cambio-healthcare-systems-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -337,6 +392,16 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/CambioHealthcare/cp-nordic-hackathon-2025
+- group: other
+  href: https://artifacts.apis.io/cambio-healthcare-systems/privacy/cambio-healthcare-systems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cambio-healthcare-systems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cambio-healthcare-systems/compliance/cambio-healthcare-systems-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cambio-healthcare-systems-compliance.yml
 created: '2026-09-02'
 description: Cambio Healthcare Systems is a Swedish health-IT company founded in 1993 in Linkoping and headquartered in Stockholm, best known for Cambio COSMIC, an electronic health record and clinical decision support platform used across Swedish regions, Denmark and the United Kingdom by well over 100,000 clinical users. Cambio runs a public developer programme, Cambio Open Services (COS), which publishes 19 REST APIs and an HL7 FHIR R4 server on Azure API Management at api.openservices.cambio.se, together with a published FHIR Implementation Guide of COSMIC-specific profiles, a Keycloak OpenID Connect authorization server with SMART-on-FHIR style scopes, and a synthetic-data sandbox. COSMIC and its clinical decision support are CE-marked and MDR-certified (notified body BSI-2797), and the company holds ISO 9001, 13485, 14001, 20000 and 27001 certifications.
 finops:
@@ -353,13 +418,13 @@ modified: '2026-10-06'
 name: Cambio Healthcare Systems
 nav: Providers
 network: true
-overview: 'Cambio Healthcare Systems publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Booked Appointments API, * API, Payment Notice API, and 3 more. Tagged areas include Healthcare, Electronic Health Records, Clinical Decision Support, FHIR, and HL7.
+overview: 'Cambio Healthcare Systems publishes 38 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Booked Appointments API, * API, Payment Notice API, and 3 more. Tagged areas include Healthcare, Electronic Health Records, Clinical Decision Support, FHIR, and HL7.
 
 
   The Cambio Healthcare Systems catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cambio Healthcare Systems'' developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, signup flow, support, and 49 more developer resources.'
+  Cambio Healthcare Systems'' developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, signup flow, support, and 52 more developer resources.'
 plans:
 - name: Cambio Healthcare Systems Plans Pricing
   plan_count: 0
@@ -389,9 +454,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.6
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 12.1
+      score: 38.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.33
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -399,12 +481,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 52.8
-    developer_ergonomics: 66.1
+    contract_quality: 57.0
+    developer_ergonomics: 64.5
     discoverability: 78.6
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -413,7 +495,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 51.6
+  previous_composite: 52.3
   provenance:
     conformance: first-party
     contracts:
@@ -428,9 +510,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 42.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -449,10 +531,13 @@ skill_count: 3
 skills:
 - name: cambio-appointments-and-referrals
   slug: cambio-healthcare-systems-appointments-and-referrals
+  url: https://artifacts.apis.io/cambio-healthcare-systems/skills/cambio-healthcare-systems-appointments-and-referrals.md
 - name: cambio-fhir-r4-access
   slug: cambio-healthcare-systems-fhir-r4-access
+  url: https://artifacts.apis.io/cambio-healthcare-systems/skills/cambio-healthcare-systems-fhir-r4-access.md
 - name: cambio-patient-clinical-summary
   slug: cambio-healthcare-systems-patient-clinical-summary
+  url: https://artifacts.apis.io/cambio-healthcare-systems/skills/cambio-healthcare-systems-patient-clinical-summary.md
 slug: cambio-healthcare-systems
 tags:
 - Healthcare

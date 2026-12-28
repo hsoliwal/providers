@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -149,7 +161,7 @@ common:
   url: finops/pulse-software-finops.yml
 - group: other
   href: https://artifacts.apis.io/pulse-software/capabilities/pulse-software-capability-edges.yml
-  title: ''
+  title: Pulse Software Business Capability Map
   type: CapabilityMap
   url: capabilities/pulse-software-capability-edges.yml
 - group: company
@@ -191,7 +203,7 @@ modified: '2026-09-16'
 name: Pulse Software
 nav: Providers
 network: true
-overview: 'Pulse Software publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Corporate Planning API, Forms API, and 7 more. Tagged areas include Pulse, Automation, and Developers.
+overview: 'Pulse Software publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authentication API, Corporate Planning API, Forms API, and 7 more. Tagged areas include Pulse, Automation, and Developers.
 
 
   The Pulse Software catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -202,7 +214,7 @@ plans:
 - name: Pulse Software Plans Pricing
   plan_count: 3
   slug: pulse-software-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Pulse Software Rate Limits
@@ -221,8 +233,25 @@ rules:
     warn: 10
   slug: pulse-software-rules
 score:
-  band: thin
+  band: emerging
   composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 15.1
+      score: 6.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 24.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.23
   coverage:
     artifact_dirs: 14
     catalog_earned: 32.5
@@ -232,12 +261,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 46.4
-    developer_ergonomics: 21.4
+    contract_quality: 51.7
+    developer_ergonomics: 20.9
     discoverability: 39.3
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   previous_composite: 26.2
   provenance:
     agentic_access: derived
@@ -251,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -267,7 +296,7 @@ security:
 - kind: domain-security
   name: Pulse Software Domain Security
   slug: pulse-software-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: pulse-software
 tags:
 - Pulse

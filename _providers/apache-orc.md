@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Apache Orc Agentic Access
+  name: Apache ORC Agentic Access
   operation_count: 6
   slug: apache-orc-agentic-access
   summary_line: 6 operations · 2 acting
@@ -139,40 +151,40 @@ created: '2026-03-16'
 description: Apache ORC is a self-describing, type-aware columnar file format designed for Hadoop workloads. It provides high compression ratios and fast read performance for large-scale data processing with support for complex data types.
 examples:
 - key_count: 7
-  name: Apache Orc Column Statistics Example
+  name: Apache ORC Column Statistics Example
   slug: apache-orc-column-statistics-example
 - key_count: 2
-  name: Apache Orc Column Statistics Response Example
+  name: Apache ORC Column Statistics Response Example
   slug: apache-orc-column-statistics-response-example
 - key_count: 4
-  name: Apache Orc Column Type Example
+  name: Apache ORC Column Type Example
   slug: apache-orc-column-type-example
 - key_count: 5
-  name: Apache Orc Conversion Request Example
+  name: Apache ORC Conversion Request Example
   slug: apache-orc-conversion-request-example
 - key_count: 4
-  name: Apache Orc Conversion Result Example
+  name: Apache ORC Conversion Result Example
   slug: apache-orc-conversion-result-example
 - key_count: 4
-  name: Apache Orc File Info Example
+  name: Apache ORC File Info Example
   slug: apache-orc-file-info-example
 - key_count: 1
-  name: Apache Orc File List Example
+  name: Apache ORC File List Example
   slug: apache-orc-file-list-example
 - key_count: 9
-  name: Apache Orc File Metadata Example
+  name: Apache ORC File Metadata Example
   slug: apache-orc-file-metadata-example
 - key_count: 2
-  name: Apache Orc Merge Request Example
+  name: Apache ORC Merge Request Example
   slug: apache-orc-merge-request-example
 - key_count: 3
-  name: Apache Orc Operation Result Example
+  name: Apache ORC Operation Result Example
   slug: apache-orc-operation-result-example
 - key_count: 2
-  name: Apache Orc Orc Schema Example
+  name: Apache ORC Orc Schema Example
   slug: apache-orc-orc-schema-example
 - key_count: 4
-  name: Apache Orc Stripe Info Example
+  name: Apache ORC Stripe Info Example
   slug: apache-orc-stripe-info-example
 features:
 - description: Stores data by column for efficient compression and query performance
@@ -190,7 +202,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Orc Finops
+  name: Apache ORC Finops
   primary_unit: request
   service_category: API
   slug: apache-orc-finops
@@ -245,40 +257,40 @@ json_schemas:
   property_count: 4
   slug: apache-orc-stripe-info
 json_structures:
-- name: Apache Orc Column Statistics Response Structure
+- name: Apache ORC Column Statistics Response Structure
   property_count: 2
   slug: apache-orc-column-statistics-response-structure
-- name: Apache Orc Column Statistics Structure
+- name: Apache ORC Column Statistics Structure
   property_count: 7
   slug: apache-orc-column-statistics-structure
-- name: Apache Orc Column Type Structure
+- name: Apache ORC Column Type Structure
   property_count: 4
   slug: apache-orc-column-type-structure
-- name: Apache Orc Conversion Request Structure
+- name: Apache ORC Conversion Request Structure
   property_count: 5
   slug: apache-orc-conversion-request-structure
-- name: Apache Orc Conversion Result Structure
+- name: Apache ORC Conversion Result Structure
   property_count: 4
   slug: apache-orc-conversion-result-structure
-- name: Apache Orc File Info Structure
+- name: Apache ORC File Info Structure
   property_count: 4
   slug: apache-orc-file-info-structure
-- name: Apache Orc File List Structure
+- name: Apache ORC File List Structure
   property_count: 1
   slug: apache-orc-file-list-structure
-- name: Apache Orc File Metadata Structure
+- name: Apache ORC File Metadata Structure
   property_count: 9
   slug: apache-orc-file-metadata-structure
-- name: Apache Orc Merge Request Structure
+- name: Apache ORC Merge Request Structure
   property_count: 2
   slug: apache-orc-merge-request-structure
-- name: Apache Orc Operation Result Structure
+- name: Apache ORC Operation Result Structure
   property_count: 3
   slug: apache-orc-operation-result-structure
-- name: Apache Orc Orc Schema Structure
+- name: Apache ORC Orc Schema Structure
   property_count: 2
   slug: apache-orc-orc-schema-structure
-- name: Apache Orc Stripe Info Structure
+- name: Apache ORC Stripe Info Structure
   property_count: 4
   slug: apache-orc-stripe-info-structure
 jsonld:
@@ -299,13 +311,13 @@ overview: 'Apache ORC is listed with 3 APIs on the [APIs.io](https://apis.io/) n
 
   Apache ORC''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: Apache Orc Plans Pricing
+- name: Apache ORC Plans Pricing
   plan_count: 3
   slug: apache-orc-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Apache Orc Rate Limits
+  name: Apache ORC Rate Limits
   slug: apache-orc-rate-limits
 rules:
 - authorship: generated
@@ -333,7 +345,24 @@ rules:
   slug: apache-orc-spectral-rules
 score:
   band: emerging
-  composite: 20.6
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 15.1
+      score: 20.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.74
   coverage:
     artifact_dirs: 19
     catalog_earned: 61.0
@@ -343,13 +372,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 19.3
-    developer_ergonomics: 11.9
+    contract_quality: 23.1
+    developer_ergonomics: 11.6
     discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 20.6
+    operational_transparency: 21.4
+  previous_composite: 21.7
   provenance:
     agentic_access: derived
     contracts:
@@ -362,9 +391,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -372,11 +401,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-orc/apache-orc-2026-06-20T172130.png
 security:
 - kind: domain-security
-  name: Apache Orc Domain Security
+  name: Apache ORC Domain Security
   slug: apache-orc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Orc Vulnerability Disclosure
+  name: Apache ORC Vulnerability Disclosure
   slug: apache-orc-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-orc

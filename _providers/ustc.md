@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: USTC's institution-operated authorization server, run by the Network Information Center and the hub every other campus system authenticates against. It speaks CAS 3.0, OAuth 2.0 authorization code (re
@@ -57,6 +69,7 @@ apis:
   slug: gitlab
 - baseURL: https://id.ustc.edu.cn/cas
   baseurl_source: declared
+  conformant_ops: 1
   description: Unauthenticated liveness check.
   name: University of Science and Technology of China Health API
   slug: ustc-health-api
@@ -65,7 +78,7 @@ apis:
   description: Enrollment status lookup by person identifier.
   name: University of Science and Technology of China Status API
   slug: ustc-status-api
-artifact_total: 18
+artifact_total: 17
 common:
 - group: company
   title: ''
@@ -188,6 +201,16 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/ustc-context.jsonld
+- group: docs
+  href: https://artifacts.apis.io/ustc/ai-preferences/ustc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ustc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ustc/data-license/ustc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ustc-data-license.yml
 coverage:
   detail: 'USTC operates real, institution-owned API surfaces and documents some of them well, but an unaffiliated caller cannot consume any of them. The unified identity authorization server at id.ustc.edu.cn publishes an anonymously readable OIDC discovery document and JWKS, yet a client_id exists only after a manual registration and filing process, and USTC states explicitly that applications not deployed on campus and not on a ustc.edu.cn domain are not supported at all — the clearest such statement found in this cohort. The enrollment status API returns 200 on its public health check and 401 on every business path, and requires both an administrator-issued bearer token and a registered source IP. The course catalog''s eighteen /api/teach/ routes answer 401 and the application declares itself restricted at /api/restricted. The library OPAC returns 200 with a prose refusal naming the caller''s off-campus IP address. The one fully public machine-readable contract is the SAML 2.0 metadata
     of the Shibboleth IdP at idp.ustc.edu.cn, which is why it is the centrepiece of this profile.
@@ -245,15 +268,15 @@ description: 'The University of Science and Technology of China (USTC, 中国科
   the CAS Science Cloud AAI and eduGAIN. Beyond identity, USTC operates a course catalog with a live JSON API at catalog.ustc.edu.cn (401 to the public, and self-declaring restricted mode), the USTC Open Source Software Mirror on the university''s own APNIC allocation, a campus GitLab, a supercomputing centre, and its own DeepSeek-based AI assistant with a published user agreement. Every one of those surfaces is institution-operated; almost every one is gated to campus members, and USTC states plainly that applications outside the ustc.edu.cn domain are not supported. No vendor contract is attributed to USTC in this profile — no Figshare, Pure, Ex Libris, Dataverse or Canvas surface was found under its name.'
 examples:
 - key_count: 1
-  name: Ustc Jwks Example
+  name: University of Science and Technology of China Jwks Example
   slug: ustc-jwks-example
 - key_count: 17
-  name: Ustc Openid Configuration Example
+  name: University of Science and Technology of China Openid Configuration Example
   slug: ustc-openid-configuration-example
 finops:
 - has_sources: true
   method: generated
-  name: Ustc Finops
+  name: University of Science and Technology of China Finops
   primary_unit: ''
   service_category: Education
   slug: ustc-finops
@@ -273,21 +296,21 @@ modified: '2026-08-30'
 name: University of Science and Technology of China
 nav: Providers
 network: true
-overview: 'University of Science and Technology of China publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Status API, and 5 more. Tagged areas include University, Higher Education, Education, China, and C9 League.
+overview: 'University of Science and Technology of China publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Health API, Status API, and 5 more. Tagged areas include University, Higher Education, Education, China, and C9 League.
 
 
   The University of Science and Technology of China catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Science and Technology of China''s developer surface includes documentation, API reference, code examples, authentication, support, engineering blog, and 21 more developer resources.'
+  University of Science and Technology of China''s developer surface includes documentation, API reference, code examples, authentication, support, engineering blog, and 23 more developer resources.'
 plans:
-- name: Ustc Plans Pricing
+- name: University of Science and Technology of China Plans Pricing
   plan_count: 2
   slug: ustc-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Ustc Rate Limits
+  name: University of Science and Technology of China Rate Limits
   slug: ustc-rate-limits
 rules:
 - authorship: generated
@@ -302,16 +325,28 @@ rules:
     info: 1
     warn: 1
   slug: ustc-rules
-scopes:
-- name: Ustc Scopes
-  scope_count: 0
-  slug: ustc-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.1
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 18.4
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.76
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 56.3
     catalog_earned_first_party: 0.0
     catalog_gap: 58.8
@@ -319,12 +354,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 17.4
-    contract_quality: 27.0
-    developer_ergonomics: 45.2
+    contract_quality: 29.9
+    developer_ergonomics: 44.2
     discoverability: 66.1
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -332,7 +367,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 29.1
+  previous_composite: 29.8
   provenance:
     conformance: first-party
     contracts:
@@ -345,9 +380,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -355,11 +390,11 @@ score:
 screenshot: https://apis.io/screenshots/ustc/ustc-2026-06-20T200827.png
 security:
 - kind: authentication
-  name: Ustc Authentication
+  name: University of Science and Technology of China Authentication
   slug: ustc-authentication
   summary_line: 7 schemes
 - kind: domain-security
-  name: Ustc Domain Security
+  name: University of Science and Technology of China Domain Security
   slug: ustc-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: ustc

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 17.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://financesec.api.caleralabs.com
@@ -144,6 +156,26 @@ common:
   title: ''
   type: Support
   url: mailto:support@caleralabs.com
+- group: commercial
+  href: https://artifacts.apis.io/caleralabs-com/terms/caleralabs-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/caleralabs-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/caleralabs-com/privacy/caleralabs-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/caleralabs-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/caleralabs-com/eligibility/caleralabs-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/caleralabs-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/caleralabs-com/ai-preferences/caleralabs-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/caleralabs-com-ai-preferences.yml
 created: '2026-11-03'
 description: Calera Labs builds a sovereign AI Memory Substrate and deterministic LLM infrastructure, offering zero‑hallucination SEC financial intelligence, USPTO patent prosecution intelligence, and persistent 4D lattice memory for enterprise LLMs and autonomous AI agents via FinanceSec, PatentSec, and Infinite Context (ICX).
 image: https://caleralabs.com/assets/og/calera-labs-og.png
@@ -180,14 +212,14 @@ modified: '2026-11-03'
 name: Calera Labs
 nav: Providers
 network: true
-overview: 'Calera Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Memory, LLM, Infrastructure, and FinanceSec.
+overview: 'Calera Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Memory, LLM, Infrastructure, and Finance Sec.
 
 
   The Calera Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Calera Labs'' developer surface includes documentation, API reference, support, and 18 more developer resources.'
-random_paper: 6
+  Calera Labs'' developer surface includes documentation, API reference, support, and 22 more developer resources.'
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -202,22 +234,41 @@ rules:
     warn: 1
   slug: caleralabs-com-rules
 score:
-  band: emerging
-  composite: 23.4
+  band: thin
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.2
+      facet: regulatory
+      mean: 20.6
+      score: 12.6
+      weight: 0.15
+    base: 31.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.32
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 22.8
-    developer_ergonomics: 20.2
-    discoverability: 65.0
-    operational_transparency: 7.9
+    contract_quality: 25.4
+    developer_ergonomics: 27.9
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.3
   provenance:
     conformance: first-party
     contracts:
@@ -234,19 +285,21 @@ score:
     - jurisdiction: US
       standard: ccpa
     jurisdictions_satisfied: 2
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    matched_via: tags
+    regime: Securities & Market Data
+    regime_id: securities_market_data
+    score: 12.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/caleralabs-com/caleralabs-com-2026-12-08T195239.png
 security:
 - kind: domain-security
-  name: Caleralabs Com Domain Security
+  name: Calera Labs Domain Security
   slug: caleralabs-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: caleralabs-com
@@ -255,8 +308,8 @@ tags:
 - Memory
 - LLM
 - Infrastructure
-- FinanceSec
-- PatentSec
+- Finance Sec
+- Patent Sec
 - ICX
 - Company
 website: https://caleralabs.com/

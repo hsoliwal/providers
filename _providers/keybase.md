@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 8.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Keybase public HTTP JSON API (v1.0). Read-oriented endpoints for user lookup and discovery by social proof, PGP public-key fetch, Merkle-tree root and block retrieval for verification, and the salt/lo
@@ -50,7 +62,7 @@ common:
   type: Website
   url: https://www.keybase.io/
 - group: other
-  title: ''
+  title: Zoom
   type: ParentCompany
   url: https://apis.io/providers/zoom/
 - group: start
@@ -121,7 +133,18 @@ overview: 'Keybase is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 random_paper: 20
 score:
   band: emerging
-  composite: 22.1
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 15.1
+      score: 20.2
+      weight: 0.15
+    base: 22.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.92
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -134,10 +157,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 61.3
+    developer_ergonomics: 62.2
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 22.1
+    operational_transparency: 14.3
+  previous_composite: 22.9
   provenance:
     conformance: derived
     mcp: derived
@@ -147,9 +170,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -169,6 +192,7 @@ skill_count: 1
 skills:
 - name: Verify a Keybase identity
   slug: keybase-verify-identity
+  url: https://artifacts.apis.io/keybase/skills/keybase-verify-identity.md
 slug: keybase
 tags:
 - Company

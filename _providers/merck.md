@@ -13,30 +13,42 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.9
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +73,10 @@ common:
   title: ''
   type: Website
   url: https://www.merck.com
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/merck/ReactiveDynamics.jl
 created: '2026-03-21'
 description: At Merck, we're following the science to tackle some of the world's greatest health threats. Get a glimpse of how we work to improve lives. No public APIs or developer portal have been identified for Merck.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/merck.png
@@ -72,7 +88,7 @@ network: true
 overview: 'Merck is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 500, Healthcare, and Pharmaceuticals.
 
 
-  Merck''s developer surface includes engineering blog and 4 more developer resources.'
+  Merck''s developer surface includes engineering blog and 5 more developer resources.'
 press:
 - date: ''
   title: Merck Expands Innovative Internal Generative AI Solutions ...
@@ -89,10 +105,21 @@ press:
 - date: ''
   title: News releases
   url: https://www.merck.com/media/news/
-random_paper: 2
+random_paper: 10
 score:
   band: minimal
-  composite: 3.6
+  composite: 4.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 12.1
+      score: 2.7
+      weight: 0.15
+    base: 6.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.86
   coverage:
     artifact_dirs: 8
     catalog_earned: 22.0
@@ -105,18 +132,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 39.3
-    operational_transparency: 2.6
-  previous_composite: 3.6
+    operational_transparency: 4.8
+  previous_composite: 4.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

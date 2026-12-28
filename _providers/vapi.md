@@ -12,41 +12,53 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
+    rate_limit_signal: verified
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 63.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 48
-  human_in_the_loop: 48
+- acting_count: 46
+  human_in_the_loop: 0
   name: Vapi Agentic Access
   operation_count: 79
   slug: vapi-agentic-access
-  summary_line: 79 operations · 48 acting · 48 human-in-the-loop
-api_count: 1
+  summary_line: 79 operations · 46 acting
+api_count: 3
 apis:
 - description: Server- and client-side webhook events emitted by Vapi during voice sessions, including end-of-call reports, transcripts, function calls, status updates, and tool invocations.
   name: Vapi Webhooks API
@@ -56,16 +68,6 @@ apis:
   description: The Analytics API from Vapi — 1 operation(s) for analytics.
   name: Vapi Analytics API
   slug: vapi-analytics-api
-- baseURL: https://api.vapi.ai
-  baseurl_source: declared
-  description: The Assistants API from Vapi — 2 operation(s) for assistants.
-  name: Vapi Assistants API
-  slug: vapi-assistants-api
-- baseURL: https://api.vapi.ai
-  baseurl_source: declared
-  description: The Calls API from Vapi — 2 operation(s) for calls.
-  name: Vapi Calls API
-  slug: vapi-calls-api
 - baseURL: https://api.vapi.ai
   baseurl_source: declared
   description: The Campaigns API from Vapi — 2 operation(s) for campaigns.
@@ -126,7 +128,62 @@ apis:
   description: The Tools API from Vapi — 2 operation(s) for tools.
   name: Vapi Tools API
   slug: vapi-tools-api
-artifact_total: 921
+- baseURL: https://api.vapi.ai
+  baseurl_source: declared
+  description: The Assistants API from Vapi, for assistants.
+  name: Vapi Assistants API
+  slug: vapi-assistants-api
+- baseURL: https://api.vapi.ai
+  baseurl_source: declared
+  description: The Board API from Vapi, for board.
+  name: Vapi Board API
+  slug: vapi-board-api
+- baseURL: https://api.vapi.ai
+  baseurl_source: declared
+  description: The Calls API from Vapi, for calls.
+  name: Vapi Calls API
+  slug: vapi-calls-api
+- baseURL: https://api.vapi.ai
+  baseurl_source: declared
+  description: The Knowledge Bases V2 API from Vapi, for knowledge bases v2.
+  name: Vapi Knowledge Bases V2 API
+  slug: vapi-knowledge-bases-v2-api
+- baseURL: https://api.vapi.ai
+  baseurl_source: declared
+  description: The Simulation Personalities API from Vapi, for simulation personalities.
+  name: Vapi Simulation Personalities API
+  slug: vapi-simulation-personalities-api
+- baseURL: https://api.vapi.ai
+  baseurl_source: declared
+  description: The Simulation Run Items API from Vapi, for simulation run items.
+  name: Vapi Simulation Run Items API
+  slug: vapi-simulation-run-items-api
+- baseURL: https://api.vapi.ai
+  baseurl_source: declared
+  description: The Simulation Runs API from Vapi, for simulation runs.
+  name: Vapi Simulation Runs API
+  slug: vapi-simulation-runs-api
+- baseURL: https://api.vapi.ai
+  baseurl_source: declared
+  description: The Simulation Scenarios API from Vapi, for simulation scenarios.
+  name: Vapi Simulation Scenarios API
+  slug: vapi-simulation-scenarios-api
+- baseURL: https://api.vapi.ai
+  baseurl_source: declared
+  description: The Simulation Suites API from Vapi, for simulation suites.
+  name: Vapi Simulation Suites API
+  slug: vapi-simulation-suites-api
+- baseURL: https://api.vapi.ai
+  baseurl_source: declared
+  description: The Simulations API from Vapi, for simulations.
+  name: Vapi Simulations API
+  slug: vapi-simulations-api
+- baseURL: https://api.vapi.ai
+  baseurl_source: declared
+  description: The Traffic Allocations API from Vapi, for traffic allocations.
+  name: Vapi Traffic Allocations API
+  slug: vapi-traffic-allocations-api
+artifact_total: 985
 collections:
 - collection_type: open
   name: Vapi Analytics API
@@ -177,13 +234,135 @@ collections:
   name: Vapi API
   slug: open-vapi
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://dashboard.vapi.ai/login
+- group: design
+  href: https://artifacts.apis.io/vapi/rules/vapi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vapi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vapi/rules/vapi-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vapi-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vapi/json-ld/vapi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/vapi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/vapi/vocabulary/vapi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/vapi-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/vapi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/vapi/data-model/vapi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/vapi-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/vapi/changelog/vapi-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/vapi-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/vapi/conventions/vapi-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/vapi-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/vapi/conventions/vapi-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/vapi-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://security.vapi.ai/
+- group: design
+  href: https://artifacts.apis.io/vapi/errors/vapi-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/vapi-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/vapi/conformance/vapi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/vapi-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/vapi/llms/vapi-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/vapi-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/vapi/mcp/vapi-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/vapi-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/vapi/well-known/vapi-docs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/vapi-docs-security.txt
+- group: agent
+  href: https://artifacts.apis.io/vapi/well-known/vapi-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/vapi-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/vapi/hosts/vapi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vapi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/vapi/integrations/vapi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/vapi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/vapi/vendors/vapi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vapi-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://vapi.ai/terms-of-service
+- group: auth
+  title: ''
+  type: Security
+  url: https://vapi.ai/blog/category/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://vapi.ai/privacy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.vapi.ai/chat/quickstart
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.vapi.ai/whats-new
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.vapi.ai/api-reference/assistants/list
 - group: company
   title: ''
   type: Blog
   url: https://vapi.ai/blog
 - group: other
   href: https://artifacts.apis.io/vapi/capabilities/vapi-capability-edges.yml
-  title: ''
+  title: Vapi Business Capability Map
   type: CapabilityMap
   url: capabilities/vapi-capability-edges.yml
 - group: agent
@@ -246,6 +425,10 @@ common:
   title: ''
   type: LlmsText
   url: https://vapi.ai/llms.txt
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://vapi.ai/.well-known/agent-skills/index.json
 created: '2026-05-08'
 description: Vapi is a voice AI agents platform for building, testing, and deploying real-time voice agents across phone, web, and SIP. The Vapi REST API exposes assistants, calls, chats, campaigns, phone numbers, tools, files, squads, sessions, structured outputs, and analytics, plus server/client webhook events. A published OpenAPI spec is available at https://api.vapi.ai/api-json.
 finops:
@@ -311,6 +494,9 @@ json_schemas:
   slug: vapi-anyscalemodel
 - name: ApiRequestTool
   property_count: 19
+  slug: vapi-api-request-tool
+- name: ApiRequestTool
+  property_count: 19
   slug: vapi-apirequesttool
 - name: Artifact
   property_count: 18
@@ -324,6 +510,9 @@ json_schemas:
 - name: AssemblyAITranscriber
   property_count: 16
   slug: vapi-assemblyaitranscriber
+- name: AssistantSaveResponse
+  property_count: 38
+  slug: vapi-assistant-save-response
 - name: Assistant
   property_count: 35
   slug: vapi-assistant
@@ -366,6 +555,9 @@ json_schemas:
 - name: AssistantVersionPaginatedResponse
   property_count: 3
   slug: vapi-assistantversionpaginatedresponse
+- name: AttachKnowledgeBaseV2FileDTO
+  property_count: 1
+  slug: vapi-attach-knowledge-base-v2-file-dto
 - name: AutoReloadPlan
   property_count: 2
   slug: vapi-autoreloadplan
@@ -426,6 +618,12 @@ json_schemas:
 - name: BearerAuthenticationPlan
   property_count: 4
   slug: vapi-bearerauthenticationplan
+- name: BoardPaginatedResponse
+  property_count: 2
+  slug: vapi-board-paginated-response
+- name: Board
+  property_count: 9
+  slug: vapi-board
 - name: BothCustomEndpointingRule
   property_count: 6
   slug: vapi-bothcustomendpointingrule
@@ -690,6 +888,48 @@ json_schemas:
 - name: CostBreakdown
   property_count: 12
   slug: vapi-costbreakdown
+- name: CreateApiRequestToolDTO
+  property_count: 15
+  slug: vapi-create-api-request-tool-dto
+- name: CreateAssistantDTO
+  property_count: 31
+  slug: vapi-create-assistant-dto
+- name: CreateBoardDTO
+  property_count: 4
+  slug: vapi-create-board-dto
+- name: CreateHandoffToolDTO
+  property_count: 6
+  slug: vapi-create-handoff-tool-dto
+- name: CreateKnowledgeBaseV2DTO
+  property_count: 2
+  slug: vapi-create-knowledge-base-v2-dto
+- name: CreatePersonalityDTO
+  property_count: 3
+  slug: vapi-create-personality-dto
+- name: CreateScenarioDTO
+  property_count: 9
+  slug: vapi-create-scenario-dto
+- name: CreateSimulationDTO
+  property_count: 4
+  slug: vapi-create-simulation-dto
+- name: CreateSimulationRunDTO
+  property_count: 5
+  slug: vapi-create-simulation-run-dto
+- name: CreateSimulationRunResponse
+  property_count: 19
+  slug: vapi-create-simulation-run-response
+- name: CreateSimulationSuiteDTO
+  property_count: 5
+  slug: vapi-create-simulation-suite-dto
+- name: CreateSquadDTO
+  property_count: 3
+  slug: vapi-create-squad-dto
+- name: CreateStructuredOutputDTO
+  property_count: 9
+  slug: vapi-create-structured-output-dto
+- name: CreateTrafficAllocationDTO
+  property_count: 7
+  slug: vapi-create-traffic-allocation-dto
 - name: CreateAnthropicBedrockCredentialDTO
   property_count: 4
   slug: vapi-createanthropicbedrockcredentialdto
@@ -1521,6 +1761,9 @@ json_schemas:
 - name: GroupCondition
   property_count: 3
   slug: vapi-groupcondition
+- name: HandoffTool
+  property_count: 12
+  slug: vapi-handoff-tool
 - name: HandoffDestinationAssistant
   property_count: 8
   slug: vapi-handoffdestinationassistant
@@ -1614,6 +1857,15 @@ json_schemas:
 - name: KeypadInputPlan
   property_count: 3
   slug: vapi-keypadinputplan
+- name: KnowledgeBaseV2File
+  property_count: 9
+  slug: vapi-knowledge-base-v2-file
+- name: KnowledgeBaseV2
+  property_count: 6
+  slug: vapi-knowledge-base-v2
+- name: KnowledgeBaseV2WithFiles
+  property_count: 8
+  slug: vapi-knowledge-base-v2-with-files
 - name: KnowledgeBase
   property_count: 5
   slug: vapi-knowledgebase
@@ -2064,9 +2316,36 @@ json_schemas:
 - name: SessionPaginatedResponse
   property_count: 2
   slug: vapi-sessionpaginatedresponse
+- name: SimulationConcurrencyResponse
+  property_count: 8
+  slug: vapi-simulation-concurrency-response
+- name: SimulationOnboardingRequirementsDraftDTO
+  property_count: 5
+  slug: vapi-simulation-onboarding-requirements-draft-dto
+- name: SimulationOnboardingSuiteUpdateDTO
+  property_count: 4
+  slug: vapi-simulation-onboarding-suite-update-dto
+- name: SimulationOnboardingSuiteViewDTO
+  property_count: 9
+  slug: vapi-simulation-onboarding-suite-view-dto
+- name: SimulationRunItem
+  property_count: 23
+  slug: vapi-simulation-run-item
+- name: SimulationRunItemsPaginatedResponse
+  property_count: 2
+  slug: vapi-simulation-run-items-paginated-response
+- name: SimulationRun
+  property_count: 15
+  slug: vapi-simulation-run
+- name: SimulationRunsPaginatedResponse
+  property_count: 2
+  slug: vapi-simulation-runs-paginated-response
 - name: Simulation
   property_count: 8
   slug: vapi-simulation
+- name: SimulationSuite
+  property_count: 9
+  slug: vapi-simulation-suite
 - name: SimulationConcurrencyResponse
   property_count: 7
   slug: vapi-simulationconcurrencyresponse
@@ -2205,6 +2484,15 @@ json_schemas:
 - name: StopSpeakingPlan
   property_count: 5
   slug: vapi-stopspeakingplan
+- name: StructuredOutputPaginatedResponse
+  property_count: 2
+  slug: vapi-structured-output-paginated-response
+- name: StructuredOutputRunDTO
+  property_count: 4
+  slug: vapi-structured-output-run-dto
+- name: StructuredOutput
+  property_count: 13
+  slug: vapi-structured-output
 - name: StructuredDataMultiPlan
   property_count: 2
   slug: vapi-structureddatamultiplan
@@ -2397,6 +2685,18 @@ json_schemas:
 - name: ToolTemplateSetup
   property_count: 4
   slug: vapi-tooltemplatesetup
+- name: TrafficAllocationLatestResponseDTO
+  property_count: 1
+  slug: vapi-traffic-allocation-latest-response-dto
+- name: TrafficAllocationPaginatedResponse
+  property_count: 2
+  slug: vapi-traffic-allocation-paginated-response
+- name: TrafficAllocation
+  property_count: 12
+  slug: vapi-traffic-allocation
+- name: TrafficTabMetricsDTO
+  property_count: 4
+  slug: vapi-traffic-tab-metrics-dto
 - name: TranscriberCost
   property_count: 4
   slug: vapi-transcribercost
@@ -2466,6 +2766,39 @@ json_schemas:
 - name: TwilioVoicemailDetectionPlan
   property_count: 7
   slug: vapi-twiliovoicemaildetectionplan
+- name: UpdateApiRequestToolDTO
+  property_count: 14
+  slug: vapi-update-api-request-tool-dto
+- name: UpdateAssistantDTO
+  property_count: 31
+  slug: vapi-update-assistant-dto
+- name: UpdateBoardDTO
+  property_count: 4
+  slug: vapi-update-board-dto
+- name: UpdateHandoffToolDTO
+  property_count: 5
+  slug: vapi-update-handoff-tool-dto
+- name: UpdateKnowledgeBaseV2DTO
+  property_count: 2
+  slug: vapi-update-knowledge-base-v2-dto
+- name: UpdatePersonalityDTO
+  property_count: 3
+  slug: vapi-update-personality-dto
+- name: UpdateScenarioDTO
+  property_count: 9
+  slug: vapi-update-scenario-dto
+- name: UpdateSimulationDTO
+  property_count: 4
+  slug: vapi-update-simulation-dto
+- name: UpdateSimulationSuiteDTO
+  property_count: 5
+  slug: vapi-update-simulation-suite-dto
+- name: UpdateSquadDTO
+  property_count: 3
+  slug: vapi-update-squad-dto
+- name: UpdateStructuredOutputDTO
+  property_count: 9
+  slug: vapi-update-structured-output-dto
 - name: UpdateAnthropicBedrockCredentialDTO
   property_count: 3
   slug: vapi-updateanthropicbedrockcredentialdto
@@ -2902,23 +3235,32 @@ json_structures:
 - name: Vapi Structure
   property_count: 0
   slug: vapi-structure
+jsonld:
+- class_count: 120
+  name: Vapi Context
+  property_count: 278
+  slug: vapi-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.vapi.ai requiring OAuth.
+  name: Vapi MCP Server
+  slug: vapi-mcp-yml
 modified: '2026-10-06'
 name: Vapi
 nav: Providers
 network: true
-overview: 'Vapi publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Assistants API, Calls API, and 13 more. Tagged areas include Artificial Intelligence, Voice, Agents, Real-Time, and CPaaS.
+overview: 'Vapi publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Analytics API, Campaigns API, Chats API, and 22 more. Tagged areas include Artificial Intelligence, Voice, Agents, Real-Time, and CPaaS.
 
 
-  The Vapi catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Vapi catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Vapi''s developer surface includes engineering blog, authentication, documentation, and 12 more developer resources.'
+  Vapi''s developer surface includes changelog, getting-started guide, API reference, engineering blog, authentication, documentation, and 36 more developer resources.'
 plans:
 - name: Vapi Plans Pricing
   plan_count: 2
   slug: vapi-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 2
   name: Vapi Rate Limits
@@ -2935,44 +3277,82 @@ rules:
     info: 2
     warn: 3
   slug: vapi-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Vapi API Rules
+  rule_count: 57
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 3
+    warn: 6
+  slug: vapi-rules
 score:
-  band: thin
-  composite: 35.1
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 20.4
+      score: 26.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.83
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 46.3
+    artifact_dirs: 35
+    catalog_earned: 71.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.8
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 36.8
-    contract_governance: 15.9
-    contract_quality: 46.8
-    developer_ergonomics: 23.8
-    discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 34.4
+    access_clarity: 53.2
+    contract_governance: 41.7
+    contract_quality: 68.0
+    developer_ergonomics: 43.6
+    discoverability: 90.0
+    operational_transparency: 33.3
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 15
+      total: 24
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/vapi/vapi-2026-06-20T200920.png
 security:
 - kind: authentication
@@ -2986,7 +3366,15 @@ security:
 - kind: trust-center
   name: Vapi Trust Center
   slug: vapi-trust-center
-  summary_line: SOC 2, PCI DSS, GDPR
+  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+skill_count: 2
+skills:
+- name: vapi-create-and-download-call
+  slug: vapi-create-and-download-call
+  url: https://artifacts.apis.io/vapi/skills/vapi-create-and-download-call.md
+- name: vapi-sessions-create-and-retrieve
+  slug: vapi-sessions-create-and-retrieve
+  url: https://artifacts.apis.io/vapi/skills/vapi-sessions-create-and-retrieve.md
 slug: vapi
 tags:
 - Artificial Intelligence

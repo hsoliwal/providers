@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Afriex publishes a hosted, remote Model Context Protocol server at https://mcp.afriex.com/mcp that exposes 26 tools covering the Business API surface — customers, transactions, payment methods, instit
@@ -49,46 +61,151 @@ apis:
   baseurl_source: declared
   description: View and top up your business wallet balances.
   name: Afriex Balance API
+  phrasing_intents:
+  - id: getBalance
+    intent: Get the payout wallet balance
+    question: How much money is in my payout wallet?
+  - id: topupBalance
+    intent: Top up the sandbox wallet balance
+    question: How do I add test money to my wallet for sandbox testing?
+  phrasing_ops: 2
   slug: afriex-balance-api
 - baseURL: https://api.afriex.com
   baseurl_source: declared
   description: Create hosted checkout sessions.
   name: Afriex Checkout Sessions API
+  phrasing_intents:
+  - id: createCheckoutSession
+    intent: Create a hosted checkout session
+    question: How do I send a customer a hosted link to pay a merchant?
+  phrasing_ops: 1
   slug: afriex-checkout-sessions-api
 - baseURL: https://api.afriex.com
   baseurl_source: declared
   description: Create and manage your customers.
   name: Afriex Customers API
+  phrasing_intents:
+  - id: createCustomer
+    intent: Create a business customer
+    question: How do I add a new business customer?
+  - id: listCustomers
+    intent: List business customers
+    question: Which customers have I added to Afriex?
+  - id: getCustomer
+    intent: Get a business customer
+    question: What reference does a customer need for a payment proof?
+  - id: updateCustomer
+    intent: Update a customer's profile
+    question: How do I correct a customer's email or phone number?
+  - id: deleteCustomer
+    intent: Delete a business customer
+    question: Can I remove a customer I no longer work with?
+  - id: updateCustomerKyc
+    intent: Update a customer's KYC
+    question: How do I update the KYC information on a customer?
+  - id: verifyCustomer
+    intent: Verify a customer's identity document
+    question: How do I verify a Nigerian BVN against a customer?
+  phrasing_ops: 7
   slug: afriex-customers-api
 - baseURL: https://api.afriex.com
   baseurl_source: declared
   description: Generate presigned URLs for secure file uploads.
   name: Afriex Media API
+  phrasing_intents:
+  - id: generatePresignedURL
+    intent: Get a link to upload a file
+    question: How do I upload a KYC document for a customer?
+  phrasing_ops: 1
   slug: afriex-media-api
 - baseURL: https://api.afriex.com
   baseurl_source: declared
   description: Register and resolve customer payout and collection methods.
   name: Afriex Payment Methods API
+  phrasing_intents:
+  - id: createPaymentMethod
+    intent: Add a bank or mobile money account
+    question: How do I add a customer's bank account for payouts?
+  - id: listPaymentMethods
+    intent: List payment methods
+    question: Which bank accounts and mobile money accounts can I pay out to?
+  - id: getPaymentMethod
+    intent: Get a payment method
+    question: What are the details of one payment method?
+  - id: deletePaymentMethod
+    intent: Remove a payment method
+    question: How do I stop paying out to an account I added by mistake?
+  - id: listInstitutions
+    intent: List banks or mobile money providers
+    question: Which banks can I pay out to in a given country?
+  - id: resolveInstitutionCode
+    intent: Look up a bank by SWIFT or routing number
+    question: How do I find the bank name from a SWIFT code?
+  - id: resolveRecipient
+    intent: Look up a recipient by account number
+    question: How do I check who a bank account number belongs to before paying it?
+  - id: getCryptoWallet
+    intent: Get or create a crypto wallet
+    question: How do I get a USDT wallet address for my business?
+  phrasing_ops: 11
   slug: afriex-payment-methods-api
 - baseURL: https://api.afriex.com
   baseurl_source: declared
   description: Fetch real-time exchange rates.
   name: Afriex Rates API
+  phrasing_intents:
+  - id: getRates
+    intent: Get real-time exchange rates
+    question: What is the current exchange rate from USD to NGN?
+  phrasing_ops: 1
   slug: afriex-rates-api
 - baseURL: https://api.afriex.com
   baseurl_source: declared
   description: The SME Registration API from Afriex — 2 operation(s) for sme registration.
   name: Afriex SME Registration API
+  phrasing_intents:
+  - id: smeRegistration
+    intent: Register a business as an SME
+    question: How do I register my company as its own SME with its own virtual accounts?
+  - id: smeRegistrationStatus
+    intent: Check SME registration status
+    question: Has my SME registration been approved yet?
+  phrasing_ops: 2
   slug: afriex-sme-registration-api
 - baseURL: https://api.afriex.com
   baseurl_source: declared
   description: Create and track deposits, withdrawals, and swaps.
   name: Afriex Transactions API
+  phrasing_intents:
+  - id: createTransaction
+    intent: Process a payment for a customer
+    question: How do I pay a customer from my wallet?
+  - id: listTransactions
+    intent: List my business transactions
+    question: What transactions have been processed for my business?
+  - id: getTransaction
+    intent: Get a transaction
+    question: What is the status of a specific transaction?
+  - id: authorizeTransaction
+    intent: Authorize a pending transaction
+    question: How do I complete a transaction that needs an extra authorization step?
+  - id: getTransactionAdvice
+    intent: Download a USD withdrawal advice
+    question: Where do I get the settlement and remittance advice for a USD withdrawal?
+  - id: submitPoolAccountPaymentProof
+    intent: Submit proof of a deposit to the pool account
+    question: How do I record a deposit made to my business pool account?
+  phrasing_ops: 6
   slug: afriex-transactions-api
 - baseURL: https://api.afriex.com
   baseurl_source: declared
   description: Webhook event payloads and sandbox webhook testing.
   name: Afriex Webhooks API
+  phrasing_intents:
+  - id: triggerWebhook
+    intent: Fire a test webhook
+    question: How do I test my webhook handler without creating a real transaction?
+  phrasing_ops: 1
   slug: afriex-webhooks-api
 artifact_total: 19
 asyncapis:
@@ -98,7 +215,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/afriex/capabilities/afriex-capability-edges.yml
-  title: ''
+  title: Afriex Business Capability Map
   type: CapabilityMap
   url: capabilities/afriex-capability-edges.yml
 - group: auth
@@ -235,6 +352,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/afriex-business-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/afriex/terms/afriex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/afriex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/afriex/privacy/afriex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/afriex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/afriex/eligibility/afriex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/afriex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/afriex/ai-preferences/afriex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/afriex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/afriex/data-license/afriex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/afriex-data-license.yml
 created: '2026-09-12'
 description: 'Afriex is a cross-border payments and remittance company that moves money between Africa, North America, Europe and Asia. Its consumer app handles person-to-person remittances, while the Afriex Business API gives companies programmatic access to the same rails: customer onboarding and KYC, payment methods across bank accounts, mobile money, SWIFT, UPI, Interac and USDC/USDT crypto wallets, multi-currency wallet balances and real-time FX rates, deposits, withdrawals and in-wallet currency swaps, hosted checkout sessions, virtual and pool collection accounts, and RSA-signed webhooks for transaction lifecycle events. The API is documented with an OpenAPI 3.1 contract, a first-party TypeScript SDK, and a hosted remote MCP server that exposes the same surface to AI agents.'
 finops:
@@ -255,18 +397,18 @@ modified: '2026-09-12'
 name: Afriex
 nav: Providers
 network: true
-overview: 'Afriex publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Checkout Sessions API, Customers API, and 7 more. Tagged areas include Payments, Remittances, Cross-Border Payments, Fintech, and Financial Services.
+overview: 'Afriex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Balance API, Checkout Sessions API, Customers API, and 7 more. Tagged areas include Payments, Remittances, Cross-Border Payments, Fintech, and Financial Services.
 
 
   The Afriex catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Afriex''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, authentication, sandbox, and 23 more developer resources.'
+  Afriex''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, authentication, sandbox, and 28 more developer resources.'
 plans:
 - name: Afriex Plans Pricing
   plan_count: 0
   slug: afriex-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Afriex Rate Limits
@@ -286,9 +428,26 @@ rules:
   slug: afriex-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 19.5
+      score: 17.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.06
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -296,18 +455,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 62.6
-    developer_ergonomics: 73.8
+    contract_quality: 64.4
+    developer_ergonomics: 72.1
     discoverability: 75.0
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 50.1
+  previous_composite: 51.1
   provenance:
     conformance: derived
     contracts:
@@ -322,9 +481,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -343,6 +502,7 @@ skill_count: 1
 skills:
 - name: Afriex
   slug: afriex-business-api-skill
+  url: https://artifacts.apis.io/afriex/skills/afriex-business-api-skill.md
 slug: afriex
 tags:
 - Payments

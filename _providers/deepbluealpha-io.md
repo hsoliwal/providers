@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Real-time Ethereum whale tracking API providing wallet activity, token holdings, and market signals.
@@ -52,6 +64,11 @@ asyncapis:
   name: Deepbluealpha Io Webhooks
   slug: deepbluealpha-io-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/deepbluealpha-io/capabilities/deepbluealpha-io-capability-edges.yml
+  title: Deep Blue Alpha Business Capability Map
+  type: CapabilityMap
+  url: capabilities/deepbluealpha-io-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/deepbluealpha-io/plans/deepbluealpha-io-plans-pricing.yml
   title: ''
@@ -147,14 +164,6 @@ common:
   title: ''
   type: SignUp
   url: https://deepbluealpha.io/register
-coverage:
-  checked: '2026-11-05'
-  detail: Provider docs are behind Cloudflare JS challenge, preventing machine‑readable spec retrieval.
-  evidence:
-  - status: 403
-    url: https://deepbluealpha.io/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-11-05'
 description: Deep Blue Alpha provides real-time Ethereum whale tracking and intelligence. The platform offers live dashboards, whale flow visualizations, trend analysis, and smart‑money insights for crypto investors. Users can explore wallet activity, token holdings, and market signals across multiple plans, with API access for developers to integrate whale data into their applications.
 image: https://deepbluealpha.io/static/img/og/home.png
@@ -187,18 +196,18 @@ modified: '2026-11-05'
 name: Deep Blue Alpha
 nav: Providers
 network: true
-overview: 'Deep Blue Alpha is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ethereum, WhaleTracking, Crypto-Analytics, and Real-Time Data.
+overview: 'Deep Blue Alpha is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ethereum, Whale Tracking, Crypto-Analytics, and Real-Time Data.
 
 
   The Deep Blue Alpha catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Deep Blue Alpha''s developer surface includes API reference, documentation, pricing, signup flow, and 17 more developer resources.'
+  Deep Blue Alpha''s developer surface includes API reference, documentation, pricing, signup flow, and 18 more developer resources.'
 plans:
-- name: Deepbluealpha Io Plans Pricing
+- name: Deep Blue Alpha Plans Pricing
   plan_count: 4
   slug: deepbluealpha-io-plans-pricing
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -214,21 +223,34 @@ rules:
   slug: deepbluealpha-io-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 34.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.57
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 30.8
-    developer_ergonomics: 16.7
-    discoverability: 58.9
-    operational_transparency: 13.2
+    contract_quality: 31.2
+    developer_ergonomics: 16.3
+    discoverability: 66.1
+    operational_transparency: 11.9
+  previous_composite: 34.6
   provenance:
     conformance: derived
     contracts:
@@ -242,23 +264,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Deepbluealpha Io Domain Security
+  name: Deep Blue Alpha Domain Security
   slug: deepbluealpha-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: deepbluealpha-io
 tags:
 - Company
 - Ethereum
-- WhaleTracking
+- Whale Tracking
 - Crypto-Analytics
 - Real-Time Data
 website: https://deepbluealpha.io/

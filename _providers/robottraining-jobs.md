@@ -10,37 +10,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Robottraining Jobs Agentic Access
+  name: RobotTraining.jobs Agentic Access
   operation_count: 3
   slug: robottraining-jobs-agentic-access
   summary_line: 3 operations
@@ -53,11 +65,13 @@ apis:
   slug: robottraining-jobs-pay-csv-api
 - baseURL: https://robottraining.jobs
   baseurl_source: spec
+  conformant_ops: 1
   description: The Pay.json API from RobotTraining.jobs — 1 operation(s) for pay.json.
   name: RobotTraining.jobs Pay.json API
   slug: robottraining-jobs-pay-json-api
 - baseURL: https://robottraining.jobs
   baseurl_source: spec
+  conformant_ops: 1
   description: The Roles.json API from RobotTraining.jobs — 1 operation(s) for roles.json.
   name: RobotTraining.jobs Roles.json API
   slug: robottraining-jobs-roles-json-api
@@ -65,7 +79,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/robottraining-jobs/capabilities/robottraining-jobs-capability-edges.yml
-  title: ''
+  title: RobotTraining.jobs Business Capability Map
   type: CapabilityMap
   url: capabilities/robottraining-jobs-capability-edges.yml
 - group: agent
@@ -164,6 +178,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://robottraining.jobs/legal/terms
+- group: commercial
+  href: https://artifacts.apis.io/robottraining-jobs/terms/robottraining-jobs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/robottraining-jobs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/robottraining-jobs/privacy/robottraining-jobs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/robottraining-jobs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/robottraining-jobs/eligibility/robottraining-jobs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/robottraining-jobs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/robottraining-jobs/ai-preferences/robottraining-jobs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/robottraining-jobs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/robottraining-jobs/data-license/robottraining-jobs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/robottraining-jobs-data-license.yml
 created: '2026-10-15'
 description: RobotTraining.jobs is a job board focused on robot‑training and robot‑operator positions. It aggregates listings from robotics companies, providing details on pay, job type, and employer. Users can browse, compare, and apply to roles across various platforms, with tools to estimate earnings and match opportunities to their skills.
 image: https://robottraining.jobs/opengraph-image
@@ -188,14 +227,14 @@ modified: '2026-10-15'
 name: RobotTraining.jobs
 nav: Providers
 network: true
-overview: 'RobotTraining.jobs publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Pay.csv API, Pay.json API, and Roles.json API. Tagged areas include Company, Job Board, Robotics, Employment, and Artificial Intelligence.
+overview: 'RobotTraining.jobs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Pay.csv API, Pay.json API, and Roles.json API. Tagged areas include Company, Job Board, Robotics, Employment, and Artificial Intelligence.
 
 
   The RobotTraining.jobs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RobotTraining.jobs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 16 more developer resources.'
-random_paper: 13
+  RobotTraining.jobs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 21 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -210,24 +249,35 @@ rules:
     warn: 1
   slug: robottraining-jobs-rules
 score:
-  band: thin
-  composite: 29.6
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 18.8
+      score: 13.3
+      weight: 0.15
+    base: 40.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.59
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 54.8
+    artifact_dirs: 26
+    catalog_earned: 51.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.3
+    catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 56.3
-    developer_ergonomics: 17.9
+    contract_quality: 62.4
+    developer_ergonomics: 34.9
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 37.1
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -242,10 +292,10 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -253,9 +303,9 @@ score:
 screenshot: https://apis.io/screenshots/robottraining-jobs/robottraining-jobs-2026-11-03T142353.png
 security:
 - kind: domain-security
-  name: Robottraining Jobs Domain Security
+  name: RobotTraining.jobs Domain Security
   slug: robottraining-jobs-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: robottraining-jobs
 tags:
 - Company

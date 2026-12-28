@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -118,7 +130,7 @@ common:
   url: https://www.aquabyte.ai/articles
 - group: other
   href: https://artifacts.apis.io/aquabyte/capabilities/aquabyte-capability-edges.yml
-  title: ''
+  title: Aquabyte Business Capability Map
   type: CapabilityMap
   url: capabilities/aquabyte-capability-edges.yml
 - group: agent
@@ -187,6 +199,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aquabyte-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/aquabyte/terms/aquabyte-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aquabyte-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aquabyte/privacy/aquabyte-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aquabyte-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aquabyte/eligibility/aquabyte-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aquabyte-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aquabyte/data-license/aquabyte-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aquabyte-data-license.yml
 created: '2026-08-06'
 description: Aquabyte AS is a Norwegian-American aquaculture technology company, founded in 2017 with offices in Bergen (Laksevåg), Norway, San Francisco and Chile, that applies computer vision and machine learning to salmon and trout farming. Underwater cameras (Hydra 360, Hammerhead, Atlas) stream imagery into a cloud platform that produces biomass and weight estimation, sea-lice counting, welfare scoring, swim-speed and breathing-index behaviour metrics, environmental readings and feeding decision support, from smolt through harvest. Customers reach that data either through the Aquabyte customer portal at app.aquabyte.ai or through the Aquabyte Public API — a documented, API-key-authenticated REST service at api.aquabyte.ai/v3 whose OpenAPI 3.1 definition is served publicly at api.aquabyte.ai/openapi.json and rendered with ReDoc at /v3/docs.
 image: https://www.aquabyte.ai/en/icon-illyi6.png
@@ -195,13 +227,13 @@ modified: '2026-10-06'
 name: Aquabyte
 nav: Providers
 network: true
-overview: 'Aquabyte publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Behaviour API, Biomass API, Environmental API, and 4 more. Tagged areas include Aquaculture, Fish Farming, Computer Vision, Machine Learning, and Biomass Estimation.
+overview: 'Aquabyte publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Behaviour API, Biomass API, Environmental API, and 4 more. Tagged areas include Aquaculture, Fish Farming, Computer Vision, Machine Learning, and Biomass Estimation.
 
 
   The Aquabyte catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aquabyte''s developer surface includes engineering blog, documentation, API reference, support, authentication, and 13 more developer resources.'
+  Aquabyte''s developer surface includes engineering blog, documentation, API reference, support, authentication, and 17 more developer resources.'
 random_paper: 20
 rate_limits:
 - limit_count: 1
@@ -221,23 +253,40 @@ rules:
     warn: 5
   slug: aquabyte-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.61
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 47.9
-    developer_ergonomics: 37.5
+    contract_quality: 54.4
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -246,7 +295,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 37.1
+  previous_composite: 41.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -261,9 +310,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -282,10 +331,13 @@ skill_count: 3
 skills:
 - name: Plan a harvest from biomass growth and harvest reports
   slug: aquabyte-harvest-planning
+  url: https://artifacts.apis.io/aquabyte/skills/aquabyte-harvest-planning.md
 - name: Mirror Aquabyte pen data into your own database
   slug: aquabyte-mirror-pen-data
+  url: https://artifacts.apis.io/aquabyte/skills/aquabyte-mirror-pen-data.md
 - name: Monitor sea-lice burden across a farming licence
   slug: aquabyte-sea-lice-monitoring
+  url: https://artifacts.apis.io/aquabyte/skills/aquabyte-sea-lice-monitoring.md
 slug: aquabyte
 tags:
 - Aquaculture

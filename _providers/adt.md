@@ -18,37 +18,48 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
-    error_semantics: verified
+    dynamic_client_registration: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
-  name: Adt Agentic Access
+  name: ADT Agentic Access
   operation_count: 18
   slug: adt-agentic-access
   summary_line: 18 operations · 5 acting · 1 human-in-the-loop
@@ -59,8 +70,8 @@ apis:
   description: Manage access codes and user permissions
   name: ADT Access Codes API
   slug: adt-access-codes-api
-- baseURL: https://api.adt.com/v1
-  baseurl_source: declared
+- baseURL: https://api.adt.com/business/v1
+  baseurl_source: contract
   description: Manage access control panels, credentials, and schedules
   name: ADT Access Control API
   slug: adt-access-control-api
@@ -79,8 +90,8 @@ apis:
   description: Retrieve security events and alarm history
   name: ADT Events API
   slug: adt-events-api
-- baseURL: https://api.adt.com/v1
-  baseurl_source: declared
+- baseURL: https://api.adt.com/business/v1
+  baseurl_source: contract
   description: Generate security and compliance reports
   name: ADT Reports API
   slug: adt-reports-api
@@ -89,13 +100,13 @@ apis:
   description: Manage security systems and arming states
   name: ADT Security Systems API
   slug: adt-security-systems-api
-- baseURL: https://api.adt.com/v1
-  baseurl_source: declared
+- baseURL: https://api.adt.com/business/v1
+  baseurl_source: contract
   description: Manage business site security systems
   name: ADT Sites API
   slug: adt-sites-api
-- baseURL: https://api.adt.com/v1
-  baseurl_source: declared
+- baseURL: https://api.adt.com/business/v1
+  baseurl_source: contract
   description: Manage security system users and permissions
   name: ADT Users API
   slug: adt-users-api
@@ -104,7 +115,7 @@ apis:
   description: Manage camera recordings and live video
   name: ADT Video API
   slug: adt-video-api
-artifact_total: 119
+artifact_total: 131
 collections:
 - collection_type: open
   name: ADT Business Access Codes API
@@ -143,6 +154,65 @@ collections:
   name: ADT Business Access Codes Video API
   slug: open-adt-video-api
 common:
+- group: design
+  href: https://artifacts.apis.io/adt/rules/adt-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/adt-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/adt/rules/adt-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/adt-rules.yml
+- group: design
+  href: https://artifacts.apis.io/adt/rules/adt-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/adt-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/adt/json-ld/adt-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/adt-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/adt/vocabulary/adt-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/adt-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/adt/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/adt/data-model/adt-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/adt-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/adt/lifecycle/adt-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/adt-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/adt/errors/adt-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/adt-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/adt/hosts/adt-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/adt-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/adt/vendors/adt-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/adt-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.adt.com/article/adt-business-getting-started
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -218,6 +288,10 @@ common:
   title: ''
   type: Signup
   url: https://www.adt.com/get-a-quote
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.adt.com/apps
 - group: agent
   href: https://artifacts.apis.io/adt/well-known/adt-well-known.yml
   title: ''
@@ -238,29 +312,10 @@ common:
   title: ''
   type: Conventions
   url: conventions/adt-conventions.yml
-- group: build
-  href: https://artifacts.apis.io/adt/packages/adt-packages.yml
-  title: ''
-  type: Packages
-  url: packages/adt-packages.yml
 - group: operate
   title: ''
   type: HelpCenter
   url: https://help.adt.com/
-coverage:
-  checked: '2026-08-30'
-  detail: 'ADT runs a live, actively maintained API host — api.adt.com presents a Sectigo OV certificate whose subject is CN=api.adt.com, O=ADT LLC, reissued 2026-06-25 — but the origin completes the TLS handshake and then returns zero bytes to any anonymous HTTP request, and ADT publishes no developer reference anywhere: developer.adt.com and developers.adt.com do not resolve, while partners.adt.com does. ADT''s integration APIs (Pulse, Canopy) have only ever been offered to named integration partners, so the contract is reachable only through a partnership, never as a published document.'
-  evidence:
-  - status: 0
-    url: https://api.adt.com/
-  - status: 0
-    url: https://developer.adt.com/
-  - status: 403
-    url: https://partners.adt.com/
-  - status: 200
-    url: https://auth.adt.com/.well-known/openid-configuration
-  reason: partner-login
-  state: gated
 created: '2024-01-01'
 description: ADT is a provider of monitored security, interactive home and business automation, and related monitoring services for residential and small business customers across the United States and Canada. ADT offers smart home security systems, professional monitoring, video surveillance, access control, and automation integrations with Google Nest, Amazon Alexa, and Z-Wave smart home devices through the ADT+ platform.
 examples:
@@ -356,12 +411,27 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Adt Finops
+  name: ADT Finops
   primary_unit: ''
   service_category: Security and Monitoring
   slug: adt-finops
   template: false
 image: /assets/icons/adt.png
+integrations:
+- description: Integration with Google Nest thermostats, cameras, and smart displays through ADT+ with Google partnership.
+  name: Google Nest
+- description: Voice control of ADT security system including arm, disarm, and status queries via Amazon Alexa.
+  name: Amazon Alexa
+- description: Voice control and smart home automation via Google Assistant and Nest Hub displays.
+  name: Google Assistant
+- description: Z-Wave wireless protocol support for smart locks, lights, thermostats, and other smart home devices.
+  name: Z-Wave
+- description: HomeKit-compatible devices that integrate with ADT security ecosystem.
+  name: Apple HomeKit
+- description: Integration with Ring video doorbells and cameras as complementary security devices.
+  name: Ring
+- description: Smart lighting control integration with Lutron Caseta and RadioRA systems.
+  name: Lutron
 json_schemas:
 - name: CredentialInput
   property_count: 3
@@ -513,6 +583,10 @@ jsonld:
   name: Adt Business Api Context
   property_count: 17
   slug: adt-business-api-context
+- class_count: 25
+  name: Adt Context
+  property_count: 47
+  slug: adt-context
 - class_count: 19
   name: Adt Platform Api Context
   property_count: 31
@@ -525,12 +599,12 @@ network: true
 overview: 'ADT is listed with 10 APIs on the [APIs.io](https://apis.io/) network, including Access Codes API, Access Control API, Automation API, and 7 more. Tagged areas include Access Control, Automation, Home Security, IoT, and Monitoring.
 
 
-  The ADT catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The ADT catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  ADT''s developer surface includes authentication, developer portal, support, engineering blog, signup flow, and 18 more developer resources.'
+  ADT''s developer surface includes getting-started guide, authentication, developer portal, support, engineering blog, signup flow, and 29 more developer resources.'
 plans:
-- name: Adt Plans Pricing
+- name: ADT Plans Pricing
   plan_count: 0
   slug: adt-plans-pricing
 press:
@@ -549,10 +623,10 @@ press:
 - date: ''
   title: How ADT embraces AI to make every second count.
   url: https://sierra.ai/customers/adt
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 0
-  name: Adt Rate Limits
+  name: ADT Rate Limits
   slug: adt-rate-limits
 rules:
 - authorship: generated
@@ -567,6 +641,18 @@ rules:
     warn: 3
   slug: adt-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 117
+  extends:
+  - spectral:oas
+  name: ADT API Rules
+  rule_count: 76
+  severity_counts:
+    error: 73
+    hint: 0
+    info: 1
+    warn: 2
+  slug: adt-rules
+- authorship: generated
   effective_rule_count: 78
   extends:
   - spectral:oas
@@ -579,15 +665,32 @@ rules:
     warn: 15
   slug: adt-spectral-rules
 scopes:
-- name: Adt Scopes
+- name: ADT Scopes
   scope_count: 36
   slug: adt-scopes
   summary_line: 36 scopes · authorizationCode
 score:
   band: thin
-  composite: 34.6
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.17
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 65.4
     catalog_earned_first_party: 0.0
     catalog_gap: 49.6
@@ -595,13 +698,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 45.5
-    contract_quality: 25.7
-    developer_ergonomics: 39.3
+    contract_quality: 29.5
+    developer_ergonomics: 51.7
     discoverability: 71.4
-    operational_transparency: 0.0
-  previous_composite: 34.6
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -610,15 +719,16 @@ score:
       derived: 12
       marker_coverage: 100.0
       total: 12
-    mcp: first-party
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -626,13 +736,24 @@ score:
 screenshot: https://apis.io/screenshots/adt/adt-2026-06-20T165203.png
 security:
 - kind: authentication
-  name: Adt Authentication
+  name: ADT Authentication
   slug: adt-authentication
   summary_line: oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Adt Domain Security
+  name: ADT Domain Security
   slug: adt-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
+skill_count: 3
+skills:
+- name: adt-access-control-manage-credentials
+  slug: adt-access-control-manage-credentials
+  url: https://artifacts.apis.io/adt/skills/adt-access-control-manage-credentials.md
+- name: adt-arm-security-system
+  slug: adt-arm-security-system
+  url: https://artifacts.apis.io/adt/skills/adt-arm-security-system.md
+- name: adt-manage-access-codes
+  slug: adt-manage-access-codes
+  url: https://artifacts.apis.io/adt/skills/adt-manage-access-codes.md
 slug: adt
 tags:
 - Access Control

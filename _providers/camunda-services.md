@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-26'
 api_count: 19
 apis:
 - description: API for communicating with a Camunda 8 cluster.
@@ -51,91 +63,193 @@ apis:
   baseurl_source: declared
   description: The Actuator API from Camunda Services — 1 operation(s) for actuator.
   name: Camunda Services Actuator API
+  phrasing_intents:
+  - id: post_actuator_loggers_com_azure
+    intent: Set the log level for com.azure
+    question: How do I turn up logging for the com.azure package?
+  phrasing_ops: 1
   slug: camunda-services-actuator-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Auth API from Camunda Services — 1 operation(s) for auth.
   name: Camunda Services Auth API
+  phrasing_intents:
+  - id: post_auth_realms_camunda_platform_protocol_openid_connect_token
+    intent: Get an access token for the camunda-platform realm
+    question: How do I get an access token for the camunda-platform realm?
+  phrasing_ops: 1
   slug: camunda-services-auth-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Camunda Services API API from Camunda Services — 1 operation(s) for camunda services api.
   name: Camunda Services Camunda Services API
+  phrasing_intents:
+  - id: get
+    intent: Get the Camunda Services root
+    question: What does the Camunda Services root endpoint return?
+  phrasing_ops: 1
   slug: camunda-services-camunda-services-api-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Cluster API from Camunda Services — 1 operation(s) for cluster.
   name: Camunda Services Cluster API
+  phrasing_intents:
+  - id: get_cluster_v2_status
+    intent: Check the cluster status
+    question: Is the cluster up and responding?
+  phrasing_ops: 1
   slug: camunda-services-cluster-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Cluster Id API from Camunda Services — 1 operation(s) for cluster id.
   name: Camunda Services Cluster Id API
+  phrasing_intents:
+  - id: get_CLUSTER_ID_v2
+    intent: Get a cluster's v2 endpoint
+    question: What does the v2 endpoint of my cluster return?
+  phrasing_ops: 1
   slug: camunda-services-cluster-id-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Deployments API from Camunda Services — 2 operation(s) for deployments.
   name: Camunda Services Deployments API
+  phrasing_intents:
+  - id: post_deployments
+    intent: Deploy a BPMN file (legacy endpoint)
+    question: How do I deploy a BPMN file with the older /deployments endpoint?
+  - id: post_v2_deployments
+    intent: Deploy a BPMN file (v2 endpoint)
+    question: What is the v2 endpoint for deploying a BPMN file?
+  phrasing_ops: 2
   slug: camunda-services-deployments-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Info API from Camunda Services — 1 operation(s) for info.
   name: Camunda Services Info API
+  phrasing_intents:
+  - id: get_api_v1_info
+    intent: Get the API version and authentication info
+    question: Which version of the Camunda Services API am I connected to?
+  phrasing_ops: 1
   slug: camunda-services-info-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Ingestion API from Camunda Services — 1 operation(s) for ingestion.
   name: Camunda Services Ingestion API
+  phrasing_intents:
+  - id: post_api_ingestion_variable
+    intent: Ingest a variable into a process instance
+    question: How do I send a process variable from outside Camunda?
+  phrasing_ops: 1
   slug: camunda-services-ingestion-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Members API from Camunda Services — 1 operation(s) for members.
   name: Camunda Services Members API
+  phrasing_intents:
+  - id: get_members
+    intent: List members of the services organization
+    question: Who are the members of the Camunda Services organization?
+  phrasing_ops: 1
   slug: camunda-services-members-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Process Definitions API from Camunda Services — 1 operation(s) for process definitions.
   name: Camunda Services Process Definitions API
+  phrasing_intents:
+  - id: post_v1_process_definitions_search
+    intent: Search process definitions
+    question: How do I find process definitions by name or key?
+  phrasing_ops: 1
   slug: camunda-services-process-definitions-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Process Instances API from Camunda Services — 1 operation(s) for process instances.
   name: Camunda Services Process Instances API
+  phrasing_intents:
+  - id: post_process_instances
+    intent: Start a process instance
+    question: How do I kick off a new process instance?
+  phrasing_ops: 1
   slug: camunda-services-process-instances-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Public API from Camunda Services — 3 operation(s) for public.
   name: Camunda Services Public API
+  phrasing_intents:
+  - id: post_api_public_import
+    intent: Import process entities
+    question: How do I import process definitions into a collection?
+  - id: post_api_public_variables_labels
+    intent: Label process variables
+    question: How do I label variables in a process definition?
+  - id: get_api_public_publicid
+    intent: Get dashboard IDs for a collection
+    question: Which dashboard IDs belong to a collection?
+  phrasing_ops: 3
   slug: camunda-services-public-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Readyz API from Camunda Services — 1 operation(s) for readyz.
   name: Camunda Services Readyz API
+  phrasing_intents:
+  - id: get_api_readyz
+    intent: Check Optimize readiness
+    question: Is Optimize ready to accept requests?
+  phrasing_ops: 1
   slug: camunda-services-readyz-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Resources API from Camunda Services — 1 operation(s) for resources.
   name: Camunda Services Resources API
+  phrasing_intents:
+  - id: post_resources_resourcekey_deletion
+    intent: Delete a process resource
+    question: How do I delete a process resource by its key?
+  phrasing_ops: 1
   slug: camunda-services-resources-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Setup API from Camunda Services — 1 operation(s) for setup.
   name: Camunda Services Setup API
+  phrasing_intents:
+  - id: post_v2_setup_user
+    intent: Create the initial admin user
+    question: How do I create the first admin user for a new Camunda cluster?
+  phrasing_ops: 1
   slug: camunda-services-setup-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Topology API from Camunda Services — 1 operation(s) for topology.
   name: Camunda Services Topology API
+  phrasing_intents:
+  - id: get_v2_topology
+    intent: Get the Camunda Services topology
+    question: Which services and their topology does Camunda Services expose?
+  phrasing_ops: 1
   slug: camunda-services-topology-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The User Tasks API from Camunda Services — 2 operation(s) for user tasks.
   name: Camunda Services User Tasks API
+  phrasing_intents:
+  - id: post_user_tasks_usertaskkey_id
+    intent: Assign a user task to a user
+    question: How do I assign a user task to a specific user?
+  - id: post_v2_user_tasks_search
+    intent: Search and filter user tasks
+    question: Can I find user tasks matching a process instance or a candidate user?
+  phrasing_ops: 2
   slug: camunda-services-user-tasks-api
 - baseURL: https://api.cloud.camunda.io
   baseurl_source: declared
   description: The Chat Completions API from Camunda Services — 1 operation(s) for chat completions.
   name: Camunda Services Chat Completions API
+  phrasing_intents:
+  - id: post_v1_chat_completions
+    intent: Chat with a language model
+    question: How do I send a chat message to a language model?
+  phrasing_ops: 1
   slug: camunda-services-chat-completions-api
 artifact_total: 36
 common:
@@ -288,6 +402,31 @@ common:
   title: ''
   type: Support
   url: https://camunda.com/services/support/
+- group: commercial
+  href: https://artifacts.apis.io/camunda-services/terms/camunda-services-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/camunda-services-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/camunda-services/privacy/camunda-services-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/camunda-services-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/camunda-services/compliance/camunda-services-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/camunda-services-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/camunda-services/eligibility/camunda-services-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/camunda-services-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/camunda-services/data-license/camunda-services-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/camunda-services-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -353,12 +492,12 @@ overview: 'Camunda Services is listed with 19 APIs on the [APIs.io](https://apis
   The Camunda Services catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Camunda Services'' developer surface includes API reference, changelog, authentication, documentation, getting-started guide, engineering blog, pricing, and 26 more developer resources.'
+  Camunda Services'' developer surface includes API reference, changelog, authentication, documentation, getting-started guide, engineering blog, pricing, and 31 more developer resources.'
 plans:
 - name: Camunda Services Plans Pricing
   plan_count: 3
   slug: camunda-services-plans-pricing
-random_paper: 10
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -374,23 +513,40 @@ rules:
   slug: camunda-services-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.9
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 91.5
     contract_governance: 22.0
-    contract_quality: 25.7
-    developer_ergonomics: 47.6
-    discoverability: 67.9
-    operational_transparency: 23.7
-  previous_composite: 53.7
+    contract_quality: 29.4
+    developer_ergonomics: 62.8
+    discoverability: 69.6
+    operational_transparency: 28.6
+  previous_composite: 53.9
   provenance:
     conformance: derived
     contracts:
@@ -404,10 +560,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

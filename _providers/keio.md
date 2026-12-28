@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Keio Agentic Access
+  name: Keio University Agentic Access
   operation_count: 0
   slug: keio-agentic-access
   summary_line: 0 operations
@@ -82,7 +94,7 @@ apis:
   description: OAI-PMH 2.0 verbs for discovering and harvesting KOARA's scholarly metadata.
   name: Keio University Metadata Harvesting API
   slug: keio-metadata-harvesting-api
-artifact_total: 23
+artifact_total: 22
 common:
 - group: company
   title: ''
@@ -228,23 +240,28 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/keiouniversity
+- group: other
+  href: https://artifacts.apis.io/keio/privacy/keio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/keio-privacy-policy.yml
 created: '2026-06-03'
 description: 'Keio University (慶應義塾大学) is a private research university in Tokyo, Japan, founded by Fukuzawa Yukichi in 1858 and the oldest institution of modern higher education in the country. Its programmable footprint is small, entirely non-commercial, and — unusually for this cohort — genuinely its own rather than a vendor''s running under its name. Two surfaces are operated by Keio on Keio''s hosts and are anonymously consumable today: KOARA, the institutional repository, which serves a live OAI-PMH 2.0 harvesting interface advertising Dublin Core and the NII junii2 schema across 100 faculty and research-centre sets; and the Media Center''s Digital Collections, which serve IIIF Presentation 2.1 manifests and IIIF Image 2.0 Level 1 tiles for the university''s digitised rare books, including all 656 folios of its Gutenberg 42-line Bible. Keio also operates its own Shibboleth/SAML identity provider, registered in the GakuNin federation since 2014 and republished into eduGAIN — the strongest
   institution-owned machine-readable artifact it has. Beyond those, the estate is a set of tenancies and registry memberships rather than engineering: K-RIS runs on Elsevier Pure, campus sign-on runs through an Okta tenant and an Extic-hosted SSO service, research data DOIs are minted through a Figshare consortium seat at DataCite, and two Keio units hold Crossref memberships in their own right. There is no developer portal, no API key, no changelog and no published OpenAPI anywhere in the estate; every contract in this repository was written by API Evangelist from live probes and is marked as such.'
 examples:
 - key_count: 8
-  name: Keio Iiif Image Info
+  name: Keio University Iiif Image Info
   slug: keio-iiif-image-info
 - key_count: 10
-  name: Keio Iiif Manifest Excerpt
+  name: Keio University Iiif Manifest Excerpt
   slug: keio-iiif-manifest-excerpt
 - key_count: 29
-  name: Keio Okta Openid Configuration
+  name: Keio University Okta Openid Configuration
   slug: keio-okta-openid-configuration
 finops:
 - has_sources: true
   method: generated
-  name: Keio Finops
+  name: Keio University Finops
   primary_unit: ''
   service_category: Education
   slug: keio-finops
@@ -267,21 +284,21 @@ modified: '2026-09-16'
 name: Keio University
 nav: Providers
 network: true
-overview: 'Keio University publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including IIIF API, Metadata Harvesting API, and 7 more. Tagged areas include Education, Higher Education, University, Japan, and Research.
+overview: 'Keio University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including IIIF API, Metadata Harvesting API, and 7 more. Tagged areas include Education, Higher Education, University, Japan, and Research.
 
 
   The Keio University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Keio University''s developer surface includes engineering blog, code examples, authentication, YouTube channel, and 27 more developer resources.'
+  Keio University''s developer surface includes engineering blog, code examples, authentication, YouTube channel, and 28 more developer resources.'
 plans:
-- name: Keio Plans Pricing
+- name: Keio University Plans Pricing
   plan_count: 2
   slug: keio-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Keio Rate Limits
+  name: Keio University Rate Limits
   slug: keio-rate-limits
 rules:
 - authorship: derived
@@ -296,16 +313,22 @@ rules:
     info: 0
     warn: 6
   slug: keio-rules
-scopes:
-- name: Keio Scopes
-  scope_count: 0
-  slug: keio-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 24.9
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 18.4
+      score: 15.0
+      weight: 0.15
+    base: 23.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.36
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 56.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -313,12 +336,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 15.2
-    contract_quality: 24.3
-    developer_ergonomics: 23.8
+    contract_quality: 27.0
+    developer_ergonomics: 23.3
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -326,7 +349,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 24.9
+  previous_composite: 23.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,9 +363,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -351,11 +374,11 @@ score:
 screenshot: https://apis.io/screenshots/keio/keio-2026-06-20T183942.png
 security:
 - kind: authentication
-  name: Keio Authentication
+  name: Keio University Authentication
   slug: keio-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Keio Domain Security
+  name: Keio University Domain Security
   slug: keio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: keio

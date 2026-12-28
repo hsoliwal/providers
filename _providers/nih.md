@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Self-serve signup
-  onboarding: self-serve
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Nih Agentic Access
+  name: National Institutes of Health (NIH) Agentic Access
   operation_count: 115
   slug: nih-agentic-access
   summary_line: 115 operations · 5 acting
@@ -93,11 +105,13 @@ apis:
   slug: nih-prokaryote-api
 - baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
   baseurl_source: declared
+  conformant_ops: 3
   description: Data statistics
   name: National Institutes of Health (NIH) Stats API
   slug: nih-stats-api
 - baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
   baseurl_source: declared
+  conformant_ops: 5
   description: Related to clinical trial studies
   name: National Institutes of Health (NIH) Studies API
   slug: nih-studies-api
@@ -108,6 +122,7 @@ apis:
   slug: nih-taxonomy-api
 - baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
   baseurl_source: declared
+  conformant_ops: 1
   description: Version info
   name: National Institutes of Health (NIH) Version API
   slug: nih-version-api
@@ -151,7 +166,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/nih/capabilities/nih-capability-edges.yml
-  title: ''
+  title: National Institutes of Health (NIH) Business Capability Map
   type: CapabilityMap
   url: capabilities/nih-capability-edges.yml
 - group: agent
@@ -232,7 +247,7 @@ examples:
   name: Ncbi Datasets Gene Search Request
   slug: ncbi-datasets-gene-search-request
 - key_count: 5
-  name: Nih Reporter Project Search Request
+  name: National Institutes of Health (NIH) Reporter Project Search Request
   slug: nih-reporter-project-search-request
 - key_count: 5
   name: Pubchem Compound Request
@@ -240,7 +255,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Nih Finops
+  name: National Institutes of Health (NIH) Finops
   primary_unit: ''
   service_category: ''
   slug: nih-finops
@@ -303,7 +318,7 @@ modified: '2026-06-13'
 name: National Institutes of Health (NIH)
 nav: Providers
 network: true
-overview: 'National Institutes of Health (NIH) publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including BioSample API, Gene API, Genome API, and 12 more. Tagged areas include Biomedical, Research, PubMed, Clinical Trials, and PubChem.
+overview: 'National Institutes of Health (NIH) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including BioSample API, Gene API, Genome API, and 12 more. Tagged areas include Biomedical, Research, PubMed, Clinical Trials, and PubChem.
 
 
   The National Institutes of Health (NIH) catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -311,13 +326,13 @@ overview: 'National Institutes of Health (NIH) publishes 15 API contracts indexe
 
   National Institutes of Health (NIH)''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
-- name: Nih Plans Pricing
+- name: National Institutes of Health (NIH) Plans Pricing
   plan_count: 5
   slug: nih-plans-pricing
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 0
-  name: Nih Rate Limits
+  name: National Institutes of Health (NIH) Rate Limits
   slug: nih-rate-limits
 rules:
 - authorship: generated
@@ -333,7 +348,24 @@ rules:
   slug: nih-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 12.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.16
   coverage:
     artifact_dirs: 20
     catalog_earned: 54.3
@@ -343,13 +375,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 54.6
-    developer_ergonomics: 23.8
+    contract_quality: 59.5
+    developer_ergonomics: 23.3
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 32.1
+    operational_transparency: 19.0
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
     contracts:
@@ -362,9 +394,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -372,11 +404,11 @@ score:
 screenshot: https://apis.io/screenshots/nih/nih-2026-06-20T190323.png
 security:
 - kind: authentication
-  name: Nih Authentication
+  name: National Institutes of Health (NIH) Authentication
   slug: nih-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Nih Domain Security
+  name: National Institutes of Health (NIH) Domain Security
   slug: nih-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: nih

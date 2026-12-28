@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: API reference for Dripost social media scheduler
@@ -46,7 +58,7 @@ apis:
 - description: 'Dripost API as documented publicly: 23 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
   name: Dripost API
   slug: dripost-com-api
-artifact_total: 7
+artifact_total: 8
 common:
 - group: commercial
   href: https://artifacts.apis.io/dripost-com/plans/dripost-com-plans-pricing.yml
@@ -170,6 +182,14 @@ coverage:
   state: unreadable
 created: '2026-11-05'
 description: Dripost is a social media scheduler that lets users post content across YouTube, Instagram, Facebook, and Threads from a single platform. Users can upload a post once, receive individual links for each network, and if any post fails, see detailed error information and retry with a single tap. The service aims to simplify multi‑platform publishing and provide clear diagnostics for failed posts.
+finops:
+- has_sources: true
+  method: derived
+  name: Dripost Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: dripost-com-finops
+  template: false
 image: https://dripost.com/og/home.png
 layout: provider
 modified: '2026-11-05'
@@ -184,10 +204,10 @@ overview: 'Dripost is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
   Dripost''s developer surface includes support, changelog, API reference, pricing, documentation, and 20 more developer resources.'
 plans:
-- name: Dripost Com Plans Pricing
+- name: Dripost Plans Pricing
   plan_count: 10
   slug: dripost-com-plans-pricing
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -203,21 +223,34 @@ rules:
   slug: dripost-com-rules
 score:
   band: developing
-  composite: 42.9
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    base: 38.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.12
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 49.8
+    artifact_dirs: 18
+    catalog_earned: 52.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 65.3
+    catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 10.7
-    developer_ergonomics: 21.4
-    discoverability: 57.1
-    operational_transparency: 47.4
+    contract_quality: 11.2
+    developer_ergonomics: 20.9
+    discoverability: 75.0
+    operational_transparency: 42.9
+  previous_composite: 42.1
   provenance:
     conformance: derived
     contracts:
@@ -231,24 +264,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Dripost Com Domain Security
+  name: Dripost Domain Security
   slug: dripost-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dripost Com Vulnerability Disclosure
+  name: Dripost Vulnerability Disclosure
   slug: dripost-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Dripost Com Trust Center
+  name: Dripost Trust Center
   slug: dripost-com-trust-center
   summary_line: SOC 2, ISO 27001
 slug: dripost-com

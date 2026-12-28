@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Artera's outbound SMS API, marketed to health systems and Artera Marketplace vendors as the SendMessage API. It sends real-time text messages to patients from the health system's trusted Artera number
@@ -54,6 +66,34 @@ asyncapis:
   name: Artera Webhooks
   slug: artera-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/artera/finops/artera-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/artera-finops.yml
+- group: auth
+  href: https://artifacts.apis.io/artera/security/artera-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/artera-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/artera/hosts/artera-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/artera-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/artera/vendors/artera-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/artera-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://artera.io/newsroom/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://artera.io/leadership/zach-wood/
 - group: company
   title: ''
   type: Website
@@ -62,6 +102,10 @@ common:
   title: ''
   type: Blog
   url: https://artera.io/blog/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://artera.io/integrations/
 - group: operate
   title: ''
   type: Support
@@ -179,11 +223,6 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/artera-rate-limits.yml
-- group: build
-  href: https://artifacts.apis.io/artera/packages/artera-packages.yml
-  title: ''
-  type: Packages
-  url: packages/artera-packages.yml
 - group: agent
   href: https://artifacts.apis.io/artera/llms/artera-llms.txt
   title: ''
@@ -201,8 +240,28 @@ common:
   title: ''
   type: TechnicalSpecifications
   url: https://knowledge.artera.io/en_US/technical-specifications/1239793-technical-specifications
+- group: commercial
+  href: https://artifacts.apis.io/artera/terms/artera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artera/privacy/artera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artera/compliance/artera-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/artera-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/artera/eligibility/artera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/artera-eligibility.yml
 coverage:
-  checked: '2026-08-15'
+  checked: '2026-12-12'
   detail: Artera runs a real API program — a Messaging API (MAPI) and an Extended Data API, both named in its public knowledge base and monitored as "SendMessage API" on its status page — but every specification sits behind account registration at apidocs.artera.io, whose own TLS certificate expired 2026-01-27, so the documented portal link fails certificate validation and only resolves over plain http to an SPA that returns the same HTML shell for /openapi.json as for every other path.
   evidence:
   - status: 0
@@ -239,21 +298,32 @@ overview: 'Artera is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Artera catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Artera''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, changelog, release notes, and 26 more developer resources.'
+  Artera''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, changelog, release notes, and 36 more developer resources.'
 plans:
 - name: Artera Plans Pricing
   plan_count: 0
   slug: artera-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Artera Rate Limits
   slug: artera-rate-limits
 score:
   band: developing
-  composite: 50.4
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.55
+      facet: regulatory
+      mean: 12.1
+      score: 29.1
+      weight: 0.15
+    base: 46.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.34
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 34
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -261,13 +331,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 56.0
-    discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 50.4
+    developer_ergonomics: 46.5
+    discoverability: 76.8
+    operational_transparency: 52.4
+  previous_composite: 49.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -284,9 +354,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -305,7 +375,7 @@ security:
 - kind: vulnerability-disclosure
   name: Artera Vulnerability Disclosure
   slug: artera-vulnerability-disclosure
-  summary_line: contact published
+  summary_line: no policy recorded
 - kind: trust-center
   name: Artera Trust Center
   slug: artera-trust-center

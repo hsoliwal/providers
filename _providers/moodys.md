@@ -19,34 +19,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
-    event_surface_described: unknown
+    error_semantics: derived
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
-  name: Moodys Agentic Access
+  name: Moody's Agentic Access
   operation_count: 94
   slug: moodys-agentic-access
   summary_line: 94 operations · 46 acting
@@ -56,6 +68,20 @@ apis:
   baseurl_source: declared
   description: Moody's Analytics Data Buffet application program interface enables you to retrieve economic, demographic and financial time series directly from the Data Buffet repository, including international an
   name: Moody's Data Buffet API
+  phrasing_intents:
+  - id: getAccessToken
+    intent: Get an access token for the Data Buffet API
+    question: How do I get a bearer token to call the Data Buffet API?
+  - id: listFrequencies
+    intent: List data frequencies for frequency conversion
+    question: Which frequencies can I convert my series to, like annual or monthly?
+  - id: listVintages
+    intent: List data vintages for a series
+    question: How do I see the historical revisions of a series as it was originally published?
+  - id: listFileTypes
+    intent: List supported output file types
+    question: Which file formats can I download Data Buffet data in?
+  phrasing_ops: 4
   slug: data-buffet-api
 - description: Retrieves expected consumer credit loss forecasts under baseline and stress scenarios. The ECCL API combines customer data, economic data from Moody's Analytics, and consumer credit data for credit ri
   name: Moody's Consumer Credit Loss Forecasts API
@@ -91,78 +117,341 @@ apis:
   baseurl_source: declared
   description: The Audit API from Moody's — 2 operation(s) for audit.
   name: Moody's Audit API
+  phrasing_intents:
+  - id: Audit_AuditProjectAsync
+    intent: List audit records for a project
+    question: What changes were made to a Scenario Studio project?
+  - id: Audit_AuditSizeAsync
+    intent: Count audit records for a project
+    question: How many audit records exist for a project?
+  phrasing_ops: 2
   slug: moodys-audit-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The DataSeries API from Moody's — 3 operation(s) for dataseries.
   name: Moody's Data Series API
+  phrasing_intents:
+  - id: DataSeries_GetBulkSeriesDataAsync
+    intent: Get many series or expressions at once
+    question: How do I pull several series and expressions from Scenario Studio in one call?
+  - id: DataSeries_GetBulkSeriesDataPostAsync
+    intent: Get data for several series or expressions
+    question: How do I get the values of several Scenario Studio series for a date range?
+  - id: DataSeries_SaveLocalSeriesDataAsync
+    intent: Save local series data for a scenario
+    question: How do I save my own data for a variable in a scenario?
+  - id: DataSeries_ClearLocalAddFactorsAsync
+    intent: Clear add factors on claimed series
+    question: How do I clear the add factors on series I claimed in a scenario?
+  phrasing_ops: 4
   slug: moodys-dataseries-api
-- baseURL: https://api.economy.com
-  baseurl_source: declared
-  description: The Forecast API from Moody's — 2 operation(s) for forecast.
-  name: Moody's Forecast API
-  slug: moodys-forecast-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Interpolation API from Moody's — 1 operation(s) for interpolation.
   name: Moody's Interpolation API
+  phrasing_intents:
+  - id: Interpolation_GetInterpolationAsync
+    intent: Interpolate annual data to quarterly
+    question: How do I turn my annual data series into quarterly values?
+  phrasing_ops: 1
   slug: moodys-interpolation-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Order API from Moody's — 2 operation(s) for order.
   name: Moody's Order API
+  phrasing_intents:
+  - id: Order_GetOrderAsync
+    intent: Get an order in a Scenario Studio project
+    question: What is the status of an order in my Scenario Studio project?
+  - id: Order_GetProjectBuildOrderAsync
+    intent: Check a Scenario Studio project build
+    question: Has my Scenario Studio project finished building?
+  phrasing_ops: 2
   slug: moodys-order-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Project API from Moody's — 17 operation(s) for project.
   name: Moody's Project API
+  phrasing_intents:
+  - id: Project_GetListAsync
+    intent: List my Scenario Studio projects
+    question: Which Scenario Studio projects do I have access to?
+  - id: Project_GetProjectAsync
+    intent: Get a Scenario Studio project
+    question: What are the details of one Scenario Studio project?
+  - id: Project_DeleteAsync
+    intent: Delete a Scenario Studio project
+    question: How do I delete a Scenario Studio project?
+  - id: Project_BuildAsync
+    intent: Build a Scenario Studio project
+    question: How do I kick off a build of a Scenario Studio project?
+  - id: Project_GetCheckpointsAsync
+    intent: List checkpoints for a scenario
+    question: What checkpoints exist for a scenario in my project?
+  - id: Project_UpsertContributorsAsync
+    intent: Add contributors to a project
+    question: How do I add an admin or editor to a Scenario Studio project?
+  - id: Project_GeoListAsync
+    intent: List geographies in a project
+    question: Which geographies are in my Scenario Studio project?
+  - id: Project_GetScenariosAsync
+    intent: List scenarios in a project
+    question: What scenarios are in my Scenario Studio project?
+  phrasing_ops: 18
   slug: moodys-project-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Scenario API from Moody's — 7 operation(s) for scenario.
   name: Moody's Scenario API
+  phrasing_intents:
+  - id: Scenario_GetAsync
+    intent: Get a scenario's details
+    question: What are the settings of a particular scenario in Scenario Studio?
+  - id: Scenario_EditOptionsAsync
+    intent: Update a scenario's options
+    question: How do I change the forecast or history dates on a scenario?
+  - id: Series_CreateCheckpointAsync
+    intent: Create a checkpoint on a scenario
+    question: How do I save a point-in-time copy of a scenario's series?
+  - id: Scenario_RestoreCheckpoint
+    intent: Restore a scenario from a checkpoint
+    question: How do I roll a scenario back to an earlier checkpoint?
+  - id: Scenario_SolveCentralAsync
+    intent: Run a central solve on a scenario
+    question: How do I solve a scenario on the central server?
+  - id: Scenario_SolveLocalAsync
+    intent: Run a local solve on a scenario
+    question: How do I solve a scenario on my own computer?
+  - id: Scenario_CreateTransferOrderAsync
+    intent: Import series from another scenario
+    question: How do I bring data from one scenario into another?
+  - id: Scenario_ReendogenizeAsync
+    intent: Re-endogenize a project
+    question: How do I re-endogenize all scenarios in a project?
+  phrasing_ops: 8
   slug: moodys-scenario-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The SeriesSearch API from Moody's — 2 operation(s) for seriessearch.
   name: Moody's Series Search API
+  phrasing_intents:
+  - id: SeriesSearch_GetCountAsync
+    intent: Count series matching a search
+    question: How many series match a search in Scenario Studio?
+  - id: SeriesSearch_GetResultsAsync
+    intent: List series matching a search
+    question: Which series match a search in Scenario Studio?
+  phrasing_ops: 2
   slug: moodys-seriessearch-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Universe API from Moody's — 8 operation(s) for universe.
   name: Moody's Universe API
+  phrasing_intents:
+  - id: Universe_ScenariosListAsync
+    intent: List base Moody's scenarios
+    question: What base scenarios does Moody's offer?
+  - id: Universe_GetScenarioAsync
+    intent: Get a base scenario by ID
+    question: Can I fetch one base scenario by its ID?
+  - id: Universe_ScenarioDetailsAsync
+    intent: Get full details of a base scenario
+    question: Can I see the full details of a base scenario?
+  - id: Universe_SearchBaseScenariosListAsync
+    intent: Search base scenarios
+    question: How do I search base scenarios by vintage?
+  - id: Universe_SearchBaseScenariosListCountAsync
+    intent: Count base scenarios matching a search
+    question: How many base scenarios match my search terms?
+  - id: Universe_ClientsListAsync
+    intent: List permissionable clients
+    question: Which clients can I permission in Scenario Studio?
+  - id: Universe_SearchProjectScenariosListAsync
+    intent: Search a client's scenarios
+    question: Can I search a client's scenarios by vintage?
+  - id: Universe_SearchProjectScenariosListCountAsync
+    intent: Count a client's scenarios matching a search
+    question: How many of a client's scenarios match my search?
+  phrasing_ops: 8
   slug: moodys-universe-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Vin API from Moody's — 1 operation(s) for vin.
   name: Moody's Vin API
+  phrasing_intents:
+  - id: Vin_VinLookup
+    intent: Look up a vehicle's VIN
+    question: Can I get a vehicle's VIN from its make, model and year?
+  phrasing_ops: 1
   slug: moodys-vin-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Frequency API from Moody's — 1 operation(s) for frequency.
   name: Moody's Frequency API
+  phrasing_intents:
+  - id: Frequency_Index
+    intent: List data frequencies
+    question: What frequencies are available for economic time series?
+  phrasing_ops: 1
   slug: moodys-frequency-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The MultiSeries API from Moody's — 1 operation(s) for multiseries.
   name: Moody's Multi Series API
+  phrasing_intents:
+  - id: MultiSeries_Get
+    intent: Get multi-series data
+    question: Can I pull several series' data in one request?
+  phrasing_ops: 1
   slug: moodys-multiseries-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Vintage API from Moody's — 1 operation(s) for vintage.
   name: Moody's Vintage API
+  phrasing_intents:
+  - id: Vintage_Get
+    intent: List vintages available for a series
+    question: Which vintages exist for a given series code?
+  phrasing_ops: 1
   slug: moodys-vintage-api
-- baseURL: https://api.economy.com
+- baseURL: https://api.economy.com/data/v1
   baseurl_source: declared
-  description: The File Types API from Moody's — 1 operation(s) for file types.
+  description: Operations for creating and managing collections of series requests
+  name: Moody's Baskets API
+  phrasing_intents:
+  - id: Baskets_Get
+    intent: List my saved data baskets
+    question: Which saved baskets of series requests do I have?
+  - id: Baskets_Create
+    intent: Create a new data basket
+    question: How do I save a collection of series requests as a basket?
+  - id: Baskets_Delete
+    intent: Delete several baskets at once
+    question: Can I delete multiple baskets in one request?
+  - id: getBasketsById
+    intent: Get a basket by its ID
+    question: Can I fetch a single basket using its ID?
+  - id: Baskets_Edit
+    intent: Update a basket's settings and series
+    question: Can I edit an existing basket's settings and series in one call?
+  - id: Baskets_GetContents
+    intent: List the series in a basket
+    question: Which series requests are in a basket?
+  - id: Baskets_Download
+    intent: Download a basket's output file
+    question: How do I download the file generated from a basket?
+  - id: Baskets_AddSeries
+    intent: Add series to an existing basket
+    question: Can I add more series to a basket I already have?
+  phrasing_ops: 11
+  slug: moodys-baskets-api
+- baseURL: https://api.economy.com/data/v1
+  baseurl_source: declared
+  description: The File Types API from Moody's, for file types.
   name: Moody's File Types API
+  phrasing_intents:
+  - id: FileTypes_Get
+    intent: List file types for an object type
+    question: Which file types can I download for a given object type?
+  phrasing_ops: 1
   slug: moodys-file-types-api
-- baseURL: https://api.economy.com
+- baseURL: https://api.economy.com/autocycle/v1
   baseurl_source: declared
-  description: The Health Check API from Moody's — 1 operation(s) for health check.
+  description: The Forecast API from Moody's, for forecast.
+  name: Moody's Forecast API
+  phrasing_intents:
+  - id: Forecast_ForecastBatch
+    intent: Run a batch of loss forecasts
+    question: How do I forecast loss rates for many assets at once?
+  - id: Forecast_LookUpForecast
+    intent: Look up a loss forecast for a scenario
+    question: What loss forecast does a scenario return?
+  phrasing_ops: 2
+  slug: moodys-forecast-api
+- baseURL: https://api.economy.com/data/v1
+  baseurl_source: declared
+  description: Service health monitoring
+  name: Moody's Health API
+  phrasing_intents:
+  - id: checkHealth
+    intent: Check the service health of Data Buffet
+    question: Is the Data Buffet service up right now?
+  phrasing_ops: 1
+  slug: moodys-health-api
+- baseURL: https://api.economy.com/autocycle/v1
+  baseurl_source: declared
+  description: The Health Check API from Moody's, for health check.
   name: Moody's Health Check API
+  phrasing_intents:
+  - id: HealthCheck_HealthCheck
+    intent: Check the service health
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: moodys-health-check-api
-artifact_total: 116
+- baseURL: https://api.economy.com/data/v1
+  baseurl_source: declared
+  description: Operations for managing data generation orders from baskets
+  name: Moody's Orders API
+  phrasing_intents:
+  - id: Orders_OrderQueue
+    intent: List my data generation orders
+    question: Which data generation orders have I placed?
+  - id: Orders_Execute
+    intent: Create a data generation order from a basket
+    question: How do I generate a file from a basket I already built?
+  - id: Orders_Status
+    intent: Check the status of an order
+    question: Has my order finished processing yet?
+  - id: Orders_DeleteOrder
+    intent: Delete an order still in the queue
+    question: Can I cancel an order before it starts processing?
+  - id: downloadOrder
+    intent: Download an order's output file
+    question: How do I download the file produced by a completed order?
+  phrasing_ops: 5
+  slug: moodys-orders-api
+- baseURL: https://api.economy.com/data/v1
+  baseurl_source: declared
+  description: Operations for searching available datasets and series
+  name: Moody's Search API
+  phrasing_intents:
+  - id: Search_Get
+    intent: Search available data series
+    question: Which economic series are available in Data Buffet for a given keyword?
+  phrasing_ops: 1
+  slug: moodys-search-api
+- baseURL: https://api.economy.com/data/v1
+  baseurl_source: declared
+  description: Operations for retrieving individual and multi-series time series data
+  name: Moody's Series API
+  phrasing_intents:
+  - id: Series_Get
+    intent: Get one economic time series by mnemonic
+    question: How do I pull a single economic or financial series by its mnemonic?
+  - id: getMultiSeries
+    intent: Get up to 25 time series at once
+    question: Can I fetch several related economic indicators in one request?
+  - id: Series_GetSeriesAsync
+    intent: Get a series in a Scenario Studio scenario
+    question: How do I read the definition of one series inside a Scenario Studio scenario?
+  - id: Series_EditEquation
+    intent: Edit a series' equation in a scenario
+    question: How do I change the formula behind a series in a Scenario Studio scenario?
+  - id: Series_ChangeLastHistorical
+    intent: Change a series' last historical end point
+    question: How do I extend a series' historical data end point?
+  - id: Series_GetSharedownInfoAsync
+    intent: Get sharedown info for a series
+    question: Who is currently editing a series in a Scenario Studio scenario?
+  - id: Series_CheckoutSharedownAsync
+    intent: Check out a series for editing
+    question: How do I claim a series so I can edit it in a Scenario Studio scenario?
+  - id: Series_CheckIn
+    intent: Release a series back to the scenario
+    question: How do I release a series I was editing back to the scenario?
+  phrasing_ops: 19
+  slug: moodys-series-api
+artifact_total: 141
 collections:
 - collection_type: postman
   name: Moody's Data Buffet Baskets API
@@ -213,10 +502,49 @@ collections:
   name: Moody's Data Buffet Baskets Series API
   slug: open-moodys-series-api
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://www.moodys.com
+- group: design
+  href: https://artifacts.apis.io/moodys/rules/moodys-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/moodys-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/moodys/rules/moodys-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/moodys-rules.yml
+- group: design
+  href: https://artifacts.apis.io/moodys/rules/moodys-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/moodys-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/moodys/json-ld/moodys-data-buffet-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/moodys-data-buffet-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/moodys/vocabulary/moodys-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/moodys-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/moodys/hosts/moodys-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/moodys-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/moodys/vendors/moodys-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/moodys-vendors.yml
 - group: other
   href: https://artifacts.apis.io/moodys/capabilities/moodys-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Moody's Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/moodys-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/moodys/plans/moodys-plans-pricing.yml
@@ -252,11 +580,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/moodys-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/moodys/scopes/moodys-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/moodys-scopes.yml
 - group: build
   href: https://artifacts.apis.io/moodys/packages/moodys-packages.yml
   title: ''
@@ -282,11 +605,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/moodys-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/moodys/llms/moodys-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/moodys-llms.txt
 - group: design
   href: https://artifacts.apis.io/moodys/conformance/moodys-conformance.yml
   title: ''
@@ -364,8 +682,16 @@ common:
   url: https://www.kompany.com/kycapi/docs/guides/guides/get-started/sandbox-overview
 - group: other
   title: ''
+  type: UseCases
+  url: https://www.kompany.com/kycapi/docs/guides/guides/use-cases
+- group: other
+  title: ''
   type: Resources
   url: https://www.kompany.com/kycapi/docs/resources
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.kompany.com/kycapi/connections
 - group: operate
   title: ''
   type: StatusPage
@@ -402,59 +728,84 @@ common:
   title: ''
   type: Resources
   url: https://www.rms.com/developer-resources
+- group: commercial
+  href: https://artifacts.apis.io/moodys/terms/moodys-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moodys-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moodys/privacy/moodys-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moodys-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moodys/eligibility/moodys-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moodys-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moodys/ai-preferences/moodys-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moodys-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moodys/data-license/moodys-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moodys-data-license.yml
 created: '2024-09-25T00:00:00.000Z'
 description: Moody's provides a comprehensive suite of APIs spanning KYC compliance, economic data and forecasting, credit risk analytics, insurance and catastrophe modeling, climate risk, commercial real estate, and news aggregation. With evolving regulatory pressures and increasingly complex risk landscapes, Moody's technology, data, and analytical capabilities power industry-leading solutions across financial services, insurance, and risk management.
 examples:
 - key_count: 3
-  name: Moodys Data Buffet Access Token Example
+  name: Moody's Data Buffet Access Token Example
   slug: moodys-data-buffet-access-token-example
 - key_count: 3
-  name: Moodys Data Buffet Basket Create Example
+  name: Moody's Data Buffet Basket Create Example
   slug: moodys-data-buffet-basket-create-example
 - key_count: 6
-  name: Moodys Data Buffet Basket Example
+  name: Moody's Data Buffet Basket Example
   slug: moodys-data-buffet-basket-example
 - key_count: 3
-  name: Moodys Data Buffet Error Example
+  name: Moody's Data Buffet Error Example
   slug: moodys-data-buffet-error-example
 - key_count: 4
-  name: Moodys Data Buffet File Type Example
+  name: Moody's Data Buffet File Type Example
   slug: moodys-data-buffet-file-type-example
 - key_count: 3
-  name: Moodys Data Buffet Frequency Info Example
+  name: Moody's Data Buffet Frequency Info Example
   slug: moodys-data-buffet-frequency-info-example
 - key_count: 3
-  name: Moodys Data Buffet Health Status Example
+  name: Moody's Data Buffet Health Status Example
   slug: moodys-data-buffet-health-status-example
 - key_count: 1
-  name: Moodys Data Buffet Multi Series Request Example
+  name: Moody's Data Buffet Multi Series Request Example
   slug: moodys-data-buffet-multi-series-request-example
 - key_count: 1
-  name: Moodys Data Buffet Multi Series Response Example
+  name: Moody's Data Buffet Multi Series Response Example
   slug: moodys-data-buffet-multi-series-response-example
 - key_count: 3
-  name: Moodys Data Buffet Observation Example
+  name: Moody's Data Buffet Observation Example
   slug: moodys-data-buffet-observation-example
 - key_count: 2
-  name: Moodys Data Buffet Order Create Example
+  name: Moody's Data Buffet Order Create Example
   slug: moodys-data-buffet-order-create-example
 - key_count: 8
-  name: Moodys Data Buffet Order Example
+  name: Moody's Data Buffet Order Example
   slug: moodys-data-buffet-order-example
 - key_count: 4
-  name: Moodys Data Buffet Search Results Example
+  name: Moody's Data Buffet Search Results Example
   slug: moodys-data-buffet-search-results-example
 - key_count: 6
-  name: Moodys Data Buffet Series Request Example
+  name: Moody's Data Buffet Series Request Example
   slug: moodys-data-buffet-series-request-example
 - key_count: 13
-  name: Moodys Data Buffet Series Response Example
+  name: Moody's Data Buffet Series Response Example
   slug: moodys-data-buffet-series-response-example
 - key_count: 9
-  name: Moodys Data Buffet Series Summary Example
+  name: Moody's Data Buffet Series Summary Example
   slug: moodys-data-buffet-series-summary-example
 - key_count: 2
-  name: Moodys Data Buffet Vintage Example
+  name: Moody's Data Buffet Vintage Example
   slug: moodys-data-buffet-vintage-example
 features:
 - 'Moody''s: API access via partner / B2B contracts only'
@@ -463,13 +814,32 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Moodys Finops
+  name: Moody's Finops
   primary_unit: user
   service_category: ''
   slug: moodys-finops
   template: false
 image: /assets/icons/moodys.png
+integrations:
+- description: Integration with the Orbis database covering 400 million companies for credit risk analysis.
+  name: Orbis Database
+- description: Platform integration for catastrophe modeling, underwriting, and reinsurance workflows.
+  name: Intelligent Risk Platform
+- description: Integration with 24,000+ news sources for real-time media monitoring and sentiment analysis.
+  name: News Sources
 json_schemas:
+- name: AliasedScenario
+  property_count: 29
+  slug: moodys-aliased-scenario
+- name: ApiResponse_IEnumerable_Series
+  property_count: 2
+  slug: moodys-api-response-ienumerable-series
+- name: CheckpointPayload
+  property_count: 1
+  slug: moodys-checkpoint-payload
+- name: Contributor
+  property_count: 11
+  slug: moodys-contributor
 - name: AccessToken
   property_count: 3
   slug: moodys-data-buffet-access-token
@@ -521,59 +891,95 @@ json_schemas:
 - name: Vintage
   property_count: 2
   slug: moodys-data-buffet-vintage
+- name: FileType
+  property_count: 3
+  slug: moodys-file-type
+- name: FrequencyInfo
+  property_count: 2
+  slug: moodys-frequency-info
+- name: InterpolationPayload
+  property_count: 6
+  slug: moodys-interpolation-payload
+- name: MuniInfo
+  property_count: 12
+  slug: moodys-muni-info
+- name: ProjectInfo
+  property_count: 20
+  slug: moodys-project-info
+- name: ScenarioInfo
+  property_count: 26
+  slug: moodys-scenario-info
+- name: ScenarioSearchOptions
+  property_count: 4
+  slug: moodys-scenario-search-options
+- name: ScenarioTransferOptions
+  property_count: 2
+  slug: moodys-scenario-transfer-options
+- name: SeriesSave
+  property_count: 11
+  slug: moodys-series-save
+- name: SeriesSearchOptions
+  property_count: 14
+  slug: moodys-series-search-options
+- name: SeriesVintage
+  property_count: 5
+  slug: moodys-series-vintage
+- name: SolvePayload
+  property_count: 1
+  slug: moodys-solve-payload
 - name: Moody's Analytics Time Series
   property_count: 17
   slug: moodys-time-series
 json_structures:
-- name: Moodys Data Buffet Access Token Structure
+- name: Moody's Data Buffet Access Token Structure
   property_count: 3
   slug: moodys-data-buffet-access-token-structure
-- name: Moodys Data Buffet Basket Create Structure
+- name: Moody's Data Buffet Basket Create Structure
   property_count: 3
   slug: moodys-data-buffet-basket-create-structure
-- name: Moodys Data Buffet Basket Structure
+- name: Moody's Data Buffet Basket Structure
   property_count: 6
   slug: moodys-data-buffet-basket-structure
-- name: Moodys Data Buffet Error Structure
+- name: Moody's Data Buffet Error Structure
   property_count: 3
   slug: moodys-data-buffet-error-structure
-- name: Moodys Data Buffet File Type Structure
+- name: Moody's Data Buffet File Type Structure
   property_count: 4
   slug: moodys-data-buffet-file-type-structure
-- name: Moodys Data Buffet Frequency Info Structure
+- name: Moody's Data Buffet Frequency Info Structure
   property_count: 3
   slug: moodys-data-buffet-frequency-info-structure
-- name: Moodys Data Buffet Health Status Structure
+- name: Moody's Data Buffet Health Status Structure
   property_count: 3
   slug: moodys-data-buffet-health-status-structure
-- name: Moodys Data Buffet Multi Series Request Structure
+- name: Moody's Data Buffet Multi Series Request Structure
   property_count: 1
   slug: moodys-data-buffet-multi-series-request-structure
-- name: Moodys Data Buffet Multi Series Response Structure
+- name: Moody's Data Buffet Multi Series Response Structure
   property_count: 1
   slug: moodys-data-buffet-multi-series-response-structure
-- name: Moodys Data Buffet Observation Structure
+- name: Moody's Data Buffet Observation Structure
   property_count: 3
   slug: moodys-data-buffet-observation-structure
-- name: Moodys Data Buffet Order Create Structure
+- name: Moody's Data Buffet Order Create Structure
   property_count: 2
   slug: moodys-data-buffet-order-create-structure
-- name: Moodys Data Buffet Order Structure
+- name: Moody's Data Buffet Order Structure
   property_count: 8
   slug: moodys-data-buffet-order-structure
-- name: Moodys Data Buffet Search Results Structure
+- name: Moody's Data Buffet Search Results Structure
   property_count: 4
   slug: moodys-data-buffet-search-results-structure
-- name: Moodys Data Buffet Series Request Structure
+- name: Moody's Data Buffet Series Request Structure
   property_count: 6
   slug: moodys-data-buffet-series-request-structure
-- name: Moodys Data Buffet Series Response Structure
+- name: Moody's Data Buffet Series Response Structure
   property_count: 13
   slug: moodys-data-buffet-series-response-structure
-- name: Moodys Data Buffet Series Summary Structure
+- name: Moody's Data Buffet Series Summary Structure
   property_count: 9
   slug: moodys-data-buffet-series-summary-structure
-- name: Moodys Data Buffet Vintage Structure
+- name: Moody's Data Buffet Vintage Structure
   property_count: 2
   slug: moodys-data-buffet-vintage-structure
 jsonld:
@@ -590,18 +996,18 @@ modified: '2026-07-25'
 name: Moody's
 nav: Providers
 network: true
-overview: 'Moody''s publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Buffet API, Audit API, Data Series API, and 23 more. Tagged areas include Climate Risk, Compliance, Credit Risk, Economic Data, and Entity Verification.
+overview: 'Moody''s publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Data Buffet API, Audit API, Data Series API, and 28 more. Tagged areas include Climate Risk, Compliance, Credit Risk, Economic Data, and Entity Verification.
 
 
-  The Moody''s catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Moody''s catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Moody''s'' developer surface includes authentication, CLI, sandbox, developer portal, getting-started guide, developer console, engineering blog, and 35 more developer resources.'
+  Moody''s'' developer surface includes authentication, CLI, sandbox, developer portal, getting-started guide, developer console, engineering blog, and 48 more developer resources.'
 plans:
-- name: Moodys Plans Pricing
+- name: Moody's Plans Pricing
   plan_count: 5
   slug: moodys-plans-pricing
-- name: Moodys Price Estimates
+- name: Moody's Price Estimates
   plan_count: 0
   slug: moodys-price-estimates
 press:
@@ -620,10 +1026,10 @@ press:
 - date: ''
   title: Moody's Advances Decision-Grade Credit Intelligence ...
   url: https://www.businesswire.com/news/home/20260421137955/en/Moodys-Advances-Decision-Grade-Credit-Intelligence-Across-Enterprise-AI-Workflows-Powered-by-Microsoft-365-Copilot
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 1
-  name: Moodys Rate Limits
+  name: Moody's Rate Limits
   slug: moodys-rate-limits
 rules:
 - authorship: generated
@@ -638,6 +1044,18 @@ rules:
     warn: 3
   slug: moodys-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Moody's API Rules
+  rule_count: 61
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 1
+    warn: 9
+  slug: moodys-rules
+- authorship: generated
   effective_rule_count: 58
   extends:
   - spectral:oas
@@ -650,29 +1068,46 @@ rules:
     warn: 8
   slug: moodys-spectral-rules
 scopes:
-- name: Moodys Scopes
+- name: Moody's Scopes
   scope_count: 0
   slug: moodys-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.3
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 16.6
+      score: 27.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.47
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 71.9
+    artifact_dirs: 49
+    catalog_earned: 80.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.1
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.5
   facets:
-    access_clarity: 60.5
-    contract_governance: 18.2
-    contract_quality: 48.3
-    developer_ergonomics: 76.8
+    access_clarity: 63.8
+    contract_governance: 31.8
+    contract_quality: 53.5
+    developer_ergonomics: 77.3
     discoverability: 71.4
-    operational_transparency: 34.2
-  previous_composite: 56.3
+    operational_transparency: 31.0
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -688,9 +1123,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -698,21 +1133,24 @@ score:
 screenshot: https://apis.io/screenshots/moodys/moodys-2026-06-20T185751.png
 security:
 - kind: authentication
-  name: Moodys Authentication
+  name: Moody's Authentication
   slug: moodys-authentication
   summary_line: oauth2 · 4 schemes
 - kind: domain-security
-  name: Moodys Domain Security
+  name: Moody's Domain Security
   slug: moodys-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
-- name: Run a Data Buffet basket and download the output
+- name: run-a-data-buffet-basket-and-download-the-output
   slug: moodys-basket-order-download
-- name: Discover Data Buffet series and metadata
+  url: https://artifacts.apis.io/moodys/skills/moodys-basket-order-download.md
+- name: discover-data-buffet-series-and-metadata
   slug: moodys-discover-series
-- name: Retrieve Moody's economic time series
+  url: https://artifacts.apis.io/moodys/skills/moodys-discover-series.md
+- name: retrieve-moody-s-economic-time-series
   slug: moodys-retrieve-time-series
+  url: https://artifacts.apis.io/moodys/skills/moodys-retrieve-time-series.md
 slug: moodys
 tags:
 - Climate Risk
@@ -734,5 +1172,5 @@ use_cases:
   name: Commercial Lending
 - description: Model insurance portfolio risk exposure using catastrophe models and location intelligence.
   name: Catastrophe Modeling
-website: https://www.kompany.com/
+website: https://www.moodys.com
 ---

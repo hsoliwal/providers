@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -78,7 +90,7 @@ apis:
 - description: The State Farm B2B Lender Services API provides mortgage lenders and auto lenders with programmatic access to verify insurance coverage for collateral assets financed by their borrowers. Lenders can c
   name: B2B Lender Services API
   slug: b2b-lender-services-api
-artifact_total: 25
+artifact_total: 31
 collections:
 - collection_type: open
   name: State Farm Renters Insurance Coverage API
@@ -93,6 +105,69 @@ collections:
   name: State Farm Renters Insurance API
   slug: open-state-farm-renters-insurance
 common:
+- group: design
+  href: https://artifacts.apis.io/state-farm/rules/state-farm-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/state-farm-rules.yml
+- group: design
+  href: https://artifacts.apis.io/state-farm/rules/state-farm-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/state-farm-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/state-farm/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/state-farm/data-model/state-farm-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/state-farm-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.statefarm.com/customer-care/privacy-security/security/vulnerability-disclosure-policy
+- group: design
+  href: https://artifacts.apis.io/state-farm/errors/state-farm-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/state-farm-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/state-farm/conformance/state-farm-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/state-farm-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/state-farm/well-known/state-farm-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/state-farm-security.txt
+- group: agent
+  href: https://artifacts.apis.io/state-farm/well-known/state-farm-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/state-farm-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/state-farm/hosts/state-farm-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/state-farm-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/state-farm/integrations/state-farm-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/state-farm-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/state-farm/vendors/state-farm-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/state-farm-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.statefarm.com/help-center/account-management
 - group: commercial
   href: https://artifacts.apis.io/state-farm/plans/state-farm-plans-pricing.yml
   title: ''
@@ -110,7 +185,7 @@ common:
   url: finops/state-farm-finops.yml
 - group: other
   href: https://artifacts.apis.io/state-farm/capabilities/state-farm-capability-edges.yml
-  title: ''
+  title: State Farm Business Capability Map
   type: CapabilityMap
   url: capabilities/state-farm-capability-edges.yml
 - group: agent
@@ -145,6 +220,10 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
+  url: https://developer.statefarm.com
+- group: docs
+  title: ''
+  type: APIReference
   url: https://developer.statefarm.com
 - group: build
   title: ''
@@ -223,6 +302,21 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/state-farm.png
 json_schemas:
+- name: CoverageOptionsResponse
+  property_count: 4
+  slug: state-farm-coverage-options-response
+- name: PolicyBindRequest
+  property_count: 5
+  slug: state-farm-policy-bind-request
+- name: PolicyResponse
+  property_count: 9
+  slug: state-farm-policy-response
+- name: QuoteRequest
+  property_count: 4
+  slug: state-farm-quote-request
+- name: QuoteResponse
+  property_count: 8
+  slug: state-farm-quote-response
 - name: Renters Insurance Policy
   property_count: 9
   slug: state-farm-renters-policy
@@ -240,18 +334,18 @@ modified: '2026-09-16'
 name: State Farm
 nav: Providers
 network: true
-overview: 'State Farm publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Coverage API, Policies API, Quotes API, and 4 more. Tagged areas include Insurance, Mortgage, Auto Insurance, Vehicles, and Embedded Insurance.
+overview: 'State Farm publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Coverage API, Policies API, Quotes API, and 4 more. Tagged areas include Insurance, Mortgage, Auto Insurance, Vehicles, and Embedded Insurance.
 
 
   The State Farm catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  State Farm''s developer surface includes authentication, GitHub presence, FAQ, and 22 more developer resources.'
+  State Farm''s developer surface includes support, authentication, API reference, GitHub presence, FAQ, and 34 more developer resources.'
 plans:
 - name: State Farm Plans Pricing
   plan_count: 1
   slug: state-farm-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: State Farm Rate Limits
@@ -287,43 +381,63 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: developing
-  composite: 40.2
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 16.6
+      score: 37.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.12
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 58.0
+    artifact_dirs: 36
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 26.3
-    contract_governance: 27.3
-    contract_quality: 58.1
-    developer_ergonomics: 26.2
-    discoverability: 60.7
-    operational_transparency: 21.1
+    access_clarity: 21.3
+    contract_governance: 31.8
+    contract_quality: 72.6
+    developer_ergonomics: 39.0
+    discoverability: 71.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 40.2
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 42.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -342,6 +456,11 @@ security:
   name: State Farm Vulnerability Disclosure
   slug: state-farm-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
+skill_count: 1
+skills:
+- name: state-farm-create-renters-quote
+  slug: state-farm-create-renters-quote
+  url: https://artifacts.apis.io/state-farm/skills/state-farm-create-renters-quote.md
 slug: state-farm
 tags:
 - Insurance

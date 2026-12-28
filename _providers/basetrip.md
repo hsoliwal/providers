@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -86,7 +98,7 @@ apis:
   description: The Visa API from Basetrip — 1 operation(s) for visa.
   name: Basetrip Visa API
   slug: basetrip-visa-api
-artifact_total: 75
+artifact_total: 80
 collections:
 - collection_type: open
   name: Basetrip API
@@ -152,19 +164,19 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/the-basetrip
 - group: company
-  title: ''
+  title: Basetrip
   type: Website
   url: https://www.thebasetrip.com/
 - group: docs
-  title: ''
+  title: Basetrip API Documentation
   type: Documentation
   url: https://www.thebasetrip.com/en/documentation/v3
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://www.thebasetrip.com/en/sign_up
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.thebasetrip.com/en/pricing
 - group: design
@@ -182,6 +194,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/basetrip-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.thebasetrip.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -252,6 +268,12 @@ finops:
   slug: basetrip-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/basetrip.png
+integrations:
+- name: Booking.com
+- name: Airbnb
+- name: TripAdvisor
+- name: Skyscanner
+- name: Expedia
 json_schemas:
 - name: City
   property_count: 3
@@ -342,13 +364,13 @@ modified: '2026-10-06'
 name: Basetrip
 nav: Providers
 network: true
-overview: 'Basetrip publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cities API, Cost API, Countries API, and 4 more. Tagged areas include Cities, Countries, Health, Safety, and Travel.
+overview: 'Basetrip publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Cities API, Cost API, Countries API, and 4 more. Tagged areas include Cities, Countries, Health, Safety, and Travel.
 
 
   The Basetrip catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Basetrip''s developer surface includes engineering blog, authentication, documentation, signup flow, pricing, and 11 more developer resources.'
+  Basetrip''s developer surface includes engineering blog, authentication, documentation, signup flow, pricing, and 12 more developer resources.'
 plans:
 - name: Basetrip Plans Pricing
   plan_count: 3
@@ -384,7 +406,18 @@ rules:
   slug: basetrip-spectral-rules
 score:
   band: thin
-  composite: 37.3
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.31
+      facet: regulatory
+      mean: 12.1
+      score: 10.0
+      weight: 0.15
+    base: 36.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.66
   coverage:
     artifact_dirs: 19
     catalog_earned: 63.0
@@ -394,13 +427,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 57.7
-    developer_ergonomics: 23.8
+    contract_quality: 62.8
+    developer_ergonomics: 23.3
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 37.3
+    operational_transparency: 7.1
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     contracts:
@@ -413,9 +446,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -430,7 +463,7 @@ security:
 - kind: domain-security
   name: Basetrip Domain Security
   slug: basetrip-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 slug: basetrip
 tags:
 - Cities

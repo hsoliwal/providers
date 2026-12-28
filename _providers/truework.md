@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -55,21 +67,77 @@ apis:
   baseurl_source: declared
   description: The subpackage_orders API from Truework — 8 operation(s) for subpackage_orders.
   name: Truework Subpackage Orders API
+  phrasing_intents:
+  - id: create-new-target-employer-verification
+    intent: Submit a verification against a known employer
+    question: How do I verify a borrower's income and employment at a specific employer?
+  - id: create-new-order-employer-search-verification
+    intent: Search an employer and return the result immediately
+    question: Can I look up a borrower's employer and get the income report back right away?
+  - id: create-new-truework-direct-order
+    intent: Create a Truework Direct session for the borrower
+    question: How do I start a borrower-driven verification with Truework.js?
+  - id: get-one-order
+    intent: Get a verification order
+    question: What verifications are included in a given order?
+  - id: get-all-orders
+    intent: List verification orders
+    question: Which verification orders have I placed?
+  - id: cancel-an-order
+    intent: Cancel a verification order
+    question: How do I cancel a verification order that hasn't finished yet?
+  - id: get-order-events
+    intent: List events on a verification order
+    question: What happened to a verification order over time?
+  - id: reverify-a-verification
+    intent: Reverify a completed report
+    question: Can I reverify a report that was completed within the last 90 days?
+  phrasing_ops: 8
   slug: truework-subpackage-orders-api
 - baseURL: https://api.truework.com
   baseurl_source: declared
   description: The subpackage_qualificationChecks API from Truework — 3 operation(s) for subpackage_qualificationchecks.
   name: Truework Subpackage Qualification Checks API
+  phrasing_intents:
+  - id: create-new-qualification-check
+    intent: Run an income or employment knockout check
+    question: Can I check whether a tenant applicant qualifies for a rental based on their income?
+  - id: get-one-qualification-check
+    intent: Get a qualification check result
+    question: Did a qualification check pass or fail?
+  - id: get-all-qualification-check-sets
+    intent: List qualification check sets
+    question: What qualification check sets are available for income evaluation?
+  phrasing_ops: 3
   slug: truework-subpackage-qualificationchecks-api
 - baseURL: https://api.truework.com
   baseurl_source: declared
   description: The subpackage_reports API from Truework — 1 operation(s) for subpackage_reports.
   name: Truework Subpackage Reports API
+  phrasing_intents:
+  - id: get-report-details
+    intent: Get a verification report
+    question: How do I download a completed verification report?
+  phrasing_ops: 1
   slug: truework-subpackage-reports-api
 - baseURL: https://api.truework.com
   baseurl_source: declared
   description: The subpackage_tenantProperties API from Truework — 2 operation(s) for subpackage_tenantproperties.
   name: Truework Subpackage Tenant Properties API
+  phrasing_intents:
+  - id: create-new-tenant-property
+    intent: Create a tenant property
+    question: How do I add a new property to the verification configuration?
+  - id: get-all-tenant-properties
+    intent: List tenant properties
+    question: Which tenant properties are configured for verification?
+  - id: get-one-tenant-property
+    intent: Get a tenant property
+    question: What address and name does one tenant property have?
+  - id: update-one-tenant-property
+    intent: Update a tenant property
+    question: How do I change the name of an existing tenant property?
+  phrasing_ops: 4
   slug: truework-subpackage-tenantproperties-api
 - baseURL: https://js.truework.com/v1
   baseurl_source: declared
@@ -114,7 +182,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/truework/capabilities/truework-capability-edges.yml
-  title: ''
+  title: Truework Business Capability Map
   type: CapabilityMap
   url: capabilities/truework-capability-edges.yml
 - group: company
@@ -149,15 +217,15 @@ common:
   type: Documentation
   url: https://www.truework.com/docs
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://www.truework.com/docs/api-reference
 - group: docs
-  title: ''
+  title: API Version 2023-10-30
   type: Documentation
   url: https://www.truework.com/docs/api-reference/versions/2023-10-30
 - group: docs
-  title: ''
+  title: Versioning
   type: Documentation
   url: https://www.truework.com/docs/api-reference/versions
 - group: design
@@ -177,15 +245,15 @@ common:
   type: ErrorCodes
   url: https://www.truework.com/docs/api-reference/versions/2023-10-30
 - group: start
-  title: ''
+  title: Sandbox Environment
   type: Sandbox
   url: https://www.truework.com/docs/api-reference/sandbox
 - group: docs
-  title: ''
+  title: Sandbox Test Cases
   type: Documentation
   url: https://www.truework.com/docs/api-reference/sandbox/test-cases
 - group: docs
-  title: ''
+  title: Monitoring
   type: Documentation
   url: https://www.truework.com/docs/api-reference/monitoring
 - group: design
@@ -193,11 +261,11 @@ common:
   type: Webhooks
   url: https://www.truework.com/docs/api-reference/webhooks
 - group: docs
-  title: ''
+  title: Webhook Security
   type: Documentation
   url: https://www.truework.com/docs/api-reference/webhooks/security
 - group: docs
-  title: ''
+  title: Guides
   type: Documentation
   url: https://www.truework.com/docs/guides
 - group: start
@@ -205,39 +273,39 @@ common:
   type: GettingStarted
   url: https://www.truework.com/docs/guides/api/getting-started
 - group: docs
-  title: ''
+  title: Verification Methods
   type: Documentation
   url: https://www.truework.com/docs/guides/methods
 - group: docs
-  title: ''
+  title: API Workflows
   type: Documentation
   url: https://www.truework.com/docs/guides/workflows
 - group: docs
-  title: ''
+  title: Truework Direct
   type: Documentation
   url: https://www.truework.com/docs/guides/truework-direct/getting-started
 - group: docs
-  title: ''
+  title: Truework.js Reference
   type: Documentation
   url: https://www.truework.com/docs/guides/truework-direct/truework-js-reference
 - group: docs
-  title: ''
+  title: Mortgage Solutions
   type: Documentation
   url: https://www.truework.com/docs/guides/mortgage/mortgage-intro
 - group: docs
-  title: ''
+  title: LOS Integrations
   type: Documentation
   url: https://www.truework.com/docs/guides/mortgage/mortgage-los
 - group: docs
-  title: ''
+  title: POS Integrations
   type: Documentation
   url: https://www.truework.com/docs/guides/mortgage/mortgage-pos
 - group: start
-  title: ''
+  title: Truework API Product Page
   type: Portal
   url: https://www.truework.com/products/api
 - group: start
-  title: ''
+  title: Products
   type: Portal
   url: https://www.truework.com/products
 - group: start
@@ -249,7 +317,7 @@ common:
   type: Login
   url: https://app.truework.com/requester/login
 - group: start
-  title: ''
+  title: Sandbox API
   type: Sandbox
   url: https://api.truework-sandbox.com
 - group: operate
@@ -257,11 +325,11 @@ common:
   type: StatusPage
   url: https://truework.statuspage.io
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://help.truework.com
 - group: docs
-  title: ''
+  title: Terms of Service
   type: Documentation
   url: https://www.truework.com/legal/terms
 - group: commercial
@@ -273,15 +341,15 @@ common:
   type: GitHubOrganization
   url: https://github.com/truework
 - group: build
-  title: ''
+  title: Truework.js Examples
   type: SDKs
   url: https://github.com/truework/truework.js-examples
 - group: build
-  title: ''
+  title: gretchen
   type: Tools
   url: https://github.com/truework/gretchen
 - group: build
-  title: ''
+  title: mounty
   type: Tools
   url: https://github.com/truework/mounty
 - group: company
@@ -354,7 +422,7 @@ modified: '2026-09-16'
 name: Truework
 nav: Providers
 network: true
-overview: 'Truework publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Subpackage Orders API, Subpackage Qualification Checks API, Subpackage Reports API, and 3 more. Tagged areas include Verification, Income Verification, Employment Verification, VOIE, and Mortgage.
+overview: 'Truework publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Subpackage Orders API, Subpackage Qualification Checks API, Subpackage Reports API, and 3 more. Tagged areas include Verification, Income Verification, Employment Verification, VOIE, and Mortgage.
 
 
   The Truework catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -365,7 +433,7 @@ plans:
 - name: Truework Plans Pricing
   plan_count: 3
   slug: truework-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Truework Rate Limits
@@ -384,9 +452,26 @@ rules:
   slug: truework-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.15
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 66.3
     catalog_earned_first_party: 0.0
     catalog_gap: 48.8
@@ -394,13 +479,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 23.4
     contract_governance: 9.8
-    contract_quality: 64.4
-    developer_ergonomics: 65.5
+    contract_quality: 66.2
+    developer_ergonomics: 64.0
     discoverability: 71.4
-    operational_transparency: 50.0
-  previous_composite: 46.7
+    operational_transparency: 47.6
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     contracts:
@@ -413,9 +498,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

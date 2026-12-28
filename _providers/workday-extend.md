@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -61,71 +73,231 @@ apis:
   baseurl_source: declared
   description: Operations for managing application configuration settings and environment-specific parameters.
   name: Workday Extend App Configurations API
+  phrasing_intents:
+  - id: listAppConfigurations
+    intent: List an Extend application's configurations
+    question: What environment-specific settings does my Extend app use?
+  - id: updateAppConfigurations
+    intent: Update an Extend application's configurations
+    question: How do I change the environment settings of an Extend app?
+  phrasing_ops: 2
   slug: workday-extend-app-configurations-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for deploying and managing Extend application instances within a tenant.
   name: Workday Extend App Deployments API
+  phrasing_intents:
+  - id: listAppDeployments
+    intent: List deployments of an Extend app
+    question: Which versions of my Extend app have been deployed to production?
+  - id: deployApp
+    intent: Deploy an Extend app version to an environment
+    question: How do I deploy a new version of my Extend app?
+  - id: getAppDeployment
+    intent: Get one deployment of an Extend app
+    question: What version and status does a specific app deployment have?
+  phrasing_ops: 3
   slug: workday-extend-app-deployments-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for managing application versions and release lifecycle.
   name: Workday Extend App Versions API
+  phrasing_intents:
+  - id: listAppVersions
+    intent: List versions of an Extend app
+    question: Which versions of my Extend app exist, including draft and deprecated ones?
+  - id: createAppVersion
+    intent: Create a new version of an Extend app
+    question: How do I create a new version of an Extend app?
+  - id: getAppVersion
+    intent: Get an Extend app version
+    question: What status and configuration does a specific Extend app version have?
+  phrasing_ops: 3
   slug: workday-extend-app-versions-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for managing Extend applications including registration, deployment, and configuration.
   name: Workday Extend Apps API
+  phrasing_intents:
+  - id: listApps
+    intent: List Extend applications
+    question: Which Extend applications are registered in my tenant?
+  - id: createApp
+    intent: Register a new Extend application
+    question: How do I register a new Extend app in my tenant?
+  - id: getApp
+    intent: Get an Extend application
+    question: What is the configuration and deployment status of one Extend app?
+  - id: updateApp
+    intent: Update an Extend application
+    question: Can I rename an existing Extend application?
+  - id: deleteApp
+    intent: Delete an Extend application
+    question: How do I remove an Extend application from my tenant?
+  phrasing_ops: 5
   slug: workday-extend-apps-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for defining and managing custom object types including their schemas, attributes, and relationships to standard Workday objects.
   name: Workday Extend Custom Object Definitions API
+  phrasing_intents:
+  - id: listCustomObjectDefinitions
+    intent: List custom object definitions
+    question: Which custom object types have I defined in Workday Extend?
+  - id: createCustomObjectDefinition
+    intent: Create a custom object definition
+    question: How do I define a new custom object type for workers or organizations?
+  - id: getCustomObjectDefinition
+    intent: Get a custom object definition
+    question: What fields and validation rules does a custom object definition have?
+  - id: updateCustomObjectDefinition
+    intent: Update a custom object definition
+    question: Can I deactivate a custom object definition?
+  - id: deleteCustomObjectDefinition
+    intent: Delete a custom object definition
+    question: Can I delete a custom object type definition?
+  phrasing_ops: 5
   slug: workday-extend-custom-object-definitions-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for managing the fields and attributes defined within custom object schemas.
   name: Workday Extend Custom Object Fields API
+  phrasing_intents:
+  - id: listCustomObjectFields
+    intent: List fields of a custom object definition
+    question: What fields are defined on my custom object type?
+  - id: addCustomObjectField
+    intent: Add a field to a custom object definition
+    question: How do I add a new field to a custom object type?
+  phrasing_ops: 2
   slug: workday-extend-custom-object-fields-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for creating, reading, updating, and deleting custom object data instances attached to Workday business objects.
   name: Workday Extend Custom Object Instances API
+  phrasing_intents:
+  - id: getWorkerCustomObject
+    intent: Get a worker's custom object data
+    question: What custom object data is attached to a particular worker?
+  - id: updateWorkerCustomObject
+    intent: Create or update a worker's custom object
+    question: How do I add custom object data to a worker?
+  - id: deleteWorkerCustomObject
+    intent: Delete a worker's custom object
+    question: Can I remove custom object data from a worker?
+  - id: getOrganizationCustomObject
+    intent: Get an organization's custom object data
+    question: What custom object data is attached to an organization?
+  - id: updateOrganizationCustomObject
+    intent: Create or update an organization's custom object
+    question: How do I add custom object data to an organization?
+  phrasing_ops: 5
   slug: workday-extend-custom-object-instances-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for querying Workday business objects using the Graph API. Supports flexible field selection and relationship traversal.
   name: Workday Extend Graph Query API
+  phrasing_intents:
+  - id: executeGraphQuery
+    intent: Run a Workday graph query
+    question: How do I pull a worker's name and job details with a graph query?
+  phrasing_ops: 1
   slug: workday-extend-graph-query-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for triggering orchestration runs, monitoring execution status, and retrieving execution results.
   name: Workday Extend Orchestration Executions API
+  phrasing_intents:
+  - id: listOrchestrationExecutions
+    intent: List an orchestration's executions
+    question: Which runs of an orchestration have completed, failed or are still running?
+  - id: launchOrchestration
+    intent: Run an orchestration
+    question: How do I trigger an orchestration workflow from an external system?
+  - id: getOrchestrationExecution
+    intent: Get an orchestration execution
+    question: What are the step results and timing of a specific orchestration run?
+  - id: cancelOrchestrationExecution
+    intent: Cancel a running orchestration
+    question: Can I stop an orchestration that is still running?
+  phrasing_ops: 4
   slug: workday-extend-orchestration-executions-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for managing individual steps within an orchestration flow, including connectors, transformations, and conditions.
   name: Workday Extend Orchestration Steps API
+  phrasing_intents:
+  - id: listOrchestrationSteps
+    intent: List the steps of an orchestration
+    question: What steps are defined in my orchestration?
+  phrasing_ops: 1
   slug: workday-extend-orchestration-steps-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for configuring orchestration triggers including event-based, scheduled, and API-triggered orchestrations.
   name: Workday Extend Orchestration Triggers API
+  phrasing_intents:
+  - id: listOrchestrationTriggers
+    intent: List an orchestration's triggers
+    question: What event-based, scheduled and API triggers are configured on an orchestration?
+  - id: createOrchestrationTrigger
+    intent: Add a trigger to an orchestration
+    question: How do I make an orchestration run on a schedule?
+  phrasing_ops: 2
   slug: workday-extend-orchestration-triggers-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for managing orchestration definitions including creation, configuration, versioning, and lifecycle management.
   name: Workday Extend Orchestrations API
+  phrasing_intents:
+  - id: listOrchestrations
+    intent: List orchestration definitions
+    question: Which orchestrations are defined in my tenant?
+  - id: createOrchestration
+    intent: Create an orchestration definition
+    question: How do I create a new orchestration definition?
+  - id: getOrchestration
+    intent: Get an orchestration definition
+    question: What steps and triggers does a particular orchestration have?
+  - id: updateOrchestration
+    intent: Update an orchestration definition
+    question: Can I rename an orchestration that is already active?
+  - id: deleteOrchestration
+    intent: Delete an orchestration definition
+    question: Can I delete an orchestration that is still active?
+  - id: activateOrchestration
+    intent: Activate an orchestration
+    question: How do I make an inactive orchestration available for triggering?
+  - id: deactivateOrchestration
+    intent: Deactivate an orchestration
+    question: Can I stop new executions of an orchestration without deleting it?
+  phrasing_ops: 7
   slug: workday-extend-orchestrations-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for discovering available business objects, their fields, relationships, and query capabilities through the Graph API.
   name: Workday Extend Schema Introspection API
+  phrasing_intents:
+  - id: getSchema
+    intent: Get the full Workday Graph schema
+    question: What business object types and fields can I query through the Workday Graph API?
+  - id: listSchemaTypes
+    intent: List business object types
+    question: Which business object types can I query through the Workday Graph API?
+  - id: getSchemaType
+    intent: Get the schema of one business object type
+    question: What fields and relationships does a specific business object type have?
+  phrasing_ops: 3
   slug: workday-extend-schema-introspection-api
 - baseURL: https://api.workday.com/extend/v1
   baseurl_source: declared
   description: Operations for executing Workday Query Language (WQL) queries against the Workday data model. WQL provides SQL-like syntax for complex data retrieval across business objects.
   name: Workday Extend WQL Query API
+  phrasing_intents:
+  - id: executeWqlQuery
+    intent: Run a Workday Query Language query
+    question: How do I run a SQL-like query against Workday business objects?
+  phrasing_ops: 1
   slug: workday-extend-wql-query-api
 arazzos:
 - description: Confirm an Extend app exists, read its current configuration, then replace the configuration values.
@@ -245,7 +417,7 @@ common:
   url: finops/workday-extend-finops.yml
 - group: other
   href: https://artifacts.apis.io/workday-extend/capabilities/workday-extend-capability-edges.yml
-  title: ''
+  title: Workday Extend Business Capability Map
   type: CapabilityMap
   url: capabilities/workday-extend-capability-edges.yml
 - group: agent
@@ -279,62 +451,62 @@ common:
   url: https://www.postman.com/kinlaneapi/workday-extend/overview
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-app-configuration-update-workflow.yml
-  title: ''
+  title: Workday Extend Update Application Configuration
   type: Arazzo
   url: arazzo/workday-extend-app-configuration-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-cancel-running-execution-workflow.yml
-  title: ''
+  title: Workday Extend Cancel a Running Orchestration Execution
   type: Arazzo
   url: arazzo/workday-extend-cancel-running-execution-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-create-and-activate-orchestration-workflow.yml
-  title: ''
+  title: Workday Extend Create and Activate Orchestration
   type: Arazzo
   url: arazzo/workday-extend-create-and-activate-orchestration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-define-custom-object-with-fields-workflow.yml
-  title: ''
+  title: Workday Extend Define a Custom Object With Fields
   type: Arazzo
   url: arazzo/workday-extend-define-custom-object-with-fields-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-discover-schema-and-query-workflow.yml
-  title: ''
+  title: Workday Extend Discover Schema and Run a Graph Query
   type: Arazzo
   url: arazzo/workday-extend-discover-schema-and-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-inspect-orchestration-workflow.yml
-  title: ''
+  title: Workday Extend Inspect an Orchestration
   type: Arazzo
   url: arazzo/workday-extend-inspect-orchestration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-launch-orchestration-and-poll-workflow.yml
-  title: ''
+  title: Workday Extend Launch Orchestration and Poll Execution
   type: Arazzo
   url: arazzo/workday-extend-launch-orchestration-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-publish-app-version-workflow.yml
-  title: ''
+  title: Workday Extend Publish a New Application Version
   type: Arazzo
   url: arazzo/workday-extend-publish-app-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-register-and-deploy-app-workflow.yml
-  title: ''
+  title: Workday Extend Register and Deploy Application
   type: Arazzo
   url: arazzo/workday-extend-register-and-deploy-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-safe-update-orchestration-workflow.yml
-  title: ''
+  title: Workday Extend Safely Update an Orchestration
   type: Arazzo
   url: arazzo/workday-extend-safe-update-orchestration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-upsert-worker-custom-object-workflow.yml
-  title: ''
+  title: Workday Extend Upsert Worker Custom Object Data
   type: Arazzo
   url: arazzo/workday-extend-upsert-worker-custom-object-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-extend/arazzo/workday-extend-wql-query-to-worker-custom-object-workflow.yml
-  title: ''
+  title: Workday Extend WQL Query Into a Worker Custom Object
   type: Arazzo
   url: arazzo/workday-extend-wql-query-to-worker-custom-object-workflow.yml
 - group: start
@@ -459,6 +631,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/workday-extend-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/workday-extend/privacy/workday-extend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-extend-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-extend/compliance/workday-extend-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-extend-compliance.yml
 created: 2025-03-14 00:00:00+00:00
 description: Workday Extend is a platform that enables developers to build custom applications that integrate seamlessly with Workday. It provides APIs, development tools, and a runtime environment for creating tailored solutions that extend Workday's core functionality.
 examples:
@@ -606,13 +788,13 @@ modified: '2026-05-19'
 name: Workday Extend
 nav: Providers
 network: true
-overview: 'Workday Extend publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Configurations API, App Deployments API, App Versions API, and 13 more. Tagged areas include Automation, Custom Applications, Enterprise, Extensions, and HCM.
+overview: 'Workday Extend publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including App Configurations API, App Deployments API, App Versions API, and 13 more. Tagged areas include Automation, Custom Applications, Enterprise, Extensions, and HCM.
 
 
   The Workday Extend catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Workday Extend''s developer surface includes authentication, getting-started guide, developer portal, documentation, API reference, code examples, support, and 43 more developer resources.'
+  Workday Extend''s developer surface includes authentication, getting-started guide, developer portal, documentation, API reference, code examples, support, and 45 more developer resources.'
 plans:
 - name: Workday Extend Plans Pricing
   plan_count: 1
@@ -653,9 +835,26 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.5
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 18.8
+      score: 33.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 44.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.53
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -663,17 +862,17 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 61.1
-    developer_ergonomics: 25.0
-    discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 46.5
+    contract_quality: 71.8
+    developer_ergonomics: 24.4
+    discoverability: 71.4
+    operational_transparency: 16.7
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 14
@@ -682,9 +881,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

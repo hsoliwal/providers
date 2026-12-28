@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -103,31 +115,142 @@ apis:
   baseurl_source: declared
   description: Manage blackout windows for maintenance activities. Blackouts suppress monitoring and alerting during scheduled maintenance periods, preventing false alerts.
   name: Oracle Enterprise Manager Blackouts API
+  phrasing_intents:
+  - id: listBlackouts
+    intent: List maintenance blackout windows
+    question: Which maintenance windows are scheduled in Enterprise Manager?
+  - id: createBlackout
+    intent: Create a maintenance blackout
+    question: How do I schedule a maintenance window so alerts are suppressed?
+  - id: getBlackout
+    intent: Get a blackout's details
+    question: What targets and schedule does a specific blackout cover?
+  - id: editBlackout
+    intent: Edit an existing blackout
+    question: Can I extend the end time of a maintenance window?
+  - id: deleteBlackout
+    intent: Delete a scheduled blackout
+    question: Can I cancel a maintenance window before it starts?
+  - id: stopBlackout
+    intent: End an active blackout early
+    question: How do I resume alerts for a maintenance window that's still running?
+  - id: getBlackoutTargets
+    intent: List targets in a blackout
+    question: Which targets are included in a maintenance window?
+  - id: getBlackoutDashboard
+    intent: Get blackout statistics
+    question: How many blackouts are scheduled, active or ended?
+  phrasing_ops: 11
   slug: oracle-enterprise-manager-blackouts-api
 - baseURL: https://<em-host>:<port>/em/api
   baseurl_source: declared
   description: Access individual event details. Events are the underlying occurrences that are correlated into incidents.
   name: Oracle Enterprise Manager Events API
+  phrasing_intents:
+  - id: getEvent
+    intent: Get details of one event
+    question: What type, severity and message does a particular event carry?
+  phrasing_ops: 1
   slug: oracle-enterprise-manager-events-api
 - baseURL: https://<em-host>:<port>/em/api
   baseurl_source: declared
   description: Manage global properties that can be applied across targets for classification, grouping, and reporting purposes.
   name: Oracle Enterprise Manager Global Target Properties API
+  phrasing_intents:
+  - id: listGlobalTargetProperties
+    intent: List global target properties
+    question: What global target properties are defined for tagging targets?
+  - id: createGlobalTargetProperty
+    intent: Create a global target property
+    question: How do I define a new custom property to classify targets?
+  - id: getGlobalTargetProperty
+    intent: Get a global target property
+    question: What type and valid values does a given target property have?
+  - id: modifyGlobalTargetProperty
+    intent: Update a global target property
+    question: How do I change the display name of an existing target property?
+  - id: deleteGlobalTargetProperty
+    intent: Delete a global target property
+    question: How do I remove a custom target property I no longer use?
+  - id: getGlobalTargetPropertyValidValues
+    intent: List valid values of a target property
+    question: Which values are allowed for a given target property?
+  phrasing_ops: 6
   slug: oracle-enterprise-manager-global-target-properties-api
 - baseURL: https://<em-host>:<port>/em/api
   baseurl_source: declared
   description: Search, view, and manage incidents and events. Incidents represent actionable issues detected by Enterprise Manager monitoring, with operations for clearing, suppressing, and annotating.
   name: Oracle Enterprise Manager Incidents API
+  phrasing_intents:
+  - id: listIncidents
+    intent: List incidents
+    question: What incidents are open in Enterprise Manager right now?
+  - id: getIncident
+    intent: Get an incident's details
+    question: What is the severity, priority and status of a specific incident?
+  - id: clearIncident
+    intent: Clear an incident
+    question: How do I close an incident once the issue is resolved?
+  - id: suppressIncident
+    intent: Suppress an incident
+    question: Can I hide an incident so it stops triggering notifications?
+  - id: unsuppressIncident
+    intent: Unsuppress an incident
+    question: How do I bring a suppressed incident back into active view?
+  - id: getIncidentEvents
+    intent: List events that formed an incident
+    question: What monitoring events were correlated to form a given incident?
+  - id: getIncidentAnnotations
+    intent: List an incident's annotations
+    question: What notes have been added to an incident during troubleshooting?
+  phrasing_ops: 7
   slug: oracle-enterprise-manager-incidents-api
 - baseURL: https://<em-host>:<port>/em/api
   baseurl_source: declared
   description: Query metric data and metadata for monitored targets. Access time-series performance data, latest metric values, and metric group definitions.
   name: Oracle Enterprise Manager Metrics API
+  phrasing_intents:
+  - id: listMetricGroups
+    intent: List metric groups available for a target
+    question: Which metric groups are available for a target and how often are they collected?
+  - id: getMetricGroup
+    intent: Get details of one metric group
+    question: What collection frequency and thresholds does a specific metric group have?
+  - id: getLatestMetricData
+    intent: Get the latest metric values for a group
+    question: What are the most recently collected values for a metric group?
+  - id: getMetricTimeSeries
+    intent: Get metric values over a time range
+    question: How has a metric trended over a time range?
+  phrasing_ops: 4
   slug: oracle-enterprise-manager-metrics-api
 - baseURL: https://<em-host>:<port>/em/api
   baseurl_source: declared
   description: Manage monitored targets in Enterprise Manager including discovery, configuration, lifecycle operations, and property management. Targets represent any managed entity such as databases, hosts, middlew
   name: Oracle Enterprise Manager Targets API
+  phrasing_intents:
+  - id: listTargets
+    intent: List monitored targets
+    question: Which hosts and databases are being monitored in Enterprise Manager?
+  - id: createTarget
+    intent: Add a monitored target
+    question: How do I start monitoring a new database or host?
+  - id: getTarget
+    intent: Get a target's details
+    question: What is the current configuration of a specific target?
+  - id: updateTarget
+    intent: Update a target's properties
+    question: Can I change a target's properties without recreating it?
+  - id: deleteTarget
+    intent: Remove a monitored target
+    question: How do I stop monitoring a target and remove it?
+  - id: getTargetProperties
+    intent: Get a target's properties
+    question: What properties are configured on a target, including custom ones?
+  - id: bulkUpdateTargetProperties
+    intent: Update many target properties at once
+    question: Can I change several properties of a target in one request?
+  phrasing_ops: 7
   slug: oracle-enterprise-manager-targets-api
 arazzos:
 - description: Confirm a target, read its current properties, then bulk-apply property updates.
@@ -208,7 +331,7 @@ common:
   url: https://oracle.com
 - group: other
   href: https://artifacts.apis.io/oracle-enterprise-manager/capabilities/oracle-enterprise-manager-capability-edges.yml
-  title: ''
+  title: Oracle Enterprise Manager Business Capability Map
   type: CapabilityMap
   url: capabilities/oracle-enterprise-manager-capability-edges.yml
 - group: agent
@@ -282,52 +405,52 @@ common:
   url: https://www.postman.com/kinlaneapi/oracle-enterprise-manager/overview
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-bulk-configure-target-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Bulk Configure Target Properties
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-bulk-configure-target-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-define-global-property-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Define Global Target Property
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-define-global-property-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-end-active-blackout-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager End Active Blackout
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-end-active-blackout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-inspect-target-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Inspect Target
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-inspect-target-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-investigate-suppress-incident-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Investigate and Suppress Incident
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-investigate-suppress-incident-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-read-metric-snapshot-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Read Metric Snapshot
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-read-metric-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-schedule-blackout-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Schedule Blackout
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-schedule-blackout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-target-metric-trend-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Target Metric Trend
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-target-metric-trend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-trace-incident-event-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Trace Incident Event
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-trace-incident-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-triage-clear-incident-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Triage and Clear Incident
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-triage-clear-incident-workflow.yml
 - group: build
@@ -382,10 +505,34 @@ common:
   title: ''
   type: Security
   url: https://docs.oracle.com/en/enterprise-manager/cloud-control/enterprise-manager-cloud-control/13.5/emsec/index.html
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.oracle.com/enterprise-manager/technologies/grafana/
 - group: other
   title: ''
   type: Resources
   url: https://www.oracle.com/enterprise-manager/technologies/
+- group: commercial
+  href: https://artifacts.apis.io/oracle-enterprise-manager/terms/oracle-enterprise-manager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-enterprise-manager-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-enterprise-manager/eligibility/oracle-enterprise-manager-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-enterprise-manager-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-enterprise-manager/ai-preferences/oracle-enterprise-manager-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-enterprise-manager-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-enterprise-manager/data-license/oracle-enterprise-manager-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-enterprise-manager-data-license.yml
 created: '2024-01-01'
 description: Oracle Enterprise Manager (OEM) provides a comprehensive management platform for managing Oracle IT infrastructure and applications. The APIs enable programmatic access to monitoring, administration, and automation capabilities.
 examples:
@@ -965,13 +1112,13 @@ modified: '2026-09-16'
 name: Oracle Enterprise Manager
 nav: Providers
 network: true
-overview: 'Oracle Enterprise Manager publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blackouts API, Events API, Global Target Properties API, and 19 more. Tagged areas include Cloud Management, Database Management, Enterprise Management, Infrastructure Management, and Monitoring.
+overview: 'Oracle Enterprise Manager publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Blackouts API, Events API, Global Target Properties API, and 19 more. Tagged areas include Cloud Management, Database Management, Enterprise Management, Infrastructure Management, and Monitoring.
 
 
   The Oracle Enterprise Manager catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Oracle Enterprise Manager''s developer surface includes authentication, changelog, CLI, developer portal, documentation, support, pricing, and 36 more developer resources.'
+  Oracle Enterprise Manager''s developer surface includes authentication, changelog, CLI, developer portal, documentation, support, pricing, and 41 more developer resources.'
 plans:
 - name: Oracle Enterprise Manager Plans Pricing
   plan_count: 6
@@ -1007,9 +1154,26 @@ rules:
   slug: oracle-enterprise-manager-spectral-rules
 score:
   band: developing
-  composite: 50.6
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.93
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 63.9
     catalog_earned_first_party: 0.0
     catalog_gap: 51.1
@@ -1017,13 +1181,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 66.8
-    developer_ergonomics: 65.5
+    contract_quality: 74.9
+    developer_ergonomics: 66.3
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 50.6
+    operational_transparency: 35.7
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1038,9 +1202,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

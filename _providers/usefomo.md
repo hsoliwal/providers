@@ -10,37 +10,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 40.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Usefomo Agentic Access
+  name: FOMO Agentic Access
   operation_count: 8
   slug: usefomo-agentic-access
   summary_line: 8 operations · 5 acting
@@ -147,6 +160,11 @@ common:
   title: ''
   type: Website
   url: https://usefomo.com/
+- group: commercial
+  href: https://artifacts.apis.io/usefomo/terms/usefomo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/usefomo-terms-of-service.yml
 coverage:
   checked: '2026-10-26'
   detail: Documentation redirects to a JavaScript‑rendered portal with no machine‑readable spec.
@@ -169,8 +187,8 @@ overview: 'FOMO publishes 1 API contract indexed on the [APIs.io](https://apis.i
   The FOMO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FOMO''s developer surface includes support, signup flow, pricing, changelog, engineering blog, API reference, getting-started guide, and 14 more developer resources.'
-random_paper: 22
+  FOMO''s developer surface includes support, signup flow, pricing, changelog, engineering blog, API reference, getting-started guide, and 15 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -185,24 +203,41 @@ rules:
     warn: 1
   slug: usefomo-rules
 score:
-  band: thin
-  composite: 33.5
+  band: developing
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.68
+      facet: regulatory
+      mean: 15.1
+      score: 10.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 41.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.98
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 31.5
     catalog_earned_first_party: 0.0
     catalog_gap: 83.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 54.4
-    developer_ergonomics: 25.0
+    contract_quality: 61.5
+    developer_ergonomics: 41.9
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 41.5
+    operational_transparency: 28.6
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -217,17 +252,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/usefomo/usefomo-2026-11-03T145524.png
 security:
 - kind: domain-security
-  name: Usefomo Domain Security
+  name: FOMO Domain Security
   slug: usefomo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: usefomo

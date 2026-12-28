@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -56,7 +68,7 @@ common:
   url: well-known/soria-well-known.yml
 - group: other
   href: https://artifacts.apis.io/soria/well-known/soria-robots-content-signal.txt
-  title: ''
+  title: robots.txt Content-Signal (AIPREF)
   type: ContentSignal
   url: well-known/soria-robots-content-signal.txt
 - group: agent
@@ -65,23 +77,23 @@ common:
   type: LLMsTxt
   url: llms/soria-llms.txt
 - group: company
-  title: ''
+  title: Soria Analytics
   type: Website
   url: https://www.soriaanalytics.com
 - group: start
-  title: ''
+  title: Soria App (login / sign in)
   type: SignUp
   url: https://app.soriaanalytics.com
 - group: operate
-  title: ''
+  title: Book a demo
   type: Support
   url: https://cal.com/soria/meetings
 - group: company
-  title: ''
+  title: Careers
   type: Careers
   url: https://www.soriaanalytics.com/careers
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/soriaanalytics/
 created: '2026-07-17'
@@ -100,10 +112,21 @@ overview: 'Soria is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   Soria''s developer surface includes engineering blog, signup flow, support, and 7 more developer resources.'
-random_paper: 14
+random_paper: 22
 score:
   band: minimal
-  composite: 6.1
+  composite: 5.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.31
+      facet: regulatory
+      mean: 12.1
+      score: 3.4
+      weight: 0.15
+    base: 7.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.93
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -116,10 +139,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 6.1
+  previous_composite: 5.9
   provenance:
     mcp: first-party
   regulatory:
@@ -127,9 +150,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

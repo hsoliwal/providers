@@ -13,41 +13,57 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
-  name: Nhs England Agentic Access
+  name: NHS England Agentic Access
   operation_count: 69
   slug: nhs-england-agentic-access
   summary_line: 69 operations · 30 acting
-api_count: 7
+api_count: 8
 apis:
+- description: NHS Notify service for sending notifications to patients via email, SMS, or letters.
+  name: NHS Notify Supplier API
+  slug: nhs-notify-supplier-api
 - description: National electronic database of NHS patient demographic details - name, address, date of birth, related people, registered GP, nominated pharmacy and NHS number - exposed as an HL7 FHIR R4 API. Produc
   name: Personal Demographics Service (PDS) - FHIR API
   slug: nhs-personal-demographics-service-fhir
@@ -109,11 +125,6 @@ apis:
   slug: nhs-england-messages-api
 - baseURL: https://api.service.nhs.uk/personal-demographics/FHIR/R4
   baseurl_source: declared
-  description: The Metadata API from NHS England — 2 operation(s) for metadata.
-  name: NHS England Metadata API
-  slug: nhs-england-metadata-api
-- baseURL: https://api.service.nhs.uk/personal-demographics/FHIR/R4
-  baseurl_source: declared
   description: The Organisation API from NHS England — 1 operation(s) for organisation.
   name: NHS England Organisation API
   slug: nhs-england-organisation-api
@@ -161,15 +172,71 @@ apis:
 - description: NHS login provides a single, secure way for citizens to access NHS digital services. The NHS login API enables relying parties to authenticate users, verify identity to a known level of assurance, and
   name: NHS Login API
   slug: nhs-login
-artifact_total: 35
+- baseURL: https://api.service.nhs.uk/personal-demographics/FHIR/R4
+  baseurl_source: declared
+  description: The data API from NHS England, for data.
+  name: NHS England Data API
+  slug: nhs-england-data-api
+- baseURL: https://api.service.nhs.uk/personal-demographics/FHIR/R4
+  baseurl_source: declared
+  description: The letter API from NHS England, for letter.
+  name: NHS England Letter API
+  slug: nhs-england-letter-api
+- baseURL: https://api.service.nhs.uk/personal-demographics/FHIR/R4
+  baseurl_source: declared
+  description: The mi API from NHS England, for mi.
+  name: NHS England Mi API
+  slug: nhs-england-mi-api
+- baseURL: https://api.service.nhs.uk/personal-demographics/FHIR/R4
+  baseurl_source: declared
+  description: The Status API from NHS England, for status.
+  name: NHS England Status API
+  slug: nhs-england-status-api
+- baseURL: https://int.api.service.nhs.uk/booking-and-referral/FHIR/R4
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Metadata API from NHS England, for metadata.
+  name: NHS England Metadata API
+  slug: nhs-england-metadata-api
+artifact_total: 57
 asyncapis:
 - description: ''
   name: Nhs England Webhooks
   slug: nhs-england-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/nhs-england/rules/nhs-england-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nhs-england-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nhs-england/json-ld/nhs-england-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/nhs-england-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/nhs-england/vocabulary/nhs-england-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/nhs-england-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/nhs-england/hosts/nhs-england-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nhs-england-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/nhs-england/integrations/nhs-england-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/nhs-england-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/nhs-england/vendors/nhs-england-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nhs-england-vendors.yml
 - group: other
   href: https://artifacts.apis.io/nhs-england/capabilities/nhs-england-capability-edges.yml
-  title: ''
+  title: NHS England Business Capability Map
   type: CapabilityMap
   url: capabilities/nhs-england-capability-edges.yml
 - group: other
@@ -286,16 +353,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/nhs-england-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/nhs-england/mcp/nhs-england-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/nhs-england-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/nhs-england/llms/nhs-england-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/nhs-england-llms.txt
 - group: design
   href: https://artifacts.apis.io/nhs-england/conformance/nhs-england-conformance.yml
   title: ''
@@ -360,50 +417,123 @@ created: '2026-07-24'
 description: 'NHS England (which absorbed NHS Digital in 2023) is the national body that runs England''s public health and social care API platform at digital.nhs.uk and api.service.nhs.uk. It publishes a large catalogue of internet-facing APIs - most of them HL7 FHIR R4 built to the FHIR UK Core profile - covering the national spine services: the Personal Demographics Service (PDS), GP Connect, the e-Referral Service (e-RS), the Electronic Prescription Service (EPS), the Organisation Data Service (ODS), Booking and Referral Standard (BaRS), immunisation history, the NHS App, NHS Notify, and the Directory of Healthcare Services. Access is governed centrally: applications onboard through the NHS API platform and authenticate with OAuth 2.0 bearer tokens - application-restricted (signed-JWT client credentials / API key) or user-restricted via NHS login (OIDC) and NHS CIS2 - with production access gated behind registration, assurance, and connection agreements. Home market is the United Kingdom
   (England). Positioning: a single national health system operating public, standards-based (FHIR UK Core) interoperability APIs rather than a commercial API vendor.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: Appointment
+  property_count: 0
+  slug: nhs-england-appointment
+- name: Capability
+  property_count: 0
+  slug: nhs-england-capability
+- name: createMI_201_response
+  property_count: 1
+  slug: nhs-england-create-mi-201-response
+- name: createMI_request
+  property_count: 1
+  slug: nhs-england-create-mi-request
+- name: getLetterStatus_200_response
+  property_count: 1
+  slug: nhs-england-get-letter-status-200-response
+- name: listLetters_200_response
+  property_count: 1
+  slug: nhs-england-list-letters-200-response
+- name: MessageBundle
+  property_count: 0
+  slug: nhs-england-message-bundle
+- name: MessageDefinition
+  property_count: 0
+  slug: nhs-england-message-definition
+- name: OrganisationPostRequest
+  property_count: 0
+  slug: nhs-england-organisation-post-request
+- name: patchLetter_request
+  property_count: 1
+  slug: nhs-england-patch-letter-request
+- name: postLetters_request
+  property_count: 1
+  slug: nhs-england-post-letters-request
+- name: SearchBundleAppt
+  property_count: 0
+  slug: nhs-england-search-bundle-appt
+- name: SearchBundleRef
+  property_count: 0
+  slug: nhs-england-search-bundle-ref
+- name: SearchBundleSlot
+  property_count: 0
+  slug: nhs-england-search-bundle-slot
+- name: ServiceRequest
+  property_count: 0
+  slug: nhs-england-service-request
+jsonld:
+- class_count: 19
+  name: Nhs England Context
+  property_count: 48
+  slug: nhs-england-context
 layout: provider
 modified: '2026-07-24'
 name: NHS England
 nav: Providers
 network: true
-overview: 'NHS England publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Booking API, Callbacks API, Channels API, and 22 more. Tagged areas include Healthcare, United Kingdom, National Health System, FHIR, and HL7.
+overview: 'NHS England publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Booking API, Callbacks API, Channels API, and 27 more. Tagged areas include Healthcare, United Kingdom, National Health System, FHIR, and HL7.
 
 
-  The NHS England catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The NHS England catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  NHS England''s developer surface includes authentication, API reference, support, sandbox, documentation, getting-started guide, engineering blog, and 34 more developer resources.'
+  NHS England''s developer surface includes authentication, API reference, support, sandbox, documentation, getting-started guide, engineering blog, and 38 more developer resources.'
 random_paper: 23
 rules:
 - authorship: generated
-  effective_rule_count: 90
+  effective_rule_count: 97
   extends:
   - spectral:oas
   name: NHS England API Rules
-  rule_count: 49
+  rule_count: 56
   severity_counts:
-    error: 36
+    error: 44
     hint: 0
     info: 3
-    warn: 10
+    warn: 9
   slug: nhs-england-rules
+scopes:
+- name: NHS England Scopes
+  scope_count: 0
+  slug: nhs-england-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.8
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.94
+      facet: regulatory
+      mean: 12.1
+      score: 38.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.25
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 39.5
+    artifact_dirs: 33
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.5
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 31.8
-    contract_quality: 55.9
-    developer_ergonomics: 66.1
+    access_clarity: 0.0
+    contract_governance: 35.6
+    contract_quality: 70.2
+    developer_ergonomics: 64.5
     discoverability: 69.6
-    operational_transparency: 44.7
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -412,15 +542,15 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 47.8
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 19
+      marker_coverage: 17.4
+      total: 23
     mcp: derived
     skills: derived
   regulatory:
@@ -428,9 +558,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -438,27 +568,31 @@ score:
 screenshot: https://apis.io/screenshots/nhs-england/nhs-england-2026-08-07T185240.png
 security:
 - kind: authentication
-  name: Nhs England Authentication
+  name: NHS England Authentication
   slug: nhs-england-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Nhs England Domain Security
+  name: NHS England Domain Security
   slug: nhs-england-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Nhs England Vulnerability Disclosure
+  name: NHS England Vulnerability Disclosure
   slug: nhs-england-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 4
 skills:
-- name: Book an appointment with the Booking and Referral Standard
+- name: book-an-appointment-with-the-booking-and-referral-standard
   slug: nhs-england-book-appointment-bars
-- name: Find NHS services and organisations
+  url: https://artifacts.apis.io/nhs-england/skills/nhs-england-book-appointment-bars.md
+- name: find-nhs-services-and-organisations
   slug: nhs-england-find-nhs-services
+  url: https://artifacts.apis.io/nhs-england/skills/nhs-england-find-nhs-services.md
 - name: Look up a patient's NHS immunisation history
   slug: nhs-england-lookup-immunisation-history
-- name: Notify a citizen through the NHS App
+  url: https://artifacts.apis.io/nhs-england/skills/nhs-england-lookup-immunisation-history.md
+- name: notify-a-citizen-through-the-nhs-app
   slug: nhs-england-notify-citizen
+  url: https://artifacts.apis.io/nhs-england/skills/nhs-england-notify-citizen.md
 slug: nhs-england
 tags:
 - Healthcare

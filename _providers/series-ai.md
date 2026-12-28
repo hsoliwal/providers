@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 9.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Client-side JavaScript/TypeScript SDK (@series-inc/rundot-game-sdk) that gives an HTML5 game access to RUN.world platform services through a single RundotGameAPI import: storage scopes, profiles, lead'
@@ -152,6 +164,11 @@ common:
   title: ''
   type: WellKnown
   url: well-known/series-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/series-ai/privacy/series-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/series-ai-privacy-policy.yml
 created: '2026-07-17'
 description: 'Series AI (Series Entertainment, Inc.) is an a16z-backed, AI-native game company behind RUN.world, a platform to create, publish, play, and monetize HTML5 games. Series ships a real first-party developer surface: the RUN.world SDK (@series-inc/rundot-game-sdk) exposes a single RundotGameAPI for player storage, profiles, leaderboards, ad monetization, purchases, entitlements, multiplayer, server-authoritative simulation, and generative AI (image, audio, video, and text), while the rundot CLI scaffolds, deploys, versions, and operates live titles. StowKit asset tooling, a Three.js-based 3D engine with ECS, the Syncplay deterministic-multiplayer core, and a community workshop of game starters round out the toolchain. Founded by veterans from Riot, Epic, Blizzard, Pocket Gems, and Telltale.'
 image: https://avatars.githubusercontent.com/u/126116685?v=4
@@ -163,13 +180,24 @@ network: true
 overview: 'Series AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Games, Game Development, Artificial Intelligence, and Generative AI.
 
 
-  Series AI''s developer surface includes documentation, API reference, getting-started guide, CLI, sandbox, changelog, authentication, and 15 more developer resources.'
-random_paper: 10
+  Series AI''s developer surface includes documentation, API reference, getting-started guide, CLI, sandbox, changelog, authentication, and 16 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 28.1
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.47
+      facet: regulatory
+      mean: 17.9
+      score: 21.0
+      weight: 0.15
+    base: 28.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.82
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -177,13 +205,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 28.1
+    operational_transparency: 28.6
+  previous_composite: 28.8
   provenance:
     skills: derived
   regulatory:
@@ -191,9 +219,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -202,25 +230,28 @@ score:
 screenshot: https://apis.io/screenshots/series-ai/series-ai-2026-09-02T155010.png
 security:
 - kind: authentication
-  name: Series Ai Authentication
+  name: Series AI Authentication
   slug: series-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Series Ai Domain Security
+  name: Series AI Domain Security
   slug: series-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Series Ai Vulnerability Disclosure
+  name: Series AI Vulnerability Disclosure
   slug: series-ai-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 3
 skills:
 - name: Deploy a game to RUN.world
   slug: series-ai-deploy-a-game
+  url: https://artifacts.apis.io/series-ai/skills/series-ai-deploy-a-game.md
 - name: Persist player progress and post a leaderboard score
   slug: series-ai-progress-and-leaderboard
+  url: https://artifacts.apis.io/series-ai/skills/series-ai-progress-and-leaderboard.md
 - name: Add rewarded-ad monetization
   slug: series-ai-rewarded-ads
+  url: https://artifacts.apis.io/series-ai/skills/series-ai-rewarded-ads.md
 slug: series-ai
 tags:
 - Company

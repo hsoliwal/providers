@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.9
-  scored_at: '2026-11-06'
+  score: 16.1
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: Library API for defining server-side logic for a "party" - a backend object backed by a Cloudflare Durable Object. Provides lifecycle hooks for connections, messages, requests, alarms, and state persi
@@ -127,7 +139,7 @@ description: PartyKit is a real-time backend framework, now part of Cloudflare, 
 finops:
 - has_sources: false
   method: generated
-  name: Partykit Finops
+  name: PartyKit Finops
   primary_unit: ''
   service_category: API
   slug: partykit-finops
@@ -146,13 +158,13 @@ overview: 'PartyKit is listed with 4 APIs on the [APIs.io](https://apis.io/) net
 
   PartyKit''s developer surface includes developer portal, documentation, engineering blog, GitHub presence, CLI, code examples, and 9 more developer resources.'
 plans:
-- name: Partykit Plans Pricing
+- name: PartyKit Plans Pricing
   plan_count: 1
   slug: partykit-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Partykit Rate Limits
+  name: PartyKit Rate Limits
   slug: partykit-rate-limits
 rules:
 - authorship: generated
@@ -169,7 +181,18 @@ rules:
   slug: partykit-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 15.1
+      score: 10.7
+      weight: 0.15
+    base: 35.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.01
   coverage:
     artifact_dirs: 10
     catalog_earned: 47.8
@@ -179,21 +202,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 11.4
     contract_quality: 45.7
-    developer_ergonomics: 47.6
+    developer_ergonomics: 51.2
     discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 35.9
+    operational_transparency: 9.5
+  previous_composite: 35.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -202,9 +226,9 @@ score:
 screenshot: https://apis.io/screenshots/partykit/partykit-2026-06-20T191429.png
 security:
 - kind: domain-security
-  name: Partykit Domain Security
+  name: PartyKit Domain Security
   slug: partykit-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: partykit
 tags:
 - Real-Time

@@ -20,34 +20,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: near-conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Llama Box Agentic Access
+  name: Chado Studio Agentic Access
   operation_count: 10
   slug: llama-box-agentic-access
   summary_line: 10 operations · 3 acting
@@ -207,7 +219,7 @@ modified: '2026-09-19'
 name: Chado Studio
 nav: Providers
 network: true
-overview: 'Chado Studio publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Access Log API, Best Yield API, and 7 more. Tagged areas include Agents, A2A, x402, DeFi, and Yield.
+overview: 'Chado Studio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including A2a API, Access Log API, Best Yield API, and 7 more. Tagged areas include Agents, A2A, x402, DeFi, and Yield.
 
 
   The Chado Studio catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -215,13 +227,13 @@ overview: 'Chado Studio publishes 10 API contracts indexed on the [APIs.io](http
 
   Chado Studio''s developer surface includes documentation, API reference, pricing, authentication, sandbox, and 15 more developer resources.'
 plans:
-- name: Llama Box Plans Pricing
+- name: Chado Studio Plans Pricing
   plan_count: 2
   slug: llama-box-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Llama Box Rate Limits
+  name: Chado Studio Rate Limits
   slug: llama-box-rate-limits
 rules:
 - authorship: generated
@@ -238,7 +250,24 @@ rules:
   slug: llama-box-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 15.1
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.96
   coverage:
     artifact_dirs: 26
     catalog_earned: 49.5
@@ -246,15 +275,15 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 45.1
-    developer_ergonomics: 37.5
+    contract_quality: 51.4
+    developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 34.6
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -270,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -280,23 +309,27 @@ score:
 screenshot: https://apis.io/screenshots/llama-box/llama-box-2026-10-11T110539.png
 security:
 - kind: authentication
-  name: Llama Box Authentication
+  name: Chado Studio Authentication
   slug: llama-box-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Llama Box Domain Security
+  name: Chado Studio Domain Security
   slug: llama-box-domain-security
   summary_line: TLSv1.3
 skill_count: 4
 skills:
 - name: llama-box-ask-the-agent
   slug: llama-box-ask-the-agent
+  url: https://artifacts.apis.io/llama-box/skills/llama-box-ask-the-agent.md
 - name: llama-box-assess-pool-risk
   slug: llama-box-assess-pool-risk
+  url: https://artifacts.apis.io/llama-box/skills/llama-box-assess-pool-risk.md
 - name: llama-box-find-best-yield
   slug: llama-box-find-best-yield
+  url: https://artifacts.apis.io/llama-box/skills/llama-box-find-best-yield.md
 - name: llama-box-simulate-rebalance
   slug: llama-box-simulate-rebalance
+  url: https://artifacts.apis.io/llama-box/skills/llama-box-simulate-rebalance.md
 slug: llama-box
 tags:
 - Agents

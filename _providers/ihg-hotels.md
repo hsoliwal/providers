@@ -20,62 +20,94 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: operate
+  href: https://artifacts.apis.io/ihg-hotels/lifecycle/ihg-hotels-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/ihg-hotels-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/ihg-hotels/hosts/ihg-hotels-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ihg-hotels-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ihg-hotels/vendors/ihg-hotels-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ihg-hotels-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/ihg-hotels/security/ihg-hotels-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/ihg-hotels-domain-security.yml
+- group: auth
+  href: https://artifacts.apis.io/ihg-hotels/security/ihg-hotels-domain-security.yml
+  title: TLS, HSTS, DNSSEC, CAA, SPF and DMARC probe of every IHG host
+  type: DomainSecurity
+  url: security/ihg-hotels-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/ihg-hotels/well-known/ihg-hotels-well-known.yml
-  title: ''
+  title: /.well-known/ and contract-discovery probe matrix (no documents found)
   type: WellKnownProbe
   url: well-known/ihg-hotels-well-known.yml
 - group: design
   href: https://artifacts.apis.io/ihg-hotels/conformance/ihg-hotels-conformance.yml
-  title: ''
+  title: Standards conformance assessment (nothing published to measure)
   type: Conformance
   url: conformance/ihg-hotels-conformance.yml
 - group: design
   href: https://artifacts.apis.io/ihg-hotels/lifecycle/ihg-hotels-lifecycle.yml
-  title: ''
+  title: API lifecycle, and the retirement of the PartnerConnect RoomService programme
   type: Lifecycle
   url: lifecycle/ihg-hotels-lifecycle.yml
 - group: build
   href: https://artifacts.apis.io/ihg-hotels/packages/ihg-hotels-packages.yml
-  title: ''
+  title: Package-registry sweep (no first-party client library in any language)
   type: Packages
   url: packages/ihg-hotels-packages.yml
 - group: agent
   href: https://artifacts.apis.io/ihg-hotels/mcp/ihg-hotels-mcp.yml
-  title: ''
+  title: Agent-surface assessment (no first-party MCP server)
   type: MCPAssessment
   url: mcp/ihg-hotels-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/ihg-hotels/llms/ihg-hotels-llms.txt
-  title: ''
+  title: Generated llms.txt for IHG Hotels & Resorts
   type: LLMsTxt
   url: llms/ihg-hotels-llms.txt
 - group: company
@@ -83,39 +115,39 @@ common:
   type: Website
   url: https://www.ihg.com/
 - group: company
-  title: ''
+  title: InterContinental Hotels Group PLC
   type: CorporateWebsite
   url: https://www.ihgplc.com/
 - group: company
-  title: ''
+  title: IHG PartnerConnect affiliate marketing programme
   type: PartnerProgram
   url: https://partnerconnect.ihg.com/
 - group: operate
-  title: ''
+  title: PartnerConnect frequently asked questions (PDF)
   type: PartnerProgramFAQ
   url: https://partnerconnect.ihg.com/wp-content/uploads/2017/04/FAQ-PartnerConnect.pdf
 - group: start
-  title: ''
+  title: PartnerConnect publisher signup via Commission Junction
   type: SignUp
   url: https://signup.cj.com/member/signup/publisher/?cid=1675692
 - group: start
-  title: ''
+  title: IHG PartnerConnect RoomService (decommissioned Mashery portal, archived 2017)
   type: RetiredDeveloperPortal
   url: https://web.archive.org/web/20170503133654/https://pcroomservice.ihg.com/api_description
 - group: commercial
-  title: ''
+  title: IHG Commercial API Terms of Use (archived 2015)
   type: RetiredAPITermsOfUse
   url: https://web.archive.org/web/20150926153219/https://pcroomservice.ihg.com/Terms_of_use
 - group: commercial
-  title: ''
+  title: IHG privacy statement
   type: PrivacyPolicy
   url: https://www.ihg.com/content/us/en/customer-care/privacy_statement
 - group: start
-  title: ''
+  title: IHG Privacy and Cookie Center
   type: PrivacyPortal
   url: https://www.ihg.com/content/us/en/customer-care/privacy-and-cookie-center
 - group: commercial
-  title: ''
+  title: IHG One Rewards member terms and conditions
   type: LoyaltyTerms
   url: https://www.ihg.com/content/gb/en/customer-care/member-tc
 - group: commercial
@@ -127,7 +159,7 @@ common:
   type: Brands
   url: https://www.ihg.com/content/gb/en/about/brands
 - group: start
-  title: ''
+  title: IHG Agent
   type: TravelAgentPortal
   url: https://www.ihgagent.com/home
 - group: company
@@ -139,23 +171,23 @@ common:
   type: InvestorRelations
   url: https://www.ihgplc.com/en/investors
 - group: operate
-  title: ''
+  title: PartnerConnect new vendor requests
   type: Contact
   url: mailto:partnerconnect@ihg.com
 - group: operate
-  title: ''
+  title: IHG Data Protection Officer / privacy office
   type: Contact
   url: mailto:privacyoffice@ihg.com
 - group: operate
-  title: ''
+  title: IHG corporate contact routes (media, investor, privacy office, suppliers)
   type: Support
   url: https://www.ihgplc.com/en/contact-us
 - group: company
-  title: ''
+  title: IHG news releases
   type: Newsroom
   url: https://www.ihgplc.com/en/news-and-media/news-releases
 - group: build
-  title: ''
+  title: IHG responsible-business policy documents (no information-security policy published)
   type: PolicyLibrary
   url: https://www.ihgplc.com/en/responsible-business/policies-and-position-statements/policy-documents
 - group: company
@@ -176,13 +208,24 @@ network: true
 overview: 'IHG Hotels & Resorts is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, United Kingdom, Hospitality, Hotels, and Booking.
 
 
-  IHG Hotels & Resorts'' developer surface includes signup flow, support, and 26 more developer resources.'
-random_paper: 4
+  IHG Hotels & Resorts'' developer surface includes signup flow, support, and 30 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 13.3
+  composite: 12.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.3
+      facet: regulatory
+      mean: 15.1
+      score: 13.1
+      weight: 0.15
+    base: 13.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.81
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -190,12 +233,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 50.0
-    operational_transparency: 0.0
+    developer_ergonomics: 4.7
+    discoverability: 57.1
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -204,7 +247,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 13.3
+  previous_composite: 12.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -213,9 +256,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -224,9 +267,9 @@ score:
 screenshot: https://apis.io/screenshots/ihg-hotels/ihg-hotels-2026-08-07T170619.png
 security:
 - kind: domain-security
-  name: Ihg Hotels Domain Security
+  name: IHG Hotels & Resorts Domain Security
   slug: ihg-hotels-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: ihg-hotels
 tags:
 - Travel

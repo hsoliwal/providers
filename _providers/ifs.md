@@ -23,30 +23,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: half
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.4
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ifs Agentic Access
+  name: IFS Agentic Access
   operation_count: 7
   slug: ifs-agentic-access
   summary_line: 7 operations
@@ -65,21 +77,50 @@ apis:
   baseurl_source: declared
   description: General ledger, vouchers, and financial entities
   name: IFS Finance API
+  phrasing_intents:
+  - id: listVouchers
+    intent: List accounting vouchers
+    question: How do I pull the general ledger vouchers for a given accounting year?
+  - id: getVoucher
+    intent: Get a voucher by key
+    question: How do I fetch one voucher when I know its year, type, number and company?
+  phrasing_ops: 2
   slug: ifs-finance-api
 - baseURL: https://{system-url}/main/ifsapplications/projection/v1
   baseurl_source: declared
   description: Parts and inventory management
   name: IFS Inventory API
+  phrasing_intents:
+  - id: listParts
+    intent: List parts from the part catalog
+    question: Which parts are in our part catalog?
+  phrasing_ops: 1
   slug: ifs-inventory-api
 - baseURL: https://{system-url}/main/ifsapplications/projection/v1
   baseurl_source: declared
   description: Purchase orders and supplier management
   name: IFS Procurement API
+  phrasing_intents:
+  - id: listPurchaseOrders
+    intent: List purchase orders
+    question: Which purchase orders were released last month?
+  - id: getPurchaseOrder
+    intent: Get a purchase order
+    question: What lines and delivery schedule are on a specific purchase order?
+  phrasing_ops: 2
   slug: ifs-procurement-api
 - baseURL: https://{system-url}/main/ifsapplications/projection/v1
   baseurl_source: declared
   description: Maintenance work orders and job management
   name: IFS Work Orders API
+  phrasing_intents:
+  - id: listWorkOrders
+    intent: List maintenance work orders
+    question: Which maintenance work orders are released or in progress?
+  - id: getWorkOrder
+    intent: Get a maintenance work order
+    question: How do I view one maintenance work order by its number?
+  phrasing_ops: 2
   slug: ifs-work-orders-api
 artifact_total: 24
 asyncapis:
@@ -110,7 +151,7 @@ common:
   url: finops/ifs-finops.yml
 - group: other
   href: https://artifacts.apis.io/ifs/capabilities/ifs-capability-edges.yml
-  title: ''
+  title: IFS Business Capability Map
   type: CapabilityMap
   url: capabilities/ifs-capability-edges.yml
 - group: agent
@@ -259,12 +300,37 @@ common:
   title: ''
   type: Plans
   url: plans/ifs-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/ifs/terms/ifs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ifs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ifs/privacy/ifs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ifs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ifs/compliance/ifs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ifs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ifs/eligibility/ifs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ifs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ifs/ai-preferences/ifs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ifs-ai-preferences.yml
 created: '2026-05-04'
 description: IFS is a global enterprise software company providing cloud ERP, enterprise asset management, field service management, and enterprise service management platforms. APIs enable integration with IFS Cloud across manufacturing, energy, aerospace, defense, and service industries. IFS is headquartered in Linköping, Sweden with operations in over 90 countries.
 finops:
 - has_sources: true
   method: derived
-  name: Ifs Finops
+  name: IFS Finops
   primary_unit: ''
   service_category: ''
   slug: ifs-finops
@@ -284,21 +350,21 @@ modified: '2026-09-13'
 name: IFS
 nav: Providers
 network: true
-overview: 'IFS publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Finance API, Inventory API, Procurement API, and 4 more. Tagged areas include ERP, Field Service Management, Asset Management, Manufacturing, and Energy.
+overview: 'IFS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Finance API, Inventory API, Procurement API, and 4 more. Tagged areas include ERP, Field Service Management, Asset Management, Manufacturing, and Energy.
 
 
   The IFS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  IFS''s developer surface includes authentication, engineering blog, developer portal, documentation, API reference, getting-started guide, support, and 27 more developer resources.'
+  IFS''s developer surface includes authentication, engineering blog, developer portal, documentation, API reference, getting-started guide, support, and 32 more developer resources.'
 plans:
-- name: Ifs Plans Pricing
+- name: IFS Plans Pricing
   plan_count: 0
   slug: ifs-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Ifs Rate Limits
+  name: IFS Rate Limits
   slug: ifs-rate-limits
 rules:
 - authorship: generated
@@ -313,15 +379,26 @@ rules:
     warn: 4
   slug: ifs-jsonschema-spectral-rules
 scopes:
-- name: Ifs Scopes
+- name: IFS Scopes
   scope_count: 2
   slug: ifs-scopes
   summary_line: 2 scopes · clientCredentials/authorizationCode/authorizationCode+PKCE/password
 score:
   band: developing
-  composite: 47.8
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 13.2
+      score: 29.4
+      weight: 0.15
+    base: 48.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.68
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
@@ -329,12 +406,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 28.0
-    contract_quality: 68.3
-    developer_ergonomics: 26.2
+    contract_quality: 70.1
+    developer_ergonomics: 39.5
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -343,7 +420,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 47.8
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -357,9 +434,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 42.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -368,15 +445,15 @@ score:
 screenshot: https://apis.io/screenshots/ifs/ifs-2026-06-20T183215.png
 security:
 - kind: authentication
-  name: Ifs Authentication
+  name: IFS Authentication
   slug: ifs-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Ifs Domain Security
+  name: IFS Domain Security
   slug: ifs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Ifs Trust Center
+  name: IFS Trust Center
   slug: ifs-trust-center
   summary_line: ISO/IEC 27001:2013 Information Security Management, SOC 1 Type II, SOC 2 Type II, ISO 9001, TickIT Plus
 slug: ifs

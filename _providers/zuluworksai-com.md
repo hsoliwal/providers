@@ -18,28 +18,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 4.2
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 5
+artifact_total: 4
 common:
 - group: agent
   href: https://artifacts.apis.io/zuluworksai-com/llms/zuluworksai-com-llms.txt
@@ -89,6 +101,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://zuluworksai.com/assessment/
+- group: commercial
+  href: https://artifacts.apis.io/zuluworksai-com/terms/zuluworksai-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zuluworksai-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zuluworksai-com/privacy/zuluworksai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zuluworksai-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zuluworksai-com/eligibility/zuluworksai-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zuluworksai-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zuluworksai-com/ai-preferences/zuluworksai-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zuluworksai-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zuluworksai-com/data-license/zuluworksai-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zuluworksai-com-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: The provider's website offers AI services but does not publish any machine‑readable API specification.
@@ -108,37 +145,43 @@ network: true
 overview: 'zuluworksai-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Automation, South Africa, and Agency.
 
 
-  zuluworksai-com''s developer surface includes engineering blog, support, pricing, getting-started guide, and 7 more developer resources.'
+  zuluworksai-com''s developer surface includes engineering blog, support, pricing, getting-started guide, and 12 more developer resources.'
 plans:
-- name: Zuluworksai Com Plans Pricing
+- name: zuluworksai-com Plans Pricing
   plan_count: 0
   slug: zuluworksai-com-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 0
-  name: Zuluworksai Com Rate Limits
+  name: zuluworksai-com Rate Limits
   slug: zuluworksai-com-rate-limits
-scopes:
-- name: Zuluworksai Com Scopes
-  scope_count: 0
-  slug: zuluworksai-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 10.2
+  band: emerging
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 16.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.67
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 18.6
     discoverability: 46.4
     operational_transparency: 0.0
   jurisdiction:
@@ -154,7 +197,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 16.7
+  previous_composite: 15.7
   provenance:
     conformance: unknown
     mcp: derived
@@ -163,10 +206,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -174,11 +217,11 @@ score:
 screenshot: https://apis.io/screenshots/zuluworksai-com/zuluworksai-com-2026-11-03T150552.png
 security:
 - kind: authentication
-  name: Zuluworksai Com Authentication
+  name: zuluworksai-com Authentication
   slug: zuluworksai-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Zuluworksai Com Domain Security
+  name: zuluworksai-com Domain Security
   slug: zuluworksai-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: zuluworksai-com

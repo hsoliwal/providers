@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: PSD2-compliant Account Information Service. Returns account lists, balances, and transaction history for Rabobank payment accounts after the account-holder grants explicit consent. Aligned with the Be
@@ -56,6 +68,21 @@ apis:
   slug: notifications
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/rabobank/hosts/rabobank-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/rabobank-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rabobank/integrations/rabobank-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/rabobank-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rabobank/vendors/rabobank-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/rabobank-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/rabobank/security/rabobank-domain-security.yml
   title: ''
@@ -77,14 +104,26 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://docs.developer.rabobank.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.developer.rabobank.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.developer.rabobank.com/
 - group: start
   title: ''
   type: LegacyDeveloperPortal
   url: https://developer.rabobank.nl/
-- group: other
-  title: ''
-  type: Standards
-  url: https://www.berlin-group.org/nextgenpsd2-downloads
+coverage:
+  checked: '2026-12-19'
+  detail: Access to OpenAPI specifications is blocked by 403 Forbidden, requiring authentication.
+  evidence:
+  - status: 403
+    url: https://api.rabobank.nl/openapi/sandbox/payments/account-information/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-05-05'
 description: Rabobank is a Dutch multinational banking and financial services company organized as a cooperative with a strong focus on the food and agriculture sector. It serves retail, business, corporate, and wholesale customers in the Netherlands and operates a global Food & Agribusiness practice through Rabobank Wholesale & Rural and the Rabobank Group internationally. Rabobank publishes a developer portal at docs.developer.rabobank.com (legacy URL developer.rabobank.nl redirects there) exposing PSD2-mandated open banking APIs (Account Information, Payment Initiation, Funds Confirmation) as well as Premium / Beyond-PSD2 commercial APIs for corporate cash management and notifications, with sandbox endpoints for development and a regulated production tier under PSD2 Strong Customer Authentication. Underlying schemes are aligned with the Berlin Group NextGenPSD2 XS2A Framework.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rabobank.png
@@ -93,26 +132,40 @@ modified: '2026-05-09'
 name: Rabobank
 nav: Providers
 network: true
-overview: Rabobank is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Banks, Banking, Open Banking, and PSD2.
-random_paper: 16
+overview: 'Rabobank is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Banks, Banking, Open Banking, and PSD2.
+
+
+  Rabobank''s developer surface includes documentation, API reference, and 9 more developer resources.'
+random_paper: 32
 score:
   band: minimal
-  composite: 7.0
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.52
+      facet: regulatory
+      mean: 20.4
+      score: 3.6
+      weight: 0.15
+    base: 12.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.36
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 25.6
     discoverability: 71.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -121,15 +174,17 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 7.0
+  previous_composite: 7.1
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

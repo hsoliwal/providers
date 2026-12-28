@@ -16,32 +16,45 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 49.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -61,28 +74,86 @@ apis:
   baseurl_source: declared
   description: Channel management and configuration
   name: Restream Channels API
+  phrasing_intents:
+  - id: listChannels
+    intent: List all my channels
+    question: Which channels do I have set up on Restream?
+  - id: getChannel
+    intent: Get a channel
+    question: What are the settings of one of my channels?
+  - id: updateChannel
+    intent: Enable or rename a channel
+    question: Can I rename a channel or turn it on and off?
+  - id: getChannelMeta
+    intent: Get a channel's stream metadata
+    question: What title, description and tags are set on a channel?
+  - id: updateChannelMeta
+    intent: Set a channel's stream title and tags
+    question: Can I change the stream title or tags on a channel?
+  phrasing_ops: 5
   slug: restream-channels-api
 - baseURL: https://api.restream.io/v2
   baseurl_source: declared
   description: Live event management and scheduling
   name: Restream Events API
+  phrasing_intents:
+  - id: listUpcomingEvents
+    intent: List my upcoming live events
+    question: What live events do I have scheduled before today?
+  - id: listInProgressEvents
+    intent: List my live events in progress
+    question: Which of my live events are currently streaming?
+  - id: listEventHistory
+    intent: List my historical live events
+    question: What live events have I streamed in the past?
+  - id: getEvent
+    intent: Get a live event's details
+    question: Can I see the details of one specific live event?
+  - id: getEventStreamKey
+    intent: Get a live event's stream key
+    question: Where do I find the stream key for a live event?
+  phrasing_ops: 5
   slug: restream-events-api
 - baseURL: https://api.restream.io/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Public platform information
   name: Restream Platforms API
+  phrasing_intents:
+  - id: listPlatforms
+    intent: List all supported streaming platforms
+    question: Which platforms can I stream to with Restream?
+  phrasing_ops: 1
   slug: restream-platforms-api
 - baseURL: https://api.restream.io/v2
   baseurl_source: declared
   description: Stream key and SRT URL management
   name: Restream Stream Keys API
+  phrasing_intents:
+  - id: getStreamKey
+    intent: Get my stream key and SRT URL
+    question: Where do I find the stream key and SRT URL for my live stream?
+  phrasing_ops: 1
   slug: restream-stream-keys-api
 - baseURL: https://api.restream.io/v2
   baseurl_source: declared
   description: User profile and account management
   name: Restream User API
+  phrasing_intents:
+  - id: getUserProfile
+    intent: Get my user profile
+    question: What are my user details in Restream?
+  - id: refreshToken
+    intent: Refresh an OAuth refresh token
+    question: How do I get a new access token when my OAuth token expires?
+  phrasing_ops: 2
   slug: restream-user-api
-artifact_total: 38
+- baseURL: https://api.restream.io
+  baseurl_source: declared
+  description: Restream API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-24); not the provider's own document.
+  name: Restream API
+  slug: restream-api
+artifact_total: 39
 collections:
 - collection_type: postman
   name: Restream Channels API
@@ -120,7 +191,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/restream/capabilities/restream-capability-edges.yml
-  title: ''
+  title: Restream Business Capability Map
   type: CapabilityMap
   url: capabilities/restream-capability-edges.yml
 - group: commercial
@@ -169,15 +240,15 @@ common:
 - group: commercial
   title: ''
   type: TermsOfService
-  url: https://restream.io/terms
+  url: https://restream.io/terms-of-service
 - group: commercial
   title: ''
   type: PrivacyPolicy
-  url: https://restream.io/privacy
+  url: https://restream.io/privacy-policy
 - group: start
   title: ''
   type: Signup
-  url: https://app.restream.io/sign-up
+  url: https://restream.io/signup
 - group: start
   title: ''
   type: Login
@@ -206,12 +277,44 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/restreamio
+- group: build
+  title: ''
+  type: Integrations
+  url: https://restream.io/integrations/
 - group: agent
   title: ''
   type: LlmsText
   url: https://developers.restream.io/llms.txt
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.restream.io/guide
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.restream.io/guide/getting-started
+- group: docs
+  title: Restream MCP Docs
+  type: Documentation
+  url: https://restream.io/mcp/docs
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.restream.io/en
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.restream.io
+- group: company
+  title: ''
+  type: About
+  url: https://restream.io/about
+- group: agent
+  title: Restream site llms.txt
+  type: LlmsText
+  url: https://restream.io/llms.txt
 created: '2025-03-15'
-description: Restream is a multistreaming platform that enables content creators and businesses to simultaneously broadcast live video to 30+ platforms including YouTube, Twitch, Facebook, LinkedIn, and more. The platform offers REST APIs and WebSocket connections for managing streams, channels, events, and chat.
+description: Restream is a live streaming and multistreaming platform, founded in 2015 in Vinnytsia, Ukraine, that lets creators and businesses broadcast live video simultaneously to YouTube, Twitch, Facebook, LinkedIn, Kick, X and many other destinations, with a browser-based Studio, unified chat, events, clips, recording and analytics. Its developer platform at developers.restream.io offers OAuth 2.0-secured REST APIs for channels, events, clips, storage and Studio assets, WebSocket APIs for real-time streaming updates and chat, and an MCP server for AI agents.
 examples:
 - key_count: 4
   name: Restream Get Channel Example
@@ -261,22 +364,22 @@ mcp_servers:
 - description: Remote MCP server at mcp.restream.io over HTTP.
   name: Restream MCP Server
   slug: restream
-modified: '2026-05-19'
+modified: '2026-12-24'
 name: Restream
 nav: Providers
 network: true
-overview: 'Restream publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Events API, Platforms API, and 4 more. Tagged areas include Broadcast, Chat, Content Delivery, Live Streaming, and Multistreaming.
+overview: 'Restream publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Channels API, Events API, Platforms API, and 5 more. Tagged areas include Broadcast, Chat, Content Delivery, Live Streaming, and Multistreaming.
 
 
   The Restream catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Restream''s developer surface includes authentication, signup flow, engineering blog, pricing, and 17 more developer resources.'
+  Restream''s developer surface includes authentication, signup flow, engineering blog, pricing, documentation, getting-started guide, support, and 22 more developer resources.'
 plans:
 - name: Restream Plans Pricing
   plan_count: 5
   slug: restream-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: Restream Rate Limits
@@ -311,40 +414,57 @@ scopes:
   slug: restream-scopes
   summary_line: 7 scopes · authorizationCode
 score:
-  band: thin
-  composite: 35.0
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 15.1
+      score: 23.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.53
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 54.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.2
   facets:
-    access_clarity: 25.0
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 55.2
-    developer_ergonomics: 25.0
+    contract_quality: 53.8
+    developer_ergonomics: 40.7
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 35.0
+    operational_transparency: 23.8
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 5
+      derived: 1
+      marker_coverage: 16.7
+      total: 6
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -367,5 +487,7 @@ tags:
 - Live Streaming
 - Multistreaming
 - Video Streaming
+- WebSocket
+- MCP
 website: https://restream.io
 ---

@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - baseURL: https://api.turbodocx.com
@@ -171,6 +183,27 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/TurboDocx
+- group: other
+  href: https://artifacts.apis.io/turbodocx/privacy/turbodocx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/turbodocx-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/turbodocx/quickstart
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://turbodocx.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.turbodocx.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.turbodocx.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-21'
   detail: Docs site returns HTML with JavaScript rendering and no machine‑readable OpenAPI spec.
@@ -217,12 +250,12 @@ overview: 'TurboDocx is listed with 4 APIs on the [APIs.io](https://apis.io/) ne
   The TurboDocx catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  TurboDocx''s developer surface includes getting-started guide, documentation, pricing, engineering blog, and 19 more developer resources.'
+  TurboDocx''s developer surface includes getting-started guide, documentation, pricing, engineering blog, and 24 more developer resources.'
 plans:
-- name: Turbodocx Plans Pricing
+- name: TurboDocx Plans Pricing
   plan_count: 4
   slug: turbodocx-plans-pricing
-random_paper: 2
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -237,30 +270,47 @@ rules:
     warn: 1
   slug: turbodocx-rules
 score:
-  band: thin
-  composite: 36.0
+  band: developing
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.13
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.9
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 35.6
-    contract_quality: 33.9
-    developer_ergonomics: 30.2
-    discoverability: 79.5
-    operational_transparency: 10.5
+    contract_quality: 37.0
+    developer_ergonomics: 45.8
+    discoverability: 80.4
+    operational_transparency: 11.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.1
+  previous_composite: 40.1
   provenance:
     conformance: first-party
     contracts:
@@ -275,24 +325,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 9.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/turbodocx/turbodocx-2026-11-03T145256.png
 security:
 - kind: domain-security
-  name: Turbodocx Domain Security
+  name: TurboDocx Domain Security
   slug: turbodocx-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: deliverable
   slug: turbodocx-deliverable
+  url: https://artifacts.apis.io/turbodocx/skills/turbodocx-deliverable.md
 slug: turbodocx
 tags:
 - Company

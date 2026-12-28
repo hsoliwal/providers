@@ -19,37 +19,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 1
+- acting_count: 3
   human_in_the_loop: 0
   name: Chartmetric Agentic Access
-  operation_count: 26
+  operation_count: 155
   slug: chartmetric-agentic-access
-  summary_line: 26 operations · 1 acting
+  summary_line: 155 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: https://api.chartmetric.com/api
@@ -137,7 +149,7 @@ apis:
   description: Venues used for live-event and touring data. Endpoints return the list of venues.
   name: Chartmetric Venue API
   slug: chartmetric-venue-api
-artifact_total: 33
+artifact_total: 36
 collections:
 - collection_type: open
   name: Chartmetric Albums API
@@ -164,9 +176,98 @@ collections:
   name: Chartmetric API
   slug: open-chartmetric
 common:
+- group: design
+  href: https://artifacts.apis.io/chartmetric/rules/chartmetric-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chartmetric-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chartmetric/vocabulary/chartmetric-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/chartmetric-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/chartmetric/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/chartmetric/conformance/chartmetric-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/chartmetric-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/chartmetric/llms/chartmetric-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/chartmetric-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/chartmetric/mcp/chartmetric-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/chartmetric-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/chartmetric/well-known/chartmetric-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/chartmetric-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/chartmetric/hosts/chartmetric-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chartmetric-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/chartmetric/vendors/chartmetric-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chartmetric-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://chartmetric.com/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.chartmetric.com/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.chartmetric.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://platform.chartmetric.com/signup
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://chartmetric.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://chartmetric.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://chartmetric.com/press
+- group: other
+  title: ''
+  type: Leadership
+  url: https://chartmetric.com/team
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://apidocs.chartmetric.com/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://apidocs.chartmetric.com/index
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.chartmetric.com</span
 - group: other
   href: https://artifacts.apis.io/chartmetric/capabilities/chartmetric-capability-edges.yml
-  title: ''
+  title: Chartmetric Business Capability Map
   type: CapabilityMap
   url: capabilities/chartmetric-capability-edges.yml
 - group: agent
@@ -219,8 +320,12 @@ common:
   title: ''
   type: Blog
   url: https://hmc.chartmetric.com/feed
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chartmetric/claude-plugins
 created: '2026-06-21'
-description: Chartmetric is a music analytics and artist-intelligence platform. Its REST API exposes the company's catalog of artists, tracks, albums, playlists, and charts along with cross-platform streaming, social, and radio statistics across Spotify, Apple Music, YouTube, TikTok, Instagram, and more, plus a unified search endpoint.
+description: Chartmetric provides music data intelligence for artists, labels, managers and industry professionals. Its platform aggregates streaming, social and radio metrics from over 40 services including Spotify, Apple Music, YouTube, TikTok and Instagram. The REST API offers access to catalog data, charts, audience demographics, playlist tracking and a unified search across artists, tracks, albums and playlists, enabling data‑driven decisions in music marketing and talent management.
 finops:
 - has_sources: true
   method: generated
@@ -239,18 +344,18 @@ modified: '2026-06-21'
 name: Chartmetric
 nav: Providers
 network: true
-overview: 'Chartmetric publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Charts API, Search API, Album API, and 14 more. Tagged areas include Music, Analytics, Artist Intelligence, Streaming, and Charts.
+overview: 'Chartmetric publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Charts API, Search API, Album API, and 14 more. Tagged areas include Music, Analytics, Artist Intelligence, Streaming, and Charts.
 
 
   The Chartmetric catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Chartmetric''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Chartmetric''s developer surface includes support, signup flow, pricing, API reference, getting-started guide, authentication, documentation, and 26 more developer resources.'
 plans:
 - name: Chartmetric Plans Pricing
   plan_count: 4
   slug: chartmetric-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Chartmetric Rate Limits
@@ -269,40 +374,59 @@ rules:
     warn: 7
   slug: chartmetric-rules
 score:
-  band: thin
-  composite: 29.6
+  band: developing
+  composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.24
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 47.5
+    artifact_dirs: 27
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 13.6
-    contract_quality: 52.0
-    developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 28.7
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 64.4
+    developer_ergonomics: 58.7
+    discoverability: 78.3
+    operational_transparency: 26.2
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 68.0
-      total: 25
+      marker_coverage: 100.0
+      total: 17
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -317,6 +441,17 @@ security:
   name: Chartmetric Domain Security
   slug: chartmetric-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: chartmetric-artist-overview
+  slug: chartmetric-artist-overview
+  url: https://artifacts.apis.io/chartmetric/skills/chartmetric-artist-overview.md
+- name: chartmetric-get-track-overview
+  slug: chartmetric-get-track-overview
+  url: https://artifacts.apis.io/chartmetric/skills/chartmetric-get-track-overview.md
+- name: chartmetric-playlist-fetch-details
+  slug: chartmetric-playlist-fetch-details
+  url: https://artifacts.apis.io/chartmetric/skills/chartmetric-playlist-fetch-details.md
 slug: chartmetric
 tags:
 - Music

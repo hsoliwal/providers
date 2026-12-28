@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: API for PVGIS providing solar radiation and photovoltaic performance data
@@ -74,10 +86,21 @@ name: PVGIS
 nav: Providers
 network: true
 overview: PVGIS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Solar, Renewables, Data, and European Commission.
-random_paper: 1
+random_paper: 33
 score:
   band: minimal
-  composite: 4.1
+  composite: 3.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 13.2
+      score: 2.8
+      weight: 0.15
+    base: 5.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.8
   coverage:
     artifact_dirs: 8
     catalog_earned: 30.0
@@ -93,7 +116,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 53.6
     operational_transparency: 0.0
-  previous_composite: 4.1
+  previous_composite: 3.8
   provenance:
     mcp: unknown
   regulatory:
@@ -101,9 +124,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -112,7 +135,7 @@ score:
 screenshot: https://apis.io/screenshots/pvgis/pvgis-2026-10-11T112936.png
 security:
 - kind: domain-security
-  name: Pvgis Domain Security
+  name: PVGIS Domain Security
   slug: pvgis-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: pvgis

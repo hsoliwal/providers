@@ -19,34 +19,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-11-06'
+  score: 52.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
-  name: Karada Agentic Access
+  name: Karada AI Agentic Access
   operation_count: 74
   slug: karada-agentic-access
   summary_line: 74 operations · 43 acting
@@ -59,6 +71,7 @@ apis:
   slug: karada-admin-api
 - baseURL: https://api.karada.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The auth API from Karada AI — 4 operation(s) for auth.
   name: Karada AI Auth API
   slug: karada-auth-api
@@ -84,6 +97,7 @@ apis:
   slug: karada-gateway-api
 - baseURL: https://api.karada.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The marketplace API from Karada AI — 5 operation(s) for marketplace.
   name: Karada AI Marketplace API
   slug: karada-marketplace-api
@@ -99,6 +113,7 @@ apis:
   slug: karada-newsletter-api
 - baseURL: https://api.karada.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The pricing API from Karada AI — 1 operation(s) for pricing.
   name: Karada AI Pricing API
   slug: karada-pricing-api
@@ -129,6 +144,11 @@ apis:
   slug: karada-user-api
 artifact_total: 23
 common:
+- group: other
+  href: https://artifacts.apis.io/karada/capabilities/karada-capability-edges.yml
+  title: Karada AI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/karada-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/karada/agentic-access/karada-agentic-access.yml
   title: ''
@@ -244,6 +264,43 @@ common:
   title: ''
   type: Login
   url: https://karada.ai/login
+- group: commercial
+  href: https://artifacts.apis.io/karada/terms/karada-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/karada-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/karada/privacy/karada-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/karada-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/karada/eligibility/karada-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/karada-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/karada/ai-preferences/karada-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/karada-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/karada/data-license/karada-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/karada-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://karada.ai/.well-known/skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.karada.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.karada.ai/.well-known/skills/index.json
 created: '2026-10-17'
 description: Karada AI provides an infrastructure platform that turns APIs into Go MCP (Model Context Protocol) servers with one‑click plugins and gateways. It offers tools to auto‑compile APIs into MCP servers, keep them in sync via CI/CD, and publish to a registry for use across AI assistants like Claude, Cursor, and others. The platform includes a free starter tier, detailed documentation, pricing plans, a blog, and community support via Discord.
 image: https://karada.ai/og.png?v=20260917
@@ -256,15 +313,15 @@ modified: '2026-10-17'
 name: Karada AI
 nav: Providers
 network: true
-overview: 'Karada AI publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Auth API, Billing API, and 12 more. Tagged areas include Company, Artificial Intelligence, Platform, MCP, and Automation.
+overview: 'Karada AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Admin API, Auth API, Billing API, and 12 more. Tagged areas include Company, Artificial Intelligence, Platform, MCP, and Automation.
 
 
   The Karada AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Karada AI''s developer surface includes authentication, support, getting-started guide, API reference, documentation, pricing, engineering blog, and 18 more developer resources.'
+  Karada AI''s developer surface includes authentication, support, getting-started guide, API reference, documentation, pricing, engineering blog, and 27 more developer resources.'
 plans:
-- name: Karada Plans Pricing
+- name: Karada AI Plans Pricing
   plan_count: 4
   slug: karada-plans-pricing
 random_paper: 12
@@ -282,24 +339,41 @@ rules:
     warn: 9
   slug: karada-rules
 score:
-  band: thin
-  composite: 37.2
+  band: developing
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.86
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 40.2
-    developer_ergonomics: 31.5
+    contract_quality: 43.8
+    developer_ergonomics: 48.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 45.8
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -315,29 +389,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/karada/karada-2026-11-03T134316.png
 security:
 - kind: authentication
-  name: Karada Authentication
+  name: Karada AI Authentication
   slug: karada-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Karada Domain Security
+  name: Karada AI Domain Security
   slug: karada-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: karada-auth-login-flow
   slug: karada-auth-login-flow
+  url: https://artifacts.apis.io/karada/skills/karada-auth-login-flow.md
 - name: karada-billing-checkout
   slug: karada-billing-checkout
+  url: https://artifacts.apis.io/karada/skills/karada-billing-checkout.md
 slug: karada
 tags:
 - Company

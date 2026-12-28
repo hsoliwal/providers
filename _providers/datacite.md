@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Datacite Agentic Access
+  name: DataCite Agentic Access
   operation_count: 42
   slug: datacite-agentic-access
   summary_line: 42 operations · 14 acting
@@ -59,16 +71,19 @@ apis:
   slug: datacite-event-data-api
 - baseURL: https://api.datacite.org
   baseurl_source: declared
+  conformant_ops: 3
   description: Activities
   name: DataCite Activities API
   slug: datacite-activities-api
 - baseURL: https://api.datacite.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Client Prefixes
   name: DataCite Client Prefixes API
   slug: datacite-client-prefixes-api
 - baseURL: https://api.datacite.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Clients
   name: DataCite Clients API
   slug: datacite-clients-api
@@ -84,16 +99,19 @@ apis:
   slug: datacite-heartbeat-api
 - baseURL: https://api.datacite.org
   baseurl_source: declared
+  conformant_ops: 0
   description: Prefixes
   name: DataCite Prefixes API
   slug: datacite-prefixes-api
 - baseURL: https://api.datacite.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Provider Prefixes
   name: DataCite Provider Prefixes API
   slug: datacite-provider-prefixes-api
 - baseURL: https://api.datacite.org
   baseurl_source: declared
+  conformant_ops: 0
   description: Providers
   name: DataCite Providers API
   slug: datacite-providers-api
@@ -109,6 +127,7 @@ apis:
   slug: datacite-report-types-api
 - baseURL: https://api.datacite.org
   baseurl_source: declared
+  conformant_ops: 2
   description: Reports
   name: DataCite Reports API
   slug: datacite-reports-api
@@ -124,6 +143,7 @@ apis:
   slug: datacite-status-api
 - baseURL: https://api.datacite.org/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: DOIs
   name: DataCite Dois API
   slug: datacite-dois-api
@@ -174,7 +194,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/datacite/capabilities/datacite-capability-edges.yml
-  title: ''
+  title: DataCite Business Capability Map
   type: CapabilityMap
   url: capabilities/datacite-capability-edges.yml
 - group: agent
@@ -257,7 +277,7 @@ description: DataCite is a leading global non-profit organization that provides 
 finops:
 - has_sources: false
   method: generated
-  name: Datacite Finops
+  name: DataCite Finops
   primary_unit: ''
   service_category: ''
   slug: datacite-finops
@@ -277,7 +297,7 @@ modified: '2026-06-12'
 name: DataCite
 nav: Providers
 network: true
-overview: 'DataCite publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Client Prefixes API, Clients API, and 13 more. Tagged areas include DOI, Persistent Identifiers, Scholarly Metadata, Research Data, and Open Science.
+overview: 'DataCite publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Activities API, Client Prefixes API, Clients API, and 13 more. Tagged areas include DOI, Persistent Identifiers, Scholarly Metadata, Research Data, and Open Science.
 
 
   The DataCite catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -285,13 +305,13 @@ overview: 'DataCite publishes 16 API contracts indexed on the [APIs.io](https://
 
   DataCite''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
 plans:
-- name: Datacite Plans Pricing
+- name: DataCite Plans Pricing
   plan_count: 6
   slug: datacite-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 5
-  name: Datacite Rate Limits
+  name: DataCite Rate Limits
   slug: datacite-rate-limits
 rules:
 - authorship: generated
@@ -308,7 +328,24 @@ rules:
   slug: datacite-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 18.4
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.48
   coverage:
     artifact_dirs: 18
     catalog_earned: 55.5
@@ -316,15 +353,15 @@ score:
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 59.2
-    developer_ergonomics: 26.2
+    contract_quality: 64.8
+    developer_ergonomics: 25.6
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 31.4
+    operational_transparency: 26.2
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     contracts:
@@ -337,9 +374,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -347,13 +384,13 @@ score:
 screenshot: https://apis.io/screenshots/datacite/datacite-2026-06-20T175634.png
 security:
 - kind: authentication
-  name: Datacite Authentication
+  name: DataCite Authentication
   slug: datacite-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Datacite Domain Security
+  name: DataCite Domain Security
   slug: datacite-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: datacite
 tags:
 - DOI

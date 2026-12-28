@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -97,7 +109,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/aptean/capabilities/aptean-capability-edges.yml
-  title: ''
+  title: Aptean Business Capability Map
   type: CapabilityMap
   url: capabilities/aptean-capability-edges.yml
 - group: other
@@ -201,6 +213,31 @@ common:
   title: ''
   type: Website
   url: https://www.aptean.com/en-US/
+- group: commercial
+  href: https://artifacts.apis.io/aptean/terms/aptean-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aptean-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aptean/privacy/aptean-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aptean-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aptean/compliance/aptean-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aptean-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aptean/eligibility/aptean-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aptean-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptean/data-license/aptean-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aptean-data-license.yml
 created: '2026-07-17'
 description: Aptean is a global provider of industry-specific, AI-powered enterprise software — ERP, CRM, supply chain and compliance solutions — for manufacturing, distribution, food & beverage, transportation and other complex industries. Headquartered in Alpharetta, Georgia and backed by Insight Partners, Aptean serves roughly 5,000 customers worldwide. Its developer-facing surface is the Aptean Integration Platform (AIP), an event/webhook integration API where products publish events against event definitions and consumer tenants subscribe to receive them, secured with Bearer JWT and APIM subscription headers.
 image: https://images.ctfassets.net/grb5fvwhwnyo/6dl4ftg2p3o3438k9XcowL/feecf05daaad11081daa4b57173423a8/Default-og-image.webp
@@ -209,14 +246,14 @@ modified: '2026-07-18'
 name: Aptean
 nav: Providers
 network: true
-overview: 'Aptean publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Consumers API, Events API, Producers API, and 2 more. Tagged areas include Company, Manufacturing, ERP, Supply Chain, and Integration.
+overview: 'Aptean publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Consumers API, Events API, Producers API, and 2 more. Tagged areas include Company, Manufacturing, ERP, Supply Chain, and Integration.
 
 
   The Aptean catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Aptean''s developer surface includes authentication, sandbox, documentation, API reference, engineering blog, support, and 17 more developer resources.'
-random_paper: 9
+  Aptean''s developer surface includes authentication, sandbox, documentation, API reference, engineering blog, support, and 22 more developer resources.'
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -232,23 +269,40 @@ rules:
   slug: aptean-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.7
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 52.1
-    developer_ergonomics: 44.6
+    contract_quality: 53.0
+    developer_ergonomics: 43.6
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 42.1
+    operational_transparency: 11.9
+  previous_composite: 44.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -264,9 +318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -289,8 +343,10 @@ skill_count: 2
 skills:
 - name: Publish an event on the Aptean Integration Platform
   slug: aptean-publish-event
+  url: https://artifacts.apis.io/aptean/skills/aptean-publish-event.md
 - name: Subscribe a consumer and receive Aptean events by webhook
   slug: aptean-subscribe-consumer
+  url: https://artifacts.apis.io/aptean/skills/aptean-subscribe-consumer.md
 slug: aptean
 tags:
 - Company

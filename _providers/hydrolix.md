@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.6
-  scored_at: '2026-11-06'
+  score: 12.6
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Configure and manage a Hydrolix cluster — orgs, projects, tables, transforms, functions, jobs, and service accounts.
@@ -130,6 +142,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hydrolix-domain-security.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/hydrolix/grafana-datasource-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/hydrolix/hydrolix-ai-toolkit
 created: '2026-07-17'
 description: 'Hydrolix is a real-time log analytics and observability platform built as a streaming data lake: it decouples ingest, storage, and compute so teams can retain full-fidelity log and event data cost-effectively for 15+ months while still serving low-latency queries and dashboards. Data is ingested through an HTTP Streaming API, Amazon Kinesis / Data Firehose, S3 autoingest, and OpenTelemetry, then queried with the ClickHouse SQL dialect via a Query API, MCP server, and connectors for Grafana, Trino, Spark/Databricks, and Splunk. Hydrolix deploys in the customer''s own cloud (BYOC on AWS/GCP/Kubernetes) and exposes a Config API, Stream API, and Query API, a hdxcli command-line tool, and an official Model Context Protocol server.'
 image: https://avatars.githubusercontent.com/u/50281978?v=4
@@ -145,11 +165,22 @@ network: true
 overview: 'Hydrolix is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Observability, Log Analytics, Data Lake, and Streaming.
 
 
-  Hydrolix''s developer surface includes documentation, API reference, signup flow, CLI, authentication, and 12 more developer resources.'
-random_paper: 19
+  Hydrolix''s developer surface includes documentation, API reference, signup flow, CLI, authentication, and 14 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 19.8
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 20.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.59
   coverage:
     artifact_dirs: 14
     catalog_earned: 40.0
@@ -162,10 +193,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 51.2
     discoverability: 76.7
-    operational_transparency: 10.5
-  previous_composite: 19.8
+    operational_transparency: 11.9
+  previous_composite: 19.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -175,9 +206,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -197,6 +228,7 @@ skill_count: 1
 skills:
 - name: Explore databases and run a SELECT query
   slug: hydrolix-explore-and-query
+  url: https://artifacts.apis.io/hydrolix/skills/hydrolix-explore-and-query.md
 slug: hydrolix
 tags:
 - Company

@@ -17,27 +17,39 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 15.9
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: TJX Companies requires EDI compliance for all resale vendors, supporting purchase orders (850), purchase order acknowledgements (855), advanced shipping notices (856), invoices (810), motor carrier lo
@@ -48,6 +60,36 @@ apis:
   slug: tjx-supplierone
 artifact_total: 26
 common:
+- group: auth
+  href: https://artifacts.apis.io/tjx/security/tjx-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/tjx-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/tjx/security/tjx-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/tjx-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/tjx/well-known/tjx-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tjx-security.txt
+- group: agent
+  href: https://artifacts.apis.io/tjx/well-known/tjx-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tjx-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tjx/hosts/tjx-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tjx-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tjx/vendors/tjx-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tjx-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/tjx/plans/tjx-plans-pricing.yml
   title: ''
@@ -92,6 +134,14 @@ common:
   title: ''
   type: Suppliers
   url: https://diweb.dicentral.com/tjx/SignUp/GetStarted.aspx
+coverage:
+  checked: '2026-12-11'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found despite probing known API hosts.
+  evidence:
+  - status: 404
+    url: https://api.tjx.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-11-27'
 description: The TJX Companies, Inc. is an American multinational off-price department store corporation headquartered in Framingham, Massachusetts, ranked No. 80 on the 2024 Fortune 500 list. Operating over 4,800 stores across nine countries and three continents under brands including T.J. Maxx, Marshalls, HomeGoods, Sierra, HomeSense (US), and Winners, HomeSense, Marshalls (Canada), TJX provides supplier and vendor integration through EDI and web-based portal platforms. Supplier connectivity is handled via Oracle iSupplier, SupplierOne, and the DiCentral ASN Vendor Portal, supporting purchase orders, advanced shipping notices, invoicing, and payment tracking.
 features:
@@ -110,7 +160,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Tjx Finops
+  name: TJX Companies Finops
   primary_unit: ''
   service_category: Retail
   slug: tjx-finops
@@ -132,10 +182,6 @@ integrations:
 - description: EDI integration solution for TJX trading partner compliance.
   name: Cleo
 layout: provider
-mcp_servers:
-- description: Remote MCP server at mcp.spscommerce.com over HTTP.
-  name: TJX Companies MCP Server
-  slug: tjx
 modified: '2026-07-25'
 name: TJX Companies
 nav: Providers
@@ -143,9 +189,9 @@ network: true
 overview: 'TJX Companies is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Retail, Off-Price, Fortune 100, Supply Chain, and EDI.
 
 
-  TJX Companies'' developer surface includes documentation, developer portal, and 8 more developer resources.'
+  TJX Companies'' developer surface includes documentation, developer portal, and 14 more developer resources.'
 plans:
-- name: Tjx Plans Pricing
+- name: TJX Companies Plans Pricing
   plan_count: 1
   slug: tjx-plans-pricing
 press:
@@ -164,29 +210,40 @@ press:
 - date: ''
   title: Retailers Embracing AI
   url: https://logisticsti.com/insights/f/retailers-embracing-ai
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Tjx Rate Limits
+  name: TJX Companies Rate Limits
   slug: tjx-rate-limits
 score:
-  band: minimal
-  composite: 10.5
+  band: emerging
+  composite: 13.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    base: 13.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.57
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 18
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 60.0
-    operational_transparency: 7.9
+    developer_ergonomics: 18.6
+    discoverability: 67.9
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -194,17 +251,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.5
-  provenance:
-    mcp: first-party
+  previous_composite: 13.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -213,9 +269,13 @@ score:
 screenshot: https://apis.io/screenshots/tjx/tjx-2026-06-20T195419.png
 security:
 - kind: domain-security
-  name: Tjx Domain Security
+  name: TJX Companies Domain Security
   slug: tjx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: TJX Companies Vulnerability Disclosure
+  slug: tjx-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: tjx
 tags:
 - Retail

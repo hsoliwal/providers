@@ -17,33 +17,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
-api_count: 5
+  score: 32.4
+  scored_at: '2026-12-26'
+api_count: 4
 apis:
-- baseURL: https://sandbox.fhir.elationemr.com
-  baseurl_source: spec
-  description: FHIR‑based data platform API providing access to clinical data and analytics.
-  name: Kodjin API
-  slug: kodjin-api
 - baseURL: https://sandbox.fhir.elationemr.com
   baseurl_source: declared
   description: The Auth API from Kodjin — 3 operation(s) for auth.
@@ -64,7 +71,7 @@ apis:
   description: The Terminology API from Kodjin — 1 operation(s) for terminology.
   name: Kodjin Terminology API
   slug: kodjin-terminology-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: design
   href: https://artifacts.apis.io/kodjin/rules/kodjin-rules.yml
@@ -158,6 +165,31 @@ common:
   title: ''
   type: Blog
   url: https://kodjin.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/kodjin/terms/kodjin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kodjin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kodjin/privacy/kodjin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kodjin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kodjin/eligibility/kodjin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kodjin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kodjin/ai-preferences/kodjin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kodjin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kodjin/data-license/kodjin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kodjin-data-license.yml
 coverage:
   checked: '2026-10-14'
   detail: No OpenAPI or other machine‑readable contract was found on the provider's API hosts.
@@ -200,14 +232,14 @@ modified: '2026-10-13'
 name: Kodjin
 nav: Providers
 network: true
-overview: 'Kodjin is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Auth API, Fhir API, and 3 more. Tagged areas include Company, Low-Code, Platform, Automation, and Integration.
+overview: 'Kodjin is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Auth API, Fhir API, Patient API, and 1 more. Tagged areas include Company, Low-Code, Platform, Automation, and Integration.
 
 
   The Kodjin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kodjin''s developer surface includes changelog, getting-started guide, documentation, engineering blog, and 16 more developer resources.'
-random_paper: 15
+  Kodjin''s developer surface includes changelog, getting-started guide, documentation, engineering blog, and 21 more developer resources.'
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -222,24 +254,41 @@ rules:
     warn: 1
   slug: kodjin-rules
 score:
-  band: emerging
-  composite: 22.6
+  band: thin
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.61
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 60.8
+    artifact_dirs: 24
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 25.8
-    developer_ergonomics: 16.7
-    discoverability: 69.6
-    operational_transparency: 7.9
-  previous_composite: 29.7
+    contract_quality: 29.4
+    developer_ergonomics: 32.6
+    discoverability: 78.6
+    operational_transparency: 14.3
+  previous_composite: 32.6
   provenance:
     conformance: derived
     contracts:
@@ -253,10 +302,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -265,7 +314,7 @@ security:
 - kind: domain-security
   name: Kodjin Domain Security
   slug: kodjin-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: kodjin
 tags:
 - Company

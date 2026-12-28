@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The Sherwin-Williams Supplier API enables B2B partners to integrate supply chain workflows, manage purchase orders, submit invoices, and exchange product and inventory data with Sherwin-Williams enter
@@ -104,12 +116,12 @@ created: '2025-03-01'
 description: The Sherwin-Williams Company is a global leader in the paint and coatings industry, offering products for consumers, contractors, industrial clients, and commercial builders. Sherwin-Williams provides B2B API and EDI integration capabilities for suppliers and trading partners to connect with their enterprise supply chain and retail operations.
 examples:
 - key_count: 3
-  name: Sherwin Williams Supplier Order Example
+  name: Sherwin-Williams Supplier Order Example
   slug: sherwin-williams-supplier-order-example
 finops:
 - has_sources: true
   method: generated
-  name: Sherwin Williams Finops
+  name: Sherwin-Williams Finops
   primary_unit: ''
   service_category: B2B Supply Chain
   slug: sherwin-williams-finops
@@ -123,7 +135,7 @@ json_schemas:
   property_count: 15
   slug: sherwin-williams-supplier
 json_structures:
-- name: Sherwin Williams Product Structure
+- name: Sherwin-Williams Product Structure
   property_count: 0
   slug: sherwin-williams-product-structure
 jsonld:
@@ -141,7 +153,7 @@ overview: 'Sherwin-Williams is listed with 2 APIs on the [APIs.io](https://apis.
 
   The Sherwin-Williams catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
 plans:
-- name: Sherwin Williams Plans Pricing
+- name: Sherwin-Williams Plans Pricing
   plan_count: 1
   slug: sherwin-williams-plans-pricing
 press:
@@ -160,10 +172,10 @@ press:
 - date: ''
   title: Sherwin-Williams Positions Itself as the One Partner for ...
   url: https://www.prnewswire.com/news-releases/sherwin-williams-positions-itself-as-the-one-partner-for-data-center-construction-302764452.html
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 1
-  name: Sherwin Williams Rate Limits
+  name: Sherwin-Williams Rate Limits
   slug: sherwin-williams-rate-limits
 rules:
 - authorship: generated
@@ -191,7 +203,18 @@ rules:
   slug: sherwin-williams-rules
 score:
   band: emerging
-  composite: 23.7
+  composite: 23.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 15.1
+      score: 16.5
+      weight: 0.15
+    base: 23.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.3
   coverage:
     artifact_dirs: 16
     catalog_earned: 62.0
@@ -201,21 +224,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 22.7
-    developer_ergonomics: 9.5
+    contract_quality: 27.0
+    developer_ergonomics: 9.3
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 23.7
+    operational_transparency: 9.5
+  previous_composite: 23.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -224,7 +248,7 @@ score:
 screenshot: https://apis.io/screenshots/sherwin-williams/sherwin-williams-2026-06-20T193801.png
 security:
 - kind: domain-security
-  name: Sherwin Williams Domain Security
+  name: Sherwin-Williams Domain Security
   slug: sherwin-williams-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sherwin-williams

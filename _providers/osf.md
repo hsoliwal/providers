@@ -13,30 +13,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Open Science Framework API v2 provides programmatic access to projects, registrations, files, and other research resources.
@@ -246,7 +258,7 @@ artifact_total: 43
 common:
 - group: other
   href: https://artifacts.apis.io/osf/capabilities/osf-capability-edges.yml
-  title: ''
+  title: OSF Business Capability Map
   type: CapabilityMap
   url: capabilities/osf-capability-edges.yml
 - group: design
@@ -341,6 +353,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/centerforopenscience/workspace/osf
+- group: commercial
+  href: https://artifacts.apis.io/osf/terms/osf-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/osf-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/osf/privacy/osf-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/osf-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/osf/eligibility/osf-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/osf-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/osf/ai-preferences/osf-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/osf-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/osf/data-license/osf-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/osf-data-license.yml
 created: '2026-10-13'
 description: OSF (Open Science Framework) is a free, open-source platform that supports the entire research lifecycle, enabling collaboration, data sharing, and reproducible workflows. Researchers can register projects, collect data, manage materials, and publish results, all while integrating with tools like Dropbox, GitHub, and more. The platform emphasizes openness, inclusivity, and long-term preservation of scholarly outputs.
 layout: provider
@@ -348,14 +385,14 @@ modified: '2026-10-13'
 name: OSF
 nav: Providers
 network: true
-overview: 'OSF publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Applications API, Base API, and 38 more. Tagged areas include Company, Open Science, Research, Collaboration, and Platform.
+overview: 'OSF publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Actions API, Applications API, Base API, and 38 more. Tagged areas include Company, Open Science, Research, Collaboration, and Platform.
 
 
   The OSF catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OSF''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
-random_paper: 16
+  OSF''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -371,27 +408,44 @@ rules:
   slug: osf-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 15.1
+      score: 11.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.33
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 23.4
     contract_governance: 35.6
-    contract_quality: 48.4
-    developer_ergonomics: 30.2
+    contract_quality: 49.4
+    developer_ergonomics: 38.8
     discoverability: 62.5
-    operational_transparency: 5.3
-  previous_composite: 42.1
+    operational_transparency: 9.5
+  previous_composite: 35.3
   provenance:
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 40
@@ -406,17 +460,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/osf/osf-2026-11-03T140744.png
 security:
 - kind: domain-security
-  name: Osf Domain Security
+  name: OSF Domain Security
   slug: osf-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: osf

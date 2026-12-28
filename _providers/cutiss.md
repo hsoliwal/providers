@@ -15,34 +15,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.6
-  scored_at: '2026-11-06'
+  score: 9.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cutiss Agentic Access
+  name: CUTISS Agentic Access
   operation_count: 15
   slug: cutiss-agentic-access
   summary_line: 15 operations
@@ -55,7 +67,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/cutiss/capabilities/cutiss-capability-edges.yml
-  title: ''
+  title: CUTISS Business Capability Map
   type: CapabilityMap
   url: capabilities/cutiss-capability-edges.yml
 - group: company
@@ -187,6 +199,16 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/cutiss-problem-types.yml
+- group: commercial
+  href: https://artifacts.apis.io/cutiss/terms/cutiss-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cutiss-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cutiss/privacy/cutiss-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cutiss-privacy-policy.yml
 created: '2026-08-11'
 description: 'CUTISS AG is a Swiss late-stage clinical TechBio company headquartered at the Bio-Technopark in Schlieren, Zurich, founded in 2017 as a spin-off of the Tissue Biology Research Unit (TBRU) at the University of Zurich and the University Children''s Hospital Zurich, and accelerated through Wyss Zurich. Its lead product, denovoSkin, is a first-in-class bioengineered, personalized dermo-epidermal skin graft grown from a small biopsy of a patient''s own skin to treat large and deep skin defects in children and adults; it holds Orphan Drug Designation for burns from Swissmedic, the EMA and the FDA and is in late-stage clinical development. With CSEM the company built denovoCast, described as the world''s first machine for automated production of personalized human skin tissue, funded in part by Innosuisse and EU Horizon 2020. CUTISS has raised roughly CHF 50 million and employs around 50 people. It is a therapeutics manufacturer, not a software vendor: it publishes no product API,
   no developer portal, no SDKs and no pricing. The only machine-readable API on its public host is the WordPress REST API behind cutiss.swiss, which serves the newsroom, blog, corporate pages, team directory, teams taxonomy and media library as JSON, read-only without credentials.'
@@ -199,33 +221,44 @@ network: true
 overview: 'CUTISS publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Regenerative Medicine, Tissue Engineering, and Life Sciences.
 
 
-  CUTISS''s developer surface includes engineering blog, product news, support, authentication, and 26 more developer resources.'
+  CUTISS''s developer surface includes engineering blog, product news, support, authentication, and 28 more developer resources.'
 plans:
-- name: Cutiss Plans Pricing
+- name: CUTISS Plans Pricing
   plan_count: 0
   slug: cutiss-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 0
-  name: Cutiss Rate Limits
+  name: CUTISS Rate Limits
   slug: cutiss-rate-limits
 score:
   band: emerging
-  composite: 16.8
+  composite: 17.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 12.1
+      score: 15.1
+      weight: 0.15
+    base: 17.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.92
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 25.6
-    discoverability: 58.0
+    developer_ergonomics: 29.7
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -235,7 +268,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 17.8
+  previous_composite: 17.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -246,9 +279,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -257,21 +290,24 @@ score:
 screenshot: https://apis.io/screenshots/cutiss/cutiss-2026-09-02T145209.png
 security:
 - kind: authentication
-  name: Cutiss Authentication
+  name: CUTISS Authentication
   slug: cutiss-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Cutiss Domain Security
+  name: CUTISS Domain Security
   slug: cutiss-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: cutiss-harvest-press-assets
   slug: cutiss-harvest-press-assets
+  url: https://artifacts.apis.io/cutiss/skills/cutiss-harvest-press-assets.md
 - name: cutiss-map-organization
   slug: cutiss-map-organization
+  url: https://artifacts.apis.io/cutiss/skills/cutiss-map-organization.md
 - name: cutiss-monitor-newsroom
   slug: cutiss-monitor-newsroom
+  url: https://artifacts.apis.io/cutiss/skills/cutiss-monitor-newsroom.md
 slug: cutiss
 tags:
 - Company

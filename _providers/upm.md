@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: UPM's own Shibboleth identity provider, publishing conforming SAML 2.0 and SAML 1.1 metadata at its entityID (HTTP 200, application/xml, verified 2026-09-01). Asserts the scope upm.edu.my, carries HTT
@@ -158,12 +170,12 @@ description: 'Universiti Putra Malaysia (UPM) is a Malaysian public research uni
   publishes conforming SAML 2.0 metadata for its own Shibboleth identity provider at idf.upm.edu.my, registered in eduGAIN through SIFULAN, the Malaysian Access Federation, since 2020. UPM is also a Crossref member in its own right, holding DOI prefix 10.47836 across roughly 5,900 registered DOIs for its Pertanika and UPM Press journals. What UPM does not have is any interface for its student, staff and administrative systems: the Putra portal, SMP and the study portal sit behind UPM-ID single sign-on with no public contract, there is no open-data portal, no course-catalog API, no institutional GitHub organisation, and no llms.txt, sitemap or security.txt on the main site.'
 examples:
 - key_count: 17
-  name: Upm Psasir Eprint Export
+  name: Universiti Putra Malaysia Psasir Eprint Export
   slug: upm-psasir-eprint-export
 finops:
 - has_sources: true
   method: generated
-  name: Upm Finops
+  name: Universiti Putra Malaysia Finops
   primary_unit: ''
   service_category: Education
   slug: upm-finops
@@ -183,7 +195,7 @@ modified: '2026-09-01'
 name: Universiti Putra Malaysia
 nav: Providers
 network: true
-overview: 'Universiti Putra Malaysia publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Export API, OAI PMH API, REST API, and 5 more. Tagged areas include University, Higher Education, Education, Malaysia, and Public Research University.
+overview: 'Universiti Putra Malaysia publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Export API, OAI PMH API, REST API, and 5 more. Tagged areas include University, Higher Education, Education, Malaysia, and Public Research University.
 
 
   The Universiti Putra Malaysia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -191,13 +203,13 @@ overview: 'Universiti Putra Malaysia publishes 8 API contracts indexed on the [A
 
   Universiti Putra Malaysia''s developer surface includes authentication, code examples, and 14 more developer resources.'
 plans:
-- name: Upm Plans Pricing
+- name: Universiti Putra Malaysia Plans Pricing
   plan_count: 2
   slug: upm-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Upm Rate Limits
+  name: Universiti Putra Malaysia Rate Limits
   slug: upm-rate-limits
 rules:
 - authorship: generated
@@ -214,7 +226,18 @@ rules:
   slug: upm-rules
 score:
   band: emerging
-  composite: 19.7
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 18.4
+      score: 12.4
+      weight: 0.15
+    base: 20.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.52
   coverage:
     artifact_dirs: 19
     catalog_earned: 53.0
@@ -224,12 +247,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 24.0
-    developer_ergonomics: 21.4
+    contract_quality: 27.5
+    developer_ergonomics: 20.9
     discoverability: 62.5
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -237,11 +260,11 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 19.7
+  previous_composite: 19.5
   provenance:
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 4
       marker_coverage: 100.0
       total: 4
@@ -250,9 +273,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -261,11 +284,11 @@ score:
 screenshot: https://apis.io/screenshots/upm/upm-2026-06-20T200449.png
 security:
 - kind: authentication
-  name: Upm Authentication
+  name: Universiti Putra Malaysia Authentication
   slug: upm-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Upm Domain Security
+  name: Universiti Putra Malaysia Domain Security
   slug: upm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: upm

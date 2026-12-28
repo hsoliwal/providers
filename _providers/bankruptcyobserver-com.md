@@ -18,32 +18,44 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Bankruptcy Observer MCP — agent-first access to US business bankruptcy filings, dockets, documents, and answers from the court record. Free name/case-number lookups; subscribe for full access.
   name: Bankruptcy Observer MCP
   slug: bankruptcy-observer-mcp
-artifact_total: 5
+artifact_total: 4
 common:
 - group: auth
   href: https://artifacts.apis.io/bankruptcyobserver-com/authentication/bankruptcyobserver-com-authentication.yml
@@ -126,6 +138,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.bankruptcyobserver.com/privacy
+- group: other
+  href: https://artifacts.apis.io/bankruptcyobserver-com/privacy/bankruptcyobserver-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bankruptcyobserver-com-privacy-policy.yml
 created: '2026-11-02'
 description: Stay ahead of US business bankruptcies without repeatedly checking bankruptcy websites. Get next-morning alerts, verify changes against the court record, and connect your AI agent through MCP for case-specific answers. Standard and Heavy include a 7-day free trial. Cancel anytime.
 image: https://www.bankruptcyobserver.com/BKO/assets/images/bko_with_coffee.jpg
@@ -141,37 +158,49 @@ network: true
 overview: 'BankruptcyObserver is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Bankruptcy, Finance, Legal, Alerts, and US.
 
 
-  BankruptcyObserver''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 11 more developer resources.'
-random_paper: 23
-scopes:
-- name: Bankruptcyobserver Com Scopes
-  scope_count: 0
-  slug: bankruptcyobserver-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  BankruptcyObserver''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 12 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 20.1
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    base: 25.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.35
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 29.8
-    discoverability: 65.0
+    developer_ergonomics: 46.5
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -180,21 +209,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Bankruptcyobserver Com Authentication
+  name: BankruptcyObserver Authentication
   slug: bankruptcyobserver-com-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Bankruptcyobserver Com Domain Security
+  name: BankruptcyObserver Domain Security
   slug: bankruptcyobserver-com-domain-security
   summary_line: TLSv1.3
 slug: bankruptcyobserver-com

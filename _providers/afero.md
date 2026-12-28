@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -236,6 +248,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/afero-cloud-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/afero/terms/afero-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/afero-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/afero/privacy/afero-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/afero-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/afero/eligibility/afero-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/afero-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/afero/data-license/afero-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/afero-data-license.yml
 created: '2026-08-02'
 description: 'Afero, Inc. is a Los Altos, California IoT platform company founded in 2014 by Joe Britt and Shin Matsumura. Afero ships an end-to-end connected-product stack: ASR secure radio modules with a hardware root of trust and an embedded Hardware Security Module, the afLib MCU libraries and Secure Linux Device SDK for firmware, a Bluetooth Low Energy and Wi-Fi onboarding path, the Afero Profile Editor low-code device-modeling tool, Java (Android) and Swift (iOS) mobile SDKs with a Softhub, and the Afero Cloud — a RESTful API at api.afero.io that lists accounts and devices, reports real-time device state, executes attribute read and write actions on connected devices, and drives the over-the-air firmware pipeline. Afero has raised $73.2M from investors including Samsung Catalyst Fund and Crosspoint Capital Partners and reports millions of deployed devices across 200+ product categories in consumer, enterprise and industrial markets.'
 image: https://cdn.afero.io/social/afero_logo_114x114.png
@@ -244,14 +276,14 @@ modified: '2026-08-02'
 name: Afero
 nav: Providers
 network: true
-overview: 'Afero publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cloud Authentication API, Cloud Users API, Cloud Devices API, and 1 more. Tagged areas include Company, IoT, IoT Platform, Connected Devices, and Device Management.
+overview: 'Afero publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Cloud Authentication API, Cloud Users API, Cloud Devices API, and 1 more. Tagged areas include Company, IoT, IoT Platform, Connected Devices, and Device Management.
 
 
   The Afero catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Afero''s developer surface includes authentication, documentation, API reference, getting-started guide, developer console, support, engineering blog, and 27 more developer resources.'
-random_paper: 21
+  Afero''s developer surface includes authentication, documentation, API reference, getting-started guide, developer console, support, engineering blog, and 31 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -266,10 +298,27 @@ rules:
     warn: 7
   slug: afero-rules
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.07
+      facet: regulatory
+      mean: 13.2
+      score: 27.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.89
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -277,18 +326,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 14.1
-    developer_ergonomics: 66.1
+    contract_quality: 17.3
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 38.0
+    operational_transparency: 28.6
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 4
       marker_coverage: 100.0
       total: 4
@@ -299,9 +348,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 25.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -324,12 +373,16 @@ skill_count: 4
 skills:
 - name: Audit the firmware inventory of an Afero device type
   slug: afero-audit-firmware-fleet
+  url: https://artifacts.apis.io/afero/skills/afero-audit-firmware-fleet.md
 - name: Control an Afero device by writing an attribute
   slug: afero-control-a-device
+  url: https://artifacts.apis.io/afero/skills/afero-control-a-device.md
 - name: Publish a firmware image and push it over the air
   slug: afero-publish-firmware-ota
+  url: https://artifacts.apis.io/afero/skills/afero-publish-firmware-ota.md
 - name: Read the state of the devices on an Afero account
   slug: afero-read-device-state
+  url: https://artifacts.apis.io/afero/skills/afero-read-device-state.md
 slug: afero
 tags:
 - Company

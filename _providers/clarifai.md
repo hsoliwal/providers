@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 240
   human_in_the_loop: 2
@@ -235,7 +247,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/clarifai/capabilities/clarifai-capability-edges.yml
-  title: ''
+  title: Clarifai Business Capability Map
   type: CapabilityMap
   url: capabilities/clarifai-capability-edges.yml
 - group: agent
@@ -300,6 +312,10 @@ common:
   title: ''
   type: FinOps
   url: finops/clarifai-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/clarifai/skills
 created: '2026-06-13'
 description: Clarifai is an AI computer vision and NLP platform providing REST and gRPC APIs for image recognition, object detection, text analysis, visual search, and custom model training. The platform enables teams to build, deploy, and manage AI across shared cloud, on-premise, and edge infrastructure with support for model inference, workflow orchestration, vector search, and dataset management.
 examples:
@@ -417,18 +433,18 @@ modified: '2026-06-13'
 name: Clarifai
 nav: Providers
 network: true
-overview: 'Clarifai publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Annotation Filters API, Annotations API, App API, and 33 more. Tagged areas include Artificial Intelligence, Computer Vision, Natural Language Processing, Image Recognition, and Object Detection.
+overview: 'Clarifai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Annotation Filters API, Annotations API, App API, and 33 more. Tagged areas include Artificial Intelligence, Computer Vision, Natural Language Processing, Image Recognition, and Object Detection.
 
 
   The Clarifai catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Clarifai''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
+  Clarifai''s developer surface includes documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
 - name: Clarifai Plans Pricing
   plan_count: 4
   slug: clarifai-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: Clarifai Rate Limits
@@ -447,7 +463,24 @@ rules:
   slug: clarifai-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.9
+      facet: regulatory
+      mean: 15.1
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.6
   coverage:
     artifact_dirs: 19
     catalog_earned: 53.3
@@ -455,15 +488,15 @@ score:
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 9.8
-    contract_quality: 41.3
-    developer_ergonomics: 28.6
+    contract_quality: 45.0
+    developer_ergonomics: 34.2
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 29.3
+    operational_transparency: 26.2
+  previous_composite: 31.6
   provenance:
     agentic_access: derived
     contracts:
@@ -476,9 +509,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -488,7 +521,7 @@ security:
 - kind: domain-security
   name: Clarifai Domain Security
   slug: clarifai-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: no transport/DNS hardening detected
 - kind: vulnerability-disclosure
   name: Clarifai Vulnerability Disclosure
   slug: clarifai-vulnerability-disclosure

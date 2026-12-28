@@ -12,32 +12,45 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-06'
+  score: 43.7
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 4
 asyncapis:
@@ -45,6 +58,11 @@ asyncapis:
   name: Flo Voice1 Com Webhooks
   slug: flo-voice1-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/flo-voice1-com/mcp/flo-voice1-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/flo-voice1-com-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/flo-voice1-com/plans/flo-voice1-com-plans-pricing.yml
   title: ''
@@ -147,6 +165,21 @@ common:
   title: ''
   type: Support
   url: https://flo-voice1.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/flo-voice1-com/terms/flo-voice1-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flo-voice1-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flo-voice1-com/privacy/flo-voice1-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flo-voice1-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flo-voice1-com/eligibility/flo-voice1-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flo-voice1-com-eligibility.yml
 coverage:
   checked: '2026-10-30'
   detail: API documentation page https://flo-voice1.com/api-access redirects to a login form, preventing public access to the API spec.
@@ -169,30 +202,41 @@ overview: 'flo-voice1-com is profiled on the [APIs.io](https://apis.io/) network
   The flo-voice1-com catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  flo-voice1-com''s developer surface includes changelog, pricing, engineering blog, support, and 18 more developer resources.'
+  flo-voice1-com''s developer surface includes changelog, pricing, engineering blog, support, and 22 more developer resources.'
 plans:
-- name: Flo Voice1 Com Plans Pricing
+- name: flo-voice1-com Plans Pricing
   plan_count: 2
   slug: flo-voice1-com-plans-pricing
-random_paper: 17
+random_paper: 33
 score:
   band: thin
-  composite: 32.0
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.78
+      facet: regulatory
+      mean: 20.4
+      score: 25.6
+      weight: 0.15
+    base: 37.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.19
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 10.7
-    discoverability: 55.4
-    operational_transparency: 26.3
+    developer_ergonomics: 9.3
+    discoverability: 68.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -201,10 +245,10 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 38.7
+  previous_composite: 38.2
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     jurisdictions:
@@ -214,10 +258,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -225,11 +269,11 @@ score:
 screenshot: https://apis.io/screenshots/flo-voice1-com/flo-voice1-com-2026-11-03T132149.png
 security:
 - kind: domain-security
-  name: Flo Voice1 Com Domain Security
+  name: flo-voice1-com Domain Security
   slug: flo-voice1-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Flo Voice1 Com Vulnerability Disclosure
+  name: flo-voice1-com Vulnerability Disclosure
   slug: flo-voice1-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: flo-voice1-com

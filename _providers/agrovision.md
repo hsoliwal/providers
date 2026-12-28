@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The agent-facing commerce surface of the Fruitist (Agrovision) direct-to-consumer store. It is a Universal Commerce Protocol 2026-08-25 service exposed over MCP at https://shop.fruitist.com/api/ucp/mc
@@ -144,6 +156,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/agrovision/privacy/agrovision-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agrovision-privacy-policy.yml
 created: '2026-09-13'
 description: 'Agrovision — rebranded to Fruitist in April 2025 — is a vertically integrated premium superfruit company founded in 2012 and headquartered in Century City, California, with a second office in San Isidro, Peru. It farms, packs, ships and markets jumbo blueberries, raspberries, blackberries and cherries across ten microclimates in Peru, Mexico, Morocco, Chile, Oregon, Egypt and China, selling into 12,500+ retail doors in 28 countries through Costco, Walmart, Whole Foods, Trader Joe''s, Sprouts and Wakefern. It is a grower and consumer-brand business, not a software vendor: it publishes no developer program, no API reference and no machine-readable API contract of its own. The one agent-callable surface it operates is its Shopify direct-to-consumer store at shop.fruitist.com, which serves a live Universal Commerce Protocol (UCP) MCP endpoint, an llms.txt/agents.md pair and Shopify customer-account OpenID Connect discovery documents on the company''s own host.'
 image: https://cdn.prod.website-files.com/67eb354a3bfe8fdee496f42f/67ec64d28ebae3f8761dd62f_e6fc4a7ca608233e7083f589ede8cac1_og.jpeg
@@ -159,7 +176,7 @@ network: true
 overview: 'Agrovision is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agriculture, Food and Beverage, Consumer Packaged Goods, and AgTech.
 
 
-  Agrovision''s developer surface includes support, engineering blog, signup flow, pricing, authentication, and 16 more developer resources.'
+  Agrovision''s developer surface includes support, engineering blog, signup flow, pricing, authentication, and 17 more developer resources.'
 plans:
 - name: Agrovision Plans Pricing
   plan_count: 0
@@ -176,9 +193,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 28.4
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 15.1
+      score: 30.2
+      weight: 0.15
+    base: 24.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.56
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -186,12 +214,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 20.8
+    developer_ergonomics: 20.3
     discoverability: 75.0
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -199,7 +227,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.4
+  previous_composite: 26.6
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -209,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -231,6 +259,7 @@ skill_count: 1
 skills:
 - name: agrovision-buy-berries
   slug: agrovision-buy-berries
+  url: https://artifacts.apis.io/agrovision/skills/agrovision-buy-berries.md
 slug: agrovision
 tags:
 - Company

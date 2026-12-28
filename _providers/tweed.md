@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Legacy marketplace/collections API — obtain a JWT with your API key and secret, then manage NFT collections and in-platform tokens for token checkout.
@@ -141,7 +153,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tweed/capabilities/tweed-capability-edges.yml
-  title: ''
+  title: Tweed Business Capability Map
   type: CapabilityMap
   url: capabilities/tweed-capability-edges.yml
 - group: other
@@ -255,14 +267,14 @@ modified: '2026-07-21'
 name: Tweed
 nav: Providers
 network: true
-overview: 'Tweed publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Audit Event Mappings API, Auth API, and 9 more. Tagged areas include Company, Payments, Cryptocurrency, Wallets, and NFT.
+overview: 'Tweed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Assets API, Audit Event Mappings API, Auth API, and 9 more. Tagged areas include Company, Payments, Cryptocurrency, Wallets, and NFT.
 
 
   The Tweed catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Tweed''s developer surface includes documentation, API reference, getting-started guide, pricing, authentication, sandbox, and 17 more developer resources.'
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -278,9 +290,26 @@ rules:
   slug: tweed-rules
 score:
   band: thin
-  composite: 38.3
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 19.5
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.07
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -288,13 +317,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 18.2
     contract_quality: 46.4
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 38.3
+    operational_transparency: 7.1
+  previous_composite: 37.1
   provenance:
     conformance: derived
     contracts:
@@ -309,9 +338,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -325,15 +354,18 @@ security:
 - kind: domain-security
   name: Tweed Domain Security
   slug: tweed-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Catalog and sell a token with Tweed
   slug: tweed-catalog-and-sell-token
+  url: https://artifacts.apis.io/tweed/skills/tweed-catalog-and-sell-token.md
 - name: Manage Tweed platform webhooks
   slug: tweed-manage-platform-webhooks
+  url: https://artifacts.apis.io/tweed/skills/tweed-manage-platform-webhooks.md
 - name: Run a token checkout with Tweed
   slug: tweed-run-a-checkout
+  url: https://artifacts.apis.io/tweed/skills/tweed-run-a-checkout.md
 slug: tweed
 tags:
 - Company

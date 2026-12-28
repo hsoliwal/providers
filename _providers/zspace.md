@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'The zSpace Core SDK is a native C API (documented as native_sdk_4.0) that lets an application drive a zSpace display: it loads the SDK runtime, detects connected peripherals, and exposes fourteen API '
@@ -174,22 +186,33 @@ overview: 'zSpace is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
   zSpace''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, changelog, and 17 more developer resources.'
 plans:
-- name: Zspace Plans Pricing
+- name: zSpace Plans Pricing
   plan_count: 0
   slug: zspace-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Zspace Rate Limits
+  name: zSpace Rate Limits
   slug: zspace-rate-limits
 scopes:
-- name: Zspace Scopes
+- name: zSpace Scopes
   scope_count: 9
   slug: zspace-scopes
   summary_line: 9 scopes
 score:
   band: emerging
-  composite: 21.7
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.5
+      facet: regulatory
+      mean: 18.4
+      score: 21.7
+      weight: 0.15
+    base: 20.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.85
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -202,9 +225,9 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -212,7 +235,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.7
+  previous_composite: 20.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -221,9 +244,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -232,11 +255,11 @@ score:
 screenshot: https://apis.io/screenshots/zspace/zspace-2026-10-11T195543.png
 security:
 - kind: authentication
-  name: Zspace Authentication
+  name: zSpace Authentication
   slug: zspace-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Zspace Domain Security
+  name: zSpace Domain Security
   slug: zspace-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: zspace

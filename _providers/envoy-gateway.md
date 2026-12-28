@@ -13,30 +13,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Envoy Gateway's configuration API is a set of Kubernetes Custom Resource Definitions in the gateway.envoyproxy.io/v1alpha1 group — Backend, BackendTrafficPolicy, ClientTrafficPolicy, EnvoyExtensionPol
@@ -203,6 +215,16 @@ common:
   title: ''
   type: FinOps
   url: finops/envoy-gateway-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/envoy-gateway/terms/envoy-gateway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/envoy-gateway-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/envoy-gateway/data-license/envoy-gateway-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/envoy-gateway-data-license.yml
 created: '2026-03-27'
 description: 'Envoy Gateway is a CNCF project that manages Envoy Proxy as a standalone or Kubernetes-based application gateway. It implements the Kubernetes Gateway API and extends it with its own API group, gateway.envoyproxy.io, whose eight Custom Resource Definitions cover infrastructure shape, client and backend traffic behaviour, security policy, extensibility and direct xDS patching. There is no REST API and no hosted endpoint: the machine-readable contract is the CRD structural schemas plus two first-party gRPC services — an extension server hook and a remote infrastructure provider — that Envoy Gateway calls out to. Apache-2.0 licensed and free, with a published compatibility matrix giving every release a dated end of life, and Gateway API v1.6.1 core and extended conformance certified by report in the standard body''s own repository.'
 finops:
@@ -222,21 +244,32 @@ network: true
 overview: 'Envoy Gateway is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include API Gateway, CNCF, Envoy, Kubernetes, and Open Source.
 
 
-  Envoy Gateway''s developer surface includes documentation, API reference, getting-started guide, support, release notes, CLI, authentication, and 26 more developer resources.'
+  Envoy Gateway''s developer surface includes documentation, API reference, getting-started guide, support, release notes, CLI, authentication, and 28 more developer resources.'
 plans:
 - name: Envoy Gateway Plans Pricing
   plan_count: 0
   slug: envoy-gateway-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Envoy Gateway Rate Limits
   slug: envoy-gateway-rate-limits
 score:
   band: developing
-  composite: 40.9
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 42.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.91
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 49.0
     catalog_earned_first_party: 0.0
     catalog_gap: 66.0
@@ -244,13 +277,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 18.2
-    contract_quality: 36.0
-    developer_ergonomics: 76.2
+    contract_quality: 42.9
+    developer_ergonomics: 76.7
     discoverability: 78.6
-    operational_transparency: 42.1
-  previous_composite: 40.9
+    operational_transparency: 40.5
+  previous_composite: 43.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -260,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -286,6 +319,7 @@ skill_count: 1
 skills:
 - name: review-envoy-gateway-pr
   slug: envoy-gateway-pr-review
+  url: https://artifacts.apis.io/envoy-gateway/skills/envoy-gateway-pr-review.md
 slug: envoy-gateway
 tags:
 - API Gateway

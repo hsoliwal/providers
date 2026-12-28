@@ -20,30 +20,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Agent2Agent (A2A) protocol surface: a public agent card at https://api.clix.so/.well-known/agent-card.json (0.3.0 shape by default, 1.0 shape under the A2A-Version: 1.0 header; graded conformant) and '
@@ -91,7 +103,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/clix-so/capabilities/clix-so-capability-edges.yml
-  title: ''
+  title: Clix Business Capability Map
   type: CapabilityMap
   url: capabilities/clix-so-capability-edges.yml
 - group: other
@@ -165,7 +177,7 @@ common:
   type: LLMsTxt
   url: llms/clix-so-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://docs.clix.so/llms.txt
 - group: other
@@ -280,13 +292,33 @@ common:
   title: ''
   type: IncidentNotification
   url: https://docs.clix.so/ops/incident-communication
+- group: commercial
+  href: https://artifacts.apis.io/clix-so/terms/clix-so-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clix-so-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clix-so/privacy/clix-so-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clix-so-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clix-so/eligibility/clix-so-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clix-so-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/clix-so/data-license/clix-so-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clix-so-data-license.yml
 created: '2026-09-19'
 description: 'Clix is a US-based, developer-first mobile push notification platform for iOS, Android, React Native and Flutter — one CLI command (clix install) automates Firebase Cloud Messaging and APNs setup, and the console adds behaviour-triggered and API-triggered campaigns, real-time delivery logs, full-funnel analytics and device/user lifecycle management, priced free to 100K active devices then $30/month. For developers and agents it publishes a small REST API at https://api.clix.so (OpenAPI 3.1.0 generated from clix/external/v1/clix.proto: 11 operations across users, devices, events, messages:send, live-activities:start and campaigns/{id}:trigger, authenticated with X-Clix-Project-ID + X-Clix-API-Key), an A2A agent at https://api.clix.so/a2a whose card at /.well-known/agent-card.json is served in both 0.3.0 and 1.0 shapes and exposes four skills (create-user, track-event, send-push-notification, trigger-campaign) with idempotency keys, SSE streaming, task cancellation and task webhooks,
   a stdio MCP server (@clix-so/clix-mcp-server) plus a Mintlify docs MCP endpoint — both documentation-only — an open agent-skills repo, first-party SDKs on Maven Central, CocoaPods/SwiftPM, pub.dev and npm, a self-hosted status page with a published 99.5% monthly SLO, and console-configured PUSH_SENT/PUSH_FAILED webhooks.'
 finops:
 - has_sources: true
   method: derived
-  name: Clix So Finops
+  name: Clix Finops
   primary_unit: active devices
   service_category: ''
   slug: clix-so-finops
@@ -301,24 +333,24 @@ modified: '2026-09-19'
 name: Clix
 nav: Providers
 network: true
-overview: 'Clix publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clix External Service API, and 2 more. Tagged areas include Push Notifications, Mobile, Messaging, Campaigns, and Event Tracking.
+overview: 'Clix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Clix External Service API, and 2 more. Tagged areas include Push Notifications, Mobile, Messaging, Campaigns, and Event Tracking.
 
 
   The Clix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Clix''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, CLI, and 35 more developer resources.'
+  Clix''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, CLI, and 39 more developer resources.'
 plans:
-- name: Clix So Plans Pricing
+- name: Clix Plans Pricing
   plan_count: 3
   slug: clix-so-plans-pricing
-- name: Clix So Price Estimates
+- name: Clix Price Estimates
   plan_count: 0
   slug: clix-so-price-estimates
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Clix So Rate Limits
+  name: Clix Rate Limits
   slug: clix-so-rate-limits
 rules:
 - authorship: generated
@@ -334,23 +366,40 @@ rules:
     warn: 4
   slug: clix-so-rules
 score:
-  band: strong
-  composite: 59.6
+  band: developing
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 49.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.13
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 55.9
-    developer_ergonomics: 56.0
+    contract_quality: 57.7
+    developer_ergonomics: 34.9
     discoverability: 75.0
-    operational_transparency: 51.3
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -358,7 +407,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 71.1
+  previous_composite: 52.1
   provenance:
     conformance: first-party
     contracts:
@@ -373,39 +422,46 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/clix-so/clix-so-2026-10-11T103047.png
 security:
 - kind: authentication
-  name: Clix So Authentication
+  name: Clix Authentication
   slug: clix-so-authentication
   summary_line: apiKey · 5 schemes
 - kind: domain-security
-  name: Clix So Domain Security
+  name: Clix Domain Security
   slug: clix-so-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 7
 skills:
 - name: clix-api-triggered-campaigns
   slug: clix-so-api-triggered-campaigns
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-api-triggered-campaigns.md
 - name: Clix
   slug: clix-so-docs-skill
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-docs-skill.md
 - name: clix-event-tracking
   slug: clix-so-event-tracking
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-event-tracking.md
 - name: clix-integration
   slug: clix-so-integration
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-integration.md
 - name: clix-personalization
   slug: clix-so-personalization
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-personalization.md
 - name: clix-so-send-push-notification
   slug: clix-so-send-push-notification
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-send-push-notification.md
 - name: clix-user-management
   slug: clix-so-user-management
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-user-management.md
 slug: clix-so
 tags:
 - Push Notifications

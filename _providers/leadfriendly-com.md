@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Public MCP server for Lead Friendly — an agentic AI calling + CRM platform.
@@ -46,8 +58,13 @@ apis:
 - description: 'leadfriendly-com API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: leadfriendly-com API
   slug: leadfriendly-com-api
-artifact_total: 17
+artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/leadfriendly-com/capabilities/leadfriendly-com-capability-edges.yml
+  title: leadfriendly-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/leadfriendly-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/leadfriendly-com/rules/leadfriendly-com-rules.yml
   title: ''
@@ -189,6 +206,31 @@ common:
   title: ''
   type: SignUp
   url: https://www.leadfriendly.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/leadfriendly-com/terms/leadfriendly-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leadfriendly-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leadfriendly-com/privacy/leadfriendly-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leadfriendly-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leadfriendly-com/eligibility/leadfriendly-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leadfriendly-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leadfriendly-com/ai-preferences/leadfriendly-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leadfriendly-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leadfriendly-com/data-license/leadfriendly-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leadfriendly-com-data-license.yml
 created: '2026-10-30'
 description: Lead Friendly is an AI phone agent with a built‑in CRM for small businesses. It answers and places calls 24/7, texts back missed calls, books appointments, and logs all interactions. Pricing starts at $49/month with cancel‑anytime plans. The platform is tailored for independent car dealerships and offers an MCP server that lets AI agents such as ChatGPT or Claude act through it.
 image: https://www.leadfriendly.com/logo.svg
@@ -228,15 +270,15 @@ overview: 'leadfriendly-com is listed with 2 APIs on the [APIs.io](https://apis.
   The leadfriendly-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  leadfriendly-com''s developer surface includes changelog, authentication, documentation, pricing, engineering blog, support, getting-started guide, and 24 more developer resources.'
+  leadfriendly-com''s developer surface includes changelog, authentication, documentation, pricing, engineering blog, support, getting-started guide, and 30 more developer resources.'
 plans:
-- name: Leadfriendly Com Plans Pricing
+- name: leadfriendly-com Plans Pricing
   plan_count: 0
   slug: leadfriendly-com-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 0
-  name: Leadfriendly Com Rate Limits
+  name: leadfriendly-com Rate Limits
   slug: leadfriendly-com-rate-limits
 rules:
 - authorship: generated
@@ -251,36 +293,42 @@ rules:
     info: 1
     warn: 1
   slug: leadfriendly-com-rules
-scopes:
-- name: Leadfriendly Com Scopes
-  scope_count: 0
-  slug: leadfriendly-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.5
+  band: developing
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 15.1
+      score: 34.1
+      weight: 0.15
+    base: 42.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.7
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 22.6
-    developer_ergonomics: 31.0
-    discoverability: 66.7
-    operational_transparency: 15.8
+    contract_quality: 25.2
+    developer_ergonomics: 48.8
+    discoverability: 76.7
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.5
+  previous_composite: 45.7
   provenance:
     conformance: derived
     contracts:
@@ -294,31 +342,32 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/leadfriendly-com/leadfriendly-com-2026-11-03T134738.png
 security:
 - kind: authentication
-  name: Leadfriendly Com Authentication
+  name: leadfriendly-com Authentication
   slug: leadfriendly-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Leadfriendly Com Domain Security
+  name: leadfriendly-com Domain Security
   slug: leadfriendly-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Leadfriendly Com Vulnerability Disclosure
+  name: leadfriendly-com Vulnerability Disclosure
   slug: leadfriendly-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Leadfriendly Com Trust Center
+  name: leadfriendly-com Trust Center
   slug: leadfriendly-com-trust-center
-  summary_line: SOC 2, HIPAA
+  summary_line: trust center published
 slug: leadfriendly-com
 tags:
 - Artificial Intelligence

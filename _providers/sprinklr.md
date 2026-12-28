@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: RESTful APIs for integrating with the Sprinklr Unified-CXM platform, covering social listening, publishing, reporting, user provisioning, digital asset management, and webhook subscriptions across 30+
@@ -239,6 +251,20 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/sprinklr/refs/heads/main/finops/sprinklr-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/sprinklr/terms/sprinklr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sprinklr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sprinklr/privacy/sprinklr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sprinklr-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sprinklr-inc/mcp-server-guide
 created: '2026-06-13'
 description: Sprinklr is a unified customer experience management (Unified-CXM) platform offering REST APIs for social media management, customer service, marketing, and advertising across 30+ digital channels. APIs support listening, publishing, reporting, user provisioning, digital asset management, and webhook integrations, all secured via OAuth 2.0 and accessible to enterprise license holders.
 finops:
@@ -265,35 +291,46 @@ overview: 'Sprinklr is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Sprinklr catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Sprinklr''s developer surface includes pricing, documentation, getting-started guide, engineering blog, API reference, signup flow, support, and 35 more developer resources.'
+  Sprinklr''s developer surface includes pricing, documentation, getting-started guide, engineering blog, API reference, signup flow, support, and 38 more developer resources.'
 plans:
 - name: Sprinklr Plans Pricing
   plan_count: 0
   slug: sprinklr-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Sprinklr Rate Limits
   slug: sprinklr-rate-limits
 score:
   band: developing
-  composite: 44.7
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    base: 43.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.19
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 38.1
-    discoverability: 71.7
-    operational_transparency: 50.0
-  previous_composite: 43.8
+    developer_ergonomics: 45.8
+    discoverability: 81.7
+    operational_transparency: 47.6
+  previous_composite: 46.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -302,9 +339,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

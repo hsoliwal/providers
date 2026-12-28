@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -61,76 +73,175 @@ apis:
   baseurl_source: spec_template
   description: Web service operations for managing time-off requests, leave balances, absence plans, and return-to-work processes.
   name: Workday Studio Absence Management API
+  phrasing_intents:
+  - id: getAbsenceInputs
+    intent: Get absence inputs for time-off requests
+    question: What absence inputs are available for a time-off request?
+  phrasing_ops: 1
   slug: workday-studio-absence-management-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Web service operations for benefits enrollment, plan management, coverage administration, and life events processing.
   name: Workday Studio Benefits Administration API
+  phrasing_intents:
+  - id: getBenefitPlans
+    intent: List benefit plans in the tenant
+    question: What health insurance and retirement plans are configured in our Workday tenant?
+  phrasing_ops: 1
   slug: workday-studio-benefits-administration-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Web service operations for compensation plans, pay grades, salary structures, and bonus configurations.
   name: Workday Studio Compensation API
+  phrasing_intents:
+  - id: getCompensationPlans
+    intent: List compensation plans
+    question: Which salary and bonus plans exist in Workday Compensation?
+  phrasing_ops: 1
   slug: workday-studio-compensation-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Web service operations for financial accounting, expense management, revenue management, and financial reporting.
   name: Workday Studio Financial Management API
+  phrasing_intents:
+  - id: getJournalEntries
+    intent: Get journal entries
+    question: How do I pull the journal entries posted to a ledger?
+  phrasing_ops: 1
   slug: workday-studio-financial-management-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Web service operations for managing employee data, worker records, organizational structures, and HR transactions.
   name: Workday Studio Human Resources API
+  phrasing_intents:
+  - id: getHumanResourcesService
+    intent: Get Human Resources service metadata
+    question: What operations does the Human Resources web service support?
+  - id: getWorkers
+    intent: Find employees and contingent workers
+    question: How do I find all employees in a particular organization?
+  - id: getOrganizations
+    intent: Find organizations
+    question: How do I find cost centers or supervisory organizations?
+  phrasing_ops: 3
   slug: workday-studio-human-resources-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Manage Studio integration assemblies, which are the graphical representations of integration logic composed of configurable components.
   name: Workday Studio Integration Assemblies API
+  phrasing_intents:
+  - id: listIntegrationAssemblies
+    intent: List Studio integration assemblies
+    question: Which integration assemblies are deployed to my tenant?
+  - id: getIntegrationAssembly
+    intent: Get a Studio integration assembly
+    question: What components and mappings make up a Studio assembly?
+  phrasing_ops: 2
   slug: workday-studio-integration-assemblies-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Monitor and retrieve integration execution events including run status, processing statistics, and error details.
   name: Workday Studio Integration Events API
+  phrasing_intents:
+  - id: listIntegrationEvents
+    intent: List Studio integration run events
+    question: Which Studio integration runs failed last week?
+  - id: getIntegrationEvent
+    intent: Get a Studio integration run
+    question: What was the start and end time of one Studio integration run?
+  - id: getIntegrationEventLogs
+    intent: Get logs for a Studio integration run
+    question: How do I debug a Studio integration that failed?
+  phrasing_ops: 3
   slug: workday-studio-integration-events-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Manage integration systems configured in the Workday tenant, including Studio-built integrations and core connector configurations.
   name: Workday Studio Integration Systems API
+  phrasing_intents:
+  - id: listIntegrationSystems
+    intent: List integration systems
+    question: Which Studio-built integrations, core connectors and document transformations are configured in my tenant?
+  - id: getIntegrationSystem
+    intent: Get an integration system's configuration
+    question: What template, schedule and launch parameters does a specific integration system use?
+  - id: launchIntegration
+    intent: Run an integration system
+    question: How do I trigger an integration system to run right now?
+  phrasing_ops: 3
   slug: workday-studio-integration-systems-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Access available integration templates and core connectors that serve as starting points for building new integrations.
   name: Workday Studio Integration Templates API
+  phrasing_intents:
+  - id: listIntegrationTemplates
+    intent: List integration templates
+    question: What core connectors and transformation templates can I start from when building a Studio integration?
+  - id: getIntegrationTemplate
+    intent: Get an integration template
+    question: What services and parameters does a specific integration template support?
+  phrasing_ops: 2
   slug: workday-studio-integration-templates-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Configure and retrieve launch parameters used to control integration execution behavior at runtime.
   name: Workday Studio Launch Parameters API
+  phrasing_intents:
+  - id: listLaunchParameters
+    intent: List launch parameter definitions
+    question: Which launch parameters can I configure for an integration system?
+  phrasing_ops: 1
   slug: workday-studio-launch-parameters-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Web service operations for payroll processing, tax management, compensation calculations, and pay component configurations.
   name: Workday Studio Payroll API
+  phrasing_intents:
+  - id: getPayrollResults
+    intent: Get payroll results for a pay group
+    question: How do I see pay calculations, deductions and net pay for a pay group?
+  phrasing_ops: 1
   slug: workday-studio-payroll-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Web service operations for job postings, candidate management, application tracking, and offer management.
   name: Workday Studio Recruiting API
+  phrasing_intents:
+  - id: getCandidates
+    intent: Get recruiting candidates
+    question: What candidates have applied to a particular job posting?
+  phrasing_ops: 1
   slug: workday-studio-recruiting-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Operations for discovering available web services, their versions, and WSDL definitions.
   name: Workday Studio Service Directory API
+  phrasing_intents:
+  - id: getHumanResourcesService
+    intent: Get Human Resources service metadata
+    question: What operations does the Human Resources web service support?
+  phrasing_ops: 1
   slug: workday-studio-service-directory-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Web service operations for position management, job requisitions, hiring actions, and organizational staffing.
   name: Workday Studio Staffing API
+  phrasing_intents:
+  - id: getJobPostings
+    intent: Get job postings
+    question: Which open positions are posted in Workday?
+  phrasing_ops: 1
   slug: workday-studio-staffing-api
 - baseURL_template: https://{baseUrl}/ccx/service/{tenant}
   baseurl_source: spec_template
   description: Web service operations for time entry, timesheet management, time calculations, and clock-in/clock-out records.
   name: Workday Studio Time Tracking API
+  phrasing_intents:
+  - id: getTimeClockEvents
+    intent: Get time clock events for a date range
+    question: How do I pull clock-in and clock-out events for a worker?
+  phrasing_ops: 1
   slug: workday-studio-time-tracking-api
 artifact_total: 132
 collections:
@@ -248,7 +359,7 @@ common:
   url: finops/workday-studio-finops.yml
 - group: other
   href: https://artifacts.apis.io/workday-studio/capabilities/workday-studio-capability-edges.yml
-  title: ''
+  title: Workday Studio Business Capability Map
   type: CapabilityMap
   url: capabilities/workday-studio-capability-edges.yml
 - group: build
@@ -370,6 +481,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/workday-studio-vocabulary.yaml
+- group: other
+  href: https://artifacts.apis.io/workday-studio/privacy/workday-studio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-studio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-studio/compliance/workday-studio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-studio-compliance.yml
 created: '2024-01-01'
 description: Workday Studio is an integrated development environment (IDE) for building custom integrations and applications on the Workday platform. It provides tools for creating web services, custom reports, and integration solutions.
 features:
@@ -547,18 +668,18 @@ modified: '2026-05-19'
 name: Workday Studio
 nav: Providers
 network: true
-overview: 'Workday Studio publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absence Management API, Benefits Administration API, Compensation API, and 15 more. Tagged areas include Cloud, Developer Tools, Development, Enterprise, and Finance.
+overview: 'Workday Studio publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Absence Management API, Benefits Administration API, Compensation API, and 15 more. Tagged areas include Cloud, Developer Tools, Development, Enterprise, and Finance.
 
 
   The Workday Studio catalog on APIs.io includes 2 Spectral governance rulesets.
 
 
-  Workday Studio''s developer surface includes authentication, developer portal, developer console, signup flow, documentation, getting-started guide, API reference, and 25 more developer resources.'
+  Workday Studio''s developer surface includes authentication, developer portal, developer console, signup flow, documentation, getting-started guide, API reference, and 27 more developer resources.'
 plans:
 - name: Workday Studio Plans Pricing
   plan_count: 1
   slug: workday-studio-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 1
   name: Workday Studio Rate Limits
@@ -594,9 +715,26 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.5
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 18.8
+      score: 34.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.95
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -604,17 +742,17 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 49.6
-    developer_ergonomics: 65.5
+    contract_quality: 59.3
+    developer_ergonomics: 64.0
     discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 46.5
+    operational_transparency: 16.7
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 15
@@ -623,9 +761,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

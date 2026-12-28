@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Chargefox's Open Charge Point Interface implementation in the Charge Point Operator role, used for roaming so that another network's drivers can authorise, charge and be billed on Chargefox infrastruc
@@ -48,6 +60,20 @@ apis:
   baseurl_source: declared
   description: The Fleets API from Chargefox — 4 operation(s) for fleets.
   name: Chargefox Fleets API
+  phrasing_intents:
+  - id: getApiFleetsV1Usage
+    intent: List fleet charge sessions on the network
+    question: How do I see all the charge sessions completed by my fleet's vehicles on the Chargefox network?
+  - id: getApiFleetsV1Sessions
+    intent: List charge sessions at fleet-owned stations
+    question: Which charge sessions happened at my fleet's own charge stations?
+  - id: getApiFleetsV1Vehicles
+    intent: List vehicles managed by a fleet
+    question: Which vehicles are managed by my fleet on the Chargefox platform?
+  - id: getApiFleetsV1Invoices
+    intent: List fleet invoices
+    question: What invoices have been issued to my fleet's organisation?
+  phrasing_ops: 4
   slug: chargefox-fleets-api
 artifact_total: 15
 collections:
@@ -57,7 +83,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/chargefox/capabilities/chargefox-capability-edges.yml
-  title: ''
+  title: Chargefox Business Capability Map
   type: CapabilityMap
   url: capabilities/chargefox-capability-edges.yml
 - group: agent
@@ -207,6 +233,16 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/chargefox-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/chargefox/privacy/chargefox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chargefox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chargefox/compliance/chargefox-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chargefox-compliance.yml
 created: '2026-07-27'
 description: 'Chargefox is Australia''s largest public electric-vehicle charging network and, since 2023, a charging software platform rather than a hardware owner. Founded in 2017 and headquartered in Melbourne, it was acquired outright in 2022 by Australian Motoring Services, the joint vehicle of six state motoring clubs — NRMA, RACV, RACQ, RAA, RAC and RACT — which makes it one of the very few member-owned pieces of national energy infrastructure in the country. Its own company page claims 2,200+ public charging plugs, 5,000+ charging sessions a day and 170,000+ app downloads. In the Australian energy value chain it sits downstream of the retailer and the meter: it does not generate, transmit or sell electricity as a licensed retailer, it operates the charge points other businesses, councils and governments own, authorises drivers, meters the session, prices it and settles it. That position is exactly why the Consumer Data Right does not touch it. Chargefox does NOT appear among the 84
   energy data-holder brands on the ACCC CDR Register checked on 2026-07-27 — even though Arcline by RACV, an energy retailer owned by one of Chargefox''s own shareholder clubs, does — so the statutory mandate that produced Australia''s identical fifty-bank banking contract stops at the retail electricity licence and never reaches the charge point. What Chargefox has instead is an entirely voluntary, entirely commercial API posture built on a genuine industry standard. It publishes a real, anonymously readable developer documentation site at https://app.chargefox.com/developers/docs carrying a Redoc-rendered OpenAPI 3.0.1 contract for a four-endpoint Fleets API, and its own rate-limit documentation enumerates a full Open Charge Point Interface CPO implementation across OCPI 2.1.1, 2.2 and 2.2.1 covering locations, sessions, CDRs, tariffs, tokens and commands. Every one of those endpoints is closed. Anonymous probes returned 401 with `WWW-Authenticate: Token realm="Application"` on the OCPI
@@ -230,14 +266,14 @@ modified: '2026-07-27'
 name: Chargefox
 nav: Providers
 network: true
-overview: 'Chargefox publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fleets API, and 1 more. Tagged areas include Energy, Australia, EV Charging, Electricity, and Utilities.
+overview: 'Chargefox publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Fleets API, and 1 more. Tagged areas include Energy, Australia, EV Charging, Electricity, and Utilities.
 
 
   The Chargefox catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Chargefox''s developer surface includes authentication, documentation, API reference, engineering blog, support, getting-started guide, code examples, and 27 more developer resources.'
-random_paper: 15
+  Chargefox''s developer surface includes authentication, documentation, API reference, engineering blog, support, getting-started guide, code examples, and 29 more developer resources.'
+random_paper: 31
 rate_limits:
 - limit_count: 25
   name: Chargefox Rate Limits
@@ -257,9 +293,20 @@ rules:
   slug: chargefox-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 13.2
+      score: 21.6
+      weight: 0.15
+    base: 49.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.99
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -267,12 +314,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 48.0
-    developer_ergonomics: 58.9
+    contract_quality: 52.3
+    developer_ergonomics: 57.6
     discoverability: 66.1
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -280,7 +327,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 49.5
+  previous_composite: 51.0
   provenance:
     conformance: first-party
     contracts:
@@ -295,9 +342,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -321,10 +368,13 @@ skill_count: 3
 skills:
 - name: Audit a Chargefox fleet's vehicle register and RFID cards
   slug: chargefox-audit-fleet-vehicle-register
+  url: https://artifacts.apis.io/chargefox/skills/chargefox-audit-fleet-vehicle-register.md
 - name: Reconcile fleet charging costs against a Chargefox invoice
   slug: chargefox-reconcile-fleet-charging-costs
+  url: https://artifacts.apis.io/chargefox/skills/chargefox-reconcile-fleet-charging-costs.md
 - name: Report charge-station revenue for a Chargefox site host
   slug: chargefox-report-site-host-revenue
+  url: https://artifacts.apis.io/chargefox/skills/chargefox-report-site-host-revenue.md
 slug: chargefox
 tags:
 - Energy

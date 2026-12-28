@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: GraphQL queries and mutations over the Semble patient record — patients, demographics, phone numbers, relationships, labels, memberships, access groups, allergy records, free-text records, patient doc
@@ -180,6 +192,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.semble.io/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/semble/terms/semble-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/semble-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/semble/privacy/semble-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/semble-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/semble/eligibility/semble-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/semble-eligibility.yml
 created: '2026-07-24'
 description: Semble is a London-headquartered (7 Bell Yard, London, WC2A 2JR) cloud clinical and practice-management platform for United Kingdom private and independent healthcare providers, from solo clinicians to corporate and enterprise clinics. Its modular EHR unifies patient records, appointment scheduling and online booking, video consultations, e-prescribing, pathology/lab ordering, clinical documentation, invoicing and payments (Semble Pay) and patient communications. Semble exposes a single open, secure public GraphQL API at https://open.semble.io/graphql, available to Semble clinics at no extra cost, letting developers read and write patients, bookings, availability, consultations, clinical pathways, prescriptions, labs, invoices, tasks, forms, questionnaires and webhooks. Authentication is API-key / token based (an x-token header carrying a role-scoped token that expires after 12 hours) rather than SMART-on-FHIR; the API is GraphQL-native and does not publish an HL7 FHIR CapabilityStatement
   or a downloadable OpenAPI. Semble emphasises GDPR compliance and UK healthcare security standards, with data encrypted in transit and at rest.
@@ -195,17 +222,28 @@ overview: 'Semble is listed with 6 APIs on the [APIs.io](https://apis.io/) netwo
   The Semble catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Semble''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, support, and 19 more developer resources.'
-random_paper: 8
+  Semble''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, support, and 22 more developer resources.'
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Semble Rate Limits
   slug: semble-rate-limits
 score:
   band: developing
-  composite: 49.4
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    base: 46.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.99
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -213,12 +251,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 39.9
+    developer_ergonomics: 39.0
     discoverability: 78.6
-    operational_transparency: 71.1
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -227,7 +265,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 49.4
+  previous_composite: 48.0
   provenance:
     conformance: first-party
     skills: derived
@@ -240,9 +278,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -266,10 +304,13 @@ skill_count: 3
 skills:
 - name: Authenticate and query patients
   slug: semble-authenticate-and-query-patients
+  url: https://artifacts.apis.io/semble/skills/semble-authenticate-and-query-patients.md
 - name: Create a booking
   slug: semble-create-a-booking
+  url: https://artifacts.apis.io/semble/skills/semble-create-a-booking.md
 - name: Subscribe to webhooks
   slug: semble-subscribe-to-webhooks
+  url: https://artifacts.apis.io/semble/skills/semble-subscribe-to-webhooks.md
 slug: semble
 tags:
 - Healthcare

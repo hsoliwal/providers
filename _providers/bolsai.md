@@ -21,31 +21,50 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 49.7
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 11
+  human_in_the_loop: 0
+  name: Bolsai Agentic Access
+  operation_count: 78
+  slug: bolsai-agentic-access
+  summary_line: 78 operations · 11 acting
+api_count: 3
 apis:
 - baseURL: https://api.usebolsai.com/api/v1
   baseurl_source: declared
@@ -122,8 +141,52 @@ apis:
   description: The oauth API from Bolsai — 7 operation(s) for oauth.
   name: Bolsai OAUTH API
   slug: bolsai-oauth-api
-artifact_total: 25
+- baseURL: https://api.usebolsai.com/api/v1
+  baseurl_source: declared
+  description: The tesouro API from Bolsai — 2 operation(s) for tesouro.
+  name: Bolsai Tesouro API
+  slug: bolsai-tesouro-api
+artifact_total: 44
 common:
+- group: agent
+  href: https://artifacts.apis.io/bolsai/agentic-access/bolsai-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/bolsai-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/bolsai/rules/bolsai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bolsai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bolsai/json-ld/bolsai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bolsai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bolsai/vocabulary/bolsai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bolsai-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/bolsai/hosts/bolsai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bolsai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bolsai/vendors/bolsai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bolsai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bolsai/packages/bolsai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/bolsai-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://usebolsai.com/blog/mcp-server-b3-claude-ia-analise-acoes-2026
 - group: commercial
   href: https://artifacts.apis.io/bolsai/plans/bolsai-plans-pricing.yml
   title: ''
@@ -140,7 +203,7 @@ common:
   url: https://usebolsai.com/rss.xml
 - group: other
   href: https://artifacts.apis.io/bolsai/capabilities/bolsai-capability-edges.yml
-  title: ''
+  title: Bolsai Business Capability Map
   type: CapabilityMap
   url: capabilities/bolsai-capability-edges.yml
 - group: agent
@@ -196,7 +259,63 @@ common:
   url: mailto:vinicius.lazzari@usebolsai.com
 created: '2026-07-06'
 description: Brazilian financial-market data REST API serving equities, real-estate funds (FIIs), fundamentals, dividends, financial statements, and macroeconomic series sourced from official feeds (B3, CVM, BCB). Covers 350+ B3 stocks, 400+ FIIs and 40 years of price history, with an official MCP server (hosted OAuth endpoint and PyPI package) for AI agents.
+finops:
+- has_sources: true
+  method: derived
+  name: Bolsai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: bolsai-finops
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bolsai.png
+json_schemas:
+- name: Body_admin_reply_api_v1_feedback_admin__feedback_id__reply_post
+  property_count: 1
+  slug: bolsai-body-admin-reply-api-v1-feedback-admin-feedback-id-reply-post
+- name: Body_submit_feedback_api_v1_feedback__post
+  property_count: 3
+  slug: bolsai-body-submit-feedback-api-v1-feedback-post
+- name: CompanyDetail
+  property_count: 17
+  slug: bolsai-company-detail
+- name: CreateKeyRequest
+  property_count: 1
+  slug: bolsai-create-key-request
+- name: FinancialsResponse
+  property_count: 5
+  slug: bolsai-financials-response
+- name: KeyListItem
+  property_count: 6
+  slug: bolsai-key-list-item
+- name: KeySecretResponse
+  property_count: 3
+  slug: bolsai-key-secret-response
+- name: MacroSeriesResponse
+  property_count: 4
+  slug: bolsai-macro-series-response
+- name: PaginatedResponse[CompanySummary]
+  property_count: 5
+  slug: bolsai-paginated-response-company-summary
+- name: ReplyRequest
+  property_count: 1
+  slug: bolsai-reply-request
+- name: StockHistoryResponse
+  property_count: 3
+  slug: bolsai-stock-history-response
+- name: StockQuote
+  property_count: 9
+  slug: bolsai-stock-quote
+- name: TickersListResponse
+  property_count: 3
+  slug: bolsai-tickers-list-response
+- name: UsageResponse
+  property_count: 4
+  slug: bolsai-usage-response
+jsonld:
+- class_count: 20
+  name: Bolsai Context
+  property_count: 67
+  slug: bolsai-context
 layout: provider
 mcp_servers:
 - description: Official Bolsai MCP server exposing Brazilian financial-market data (B3 stocks, FIIs, fundamentals, dividends, CVM financial statements, BCB macro series) to MCP clients. Available BOTH as a hosted re
@@ -206,18 +325,18 @@ modified: '2026-10-06'
 name: Bolsai
 nav: Providers
 network: true
-overview: 'Bolsai publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, API Keys API, Auth API, and 12 more. Tagged areas include Finance, Financial Data, Market Data, Stocks/equities, and Real Estate Funds.
+overview: 'Bolsai publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Admin API, API Keys API, Auth API, and 13 more. Tagged areas include Finance, Financial Data, Market Data, Stocks/equities, and Real Estate Funds.
 
 
-  The Bolsai catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Bolsai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bolsai''s developer surface includes authentication, engineering blog, pricing, support, and 11 more developer resources.'
+  Bolsai''s developer surface includes getting-started guide, authentication, engineering blog, pricing, support, and 18 more developer resources.'
 plans:
 - name: Bolsai Plans Pricing
   plan_count: 3
   slug: bolsai-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 2
   name: Bolsai Rate Limits
@@ -235,24 +354,46 @@ rules:
     info: 5
     warn: 7
   slug: bolsai-rules
+scopes:
+- name: Bolsai Scopes
+  scope_count: 0
+  slug: bolsai-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.7
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.61
+      facet: regulatory
+      mean: 20.6
+      score: 24.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.35
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 61.5
+    artifact_dirs: 38
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 53.5
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 36.8
-    contract_governance: 31.8
-    contract_quality: 45.7
-    developer_ergonomics: 37.5
-    discoverability: 75.0
-    operational_transparency: 21.1
+    access_clarity: 29.8
+    contract_governance: 35.6
+    contract_quality: 66.8
+    developer_ergonomics: 55.2
+    discoverability: 80.0
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -260,14 +401,15 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 39.1
+  previous_composite: 48.4
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 46.7
+      callable: 43.8
       derived: 0
-      marker_coverage: 53.3
-      total: 15
+      marker_coverage: 56.3
+      total: 16
     mcp: first-party
     skills: derived
   regulatory:
@@ -275,9 +417,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -296,12 +438,16 @@ skill_count: 4
 skills:
 - name: bolsai-analyze-fii
   slug: bolsai-analyze-fii
+  url: https://artifacts.apis.io/bolsai/skills/bolsai-analyze-fii.md
 - name: bolsai-dividend-portfolio
   slug: bolsai-dividend-portfolio
+  url: https://artifacts.apis.io/bolsai/skills/bolsai-dividend-portfolio.md
 - name: bolsai-macro-context
   slug: bolsai-macro-context
+  url: https://artifacts.apis.io/bolsai/skills/bolsai-macro-context.md
 - name: bolsai-screen-stocks
   slug: bolsai-screen-stocks
+  url: https://artifacts.apis.io/bolsai/skills/bolsai-screen-stocks.md
 slug: bolsai
 tags:
 - Finance

@@ -13,34 +13,53 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
-api_count: 1
+  score: 31.3
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 83
+  human_in_the_loop: 6
+  name: Finicity Agentic Access
+  operation_count: 157
+  slug: finicity-agentic-access
+  summary_line: 157 operations · 83 acting · 6 human-in-the-loop
+api_count: 2
 apis:
 - description: Hosted, embeddable account-linking experience that lets a consumer authenticate to their financial institution and permission data sharing, returning the linked accounts to the partner application.
   name: Finicity Connect
@@ -235,19 +254,64 @@ apis:
   description: APIs for Managing Partner Webhook Event Subscriptions
   name: Finicity Webhook Subscription API
   slug: finicity-webhook-subscription-api
-artifact_total: 49
+- baseURL: https://api.finicity.com
+  baseurl_source: declared
+  description: Streamline the onboarding process for new customers
+  name: Finicity Instant Onboarding API
+  slug: finicity-instant-onboarding-api
+- baseURL: https://api.finicity.com
+  baseurl_source: declared
+  description: Real-time payment feedback submission and acknowledgements
+  name: Finicity Pay Feedback API
+  slug: finicity-pay-feedback-api
+artifact_total: 53
 asyncapis:
 - description: ''
   name: Finicity Webhooks
   slug: finicity-webhooks
 common:
-- group: other
+- group: agent
+  href: https://artifacts.apis.io/finicity/agentic-access/finicity-agentic-access.yml
   title: ''
+  type: AgenticAccess
+  url: agentic-access/finicity-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/finicity/rules/finicity-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/finicity-rules.yml
+- group: design
+  href: https://artifacts.apis.io/finicity/json-ld/finicity-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/finicity-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/finicity/vocabulary/finicity-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/finicity-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/finicity/hosts/finicity-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/finicity-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/finicity/integrations/finicity-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/finicity-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/finicity/vendors/finicity-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/finicity-vendors.yml
+- group: other
+  title: Mastercard
   type: ParentCompany
   url: https://apis.io/providers/mastercard/
 - group: other
   href: https://artifacts.apis.io/finicity/capabilities/finicity-capability-edges.yml
-  title: ''
+  title: Finicity Business Capability Map
   type: CapabilityMap
   url: capabilities/finicity-capability-edges.yml
 - group: auth
@@ -319,11 +383,6 @@ common:
   title: ''
   type: Conventions
   url: conventions/finicity-conventions.yml
-- group: operate
-  href: https://artifacts.apis.io/finicity/changelog/finicity-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/finicity-changelog.yml
 - group: design
   href: https://artifacts.apis.io/finicity/components/finicity-components.yml
   title: ''
@@ -347,7 +406,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.finicity.com/
+  url: https://www.mastercard.com/us/en/business/open-finance.html
 - group: start
   title: ''
   type: DeveloperPortal
@@ -384,54 +443,90 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/finicity/
+- group: company
+  title: ''
+  type: Blog
+  url: https://developer.mastercard.com/blog/
+coverage:
+  checked: '2026-12-08'
+  detail: Finicity's website redirects to Mastercard and blocks access, and the developer page returns errors, preventing retrieval of any OpenAPI/GraphQL spec.
+  evidence:
+  - status: '403'
+    url: https://www.finicity.com
+  - status: error
+    url: https://developer.mastercard.com/finicity
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-23'
 description: Finicity, LLC is a Utah-based financial-data aggregator and open-finance technology provider acquired by Mastercard in 2020 and now operating as Mastercard Open Banking (US) within Mastercard Open Finance. It is not a chartered bank but a consumer-permissioned data-access and decisioning platform (and an FCRA-regulated consumer reporting agency for its verification products), providing account and transaction aggregation, Verification of Assets, Income and Employment, transaction and cash-flow analysis, statements, and account validation for ACH payments. Finicity runs a first-party developer portal (developer.mastercard.com/open-banking-us, formerly developer.finicity.com and docs.finicity.com, both of which now redirect) over the live api.finicity.com host, is a founding participant in the Financial Data Exchange (FDX) with FDX-aligned data-sharing APIs, and positions its platform as an enabler of CFPB Section 1033 personal financial data rights. Public product documentation
   is openly reachable, but the full API reference and any machine-readable OpenAPI specification are partner-gated behind Mastercard Developers credentials.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+jsonld:
+- class_count: 120
+  name: Finicity Context
+  property_count: 409
+  slug: finicity-context
 layout: provider
 modified: '2026-07-23'
 name: Finicity
 nav: Providers
 network: true
-overview: 'Finicity publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Validation Assistance API, Accounts API, Accounts (Simple) API, and 38 more. Tagged areas include Financial Services, Data Aggregation, Open Finance, Open Banking, and FDX.
+overview: 'Finicity publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Account Validation Assistance API, Accounts API, Accounts (Simple) API, and 40 more. Tagged areas include Financial Services, Data Aggregation, Open Finance, Open Banking, and FDX.
 
 
-  The Finicity catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Finicity catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Finicity''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 24 more developer resources.'
+  Finicity''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, signup flow, and 31 more developer resources.'
 random_paper: 23
 rules:
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: Finicity API Rules
-  rule_count: 59
+  rule_count: 63
   severity_counts:
-    error: 45
+    error: 48
     hint: 0
-    info: 5
-    warn: 9
+    info: 4
+    warn: 11
   slug: finicity-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.26
+      facet: regulatory
+      mean: 20.4
+      score: 22.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.62
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 41.5
+    artifact_dirs: 37
+    catalog_earned: 53.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
-    contract_governance: 18.2
-    contract_quality: 59.9
-    developer_ergonomics: 75.6
+    access_clarity: 10.6
+    contract_governance: 22.0
+    contract_quality: 69.7
+    developer_ergonomics: 76.2
     discoverability: 73.2
-    operational_transparency: 50.0
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -439,14 +534,15 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 48.9
+  previous_composite: 48.6
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 35
+      total: 37
     mcp: derived
     skills: derived
   regulatory:
@@ -458,9 +554,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 26.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -477,14 +573,18 @@ security:
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
 skills:
-- name: Generate a Verification of Assets (VoA) report
+- name: generate-a-verification-of-assets-voa-report
   slug: finicity-generate-voa-report
-- name: Link a customer's accounts with Finicity Connect
+  url: https://artifacts.apis.io/finicity/skills/finicity-generate-voa-report.md
+- name: link-a-customer-s-accounts-with-finicity-connect
   slug: finicity-link-accounts-with-connect
-- name: Pull a customer's transactions
+  url: https://artifacts.apis.io/finicity/skills/finicity-link-accounts-with-connect.md
+- name: pull-a-customer-s-transactions
   slug: finicity-pull-transactions
-- name: Subscribe to transaction and balance events
+  url: https://artifacts.apis.io/finicity/skills/finicity-pull-transactions.md
+- name: subscribe-to-transaction-and-balance-events
   slug: finicity-subscribe-webhooks
+  url: https://artifacts.apis.io/finicity/skills/finicity-subscribe-webhooks.md
 slug: finicity
 tags:
 - Financial Services
@@ -495,5 +595,5 @@ tags:
 - United States
 - Payments
 - Financial Data
-website: https://www.finicity.com/
+website: https://www.mastercard.com/us/en/business/open-finance.html
 ---

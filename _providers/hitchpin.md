@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
-  name: Hitchpin Agentic Access
+  name: HitchPin Agentic Access
   operation_count: 11
   slug: hitchpin-agentic-access
   summary_line: 11 operations · 7 acting · 1 human-in-the-loop
@@ -80,7 +92,7 @@ common:
   url: https://www.hitchpin.com/news/
 - group: other
   href: https://artifacts.apis.io/hitchpin/capabilities/hitchpin-capability-edges.yml
-  title: ''
+  title: HitchPin Business Capability Map
   type: CapabilityMap
   url: capabilities/hitchpin-capability-edges.yml
 - group: other
@@ -231,9 +243,26 @@ rules:
   slug: hitchpin-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 19.5
+      score: 10.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.43
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -241,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 47.4
-    developer_ergonomics: 32.7
+    contract_quality: 53.8
+    developer_ergonomics: 32.0
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 28.7
+    operational_transparency: 4.8
+  previous_composite: 28.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -263,9 +292,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -273,17 +302,18 @@ score:
 screenshot: https://apis.io/screenshots/hitchpin/hitchpin-2026-07-25T221300.png
 security:
 - kind: authentication
-  name: Hitchpin Authentication
+  name: HitchPin Authentication
   slug: hitchpin-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Hitchpin Domain Security
+  name: HitchPin Domain Security
   slug: hitchpin-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1
 skills:
 - name: Create, share, and collect on a HitchPin instant invoice
   slug: hitchpin-instant-invoicing
+  url: https://artifacts.apis.io/hitchpin/skills/hitchpin-instant-invoicing.md
 slug: hitchpin
 tags:
 - Company

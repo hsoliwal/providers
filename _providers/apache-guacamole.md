@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -84,7 +96,7 @@ apis:
   description: User account management
   name: Apache Guacamole Users API
   slug: apache-guacamole-users-api
-artifact_total: 63
+artifact_total: 68
 collections:
 - collection_type: open
   name: Apache Guacamole REST Active Connections API
@@ -125,7 +137,7 @@ common:
   url: finops/apache-guacamole-finops.yml
 - group: other
   href: https://artifacts.apis.io/apache-guacamole/capabilities/apache-guacamole-capability-edges.yml
-  title: ''
+  title: Apache Guacamole Business Capability Map
   type: CapabilityMap
   url: capabilities/apache-guacamole-capability-edges.yml
 - group: company
@@ -141,7 +153,7 @@ common:
   type: ContributionGuide
   url: https://github.com/apache/guacamole-client/blob/main/CONTRIBUTING
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/guacamole-client/blob/main/LICENSE
 - group: agent
@@ -254,6 +266,21 @@ integrations:
 json_schemas:
 - name: ActiveConnection
   property_count: 5
+  slug: apache-guacamole-active-connection
+- name: ConnectionHistoryEntry
+  property_count: 6
+  slug: apache-guacamole-connection-history-entry
+- name: Connection
+  property_count: 6
+  slug: apache-guacamole-connection
+- name: UserGroup
+  property_count: 2
+  slug: apache-guacamole-user-group
+- name: User
+  property_count: 4
+  slug: apache-guacamole-user
+- name: ActiveConnection
+  property_count: 5
   slug: guacamole-rest-active-connection
 - name: AuthToken
   property_count: 4
@@ -305,7 +332,7 @@ modified: '2026-05-19'
 name: Apache Guacamole
 nav: Providers
 network: true
-overview: 'Apache Guacamole publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Active Connections API, Authentication API, Connections API, and 4 more. Tagged areas include Apache, Open Source, RDP, Remote Access, and Remote Desktop.
+overview: 'Apache Guacamole publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Active Connections API, Authentication API, Connections API, and 4 more. Tagged areas include Apache, Open Source, RDP, Remote Access, and Remote Desktop.
 
 
   The Apache Guacamole catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -316,7 +343,7 @@ plans:
 - name: Apache Guacamole Plans Pricing
   plan_count: 3
   slug: apache-guacamole-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 5
   name: Apache Guacamole Rate Limits
@@ -347,7 +374,29 @@ rules:
   slug: apache-guacamole-spectral-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 15.1
+      score: 25.7
+      weight: 0.15
+    - against: base
+      contribution: 0.8
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.71
   coverage:
     artifact_dirs: 19
     catalog_earned: 63.4
@@ -357,16 +406,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 53.4
-    developer_ergonomics: 21.4
+    contract_quality: 59.2
+    developer_ergonomics: 20.9
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 32.2
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
@@ -379,9 +428,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

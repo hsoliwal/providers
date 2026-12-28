@@ -10,37 +10,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Bidclub Ai Agentic Access
+  name: BidClub Agentic Access
   operation_count: 22
   slug: bidclub-ai-agentic-access
   summary_line: 22 operations · 4 acting
@@ -53,16 +65,19 @@ apis:
   slug: bidclub-ai-dl-api
 - baseURL: https://bidclub.ai
   baseurl_source: declared
+  conformant_ops: 2
   description: The Episodes API from BidClub — 2 operation(s) for episodes.
   name: BidClub Episodes API
   slug: bidclub-ai-episodes-api
 - baseURL: https://bidclub.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Feed Index API from BidClub — 3 operation(s) for feed index.
   name: BidClub Feed Index API
   slug: bidclub-ai-feed-index-api
 - baseURL: https://bidclub.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Pitch API from BidClub — 5 operation(s) for pitch.
   name: BidClub Pitch API
   slug: bidclub-ai-pitch-api
@@ -73,11 +88,17 @@ apis:
   slug: bidclub-ai-search-api
 - baseURL: https://bidclub.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Shows API from BidClub — 1 operation(s) for shows.
   name: BidClub Shows API
   slug: bidclub-ai-shows-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/bidclub-ai/capabilities/bidclub-ai-capability-edges.yml
+  title: BidClub Business Capability Map
+  type: CapabilityMap
+  url: capabilities/bidclub-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bidclub-ai/agentic-access/bidclub-ai-agentic-access.yml
   title: ''
@@ -200,13 +221,13 @@ modified: '2026-11-02'
 name: BidClub
 nav: Providers
 network: true
-overview: 'BidClub publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dl API, Episodes API, Feed Index API, and 3 more. Tagged areas include Company, Investment, Podcasts, and Research.
+overview: 'BidClub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Dl API, Episodes API, Feed Index API, and 3 more. Tagged areas include Company, Investment, Podcasts, and Research.
 
 
   The BidClub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BidClub''s developer surface includes documentation, getting-started guide, and 17 more developer resources.'
+  BidClub''s developer surface includes documentation, getting-started guide, and 18 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -223,21 +244,46 @@ rules:
   slug: bidclub-ai-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.48
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 57.8
-    developer_ergonomics: 21.9
-    discoverability: 57.1
+    contract_quality: 64.9
+    developer_ergonomics: 36.5
+    discoverability: 64.3
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -253,22 +299,23 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Bidclub Ai Domain Security
+  name: BidClub Domain Security
   slug: bidclub-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1
 skills:
 - name: get-feed-index
   slug: bidclub-ai-get-feed-index
+  url: https://artifacts.apis.io/bidclub-ai/skills/bidclub-ai-get-feed-index.md
 slug: bidclub-ai
 tags:
 - Company

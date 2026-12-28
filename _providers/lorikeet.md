@@ -16,60 +16,58 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
-    rate_limit_signal: derived
+    rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 57.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 7
+- acting_count: 24
   human_in_the_loop: 0
-  name: Lorikeet Agentic Access
-  operation_count: 13
+  name: Lorikeet AI Agentic Access
+  operation_count: 32
   slug: lorikeet-agentic-access
-  summary_line: 13 operations · 7 acting
+  summary_line: 32 operations · 24 acting
 api_count: 2
 apis:
-- baseURL: https://api.lorikeetcx.ai/v1
+- baseURL: https://www.lorikeet.tools
   baseurl_source: declared
-  description: Create, continue, and inspect AI-agent-handled support conversations.
-  name: Lorikeet Conversations API
-  slug: lorikeet-conversations-api
-- baseURL: https://api.lorikeetcx.ai/v1
-  baseurl_source: declared
-  description: Ingest and manage knowledge sources the agent reasons over.
-  name: Lorikeet Knowledge API
-  slug: lorikeet-knowledge-api
-- baseURL: https://api.lorikeetcx.ai/v1
-  baseurl_source: declared
-  description: Post and list messages within a conversation.
-  name: Lorikeet Messages API
-  slug: lorikeet-messages-api
-- baseURL: https://api.lorikeetcx.ai/v1
-  baseurl_source: declared
-  description: Manage webhook subscriptions and receive Lorikeet events.
-  name: Lorikeet Webhooks API
-  slug: lorikeet-webhooks-api
-artifact_total: 17
+  conformant_ops: 1
+  description: The Tools API from Lorikeet, for tools.
+  name: Lorikeet Tools API
+  slug: lorikeet-tools-api
+artifact_total: 22
 collections:
 - collection_type: open
   name: Lorikeet Conversations API
@@ -87,9 +85,82 @@ collections:
   name: Lorikeet API
   slug: open-lorikeet
 common:
+- group: build
+  href: https://artifacts.apis.io/lorikeet/packages/lorikeet-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/lorikeet-packages.yml
+- group: build
+  href: https://artifacts.apis.io/lorikeet/packages/lorikeet-packages.yml
+  title: ''
+  type: Packages
+  url: packages/lorikeet-packages.yml
+- group: design
+  href: https://artifacts.apis.io/lorikeet/rules/lorikeet-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lorikeet-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lorikeet/json-ld/lorikeet-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lorikeet-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lorikeet/vocabulary/lorikeet-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lorikeet-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/lorikeet/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lorikeet/data-model/lorikeet-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lorikeet-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/lorikeet/errors/lorikeet-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lorikeet-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/lorikeet/conformance/lorikeet-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lorikeet-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/lorikeet/mcp/lorikeet-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/lorikeet-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/lorikeet/well-known/lorikeet-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lorikeet-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lorikeet/hosts/lorikeet-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lorikeet-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/lorikeet/vendors/lorikeet-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lorikeet-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.lorikeet.ai/privacy-pollicy
+- group: company
+  title: ''
+  type: Website
+  url: https://lorikeet.ai
 - group: other
   href: https://artifacts.apis.io/lorikeet/capabilities/lorikeet-capability-edges.yml
-  title: ''
+  title: Lorikeet Business Capability Map
   type: CapabilityMap
   url: capabilities/lorikeet-capability-edges.yml
 - group: agent
@@ -111,10 +182,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/lorikeetcx
-- group: company
-  title: ''
-  type: Website
-  url: https://lorikeet.ai
 - group: docs
   title: ''
   type: Documentation
@@ -143,85 +210,138 @@ description: Lorikeet (Lorikeet CX) is an AI customer support agent built for co
 finops:
 - has_sources: true
   method: generated
-  name: Lorikeet Finops
+  name: Lorikeet AI Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: lorikeet-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lorikeet.png
+json_schemas:
+- name: ChangeCommsInput
+  property_count: 8
+  slug: lorikeet-change-comms-input
+- name: CoverageGapInput
+  property_count: 3
+  slug: lorikeet-coverage-gap-input
+- name: ErlangCInput
+  property_count: 12
+  slug: lorikeet-erlang-cinput
+- name: KbEvaluatorInput
+  property_count: 3
+  slug: lorikeet-kb-evaluator-input
+- name: ResolutionTimeInput
+  property_count: 9
+  slug: lorikeet-resolution-time-input
+- name: ShowTheValueInput
+  property_count: 6
+  slug: lorikeet-show-the-value-input
+jsonld:
+- class_count: 76
+  name: Lorikeet Context
+  property_count: 271
+  slug: lorikeet-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.lorikeetcx.ai over HTTP.
-  name: Lorikeet MCP Server
+  name: Lorikeet AI MCP Server
   slug: lorikeet
 modified: '2026-07-01'
-name: Lorikeet
+name: Lorikeet AI
 nav: Providers
 network: true
-overview: 'Lorikeet publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversations API, Knowledge API, Messages API, and 1 more. Tagged areas include Artificial Intelligence, Customer Service, AI Agents, Support Automation, and Workflows.
+overview: 'Lorikeet AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Lorikeet Tools API. Tagged areas include Artificial Intelligence, Customer Service, AI Agents, Support Automation, and Workflows.
 
 
-  The Lorikeet catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Lorikeet AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lorikeet''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  Lorikeet AI''s developer surface includes authentication, documentation, engineering blog, and 22 more developer resources.'
 plans:
-- name: Lorikeet Plans Pricing
+- name: Lorikeet AI Plans Pricing
   plan_count: 1
   slug: lorikeet-plans-pricing
 random_paper: 23
 rate_limits:
 - limit_count: 4
-  name: Lorikeet Rate Limits
+  name: Lorikeet AI Rate Limits
   slug: lorikeet-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 92
   extends:
   - spectral:oas
-  name: Lorikeet API Rules
-  rule_count: 61
+  name: Lorikeet AI API Rules
+  rule_count: 51
   severity_counts:
-    error: 50
+    error: 45
     hint: 0
-    info: 5
-    warn: 6
+    info: 1
+    warn: 5
   slug: lorikeet-rules
 score:
-  band: emerging
-  composite: 21.8
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.31
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 46.5
+    artifact_dirs: 29
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.1
   facets:
-    access_clarity: 5.3
-    contract_governance: 13.6
-    contract_quality: 30.3
-    developer_ergonomics: 25.0
+    access_clarity: 12.8
+    contract_governance: 35.6
+    contract_quality: 79.0
+    developer_ergonomics: 33.1
     discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 21.7
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 10.0
-      total: 10
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -229,13 +349,18 @@ score:
 screenshot: https://apis.io/screenshots/lorikeet/lorikeet-2026-07-25T225543.png
 security:
 - kind: authentication
-  name: Lorikeet Authentication
+  name: Lorikeet AI Authentication
   slug: lorikeet-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Lorikeet Domain Security
+  name: Lorikeet AI Domain Security
   slug: lorikeet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: list-tools
+  slug: lorikeet-list-tools
+  url: https://artifacts.apis.io/lorikeet/skills/lorikeet-list-tools.md
 slug: lorikeet
 tags:
 - Artificial Intelligence

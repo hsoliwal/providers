@@ -21,30 +21,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 196
   human_in_the_loop: 0
@@ -1335,7 +1347,7 @@ common:
   url: finops/cvent-finops.yml
 - group: other
   href: https://artifacts.apis.io/cvent/capabilities/cvent-capability-edges.yml
-  title: ''
+  title: Cvent Business Capability Map
   type: CapabilityMap
   url: capabilities/cvent-capability-edges.yml
 - group: operate
@@ -1575,6 +1587,14 @@ common:
   title: ''
   type: SDKSourceCode
   url: https://github.com/cvent/rest-sdks
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cvent/agent-plugins-cvent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cvent/agent-plugins-goldcast
 created: '2025-11-19'
 description: Cvent is a leading meetings, events, and hospitality technology provider with over 4,800 employees and 22,000+ customers worldwide. The Cvent platform spans Event Cloud (event management, registration, mobile event apps, virtual and hybrid events, Attendee Hub, surveys, Diagramming, and analytics) and Hospitality Cloud (Cvent Supplier Network, Passkey, Venue Sourcing, and Sales & Catering). Programmatic access is delivered through the unified Cvent Platform REST API (api-platform.cvent.com) using OAuth 2.0 client credentials, with legacy SOAP, BadgeKit, Jifflenow, and CSN APIs documented for historical integrations. The developer portal at developers.cvent.com hosts API references, guides, OpenAPI downloads, webhooks, SSO, custom widgets, white-label, and integration documentation.
 finops:
@@ -1591,18 +1611,18 @@ modified: '2026-09-16'
 name: Cvent
 nav: Providers
 network: true
-overview: 'Cvent publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attendees API, Contacts API, Events API, and 62 more. Tagged areas include Attendee Hub, Attendee Management, Conferences, Diagramming, and Event Management.
+overview: 'Cvent publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Attendees API, Contacts API, Events API, and 62 more. Tagged areas include Attendee Hub, Attendee Management, Conferences, Diagramming, and Event Management.
 
 
   The Cvent catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cvent''s developer surface includes authentication, API reference, changelog, support, pricing, training material, engineering blog, and 48 more developer resources.'
+  Cvent''s developer surface includes authentication, API reference, changelog, support, pricing, training material, engineering blog, and 50 more developer resources.'
 plans:
 - name: Cvent Plans Pricing
   plan_count: 2
   slug: cvent-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 7
   name: Cvent Rate Limits
@@ -1627,9 +1647,26 @@ scopes:
   summary_line: 238 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 76.6
+  composite: 70.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 65.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.02
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 20.0
     catalog_gap: 58.5
@@ -1637,18 +1674,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 62.9
-    developer_ergonomics: 73.2
+    contract_quality: 65.1
+    developer_ergonomics: 71.5
     discoverability: 64.3
-    operational_transparency: 92.1
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.6
+  previous_composite: 70.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1664,13 +1701,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/cvent/cvent-2026-06-20T175359.png
 security:
 - kind: authentication
@@ -1693,16 +1730,22 @@ skill_count: 6
 skills:
 - name: cvent-authenticate-and-check-quota
   slug: cvent-authenticate-and-check-quota
+  url: https://artifacts.apis.io/cvent/skills/cvent-authenticate-and-check-quota.md
 - name: cvent-build-event-agenda
   slug: cvent-build-event-agenda
+  url: https://artifacts.apis.io/cvent/skills/cvent-build-event-agenda.md
 - name: cvent-bulk-load-data
   slug: cvent-bulk-load-data
+  url: https://artifacts.apis.io/cvent/skills/cvent-bulk-load-data.md
 - name: cvent-manage-event-registration
   slug: cvent-manage-event-registration
+  url: https://artifacts.apis.io/cvent/skills/cvent-manage-event-registration.md
 - name: cvent-provision-users-scim
   slug: cvent-provision-users-scim
+  url: https://artifacts.apis.io/cvent/skills/cvent-provision-users-scim.md
 - name: cvent-sync-contacts
   slug: cvent-sync-contacts
+  url: https://artifacts.apis.io/cvent/skills/cvent-sync-contacts.md
 slug: cvent
 tags:
 - Attendee Hub

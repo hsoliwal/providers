@@ -17,37 +17,49 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
-  human_in_the_loop: 10
+  human_in_the_loop: 0
   name: Armory Agentic Access
   operation_count: 56
   slug: armory-agentic-access
-  summary_line: 56 operations · 10 acting · 10 human-in-the-loop
+  summary_line: 56 operations · 10 acting
 api_count: 6
 apis:
 - description: 'Armory Continuous Deployment ships the Spinnaker Gate API as its programmatic interface. Armory documents how to expose it for automation clients on a second Gate port (8085) secured with x509 client '
@@ -245,7 +257,7 @@ common:
   type: ContributionGuide
   url: https://github.com/armory/docs/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/armory/docs/blob/master/LICENSE
 - group: company
@@ -408,6 +420,11 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/armory_stock/
+- group: operate
+  href: https://artifacts.apis.io/armory/deprecation/armory-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/armory-deprecation-policy.yml
 created: '2026-08-06'
 description: Armory, Inc. is a San Mateo, California software company founded in 2016 that built and sold an enterprise distribution of the open source Spinnaker continuous delivery platform. Its product line covered Armory Continuous Deployment (self-hosted and Armory-managed Spinnaker), Armory Continuous Deployment-as-a-Service, and a set of proprietary Spinnaker plugins - the Armory Scale Agent for Spinnaker and Kubernetes, Pipelines-as-Code (Dinghy), an OPA-backed Policy Engine, Terraform Integration, GitHub Integration and AWS Event Cache. Armory raised more than $82M including a $40M Series C, and its assets were acquired by Harness in January 2024. www.armory.io now redirects to harness.io, but docs.armory.io remains live and still publishes the full product documentation plus a real Swagger 2.0 API reference for the Armory Scale Agent Clouddriver surface.
 image: https://docs.armory.io/favicons/android-192x192.png
@@ -416,14 +433,14 @@ modified: '2026-08-06'
 name: Armory
 nav: Providers
 network: true
-overview: 'Armory publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Accounts Controller API, Applications Controller API, Artifact Controller API, and 20 more. Tagged areas include Continuous Delivery, Spinnaker, Kubernetes, DevOps, and Deployment Automation.
+overview: 'Armory publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Agent Accounts Controller API, Applications Controller API, Artifact Controller API, and 20 more. Tagged areas include Continuous Delivery, Spinnaker, Kubernetes, DevOps, and Deployment Automation.
 
 
   The Armory catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Armory''s developer surface includes documentation, API reference, getting-started guide, support, changelog, release notes, authentication, and 31 more developer resources.'
-random_paper: 18
+  Armory''s developer surface includes documentation, API reference, getting-started guide, support, changelog, release notes, authentication, and 32 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -439,26 +456,48 @@ rules:
   slug: armory-rules
 score:
   band: thin
-  composite: 36.8
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: base
+      contribution: -1.38
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.51
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 48.3
-    developer_ergonomics: 68.5
+    developer_ergonomics: 66.9
     discoverability: 62.5
-    operational_transparency: 34.2
+    operational_transparency: 38.1
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 36.0
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -474,9 +513,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -495,10 +534,13 @@ skill_count: 3
 skills:
 - name: Inspect what is actually deployed - applications, clusters, server groups, instances
   slug: armory-inspect-deployed-topology
+  url: https://artifacts.apis.io/armory/skills/armory-inspect-deployed-topology.md
 - name: Manage Kubernetes accounts across Clouddriver and the Armory Scale Agent
   slug: armory-manage-scale-agent-accounts
+  url: https://artifacts.apis.io/armory/skills/armory-manage-scale-agent-accounts.md
 - name: Submit a cloud operation and poll its task to completion
   slug: armory-submit-operation-and-poll-task
+  url: https://artifacts.apis.io/armory/skills/armory-submit-operation-and-poll-task.md
 slug: armory
 tags:
 - Continuous Delivery

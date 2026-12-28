@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Wegowise Agentic Access
+  name: WegoWise Agentic Access
   operation_count: 33
   slug: wegowise-agentic-access
   summary_line: 33 operations · 16 acting
@@ -89,6 +101,7 @@ apis:
   slug: wegowise-usage-data-api
 - baseURL: https://www.wegowise.com
   baseurl_source: spec
+  conformant_ops: 0
   description: Public list of supported utility companies
   name: WegoWise Utility Companies API
   slug: wegowise-utility-companies-api
@@ -208,15 +221,15 @@ created: '2025-05-02'
 description: WegoWise (now Comply by Measurabl) is a building energy and water benchmarking platform enabling property owners, managers, and energy service providers to programmatically manage building portfolios, track utility meter data, and benchmark energy and water performance. The REST API supports building management, apartment and commercial area tracking, utility meter data import, and normalized monthly usage analytics across multifamily and commercial properties.
 examples:
 - key_count: 4
-  name: Wegowise Building Data Example
+  name: WegoWise Building Data Example
   slug: wegowise-building-data-example
 - key_count: 4
-  name: Wegowise List Buildings Example
+  name: WegoWise List Buildings Example
   slug: wegowise-list-buildings-example
 finops:
 - has_sources: true
   method: generated
-  name: Wegowise Finops
+  name: WegoWise Finops
   primary_unit: ''
   service_category: Building Energy / Benchmarking SaaS
   slug: wegowise-finops
@@ -230,7 +243,7 @@ json_schemas:
   property_count: 10
   slug: wegowise-meter
 json_structures:
-- name: Wegowise Building Structure
+- name: WegoWise Building Structure
   property_count: 0
   slug: wegowise-building-structure
 jsonld:
@@ -243,7 +256,7 @@ modified: '2026-05-19'
 name: WegoWise
 nav: Providers
 network: true
-overview: 'WegoWise publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apartments API, Areas API, Buildings API, and 8 more. Tagged areas include Benchmarking, Building Energy, Energy Efficiency, Multifamily, and Property Management.
+overview: 'WegoWise publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Apartments API, Areas API, Buildings API, and 8 more. Tagged areas include Benchmarking, Building Energy, Energy Efficiency, Multifamily, and Property Management.
 
 
   The WegoWise catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -251,13 +264,13 @@ overview: 'WegoWise publishes 11 API contracts indexed on the [APIs.io](https://
 
   WegoWise''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
 plans:
-- name: Wegowise Plans Pricing
+- name: WegoWise Plans Pricing
   plan_count: 1
   slug: wegowise-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 1
-  name: Wegowise Rate Limits
+  name: WegoWise Rate Limits
   slug: wegowise-rate-limits
 rules:
 - authorship: generated
@@ -285,7 +298,24 @@ rules:
   slug: wegowise-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 13.2
+      score: 13.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.58
   coverage:
     artifact_dirs: 20
     catalog_earned: 62.0
@@ -295,13 +325,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 66.1
-    developer_ergonomics: 22.6
+    contract_quality: 74.0
+    developer_ergonomics: 22.1
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 33.7
+    operational_transparency: 9.5
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     contracts:
@@ -314,9 +344,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 18.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -324,11 +354,11 @@ score:
 screenshot: https://apis.io/screenshots/wegowise/wegowise-2026-06-20T201345.png
 security:
 - kind: authentication
-  name: Wegowise Authentication
+  name: WegoWise Authentication
   slug: wegowise-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Wegowise Domain Security
+  name: WegoWise Domain Security
   slug: wegowise-domain-security
   summary_line: TLSv1.2
 slug: wegowise

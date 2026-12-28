@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.6
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -130,7 +142,7 @@ common:
   url: finops/contour-finops.yml
 - group: other
   href: https://artifacts.apis.io/contour/capabilities/contour-capability-edges.yml
-  title: ''
+  title: Contour Business Capability Map
   type: CapabilityMap
   url: capabilities/contour-capability-edges.yml
 - group: auth
@@ -146,7 +158,7 @@ common:
   type: ContributionGuide
   url: https://github.com/projectcontour/contour/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/projectcontour/contour/blob/main/LICENSE
 - group: agent
@@ -228,6 +240,16 @@ common:
   title: ''
   type: Upgrading
   url: https://projectcontour.io/resources/upgrading/
+- group: commercial
+  href: https://artifacts.apis.io/contour/terms/contour-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/contour-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/contour/data-license/contour-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/contour-data-license.yml
 created: '2025-01-01'
 description: A Kubernetes ingress controller using Envoy proxy that provides dynamic configuration updates and advanced routing capabilities for managing external access to services in a cluster.
 finops:
@@ -383,18 +405,18 @@ modified: '2026-05-19'
 name: Contour
 nav: Providers
 network: true
-overview: 'Contour publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Gateway API, GatewayClass API, HTTPProxy API, and 6 more. Tagged areas include Envoy, Ingress Controller, Kubernetes, Networking, and Proxy.
+overview: 'Contour publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Gateway API, GatewayClass API, HTTPProxy API, and 6 more. Tagged areas include Envoy, Ingress Controller, Kubernetes, Networking, and Proxy.
 
 
   The Contour catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Contour''s developer surface includes getting-started guide, documentation, support, changelog, and 22 more developer resources.'
+  Contour''s developer surface includes getting-started guide, documentation, support, changelog, and 24 more developer resources.'
 plans:
 - name: Contour Plans Pricing
   plan_count: 1
   slug: contour-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: Contour Rate Limits
@@ -437,9 +459,31 @@ rules:
   slug: contour-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: base
+      contribution: 6.32
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.87
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 54.4
     catalog_earned_first_party: 0.0
     catalog_gap: 60.6
@@ -447,16 +491,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 54.1
-    developer_ergonomics: 33.3
-    discoverability: 55.4
-    operational_transparency: 36.8
+    contract_quality: 61.8
+    developer_ergonomics: 32.6
+    discoverability: 48.2
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 40.0
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     contracts:
@@ -469,9 +513,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

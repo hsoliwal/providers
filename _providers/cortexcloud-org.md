@@ -17,34 +17,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Cortexcloud Org Agentic Access
+  name: cortexcloud-org Agentic Access
   operation_count: 26
   slug: cortexcloud-org-agentic-access
   summary_line: 26 operations · 13 acting
@@ -57,11 +69,13 @@ apis:
   slug: cortexcloud-org-aggregation-api
 - baseURL: https://api.cortexcloud.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Bazaar / MCP API from cortexcloud-org — 1 operation(s) for bazaar / mcp.
   name: cortexcloud-org Bazaar / MCP API
   slug: cortexcloud-org-bazaar-mcp-api
 - baseURL: https://api.cortexcloud.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The catalog API from cortexcloud-org — 1 operation(s) for catalog.
   name: cortexcloud-org Catalog API
   slug: cortexcloud-org-catalog-api
@@ -72,21 +86,29 @@ apis:
   slug: cortexcloud-org-data-api
 - baseURL: https://api.cortexcloud.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Discovery API from cortexcloud-org — 5 operation(s) for discovery.
   name: cortexcloud-org Discovery API
   slug: cortexcloud-org-discovery-api
 - baseURL: https://api.cortexcloud.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The System API from cortexcloud-org — 1 operation(s) for system.
   name: cortexcloud-org System API
   slug: cortexcloud-org-system-api
 - baseURL: https://api.cortexcloud.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The x402 Audit & Trust API from cortexcloud-org — 3 operation(s) for x402 audit & trust.
   name: cortexcloud-org x402 Audit & Trust API
   slug: cortexcloud-org-x402-audit-trust-api
-artifact_total: 21
+artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/cortexcloud-org/capabilities/cortexcloud-org-capability-edges.yml
+  title: cortexcloud-org Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cortexcloud-org-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cortexcloud-org/agentic-access/cortexcloud-org-agentic-access.yml
   title: ''
@@ -230,13 +252,13 @@ modified: '2026-10-30'
 name: cortexcloud-org
 nav: Providers
 network: true
-overview: 'cortexcloud-org publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregation API, Bazaar / MCP API, Catalog API, and 4 more. Tagged areas include Company, Blockchain, Artificial Intelligence, Payments, and On-Chain Data.
+overview: 'cortexcloud-org publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Aggregation API, Bazaar / MCP API, Catalog API, and 4 more. Tagged areas include Company, Blockchain, Artificial Intelligence, Payments, and On-Chain Data.
 
 
   The cortexcloud-org catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  cortexcloud-org''s developer surface includes changelog, documentation, API reference, support, pricing, and 18 more developer resources.'
+  cortexcloud-org''s developer surface includes changelog, documentation, API reference, support, pricing, and 19 more developer resources.'
 random_paper: 9
 rules:
 - authorship: generated
@@ -251,30 +273,48 @@ rules:
     info: 1
     warn: 1
   slug: cortexcloud-org-rules
-scopes:
-- name: Cortexcloud Org Scopes
-  scope_count: 0
-  slug: cortexcloud-org-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.4
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.19
+      facet: regulatory
+      mean: 19.5
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.85
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 59.2
-    developer_ergonomics: 21.9
-    discoverability: 65.0
-    operational_transparency: 10.5
-  previous_composite: 36.0
+    contract_quality: 66.4
+    developer_ergonomics: 34.2
+    discoverability: 75.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -290,28 +330,28 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 4.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/cortexcloud-org/cortexcloud-org-2026-11-03T125402.png
 security:
 - kind: authentication
-  name: Cortexcloud Org Authentication
+  name: cortexcloud-org Authentication
   slug: cortexcloud-org-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Cortexcloud Org Domain Security
+  name: cortexcloud-org Domain Security
   slug: cortexcloud-org-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1
 skills:
 - name: token-balances
   slug: cortexcloud-org-token_balances
+  url: https://artifacts.apis.io/cortexcloud-org/skills/cortexcloud-org-token_balances.md
 slug: cortexcloud-org
 tags:
 - Company

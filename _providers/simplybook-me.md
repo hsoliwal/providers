@@ -18,35 +18,44 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 29.5
+  scored_at: '2026-12-26'
+api_count: 1
 apis:
-- description: API documentation for SimplyBook.me
-  name: SimplyBook.me API
-  slug: simplybook-me-api
 - description: The Admin API from SimplyBook.me — 2 operation(s) for admin.
   name: SimplyBook.me Admin API
   slug: simplybook-me-admin-api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: commercial
   href: https://artifacts.apis.io/simplybook-me/plans/simplybook-me-plans-pricing.yml
@@ -147,6 +156,26 @@ common:
   title: ''
   type: SignUp
   url: https://simplybook.me/en/default/registration
+- group: commercial
+  href: https://artifacts.apis.io/simplybook-me/terms/simplybook-me-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simplybook-me-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simplybook-me/eligibility/simplybook-me-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simplybook-me-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/simplybook-me/ai-preferences/simplybook-me-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/simplybook-me-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/simplybook-me/data-license/simplybook-me-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/simplybook-me-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Help center API page provides HTML documentation but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec.
@@ -174,18 +203,18 @@ modified: '2026-10-13'
 name: SimplyBook.me
 nav: Providers
 network: true
-overview: 'SimplyBook.me is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Admin API, and 1 more. Tagged areas include Scheduling, Software-as-a-Service, Booking, Integration, and Automation.
+overview: 'SimplyBook.me is listed with 1 API on the [APIs.io](https://apis.io/) network: Admin API. Tagged areas include Scheduling, Software-as-a-Service, Booking, Integration, and Automation.
 
 
   The SimplyBook.me catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SimplyBook.me''s developer surface includes engineering blog, getting-started guide, documentation, API reference, pricing, signup flow, and 16 more developer resources.'
+  SimplyBook.me''s developer surface includes engineering blog, getting-started guide, documentation, API reference, pricing, signup flow, and 20 more developer resources.'
 plans:
-- name: Simplybook Me Plans Pricing
+- name: SimplyBook.me Plans Pricing
   plan_count: 5
   slug: simplybook-me-plans-pricing
-random_paper: 8
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -201,22 +230,39 @@ rules:
   slug: simplybook-me-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.44
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 61.8
     catalog_earned_first_party: 12.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 19.9
-    developer_ergonomics: 22.6
+    contract_quality: 23.1
+    developer_ergonomics: 44.2
     discoverability: 60.7
-    operational_transparency: 5.3
+    operational_transparency: 9.5
   previous_composite: 37.4
   provenance:
     conformance: derived
@@ -231,17 +277,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/simplybook-me/simplybook-me-2026-11-03T143229.png
 security:
 - kind: domain-security
-  name: Simplybook Me Domain Security
+  name: SimplyBook.me Domain Security
   slug: simplybook-me-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: simplybook-me

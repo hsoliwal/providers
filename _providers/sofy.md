@@ -15,41 +15,72 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://public.sofy.ai
   baseurl_source: declared
   description: Upload and manage application builds under test.
   name: SOFY Applications API
+  phrasing_intents:
+  - id: uploadApplication
+    intent: Upload an app build for testing
+    question: How do I upload an APK or IPA for testing?
+  phrasing_ops: 1
   slug: sofy-applications-api
 - baseURL: https://public.sofy.ai
   baseurl_source: declared
   description: Trigger, monitor, and abort scheduled test runs.
   name: SOFY Scheduled Runs API
+  phrasing_intents:
+  - id: triggerScheduledRun
+    intent: Queue a scheduled run for a build
+    question: How do I kick off a scheduled run against a specific build and device list?
+  - id: getScheduledRunStatus
+    intent: Get a scheduled run's group status
+    question: Has a particular test run group in my scheduled run finished yet?
+  - id: fetchTestRunGroupIds
+    intent: List a scheduled run's test run groups
+    question: Which test run groups does a scheduled run contain?
+  - id: abortScheduledRun
+    intent: Abort a scheduled run
+    question: How do I stop a scheduled run that is still running?
+  phrasing_ops: 4
   slug: sofy-scheduled-runs-api
 artifact_total: 13
 asyncapis:
@@ -71,7 +102,7 @@ common:
   url: plans/sofy-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/sofy/capabilities/sofy-capability-edges.yml
-  title: ''
+  title: SOFY Business Capability Map
   type: CapabilityMap
   url: capabilities/sofy-capability-edges.yml
 - group: auth
@@ -177,6 +208,10 @@ common:
   title: ''
   type: Blog
   url: https://sofy.ai/blog/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://sofy.ai/integrations/
 - group: commercial
   title: ''
   type: Pricing
@@ -193,12 +228,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://sofy.ai/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/sofy/terms/sofy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sofy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sofy/privacy/sofy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sofy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sofy/eligibility/sofy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sofy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sofy/ai-preferences/sofy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sofy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sofy/data-license/sofy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sofy-data-license.yml
 created: '2026-07-17'
 description: 'SOFY is an AI-powered software testing platform that autonomously writes, executes, and maintains no-code tests across mobile, web, API, and enterprise applications. Testers describe intent in natural language and SOFY''s AI agents generate and self-heal the automation as the app changes, running against 2,000+ real devices in the cloud plus web and ERP surfaces (SAP, Dynamics 365). SOFY exposes a public REST API at https://public.sofy.ai for CI/CD automation (GitHub Actions, GitLab, Jenkins, Azure DevOps): upload application builds, trigger scheduled test runs, poll status, and abort runs, with outbound webhooks on run completion. SOFY is a portfolio company of 500 Global.'
 finops:
 - has_sources: true
   method: derived
-  name: Sofy Finops
+  name: SOFY Finops
   primary_unit: subscription
   service_category: ''
   slug: sofy-finops
@@ -209,21 +269,21 @@ modified: '2026-07-21'
 name: SOFY
 nav: Providers
 network: true
-overview: 'SOFY publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Applications API and Scheduled Runs API. Tagged areas include Company, AI Testing, Test Automation, Mobile Testing, and QA.
+overview: 'SOFY publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Applications API and Scheduled Runs API. Tagged areas include Company, AI Testing, Test Automation, Mobile Testing, and QA.
 
 
   The SOFY catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SOFY''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 21 more developer resources.'
+  SOFY''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 27 more developer resources.'
 plans:
-- name: Sofy Plans Pricing
+- name: SOFY Plans Pricing
   plan_count: 6
   slug: sofy-plans-pricing
-- name: Sofy Price Estimates
+- name: SOFY Price Estimates
   plan_count: 0
   slug: sofy-price-estimates
-random_paper: 17
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -239,27 +299,44 @@ rules:
   slug: sofy-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.88
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 61.7
-    developer_ergonomics: 58.9
+    contract_quality: 67.1
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 53.4
+    operational_transparency: 21.4
+  previous_composite: 54.9
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 2
@@ -270,9 +347,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -280,19 +357,21 @@ score:
 screenshot: https://apis.io/screenshots/sofy/sofy-2026-08-17T081948.png
 security:
 - kind: authentication
-  name: Sofy Authentication
+  name: SOFY Authentication
   slug: sofy-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Sofy Domain Security
+  name: SOFY Domain Security
   slug: sofy-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
 - name: Monitor and abort a scheduled run
   slug: sofy-monitor-and-abort-run
+  url: https://artifacts.apis.io/sofy/skills/sofy-monitor-and-abort-run.md
 - name: Upload a build and run scheduled tests
   slug: sofy-upload-and-run-tests
+  url: https://artifacts.apis.io/sofy/skills/sofy-upload-and-run-tests.md
 slug: sofy
 tags:
 - Company

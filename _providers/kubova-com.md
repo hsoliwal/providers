@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Kubova public REST API for container and pallet loading calculations.
@@ -51,8 +63,13 @@ apis:
 - description: 'kubova-com API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: kubova-com API
   slug: kubova-com-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/kubova-com/capabilities/kubova-com-capability-edges.yml
+  title: kubova-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/kubova-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/kubova-com/rate-limits/kubova-com-rate-limits.yml
   title: ''
@@ -177,6 +194,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://kubova.com/en/privacy
+- group: commercial
+  href: https://artifacts.apis.io/kubova-com/terms/kubova-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kubova-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kubova-com/privacy/kubova-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kubova-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kubova-com/eligibility/kubova-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kubova-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kubova-com/ai-preferences/kubova-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kubova-com-ai-preferences.yml
 coverage:
   checked: '2026-10-31'
   detail: Public HTML docs exist but no machine‑readable OpenAPI, AsyncAPI, GraphQL, or gRPC spec is provided.
@@ -221,15 +258,15 @@ overview: 'kubova-com is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The kubova-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  kubova-com''s developer surface includes authentication, getting-started guide, documentation, API reference, support, engineering blog, pricing, and 20 more developer resources.'
+  kubova-com''s developer surface includes authentication, getting-started guide, documentation, API reference, support, engineering blog, pricing, and 25 more developer resources.'
 plans:
-- name: Kubova Com Plans Pricing
+- name: kubova-com Plans Pricing
   plan_count: 4
   slug: kubova-com-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Kubova Com Rate Limits
+  name: kubova-com Rate Limits
   slug: kubova-com-rate-limits
 rules:
 - authorship: generated
@@ -244,30 +281,42 @@ rules:
     info: 1
     warn: 1
   slug: kubova-com-rules
-scopes:
-- name: Kubova Com Scopes
-  scope_count: 0
-  slug: kubova-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.7
+  band: developing
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 44.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.71
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 66.8
     catalog_earned_first_party: 20.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 20.1
-    developer_ergonomics: 41.7
-    discoverability: 48.3
-    operational_transparency: 21.1
-  previous_composite: 47.1
+    contract_quality: 22.4
+    developer_ergonomics: 62.8
+    discoverability: 58.3
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.7
   provenance:
     conformance: derived
     contracts:
@@ -281,21 +330,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/kubova-com/kubova-com-2026-12-08T223545.png
 security:
 - kind: authentication
-  name: Kubova Com Authentication
+  name: kubova-com Authentication
   slug: kubova-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Kubova Com Domain Security
+  name: kubova-com Domain Security
   slug: kubova-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: kubova-com

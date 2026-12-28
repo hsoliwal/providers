@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Celona Orchestrator REST API for network monitoring, event querying, device experience, system status, and audit logs. Authenticated with an X-API-Key generated in the Orchestrator.
@@ -165,6 +177,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/celona/terms/celona-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/celona-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/celona/privacy/celona-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/celona-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/celona/eligibility/celona-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/celona-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/celona/ai-preferences/celona-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/celona-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/celona/data-license/celona-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/celona-data-license.yml
 created: '2026-07-17'
 description: Celona provides enterprise private 5G and LTE cellular networking that connects where Wi-Fi cannot reach. The platform combines Celona Edge appliances, indoor and outdoor 5G Access Points, and the cloud-delivered Celona Orchestrator (CSO) for zero-touch provisioning, policy, and lifecycle management over CBRS and shared spectrum. Celona exposes a REST API surface through the Orchestrator for network monitoring, event querying, device experience, system status (Edge and Access Point CPU, memory, and uptime), and account audit logs, authenticated with an X-API-Key generated in the Orchestrator. It serves manufacturing, logistics, healthcare, higher education, oil and gas, and other industries needing mission-critical wireless.
 image: https://cdn.prod.website-files.com/5e3277d251fd9e4b90615367/6450b4ba92a91d1652d39d1a_Home.png
@@ -179,13 +216,24 @@ overview: 'Celona is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Celona catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Celona''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 20 more developer resources.'
-random_paper: 2
+  Celona''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 25 more developer resources.'
+random_paper: 26
 score:
   band: developing
-  composite: 46.1
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 20.4
+      score: 27.5
+      weight: 0.15
+    base: 44.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.34
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -193,13 +241,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 56.5
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 46.1
+    operational_transparency: 28.6
+  previous_composite: 45.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -213,9 +261,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -243,10 +291,13 @@ skill_count: 3
 skills:
 - name: Fetch Celona account audit logs
   slug: celona-fetch-audit-logs
+  url: https://artifacts.apis.io/celona/skills/celona-fetch-audit-logs.md
 - name: Query Celona network events
   slug: celona-query-network-events
+  url: https://artifacts.apis.io/celona/skills/celona-query-network-events.md
 - name: Subscribe to Celona network alerts
   slug: celona-subscribe-to-alerts
+  url: https://artifacts.apis.io/celona/skills/celona-subscribe-to-alerts.md
 slug: celona
 tags:
 - Company

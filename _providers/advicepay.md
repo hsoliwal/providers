@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The AdvicePay REST API (v1.0.1) exposes the fee-for-service billing platform to integrators: admins, advisors, agreements, clients, custom attributes, deliverables, engagements, invoices, notification'
@@ -140,6 +152,10 @@ common:
   title: ''
   type: Compliance
   url: https://advicepay.com/security/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://advicepay.com/integrations/
 - group: commercial
   href: https://artifacts.apis.io/advicepay/plans/advicepay-plans-pricing.yml
   title: ''
@@ -215,12 +231,32 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/advicepay-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/advicepay/terms/advicepay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/advicepay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/advicepay/privacy/advicepay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/advicepay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/advicepay/compliance/advicepay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/advicepay-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/advicepay/eligibility/advicepay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/advicepay-eligibility.yml
 created: '2026-09-09'
 description: AdvicePay is a fee-for-service billing, payment processing and engagement-management platform built for financial advisors, RIAs and broker-dealers. Founded by Michael Kitces and Alan Moore, it lets firms invoice clients for financial planning advice, collect card and ACH payments, run recurring subscriptions, capture eSignatures, track engagement workflows and deliverables, and enforce compliance oversight over advisor billing. AdvicePay publishes a public REST API (v1.0.1) at app.advicepay.com/api/public/v1 covering admins, advisors, agreements, clients, custom attributes, deliverables, engagements, invoices, notifications, offices, subscriptions and transfers, secured with OAuth 2.0 (authorization code and client credentials, with client_secret_post, client_secret_jwt and private_key_jwt authentication methods) plus SAML 2.0 single sign-on. API access is an Enterprise-plan capability.
 finops:
 - has_sources: true
   method: derived
-  name: Advicepay Finops
+  name: AdvicePay Finops
   primary_unit: transaction
   service_category: ''
   slug: advicepay-finops
@@ -234,29 +270,40 @@ network: true
 overview: 'AdvicePay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Payments, Billing, Invoicing, and Financial Planning.
 
 
-  AdvicePay''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 30 more developer resources.'
+  AdvicePay''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 35 more developer resources.'
 plans:
-- name: Advicepay Plans Pricing
+- name: AdvicePay Plans Pricing
   plan_count: 5
   slug: advicepay-plans-pricing
-- name: Advicepay Price Estimates
+- name: AdvicePay Price Estimates
   plan_count: 0
   slug: advicepay-price-estimates
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 2
-  name: Advicepay Rate Limits
+  name: AdvicePay Rate Limits
   slug: advicepay-rate-limits
 scopes:
-- name: Advicepay Scopes
+- name: AdvicePay Scopes
   scope_count: 1
   slug: advicepay-scopes
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 52.0
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 19.5
+      score: 40.0
+      weight: 0.15
+    base: 46.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.83
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -264,13 +311,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 53.6
+    developer_ergonomics: 52.3
     discoverability: 66.1
-    operational_transparency: 71.1
-  previous_composite: 52.0
+    operational_transparency: 64.3
+  previous_composite: 49.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -279,9 +326,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -290,19 +337,19 @@ score:
 screenshot: https://apis.io/screenshots/advicepay/advicepay-2026-10-11T092907.png
 security:
 - kind: authentication
-  name: Advicepay Authentication
+  name: AdvicePay Authentication
   slug: advicepay-authentication
   summary_line: oauth2/apiKey/saml2 · 3 schemes
 - kind: domain-security
-  name: Advicepay Domain Security
+  name: AdvicePay Domain Security
   slug: advicepay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Advicepay Vulnerability Disclosure
+  name: AdvicePay Vulnerability Disclosure
   slug: advicepay-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Advicepay Trust Center
+  name: AdvicePay Trust Center
   slug: advicepay-trust-center
   summary_line: SOC 2 Type II, PCI SAQ A
 slug: advicepay

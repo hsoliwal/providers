@@ -16,34 +16,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: documented
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 4
-  name: Arkova Ai Agentic Access
+  name: Arkova Agentic Access
   operation_count: 91
   slug: arkova-ai-agentic-access
   summary_line: 91 operations · 46 acting · 4 human-in-the-loop
@@ -119,12 +131,17 @@ apis:
   description: Webhook management, testing, and delivery logs
   name: Arkova Webhooks API
   slug: arkova-ai-webhooks-api
-artifact_total: 31
+artifact_total: 41
 asyncapis:
 - description: ''
   name: Arkova Ai Webhooks
   slug: arkova-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/arkova-ai/capabilities/arkova-ai-capability-edges.yml
+  title: Arkova Business Capability Map
+  type: CapabilityMap
+  url: capabilities/arkova-ai-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/arkova-ai/well-known/arkova-ai-modelcontextprotocol-security.txt
   title: ''
@@ -283,8 +300,45 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://arkova.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/arkova-ai/terms/arkova-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arkova-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arkova-ai/privacy/arkova-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arkova-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arkova-ai/compliance/arkova-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/arkova-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/arkova-ai/eligibility/arkova-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arkova-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/arkova-ai/data-license/arkova-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arkova-ai-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://arkova.ai/.well-known/agent-skills/index.json
 created: '2026-11-01'
 description: Arkova is the trust layer for humans and AI agents. It turns documents into checkable records by computing a SHA-256 fingerprint, publishing a verification record, and linking the record to a public-network receipt without retaining the original document. Teams that own audits get records they can check without trusting Arkova; software and AI agents get the same records through an MCP server, a REST API and SDKs. Direct uploads stay on the user's device; selected connected-source documents are fingerprinted in server memory and discarded. Arkova is live and offers a free tier for developers.
+finops:
+- has_sources: true
+  method: derived
+  name: Arkova Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: arkova-ai-finops
+  template: false
 image: https://arkova.ai/og-image.png
 json_schemas:
 - name: AgentLogAnchorReceiptWithStatements
@@ -299,12 +353,39 @@ json_schemas:
 - name: ExtractionResponse
   property_count: 17
   slug: arkova-ai-extraction-response
+- name: FolderMoveResult
+  property_count: 2
+  slug: arkova-ai-folder-move-result
+- name: Folder
+  property_count: 13
+  slug: arkova-ai-folder
+- name: JobStatusResponse
+  property_count: 7
+  slug: arkova-ai-job-status-response
 - name: PublicSearchResponse
   property_count: 5
   slug: arkova-ai-public-search-response
+- name: SubOrganization
+  property_count: 8
+  slug: arkova-ai-sub-organization
+- name: SubOrganizationStatus
+  property_count: 2
+  slug: arkova-ai-sub-organization-status
+- name: UsageResponse
+  property_count: 8
+  slug: arkova-ai-usage-response
 - name: VerificationResult
   property_count: 29
   slug: arkova-ai-verification-result
+- name: WebhookDelivery
+  property_count: 11
+  slug: arkova-ai-webhook-delivery
+- name: WebhookEndpoint
+  property_count: 8
+  slug: arkova-ai-webhook-endpoint
+- name: WebhookEndpointWithSecret
+  property_count: 10
+  slug: arkova-ai-webhook-endpoint-with-secret
 jsonld:
 - class_count: 63
   name: Arkova Ai Context
@@ -319,18 +400,18 @@ modified: '2026-11-01'
 name: Arkova
 nav: Providers
 network: true
-overview: 'Arkova publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, AI Intelligence API, Anchoring API, and 11 more. Tagged areas include Artificial Intelligence, Trust, Auditing, Verification, and Records.
+overview: 'Arkova publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agents API, AI Intelligence API, Anchoring API, and 11 more. Tagged areas include Artificial Intelligence, Trust, Auditing, Verification, and Records.
 
 
   The Arkova catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Arkova''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
+  Arkova''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
 plans:
-- name: Arkova Ai Plans Pricing
+- name: Arkova Plans Pricing
   plan_count: 1
   slug: arkova-ai-plans-pricing
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -345,24 +426,47 @@ rules:
     warn: 15
   slug: arkova-ai-rules
 score:
-  band: developing
-  composite: 50.0
+  band: strong
+  composite: 64.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 61.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.59
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 70.8
+    artifact_dirs: 37
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 69.8
-    developer_ergonomics: 41.0
-    discoverability: 65.0
-    operational_transparency: 18.4
-  previous_composite: 60.7
+    contract_quality: 71.5
+    developer_ergonomics: 62.1
+    discoverability: 85.0
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -378,35 +482,36 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
+screenshot: https://apis.io/screenshots/arkova-ai/arkova-ai-2026-12-08T192834.png
 security:
 - kind: authentication
-  name: Arkova Ai Authentication
+  name: Arkova Authentication
   slug: arkova-ai-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Arkova Ai Domain Security
+  name: Arkova Domain Security
   slug: arkova-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Arkova Ai Vulnerability Disclosure
+  name: Arkova Vulnerability Disclosure
   slug: arkova-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Arkova Ai Trust Center
+  name: Arkova Trust Center
   slug: arkova-ai-trust-center
   summary_line: SOC 2, ISO 27001, CSA STAR
 skill_count: 1
 skills:
 - name: agent-management
   slug: arkova-ai-agent-management
+  url: https://artifacts.apis.io/arkova-ai/skills/arkova-ai-agent-management.md
 slug: arkova-ai
 tags:
 - Artificial Intelligence

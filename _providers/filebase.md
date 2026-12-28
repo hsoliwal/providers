@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -63,28 +75,28 @@ apis:
 - description: The Filebase IPFS RPC API exposes core IPFS daemon functionality through an HTTP interface. Bucket-specific Bearer tokens authenticate all POST requests to the rpc.filebase.io endpoint. Capabilities s
   name: Filebase IPFS RPC API
   slug: filebase-ipfs-rpc-api
-- baseURL: https://s3.filebase.io
-  baseurl_source: declared
+- baseURL: https://api.filebase.io
+  baseurl_source: contract
   description: Per-bucket storage consumption
   name: Filebase Buckets API
   slug: filebase-buckets-api
-- baseURL: https://s3.filebase.io
-  baseurl_source: declared
+- baseURL: https://rpc.filebase.io
+  baseurl_source: contract
   description: Add, retrieve, and import IPFS data
   name: Filebase Data Management API
   slug: filebase-data-management-api
-- baseURL: https://s3.filebase.io
-  baseurl_source: declared
+- baseURL: https://rpc.filebase.io
+  baseurl_source: contract
   description: IPNS name publishing and resolution
   name: Filebase IPNS API
   slug: filebase-ipns-api
-- baseURL: https://s3.filebase.io
-  baseurl_source: declared
+- baseURL: https://rpc.filebase.io
+  baseurl_source: contract
   description: IPNS keypair management
   name: Filebase Keypairs API
   slug: filebase-keypairs-api
-- baseURL: https://s3.filebase.io
-  baseurl_source: declared
+- baseURL: https://rpc.filebase.io
+  baseurl_source: contract
   description: Mutable File System operations
   name: Filebase MFS API
   slug: filebase-mfs-api
@@ -93,8 +105,8 @@ apis:
   description: Large file multipart upload operations
   name: Filebase Multipart Upload API
   slug: filebase-multipart-upload-api
-- baseURL: https://s3.filebase.io
-  baseurl_source: declared
+- baseURL: https://rpc.filebase.io
+  baseurl_source: contract
   description: IPFS node information
   name: Filebase Node API
   slug: filebase-node-api
@@ -103,18 +115,18 @@ apis:
   description: Object upload, download, copy, delete, and metadata
   name: Filebase Objects API
   slug: filebase-objects-api
-- baseURL: https://s3.filebase.io
-  baseurl_source: declared
+- baseURL: https://rpc.filebase.io
+  baseurl_source: contract
   description: Pin and unpin IPFS objects
   name: Filebase Pinning API
   slug: filebase-pinning-api
-- baseURL: https://s3.filebase.io
-  baseurl_source: declared
+- baseURL: https://api.filebase.io/v1/ipfs
+  baseurl_source: contract
   description: IPFS pin management operations
   name: Filebase Pins API
   slug: filebase-pins-api
-- baseURL: https://s3.filebase.io
-  baseurl_source: declared
+- baseURL: https://api.filebase.io
+  baseurl_source: contract
   description: Account-level usage and bandwidth metrics
   name: Filebase Usage API
   slug: filebase-usage-api
@@ -156,7 +168,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/filebase/capabilities/filebase-capability-edges.yml
-  title: ''
+  title: Filebase Business Capability Map
   type: CapabilityMap
   url: capabilities/filebase-capability-edges.yml
 - group: agent
@@ -265,7 +277,7 @@ modified: '2026-06-13'
 name: Filebase
 nav: Providers
 network: true
-overview: 'Filebase publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buckets API, Data Management API, IPNS API, and 12 more. Tagged areas include Object Storage, IPFS, S3 Compatible, Decentralized Storage, and Pinning.
+overview: 'Filebase publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Buckets API, Data Management API, IPNS API, and 12 more. Tagged areas include Object Storage, IPFS, S3 Compatible, Decentralized Storage, and Pinning.
 
 
   The Filebase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -276,7 +288,7 @@ plans:
 - name: Filebase Plans Pricing
   plan_count: 3
   slug: filebase-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Filebase Rate Limits
@@ -295,38 +307,61 @@ rules:
   slug: filebase-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.75
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 57.3
     catalog_earned_first_party: 0.0
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 59.3
-    developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 32.7
+    contract_quality: 64.7
+    developer_ergonomics: 23.3
+    discoverability: 78.6
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 7.7
-      total: 13
+      marker_coverage: 9.1
+      total: 11
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

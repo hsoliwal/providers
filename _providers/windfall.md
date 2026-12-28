@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -52,6 +64,11 @@ apis:
   baseurl_source: declared
   description: The Windfall API API from Windfall — 1 operation(s) for windfall api.
   name: Windfall API
+  phrasing_intents:
+  - id: enrichRecord
+    intent: Enrich a person record with household and career data
+    question: How do I get household and career data for a person from their name and address?
+  phrasing_ops: 1
   slug: windfall-windfall-api-api
 artifact_total: 12
 collections:
@@ -61,7 +78,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/windfall/capabilities/windfall-capability-edges.yml
-  title: ''
+  title: Windfall Business Capability Map
   type: CapabilityMap
   url: capabilities/windfall-capability-edges.yml
 - group: company
@@ -196,6 +213,10 @@ common:
   title: ''
   type: Plans
   url: plans/windfall-plans-pricing.yml
+- group: other
+  title: ''
+  type: UseCases
+  url: https://api-docs.windfall.com/business-use-cases/
 - group: build
   title: ''
   type: CodeExamples
@@ -204,6 +225,10 @@ common:
   title: ''
   type: News
   url: https://www.windfall.com/company/news
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.windfall.com/partners
 - group: company
   title: ''
   type: LinkedIn
@@ -216,6 +241,31 @@ common:
   title: ''
   type: Website
   url: https://windfall.com
+- group: commercial
+  href: https://artifacts.apis.io/windfall/terms/windfall-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/windfall-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/windfall/privacy/windfall-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/windfall-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/windfall/compliance/windfall-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/windfall-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/windfall/eligibility/windfall-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/windfall-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/windfall/data-license/windfall-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/windfall-data-license.yml
 created: '2026-07-17'
 description: Windfall is an AI-powered people intelligence platform that helps go-to-market teams personalize workflows with wealth and career data, serving 1,500+ organizations across finance, retail, education, healthcare, and nonprofits. The Windfall API delivers enriched household and career data for a single person record in real time — submit basic PII and receive JSON in one HTTPS request. One operation (enrichRecord) returns up to 32 documented household fields (net worth and its confidence bounds, property, life events, philanthropy, political giving, financial signals) and 26 career fields (job title and level, job-change signals, employer firmographics, LinkedIn URL), with availability set by the customer's plan. US coverage only; the database is rebuilt weekly; rate limited to 5 requests/second; and a non-billed sandbox with 15 deterministic fictitious personas and a header-driven error simulator mirrors production for integration testing. Access is contractual — tokens are issued
   by Windfall and API credits were bundled into existing subscriptions when the API opened to all customers and partners in May 2026.
@@ -239,7 +289,7 @@ overview: 'Windfall publishes 1 API contract indexed on the [APIs.io](https://ap
   The Windfall catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Windfall''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 28 more developer resources.'
+  Windfall''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 35 more developer resources.'
 plans:
 - name: Windfall Plans Pricing
   plan_count: 0
@@ -263,29 +313,46 @@ rules:
     warn: 1
   slug: windfall-rules
 score:
-  band: developing
-  composite: 51.8
+  band: strong
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 15.1
+      score: 26.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.67
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 56.5
-    developer_ergonomics: 66.1
-    discoverability: 74.1
-    operational_transparency: 23.7
-  previous_composite: 50.4
+    contract_quality: 67.4
+    developer_ergonomics: 64.5
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 1
@@ -300,9 +367,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -325,8 +392,10 @@ skill_count: 2
 skills:
 - name: Enrich a person record with Windfall
   slug: windfall-enrich-person-record
+  url: https://artifacts.apis.io/windfall/skills/windfall-enrich-person-record.md
 - name: Test a Windfall integration against the sandbox
   slug: windfall-sandbox-integration-test
+  url: https://artifacts.apis.io/windfall/skills/windfall-sandbox-integration-test.md
 slug: windfall
 tags:
 - Company

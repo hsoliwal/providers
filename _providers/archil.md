@@ -18,51 +18,107 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://control.green.us-east-1.aws.prod.archil.com
   baseurl_source: declared
   description: Manage API keys (also called API tokens) used to authenticate Control Plane API requests. Distinct from disk tokens.
   name: Archil API Tokens API
+  phrasing_intents:
+  - id: listApiTokens
+    intent: List my API tokens
+    question: Which API tokens have I created for programmatic access?
+  - id: createApiToken
+    intent: Create an API token
+    question: How do I generate a new API token for my account?
+  - id: deleteApiToken
+    intent: Revoke an API token
+    question: How do I revoke an API token I no longer use?
+  phrasing_ops: 3
   slug: archil-api-tokens-api
 - baseURL: https://control.green.us-east-1.aws.prod.archil.com
   baseurl_source: declared
   description: Manage authorized users on disks
   name: Archil Disk Users API
+  phrasing_intents:
+  - id: addDiskUser
+    intent: Add a user to a disk
+    question: How do I let another person access a disk by token?
+  - id: removeDiskUser
+    intent: Remove a user from a disk
+    question: How do I revoke someone's access to a disk?
+  phrasing_ops: 2
   slug: archil-disk-users-api
 - baseURL: https://control.green.us-east-1.aws.prod.archil.com
   baseurl_source: declared
   description: Create, read, update, and delete disks
   name: Archil Disks API
+  phrasing_intents:
+  - id: listDisks
+    intent: List my disks
+    question: Which disks do I own?
+  - id: createDisk
+    intent: Create a new disk
+    question: How do I create a new disk?
+  - id: getDisk
+    intent: Get a disk's details
+    question: What are the details of a disk?
+  - id: deleteDisk
+    intent: Delete a disk
+    question: How do I delete a disk?
+  phrasing_ops: 4
   slug: archil-disks-api
 - baseURL: https://control.green.us-east-1.aws.prod.archil.com
   baseurl_source: declared
   description: Run commands on a disk without provisioning compute
   name: Archil Serverless Execution API
+  phrasing_intents:
+  - id: execDisk
+    intent: Run a command on a single disk
+    question: How do I run a shell command inside a container with one disk mounted?
+  - id: grepDisk
+    intent: Parallel grep over a directory on a disk
+    question: Can I search a large directory on a disk for lines matching a pattern in parallel?
+  - id: exec
+    intent: Run a command with several disks mounted
+    question: Can I run a command across multiple disks mounted at different paths?
+  phrasing_ops: 3
   slug: archil-serverless-execution-api
 artifact_total: 23
 collections:
@@ -98,7 +154,7 @@ common:
   url: plans/archil-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/archil/capabilities/archil-capability-edges.yml
-  title: ''
+  title: Archil Business Capability Map
   type: CapabilityMap
   url: capabilities/archil-capability-edges.yml
 - group: other
@@ -235,6 +291,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/archil/terms/archil-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/archil-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/archil/privacy/archil-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archil-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/archil/compliance/archil-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/archil-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/archil/eligibility/archil-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/archil-eligibility.yml
 created: '2026-07-17'
 description: Archil is the cloud filesystem for AI. It turns an existing object-storage bucket (Amazon S3, Google Cloud Storage, Cloudflare R2, Azure Blob, MinIO, Wasabi, Backblaze B2, DigitalOcean Spaces) into an unlimited, POSIX-compatible local disk that thousands of machines can mount at once — live, in place, and faster than local disk. A single multi-tenant "disk" caches active data in a high-speed layer, supports copy-on-write branches and checkpoints for isolated agent and CI fan-out, and can run serverless bash and parallel grep directly against the data with no separate sandbox. Archil exposes a REST Control Plane API for managing disks, disk users, API tokens, and serverless execution, plus first-party TypeScript and Python SDKs, a `disk` CLI, a Linux `archil` mount CLI, a Kubernetes CSI driver, a Terraform provider, and an S3-compatible HTTP API. Founded 2024, backed by Felicis, Y Combinator, General Catalyst, Peak XV, and Standard Capital. Added to the API Evangelist network
   from the Felicis portfolio and enriched by the pipeline.
@@ -252,13 +328,13 @@ modified: '2026-07-18'
 name: Archil
 nav: Providers
 network: true
-overview: 'Archil publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Tokens API, Disk Users API, Disks API, and 1 more. Tagged areas include Company, Cloud Storage, Filesystem, Object Storage, and Artificial Intelligence.
+overview: 'Archil publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including API Tokens API, Disk Users API, Disks API, and 1 more. Tagged areas include Company, Cloud Storage, Filesystem, Object Storage, and Artificial Intelligence.
 
 
   The Archil catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Archil''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, pricing, and 25 more developer resources.'
+  Archil''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Archil Plans Pricing
   plan_count: 5
@@ -266,7 +342,7 @@ plans:
 - name: Archil Price Estimates
   plan_count: 0
   slug: archil-price-estimates
-random_paper: 3
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -281,10 +357,27 @@ rules:
     warn: 2
   slug: archil-rules
 score:
-  band: strong
-  composite: 66.1
+  band: exemplar
+  composite: 68.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.21
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -292,13 +385,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 53.3
-    developer_ergonomics: 74.4
+    contract_quality: 62.7
+    developer_ergonomics: 75.0
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 66.1
+    operational_transparency: 40.5
+  previous_composite: 68.2
   provenance:
     conformance: first-party
     contracts:
@@ -321,9 +414,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -350,10 +443,13 @@ skill_count: 3
 skills:
 - name: Create an S3-backed disk and authorize a client
   slug: archil-create-and-mount-disk
+  url: https://artifacts.apis.io/archil/skills/archil-create-and-mount-disk.md
 - name: Manage Control Plane API tokens
   slug: archil-manage-api-tokens
+  url: https://artifacts.apis.io/archil/skills/archil-manage-api-tokens.md
 - name: Run a command and search files on a disk (serverless)
   slug: archil-serverless-exec
+  url: https://artifacts.apis.io/archil/skills/archil-serverless-exec.md
 slug: archil
 tags:
 - Company

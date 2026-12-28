@@ -18,37 +18,48 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 68
   human_in_the_loop: 0
-  name: Smtp2Go Agentic Access
+  name: SMTP2GO Agentic Access
   operation_count: 73
   slug: smtp2go-agentic-access
   summary_line: 73 operations · 68 acting
@@ -441,7 +452,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/smtp2go/capabilities/smtp2go-capability-edges.yml
-  title: ''
+  title: SMTP2GO Business Capability Map
   type: CapabilityMap
   url: capabilities/smtp2go-capability-edges.yml
 - group: agent
@@ -516,27 +527,27 @@ common:
   url: finops/smtp2go-finops.yml
 - group: build
   href: https://artifacts.apis.io/smtp2go/packages/smtp2go-packages.yml
-  title: ''
+  title: SMTP2GO client libraries
   type: Packages
   url: packages/smtp2go-packages.yml
 - group: build
   href: https://artifacts.apis.io/smtp2go/packages/smtp2go-packages.yml
-  title: ''
+  title: SMTP2GO official SDKs
   type: SDKs
   url: packages/smtp2go-packages.yml
 - group: agent
   href: https://artifacts.apis.io/smtp2go/mcp/smtp2go-mcp.yml
-  title: ''
+  title: SMTP2GO remote MCP server
   type: MCPServer
   url: mcp/smtp2go-mcp.yml
 - group: build
   href: https://artifacts.apis.io/smtp2go/mcp/smtp2go-tool-crosswalk.yml
-  title: ''
+  title: SMTP2GO MCP tool to REST operation crosswalk
   type: ToolCrosswalk
   url: mcp/smtp2go-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/smtp2go/skills/_index.yml
-  title: ''
+  title: SMTP2GO Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -570,7 +581,7 @@ common:
   type: ChangeLog
   url: changelog/smtp2go-changelog.yml
 - group: operate
-  title: ''
+  title: SMTP2GO API changelog
   type: ChangeLog
   url: https://developers.smtp2go.com/reference/changelog
 - group: design
@@ -579,17 +590,17 @@ common:
   type: Conformance
   url: conformance/smtp2go-conformance.yml
 - group: auth
-  title: ''
+  title: Security and Privacy at SMTP2GO
   type: Compliance
   url: https://www.smtp2go.com/blog/security-and-privacy-at-smtp2go/
 - group: design
   href: https://artifacts.apis.io/smtp2go/asyncapi/smtp2go-webhooks.yml
-  title: ''
+  title: SMTP2GO webhook event surface
   type: Webhooks
   url: asyncapi/smtp2go-webhooks.yml
 - group: start
   href: https://artifacts.apis.io/smtp2go/sandbox/smtp2go-sandbox.yml
-  title: ''
+  title: SMTP2GO Sandbox Mode
   type: Sandbox
   url: sandbox/smtp2go-sandbox.yml
 - group: design
@@ -621,6 +632,30 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.smtp2go.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/smtp2go/terms/smtp2go-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smtp2go-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/smtp2go/privacy/smtp2go-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smtp2go-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/smtp2go/compliance/smtp2go-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/smtp2go-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/smtp2go/eligibility/smtp2go-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/smtp2go-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/smtp2go-oss/skills
 created: '2026-06-13'
 description: SMTP2GO is a New Zealand-founded email and SMS delivery platform, running since 2006, that sends and tracks transactional and marketing messages over SMTP relay or a JSON REST API from data centres in the United States, the European Union and Australia. The v3 API covers sending standard, MIME, batch and scheduled email, sending and receiving SMS, verifying sender domains and single sender addresses, managing SMTP users, API keys, IP allow lists and IP authentication, templates, webhooks, suppressions, subaccounts, dedicated IPs and the email archive, plus activity search and delivery statistics. It also ships a remote MCP server and a published Agent Skill for AI agents.
 examples:
@@ -636,7 +671,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Smtp2Go Finops
+  name: SMTP2GO Finops
   primary_unit: emails/mo
   service_category: ''
   slug: smtp2go-finops
@@ -663,24 +698,24 @@ modified: '2026-08-13'
 name: SMTP2GO
 nav: Providers
 network: true
-overview: 'SMTP2GO publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, API Keys API, SMS API, and 15 more. Tagged areas include Email, Email Delivery, Transactional Email, SMTP, and SMS.
+overview: 'SMTP2GO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Activity API, API Keys API, SMS API, and 15 more. Tagged areas include Email, Email Delivery, Transactional Email, SMTP, and SMS.
 
 
   The SMTP2GO catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SMTP2GO''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, changelog, and 33 more developer resources.'
+  SMTP2GO''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, changelog, and 38 more developer resources.'
 plans:
-- name: Smtp2Go Plans Pricing
+- name: SMTP2GO Plans Pricing
   plan_count: 4
   slug: smtp2go-plans-pricing
-- name: Smtp2Go Price Estimates
+- name: SMTP2GO Price Estimates
   plan_count: 0
   slug: smtp2go-price-estimates
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 9
-  name: Smtp2Go Rate Limits
+  name: SMTP2GO Rate Limits
   slug: smtp2go-rate-limits
 rules:
 - authorship: generated
@@ -696,31 +731,48 @@ rules:
   slug: smtp2go-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 73.3
+  composite: 69.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 20.4
+      score: 21.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.42
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 78.3
     catalog_earned_first_party: 24.0
     catalog_gap: 36.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 78.7
     contract_governance: 28.0
-    contract_quality: 73.7
-    developer_ergonomics: 78.6
+    contract_quality: 76.5
+    developer_ergonomics: 76.7
     discoverability: 75.0
-    operational_transparency: 76.3
-  previous_composite: 69.0
+    operational_transparency: 69.0
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 85.7
-      total: 21
+      marker_coverage: 100.0
+      total: 18
     mcp: first-party
     skills: first-party
   regulatory:
@@ -728,9 +780,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -738,21 +790,24 @@ score:
 screenshot: https://apis.io/screenshots/smtp2go/smtp2go-2026-06-20T194102.png
 security:
 - kind: authentication
-  name: Smtp2Go Authentication
+  name: SMTP2GO Authentication
   slug: smtp2go-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Smtp2Go Domain Security
+  name: SMTP2GO Domain Security
   slug: smtp2go-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: smtp2go-send-email
   slug: smtp2go-send-email
+  url: https://artifacts.apis.io/smtp2go/skills/smtp2go-send-email.md
 - name: smtp2go-verify-sender-domain
   slug: smtp2go-verify-sender-domain
+  url: https://artifacts.apis.io/smtp2go/skills/smtp2go-verify-sender-domain.md
 - name: smtp2go-webhook-and-reconcile
   slug: smtp2go-webhook-and-reconcile
+  url: https://artifacts.apis.io/smtp2go/skills/smtp2go-webhook-and-reconcile.md
 slug: smtp2go
 tags:
 - Email

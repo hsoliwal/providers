@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: GraphQL API for Barnana offering product and order data.
@@ -85,6 +97,11 @@ common:
   title: ''
   type: Website
   url: https://barnana.com
+- group: other
+  href: https://artifacts.apis.io/barnana/privacy/barnana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/barnana-privacy-policy.yml
 created: '2026-09-27'
 description: Barnana is a snack food company that creates plant‑based, organic banana, plantain, and cassava chips and bites. Founded with a mission to reduce food waste, the brand sources imperfect bananas and turns them into tasty, sustainably‑packaged snacks. Their product line includes organic plantain chips, cassava chips, banana bites, and seasonal flavors, sold online and in retail stores across the United States.
 image: http://barnana.com/cdn/shop/files/WEB-barnana---regenerative-pink-salt-Upscaled_eb511714-ef7a-4cda-9f41-94bc5da5dddb.jpg?v=1769208583
@@ -93,30 +110,41 @@ modified: '2026-09-27'
 name: Barnana
 nav: Providers
 network: true
-overview: 'Barnana is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include SnackFood, Sustainable, Organic, Plant-Based, and Retail.
+overview: 'Barnana is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Snack Food, Sustainable, Organic, Plant-Based, and Retail.
 
 
-  Barnana''s developer surface includes engineering blog and 8 more developer resources.'
+  Barnana''s developer surface includes engineering blog and 9 more developer resources.'
 random_paper: 3
 score:
   band: minimal
-  composite: 7.6
+  composite: 9.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 10.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.14
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 74.1
+    developer_ergonomics: 2.3
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 9.3
+  previous_composite: 9.1
   provenance:
     mcp: unknown
   regulatory:
@@ -124,9 +152,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -140,7 +168,7 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: barnana
 tags:
-- SnackFood
+- Snack Food
 - Sustainable
 - Organic
 - Plant-Based

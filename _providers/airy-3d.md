@@ -5,44 +5,62 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Airy:3D provides 3D depth sensing solutions via its platform.
   name: Airy:3D API
   slug: airy3d-api
-artifact_total: 1
+artifact_total: 2
 common:
+- group: auth
+  href: https://artifacts.apis.io/airy-3d/security/airy-3d-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/airy-3d-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/airy-3d/llms/airy-3d-llms.txt
   title: ''
@@ -68,12 +86,23 @@ name: Airy:3D
 nav: Providers
 network: true
 overview: Airy:3D is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 9
+random_paper: 33
 score:
   band: minimal
-  composite: 2.0
+  composite: 2.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    base: 4.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.36
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 20.0
     catalog_earned_first_party: 0.0
     catalog_gap: 95.0
@@ -93,7 +122,7 @@ score:
     reasons:
     - owner: catalog
       reason: venue_as_website
-  previous_composite: 2.0
+  previous_composite: 2.4
   provenance:
     mcp: unknown
   regulatory:
@@ -101,15 +130,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/airy-3d/airy-3d-2026-10-11T093452.png
+security:
+- kind: domain-security
+  name: Airy:3D Domain Security
+  slug: airy-3d-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: airy-3d
 tags:
 - Company

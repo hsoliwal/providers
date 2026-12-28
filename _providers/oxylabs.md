@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -85,21 +97,62 @@ apis:
   baseurl_source: declared
   description: The Login API from Oxylabs — 1 operation(s) for login.
   name: Oxylabs Login API
+  phrasing_intents:
+  - id: residentialLogin
+    intent: Log in to the Residential API
+    question: How do I get a bearer token for the Residential API?
+  phrasing_ops: 1
   slug: oxylabs-login-api
 - baseURL: https://realtime.oxylabs.io/v1
   baseurl_source: declared
   description: The Queries API from Oxylabs — 1 operation(s) for queries.
   name: Oxylabs Queries API
+  phrasing_intents:
+  - id: submitQuery
+    intent: Submit a web scraping job
+    question: How do I scrape a search result page with a real-time callback?
+  phrasing_ops: 1
   slug: oxylabs-queries-api
 - baseURL: https://realtime.oxylabs.io/v1
   baseurl_source: declared
   description: The Stats API from Oxylabs — 2 operation(s) for stats.
   name: Oxylabs Stats API
+  phrasing_intents:
+  - id: listStatsFilters
+    intent: List statistics filters
+    question: Which filter instances are available for usage stats?
+  - id: getUsageStats
+    intent: Get usage statistics
+    question: How much have I used my web scraping account this month?
+  phrasing_ops: 2
   slug: oxylabs-stats-api
 - baseURL: https://realtime.oxylabs.io/v1
   baseurl_source: declared
   description: The Users API from Oxylabs — 4 operation(s) for users.
   name: Oxylabs Users API
+  phrasing_intents:
+  - id: listSubUsers
+    intent: List a user's sub-users
+    question: Which sub-users are set up under my account?
+  - id: createSubUser
+    intent: Create a sub-user under a master user
+    question: How do I create a sub-account under my master user account?
+  - id: getSubUser
+    intent: Get a sub-user's details
+    question: What are the current settings of one of my sub-users?
+  - id: updateSubUser
+    intent: Update a sub-user's settings
+    question: Can I change a sub-user's traffic limit or password?
+  - id: deleteSubUser
+    intent: Delete a sub-user
+    question: How do I remove a sub-account from my master user?
+  - id: getSubUserTargetStats
+    intent: Get a sub-user's target statistics
+    question: Which targets has a sub-user been tasked with?
+  - id: getClientStats
+    intent: Get client usage statistics
+    question: How much traffic and credit have I used as a master user?
+  phrasing_ops: 7
   slug: oxylabs-users-api
 arazzos:
 - description: Assemble a dashboard view from available filters, usage statistics, and client statistics.
@@ -129,7 +182,7 @@ arazzos:
 - description: Find a sub-user by name and patch its traffic limit and status.
   name: Oxylabs Throttle Sub-user Traffic
   slug: oxylabs-throttle-sub-user-traffic-workflow
-artifact_total: 73
+artifact_total: 77
 collections:
 - collection_type: postman
   name: Oxylabs Web Intelligence APIs
@@ -150,6 +203,101 @@ collections:
   name: Oxylabs Web Intelligence APIs
   slug: open-oxylabs
 common:
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/oxylabs/web-api-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/oxylabs/web-api-mcp
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://oxylabs.io/.well-known/agent-skills/index.json
+- group: design
+  href: https://artifacts.apis.io/oxylabs/rules/oxylabs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oxylabs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oxylabs/json-ld/oxylabs-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oxylabs-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oxylabs/vocabulary/oxylabs-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oxylabs-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/oxylabs/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/oxylabs/data-model/oxylabs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/oxylabs-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/oxylabs/changelog/oxylabs-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/oxylabs-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.oxylabs.io/
+- group: design
+  href: https://artifacts.apis.io/oxylabs/errors/oxylabs-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/oxylabs-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/oxylabs/conformance/oxylabs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/oxylabs-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/oxylabs/overlays/oxylabs-login-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/oxylabs-login-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/oxylabs/llms/oxylabs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/oxylabs-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/oxylabs/well-known/oxylabs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/oxylabs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/oxylabs/hosts/oxylabs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oxylabs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/oxylabs/integrations/oxylabs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/oxylabs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/oxylabs/vendors/oxylabs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oxylabs-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/oxylabs/packages/oxylabs-packages.yml
+  title: ''
+  type: Packages
+  url: packages/oxylabs-packages.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.oxylabs.io/api-reference
 - group: agent
   href: https://artifacts.apis.io/oxylabs/agentic-access/oxylabs-agentic-access.yml
   title: ''
@@ -176,47 +324,47 @@ common:
   url: https://www.postman.com/kinlaneapi/oxylabs/overview
 - group: design
   href: https://artifacts.apis.io/oxylabs/arazzo/oxylabs-account-statistics-dashboard-workflow.yml
-  title: ''
+  title: Oxylabs Account Statistics Dashboard
   type: Arazzo
   url: arazzo/oxylabs-account-statistics-dashboard-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oxylabs/arazzo/oxylabs-offboard-sub-user-workflow.yml
-  title: ''
+  title: Oxylabs Offboard Sub-user
   type: Arazzo
   url: arazzo/oxylabs-offboard-sub-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oxylabs/arazzo/oxylabs-provision-sub-user-workflow.yml
-  title: ''
+  title: Oxylabs Provision Sub-user
   type: Arazzo
   url: arazzo/oxylabs-provision-sub-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oxylabs/arazzo/oxylabs-push-pull-scrape-and-confirm-job-workflow.yml
-  title: ''
+  title: Oxylabs Push-Pull Scrape and Confirm Job
   type: Arazzo
   url: arazzo/oxylabs-push-pull-scrape-and-confirm-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oxylabs/arazzo/oxylabs-realtime-scrape-and-verify-usage-workflow.yml
-  title: ''
+  title: Oxylabs Realtime Scrape and Verify Usage
   type: Arazzo
   url: arazzo/oxylabs-realtime-scrape-and-verify-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oxylabs/arazzo/oxylabs-residential-login-and-list-sub-users-workflow.yml
-  title: ''
+  title: Oxylabs Residential Login and List Sub-users
   type: Arazzo
   url: arazzo/oxylabs-residential-login-and-list-sub-users-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oxylabs/arazzo/oxylabs-search-then-scrape-result-workflow.yml
-  title: ''
+  title: Oxylabs Search Then Scrape Result
   type: Arazzo
   url: arazzo/oxylabs-search-then-scrape-result-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oxylabs/arazzo/oxylabs-sub-user-usage-audit-workflow.yml
-  title: ''
+  title: Oxylabs Sub-user Usage Audit
   type: Arazzo
   url: arazzo/oxylabs-sub-user-usage-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oxylabs/arazzo/oxylabs-throttle-sub-user-traffic-workflow.yml
-  title: ''
+  title: Oxylabs Throttle Sub-user Traffic
   type: Arazzo
   url: arazzo/oxylabs-throttle-sub-user-traffic-workflow.yml
 - group: start
@@ -232,15 +380,15 @@ common:
   type: Documentation
   url: https://developers.oxylabs.io/
 - group: docs
-  title: ''
+  title: API Targets Catalog
   type: Documentation
   url: https://developers.oxylabs.io/api-targets
 - group: docs
-  title: ''
+  title: Products Overview
   type: Documentation
   url: https://oxylabs.io/products
 - group: docs
-  title: ''
+  title: Integrations Catalog
   type: Documentation
   url: https://oxylabs.io/integrations
 - group: start
@@ -264,7 +412,7 @@ common:
   type: ChangeLog
   url: https://developers.oxylabs.io/changelog
 - group: operate
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: https://oxylabs.io/developers/release-notes
 - group: other
@@ -272,7 +420,7 @@ common:
   type: RSS
   url: https://developers.oxylabs.io/rss.xml
 - group: agent
-  title: ''
+  title: LLMs.txt
   type: LlmsText
   url: https://oxylabs.io/llms.txt
 - group: operate
@@ -284,7 +432,7 @@ common:
   type: Support
   url: https://oxylabs.io/contact-us
 - group: operate
-  title: ''
+  title: Have a Question
   type: Support
   url: https://developers.oxylabs.io/have-a-question
 - group: commercial
@@ -296,11 +444,11 @@ common:
   type: Blog
   url: https://oxylabs.io/blog
 - group: learn
-  title: ''
+  title: Oxylabs Experts Lessons
   type: Training
   url: https://experts.oxylabs.io/lessons
 - group: learn
-  title: ''
+  title: Oxylabs Academy
   type: Training
   url: https://oxylabs.io/resources
 - group: company
@@ -316,23 +464,23 @@ common:
   type: TermsOfService
   url: https://oxylabs.io/legal/terms-of-service
 - group: auth
-  title: ''
+  title: Compliance
   type: TrustCenter
   url: https://oxylabs.io/legal
 - group: docs
-  title: ''
+  title: Sustainability
   type: Documentation
   url: https://oxylabs.io/sustainability
 - group: docs
-  title: ''
+  title: Core Values
   type: Documentation
   url: https://oxylabs.io/core-values
 - group: company
-  title: ''
+  title: Press Area
   type: Press
   url: https://oxylabs.io/press-area
 - group: company
-  title: ''
+  title: About Us
   type: AboutUs
   url: https://oxylabs.io/about-us
 - group: company
@@ -348,91 +496,91 @@ common:
   type: GitHubOrganization
   url: https://github.com/oxylabs
 - group: docs
-  title: ''
+  title: Oxylabs Repository Guide
   type: Documentation
   url: https://github.com/oxylabs/oxylabs-readme
 - group: agent
-  title: ''
+  title: Oxylabs MCP Server
   type: MCPServer
   url: https://github.com/oxylabs/oxylabs-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/oxylabs/agent-skills
 - group: build
-  title: ''
+  title: Python SDK (Web Scraper API)
   type: SDKs
   url: https://github.com/oxylabs/oxylabs-sdk-python
 - group: build
-  title: ''
+  title: Go SDK (Web Scraper API)
   type: SDKs
   url: https://github.com/oxylabs/oxylabs-sdk-go
 - group: build
-  title: ''
+  title: AI Studio Python SDK
   type: SDKs
   url: https://github.com/oxylabs/oxylabs-ai-studio-py
 - group: build
-  title: ''
+  title: AI Studio JavaScript / TypeScript SDK
   type: SDKs
   url: https://github.com/oxylabs/oxylabs-ai-studio-js
 - group: build
-  title: ''
+  title: AI Studio Openclaw Plugin
   type: Plugin
   url: https://github.com/oxylabs/oxylabs-ai-studio-openclaw
 - group: build
-  title: ''
+  title: AI Browser Agent (Python)
   type: SDKs
   url: https://github.com/oxylabs/browser-agent-py
 - group: build
-  title: ''
+  title: AI Crawler (Python)
   type: SDKs
   url: https://github.com/oxylabs/ai-crawler-py
 - group: build
-  title: ''
+  title: AI Map (Python)
   type: SDKs
   url: https://github.com/oxylabs/ai-map-py
 - group: build
-  title: ''
+  title: AI Search (Python)
   type: SDKs
   url: https://github.com/oxylabs/AI-Search-py
 - group: build
-  title: ''
+  title: AI Scraper (Python)
   type: SDKs
   url: https://github.com/oxylabs/ai-scraper-py
 - group: build
-  title: ''
+  title: OxyMouse — Mouse Movement Library
   type: SDKs
   url: https://github.com/oxylabs/OxyMouse
 - group: build
-  title: ''
+  title: OxyParser
   type: SDKs
   url: https://github.com/oxylabs/OxyParser
 - group: build
-  title: ''
+  title: Web Unblocker (Code Examples)
   type: CodeExamples
   url: https://github.com/oxylabs/web-unblocker
 - group: build
-  title: ''
+  title: Web Scraper API Scheduler
   type: Tools
   url: https://github.com/oxylabs/Oxylabs-Web-Scraper-API-Scheduler
 - group: build
-  title: ''
+  title: Oxy Proxy Chrome Extension
   type: Tools
   url: https://github.com/oxylabs/proxy-chrome-extension
 - group: build
-  title: ''
+  title: Proxy Integrations (Selenium, Playwright, Puppeteer, aiohttp)
   type: CodeExamples
   url: https://github.com/oxylabs/proxy-integrations
 - group: build
-  title: ''
+  title: Product Integrations
   type: CodeExamples
   url: https://github.com/oxylabs/product-integrations
 - group: build
-  title: ''
+  title: Quick Start Guide
   type: CodeExamples
   url: https://github.com/oxylabs/quick-start-guide
 - group: build
-  title: ''
+  title: Web Scraping Tutorials
   type: CodeExamples
   url: https://github.com/oxylabs/web-scraping-tutorials
 - group: commercial
@@ -450,6 +598,21 @@ common:
   title: ''
   type: FinOps
   url: finops/oxylabs-finops.yml
+- group: other
+  href: https://artifacts.apis.io/oxylabs/privacy/oxylabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oxylabs-privacy-policy.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Developers site returns HTML shells and redirects with no OpenAPI spec, despite being reachable.
+  evidence:
+  - status: 403
+    url: https://api.oxylabs.io/openapi.json
+  - status: 200
+    url: https://developers.oxylabs.io/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-29'
 description: Oxylabs is a Lithuanian (Vilnius-based) web intelligence platform providing premium proxy networks (Residential, Datacenter, Mobile, ISP, Dedicated), web data acquisition APIs (Web Scraper API, SERP Scraper API, E-Commerce Scraper API, Real Estate Scraper API, Web Unblocker, Headless Browser), AI-native scraping tools (AI Studio — AI Scraper, AI Crawler, AI Map, Browser Agent, AI Search), an official MCP server, and ready-to-deliver datasets. The platform serves large-scale public web data extraction for e-commerce intelligence, brand protection, market research, SEO/SERP monitoring, cybersecurity, and AI/LLM training pipelines.
 features:
@@ -489,11 +652,26 @@ finops:
   slug: oxylabs-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/oxylabs.png
+json_schemas:
+- name: ScrapeRequest
+  property_count: 12
+  slug: oxylabs-scrape-request
+- name: ScrapeResponse
+  property_count: 2
+  slug: oxylabs-scrape-response
+- name: SubUser
+  property_count: 4
+  slug: oxylabs-sub-user
+jsonld:
+- class_count: 3
+  name: Oxylabs Context
+  property_count: 18
+  slug: oxylabs-context
 layout: provider
 mcp_servers:
 - description: ''
   name: Oxylabs MCP Server
-  slug: oxylabs-mcp
+  slug: oxylabs-mcp-server
 - description: Remote MCP server at mcp.oxylabs.io over HTTP; 10 tools listed.
   name: Oxylabs MCP Server
   slug: oxylabs
@@ -501,13 +679,13 @@ modified: '2026-05-25'
 name: Oxylabs
 nav: Providers
 network: true
-overview: 'Oxylabs publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Login API, Queries API, Stats API, and 12 more. Tagged areas include AI Web Scraping, Bot Mitigation Bypass, CAPTCHA Solving, Data Extraction, and Datacenter Proxies.
+overview: 'Oxylabs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Login API, Queries API, Stats API, and 12 more. Tagged areas include AI Web Scraping, Bot Mitigation Bypass, CAPTCHA Solving, Data Extraction, and Datacenter Proxies.
 
 
-  The Oxylabs catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Oxylabs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Oxylabs'' developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, changelog, support, and 64 more developer resources.'
+  Oxylabs'' developer surface includes changelog, API reference, authentication, developer portal, documentation, getting-started guide, signup flow, and 85 more developer resources.'
 plans:
 - name: Oxylabs Plans Pricing
   plan_count: 5
@@ -515,7 +693,7 @@ plans:
 - name: Oxylabs Price Estimates
   plan_count: 0
   slug: oxylabs-price-estimates
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Oxylabs Rate Limits
@@ -534,23 +712,40 @@ rules:
     warn: 1
   slug: oxylabs-rules
 score:
-  band: strong
-  composite: 58.5
+  band: exemplar
+  composite: 68.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.49
+      facet: regulatory
+      mean: 15.1
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.34
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 59.5
+    artifact_dirs: 41
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
-    contract_governance: 13.6
-    contract_quality: 49.9
-    developer_ergonomics: 74.3
-    discoverability: 76.7
-    operational_transparency: 42.1
+    access_clarity: 85.1
+    contract_governance: 35.6
+    contract_quality: 66.9
+    developer_ergonomics: 75.0
+    discoverability: 86.7
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -559,23 +754,25 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 58.5
+  previous_composite: 68.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

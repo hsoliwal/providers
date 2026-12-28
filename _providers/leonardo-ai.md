@@ -17,113 +17,320 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 32
+- acting_count: 33
   human_in_the_loop: 0
-  name: Leonardo Ai Agentic Access
-  operation_count: 53
+  name: Leonardo.AI Agentic Access
+  operation_count: 55
   slug: leonardo-ai-agentic-access
-  summary_line: 53 operations · 32 acting
+  summary_line: 55 operations · 33 acting
 api_count: 17
 apis:
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The 3D Model Assets API from Leonardo.AI — 3 operation(s) for 3d model assets.
   name: Leonardo.AI 3D Model Assets API
+  phrasing_intents:
+  - id: uploadModelAsset
+    intent: Upload a 3D model
+    question: How do I upload a 3D model for use in Rodin?
+  - id: get3DModelsByUserId
+    intent: List a user's 3D models
+    question: Which 3D models does a given user own?
+  - id: get3DModelById
+    intent: Get a 3D model
+    question: What are the details of one 3D model?
+  - id: delete3DModelById
+    intent: Delete a 3D model
+    question: How do I delete a 3D model I no longer need?
+  phrasing_ops: 4
   slug: leonardo-ai-3d-model-assets-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Blueprints API from Leonardo.AI — 6 operation(s) for blueprints.
   name: Leonardo.AI Blueprints API
+  phrasing_intents:
+  - id: listBlueprints
+    intent: List Leonardo Blueprints
+    question: Which Leonardo Blueprints are available for image and video workflows?
+  - id: getBlueprintById
+    intent: Get a Blueprint by ID
+    question: What are the details of one Blueprint?
+  - id: getBlueprintVersionsByBlueprintId
+    intent: List a Blueprint's versions
+    question: What versions exist for a Blueprint?
+  - id: executeBlueprint
+    intent: Run a Blueprint Version
+    question: How do I run a pre-packaged Leonardo Blueprint?
+  - id: getBlueprintExecution
+    intent: Get a Blueprint execution
+    question: Has my Blueprint execution finished?
+  - id: getBlueprintExecutionGenerations
+    intent: List a Blueprint execution's generations
+    question: What images or videos did a Blueprint execution produce?
+  phrasing_ops: 6
   slug: leonardo-ai-blueprints-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Dataset API from Leonardo.AI — 4 operation(s) for dataset.
   name: Leonardo.AI Dataset API
+  phrasing_intents:
+  - id: createDataset
+    intent: Create a training dataset
+    question: How do I create a new dataset for training custom models?
+  - id: getDatasetById
+    intent: Get a training dataset
+    question: What are the details of a dataset I created?
+  - id: deleteDatasetById
+    intent: Delete a training dataset
+    question: How do I delete a dataset I no longer need?
+  - id: uploadDatasetImage
+    intent: Upload an image to a dataset
+    question: How do I upload my own image to a dataset?
+  - id: uploadDatasetImageFromGen
+    intent: Add a generated image to a dataset
+    question: How do I add a generated image to a dataset?
+  phrasing_ops: 5
   slug: leonardo-ai-dataset-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Elements API from Leonardo.AI — 3 operation(s) for elements.
   name: Leonardo.AI Elements API
+  phrasing_intents:
+  - id: getElementById
+    intent: Get a custom element
+    question: How do I look up one custom element by its ID?
+  - id: deleteElementById
+    intent: Delete a custom element
+    question: How do I delete a custom element I no longer need?
+  - id: getCustomElementsByUserId
+    intent: List a user's custom elements
+    question: Which custom elements belong to a given user?
+  - id: createElement
+    intent: Train a custom element
+    question: How do I train a new custom element from my dataset?
+  - id: listElements
+    intent: List public custom elements
+    question: What public custom elements are available for image generations?
+  phrasing_ops: 5
   slug: leonardo-ai-elements-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Image API from Leonardo.AI — 3 operation(s) for image.
   name: Leonardo.AI Image API
+  phrasing_intents:
+  - id: createGeneration
+    intent: Generate images from a prompt
+    question: How do I generate an image from a text prompt?
+  - id: getGenerationById
+    intent: Get one image generation
+    question: How do I check the status of a generation I started?
+  - id: deleteGenerationById
+    intent: Delete an image generation
+    question: How do I delete a generation I no longer need?
+  - id: getGenerationsByUserId
+    intent: List a user's image generations
+    question: Which generations has a particular user created?
+  phrasing_ops: 4
   slug: leonardo-ai-image-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Init Images API from Leonardo.AI — 3 operation(s) for init images.
   name: Leonardo.AI Init Images API
+  phrasing_intents:
+  - id: uploadInitImage
+    intent: Upload an init image for image-to-image
+    question: How do I upload a base image for image-to-image generation?
+  - id: getInitImageById
+    intent: Get an init image
+    question: Can I retrieve an init image I uploaded?
+  - id: deleteInitImageById
+    intent: Delete an init image
+    question: How do I remove an init image?
+  - id: uploadCanvasInitImage
+    intent: Upload init and mask images for the Canvas Editor
+    question: How do I upload both an init image and a mask for the Canvas Editor?
+  phrasing_ops: 4
   slug: leonardo-ai-init-images-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Media API from Leonardo.AI — 2 operation(s) for media.
   name: Leonardo.AI Media API
+  phrasing_intents:
+  - id: uploadMedia
+    intent: Get presigned upload details for media
+    question: How do I upload an image or video frame for generation?
+  - id: getUploadedMediaById
+    intent: Get an uploaded media record
+    question: What are the details of a media file I uploaded?
+  - id: deleteUploadedMediaById
+    intent: Delete uploaded media
+    question: How do I delete a media file I uploaded?
+  phrasing_ops: 3
   slug: leonardo-ai-media-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Models API from Leonardo.AI — 4 operation(s) for models.
   name: Leonardo.AI Models API
+  phrasing_intents:
+  - id: createModel
+    intent: Train a custom model
+    question: How do I train a custom model from my own dataset?
+  - id: getModels
+    intent: List production API models
+    question: Which stable diffusion models can I call through the production API?
+  - id: getModelById
+    intent: Get a custom model by ID
+    question: How do I look up one custom model by its ID?
+  - id: deleteModelById
+    intent: Delete a custom model
+    question: How do I delete a custom model I no longer use?
+  - id: getCustomModelsByUserId
+    intent: List a user's custom models
+    question: Which custom models does a given user own?
+  - id: listPlatformModels
+    intent: List public platform models
+    question: Which public platform models can I use for generations?
+  phrasing_ops: 6
   slug: leonardo-ai-models-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Motion API from Leonardo.AI — 3 operation(s) for motion.
   name: Leonardo.AI Motion API
+  phrasing_intents:
+  - id: createSVDMotionGeneration
+    intent: Generate a video from an image with Stable Video Diffusion
+    question: How do I turn an image into a video using Stable Video Diffusion?
+  - id: createImageToVideoGeneration
+    intent: Generate a video from an image prompt
+    question: How do I animate a generated image into a video?
+  - id: createTextToVideoGeneration
+    intent: Generate a video from a text prompt
+    question: How do I generate a video from a text description alone?
+  phrasing_ops: 3
   slug: leonardo-ai-motion-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Pricing Calculator API from Leonardo.AI — 1 operation(s) for pricing calculator.
   name: Leonardo.AI Pricing Calculator API
+  phrasing_intents:
+  - id: pricingCalculator
+    intent: Estimate the credit cost of a generation
+    question: How many Leonardo credits will a generation cost before I submit it?
+  phrasing_ops: 1
   slug: leonardo-ai-pricing-calculator-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Prompt API from Leonardo.AI — 2 operation(s) for prompt.
   name: Leonardo.AI Prompt API
+  phrasing_intents:
+  - id: promptRandom
+    intent: Generate a random prompt
+    question: Can I get a random prompt for inspiration?
+  - id: promptImprove
+    intent: Improve a prompt
+    question: Can I get a better version of a prompt?
+  phrasing_ops: 2
   slug: leonardo-ai-prompt-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Realtime Canvas API from Leonardo.AI — 4 operation(s) for realtime canvas.
   name: Leonardo.AI Realtime Canvas API
+  phrasing_intents:
+  - id: createLCMGeneration
+    intent: Generate an image with LCM
+    question: How do I generate an image with Leonardo's Latent Consistency Model?
+  - id: performInstantRefine
+    intent: Instantly refine an LCM image
+    question: How do I instantly refine an existing LCM image?
+  - id: performInpaintingLCM
+    intent: Inpaint an LCM image
+    question: How do I inpaint a region of an LCM image?
+  - id: performAlchemyUpscaleLCM
+    intent: Upscale an LCM image with Alchemy
+    question: How do I upscale an LCM image with Alchemy?
+  phrasing_ops: 4
   slug: leonardo-ai-realtime-canvas-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The User API from Leonardo.AI — 1 operation(s) for user.
   name: Leonardo.AI User API
+  phrasing_intents:
+  - id: getUserSelf
+    intent: Get my user profile and token balance
+    question: How many Leonardo tokens do I have left on my account?
+  phrasing_ops: 1
   slug: leonardo-ai-user-api
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
   baseurl_source: declared
   description: The Variation API from Leonardo.AI — 6 operation(s) for variation.
   name: Leonardo.AI Variation API
+  phrasing_intents:
+  - id: createVariationUnzoom
+    intent: Unzoom an image (outpainting)
+    question: How do I extend the canvas of an image by outpainting it?
+  - id: createVariationUpscale
+    intent: Upscale an image
+    question: How do I make a higher-resolution version of an image?
+  - id: createVariationNoBG
+    intent: Remove the background from an image
+    question: How do I remove the background from an image?
+  - id: CreateUniversalUpscalerJob
+    intent: Upscale with Universal Upscaler
+    question: How do I use the Universal Upscaler to get a higher-res image?
+  - id: getVariationById
+    intent: Get an image variation
+    question: What is the status of an image variation I created?
+  - id: getMotionVariationById
+    intent: Check a motion variation job
+    question: Has my motion variation finished?
+  phrasing_ops: 6
   slug: leonardo-ai-variation-api
-- baseURL: https://cloud.leonardo.ai/api/rest/v1
-  baseurl_source: declared
+- baseURL: https://cloud.leonardo.ai/api/rest/v2
+  baseurl_source: contract
   description: The Generations API from Leonardo.AI — 1 operation(s) for generations.
   name: Leonardo.AI Generations API
+  phrasing_intents:
+  - id: createSyncGeneration
+    intent: Generate an image in one response
+    question: Can I get a generated image back right away instead of polling?
+  phrasing_ops: 1
   slug: leonardo-ai-generations-api
 artifact_total: 107
 asyncapis:
@@ -393,7 +600,7 @@ common:
   url: https://leonardo.ai
 - group: other
   href: https://artifacts.apis.io/leonardo-ai/capabilities/leonardo-ai-capability-edges.yml
-  title: ''
+  title: Leonardo.AI Business Capability Map
   type: CapabilityMap
   url: capabilities/leonardo-ai-capability-edges.yml
 - group: build
@@ -420,64 +627,64 @@ common:
   type: Portal
   url: https://leonardo.ai
 - group: start
-  title: ''
+  title: Leonardo.AI API
   type: Portal
   url: https://leonardo.ai/api
 - group: docs
-  title: ''
+  title: Leonardo.AI Documentation
   type: Documentation
   url: https://docs.leonardo.ai/
 - group: start
-  title: ''
+  title: Quick Start Guide
   type: GettingStarted
   url: https://docs.leonardo.ai/docs/getting-started
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://docs.leonardo.ai/reference
 - group: docs
-  title: ''
+  title: llms.txt index
   type: Documentation
   url: https://docs.leonardo.ai/llms.txt
 - group: docs
-  title: ''
+  title: API FAQ
   type: Documentation
   url: https://docs.leonardo.ai/docs/api-faq
 - group: design
-  title: ''
+  title: API Error Messages
   type: ErrorCodes
   url: https://docs.leonardo.ai/docs/api-error-messages
 - group: operate
-  title: ''
+  title: Concurrency, Queue, and Rate Limiting
   type: RateLimits
   url: https://docs.leonardo.ai/docs/guide-to-concurrency-queue-and-rate-limit
 - group: design
-  title: ''
+  title: Guide to the Webhook Callback Feature
   type: Webhooks
   url: https://docs.leonardo.ai/docs/guide-to-the-webhook-callback-feature
 - group: docs
   href: https://artifacts.apis.io/leonardo-ai/asyncapi/leonardo-ai-webhooks-asyncapi.yml
-  title: ''
+  title: Leonardo.AI Webhook Callbacks (AsyncAPI 2.6)
   type: AsyncAPI
   url: asyncapi/leonardo-ai-webhooks-asyncapi.yml
 - group: commercial
-  title: ''
+  title: Pay-As-You-Go (PAYG) Guide
   type: Pricing
   url: https://docs.leonardo.ai/docs/payg-guide
 - group: commercial
-  title: ''
+  title: Pricing Calculator Guide
   type: Pricing
   url: https://docs.leonardo.ai/docs/plan-with-the-pricing-calculator
 - group: build
-  title: ''
+  title: Official SDKs
   type: SDKs
   url: https://docs.leonardo.ai/docs/leonardoai-official-sdks
 - group: docs
-  title: ''
+  title: MCP Server Integration
   type: Documentation
   url: https://docs.leonardo.ai/docs/connect-to-leonardoai-mcp
 - group: docs
-  title: ''
+  title: NSFW Handling
   type: Documentation
   url: https://docs.leonardo.ai/docs/guide-to-handling-not-safe-for-work-image-generation-nsfw
 - group: build
@@ -485,43 +692,43 @@ common:
   type: GitHubOrganization
   url: https://github.com/Leonardo-Interactive
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/Leonardo-Interactive/leonardo-python-sdk
 - group: build
-  title: ''
+  title: TypeScript SDK
   type: SDKs
   url: https://github.com/Leonardo-Interactive/leonardo-ts-sdk
 - group: build
-  title: ''
+  title: agent-browser
   type: Tools
   url: https://github.com/Leonardo-Interactive/agent-browser
 - group: build
-  title: ''
+  title: background-removal-js
   type: Tools
   url: https://github.com/Leonardo-Interactive/background-removal-js
 - group: build
-  title: ''
+  title: Blender Texturing Plugin
   type: Plugins
   url: https://github.com/Leonardo-Interactive/leonardo-texturing-blender-plugin
 - group: build
-  title: ''
+  title: PyPI — leonardoai
   type: SDKs
   url: https://pypi.org/project/leonardoai/
 - group: build
-  title: ''
+  title: npm — @leonardo-ai/sdk
   type: SDKs
   url: https://www.npmjs.com/package/@leonardo-ai/sdk
 - group: start
-  title: ''
+  title: API Access Dashboard
   type: Signup
   url: https://app.leonardo.ai/api-access
 - group: start
-  title: ''
+  title: Leonardo App
   type: Portal
   url: https://app.leonardo.ai/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://leonardo.ai/pricing/
 - group: company
@@ -529,11 +736,11 @@ common:
   type: Blog
   url: https://leonardo.ai/news/
 - group: company
-  title: ''
+  title: Joining Canva announcement
   type: Press
   url: https://leonardo.ai/news/supercharging-leonardo-with-canva/
 - group: company
-  title: ''
+  title: Welcome to Canva, Leonardo!
   type: Press
   url: https://www.canva.com/newsroom/news/leonardo-ai/
 - group: commercial
@@ -549,11 +756,11 @@ common:
   type: AcceptableUsePolicy
   url: https://leonardo.ai/legal/acceptable-use-policy/
 - group: operate
-  title: ''
+  title: Leonardo.Ai Help Center
   type: Support
   url: https://intercom.help/leonardo-ai/
 - group: docs
-  title: ''
+  title: API Reference and Guides (Help Center)
   type: Documentation
   url: https://intercom.help/leonardo-ai/en/articles/8973587-api-reference-and-guides-for-developers
 - group: company
@@ -580,30 +787,60 @@ common:
   type: FinOps
   url: finops/leonardo-ai-finops.yml
 - group: operate
-  title: ''
+  title: Need More Support?
   type: Support
   url: https://docs.leonardo.ai/docs/need-more-support
 - group: commercial
-  title: ''
+  title: Pricing & Plans FAQs
   type: Pricing
   url: https://docs.leonardo.ai/docs/pricing-and-plans-faq
+- group: commercial
+  href: https://artifacts.apis.io/leonardo-ai/terms/leonardo-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leonardo-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leonardo-ai/privacy/leonardo-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leonardo-ai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/leonardo-ai/deprecation/leonardo-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/leonardo-ai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leonardo-ai/eligibility/leonardo-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leonardo-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leonardo-ai/ai-preferences/leonardo-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leonardo-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leonardo-ai/data-license/leonardo-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leonardo-ai-data-license.yml
 created: '2026-05-25'
 description: Leonardo.AI is an Australian generative-AI company (acquired by Canva in July 2024) offering a Production API for AI image generation, video generation, 3D model creation, custom model and element training, realtime canvas editing, upscaling and variations, and Blueprint workflow execution. The platform supports in-house Leonardo models (Phoenix, Lucid Origin, Lucid Realism) and third-party models (FLUX.1/FLUX.2, Ideogram 3.0, GPT Image, Nano Banana, Seedream, Kling, LTX, Veo, Seedance, Hailuo, Rodin) under a unified pay-as-you-go dollar-denominated API surface with webhook callbacks, MCP server integration, and official Python and TypeScript SDKs.
 examples:
 - key_count: 2
-  name: Leonardo Ai Create Generation Example
+  name: Leonardo.AI Create Generation Example
   slug: leonardo-ai-create-generation-example
 - key_count: 2
-  name: Leonardo Ai Get Generation Example
+  name: Leonardo.AI Get Generation Example
   slug: leonardo-ai-get-generation-example
 - key_count: 2
-  name: Leonardo Ai Image To Video Example
+  name: Leonardo.AI Image To Video Example
   slug: leonardo-ai-image-to-video-example
 - key_count: 2
-  name: Leonardo Ai Me Example
+  name: Leonardo.AI Me Example
   slug: leonardo-ai-me-example
 - key_count: 2
-  name: Leonardo Ai Pricing Calculator Example
+  name: Leonardo.AI Pricing Calculator Example
   slug: leonardo-ai-pricing-calculator-example
 features:
 - Production API for image, video, 3D, and workflow generation under a unified dollar-denominated PAYG model
@@ -628,7 +865,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Leonardo Ai Finops
+  name: Leonardo.AI Finops
   primary_unit: ''
   service_category: ''
   slug: leonardo-ai-finops
@@ -660,7 +897,7 @@ json_schemas:
   property_count: 3
   slug: leonardo-ai-portrait-perfect-generation-request
 json_structures:
-- name: Leonardo Ai Generation Structure
+- name: Leonardo.AI Generation Structure
   property_count: 0
   slug: leonardo-ai-generation-structure
 jsonld:
@@ -677,21 +914,21 @@ modified: '2026-10-21'
 name: Leonardo.AI
 nav: Providers
 network: true
-overview: 'Leonardo.AI publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3D Model Assets API, Blueprints API, Dataset API, and 12 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Generative AI, and Creative.
+overview: 'Leonardo.AI publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including 3D Model Assets API, Blueprints API, Dataset API, and 12 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Generative AI, and Creative.
 
 
   The Leonardo.AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Leonardo.AI''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, pricing, tooling, and 67 more developer resources.'
+  Leonardo.AI''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, pricing, tooling, and 73 more developer resources.'
 plans:
-- name: Leonardo Ai Plans Pricing
+- name: Leonardo.AI Plans Pricing
   plan_count: 2
   slug: leonardo-ai-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Leonardo Ai Rate Limits
+  name: Leonardo.AI Rate Limits
   slug: leonardo-ai-rate-limits
 rules:
 - authorship: generated
@@ -731,28 +968,51 @@ rules:
   slug: leonardo-ai-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 64.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 17.9
+      score: 22.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.57
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 48
     catalog_earned: 79.0
     catalog_earned_first_party: 16.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 66.1
-    developer_ergonomics: 67.3
-    discoverability: 81.7
-    operational_transparency: 64.5
+    contract_quality: 66.2
+    developer_ergonomics: 68.0
+    discoverability: 91.7
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -768,9 +1028,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -778,25 +1038,30 @@ score:
 screenshot: https://apis.io/screenshots/leonardo-ai/leonardo-ai-2026-06-20T184426.png
 security:
 - kind: authentication
-  name: Leonardo Ai Authentication
+  name: Leonardo.AI Authentication
   slug: leonardo-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Leonardo Ai Domain Security
+  name: Leonardo.AI Domain Security
   slug: leonardo-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
 skills:
 - name: animate-an-image
   slug: leonardo-ai-animate-an-image
+  url: https://artifacts.apis.io/leonardo-ai/skills/leonardo-ai-animate-an-image.md
 - name: generate-images
   slug: leonardo-ai-generate-images
+  url: https://artifacts.apis.io/leonardo-ai/skills/leonardo-ai-generate-images.md
 - name: remove-background-and-upscale
   slug: leonardo-ai-remove-background-and-upscale
+  url: https://artifacts.apis.io/leonardo-ai/skills/leonardo-ai-remove-background-and-upscale.md
 - name: run-a-blueprint
   slug: leonardo-ai-run-a-blueprint
+  url: https://artifacts.apis.io/leonardo-ai/skills/leonardo-ai-run-a-blueprint.md
 - name: train-a-custom-model
   slug: leonardo-ai-train-a-custom-model
+  url: https://artifacts.apis.io/leonardo-ai/skills/leonardo-ai-train-a-custom-model.md
 slug: leonardo-ai
 tags:
 - Artificial Intelligence

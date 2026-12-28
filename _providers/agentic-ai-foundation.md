@@ -18,37 +18,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: full
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 20
+- acting_count: 18
   human_in_the_loop: 0
-  name: Agentic Ai Foundation Agentic Access
+  name: Agentic AI Foundation Agentic Access
   operation_count: 32
   slug: agentic-ai-foundation-agentic-access
-  summary_line: 32 operations · 20 acting
+  summary_line: 32 operations · 18 acting
 api_count: 1
 apis:
 - description: The Model Context Protocol (MCP) is an open JSON-RPC 2.0 standard for connecting AI applications to external systems — tools, resources and reusable prompt templates. Originally developed by Anthropic
@@ -70,36 +82,128 @@ apis:
   baseurl_source: declared
   description: Authentication operations for obtaining tokens to publish servers
   name: Agentic AI Foundation Auth API
+  phrasing_intents:
+  - id: exchange-dns-token-v0.1
+    intent: Exchange a DNS TXT signature for a Registry JWT
+    question: How do I get a Registry JWT using a DNS TXT record and a signed timestamp?
+  - id: exchange-github-token-v0.1
+    intent: Exchange a GitHub OAuth token for a Registry JWT
+    question: How do I get a Registry JWT from a GitHub OAuth access token?
+  - id: exchange-github-oidc-token-v0.1
+    intent: Exchange a GitHub Actions OIDC token for a Registry JWT
+    question: How do I get a Registry JWT from a GitHub Actions OIDC token?
+  - id: exchange-http-token-v0.1
+    intent: Get a JWT from an HTTP-hosted public key
+    question: How do I trade an HTTP signature and timestamp for a Registry JWT?
+  - id: exchange-oidc-token-v0.1
+    intent: Exchange an OIDC ID token for a Registry JWT
+    question: How do I get a Registry JWT from any OIDC ID token?
+  - id: exchange-dns-token-v0
+    intent: Exchange a DNS TXT signature for a Registry JWT (v0)
+    question: Can I still use the v0 DNS TXT signature exchange to get a Registry JWT?
+  - id: exchange-github-token-v0
+    intent: Exchange a GitHub OAuth token for a Registry JWT (v0)
+    question: Is there a v0 endpoint for exchanging a GitHub OAuth token for a Registry JWT?
+  - id: exchange-github-oidc-token-v0
+    intent: Exchange a GitHub Actions OIDC token for a Registry JWT (v0)
+    question: Can I still use the v0 GitHub Actions OIDC exchange to get a Registry JWT?
+  phrasing_ops: 10
   slug: agentic-ai-foundation-auth-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: Health check endpoint for monitoring service availability
   name: Agentic AI Foundation Health API
+  phrasing_intents:
+  - id: get-health-v0.1
+    intent: Check the v0.1 API health
+    question: Is the v0.1 MCP registry API up?
+  - id: get-health-v0
+    intent: Check the v0 API health
+    question: Is the v0 MCP registry API up?
+  phrasing_ops: 2
   slug: agentic-ai-foundation-health-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: Simple ping endpoint for testing connectivity
   name: Agentic AI Foundation Ping API
+  phrasing_intents:
+  - id: ping-v0.1
+    intent: Ping the v0.1 registry
+    question: Is the v0.1 MCP registry up?
+  - id: ping-v0
+    intent: Ping the v0 registry
+    question: Is the v0 MCP registry up?
+  phrasing_ops: 2
   slug: agentic-ai-foundation-ping-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: Operations for publishing MCP servers to the registry
   name: Agentic AI Foundation Publish API
+  phrasing_intents:
+  - id: publish-server-v0.1
+    intent: Publish an MCP server (v0.1)
+    question: How do I publish my MCP server to the registry?
+  - id: publish-server-v0
+    intent: Publish an MCP server (v0)
+    question: Can I publish an MCP server using the v0 registry endpoint?
+  phrasing_ops: 2
   slug: agentic-ai-foundation-publish-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: Operations for discovering and retrieving MCP servers
   name: Agentic AI Foundation Servers API
+  phrasing_intents:
+  - id: list-servers-v0.1
+    intent: List MCP servers (v0.1)
+    question: Which MCP servers are registered in the v0.1 registry?
+  - id: update-server-all-versions-status-v0.1
+    intent: Set the status of all versions of a server (v0.1)
+    question: Can I retire every version of an MCP server in one call?
+  - id: get-server-versions-v0.1
+    intent: List versions of an MCP server (v0.1)
+    question: What versions exist for an MCP server in v0.1?
+  - id: get-server-version-v0.1
+    intent: Get one MCP server version (v0.1)
+    question: What does the v0.1 registry say about a specific version of an MCP server?
+  - id: edit-server-v0.1
+    intent: Edit an MCP server version (v0.1)
+    question: How do I change the configuration of a v0.1 MCP server version?
+  - id: update-server-status-v0.1
+    intent: Set the status of one server version (v0.1)
+    question: Can I mark a single v0.1 server version as deprecated?
+  - id: list-servers-v0
+    intent: List MCP servers (v0)
+    question: Which MCP servers are in the v0 registry?
+  - id: update-server-all-versions-status-v0
+    intent: Set the status of all versions of a server (v0)
+    question: Can I retire every version of an MCP server in v0 in one call?
+  phrasing_ops: 12
   slug: agentic-ai-foundation-servers-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: The validate API from Agentic AI Foundation — 2 operation(s) for validate.
   name: Agentic AI Foundation Validate API
+  phrasing_intents:
+  - id: validate-server-v0.1
+    intent: Validate an MCP server.json file (v0.1)
+    question: Can I check a server.json file for the v0.1 registry before publishing it?
+  - id: validate-server-v0
+    intent: Validate an MCP server.json file (v0)
+    question: Is there a v0 validator for MCP server.json files?
+  phrasing_ops: 2
   slug: agentic-ai-foundation-validate-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: Version information endpoint for retrieving build and version details
   name: Agentic AI Foundation Version API
+  phrasing_intents:
+  - id: get-version-v0.1
+    intent: Get the registry version
+    question: Which git commit and build time is the registry running?
+  - id: get-version-v0
+    intent: Get the v0 registry version
+    question: What version and commit does the v0 registry return?
+  phrasing_ops: 2
   slug: agentic-ai-foundation-version-api
 artifact_total: 61
 common:
@@ -140,7 +244,7 @@ common:
   url: vendors/agentic-ai-foundation-vendors.yml
 - group: other
   href: https://artifacts.apis.io/agentic-ai-foundation/capabilities/agentic-ai-foundation-capability-edges.yml
-  title: ''
+  title: Agentic AI Foundation Business Capability Map
   type: CapabilityMap
   url: capabilities/agentic-ai-foundation-capability-edges.yml
 - group: commercial
@@ -367,10 +471,10 @@ created: '2026-03-16'
 description: 'The Agentic AI Foundation (AAIF) is a Linux Foundation project, announced 9 December 2025, that gives the core open standards and projects of the AI agent ecosystem a neutral home. It hosts five projects: Anthropic''s Model Context Protocol (MCP), Block''s goose agent, OpenAI''s AGENTS.md, the Agent2Agent (A2A) protocol, and agentgateway. Platinum members include Amazon Web Services, Anthropic, Block, Bloomberg, Cloudflare, Google, Microsoft and OpenAI. AAIF publishes no commercial API of its own; the callable surface in this profile belongs to its hosted projects — the Official MCP Registry REST API, a live anonymous MCP server on the MCP documentation host, and an A2A agent card served from the same host. Eight working groups cover reliability, agentic commerce, governance and regulatory alignment, identity and trust, observability, security and privacy, workflow integration, and taxonomy.'
 examples:
 - key_count: 5
-  name: Agentic Ai Foundation Mcp Resource Example
+  name: Agentic AI Foundation Mcp Resource Example
   slug: agentic-ai-foundation-mcp-resource-example
 - key_count: 4
-  name: Agentic Ai Foundation Mcp Tool Example
+  name: Agentic AI Foundation Mcp Tool Example
   slug: agentic-ai-foundation-mcp-tool-example
 features:
 - description: All AAIF projects operate under Linux Foundation neutral governance, ensuring no single vendor controls the direction of AI agent standards.
@@ -388,7 +492,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Agentic Ai Foundation Finops
+  name: Agentic AI Foundation Finops
   primary_unit: ''
   service_category: ''
   slug: agentic-ai-foundation-finops
@@ -458,10 +562,10 @@ json_schemas:
   property_count: 3
   slug: agentic-ai-foundation-version-body
 json_structures:
-- name: Agentic Ai Foundation Mcp Resource Structure
+- name: Agentic AI Foundation Mcp Resource Structure
   property_count: 5
   slug: agentic-ai-foundation-mcp-resource-structure
-- name: Agentic Ai Foundation Mcp Tool Structure
+- name: Agentic AI Foundation Mcp Tool Structure
   property_count: 4
   slug: agentic-ai-foundation-mcp-tool-structure
 jsonld:
@@ -478,7 +582,7 @@ modified: '2026-08-30'
 name: Agentic AI Foundation
 nav: Providers
 network: true
-overview: 'Agentic AI Foundation publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Health API, Ping API, and 9 more. Tagged areas include AI Agents, Linux Foundation, Open Source, Standards, and MCP.
+overview: 'Agentic AI Foundation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Auth API, Health API, Ping API, and 9 more. Tagged areas include AI Agents, Linux Foundation, Open Source, Standards, and MCP.
 
 
   The Agentic AI Foundation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -486,13 +590,13 @@ overview: 'Agentic AI Foundation publishes 12 API contracts indexed on the [APIs
 
   Agentic AI Foundation''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, product news, support, and 49 more developer resources.'
 plans:
-- name: Agentic Ai Foundation Plans Pricing
+- name: Agentic AI Foundation Plans Pricing
   plan_count: 0
   slug: agentic-ai-foundation-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Agentic Ai Foundation Rate Limits
+  name: Agentic AI Foundation Rate Limits
   slug: agentic-ai-foundation-rate-limits
 rules:
 - authorship: generated
@@ -519,24 +623,41 @@ rules:
     warn: 1
   slug: agentic-ai-foundation-rules
 score:
-  band: developing
-  composite: 52.1
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.84
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 42
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 31.8
-    contract_quality: 58.2
-    developer_ergonomics: 78.6
-    discoverability: 67.5
-    operational_transparency: 42.1
-  previous_composite: 48.9
+    contract_quality: 71.5
+    developer_ergonomics: 79.1
+    discoverability: 68.3
+    operational_transparency: 40.5
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -552,9 +673,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -562,23 +683,25 @@ score:
 screenshot: https://apis.io/screenshots/agentic-ai-foundation/agentic-ai-foundation-2026-06-20T170026.png
 security:
 - kind: authentication
-  name: Agentic Ai Foundation Authentication
+  name: Agentic AI Foundation Authentication
   slug: agentic-ai-foundation-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentic Ai Foundation Domain Security
+  name: Agentic AI Foundation Domain Security
   slug: agentic-ai-foundation-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Agentic Ai Foundation Vulnerability Disclosure
+  name: Agentic AI Foundation Vulnerability Disclosure
   slug: agentic-ai-foundation-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 2
 skills:
 - name: draft-sep
   slug: agentic-ai-foundation-draft-sep
+  url: https://artifacts.apis.io/agentic-ai-foundation/skills/agentic-ai-foundation-draft-sep.md
 - name: search-mcp-github
   slug: agentic-ai-foundation-search-mcp-github
+  url: https://artifacts.apis.io/agentic-ai-foundation/skills/agentic-ai-foundation-search-mcp-github.md
 slug: agentic-ai-foundation
 tags:
 - AI Agents

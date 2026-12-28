@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -55,7 +67,7 @@ common:
   type: Releases
   url: https://github.com/TheLevelUp/levelup-sdk-csharp/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/TheLevelUp/levelup-sdk-csharp/blob/master/LICENSE
 - group: company
@@ -132,10 +144,26 @@ overview: 'LevelUp is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   LevelUp''s developer surface includes engineering blog, authentication, and 15 more developer resources.'
-random_paper: 21
+random_paper: 5
 score:
   band: emerging
-  composite: 16.8
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.05
+      facet: regulatory
+      mean: 19.5
+      score: 19.2
+      weight: 0.15
+    - against: base
+      contribution: 0.97
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 15.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.23
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -148,9 +176,9 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 55.4
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -161,7 +189,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 16.8
+  previous_composite: 16.2
   provenance:
     conformance: first-party
   regulatory:
@@ -169,9 +197,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -180,11 +208,11 @@ score:
 screenshot: https://apis.io/screenshots/levelup/levelup-2026-07-25T224952.png
 security:
 - kind: authentication
-  name: Levelup Authentication
+  name: LevelUp Authentication
   slug: levelup-authentication
   summary_line: apiKey/custom-token · 4 schemes
 - kind: domain-security
-  name: Levelup Domain Security
+  name: LevelUp Domain Security
   slug: levelup-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: levelup

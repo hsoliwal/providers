@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -68,31 +80,88 @@ apis:
   baseurl_source: spec_template
   description: The Sanity Assets API handles uploading, retrieving, and managing file and image assets in Content Lake. Assets are stored as documents and referenced from content documents.
   name: Sanity Assets API
+  phrasing_intents:
+  - id: uploadImageAsset
+    intent: Upload an image asset to a dataset
+    question: How do I upload a JPEG or PNG image to a dataset?
+  phrasing_ops: 1
   slug: sanity-assets-api
 - baseURL_template: https://{projectId}.api.sanity.io/v{apiVersion}
   baseurl_source: spec_template
   description: The Sanity Listen API provides real-time event streaming via Server-Sent Events (SSE) for content changes in a dataset. Clients can subscribe to a GROQ query and receive real-time notifications when m
   name: Sanity Listen API
+  phrasing_intents:
+  - id: listenForChanges
+    intent: Listen for real-time content changes
+    question: How do I get live updates when documents in a dataset change?
+  phrasing_ops: 1
   slug: sanity-listen-api
 - baseURL_template: https://{projectId}.api.sanity.io/v{apiVersion}
   baseurl_source: spec_template
   description: Create, update, and delete document operations
   name: Sanity Mutations API
+  phrasing_intents:
+  - id: mutateDocuments
+    intent: Apply batch mutations to documents
+    question: How do I create, update or delete several documents in one request?
+  phrasing_ops: 1
   slug: sanity-mutations-api
 - baseURL_template: https://{projectId}.api.sanity.io/v{apiVersion}
   baseurl_source: spec_template
   description: The Sanity Projects API enables programmatic management of Sanity projects including creating projects, managing datasets, configuring CORS origins, managing access tokens, and checking user permissio
   name: Sanity Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List projects I can access
+    question: Which Sanity projects can I access with my token?
+  - id: createProject
+    intent: Create a new project
+    question: How do I create a new Sanity project?
+  - id: getProject
+    intent: Get a project's details
+    question: What are the details of one Sanity project?
+  - id: updateProject
+    intent: Update a project's settings
+    question: How do I rename a project or change its metadata?
+  - id: listDatasets
+    intent: List a project's datasets
+    question: Which datasets exist in a Sanity project?
+  - id: createDataset
+    intent: Create a dataset in a project
+    question: How do I add a new dataset to a project?
+  - id: listTokens
+    intent: List a project's API tokens
+    question: What API tokens exist for a project?
+  - id: createToken
+    intent: Create an API token for a project
+    question: How do I issue a new API token for a project?
+  phrasing_ops: 8
   slug: sanity-projects-api
 - baseURL_template: https://{projectId}.api.sanity.io/v{apiVersion}
   baseurl_source: spec_template
   description: GROQ query operations against Content Lake
   name: Sanity Query API
+  phrasing_intents:
+  - id: queryDocuments
+    intent: Query a dataset with a short GROQ query
+    question: How do I run a GROQ query on a dataset through the URL?
+  - id: queryDocumentsPost
+    intent: Query a dataset with a long GROQ query
+    question: How do I send a long GROQ query that exceeds 11 KB?
+  phrasing_ops: 2
   slug: sanity-query-api
 - baseURL_template: https://{projectId}.api.sanity.io/v{apiVersion}
   baseurl_source: spec_template
   description: 'The Sanity Webhooks API enables configuring event-driven notifications for content changes. Webhooks can be created to trigger on document create, update, delete, and publish events with customizable '
   name: Sanity Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List a project's webhooks
+    question: Which webhooks are configured for my Sanity project?
+  - id: createWebhook
+    intent: Create a webhook for event notifications
+    question: How do I get notified by webhooks when documents are deleted in Sanity?
+  phrasing_ops: 2
   slug: sanity-webhooks-api
 arazzos:
 - description: Create a project, add an initial dataset, then list the project datasets.
@@ -185,7 +254,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sanity/capabilities/sanity-capability-edges.yml
-  title: ''
+  title: Sanity Business Capability Map
   type: CapabilityMap
   url: capabilities/sanity-capability-edges.yml
 - group: commercial
@@ -234,72 +303,72 @@ common:
   url: authentication/sanity-authentication.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-bootstrap-project-workflow.yml
-  title: ''
+  title: Sanity Bootstrap Project
   type: Arazzo
   url: arazzo/sanity-bootstrap-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-bulk-delete-by-query-workflow.yml
-  title: ''
+  title: Sanity Bulk Delete by Query
   type: Arazzo
   url: arazzo/sanity-bulk-delete-by-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-compare-draft-and-published-workflow.yml
-  title: ''
+  title: Sanity Compare Draft and Published
   type: Arazzo
   url: arazzo/sanity-compare-draft-and-published-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-create-and-verify-document-workflow.yml
-  title: ''
+  title: Sanity Create and Verify Document
   type: Arazzo
   url: arazzo/sanity-create-and-verify-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-discover-project-datasets-workflow.yml
-  title: ''
+  title: Sanity Discover Project Datasets
   type: Arazzo
   url: arazzo/sanity-discover-project-datasets-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-issue-token-for-project-workflow.yml
-  title: ''
+  title: Sanity Issue Token for Project
   type: Arazzo
   url: arazzo/sanity-issue-token-for-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-provision-dataset-workflow.yml
-  title: ''
+  title: Sanity Provision Dataset
   type: Arazzo
   url: arazzo/sanity-provision-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-publish-draft-document-workflow.yml
-  title: ''
+  title: Sanity Publish Draft Document
   type: Arazzo
   url: arazzo/sanity-publish-draft-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-query-then-patch-document-workflow.yml
-  title: ''
+  title: Sanity Query Then Patch Document
   type: Arazzo
   url: arazzo/sanity-query-then-patch-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-register-webhook-for-query-workflow.yml
-  title: ''
+  title: Sanity Register Webhook for Query
   type: Arazzo
   url: arazzo/sanity-register-webhook-for-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-rename-project-workflow.yml
-  title: ''
+  title: Sanity Rename Project
   type: Arazzo
   url: arazzo/sanity-rename-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-replace-document-asset-workflow.yml
-  title: ''
+  title: Sanity Replace Document Asset
   type: Arazzo
   url: arazzo/sanity-replace-document-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-upload-asset-and-reference-workflow.yml
-  title: ''
+  title: Sanity Upload Asset and Reference
   type: Arazzo
   url: arazzo/sanity-upload-asset-and-reference-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-upsert-document-workflow.yml
-  title: ''
+  title: Sanity Upsert Document
   type: Arazzo
   url: arazzo/sanity-upsert-document-workflow.yml
 - group: company
@@ -366,13 +435,38 @@ common:
   type: JSONLD
   url: json-ld/sanity-context.jsonld
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/sanity-io/sanity-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://www.sanity.io/blog/introducing-sanity-agent-skills
+- group: other
+  href: https://artifacts.apis.io/sanity/compliance/sanity-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sanity-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sanity-io/agent-toolkit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sanity-io/plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sanity-io/context
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.sanity.io/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://sanity.io/.well-known/agent-skills/index.json
 created: '2026-05-02'
 description: Sanity is a composable content platform providing a headless CMS with a real-time collaborative editor (Sanity Studio) and a powerful HTTP API for managing structured content. The Sanity Content Lake stores content as flexible documents queryable via GROQ (Graph-Relational Object Queries). Key API capabilities include document querying, mutations, real-time listening, asset management, project management, webhooks, scheduling, roles and permissions, vector embeddings, and AI-powered content agents.
 examples:
@@ -453,13 +547,13 @@ modified: '2026-05-30'
 name: Sanity
 nav: Providers
 network: true
-overview: 'Sanity publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Listen API, Mutations API, and 7 more. Tagged areas include Headless CMS, Content Management, GROQ, Real-Time, and Structured Content.
+overview: 'Sanity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Assets API, Listen API, Mutations API, and 7 more. Tagged areas include Headless CMS, Content Management, GROQ, Real-Time, and Structured Content.
 
 
   The Sanity catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Sanity''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, and 36 more developer resources.'
+  Sanity''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, and 42 more developer resources.'
 plans:
 - name: Sanity Plans Pricing
   plan_count: 6
@@ -467,7 +561,7 @@ plans:
 - name: Sanity Price Estimates
   plan_count: 0
   slug: sanity-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 6
   name: Sanity Rate Limits
@@ -509,9 +603,26 @@ rules:
   slug: sanity-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.73
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
@@ -519,13 +630,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 27.3
     contract_quality: 70.7
-    developer_ergonomics: 62.4
-    discoverability: 60.0
-    operational_transparency: 36.8
-  previous_composite: 56.9
+    developer_ergonomics: 63.3
+    discoverability: 66.7
+    operational_transparency: 35.7
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     contracts:
@@ -539,9 +650,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

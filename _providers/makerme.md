@@ -15,33 +15,50 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 4
 common:
+- group: auth
+  href: https://artifacts.apis.io/makerme/security/makerme-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/makerme-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/makerme/mcp/makerme-mcp.yml
   title: ''
@@ -49,13 +66,17 @@ common:
   url: mcp/makerme-mcp.yml
 - group: other
   href: https://artifacts.apis.io/makerme/a2a/makerme-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/makerme-a2a.yml
 - group: company
   title: ''
   type: Website
   url: https://maker.co
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://maker.co/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Maker.me is a company surfaced as a portfolio company of 500-global and added to the API Evangelist network as a stub for enrichment. This profile is a lead awaiting the enrichment pipeline.
 layout: provider
@@ -70,13 +91,24 @@ network: true
 overview: Maker.me is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company and A2A.
 random_paper: 18
 scopes:
-- name: Makerme Scopes
+- name: Maker.me Scopes
   scope_count: 2
   slug: makerme-scopes
   summary_line: 2 scopes
 score:
   band: minimal
-  composite: 4.5
+  composite: 6.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.79
+      facet: regulatory
+      mean: 15.1
+      score: 20.4
+      weight: 0.15
+    base: 5.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.43
   coverage:
     artifact_dirs: 16
     catalog_earned: 15.0
@@ -89,10 +121,10 @@ score:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 0.0
+    developer_ergonomics: 6.3
     discoverability: 38.3
     operational_transparency: 0.0
-  previous_composite: 4.5
+  previous_composite: 6.4
   provenance:
     conformance: derived
     mcp: first-party
@@ -107,9 +139,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -118,13 +150,13 @@ score:
 screenshot: https://apis.io/screenshots/makerme/makerme-2026-07-25T225948.png
 security:
 - kind: authentication
-  name: Makerme Authentication
+  name: Maker.me Authentication
   slug: makerme-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Makerme Domain Security
+  name: Maker.me Domain Security
   slug: makerme-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: makerme
 tags:
 - Company

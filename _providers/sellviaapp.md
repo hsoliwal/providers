@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 15.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'SellViaApp API API as documented publicly: 84 operations. Contract generated from the documentation by API Evangelist (2026-10-21); not the provider''s own document.'
@@ -115,6 +127,21 @@ common:
   title: ''
   type: Documentation
   url: https://sellviaapp.com/en/api-documentation
+- group: commercial
+  href: https://artifacts.apis.io/sellviaapp/terms/sellviaapp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sellviaapp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sellviaapp/privacy/sellviaapp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sellviaapp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sellviaapp/eligibility/sellviaapp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sellviaapp-eligibility.yml
 coverage:
   checked: '2026-10-21'
   detail: API documentation pages are JavaScript‑rendered and no machine‑readable OpenAPI spec was found.
@@ -137,12 +164,12 @@ overview: 'SellViaApp API is listed with 1 API on the [APIs.io](https://apis.io/
   The SellViaApp API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SellViaApp API''s developer surface includes changelog, authentication, pricing, documentation, and 11 more developer resources.'
+  SellViaApp API''s developer surface includes changelog, authentication, pricing, documentation, and 14 more developer resources.'
 plans:
-- name: Sellviaapp Plans Pricing
+- name: SellViaApp API Plans Pricing
   plan_count: 2
   slug: sellviaapp-plans-pricing
-random_paper: 17
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -157,24 +184,35 @@ rules:
     warn: 1
   slug: sellviaapp-rules
 score:
-  band: emerging
-  composite: 21.6
+  band: thin
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 27.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.38
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 40.8
     catalog_earned_first_party: 8.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 9.2
-    developer_ergonomics: 16.7
-    discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 27.3
+    contract_quality: 10.6
+    developer_ergonomics: 20.9
+    discoverability: 55.4
+    operational_transparency: 14.3
+  previous_composite: 28.4
   provenance:
     conformance: derived
     contracts:
@@ -188,23 +226,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/sellviaapp/sellviaapp-2026-11-03T143004.png
 security:
 - kind: authentication
-  name: Sellviaapp Authentication
+  name: SellViaApp API Authentication
   slug: sellviaapp-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Sellviaapp Domain Security
+  name: SellViaApp API Domain Security
   slug: sellviaapp-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: sellviaapp
 tags:
 - Mobile

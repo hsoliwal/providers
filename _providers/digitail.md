@@ -19,33 +19,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 1
+- acting_count: 54
   human_in_the_loop: 0
   name: Digitail Agentic Access
-  operation_count: 21
+  operation_count: 133
   slug: digitail-agentic-access
-  summary_line: 21 operations · 1 acting
+  summary_line: 133 operations · 54 acting
 api_count: 1
 apis:
 - baseURL: https://developer.digitail.io/api/v1
@@ -275,6 +287,11 @@ collections:
   name: Digitail Open Appointments Visit Types API
   slug: open-digitail-visit-types-api
 common:
+- group: other
+  href: https://artifacts.apis.io/digitail/capabilities/digitail-capability-edges.yml
+  title: Digitail Business Capability Map
+  type: CapabilityMap
+  url: capabilities/digitail-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/digitail/agentic-access/digitail-agentic-access.yml
   title: ''
@@ -326,6 +343,10 @@ common:
   title: ''
   type: FinOps
   url: finops/digitail-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://digitail.com/integrations/
 - group: company
   title: ''
   type: Blog
@@ -346,18 +367,18 @@ modified: '2026-07-04'
 name: Digitail
 nav: Providers
 network: true
-overview: 'Digitail publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Breeds API, Charges API, and 31 more. Tagged areas include Veterinary, PIMS, Practice Management, Pets, and Healthcare.
+overview: 'Digitail publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Appointments API, Breeds API, Charges API, and 31 more. Tagged areas include Veterinary, PIMS, Practice Management, Pets, and Healthcare.
 
 
   The Digitail catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Digitail''s developer surface includes authentication, documentation, signup flow, engineering blog, and 8 more developer resources.'
+  Digitail''s developer surface includes authentication, documentation, signup flow, engineering blog, and 10 more developer resources.'
 plans:
 - name: Digitail Plans Pricing
   plan_count: 4
   slug: digitail-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 2
   name: Digitail Rate Limits
@@ -382,38 +403,55 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.3
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 12.1
+      score: 12.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 38.9
-    developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 26.5
+    contract_quality: 59.1
+    developer_ergonomics: 30.2
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 64.2
-      total: 53
+      marker_coverage: 100.0
+      total: 34
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

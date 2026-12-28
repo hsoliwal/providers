@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Paid (free trial) · Open access
-  onboarding: open
+  label: Paid (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: paid
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-06'
+  score: 46.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -116,7 +128,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/hyperline/capabilities/hyperline-capability-edges.yml
-  title: ''
+  title: Hyperline Business Capability Map
   type: CapabilityMap
   url: capabilities/hyperline-capability-edges.yml
 - group: agent
@@ -170,6 +182,11 @@ common:
   title: ''
   type: Blog
   url: https://hyperline.co/resources/blog
+- group: other
+  href: https://artifacts.apis.io/hyperline/compliance/hyperline-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hyperline-compliance.yml
 created: '2026-06-20'
 description: Hyperline is a usage-based billing and subscription platform that helps B2B SaaS companies manage their entire quote-to-cash workflow. Its REST API covers customers, a product and plan catalog, subscriptions, real-time usage and event ingestion, invoicing, payments, credit notes, and webhooks for hybrid pricing models combining subscription and metered charges.
 finops:
@@ -190,13 +207,13 @@ modified: '2026-06-20'
 name: Hyperline
 nav: Providers
 network: true
-overview: 'Hyperline publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billable Events API, Customers API, Invoices API, and 4 more. Tagged areas include Billing, Subscription, Usage-Based, Metering, and Payments.
+overview: 'Hyperline publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Billable Events API, Customers API, Invoices API, and 4 more. Tagged areas include Billing, Subscription, Usage-Based, Metering, and Payments.
 
 
   The Hyperline catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hyperline''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Hyperline''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Hyperline Plans Pricing
   plan_count: 3
@@ -221,9 +238,26 @@ rules:
   slug: hyperline-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 19.5
+      score: 11.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.07
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -231,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 46.1
-    developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 5.3
-  previous_composite: 28.9
+    contract_quality: 50.2
+    developer_ergonomics: 31.4
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 30.1
   provenance:
     agentic_access: derived
     contracts:
@@ -251,9 +285,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -271,7 +305,7 @@ security:
 - kind: trust-center
   name: Hyperline Trust Center
   slug: hyperline-trust-center
-  summary_line: ISO 27001, GDPR
+  summary_line: ISO 27001
 slug: hyperline
 tags:
 - Billing

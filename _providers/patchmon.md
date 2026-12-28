@@ -23,30 +23,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-11-06'
+  score: 48.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Patchmon Agentic Access
+  name: PatchMon Agentic Access
   operation_count: 1
   slug: patchmon-agentic-access
   summary_line: 1 operation
@@ -56,6 +68,11 @@ apis:
   baseurl_source: declared
   description: Endpoints using scoped credentials (Basic Auth, integration_type api)
   name: PatchMon Scoped API - Hosts API
+  phrasing_intents:
+  - id: getApiHosts
+    intent: List hosts with IP and groups
+    question: Which hosts are missing security updates?
+  phrasing_ops: 1
   slug: patchmon-scoped-api-hosts-api
 artifact_total: 10
 common:
@@ -203,6 +220,21 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/patchmon
+- group: commercial
+  href: https://artifacts.apis.io/patchmon/terms/patchmon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/patchmon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/patchmon/privacy/patchmon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/patchmon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/patchmon/compliance/patchmon-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/patchmon-compliance.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -216,6 +248,14 @@ coverage:
   state: gated
 created: '2026-10-28'
 description: PatchMon provides a patch management platform for Linux, FreeBSD, and Windows servers. It offers a web dashboard, REST API, and integrations to automate update deployment, compliance reporting, and audit trails. Available as a cloud service or self‑hosted open‑source edition under AGPL‑v3.
+finops:
+- has_sources: true
+  method: derived
+  name: PatchMon Finops
+  primary_unit: ''
+  service_category: ''
+  slug: patchmon-finops
+  template: true
 image: https://patchmon.net/assets/logo_square_default.svg
 layout: provider
 modified: '2026-10-28'
@@ -228,15 +268,15 @@ overview: 'PatchMon publishes 1 API contract indexed on the [APIs.io](https://ap
   The PatchMon catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PatchMon''s developer surface includes authentication, getting-started guide, documentation, API reference, engineering blog, pricing, and 26 more developer resources.'
+  PatchMon''s developer surface includes authentication, getting-started guide, documentation, API reference, engineering blog, pricing, and 29 more developer resources.'
 plans:
-- name: Patchmon Plans Pricing
+- name: PatchMon Plans Pricing
   plan_count: 3
   slug: patchmon-plans-pricing
 random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Patchmon Rate Limits
+  name: PatchMon Rate Limits
   slug: patchmon-rate-limits
 rules:
 - authorship: generated
@@ -251,36 +291,42 @@ rules:
     info: 1
     warn: 1
   slug: patchmon-rules
-scopes:
-- name: Patchmon Scopes
-  scope_count: 0
-  slug: patchmon-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.1
+  band: strong
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    base: 55.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.2
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 20.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.6
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 87.2
     contract_governance: 22.0
     contract_quality: 46.5
-    developer_ergonomics: 34.5
-    discoverability: 66.1
-    operational_transparency: 35.5
+    developer_ergonomics: 53.5
+    discoverability: 76.8
+    operational_transparency: 45.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.7
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -295,10 +341,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -306,19 +352,19 @@ score:
 screenshot: https://apis.io/screenshots/patchmon/patchmon-2026-11-03T140957.png
 security:
 - kind: authentication
-  name: Patchmon Authentication
+  name: PatchMon Authentication
   slug: patchmon-authentication
   summary_line: 6 schemes
 - kind: domain-security
-  name: Patchmon Domain Security
+  name: PatchMon Domain Security
   slug: patchmon-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Patchmon Vulnerability Disclosure
+  name: PatchMon Vulnerability Disclosure
   slug: patchmon-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Patchmon Trust Center
+  name: PatchMon Trust Center
   slug: patchmon-trust-center
   summary_line: ISO 27001
 slug: patchmon

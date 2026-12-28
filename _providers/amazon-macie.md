@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -19,146 +20,445 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 40
+- acting_count: 41
   human_in_the_loop: 2
   name: Amazon Macie Agentic Access
-  operation_count: 79
+  operation_count: 81
   slug: amazon-macie-agentic-access
-  summary_line: 79 operations · 40 acting · 2 human-in-the-loop
-api_count: 2
+  summary_line: 81 operations · 41 acting · 2 human-in-the-loop
+api_count: 22
 apis:
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Admin API from Amazon Macie — 2 operation(s) for admin.
   name: Amazon Macie Admin API
+  phrasing_intents:
+  - id: DescribeOrganizationConfiguration
+    intent: Get the Macie admin settings for an organization
+    question: What Macie configuration is set for my organization in Organizations?
+  - id: UpdateOrganizationConfiguration
+    intent: Change the Macie admin settings for an organization
+    question: How do I turn on auto-enable for Macie in my organization?
+  - id: DisableOrganizationAdminAccount
+    intent: Remove a Macie administrator account
+    question: How do I stop an account from being the Macie administrator?
+  - id: EnableOrganizationAdminAccount
+    intent: Designate a Macie administrator account
+    question: How do I make a specific account the delegated Macie administrator?
+  - id: ListOrganizationAdminAccounts
+    intent: List delegated Macie administrator accounts
+    question: Which accounts are delegated as Macie administrators in my organization?
+  phrasing_ops: 5
   slug: amazon-macie-admin-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Administrator API from Amazon Macie — 2 operation(s) for administrator.
   name: Amazon Macie Administrator API
+  phrasing_intents:
+  - id: DisassociateFromAdministratorAccount
+    intent: Disassociate a member account from its administrator
+    question: How do I stop a member account from being managed by its Macie administrator?
+  - id: GetAdministratorAccount
+    intent: Get the administrator account for this account
+    question: Which account is my Macie administrator?
+  phrasing_ops: 2
   slug: amazon-macie-administrator-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Allow Lists API from Amazon Macie — 2 operation(s) for allow lists.
   name: Amazon Macie Allow Lists API
+  phrasing_intents:
+  - id: CreateAllowList
+    intent: Create an allow list
+    question: How do I define a new allow list that excludes certain findings from classification?
+  - id: ListAllowLists
+    intent: List data discovery allow lists
+    question: Which allow lists are defined in my Macie account?
+  - id: DeleteAllowList
+    intent: Delete an allow list
+    question: How do I delete an allow list?
+  - id: GetAllowList
+    intent: Get an allow list's settings and status
+    question: What criteria and status does a specific allow list have?
+  - id: UpdateAllowList
+    intent: Update an allow list's criteria
+    question: How do I change the criteria of an existing allow list?
+  phrasing_ops: 5
   slug: amazon-macie-allow-lists-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Automated Discovery API from Amazon Macie — 1 operation(s) for automated discovery.
   name: Amazon Macie Automated Discovery API
+  phrasing_intents:
+  - id: BatchUpdateAutomatedDiscoveryAccounts
+    intent: Change discovery status for several accounts
+    question: How do I turn automated discovery on or off for many accounts at once?
+  - id: ListAutomatedDiscoveryAccounts
+    intent: List accounts' automated discovery status
+    question: Which of my accounts have automated sensitive data discovery enabled?
+  - id: GetAutomatedDiscoveryConfiguration
+    intent: Get automated discovery settings
+    question: What is the current configuration of automated discovery for my account?
+  - id: UpdateAutomatedDiscoveryConfiguration
+    intent: Enable or disable automated discovery
+    question: How do I turn on automated discovery for all organization members?
+  phrasing_ops: 4
   slug: amazon-macie-automated-discovery-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Classification Export Configuration API from Amazon Macie — 1 operation(s) for classification export configuration.
   name: Amazon Macie Classification Export Configuration API
+  phrasing_intents:
+  - id: GetClassificationExportConfiguration
+    intent: Get the classification export settings
+    question: Where are my data classification results being stored?
+  - id: PutClassificationExportConfiguration
+    intent: Set the classification export settings
+    question: How do I change where classification results are exported?
+  phrasing_ops: 2
   slug: amazon-macie-classification-export-configuration-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Classification Scopes API from Amazon Macie — 2 operation(s) for classification scopes.
   name: Amazon Macie Classification Scopes API
+  phrasing_intents:
+  - id: GetClassificationScope
+    intent: Get an account's classification scope
+    question: What S3 buckets and data locations does my classification scope cover?
+  - id: UpdateClassificationScope
+    intent: Update an account's classification scope
+    question: Can I change which S3 buckets a classification scope includes?
+  - id: ListClassificationScopes
+    intent: List classification scopes
+    question: Which classification scopes exist in my account?
+  phrasing_ops: 3
   slug: amazon-macie-classification-scopes-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Custom Data Identifiers API from Amazon Macie — 5 operation(s) for custom data identifiers.
   name: Amazon Macie Custom Data Identifiers API
+  phrasing_intents:
+  - id: BatchGetCustomDataIdentifiers
+    intent: Look up several custom data identifiers
+    question: How do I fetch the settings of a batch of custom data identifiers at once?
+  - id: CreateCustomDataIdentifier
+    intent: Create a custom data identifier
+    question: How do I define a custom data identifier that flags credit card numbers in my data?
+  - id: DeleteCustomDataIdentifier
+    intent: Delete a custom data identifier
+    question: How do I remove a custom data identifier I no longer use?
+  - id: GetCustomDataIdentifier
+    intent: Get one custom data identifier
+    question: What regex and severity does a specific custom data identifier use?
+  - id: ListCustomDataIdentifiers
+    intent: List custom data identifiers
+    question: Which custom data identifiers exist in my account?
+  - id: TestCustomDataIdentifier
+    intent: Test a custom data identifier against sample text
+    question: Does my custom identifier catch a sample text string correctly?
+  phrasing_ops: 6
   slug: amazon-macie-custom-data-identifiers-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Findings API from Amazon Macie — 6 operation(s) for findings.
   name: Amazon Macie Findings API
+  phrasing_intents:
+  - id: CreateSampleFindings
+    intent: Create sample findings for testing
+    question: How do I generate sample findings to test my Macie setup?
+  - id: GetFindings
+    intent: Get details of specific findings
+    question: How do I see the details of a specific finding?
+  - id: GetFindingStatistics
+    intent: Get aggregated statistics about findings
+    question: What are the totals and averages for my findings?
+  - id: ListFindings
+    intent: List findings
+    question: Which findings have been detected in my account?
+  - id: GetSensitiveDataOccurrences
+    intent: Get sensitive data occurrences in a finding
+    question: Where in the data did a finding report sensitive data?
+  - id: GetSensitiveDataOccurrencesAvailability
+    intent: Check if sensitive data occurrences are available
+    question: Is the sensitive data revealed for a finding yet?
+  phrasing_ops: 6
   slug: amazon-macie-findings-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Findings Publication Configuration API from Amazon Macie — 1 operation(s) for findings publication configuration.
   name: Amazon Macie Findings Publication Configuration API
+  phrasing_intents:
+  - id: GetFindingsPublicationConfiguration
+    intent: Get Security Hub findings publication settings
+    question: Is Macie publishing findings to Security Hub right now?
+  - id: PutFindingsPublicationConfiguration
+    intent: Update Security Hub findings publication settings
+    question: How do I turn on Security Hub findings publication?
+  phrasing_ops: 2
   slug: amazon-macie-findings-publication-configuration-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Findingsfilters API from Amazon Macie — 2 operation(s) for findingsfilters.
   name: Amazon Macie Findingsfilters API
+  phrasing_intents:
+  - id: CreateFindingsFilter
+    intent: Create a findings filter
+    question: How do I create a filter that automatically archives findings matching certain criteria?
+  - id: ListFindingsFilters
+    intent: List findings filters
+    question: Which findings filters are saved in my Macie account?
+  - id: DeleteFindingsFilter
+    intent: Delete a findings filter
+    question: How do I delete a findings filter I no longer need?
+  - id: GetFindingsFilter
+    intent: Get a findings filter
+    question: What criteria does a particular findings filter use?
+  - id: UpdateFindingsFilter
+    intent: Update a findings filter
+    question: Can I change the criteria of an existing findings filter?
+  phrasing_ops: 5
   slug: amazon-macie-findingsfilters-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Invitations API from Amazon Macie — 5 operation(s) for invitations.
   name: Amazon Macie Invitations API
+  phrasing_intents:
+  - id: AcceptInvitation
+    intent: Accept a Macie membership invitation
+    question: How do I accept a Macie membership invitation from another account?
+  - id: CreateInvitations
+    intent: Send Macie membership invitations
+    question: How do I invite other accounts to join my Macie membership?
+  - id: ListInvitations
+    intent: List Macie membership invitations received
+    question: Which Macie membership invitations have I received?
+  - id: DeclineInvitations
+    intent: Decline Macie membership invitations
+    question: How do I turn down Macie membership invitations I received?
+  - id: DeleteInvitations
+    intent: Delete Macie membership invitations
+    question: How do I delete Macie membership invitations I no longer want?
+  - id: GetInvitationsCount
+    intent: Count Macie membership invitations received
+    question: How many Macie membership invitations have I received?
+  phrasing_ops: 6
   slug: amazon-macie-invitations-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Jobs API from Amazon Macie — 3 operation(s) for jobs.
   name: Amazon Macie Jobs API
+  phrasing_intents:
+  - id: CreateClassificationJob
+    intent: Create a classification job
+    question: How do I start a one-time or recurring classification job?
+  - id: DescribeClassificationJob
+    intent: Get a classification job's status and settings
+    question: What status is my classification job in?
+  - id: UpdateClassificationJob
+    intent: Cancel a classification job
+    question: How do I stop a classification job that is still running?
+  - id: ListClassificationJobs
+    intent: List classification jobs
+    question: Which classification jobs have I created?
+  phrasing_ops: 4
   slug: amazon-macie-jobs-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Macie API from Amazon Macie — 2 operation(s) for macie.
   name: Amazon Macie API
+  phrasing_intents:
+  - id: DisableMacie
+    intent: Disable Macie and delete its settings
+    question: How do I turn off Macie and remove all its settings?
+  - id: EnableMacie
+    intent: Enable Macie and set its settings
+    question: How do I turn on Macie and set its publishing frequency?
+  - id: GetMacieSession
+    intent: Get Macie account status and settings
+    question: Is Macie enabled on my account and what are its settings?
+  - id: UpdateMacieSession
+    intent: Suspend or re-enable Macie
+    question: Can I pause Macie without deleting it?
+  - id: UpdateMemberSession
+    intent: Suspend or re-enable Macie for a member account
+    question: Can an administrator pause Macie for a member account?
+  phrasing_ops: 5
   slug: amazon-macie-macie-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Managed Data Identifiers API from Amazon Macie — 1 operation(s) for managed data identifiers.
   name: Amazon Macie Managed Data Identifiers API
+  phrasing_intents:
+  - id: ListManagedDataIdentifiers
+    intent: List managed data identifiers
+    question: Which managed data identifiers does Macie provide?
+  phrasing_ops: 1
   slug: amazon-macie-managed-data-identifiers-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Master API from Amazon Macie — 2 operation(s) for master.
   name: Amazon Macie Master API
+  phrasing_intents:
+  - id: DisassociateFromMasterAccount
+    intent: Disassociate a member account from its administrator
+    question: How do I stop a member account from being managed by its administrator account?
+  - id: GetMasterAccount
+    intent: Get the administrator account of an account
+    question: Which administrator account manages this account?
+  phrasing_ops: 2
   slug: amazon-macie-master-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Members API from Amazon Macie — 3 operation(s) for members.
   name: Amazon Macie Members API
+  phrasing_intents:
+  - id: CreateMember
+    intent: Associate an account with a Macie admin
+    question: How do I associate a new account with my Macie administrator account?
+  - id: ListMembers
+    intent: List accounts associated with a Macie admin
+    question: Which accounts are associated with my Macie administrator account?
+  - id: DeleteMember
+    intent: Delete a Macie member account association
+    question: How do I delete the association between my Macie admin and a member account?
+  - id: GetMember
+    intent: Get details of a Macie member account
+    question: What details are stored for one account associated with my Macie admin?
+  - id: DisassociateMember
+    intent: Disassociate a Macie admin from a member account
+    question: How do I disassociate my Macie administrator account from a member account?
+  phrasing_ops: 5
   slug: amazon-macie-members-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Resource Profiles API from Amazon Macie — 2 operation(s) for resource profiles.
   name: Amazon Macie Resource Profiles API
+  phrasing_intents:
+  - id: GetResourceProfile
+    intent: Get an S3 bucket's sensitivity score
+    question: What is the sensitivity score for an S3 bucket?
+  - id: UpdateResourceProfile
+    intent: Set a sensitivity score on an S3 bucket
+    question: How do I set a maximum sensitivity score on a bucket?
+  - id: ListResourceProfileArtifacts
+    intent: List objects discovered in a bucket
+    question: Which objects did Macie select for discovery in a bucket?
+  - id: ListResourceProfileDetections
+    intent: List sensitive data types found in a bucket
+    question: What types and amounts of sensitive data did Macie find in a bucket?
+  - id: UpdateResourceProfileDetections
+    intent: Exclude data identifiers from a bucket's score
+    question: Can I stop certain data identifiers from affecting a bucket's sensitivity score?
+  phrasing_ops: 5
   slug: amazon-macie-resource-profiles-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Reveal Configuration API from Amazon Macie — 1 operation(s) for reveal configuration.
   name: Amazon Macie Reveal Configuration API
+  phrasing_intents:
+  - id: GetRevealConfiguration
+    intent: Get the Reveal configuration
+    question: Is Reveal enabled for my Macie account?
+  - id: UpdateRevealConfiguration
+    intent: Update the Reveal configuration
+    question: How do I turn Reveal on or off?
+  phrasing_ops: 2
   slug: amazon-macie-reveal-configuration-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Macie — 2 operation(s) for tags.
   name: Amazon Macie Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Macie resource
+    question: Which tags are attached to my Macie resource?
+  - id: TagResource
+    intent: Tag a Macie resource
+    question: How do I add tags to a Macie resource?
+  - id: UntagResource
+    intent: Remove tags from a Macie resource
+    question: Can I remove tags from a Macie resource?
+  phrasing_ops: 3
   slug: amazon-macie-tags-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Templates API from Amazon Macie — 2 operation(s) for templates.
   name: Amazon Macie Templates API
+  phrasing_intents:
+  - id: GetSensitivityInspectionTemplate
+    intent: Get a sensitivity inspection template
+    question: What settings does my sensitivity inspection template use?
+  - id: UpdateSensitivityInspectionTemplate
+    intent: Update a sensitivity inspection template
+    question: How do I change the settings of a sensitivity inspection template?
+  - id: ListSensitivityInspectionTemplates
+    intent: List sensitivity inspection templates
+    question: Which sensitivity inspection templates exist in my account?
+  phrasing_ops: 3
   slug: amazon-macie-templates-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Usage API from Amazon Macie — 2 operation(s) for usage.
   name: Amazon Macie Usage API
+  phrasing_intents:
+  - id: GetUsageStatistics
+    intent: Query Macie usage quotas and aggregated usage
+    question: How do I check my Macie usage quotas and aggregated usage across accounts?
+  - id: GetUsageTotals
+    intent: Get aggregated Macie usage totals
+    question: What is my total Macie usage for the current month?
+  phrasing_ops: 2
   slug: amazon-macie-usage-api
 - baseURL: https://macie2.amazonaws.com
   baseurl_source: declared
   description: The Data Sources API from Amazon Macie — 3 operation(s) for data sources.
   name: Amazon Macie Data Sources API
+  phrasing_intents:
+  - id: DescribeBuckets
+    intent: Get statistics for monitored S3 buckets
+    question: Which S3 buckets is Macie monitoring and analyzing for my account?
+  - id: GetBucketStatistics
+    intent: Get aggregated statistics for all monitored buckets
+    question: What are the aggregated statistics across all S3 buckets Macie monitors?
+  - id: SearchResources
+    intent: Search resources Macie monitors
+    question: Can I search all resources Macie monitors, not just S3 buckets?
+  phrasing_ops: 3
   slug: amazon-macie-data-sources-api
-artifact_total: 1361
+artifact_total: 1371
 collections:
 - collection_type: postman
   name: Amazon Macie 2 Admin#adminAccountId API
@@ -308,6 +608,112 @@ collections:
   name: Amazon Macie API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/conventions/amazon-macie-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-macie-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/conventions/amazon-macie-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-macie-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/rules/amazon-macie-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-macie-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/rules/amazon-macie-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-macie-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/rules/amazon-macie-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-macie-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/vocabulary/amazon-macie-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-macie-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/data-model/amazon-macie-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-macie-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-macie/cli/amazon-macie-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-macie-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-macie/changelog/amazon-macie-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-macie-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/errors/amazon-macie-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-macie-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-macie/conformance/amazon-macie-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-macie-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-macie/llms/amazon-macie-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-macie-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-macie/well-known/amazon-macie-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-macie-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-macie/well-known/amazon-macie-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-macie-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-macie/hosts/amazon-macie-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-macie-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-macie/vendors/amazon-macie-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-macie-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-macie/packages/amazon-macie-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-macie-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-macie/packages/amazon-macie-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-macie-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   title: ''
   type: Pricing
@@ -329,7 +735,7 @@ common:
   url: plans/amazon-macie-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-macie/capabilities/amazon-macie-capability-edges.yml
-  title: ''
+  title: Amazon Macie Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-macie-capability-edges.yml
 - group: company
@@ -423,6 +829,30 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-macie-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-macie/terms/amazon-macie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-macie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-macie/privacy/amazon-macie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-macie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-macie/compliance/amazon-macie-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-macie-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-macie/ai-preferences/amazon-macie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-macie-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Macie is a data security service that discovers sensitive data by using machine learning and pattern matching, provides visibility into data security risks, and enables automated protection against those risks. Macie automates the discovery of sensitive data, such as personally identifiable information (PII) and financial data, to provide you with a better understanding of the data that your organization stores in Amazon S3.
 examples:
@@ -1716,6 +2146,17 @@ finops:
   slug: amazon-macie-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-macie.png
+integrations:
+- description: Scans S3 buckets to discover and classify sensitive data objects.
+  name: Amazon S3
+- description: Sends findings to Security Hub for centralized security posture management.
+  name: AWS Security Hub
+- description: Publishes findings events to EventBridge for automated remediation workflows.
+  name: Amazon EventBridge
+- description: Integrates with Organizations for multi-account sensitive data discovery.
+  name: AWS Organizations
+- description: Publishes metrics and logs to CloudWatch for monitoring and alerting.
+  name: Amazon CloudWatch
 json_schemas:
 - name: __boolean
   property_count: 0
@@ -1933,6 +2374,12 @@ json_schemas:
 - name: BatchGetCustomDataIdentifiersResponse
   property_count: 2
   slug: amazon-macie-batch-get-custom-data-identifiers-response
+- name: BatchUpdateAutomatedDiscoveryAccountsRequest
+  property_count: 1
+  slug: amazon-macie-batch-update-automated-discovery-accounts-request
+- name: BatchUpdateAutomatedDiscoveryAccountsResponse
+  property_count: 1
+  slug: amazon-macie-batch-update-automated-discovery-accounts-response
 - name: BlockPublicAccess
   property_count: 4
   slug: amazon-macie-block-public-access
@@ -2458,6 +2905,12 @@ json_schemas:
 - name: ListAllowListsResponse
   property_count: 2
   slug: amazon-macie-list-allow-lists-response
+- name: ListAutomatedDiscoveryAccountsRequest
+  property_count: 3
+  slug: amazon-macie-list-automated-discovery-accounts-request
+- name: ListAutomatedDiscoveryAccountsResponse
+  property_count: 2
+  slug: amazon-macie-list-automated-discovery-accounts-response
 - name: ListClassificationJobsRequest
   property_count: 4
   slug: amazon-macie-list-classification-jobs-request
@@ -4260,13 +4713,13 @@ modified: '2026-09-16'
 name: Amazon Macie
 nav: Providers
 network: true
-overview: 'Amazon Macie publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Administrator API, Allow Lists API, and 19 more. Tagged areas include Amazon Web Services, Data Security, Sensitive Data, Privacy, and Compliance.
+overview: 'Amazon Macie is listed with 22 APIs on the [APIs.io](https://apis.io/) network, including Admin API, Administrator API, Allow Lists API, and 19 more. Tagged areas include Amazon Web Services, Data Security, Sensitive Data, Privacy, and Compliance.
 
 
-  The Amazon Macie catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Macie catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Macie''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 19 more developer resources.'
+  Amazon Macie''s developer surface includes CLI, changelog, getting-started guide, pricing, authentication, developer portal, documentation, and 46 more developer resources.'
 plans:
 - name: Amazon Macie Plans Pricing
   plan_count: 4
@@ -4276,7 +4729,7 @@ plans:
   slug: amazon-macie-price-estimates
 random_paper: 2
 rate_limits:
-- limit_count: 5
+- limit_count: 6
   name: Amazon Macie Rate Limits
   slug: amazon-macie-rate-limits
 rules:
@@ -4292,6 +4745,18 @@ rules:
     warn: 3
   slug: amazon-macie-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon Macie API Rules
+  rule_count: 61
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 4
+  slug: amazon-macie-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -4304,44 +4769,63 @@ rules:
     warn: 11
   slug: amazon-macie-spectral-rules
 score:
-  band: strong
-  composite: 60.8
+  band: exemplar
+  composite: 78.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 15.1
+      score: 34.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 76.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.73
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 80.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.6
+    artifact_dirs: 45
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 61.7
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 82.3
+    developer_ergonomics: 73.3
+    discoverability: 91.1
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.4
+  previous_composite: 78.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 22
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

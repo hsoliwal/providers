@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the DalCor Pharmaceuticals website at dalcorpharma.com: the route index of the site''s content management system, catalogued as one site surface rather than a'
@@ -156,6 +168,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/dalcor-pharmaceuticals/privacy/dalcor-pharmaceuticals-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dalcor-pharmaceuticals-privacy-policy.yml
 created: '2026-08-04'
 description: DalCor Pharmaceuticals is a clinical-stage biopharmaceutical company founded in 2015 and headquartered in Montreal, Quebec, with offices in Zug, Switzerland, Leatherhead in the United Kingdom, and Sarasota, Florida. It is developing dalcetrapib, positioned as the first pharmacogenetic precision medicine in cardiovascular disease, targeted specifically at patients carrying the AA genotype at the rs1967309 variant of the ADCY9 gene — a genotype present in up to 20% of the general population and in more than 40% of populations of African ancestry. DalCor holds the worldwide exclusive license to develop, manufacture and commercialise dalcetrapib together with rights to the companion genetic marker. The compound is being evaluated in Dal-GenE-2 (DAL-302), a Phase 3 double-blind randomized placebo-controlled cardiovascular outcomes confirmatory trial in 2,000 post-acute-coronary-syndrome patients with the ADCY9 AA genotype, coordinated by the Montreal Health Innovations Coordinating
   Centre and following the dal-GenE (DAL-301) trial, which showed a 21% relative risk reduction in fatal and non-fatal myocardial infarction across 6,149 patients in 34 countries. DalCor runs no developer program and publishes no product API; the only machine-readable surface it exposes is the anonymously readable WordPress REST content API behind dalcorpharma.com, which serves the bilingual English/French corporate site.
@@ -168,25 +185,36 @@ network: true
 overview: 'DalCor Pharmaceuticals is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Pharmaceuticals, Biotechnology, Cardiovascular, and Precision Medicine.
 
 
-  DalCor Pharmaceuticals'' developer surface includes support, authentication, and 23 more developer resources.'
-random_paper: 8
+  DalCor Pharmaceuticals'' developer surface includes support, authentication, and 24 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 15.0
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 12.1
+      score: 13.9
+      weight: 0.15
+    base: 15.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.12
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 23.2
-    discoverability: 66.1
+    contract_quality: 2.0
+    developer_ergonomics: 27.3
+    discoverability: 67.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -195,7 +223,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.9
+  previous_composite: 16.1
   provenance:
     conformance: derived
     contracts:
@@ -209,9 +237,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -220,21 +248,24 @@ score:
 screenshot: https://apis.io/screenshots/dalcor-pharmaceuticals/dalcor-pharmaceuticals-2026-08-07T164031.png
 security:
 - kind: authentication
-  name: Dalcor Pharmaceuticals Authentication
+  name: DalCor Pharmaceuticals Authentication
   slug: dalcor-pharmaceuticals-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dalcor Pharmaceuticals Domain Security
+  name: DalCor Pharmaceuticals Domain Security
   slug: dalcor-pharmaceuticals-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Sync the DalCor English and French editions
   slug: dalcor-pharmaceuticals-bilingual-sync
+  url: https://artifacts.apis.io/dalcor-pharmaceuticals/skills/dalcor-pharmaceuticals-bilingual-sync.md
 - name: Assemble a DalCor clinical programme brief
   slug: dalcor-pharmaceuticals-clinical-programme-brief
+  url: https://artifacts.apis.io/dalcor-pharmaceuticals/skills/dalcor-pharmaceuticals-clinical-programme-brief.md
 - name: Track DalCor press releases
   slug: dalcor-pharmaceuticals-track-press-releases
+  url: https://artifacts.apis.io/dalcor-pharmaceuticals/skills/dalcor-pharmaceuticals-track-press-releases.md
 slug: dalcor-pharmaceuticals
 tags:
 - Company
@@ -245,6 +276,6 @@ tags:
 - Pharmacogenomics
 - Clinical Trials
 - Life Sciences
-- content-api
+- Content API
 website: https://dalcorpharma.com/
 ---

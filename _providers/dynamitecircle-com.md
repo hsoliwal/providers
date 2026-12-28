@@ -14,30 +14,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.4
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.dynamitecircle.com
@@ -152,6 +164,11 @@ apis:
   slug: dynamitecircle-com-trips-api
 artifact_total: 23
 common:
+- group: other
+  href: https://artifacts.apis.io/dynamitecircle-com/capabilities/dynamitecircle-com-capability-edges.yml
+  title: Dynamite Circle Business Capability Map
+  type: CapabilityMap
+  url: capabilities/dynamitecircle-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dynamitecircle-com/skills/_index.yml
   title: ''
@@ -214,6 +231,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://dynamitecircle.com/terms-of-service/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dynamitecircle/dc
 created: '2026-11-06'
 description: Dynamite Circle is a curated community of over 1,400 location‑independent entrepreneurs running profitable businesses worldwide. Founded in 2011, it connects founders across the globe through international events in Bangkok and Mexico, local meetups in 40+ cities, and an online platform that fosters collaboration, mentorship, and growth for location‑independent ventures.
 image: https://cdn.dynamitecircle.com/images/889a6c13253ddfc0d3aae45522308b40.jpg
@@ -222,28 +243,53 @@ modified: '2026-11-06'
 name: Dynamite Circle
 nav: Providers
 network: true
-overview: 'Dynamite Circle publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Announcements API, Calendar API, and 19 more. Tagged areas include Community, Entrepreneurs, Networking, Event, and Remote Work.
+overview: 'Dynamite Circle publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Alerts API, Announcements API, Calendar API, and 19 more. Tagged areas include Community, Entrepreneurs, Networking, Event, and Remote Work.
 
 
-  Dynamite Circle''s developer surface includes API reference, engineering blog, and 12 more developer resources.'
-random_paper: 1
+  Dynamite Circle''s developer surface includes API reference, engineering blog, and 14 more developer resources.'
+random_paper: 9
 score:
   band: thin
-  composite: 32.5
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 15.1
+      score: 23.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.28
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 0.0
-    contract_quality: 52.6
-    developer_ergonomics: 16.0
-    discoverability: 66.1
-    operational_transparency: 15.8
+    contract_quality: 66.4
+    developer_ergonomics: 15.6
+    discoverability: 76.8
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.3
   provenance:
     contracts:
       callable: 100.0
@@ -257,16 +303,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Dynamitecircle Com Domain Security
+  name: Dynamite Circle Domain Security
   slug: dynamitecircle-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: dynamitecircle-com

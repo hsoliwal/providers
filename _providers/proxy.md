@@ -13,7 +13,7 @@ api_count: 0
 artifact_total: 3
 common:
 - group: other
-  title: ''
+  title: OURA
   type: ParentCompany
   url: https://apis.io/providers/oura-ring/
 created: '2026-07-17'
@@ -37,7 +37,7 @@ plans:
 - name: Proxy Plans Pricing
   plan_count: 3
   slug: proxy-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Proxy Rate Limits

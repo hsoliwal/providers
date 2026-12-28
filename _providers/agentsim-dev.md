@@ -14,35 +14,47 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
-    agent_skills: unknown
+    agent_card: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
-  name: Agentsim Dev Agentic Access
+  name: AgentSIM Agentic Access
   operation_count: 13
   slug: agentsim-dev-agentic-access
   summary_line: 13 operations · 8 acting · 1 human-in-the-loop
@@ -63,8 +75,13 @@ apis:
   description: The Sessions API from AgentSIM — 5 operation(s) for sessions.
   name: AgentSIM Sessions API
   slug: agentsim-dev-sessions-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/agentsim-dev/capabilities/agentsim-dev-capability-edges.yml
+  title: AgentSIM Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agentsim-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentsim-dev/agentic-access/agentsim-dev-agentic-access.yml
   title: ''
@@ -225,6 +242,21 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.agentsim.dev/quickstart
+- group: commercial
+  href: https://artifacts.apis.io/agentsim-dev/terms/agentsim-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentsim-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentsim-dev/privacy/agentsim-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentsim-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentsim-dev/eligibility/agentsim-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentsim-dev-eligibility.yml
 created: '2026-11-01'
 description: AgentSIM provides operational identity for agents hitting authentication walls. It lets you verify apps you own, run live SMS challenges, and return a code or safe stop into the agent workflow, enabling seamless integration of auth decisions into automated processes.
 image: https://agentsim.dev/opengraph-image?2a28ea6a8fd47a32
@@ -249,13 +281,13 @@ modified: '2026-11-01'
 name: AgentSIM
 nav: Providers
 network: true
-overview: 'AgentSIM publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Agents API, Browser Access API, and Sessions API. Tagged areas include AgentSIM, Authentication, Identity, and Security.
+overview: 'AgentSIM publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Agents API, Browser Access API, and Sessions API. Tagged areas include AgentSIM, Authentication, Identity, and Security.
 
 
   The AgentSIM catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgentSIM''s developer surface includes changelog, authentication, engineering blog, signup flow, API reference, documentation, getting-started guide, and 27 more developer resources.'
+  AgentSIM''s developer surface includes changelog, authentication, engineering blog, signup flow, API reference, documentation, getting-started guide, and 31 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -270,29 +302,47 @@ rules:
     info: 1
     warn: 1
   slug: agentsim-dev-rules
-scopes:
-- name: Agentsim Dev Scopes
-  scope_count: 0
-  slug: agentsim-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.3
+  composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.57
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 54.8
+    artifact_dirs: 37
+    catalog_earned: 51.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.3
+    catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 61.8
-    developer_ergonomics: 41.0
-    discoverability: 56.7
-    operational_transparency: 21.1
+    contract_quality: 64.8
+    developer_ergonomics: 55.1
+    discoverability: 76.7
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 50.6
   provenance:
     agentic_access: derived
@@ -309,31 +359,32 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/agentsim-dev/agentsim-dev-2026-12-08T091844.png
 security:
 - kind: authentication
-  name: Agentsim Dev Authentication
+  name: AgentSIM Authentication
   slug: agentsim-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Agentsim Dev Domain Security
+  name: AgentSIM Domain Security
   slug: agentsim-dev-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Agentsim Dev Vulnerability Disclosure
+  name: AgentSIM Vulnerability Disclosure
   slug: agentsim-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: agentsim
   slug: agentsim-dev-agentsim
+  url: https://artifacts.apis.io/agentsim-dev/skills/agentsim-dev-agentsim.md
 slug: agentsim-dev
 tags:
 - AgentSIM

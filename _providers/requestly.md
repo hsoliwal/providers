@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://assets.requestly.com
@@ -172,6 +184,39 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://requestly.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/requestly/terms/requestly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/requestly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/requestly/privacy/requestly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/requestly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/requestly/eligibility/requestly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/requestly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/requestly/ai-preferences/requestly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/requestly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/requestly/data-license/requestly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/requestly-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.requestly.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.requestly.com/.well-known/skills/index.json
 created: '2026-10-21'
 description: Requestly provides a comprehensive platform to design, build, test, and monitor APIs. It offers features such as environment variables, dynamic data generators, GraphQL client, SOAP & gRPC support, collection runner, AI‑generated test cases, CLI integration, secure vaults, team workspaces, and enterprise‑grade security like SOC 2 compliance. The platform aims to replace tools like Postman with an all‑in‑one solution for API development and testing.
 image: https://requestly.com/img/meta-og.png
@@ -210,12 +255,12 @@ overview: 'Requestly is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Requestly catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Requestly''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 19 more developer resources.'
+  Requestly''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 26 more developer resources.'
 plans:
 - name: Requestly Plans Pricing
   plan_count: 3
   slug: requestly-plans-pricing
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -230,30 +275,41 @@ rules:
     warn: 2
   slug: requestly-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 39.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.6
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 26.7
-    developer_ergonomics: 44.0
+    contract_quality: 25.9
+    developer_ergonomics: 41.2
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.6
+  previous_composite: 40.6
   provenance:
     conformance: derived
     contracts:
@@ -267,13 +323,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/requestly/requestly-2026-11-03T142203.png
 security:
 - kind: authentication

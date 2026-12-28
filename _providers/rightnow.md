@@ -12,69 +12,122 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Audio API from RightNow AI — 2 operation(s) for audio.
   name: RightNow AI Audio API
+  phrasing_intents:
+  - id: createTranscription
+    intent: Transcribe speech to text
+    question: How do I turn an audio recording into text?
+  - id: createSpeech
+    intent: Generate speech from text
+    question: How do I turn text into spoken audio?
+  phrasing_ops: 2
   slug: rightnow-audio-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Embeddings API from RightNow AI — 1 operation(s) for embeddings.
   name: RightNow AI Embeddings API
+  phrasing_intents:
+  - id: createEmbedding
+    intent: Create vector embeddings for text
+    question: How do I turn a piece of text into a vector embedding?
+  phrasing_ops: 1
   slug: rightnow-embeddings-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Images API from RightNow AI — 1 operation(s) for images.
   name: RightNow AI Images API
+  phrasing_intents:
+  - id: createImage
+    intent: Generate images from a prompt
+    question: How do I generate an image from a text prompt?
+  phrasing_ops: 1
   slug: rightnow-images-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Models API from RightNow AI — 2 operation(s) for models.
   name: RightNow AI Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List verified deployed models
+    question: Which verified models are deployed in my workspace?
+  - id: retrieveModel
+    intent: Get a verified deployed model
+    question: How do I look up one verified model by ID?
+  phrasing_ops: 2
   slug: rightnow-models-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Rerank API from RightNow AI — 1 operation(s) for rerank.
   name: RightNow AI Rerank API
+  phrasing_intents:
+  - id: createRerank
+    intent: Rerank documents for a query
+    question: How do I rerank a batch of documents against a search query?
+  phrasing_ops: 1
   slug: rightnow-rerank-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Responses API from RightNow AI — 1 operation(s) for responses.
   name: RightNow AI Responses API
+  phrasing_intents:
+  - id: createResponse
+    intent: Send a chat completion to a compatible LLM
+    question: How do I send a prompt to a compatible LLM deployment through RunInfra?
+  phrasing_ops: 1
   slug: rightnow-responses-api
 - baseURL: https://api.runinfra.ai/v1
   baseurl_source: declared
   description: The Chat Completions API from RightNow AI — 1 operation(s) for chat completions.
   name: RightNow AI Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion
+    question: How do I get a chat reply from a model I deployed?
+  phrasing_ops: 1
   slug: rightnow-chat-completions-api
 artifact_total: 25
 collections:
@@ -102,7 +155,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/rightnow/capabilities/rightnow-capability-edges.yml
-  title: ''
+  title: RightNow AI Business Capability Map
   type: CapabilityMap
   url: capabilities/rightnow-capability-edges.yml
 - group: commercial
@@ -262,12 +315,42 @@ common:
   title: ''
   type: Security
   url: security/rightnow-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/rightnow/terms/rightnow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rightnow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rightnow/privacy/rightnow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rightnow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rightnow/compliance/rightnow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rightnow-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rightnow/eligibility/rightnow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rightnow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rightnow/ai-preferences/rightnow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rightnow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rightnow/data-license/rightnow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rightnow-data-license.yml
 created: '2026-07-17'
 description: RightNow AI (RunInfra) turns plain-English descriptions of an inference workload into production, OpenAI-compatible AI endpoints. The platform selects open-source models from Hugging Face, benchmarks GPU options, applies kernel optimizations (quantization, speculative decoding, KV-cache tuning, Forge kernels), and deploys serverless, pay-per-token inference APIs on RunInfra Cloud, RunPod, Modal, or self-hosted GPUs. Its REST API is OpenAI-shaped and covers chat completions, responses, embeddings, rerank, image generation, audio speech and transcription, and model listing. A Y Combinator-backed research lab, RightNow AI also publishes open-source GPU-kernel and inference tooling.
 finops:
 - has_sources: true
   method: derived
-  name: Rightnow Finops
+  name: RightNow AI Finops
   primary_unit: 1m input tokens
   service_category: ''
   slug: rightnow-finops
@@ -278,21 +361,21 @@ modified: '2026-10-06'
 name: RightNow AI
 nav: Providers
 network: true
-overview: 'RightNow AI publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Embeddings API, Images API, and 4 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and GPU.
+overview: 'RightNow AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Audio API, Embeddings API, Images API, and 4 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and GPU.
 
 
   The RightNow AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RightNow AI''s developer surface includes documentation, API reference, getting-started guide, quickstart, signup flow, pricing, engineering blog, and 29 more developer resources.'
+  RightNow AI''s developer surface includes documentation, API reference, getting-started guide, quickstart, signup flow, pricing, engineering blog, and 35 more developer resources.'
 plans:
-- name: Rightnow Plans Pricing
+- name: RightNow AI Plans Pricing
   plan_count: 10
   slug: rightnow-plans-pricing
-- name: Rightnow Price Estimates
+- name: RightNow AI Price Estimates
   plan_count: 0
   slug: rightnow-price-estimates
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -308,9 +391,26 @@ rules:
   slug: rightnow-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 64.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.89
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -320,11 +420,11 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 52.2
-    developer_ergonomics: 66.1
+    contract_quality: 61.5
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 62.7
+    operational_transparency: 42.9
+  previous_composite: 64.9
   provenance:
     conformance: derived
     contracts:
@@ -345,9 +445,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -355,29 +455,32 @@ score:
 screenshot: https://apis.io/screenshots/rightnow/rightnow-2026-08-17T081603.png
 security:
 - kind: authentication
-  name: Rightnow Authentication
+  name: RightNow AI Authentication
   slug: rightnow-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Rightnow Domain Security
+  name: RightNow AI Domain Security
   slug: rightnow-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Rightnow Vulnerability Disclosure
+  name: RightNow AI Vulnerability Disclosure
   slug: rightnow-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Rightnow Trust Center
+  name: RightNow AI Trust Center
   slug: rightnow-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 skill_count: 3
 skills:
 - name: audio-transcription
   slug: rightnow-audio-transcription
+  url: https://artifacts.apis.io/rightnow/skills/rightnow-audio-transcription.md
 - name: rag-pipeline
   slug: rightnow-rag-pipeline
+  url: https://artifacts.apis.io/rightnow/skills/rightnow-rag-pipeline.md
 - name: streaming-chat
   slug: rightnow-streaming-chat
+  url: https://artifacts.apis.io/rightnow/skills/rightnow-streaming-chat.md
 slug: rightnow
 tags:
 - Company

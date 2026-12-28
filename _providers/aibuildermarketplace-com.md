@@ -17,34 +17,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Aibuildermarketplace Com Agentic Access
+  name: AIBuilder Marketplace Agentic Access
   operation_count: 4
   slug: aibuildermarketplace-com-agentic-access
   summary_line: 4 operations
@@ -52,16 +64,19 @@ api_count: 1
 apis:
 - baseURL: https://aibuildermarketplace.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Categories.json API from AIBuilder Marketplace — 1 operation(s) for categories.json.
   name: AIBuilder Marketplace Categories.json API
   slug: aibuildermarketplace-com-categories-json-api
 - baseURL: https://aibuildermarketplace.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Index.json API from AIBuilder Marketplace — 1 operation(s) for index.json.
   name: AIBuilder Marketplace Index.json API
   slug: aibuildermarketplace-com-index-json-api
 - baseURL: https://aibuildermarketplace.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Offers.json API from AIBuilder Marketplace — 1 operation(s) for offers.json.
   name: AIBuilder Marketplace Offers.json API
   slug: aibuildermarketplace-com-offers-json-api
@@ -70,7 +85,7 @@ apis:
   description: The Products API from AIBuilder Marketplace — 1 operation(s) for products.
   name: AIBuilder Marketplace Products API
   slug: aibuildermarketplace-com-products-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: agent
   href: https://artifacts.apis.io/aibuildermarketplace-com/agentic-access/aibuildermarketplace-com-agentic-access.yml
@@ -160,6 +175,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://aibuildermarketplace.com/terms/
+- group: commercial
+  href: https://artifacts.apis.io/aibuildermarketplace-com/terms/aibuildermarketplace-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aibuildermarketplace-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aibuildermarketplace-com/privacy/aibuildermarketplace-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aibuildermarketplace-com-privacy-policy.yml
 created: '2026-11-01'
 description: AIBuilder Marketplace provides honest, hands‑on reviews of AI and business software tools. Each review includes the price at the time of reading, the date the price was captured, and guidance on who should or should not use the tool. The site compares pricing, usage limits, and suitability across a wide range of AI and business applications, offering transparent, up‑to‑date information for professionals seeking the right solution.
 image: https://aibuildermarketplace.com/assets/og-default.png
@@ -184,21 +209,21 @@ modified: '2026-11-01'
 name: AIBuilder Marketplace
 nav: Providers
 network: true
-overview: 'AIBuilder Marketplace publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories.json API, Index.json API, Offers.json API, and 1 more. Tagged areas include Artificial Intelligence, Business, Reviews, Marketplace, and Software.
+overview: 'AIBuilder Marketplace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Categories.json API, Index.json API, Offers.json API, and 1 more. Tagged areas include Artificial Intelligence, Business, Reviews, Marketplace, and Software.
 
 
   The AIBuilder Marketplace catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIBuilder Marketplace''s developer surface includes documentation, API reference, and 17 more developer resources.'
+  AIBuilder Marketplace''s developer surface includes documentation, API reference, and 19 more developer resources.'
 plans:
-- name: Aibuildermarketplace Com Plans Pricing
+- name: AIBuilder Marketplace Plans Pricing
   plan_count: 0
   slug: aibuildermarketplace-com-plans-pricing
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 0
-  name: Aibuildermarketplace Com Rate Limits
+  name: AIBuilder Marketplace Rate Limits
   slug: aibuildermarketplace-com-rate-limits
 rules:
 - authorship: generated
@@ -213,30 +238,42 @@ rules:
     info: 1
     warn: 1
   slug: aibuildermarketplace-com-rules
-scopes:
-- name: Aibuildermarketplace Com Scopes
-  scope_count: 0
-  slug: aibuildermarketplace-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.7
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    base: 35.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.28
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 62.8
+    artifact_dirs: 35
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 55.7
-    developer_ergonomics: 14.8
-    discoverability: 65.8
-    operational_transparency: 2.6
-  previous_composite: 34.5
+    contract_quality: 60.0
+    developer_ergonomics: 22.6
+    discoverability: 76.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -252,27 +289,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+screenshot: https://apis.io/screenshots/aibuildermarketplace-com/aibuildermarketplace-com-2026-12-08T092054.png
 security:
 - kind: authentication
-  name: Aibuildermarketplace Com Authentication
+  name: AIBuilder Marketplace Authentication
   slug: aibuildermarketplace-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aibuildermarketplace Com Domain Security
+  name: AIBuilder Marketplace Domain Security
   slug: aibuildermarketplace-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: aibuildermarketplace-com-catalog
   slug: aibuildermarketplace-com-catalog
+  url: https://artifacts.apis.io/aibuildermarketplace-com/skills/aibuildermarketplace-com-catalog.md
 slug: aibuildermarketplace-com
 tags:
 - Artificial Intelligence

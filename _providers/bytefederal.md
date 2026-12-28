@@ -13,30 +13,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 15.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.verify.bytefederal.com
@@ -168,6 +180,19 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.bytefederal.com/legal/terms
+- group: other
+  href: https://artifacts.apis.io/bytefederal/privacy/bytefederal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bytefederal-privacy-policy.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://bytefederal.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.bytefederal.com/.well-known/agent-skills/index.json
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -203,8 +228,8 @@ overview: 'Bytefederal is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Bytefederal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bytefederal''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, pricing, and 21 more developer resources.'
-random_paper: 7
+  Bytefederal''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, pricing, and 24 more developer resources.'
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -219,24 +244,41 @@ rules:
     warn: 1
   slug: bytefederal-rules
 score:
-  band: emerging
-  composite: 24.5
+  band: thin
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 20.4
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.83
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 20.9
-    developer_ergonomics: 29.8
-    discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 35.0
+    contract_quality: 23.5
+    developer_ergonomics: 57.4
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 36.8
   provenance:
     conformance: derived
     contracts:
@@ -250,10 +292,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 16.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

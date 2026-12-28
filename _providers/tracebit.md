@@ -18,41 +18,69 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://community.tracebit.com
   baseurl_source: declared
   description: The Alerts API from Tracebit — 2 operation(s) for alerts.
   name: Tracebit Alerts API
+  phrasing_intents:
+  - id: ListAlerts
+    intent: List alert notifications
+    question: Which alert notifications have been raised in Tracebit?
+  - id: GetAlertLogs
+    intent: Get the logs for an alert
+    question: What happened in the logs for a specific alert?
+  phrasing_ops: 2
   slug: tracebit-alerts-api
 - baseURL: https://community.tracebit.com
   baseurl_source: declared
   description: The Canary Credentials API from Tracebit — 2 operation(s) for canary credentials.
   name: Tracebit Canary Credentials API
+  phrasing_intents:
+  - id: IssueCredentials
+    intent: Issue canary credentials
+    question: How do I issue AWS or SSH credentials for a canary?
+  - id: ConfirmCredentials
+    intent: Confirm canary credentials were deployed
+    question: How do I confirm a canary credential was deployed?
+  phrasing_ops: 2
   slug: tracebit-canary-credentials-api
 artifact_total: 14
 collections:
@@ -70,7 +98,7 @@ common:
   url: plans/tracebit-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/tracebit/capabilities/tracebit-capability-edges.yml
-  title: ''
+  title: Tracebit Business Capability Map
   type: CapabilityMap
   url: capabilities/tracebit-capability-edges.yml
 - group: company
@@ -205,6 +233,30 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tracebit-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/tracebit/terms/tracebit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tracebit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tracebit/privacy/tracebit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tracebit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tracebit/compliance/tracebit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tracebit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tracebit/eligibility/tracebit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tracebit-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/tracebit-com/tracebit-canary-honeytokens-skill
 created: '2026-07-17'
 description: Tracebit is a security-canary (deception) platform backed by Accel. It deploys realistic decoy credentials, secrets, and identities — canaries — across AWS, Azure, Google Cloud, Okta, Kubernetes, CI/CD pipelines, and workstations, and raises high-fidelity alerts the moment an attacker touches one during lateral movement or credential access. The free Community Edition exposes a public REST API (OpenAPI 3.1) for issuing and confirming canary credentials and reading alerts and their logs, alongside an open-source CLI, a GitHub Action, and a provider-published Agent Skill.
 finops:
@@ -221,13 +273,13 @@ modified: '2026-07-21'
 name: Tracebit
 nav: Providers
 network: true
-overview: 'Tracebit publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Alerts API and Canary Credentials API. Tagged areas include Company, Cloud Saas, Security, Deception, and Canary Tokens.
+overview: 'Tracebit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Alerts API and Canary Credentials API. Tagged areas include Company, Cloud Saas, Security, Deception, and Canary Tokens.
 
 
   The Tracebit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tracebit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Tracebit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Tracebit Plans Pricing
   plan_count: 3
@@ -251,23 +303,40 @@ rules:
   slug: tracebit-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.18
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 56.5
-    developer_ergonomics: 61.9
+    contract_quality: 64.4
+    developer_ergonomics: 62.8
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 55.2
+    operational_transparency: 26.2
+  previous_composite: 58.2
   provenance:
     conformance: derived
     contracts:
@@ -282,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -307,10 +376,13 @@ skill_count: 3
 skills:
 - name: tracebit-canaries
   slug: tracebit-canary-honeytokens-skill
+  url: https://artifacts.apis.io/tracebit/skills/tracebit-canary-honeytokens-skill.md
 - name: Deploy Tracebit canary credentials
   slug: tracebit-deploy-canary-credentials
+  url: https://artifacts.apis.io/tracebit/skills/tracebit-deploy-canary-credentials.md
 - name: Monitor Tracebit canary alerts
   slug: tracebit-monitor-canary-alerts
+  url: https://artifacts.apis.io/tracebit/skills/tracebit-monitor-canary-alerts.md
 slug: tracebit
 tags:
 - Company

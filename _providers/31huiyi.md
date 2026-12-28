@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://31api.31huiyi.com
@@ -201,12 +213,32 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/31huiyi-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/31huiyi/terms/31huiyi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/31huiyi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/31huiyi/privacy/31huiyi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/31huiyi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/31huiyi/eligibility/31huiyi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/31huiyi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/31huiyi/data-license/31huiyi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/31huiyi-data-license.yml
 created: '2026-09-05'
 description: 31huiyi (31会议 / 31Event) is the digital event and exhibition SaaS platform operated by Shanghai Bayantu Information Technology Co., Ltd. (上海八彦图信息科技有限公司), founded 2010 and headquartered in Shanghai, China. It runs a product family covering conference management (31大会易), lightweight event management (31轻会), exhibition management (31展览云), on-site smart check-in and reception (31智慧现场), virtual events and an event AI assistant. It publishes a public developer center at api-help.31huiyi.com documenting an OAuth 2.0 / OpenID Connect protected REST OpenAPI at 31api.31huiyi.com, covering attendee registration, check-in, schedules, speakers, exhibitors, tickets, reception and CMS, plus a set of outbound push (webhook) callbacks a customer implements to receive check-in, attendee and exhibitor data.
 finops:
 - has_sources: true
   method: derived
-  name: 31Huiyi Finops
+  name: 31huiyi Finops
   primary_unit: subscription
   service_category: ''
   slug: 31huiyi-finops
@@ -223,26 +255,37 @@ overview: '31huiyi is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The 31huiyi catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  31huiyi''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  31huiyi''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
-- name: 31Huiyi Plans Pricing
+- name: 31huiyi Plans Pricing
   plan_count: 5
   slug: 31huiyi-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: 31Huiyi Rate Limits
+  name: 31huiyi Rate Limits
   slug: 31huiyi-rate-limits
 scopes:
-- name: 31Huiyi Scopes
+- name: 31huiyi Scopes
   scope_count: 9
   slug: 31huiyi-scopes
   summary_line: 9 scopes
 score:
   band: developing
-  composite: 45.6
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 15.1
+      score: 28.0
+      weight: 0.15
+    base: 42.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.5
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -250,12 +293,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 66.2
+    developer_ergonomics: 64.7
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -263,7 +306,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 45.6
+  previous_composite: 44.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -272,9 +315,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -283,11 +326,11 @@ score:
 screenshot: https://apis.io/screenshots/31huiyi/31huiyi-2026-10-11T092038.png
 security:
 - kind: authentication
-  name: 31Huiyi Authentication
+  name: 31huiyi Authentication
   slug: 31huiyi-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: 31Huiyi Domain Security
+  name: 31huiyi Domain Security
   slug: 31huiyi-domain-security
   summary_line: TLSv1.2
 slug: 31huiyi

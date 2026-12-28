@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://rpc.cosmos.network
@@ -225,7 +237,7 @@ modified: '2026-07-21'
 name: Tendermint
 nav: Providers
 network: true
-overview: 'Tendermint publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including ABCI API, Info API, Tx API, and 2 more. Tagged areas include Company, Infrastructure, Blockchain, Consensus, and Cosmos.
+overview: 'Tendermint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including ABCI API, Info API, Tx API, and 2 more. Tagged areas include Company, Infrastructure, Blockchain, Consensus, and Cosmos.
 
 
   The Tendermint catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -248,9 +260,20 @@ rules:
   slug: tendermint-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 39.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.2
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -260,11 +283,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 49.2
-    developer_ergonomics: 58.9
+    contract_quality: 51.5
+    developer_ergonomics: 59.9
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 40.5
+    operational_transparency: 42.9
+  previous_composite: 41.2
   provenance:
     conformance: derived
     contracts:
@@ -279,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -305,8 +328,10 @@ skill_count: 2
 skills:
 - name: Broadcast and track a transaction
   slug: tendermint-broadcast-and-track-transaction
+  url: https://artifacts.apis.io/tendermint/skills/tendermint-broadcast-and-track-transaction.md
 - name: Query Tendermint chain state
   slug: tendermint-query-chain-state
+  url: https://artifacts.apis.io/tendermint/skills/tendermint-query-chain-state.md
 slug: tendermint
 tags:
 - Company

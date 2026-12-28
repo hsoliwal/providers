@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -70,26 +82,78 @@ apis:
   baseurl_source: declared
   description: The Labels API from Royal Mail — 1 operation(s) for labels.
   name: Royal Mail Labels API
+  phrasing_intents:
+  - id: GetOrdersLabelAsync
+    intent: Print a label for an order
+    question: Can I print a Royal Mail label for an order?
+  phrasing_ops: 1
   slug: royal-mail-labels-api
 - baseURL: https://api.royalmail.net/shipping/v2
   baseurl_source: declared
   description: The Manifests API from Royal Mail — 3 operation(s) for manifests.
   name: Royal Mail Manifests API
+  phrasing_intents:
+  - id: ManifestEligibleAsync
+    intent: Manifest eligible orders for Royal Mail
+    question: How do I get Royal Mail manifest paperwork for my shipped orders?
+  - id: RetryManifestAsync
+    intent: Retry a manifest that failed
+    question: My manifest failed to process, can I retry it?
+  - id: GetManifestAsync
+    intent: Get Royal Mail manifest paperwork
+    question: Where do I download the Royal Mail manifest paperwork?
+  phrasing_ops: 3
   slug: royal-mail-manifests-api
 - baseURL: https://api.royalmail.net/shipping/v2
   baseurl_source: declared
   description: The Orders API from Royal Mail — 5 operation(s) for orders.
   name: Royal Mail Orders API
+  phrasing_intents:
+  - id: GetSpecificOrdersAsync
+    intent: Retrieve specific orders
+    question: How do I fetch a few orders by their identifiers?
+  - id: DeleteOrdersAsync
+    intent: Delete orders
+    question: Can I delete orders I no longer need?
+  - id: UpdateOrdersStatusAsync
+    intent: Set the status of orders
+    question: How do I update the status of several orders at once?
+  - id: GetSpecificOrdersWithDetailsAsync
+    intent: Get full details of specific orders
+    question: Can I get full details of specific orders?
+  - id: GetOrdersAsync
+    intent: List orders
+    question: Which orders have been created since a date?
+  - id: CreateOrdersAsync
+    intent: Create orders
+    question: How do I import new orders into Royal Mail?
+  - id: GetOrdersWithDetailsAsync
+    intent: List orders with full details
+    question: Can I get full details for all my orders?
+  phrasing_ops: 7
   slug: royal-mail-orders-api
 - baseURL: https://api.royalmail.net/shipping/v2
   baseurl_source: declared
   description: Reserved for OBA customers only.
   name: Royal Mail Returns API
+  phrasing_intents:
+  - id: getReturnsServices
+    intent: List return services
+    question: Which return services can I use to send back goods?
+  - id: postReturns
+    intent: Create a return shipment
+    question: How do I create a return label for a customer's returned item?
+  phrasing_ops: 2
   slug: royal-mail-returns-api
 - baseURL: https://api.royalmail.net/shipping/v2
   baseurl_source: declared
   description: The Version API from Royal Mail — 1 operation(s) for version.
   name: Royal Mail Version API
+  phrasing_intents:
+  - id: GetVersionAsync
+    intent: Get the API version
+    question: Which version of the Royal Mail API is this?
+  phrasing_ops: 1
   slug: royal-mail-version-api
 artifact_total: 28
 collections:
@@ -120,7 +184,7 @@ common:
   url: https://royalmail.net
 - group: other
   href: https://artifacts.apis.io/royal-mail/capabilities/royal-mail-capability-edges.yml
-  title: ''
+  title: Royal Mail Business Capability Map
   type: CapabilityMap
   url: capabilities/royal-mail-capability-edges.yml
 - group: agent
@@ -212,7 +276,7 @@ modified: '2026-09-16'
 name: Royal Mail
 nav: Providers
 network: true
-overview: 'Royal Mail publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Labels API, Manifests API, Orders API, and 7 more. Tagged areas include Shipping, Postal Services, Labels, Tracking, and Logistics.
+overview: 'Royal Mail publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Labels API, Manifests API, Orders API, and 7 more. Tagged areas include Shipping, Postal Services, Labels, Tracking, and Logistics.
 
 
   The Royal Mail catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -223,7 +287,7 @@ plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -242,9 +306,26 @@ rules:
   slug: royal-mail-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.72
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
@@ -252,10 +333,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 49.1
-    developer_ergonomics: 47.6
+    contract_quality: 53.5
+    developer_ergonomics: 46.5
     discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
@@ -266,7 +347,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 33.4
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     contracts:
@@ -279,9 +360,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -15,33 +15,45 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -55,11 +67,36 @@ apis:
   baseurl_source: declared
   description: Everything related to alerts
   name: Netdata Alerts API
+  phrasing_intents:
+  - id: evaluate-rrule
+    intent: Preview when a silencing rule would fire
+    question: Can I test an RRule for a silencing rule before saving it?
+  - id: create-silencing-rule
+    intent: Silence alerts for a time window
+    question: How do I silence alerts for a recurring maintenance window?
+  - id: update-silencing-rule
+    intent: Change an existing silencing rule
+    question: Can I extend the end time of a silencing rule I already made?
+  - id: get-silencing-rules
+    intent: List silencing rules
+    question: Which silencing rules are in effect for my space?
+  - id: delete-silencing-rules
+    intent: Delete silencing rules
+    question: How do I permanently remove silencing rules?
+  - id: get-room-alerts-misconfigured
+    intent: Find misconfigured alerts for a room
+    question: Why are some alerts firing too often in a room?
+  phrasing_ops: 6
   slug: netdata-alerts-api
 - baseURL: https://app.netdata.cloud
   baseurl_source: declared
   description: Everything related to chart instances - DO NOT USE IN NEW CODE - use contexts instead
   name: Netdata Charts API
+  phrasing_intents:
+  - id: post-scope-data
+    intent: Query time series data for a room
+    question: How do I pull time series data for a room in a space?
+  phrasing_ops: 1
   slug: netdata-charts-api
 artifact_total: 58
 collections:
@@ -186,7 +223,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/netdata/capabilities/netdata-capability-edges.yml
-  title: ''
+  title: Netdata Business Capability Map
   type: CapabilityMap
   url: capabilities/netdata-capability-edges.yml
 - group: build
@@ -274,6 +311,22 @@ common:
   title: ''
   type: FinOps
   url: finops/netdata-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/netdata/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/netdata/ai-viewer
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/netdata/plugin-ipc
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/netdata/netdata
 created: '2026-06-12'
 description: Netdata is a real-time infrastructure monitoring and observability platform that collects per-second metrics from physical servers, virtual machines, cloud deployments, Kubernetes clusters, and IoT devices. It provides a REST API for querying metrics, alerts, and configuration on individual nodes (Agent API) as well as a Cloud API for programmatic access to Netdata Cloud resources including spaces, rooms, and nodes across distributed infrastructure. Authentication uses Bearer tokens generated from the Netdata Cloud account settings, with scopes controlling access to agent UI, Grafana plugin, MCP, and full API access. The platform includes AI-powered troubleshooting, role-based access control, and supports both cloud-hosted and on-premises deployments.
 examples:
@@ -318,13 +371,13 @@ modified: '2026-06-12'
 name: Netdata
 nav: Providers
 network: true
-overview: 'Netdata publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Alerts API and Charts API. Tagged areas include Monitoring, Observability, Infrastructure, Metrics, and Alerts.
+overview: 'Netdata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Alerts API and Charts API. Tagged areas include Monitoring, Observability, Infrastructure, Metrics, and Alerts.
 
 
   The Netdata catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Netdata''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 15 more developer resources.'
+  Netdata''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 19 more developer resources.'
 plans:
 - name: Netdata Plans Pricing
   plan_count: 3
@@ -347,10 +400,27 @@ rules:
     warn: 4
   slug: netdata-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 15.1
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.14
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
@@ -358,28 +428,28 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 23.5
-    contract_quality: 60.4
-    developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 38.1
+    contract_quality: 67.6
+    developer_ergonomics: 30.7
+    discoverability: 73.2
+    operational_transparency: 38.1
+  previous_composite: 42.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 20
+      total: 2
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -1,16 +1,13 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-06'
+  generated: '2026-12-19'
   label: Unknown
   method: derived
   onboarding: unknown
   pricing: unknown
   public: false
-  source:
-  - note: declared website redirects to https://eqtgroup.com/private-capital/eqt-ventures — a different registrable domain (eqtventures.com -> eqtgroup.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)
-    status: 301
-    url: https://eqtventures.com/
+  source: []
   trial: false
   try_now: false
 api_count: 0
@@ -20,11 +17,11 @@ description: EQT Ventures is the early-stage venture capital business within EQT
   AnyDesk, Netlify, Fly.io, Einride, Small Giant Games, Kry, and Beamery.
 image: https://eqtgroup.com/favicon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: EQT Ventures
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 27
 slug: eqt-ventures
 tags:
 - Venture Capital

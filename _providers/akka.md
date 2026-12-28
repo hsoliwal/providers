@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -71,7 +83,7 @@ apis:
   description: Health check endpoints for liveness and readiness probes.
   name: Akka Health API
   slug: akka-health-api
-artifact_total: 34
+artifact_total: 39
 collections:
 - collection_type: open
   name: Akka Management Bootstrap API
@@ -156,10 +168,23 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/akka/refs/heads/main/vocabulary/akka-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://akka.io/partners
 - group: agent
   title: ''
   type: LlmsText
   url: https://akka.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/akka/compliance/akka-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/akka-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/akka/ai-marketplace
 created: '2026-03-26'
 description: Akka is a toolkit and runtime for building highly concurrent, distributed, and resilient message-driven applications on the JVM using the actor model for Java and Scala. Maintained by Lightbend, Akka provides a comprehensive set of libraries including actors, HTTP, streams, cluster, persistence, and gRPC for building reactive, microservice-based architectures.
 examples:
@@ -194,6 +219,17 @@ finops:
   slug: akka-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/akka.png
+integrations:
+- description: Alpakka Kafka connector for consuming and producing Kafka messages
+  name: Apache Kafka
+- description: Alpakka Cassandra connector and Akka Persistence journal
+  name: Cassandra
+- description: Alpakka connectors for S3, SQS, SNS, DynamoDB, and other AWS services
+  name: AWS
+- description: Akka gRPC for code generation from protobuf and streaming gRPC services
+  name: gRPC
+- description: Integration with Spring Boot for mixed Akka and Spring applications
+  name: Spring Boot
 json_schemas:
 - name: Akka Configuration
   property_count: 1
@@ -212,18 +248,18 @@ modified: '2026-05-19'
 name: Akka
 nav: Providers
 network: true
-overview: 'Akka publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bootstrap API, Cluster API, Health API, and 3 more. Tagged areas include Actor Model, Distributed Systems, Framework, Java, and Microservices.
+overview: 'Akka publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Bootstrap API, Cluster API, Health API, and 3 more. Tagged areas include Actor Model, Distributed Systems, Framework, Java, and Microservices.
 
 
   The Akka catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Akka''s developer surface includes documentation, getting-started guide, engineering blog, pricing, and 13 more developer resources.'
+  Akka''s developer surface includes documentation, getting-started guide, engineering blog, pricing, and 16 more developer resources.'
 plans:
 - name: Akka Plans Pricing
   plan_count: 6
   slug: akka-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Akka Rate Limits
@@ -254,23 +290,40 @@ rules:
   slug: akka-spectral-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.54
+      facet: regulatory
+      mean: 15.1
+      score: 11.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.24
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 52.0
+    artifact_dirs: 21
+    catalog_earned: 47.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.0
+    catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
-    contract_governance: 27.3
-    contract_quality: 43.6
-    developer_ergonomics: 23.8
+    access_clarity: 25.5
+    contract_governance: 13.6
+    contract_quality: 47.5
+    developer_ergonomics: 29.5
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 31.4
+    operational_transparency: 11.9
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
     contracts:
@@ -283,9 +336,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: quarter
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -55,16 +67,52 @@ apis:
   baseurl_source: spec
   description: Manage Snyk Container scanning projects
   name: Snyk Container Projects API
+  phrasing_intents:
+  - id: listContainerProjects
+    intent: List container scanning projects
+    question: Which container scanning projects exist in my organization?
+  - id: getContainerProject
+    intent: Get a container scanning project
+    question: What are the details of one container scanning project?
+  - id: deleteContainerProject
+    intent: Delete a container scanning project
+    question: How do I delete a container scanning project?
+  - id: getProjectSbom
+    intent: Generate an SBOM for a container project
+    question: Can I generate a Software Bill of Materials for a container project?
+  phrasing_ops: 4
   slug: snyk-container-container-projects-api
 - baseURL: https://api.snyk.io/rest
   baseurl_source: spec
   description: Retrieve container vulnerability issues
   name: Snyk Container Issues API
+  phrasing_intents:
+  - id: listContainerIssues
+    intent: List container image vulnerability issues
+    question: Which container images in my org have vulnerabilities?
+  - id: listPackageIssues
+    intent: List package vulnerabilities found in containers
+    question: What package vulnerabilities were found inside the container images I scanned?
+  phrasing_ops: 2
   slug: snyk-container-issues-api
 - baseURL: https://api.snyk.io/rest
   baseurl_source: spec
   description: Manage scan targets (images, registries)
   name: Snyk Container Targets API
+  phrasing_intents:
+  - id: listTargets
+    intent: List container scan targets
+    question: Which container registries and image sources are set up for scanning in my organization?
+  - id: createTarget
+    intent: Add a container registry target
+    question: How do I start scanning a new container registry?
+  - id: getTarget
+    intent: Get a container scan target
+    question: What are the details of one container scan target?
+  - id: deleteTarget
+    intent: Remove a container scan target
+    question: How do I stop scanning a container registry?
+  phrasing_ops: 4
   slug: snyk-container-targets-api
 artifact_total: 27
 collections:
@@ -107,7 +155,7 @@ common:
   url: finops/snyk-container-finops.yml
 - group: other
   href: https://artifacts.apis.io/snyk-container/capabilities/snyk-container-capability-edges.yml
-  title: ''
+  title: Snyk Container Business Capability Map
   type: CapabilityMap
   url: capabilities/snyk-container-capability-edges.yml
 - group: build
@@ -206,10 +254,19 @@ common:
   title: ''
   type: Examples
   url: examples/snyk-container-list-issues-example.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://snyk.io/integrations/
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.snyk.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/snyk-container/compliance/snyk-container-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/snyk-container-compliance.yml
 created: '2026-03-26'
 description: Snyk Container helps developers find and fix vulnerabilities in container images and Kubernetes workloads. It integrates into existing development workflows to provide continuous security monitoring throughout the container lifecycle, scanning Docker images, Kubernetes manifests, and Helm charts for known CVEs and misconfigurations.
 examples:
@@ -249,13 +306,13 @@ modified: '2026-09-16'
 name: Snyk Container
 nav: Providers
 network: true
-overview: 'Snyk Container publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Projects API, Issues API, and Targets API. Tagged areas include Container Images, Containers, Kubernetes, Security, and Vulnerability Management.
+overview: 'Snyk Container publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Projects API, Issues API, and Targets API. Tagged areas include Container Images, Containers, Kubernetes, Security, and Vulnerability Management.
 
 
   The Snyk Container catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Snyk Container''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, changelog, and 20 more developer resources.'
+  Snyk Container''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, changelog, and 22 more developer resources.'
 plans:
 - name: Snyk Container Plans Pricing
   plan_count: 3
@@ -294,9 +351,26 @@ rules:
   slug: snyk-container-rules
 score:
   band: strong
-  composite: 57.7
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.81
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
@@ -304,13 +378,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 61.7
     contract_governance: 27.3
-    contract_quality: 64.9
-    developer_ergonomics: 58.3
+    contract_quality: 70.7
+    developer_ergonomics: 59.3
     discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 57.7
+    operational_transparency: 35.7
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     contracts:
@@ -323,9 +397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

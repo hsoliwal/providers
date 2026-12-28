@@ -15,34 +15,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 48.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Demandsphere Agentic Access
+  name: DemandSphere Agentic Access
   operation_count: 10
   slug: demandsphere-agentic-access
   summary_line: 10 operations
@@ -52,21 +64,59 @@ apis:
   baseurl_source: declared
   description: The Keywords API from DemandSphere — 6 operation(s) for keywords.
   name: DemandSphere Keywords API
+  phrasing_intents:
+  - id: Keywords_KeywordGroupsDetail
+    intent: List keyword groups for a date range
+    question: Which keyword groups did my site rank for in a given period?
+  - id: Keywords_KeywordsPerformanceDetail
+    intent: List keyword performance details for a site
+    question: How do I get per-keyword performance details for my site over a date range?
+  - id: Keywords_LandingMatches
+    intent: List landing matches for a date range
+    question: Which landing pages matched my keywords over a date range?
+  - id: Keywords_LocalRankings
+    intent: List local rankings for a date range
+    question: Where are my keywords ranking locally over a date range?
+  - id: Keywords_RankingTrends
+    intent: List ranking trends for a date range
+    question: What are the ranking trends for my keywords over a date range?
+  - id: Keywords_SearchEngines
+    intent: List search engines for a date range
+    question: Which search engines are my keywords showing in over a date range?
+  phrasing_ops: 6
   slug: demandsphere-keywords-api
 - baseURL: https://api.demandsphere.com
   baseurl_source: declared
   description: The Pages API from DemandSphere — 1 operation(s) for pages.
   name: DemandSphere Pages API
+  phrasing_intents:
+  - id: Pages_LandingsHistory
+    intent: Get landing history for a keyword
+    question: How many times did a keyword land on a search engine page?
+  phrasing_ops: 1
   slug: demandsphere-pages-api
 - baseURL: https://api.demandsphere.com
   baseurl_source: declared
   description: The SearchEngines API from DemandSphere — 1 operation(s) for searchengines.
   name: DemandSphere SearchEngines API
+  phrasing_intents:
+  - id: SearchEngines_Summary
+    intent: Summarize search engine performance
+    question: How has my site performed across search engines this month?
+  phrasing_ops: 1
   slug: demandsphere-searchengines-api
 - baseURL: https://api.demandsphere.com
   baseurl_source: declared
   description: The Sites API from DemandSphere — 2 operation(s) for sites.
   name: DemandSphere Sites API
+  phrasing_intents:
+  - id: Sites_HierarchyList
+    intent: List hierarchy properties for sites
+    question: Which hierarchy properties are defined for my sites?
+  - id: Sites_PropertiesList
+    intent: List site properties
+    question: What properties are defined for each site?
+  phrasing_ops: 2
   slug: demandsphere-sites-api
 artifact_total: 22
 collections:
@@ -85,7 +135,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/demandsphere/capabilities/demandsphere-capability-edges.yml
-  title: ''
+  title: DemandSphere Business Capability Map
   type: CapabilityMap
   url: capabilities/demandsphere-capability-edges.yml
 - group: other
@@ -241,12 +291,46 @@ common:
   title: ''
   type: HelpCenter
   url: https://www.demandsphere.com/resources/help-center/
+- group: commercial
+  href: https://artifacts.apis.io/demandsphere/terms/demandsphere-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/demandsphere-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/demandsphere/privacy/demandsphere-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/demandsphere-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/demandsphere/compliance/demandsphere-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/demandsphere-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/demandsphere/eligibility/demandsphere-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/demandsphere-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/demandsphere/ai-preferences/demandsphere-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/demandsphere-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/demandsphere/data-license/demandsphere-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/demandsphere-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://demandsphere.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: DemandSphere is a unified AI search visibility platform (founded 2010, Y Combinator S10) that tracks brand presence across traditional search engine results pages, AI search engines (ChatGPT, Gemini, Perplexity, AI Overviews, AI Mode), and agentic surfaces. Its modular products cover DemandMetrics SERP analytics, DemandMetrics for Gen AI (LLM visibility and citation tracking), DemandSphere Agents workflow automation, Analytics AX log-file analytics, and Search Intelligence, a BigQuery data warehouse. The DemandSphere REST API (v5.0) exposes rank tracking, ranking trends, keyword groups, local rankings, landing matches, search-engine summaries, and site hierarchy data as JSON over api-key authentication, across 200+ markets and 10+ search engines, and is complemented by a first-party Model Context Protocol (MCP) server for agent access.
 finops:
 - has_sources: true
   method: derived
-  name: Demandsphere Finops
+  name: DemandSphere Finops
   primary_unit: gb
   service_category: ''
   slug: demandsphere-finops
@@ -261,24 +345,24 @@ modified: '2026-08-13'
 name: DemandSphere
 nav: Providers
 network: true
-overview: 'DemandSphere publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Keywords API, Pages API, SearchEngines API, and 1 more. Tagged areas include Company, SEO, Search Intelligence, SERP Analytics, and AI Search.
+overview: 'DemandSphere publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Keywords API, Pages API, SearchEngines API, and 1 more. Tagged areas include Company, SEO, Search Intelligence, SERP Analytics, and AI Search.
 
 
   The DemandSphere catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DemandSphere''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 28 more developer resources.'
+  DemandSphere''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 35 more developer resources.'
 plans:
-- name: Demandsphere Plans Pricing
+- name: DemandSphere Plans Pricing
   plan_count: 7
   slug: demandsphere-plans-pricing
-- name: Demandsphere Price Estimates
+- name: DemandSphere Price Estimates
   plan_count: 0
   slug: demandsphere-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Demandsphere Rate Limits
+  name: DemandSphere Rate Limits
   slug: demandsphere-rate-limits
 rules:
 - authorship: generated
@@ -295,23 +379,34 @@ rules:
   slug: demandsphere-rules
 score:
   band: strong
-  composite: 59.7
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    base: 57.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.54
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 46.9
-    developer_ergonomics: 49.4
+    contract_quality: 51.1
+    developer_ergonomics: 48.3
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 58.5
+    operational_transparency: 28.6
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -331,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -342,29 +437,32 @@ score:
 screenshot: https://apis.io/screenshots/demandsphere/demandsphere-2026-07-25T211708.png
 security:
 - kind: authentication
-  name: Demandsphere Authentication
+  name: DemandSphere Authentication
   slug: demandsphere-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Demandsphere Domain Security
+  name: DemandSphere Domain Security
   slug: demandsphere-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Demandsphere Vulnerability Disclosure
+  name: DemandSphere Vulnerability Disclosure
   slug: demandsphere-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Demandsphere Trust Center
+  name: DemandSphere Trust Center
   slug: demandsphere-trust-center
-  summary_line: SOC 2, GDPR
+  summary_line: GDPR
 skill_count: 3
 skills:
 - name: Audit landing pages against ranking keywords
   slug: demandsphere-audit-landing-pages
+  url: https://artifacts.apis.io/demandsphere/skills/demandsphere-audit-landing-pages.md
 - name: Compare search engine performance
   slug: demandsphere-compare-search-engine-performance
+  url: https://artifacts.apis.io/demandsphere/skills/demandsphere-compare-search-engine-performance.md
 - name: Track keyword ranking trends
   slug: demandsphere-track-ranking-trends
+  url: https://artifacts.apis.io/demandsphere/skills/demandsphere-track-ranking-trends.md
 slug: demandsphere
 tags:
 - Company

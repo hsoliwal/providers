@@ -18,28 +18,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 3
+artifact_total: 2
 common:
 - group: agent
   href: https://artifacts.apis.io/go-e/llms/go-e-llms.txt
@@ -108,6 +120,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://go-e.com/en/data-protection
+- group: other
+  href: https://artifacts.apis.io/go-e/privacy/go-e-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/go-e-privacy-policy.yml
 coverage:
   checked: '2026-10-28'
   detail: The provider's website offers no developer documentation or API reference.
@@ -126,32 +143,38 @@ network: true
 overview: 'go-e is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, EV Charging, Hardware, Sustainability, and Reseller.
 
 
-  go-e''s developer surface includes engineering blog, support, documentation, getting-started guide, and 11 more developer resources.'
+  go-e''s developer surface includes engineering blog, support, documentation, getting-started guide, and 12 more developer resources.'
 random_paper: 0
-scopes:
-- name: Go E Scopes
-  scope_count: 0
-  slug: go-e-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 14.4
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 13.2
+      score: 12.8
+      weight: 0.15
+    base: 18.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.85
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 52.7
-    operational_transparency: 10.5
-  previous_composite: 19.9
+    developer_ergonomics: 34.9
+    discoverability: 64.3
+    operational_transparency: 9.5
+  previous_composite: 18.8
   provenance:
     conformance: unknown
     mcp: derived
@@ -160,10 +183,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -171,11 +194,11 @@ score:
 screenshot: https://apis.io/screenshots/go-e/go-e-2026-11-03T132858.png
 security:
 - kind: authentication
-  name: Go E Authentication
+  name: go-e Authentication
   slug: go-e-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Go E Domain Security
+  name: go-e Domain Security
   slug: go-e-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: go-e

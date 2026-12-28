@@ -21,27 +21,39 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Wix-platform Site MCP server Photys serves from its own production host. Nine tools over public site content — business details, in-site search, site API docs discovery, an anonymous visitor-token
@@ -118,14 +130,25 @@ plans:
 - name: Photys Therapeutics Plans Pricing
   plan_count: 0
   slug: photys-therapeutics-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Photys Therapeutics Rate Limits
   slug: photys-therapeutics-rate-limits
 score:
   band: emerging
-  composite: 12.6
+  composite: 12.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.31
+      facet: regulatory
+      mean: 12.1
+      score: 10.0
+      weight: 0.15
+    base: 12.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.31
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -138,10 +161,10 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 12.6
+    operational_transparency: 4.8
+  previous_composite: 12.3
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -150,9 +173,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

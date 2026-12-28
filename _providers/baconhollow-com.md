@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Anonymous A2A 0.3.0 agent at https://baconhollow.com (JSON-RPC, POST only). Four skills: portfolio-status, weather-forecast-edge, market-scan and oracle-picks. message/send and tasks/get are implement'
@@ -56,7 +68,7 @@ common:
   type: DomainSecurity
   url: security/baconhollow-com-domain-security.yml
 - group: company
-  title: ''
+  title: Registrable domain; serves no HTML — GET / answers 405 (POST-only A2A JSON-RPC endpoint)
   type: Website
   url: https://baconhollow.com/
 - group: other
@@ -121,17 +133,28 @@ overview: 'Bot Hub is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
   Bot Hub''s developer surface includes authentication and 11 more developer resources.'
 plans:
-- name: Baconhollow Com Plans Pricing
+- name: Bot Hub Plans Pricing
   plan_count: 0
   slug: baconhollow-com-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Baconhollow Com Rate Limits
+  name: Bot Hub Rate Limits
   slug: baconhollow-com-rate-limits
 score:
   band: minimal
-  composite: 10.2
+  composite: 9.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 15.1
+      score: 10.2
+      weight: 0.15
+    base: 9.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.13
   coverage:
     artifact_dirs: 14
     catalog_earned: 30.0
@@ -144,10 +167,10 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 53.6
     operational_transparency: 0.0
-  previous_composite: 10.2
+  previous_composite: 9.1
   provenance:
     conformance: first-party
   regulatory:
@@ -155,9 +178,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -166,11 +189,11 @@ score:
 screenshot: https://apis.io/screenshots/baconhollow-com/baconhollow-com-2026-10-11T182020.png
 security:
 - kind: authentication
-  name: Baconhollow Com Authentication
+  name: Bot Hub Authentication
   slug: baconhollow-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Baconhollow Com Domain Security
+  name: Bot Hub Domain Security
   slug: baconhollow-com-domain-security
   summary_line: TLSv1.3
 slug: baconhollow-com

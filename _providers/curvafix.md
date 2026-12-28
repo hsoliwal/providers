@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,11 +81,22 @@ modified: '2026-10-12'
 name: Curvafix
 nav: Providers
 network: true
-overview: Curvafix is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Medical, Orthopedic, Implant, and PelvicFracture.
-random_paper: 8
+overview: Curvafix is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Medical, Orthopedic, Implant, and Pelvic Fracture.
+random_paper: 32
 score:
   band: minimal
-  composite: 3.4
+  composite: 3.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 12.1
+      score: 2.7
+      weight: 0.15
+    base: 5.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.77
   coverage:
     artifact_dirs: 6
     catalog_earned: 25.0
@@ -87,7 +110,7 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 44.6
+    discoverability: 51.8
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -96,7 +119,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 3.4
+  previous_composite: 3.8
   provenance:
     mcp: unknown
   regulatory:
@@ -104,9 +127,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -117,13 +140,13 @@ security:
 - kind: domain-security
   name: Curvafix Domain Security
   slug: curvafix-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: curvafix
 tags:
 - Company
 - Medical
 - Orthopedic
 - Implant
-- PelvicFracture
+- Pelvic Fracture
 website: http://www.curvafix.com
 ---

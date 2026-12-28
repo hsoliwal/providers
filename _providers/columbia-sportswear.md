@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Columbia Sportswear's partner-facing API platform, hosted on Microsoft Azure API Management. The portal at columbia.developer.azure-api.net lists API products, offers a try-it console, and takes subsc
@@ -52,6 +64,11 @@ apis:
   slug: columbia-sportswear-externalimage-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/columbia-sportswear/capabilities/columbia-sportswear-capability-edges.yml
+  title: Columbia Sportswear Business Capability Map
+  type: CapabilityMap
+  url: capabilities/columbia-sportswear-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/columbia-sportswear/finops/columbia-sportswear-finops.yml
   title: ''
@@ -173,6 +190,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/columbia-sportswear-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/columbia-sportswear/terms/columbia-sportswear-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/columbia-sportswear-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/columbia-sportswear/eligibility/columbia-sportswear-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/columbia-sportswear-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/columbia-sportswear/ai-preferences/columbia-sportswear-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/columbia-sportswear-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/columbia-sportswear/data-license/columbia-sportswear-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/columbia-sportswear-data-license.yml
 created: '2025-03-23'
 description: 'Columbia Sportswear is a global designer, marketer, and distributor of outdoor, active, and everyday lifestyle apparel, footwear, accessories, and equipment under the Columbia, Mountain Hardwear, SOREL, and prAna brands. Columbia Sportswear Digital runs a partner-facing API estate on Microsoft Azure API Management: a developer portal at columbia.developer.azure-api.net and a production gateway on Columbia''s own domain at api.columbia.com. Exactly one API product is documented anonymously - ContentHub External, a read-only product-imagery service with a published OpenAPI 3.0.1 contract - and every other product on the portal requires sign-in. Access is a partner arrangement rather than a developer program: subscriptions require Columbia''s approval, portal terms restrict use to Columbia employees and to vendors serving Columbia under agreement, and no price, rate limit, SLA or status page is published. The company also exchanges traditional EDI documents (POs, ASNs, invoices)
   with retail trading partners through providers like TrueCommerce and eZCom.'
@@ -195,13 +232,13 @@ modified: '2026-09-05'
 name: Columbia Sportswear
 nav: Providers
 network: true
-overview: 'Columbia Sportswear publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including External Image API, and 1 more. Tagged areas include Apparel, B2B, Consumer Management, Content Management, and Digital Asset Management.
+overview: 'Columbia Sportswear publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including External Image API, and 1 more. Tagged areas include Apparel, B2B, Consumer Management, Content Management, and Digital Asset Management.
 
 
   The Columbia Sportswear catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Columbia Sportswear''s developer surface includes API reference, signup flow, support, authentication, and 23 more developer resources.'
+  Columbia Sportswear''s developer surface includes API reference, signup flow, support, authentication, and 28 more developer resources.'
 plans:
 - name: Columbia Sportswear Plans Pricing
   plan_count: 1
@@ -222,7 +259,7 @@ press:
 - date: ''
   title: Columbia Sportswear Company Advances Its Succession ...
   url: https://via.tt.se/pressmeddelande/4139504/columbia-sportswear-company-advances-its-succession-plans-and-appoints-co-presidents-peter-j-bragdon-and-joseph-p-boyle?publisherId=259167&lang=en
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Columbia Sportswear Rate Limits
@@ -242,9 +279,20 @@ rules:
   slug: columbia-sportswear-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 45.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.18
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 62.0
     catalog_earned_first_party: 8.0
     catalog_gap: 53.0
@@ -254,11 +302,11 @@ score:
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 53.8
-    developer_ergonomics: 44.6
+    contract_quality: 58.6
+    developer_ergonomics: 43.6
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 45.6
+    operational_transparency: 4.8
+  previous_composite: 46.2
   provenance:
     conformance: derived
     contracts:
@@ -273,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -295,6 +343,7 @@ skill_count: 1
 skills:
 - name: columbia-sportswear-product-imagery-sync
   slug: columbia-sportswear-product-imagery-sync
+  url: https://artifacts.apis.io/columbia-sportswear/skills/columbia-sportswear-product-imagery-sync.md
 slug: columbia-sportswear
 tags:
 - Apparel

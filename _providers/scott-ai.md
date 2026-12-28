@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 85
   human_in_the_loop: 2
@@ -289,7 +301,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/scott-ai/capabilities/scott-ai-capability-edges.yml
-  title: ''
+  title: Scott Ai Business Capability Map
   type: CapabilityMap
   url: capabilities/scott-ai-capability-edges.yml
 - group: other
@@ -443,14 +455,14 @@ modified: '2026-09-16'
 name: Scott Ai
 nav: Providers
 network: true
-overview: 'Scott Ai publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Agent Counsel API, Agent Counsel Internal API, and 27 more. Tagged areas include Company, Coding Agents, Artificial Intelligence, Developer Tools, and Collaboration.
+overview: 'Scott Ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Access API, Agent Counsel API, Agent Counsel Internal API, and 27 more. Tagged areas include Company, Coding Agents, Artificial Intelligence, Developer Tools, and Collaboration.
 
 
   The Scott Ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Scott Ai''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, CLI, authentication, and 24 more developer resources.'
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -466,9 +478,26 @@ rules:
   slug: scott-ai-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.02
+      facet: regulatory
+      mean: 15.1
+      score: 21.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 35.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.38
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -476,13 +505,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 6.4
     contract_governance: 18.2
-    contract_quality: 43.0
-    developer_ergonomics: 63.7
+    contract_quality: 48.8
+    developer_ergonomics: 64.5
     discoverability: 71.7
-    operational_transparency: 5.3
-  previous_composite: 46.2
+    operational_transparency: 0.0
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -498,9 +527,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -527,10 +556,13 @@ skill_count: 3
 skills:
 - name: Pull reviewed planspace context into execution
   slug: scott-ai-pull-planspace-context
+  url: https://artifacts.apis.io/scott-ai/skills/scott-ai-pull-planspace-context.md
 - name: Push an agent thread into a Scott planspace
   slug: scott-ai-push-thread-to-planspace
+  url: https://artifacts.apis.io/scott-ai/skills/scott-ai-push-thread-to-planspace.md
 - name: Request review on a snapshot and collect approvals
   slug: scott-ai-request-review-and-approve
+  url: https://artifacts.apis.io/scott-ai/skills/scott-ai-request-review-and-approve.md
 slug: scott-ai
 tags:
 - Company

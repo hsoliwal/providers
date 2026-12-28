@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 18.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'shotkit-net API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
@@ -145,6 +157,26 @@ common:
   title: ''
   type: Contact
   url: https://shotkit.net/contact
+- group: commercial
+  href: https://artifacts.apis.io/shotkit-net/terms/shotkit-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shotkit-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shotkit-net/privacy/shotkit-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shotkit-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shotkit-net/eligibility/shotkit-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shotkit-net-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/shotkit-net/data-license/shotkit-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shotkit-net-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation pages are served as a JavaScript single-page app, preventing machine-readable extraction.
@@ -176,12 +208,12 @@ overview: 'shotkit-net is listed with 1 API on the [APIs.io](https://apis.io/) n
   The shotkit-net catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  shotkit-net''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, and 16 more developer resources.'
+  shotkit-net''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, and 20 more developer resources.'
 plans:
-- name: Shotkit Net Plans Pricing
+- name: shotkit-net Plans Pricing
   plan_count: 4
   slug: shotkit-net-plans-pricing
-random_paper: 18
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -197,23 +229,40 @@ rules:
   slug: shotkit-net-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 36.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.04
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 55.2
     catalog_earned_first_party: 12.0
     catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 17.6
-    developer_ergonomics: 36.2
-    discoverability: 48.2
+    contract_quality: 19.7
+    developer_ergonomics: 49.3
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.0
   provenance:
     conformance: derived
     contracts:
@@ -228,10 +277,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -239,11 +288,11 @@ score:
 screenshot: https://apis.io/screenshots/shotkit-net/shotkit-net-2026-11-03T143145.png
 security:
 - kind: authentication
-  name: Shotkit Net Authentication
+  name: shotkit-net Authentication
   slug: shotkit-net-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Shotkit Net Domain Security
+  name: shotkit-net Domain Security
   slug: shotkit-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: shotkit-net

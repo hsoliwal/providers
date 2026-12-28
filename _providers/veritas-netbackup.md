@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Veritas Netbackup Agentic Access
+  name: Veritas NetBackup Agentic Access
   operation_count: 27
   slug: veritas-netbackup-agentic-access
   summary_line: 27 operations · 13 acting
@@ -97,26 +109,105 @@ apis:
   baseurl_source: declared
   description: Manage NetBackup clients including listing registered clients, retrieving client configuration details, and managing client-server trust relationships.
   name: Veritas NetBackup Clients API
+  phrasing_intents:
+  - id: listClients
+    intent: List NetBackup clients
+    question: Which hosts are registered with my NetBackup primary server?
+  - id: getClient
+    intent: Get a NetBackup client's details
+    question: What operating system and hardware platform does a particular client use?
+  phrasing_ops: 2
   slug: veritas-netbackup-clients-api
 - baseURL: https://netbackup-primary-server:1556/netbackup
   baseurl_source: declared
   description: Query the NetBackup image catalog to retrieve backup image metadata, search for images by policy or client, and manage image lifecycle operations such as expiration and duplication.
   name: Veritas NetBackup Images API
+  phrasing_intents:
+  - id: listImages
+    intent: List backup images in the catalog
+    question: Which backup images exist in the NetBackup catalog?
+  - id: getImage
+    intent: Get details of one backup image
+    question: When did a particular backup image run and how much data did it hold?
+  - id: expireImage
+    intent: Expire a backup image
+    question: How do I remove an old backup image from the catalog?
+  - id: getImageContents
+    intent: List the files inside a backup image
+    question: What files were actually backed up in a given image?
+  phrasing_ops: 4
   slug: veritas-netbackup-images-api
 - baseURL: https://netbackup-primary-server:1556/netbackup
   baseurl_source: declared
   description: Manage and monitor backup, restore, and administrative jobs. Retrieve job details, list jobs by filter criteria, cancel, restart, suspend, and resume jobs, and access job file lists and try logs.
   name: Veritas NetBackup Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List backup and restore jobs
+    question: Which backup jobs ran on a particular client last week?
+  - id: getJob
+    intent: Get details of one backup job
+    question: How do I see the start time, end time and kilobytes transferred for a job?
+  - id: deleteJob
+    intent: Delete a completed or failed job
+    question: Can I remove a finished job from the activity monitor?
+  - id: cancelJob
+    intent: Cancel a running backup job
+    question: How do I stop a backup job that is still running?
+  - id: suspendJob
+    intent: Suspend a running backup job
+    question: Can I pause a backup job without deleting it?
+  - id: resumeJob
+    intent: Resume a suspended backup job
+    question: How do I continue a backup job I paused earlier?
+  - id: restartJob
+    intent: Retry a failed backup job
+    question: Can I retry a backup job that failed?
+  - id: getJobFileList
+    intent: List files processed by a job
+    question: Which files did a backup job actually include?
+  phrasing_ops: 9
   slug: veritas-netbackup-jobs-api
 - baseURL: https://netbackup-primary-server:1556/netbackup
   baseurl_source: declared
   description: Authenticate to the NetBackup REST API and obtain a JSON Web Token for subsequent API requests.
   name: Veritas NetBackup Login API
+  phrasing_intents:
+  - id: login
+    intent: Log in to NetBackup and get a JWT
+    question: How do I authenticate against the NetBackup primary server and get a bearer token?
+  phrasing_ops: 1
   slug: veritas-netbackup-login-api
 - baseURL: https://netbackup-primary-server:1556/netbackup
   baseurl_source: declared
   description: Create, retrieve, update, and delete backup policies. Manage policy schedules, client lists, and backup selections that define what data gets backed up, when, and how.
   name: Veritas NetBackup Policies API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List backup policies
+    question: Which backup policies are configured in my NetBackup domain?
+  - id: createPolicy
+    intent: Create a backup policy
+    question: How do I create a new backup policy for my clients?
+  - id: getPolicy
+    intent: Get a backup policy
+    question: What clients, schedules and selections does a given policy include?
+  - id: updatePolicy
+    intent: Replace a backup policy's configuration
+    question: How do I change the attributes, schedules or clients of an existing policy?
+  - id: deletePolicy
+    intent: Delete a backup policy
+    question: What happens to scheduled backups when I delete a policy?
+  - id: listPolicyClients
+    intent: List clients in a policy
+    question: Which clients are included in a particular backup policy?
+  - id: updatePolicyClients
+    intent: Replace the clients in a policy
+    question: How do I change which clients a policy backs up?
+  - id: listPolicySchedules
+    intent: List schedules in a policy
+    question: What schedules are configured for a given backup policy?
+  phrasing_ops: 11
   slug: veritas-netbackup-policies-api
 artifact_total: 197
 collections:
@@ -170,7 +261,7 @@ common:
   url: https://veritas.com
 - group: other
   href: https://artifacts.apis.io/veritas-netbackup/capabilities/veritas-netbackup-capability-edges.yml
-  title: ''
+  title: Veritas NetBackup Business Capability Map
   type: CapabilityMap
   url: capabilities/veritas-netbackup-capability-edges.yml
 - group: build
@@ -309,166 +400,166 @@ created: '2024'
 description: Enterprise-grade data protection and backup solution with comprehensive REST APIs for backup, recovery, and data management operations.
 examples:
 - key_count: 6
-  name: Veritas Netbackup Canceljob Example
+  name: Veritas NetBackup Canceljob Example
   slug: veritas-netbackup-canceljob-example
 - key_count: 6
-  name: Veritas Netbackup Createpolicy Example
+  name: Veritas NetBackup Createpolicy Example
   slug: veritas-netbackup-createpolicy-example
 - key_count: 6
-  name: Veritas Netbackup Deletejob Example
+  name: Veritas NetBackup Deletejob Example
   slug: veritas-netbackup-deletejob-example
 - key_count: 6
-  name: Veritas Netbackup Deletepolicy Example
+  name: Veritas NetBackup Deletepolicy Example
   slug: veritas-netbackup-deletepolicy-example
 - key_count: 6
-  name: Veritas Netbackup Deletepolicyschedule Example
+  name: Veritas NetBackup Deletepolicyschedule Example
   slug: veritas-netbackup-deletepolicyschedule-example
 - key_count: 6
-  name: Veritas Netbackup Expireimage Example
+  name: Veritas NetBackup Expireimage Example
   slug: veritas-netbackup-expireimage-example
 - key_count: 6
-  name: Veritas Netbackup Getclient Example
+  name: Veritas NetBackup Getclient Example
   slug: veritas-netbackup-getclient-example
 - key_count: 6
-  name: Veritas Netbackup Getimage Example
+  name: Veritas NetBackup Getimage Example
   slug: veritas-netbackup-getimage-example
 - key_count: 6
-  name: Veritas Netbackup Getimagecontents Example
+  name: Veritas NetBackup Getimagecontents Example
   slug: veritas-netbackup-getimagecontents-example
 - key_count: 6
-  name: Veritas Netbackup Getjob Example
+  name: Veritas NetBackup Getjob Example
   slug: veritas-netbackup-getjob-example
 - key_count: 6
-  name: Veritas Netbackup Getjobfilelist Example
+  name: Veritas NetBackup Getjobfilelist Example
   slug: veritas-netbackup-getjobfilelist-example
 - key_count: 6
-  name: Veritas Netbackup Getjobtrylogs Example
+  name: Veritas NetBackup Getjobtrylogs Example
   slug: veritas-netbackup-getjobtrylogs-example
 - key_count: 6
-  name: Veritas Netbackup Getpolicy Example
+  name: Veritas NetBackup Getpolicy Example
   slug: veritas-netbackup-getpolicy-example
 - key_count: 6
-  name: Veritas Netbackup Getpolicyschedule Example
+  name: Veritas NetBackup Getpolicyschedule Example
   slug: veritas-netbackup-getpolicyschedule-example
 - key_count: 6
-  name: Veritas Netbackup Listclients Example
+  name: Veritas NetBackup Listclients Example
   slug: veritas-netbackup-listclients-example
 - key_count: 6
-  name: Veritas Netbackup Listimages Example
+  name: Veritas NetBackup Listimages Example
   slug: veritas-netbackup-listimages-example
 - key_count: 6
-  name: Veritas Netbackup Listjobs Example
+  name: Veritas NetBackup Listjobs Example
   slug: veritas-netbackup-listjobs-example
 - key_count: 6
-  name: Veritas Netbackup Listpolicies Example
+  name: Veritas NetBackup Listpolicies Example
   slug: veritas-netbackup-listpolicies-example
 - key_count: 6
-  name: Veritas Netbackup Listpolicyclients Example
+  name: Veritas NetBackup Listpolicyclients Example
   slug: veritas-netbackup-listpolicyclients-example
 - key_count: 6
-  name: Veritas Netbackup Listpolicyschedules Example
+  name: Veritas NetBackup Listpolicyschedules Example
   slug: veritas-netbackup-listpolicyschedules-example
 - key_count: 6
-  name: Veritas Netbackup Login Example
+  name: Veritas NetBackup Login Example
   slug: veritas-netbackup-login-example
 - key_count: 9
-  name: Veritas Netbackup Rest Client Attributes Example
+  name: Veritas NetBackup Rest Client Attributes Example
   slug: veritas-netbackup-rest-client-attributes-example
 - key_count: 1
-  name: Veritas Netbackup Rest Client List Response Example
+  name: Veritas NetBackup Rest Client List Response Example
   slug: veritas-netbackup-rest-client-list-response-example
 - key_count: 1
-  name: Veritas Netbackup Rest Client Resource Example
+  name: Veritas NetBackup Rest Client Resource Example
   slug: veritas-netbackup-rest-client-resource-example
 - key_count: 3
-  name: Veritas Netbackup Rest Error Response Example
+  name: Veritas NetBackup Rest Error Response Example
   slug: veritas-netbackup-rest-error-response-example
 - key_count: 19
-  name: Veritas Netbackup Rest Image Attributes Example
+  name: Veritas NetBackup Rest Image Attributes Example
   slug: veritas-netbackup-rest-image-attributes-example
 - key_count: 1
-  name: Veritas Netbackup Rest Image Contents Response Example
+  name: Veritas NetBackup Rest Image Contents Response Example
   slug: veritas-netbackup-rest-image-contents-response-example
 - key_count: 1
-  name: Veritas Netbackup Rest Image List Response Example
+  name: Veritas NetBackup Rest Image List Response Example
   slug: veritas-netbackup-rest-image-list-response-example
 - key_count: 1
-  name: Veritas Netbackup Rest Image Resource Example
+  name: Veritas NetBackup Rest Image Resource Example
   slug: veritas-netbackup-rest-image-resource-example
 - key_count: 24
-  name: Veritas Netbackup Rest Job Attributes Example
+  name: Veritas NetBackup Rest Job Attributes Example
   slug: veritas-netbackup-rest-job-attributes-example
 - key_count: 1
-  name: Veritas Netbackup Rest Job File List Response Example
+  name: Veritas NetBackup Rest Job File List Response Example
   slug: veritas-netbackup-rest-job-file-list-response-example
 - key_count: 1
-  name: Veritas Netbackup Rest Job List Response Example
+  name: Veritas NetBackup Rest Job List Response Example
   slug: veritas-netbackup-rest-job-list-response-example
 - key_count: 1
-  name: Veritas Netbackup Rest Job Resource Example
+  name: Veritas NetBackup Rest Job Resource Example
   slug: veritas-netbackup-rest-job-resource-example
 - key_count: 1
-  name: Veritas Netbackup Rest Job Try Log Response Example
+  name: Veritas NetBackup Rest Job Try Log Response Example
   slug: veritas-netbackup-rest-job-try-log-response-example
 - key_count: 4
-  name: Veritas Netbackup Rest Login Request Example
+  name: Veritas NetBackup Rest Login Request Example
   slug: veritas-netbackup-rest-login-request-example
 - key_count: 3
-  name: Veritas Netbackup Rest Login Response Example
+  name: Veritas NetBackup Rest Login Response Example
   slug: veritas-netbackup-rest-login-response-example
 - key_count: 1
-  name: Veritas Netbackup Rest Pagination Meta Example
+  name: Veritas NetBackup Rest Pagination Meta Example
   slug: veritas-netbackup-rest-pagination-meta-example
 - key_count: 9
-  name: Veritas Netbackup Rest Policy Attributes Example
+  name: Veritas NetBackup Rest Policy Attributes Example
   slug: veritas-netbackup-rest-policy-attributes-example
 - key_count: 4
-  name: Veritas Netbackup Rest Policy Client Example
+  name: Veritas NetBackup Rest Policy Client Example
   slug: veritas-netbackup-rest-policy-client-example
 - key_count: 1
-  name: Veritas Netbackup Rest Policy Client List Request Example
+  name: Veritas NetBackup Rest Policy Client List Request Example
   slug: veritas-netbackup-rest-policy-client-list-request-example
 - key_count: 1
-  name: Veritas Netbackup Rest Policy Client List Response Example
+  name: Veritas NetBackup Rest Policy Client List Response Example
   slug: veritas-netbackup-rest-policy-client-list-response-example
 - key_count: 1
-  name: Veritas Netbackup Rest Policy Create Request Example
+  name: Veritas NetBackup Rest Policy Create Request Example
   slug: veritas-netbackup-rest-policy-create-request-example
 - key_count: 1
-  name: Veritas Netbackup Rest Policy List Response Example
+  name: Veritas NetBackup Rest Policy List Response Example
   slug: veritas-netbackup-rest-policy-list-response-example
 - key_count: 1
-  name: Veritas Netbackup Rest Policy Resource Example
+  name: Veritas NetBackup Rest Policy Resource Example
   slug: veritas-netbackup-rest-policy-resource-example
 - key_count: 8
-  name: Veritas Netbackup Rest Policy Schedule Example
+  name: Veritas NetBackup Rest Policy Schedule Example
   slug: veritas-netbackup-rest-policy-schedule-example
 - key_count: 1
-  name: Veritas Netbackup Rest Policy Schedule List Response Example
+  name: Veritas NetBackup Rest Policy Schedule List Response Example
   slug: veritas-netbackup-rest-policy-schedule-list-response-example
 - key_count: 1
-  name: Veritas Netbackup Rest Policy Schedule Request Example
+  name: Veritas NetBackup Rest Policy Schedule Request Example
   slug: veritas-netbackup-rest-policy-schedule-request-example
 - key_count: 1
-  name: Veritas Netbackup Rest Policy Schedule Resource Example
+  name: Veritas NetBackup Rest Policy Schedule Resource Example
   slug: veritas-netbackup-rest-policy-schedule-resource-example
 - key_count: 6
-  name: Veritas Netbackup Restartjob Example
+  name: Veritas NetBackup Restartjob Example
   slug: veritas-netbackup-restartjob-example
 - key_count: 6
-  name: Veritas Netbackup Resumejob Example
+  name: Veritas NetBackup Resumejob Example
   slug: veritas-netbackup-resumejob-example
 - key_count: 6
-  name: Veritas Netbackup Suspendjob Example
+  name: Veritas NetBackup Suspendjob Example
   slug: veritas-netbackup-suspendjob-example
 - key_count: 6
-  name: Veritas Netbackup Updatepolicy Example
+  name: Veritas NetBackup Updatepolicy Example
   slug: veritas-netbackup-updatepolicy-example
 - key_count: 6
-  name: Veritas Netbackup Updatepolicyclients Example
+  name: Veritas NetBackup Updatepolicyclients Example
   slug: veritas-netbackup-updatepolicyclients-example
 - key_count: 6
-  name: Veritas Netbackup Updatepolicyschedule Example
+  name: Veritas NetBackup Updatepolicyschedule Example
   slug: veritas-netbackup-updatepolicyschedule-example
 features:
 - description: Comprehensive backup and recovery for physical, virtual, and cloud workloads across heterogeneous environments.
@@ -490,7 +581,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Veritas Netbackup Finops
+  name: Veritas NetBackup Finops
   primary_unit: ''
   service_category: Backup / Data Protection
   slug: veritas-netbackup-finops
@@ -673,88 +764,88 @@ json_schemas:
   property_count: 8
   slug: veritas-netbackup-rest-policy-schedule
 json_structures:
-- name: Veritas Netbackup Rest Client Attributes Structure
+- name: Veritas NetBackup Rest Client Attributes Structure
   property_count: 9
   slug: veritas-netbackup-rest-client-attributes-structure
-- name: Veritas Netbackup Rest Client List Response Structure
+- name: Veritas NetBackup Rest Client List Response Structure
   property_count: 1
   slug: veritas-netbackup-rest-client-list-response-structure
-- name: Veritas Netbackup Rest Client Resource Structure
+- name: Veritas NetBackup Rest Client Resource Structure
   property_count: 1
   slug: veritas-netbackup-rest-client-resource-structure
-- name: Veritas Netbackup Rest Error Response Structure
+- name: Veritas NetBackup Rest Error Response Structure
   property_count: 3
   slug: veritas-netbackup-rest-error-response-structure
-- name: Veritas Netbackup Rest Image Attributes Structure
+- name: Veritas NetBackup Rest Image Attributes Structure
   property_count: 19
   slug: veritas-netbackup-rest-image-attributes-structure
-- name: Veritas Netbackup Rest Image Contents Response Structure
+- name: Veritas NetBackup Rest Image Contents Response Structure
   property_count: 1
   slug: veritas-netbackup-rest-image-contents-response-structure
-- name: Veritas Netbackup Rest Image List Response Structure
+- name: Veritas NetBackup Rest Image List Response Structure
   property_count: 1
   slug: veritas-netbackup-rest-image-list-response-structure
-- name: Veritas Netbackup Rest Image Resource Structure
+- name: Veritas NetBackup Rest Image Resource Structure
   property_count: 1
   slug: veritas-netbackup-rest-image-resource-structure
-- name: Veritas Netbackup Rest Job Attributes Structure
+- name: Veritas NetBackup Rest Job Attributes Structure
   property_count: 24
   slug: veritas-netbackup-rest-job-attributes-structure
-- name: Veritas Netbackup Rest Job File List Response Structure
+- name: Veritas NetBackup Rest Job File List Response Structure
   property_count: 1
   slug: veritas-netbackup-rest-job-file-list-response-structure
-- name: Veritas Netbackup Rest Job List Response Structure
+- name: Veritas NetBackup Rest Job List Response Structure
   property_count: 1
   slug: veritas-netbackup-rest-job-list-response-structure
-- name: Veritas Netbackup Rest Job Resource Structure
+- name: Veritas NetBackup Rest Job Resource Structure
   property_count: 1
   slug: veritas-netbackup-rest-job-resource-structure
-- name: Veritas Netbackup Rest Job Try Log Response Structure
+- name: Veritas NetBackup Rest Job Try Log Response Structure
   property_count: 1
   slug: veritas-netbackup-rest-job-try-log-response-structure
-- name: Veritas Netbackup Rest Login Request Structure
+- name: Veritas NetBackup Rest Login Request Structure
   property_count: 4
   slug: veritas-netbackup-rest-login-request-structure
-- name: Veritas Netbackup Rest Login Response Structure
+- name: Veritas NetBackup Rest Login Response Structure
   property_count: 3
   slug: veritas-netbackup-rest-login-response-structure
-- name: Veritas Netbackup Rest Pagination Meta Structure
+- name: Veritas NetBackup Rest Pagination Meta Structure
   property_count: 1
   slug: veritas-netbackup-rest-pagination-meta-structure
-- name: Veritas Netbackup Rest Policy Attributes Structure
+- name: Veritas NetBackup Rest Policy Attributes Structure
   property_count: 9
   slug: veritas-netbackup-rest-policy-attributes-structure
-- name: Veritas Netbackup Rest Policy Client List Request Structure
+- name: Veritas NetBackup Rest Policy Client List Request Structure
   property_count: 1
   slug: veritas-netbackup-rest-policy-client-list-request-structure
-- name: Veritas Netbackup Rest Policy Client List Response Structure
+- name: Veritas NetBackup Rest Policy Client List Response Structure
   property_count: 1
   slug: veritas-netbackup-rest-policy-client-list-response-structure
-- name: Veritas Netbackup Rest Policy Client Structure
+- name: Veritas NetBackup Rest Policy Client Structure
   property_count: 4
   slug: veritas-netbackup-rest-policy-client-structure
-- name: Veritas Netbackup Rest Policy Create Request Structure
+- name: Veritas NetBackup Rest Policy Create Request Structure
   property_count: 1
   slug: veritas-netbackup-rest-policy-create-request-structure
-- name: Veritas Netbackup Rest Policy List Response Structure
+- name: Veritas NetBackup Rest Policy List Response Structure
   property_count: 1
   slug: veritas-netbackup-rest-policy-list-response-structure
-- name: Veritas Netbackup Rest Policy Resource Structure
+- name: Veritas NetBackup Rest Policy Resource Structure
   property_count: 1
   slug: veritas-netbackup-rest-policy-resource-structure
-- name: Veritas Netbackup Rest Policy Schedule List Response Structure
+- name: Veritas NetBackup Rest Policy Schedule List Response Structure
   property_count: 1
   slug: veritas-netbackup-rest-policy-schedule-list-response-structure
-- name: Veritas Netbackup Rest Policy Schedule Request Structure
+- name: Veritas NetBackup Rest Policy Schedule Request Structure
   property_count: 1
   slug: veritas-netbackup-rest-policy-schedule-request-structure
-- name: Veritas Netbackup Rest Policy Schedule Resource Structure
+- name: Veritas NetBackup Rest Policy Schedule Resource Structure
   property_count: 1
   slug: veritas-netbackup-rest-policy-schedule-resource-structure
-- name: Veritas Netbackup Rest Policy Schedule Structure
+- name: Veritas NetBackup Rest Policy Schedule Structure
   property_count: 8
   slug: veritas-netbackup-rest-policy-schedule-structure
-- name: Veritas Netbackup Structure
+- name: Veritas NetBackup Structure
   property_count: 0
   slug: veritas-netbackup-structure
 jsonld:
@@ -771,7 +862,7 @@ modified: '2026-09-16'
 name: Veritas NetBackup
 nav: Providers
 network: true
-overview: 'Veritas NetBackup publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clients API, Images API, Jobs API, and 17 more. Tagged areas include Backup, Data Protection, Disaster Recovery, Enterprise, and Recovery.
+overview: 'Veritas NetBackup publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Clients API, Images API, Jobs API, and 17 more. Tagged areas include Backup, Data Protection, Disaster Recovery, Enterprise, and Recovery.
 
 
   The Veritas NetBackup catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -779,13 +870,13 @@ overview: 'Veritas NetBackup publishes 20 API contracts indexed on the [APIs.io]
 
   Veritas NetBackup''s developer surface includes authentication, support, documentation, API reference, getting-started guide, pricing, engineering blog, and 29 more developer resources.'
 plans:
-- name: Veritas Netbackup Plans Pricing
+- name: Veritas NetBackup Plans Pricing
   plan_count: 1
   slug: veritas-netbackup-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Veritas Netbackup Rate Limits
+  name: Veritas NetBackup Rate Limits
   slug: veritas-netbackup-rate-limits
 rules:
 - authorship: generated
@@ -813,9 +904,26 @@ rules:
   slug: veritas-netbackup-spectral-rules
 score:
   band: developing
-  composite: 52.7
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 47.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.22
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 48.9
     catalog_earned_first_party: 0.0
     catalog_gap: 66.1
@@ -823,13 +931,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 65.5
-    developer_ergonomics: 59.5
-    discoverability: 60.7
-    operational_transparency: 34.2
-  previous_composite: 52.7
+    contract_quality: 73.3
+    developer_ergonomics: 58.1
+    discoverability: 53.6
+    operational_transparency: 33.3
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     contracts:
@@ -842,9 +950,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -852,15 +960,15 @@ score:
 screenshot: https://apis.io/screenshots/veritas-netbackup/veritas-netbackup-2026-06-20T200933.png
 security:
 - kind: authentication
-  name: Veritas Netbackup Authentication
+  name: Veritas NetBackup Authentication
   slug: veritas-netbackup-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Veritas Netbackup Domain Security
+  name: Veritas NetBackup Domain Security
   slug: veritas-netbackup-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Veritas Netbackup Vulnerability Disclosure
+  name: Veritas NetBackup Vulnerability Disclosure
   slug: veritas-netbackup-vulnerability-disclosure
   summary_line: no policy recorded
 slug: veritas-netbackup

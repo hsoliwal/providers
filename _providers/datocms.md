@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Datocms Agentic Access
+  name: DatoCMS Agentic Access
   operation_count: 15
   slug: datocms-agentic-access
   summary_line: 15 operations · 7 acting
@@ -58,38 +70,97 @@ apis:
   baseurl_source: declared
   description: The Environments API from DatoCMS — 1 operation(s) for environments.
   name: DatoCMS Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List environments
+    question: What environments exist in my DatoCMS project?
+  phrasing_ops: 1
   slug: datocms-environments-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Fields API from DatoCMS — 1 operation(s) for fields.
   name: DatoCMS Fields API
+  phrasing_intents:
+  - id: listFields
+    intent: List all fields in the project
+    question: Which fields are defined across all item types?
+  phrasing_ops: 1
   slug: datocms-fields-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Item Types API from DatoCMS — 1 operation(s) for item types.
   name: DatoCMS Item Types API
+  phrasing_intents:
+  - id: listItemTypes
+    intent: List item types (models)
+    question: What item types are defined in my DatoCMS project?
+  - id: createItemType
+    intent: Create an item type
+    question: How do I define a new model for content?
+  phrasing_ops: 2
   slug: datocms-item-types-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Items API from DatoCMS — 3 operation(s) for items.
   name: DatoCMS Items API
+  phrasing_intents:
+  - id: listItems
+    intent: List content items
+    question: How do I list all the content items in a DatoCMS project?
+  - id: createItem
+    intent: Create a content item
+    question: How do I add a new content item to my DatoCMS project?
+  - id: getItem
+    intent: Retrieve a content item
+    question: How do I fetch one content item by its ID?
+  - id: updateItem
+    intent: Update a content item
+    question: How do I change the title or body of an existing content item?
+  - id: deleteItem
+    intent: Delete a content item
+    question: How do I remove a content item from my project?
+  - id: publishItem
+    intent: Publish a content item
+    question: How do I publish a content item so it goes live?
+  phrasing_ops: 6
   slug: datocms-items-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Site API from DatoCMS — 1 operation(s) for site.
   name: DatoCMS Site API
+  phrasing_intents:
+  - id: getSite
+    intent: Get the site's details
+    question: What is the name and handle of my DatoCMS site?
+  phrasing_ops: 1
   slug: datocms-site-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Uploads API from DatoCMS — 1 operation(s) for uploads.
   name: DatoCMS Uploads API
+  phrasing_intents:
+  - id: listUploads
+    intent: List uploaded files
+    question: Which files have I uploaded to DatoCMS?
+  - id: createUpload
+    intent: Upload a file
+    question: How do I upload an image or document to DatoCMS?
+  phrasing_ops: 2
   slug: datocms-uploads-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Webhooks API from DatoCMS — 1 operation(s) for webhooks.
   name: DatoCMS Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are registered on my DatoCMS project?
+  - id: createWebhook
+    intent: Register a webhook
+    question: How do I register a webhook to get notified when content is published?
+  phrasing_ops: 2
   slug: datocms-webhooks-api
-artifact_total: 48
+artifact_total: 56
 collections:
 - collection_type: postman
   name: DatoCMS Content Management Environments API
@@ -154,7 +225,7 @@ common:
   url: finops/datocms-finops.yml
 - group: other
   href: https://artifacts.apis.io/datocms/capabilities/datocms-capability-edges.yml
-  title: ''
+  title: DatoCMS Business Capability Map
   type: CapabilityMap
   url: capabilities/datocms-capability-edges.yml
 - group: build
@@ -182,7 +253,7 @@ common:
   type: Authentication
   url: authentication/datocms-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datocms/agent-skills
 - group: company
@@ -240,12 +311,28 @@ common:
   title: ''
   type: Rules
   url: rules/datocms-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.datocms.com/marketplace
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/datocms/plugins
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.datocms.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://datocms.com/.well-known/agent-skills/index.json
 created: '2025-01-08'
 description: DatoCMS is a headless content management system that enables users to create, manage, and deliver digital content across websites, mobile apps, and other digital experiences. The platform exposes a JSON:API-based Content Management API for content and schema, and a CDN-fronted GraphQL Content Delivery API for read-heavy client applications.
 finops:
 - has_sources: true
   method: derived
-  name: Datocms Finops
+  name: DatoCMS Finops
   primary_unit: subscription
   service_category: ''
   slug: datocms-finops
@@ -269,24 +356,24 @@ modified: '2026-05-19'
 name: DatoCMS
 nav: Providers
 network: true
-overview: 'DatoCMS publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Environments API, Fields API, Item Types API, and 5 more. Tagged areas include CMS, Content Delivery, Content Management, GraphQL, and Headless CMS.
+overview: 'DatoCMS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Environments API, Fields API, Item Types API, and 5 more. Tagged areas include CMS, Content Delivery, Content Management, GraphQL, and Headless CMS.
 
 
   The DatoCMS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  DatoCMS''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, GitHub presence, support, and 16 more developer resources.'
+  DatoCMS''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, GitHub presence, support, and 20 more developer resources.'
 plans:
-- name: Datocms Plans Pricing
+- name: DatoCMS Plans Pricing
   plan_count: 4
   slug: datocms-plans-pricing
-- name: Datocms Price Estimates
+- name: DatoCMS Price Estimates
   plan_count: 0
   slug: datocms-price-estimates
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 5
-  name: Datocms Rate Limits
+  name: DatoCMS Rate Limits
   slug: datocms-rate-limits
 rules:
 - authorship: generated
@@ -314,9 +401,26 @@ rules:
   slug: datocms-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 15.1
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.69
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 74.4
     catalog_earned_first_party: 12.0
     catalog_gap: 40.6
@@ -324,13 +428,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 55.0
-    developer_ergonomics: 36.2
-    discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 47.7
+    contract_quality: 61.8
+    developer_ergonomics: 35.3
+    discoverability: 73.2
+    operational_transparency: 35.7
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     contracts:
@@ -343,9 +447,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -353,33 +457,49 @@ score:
 screenshot: https://apis.io/screenshots/datocms/datocms-2026-06-20T175706.png
 security:
 - kind: authentication
-  name: Datocms Authentication
+  name: DatoCMS Authentication
   slug: datocms-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Datocms Domain Security
+  name: DatoCMS Domain Security
   slug: datocms-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Datocms Vulnerability Disclosure
+  name: DatoCMS Vulnerability Disclosure
   slug: datocms-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 12
+skill_count: 20
 skills:
+- name: datocms-cda
+  slug: datocms-cda-2
 - name: datocms-cda
   slug: datocms-cda
 - name: datocms-cli
+  slug: datocms-cli-2
+- name: datocms-cli
   slug: datocms-cli
+- name: datocms-cma
+  slug: datocms-cma-2
 - name: datocms-cma
   slug: datocms-cma
 - name: datocms-content-modeling
+  slug: datocms-content-modeling-2
+- name: datocms-content-modeling
   slug: datocms-content-modeling
+- name: datocms-feedback
+  slug: datocms-feedback-2
 - name: datocms-feedback
   slug: datocms-feedback
 - name: datocms-frontend-integrations
+  slug: datocms-frontend-integrations-2
+- name: datocms-frontend-integrations
   slug: datocms-frontend-integrations
 - name: datocms-plugin
+  slug: datocms-plugin-2
+- name: datocms-plugin
   slug: datocms-plugin
+- name: datocms-setup
+  slug: datocms-setup-2
 - name: datocms-setup
   slug: datocms-setup
 - name: eval-triggers

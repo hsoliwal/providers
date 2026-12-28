@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.1
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Sinclair, Inc. website at sbgi.net: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -51,7 +63,7 @@ common:
   url: https://www.sbgi.net/
 - group: other
   href: https://artifacts.apis.io/sinclair-broadcast-group/capabilities/sinclair-broadcast-group-capability-edges.yml
-  title: ''
+  title: Sinclair, Inc. Business Capability Map
   type: CapabilityMap
   url: capabilities/sinclair-broadcast-group-capability-edges.yml
 - group: agent
@@ -167,6 +179,31 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/sinclair-broadcast-group-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/sinclair-broadcast-group/terms/sinclair-broadcast-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sinclair-broadcast-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sinclair-broadcast-group/privacy/sinclair-broadcast-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sinclair-broadcast-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sinclair-broadcast-group/eligibility/sinclair-broadcast-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sinclair-broadcast-group-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sinclair-broadcast-group/ai-preferences/sinclair-broadcast-group-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sinclair-broadcast-group-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sinclair-broadcast-group/data-license/sinclair-broadcast-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sinclair-broadcast-group-data-license.yml
 created: '2026-05-05'
 description: 'Sinclair, Inc. (Nasdaq: SBGI), formerly Sinclair Broadcast Group, is a diversified media company and one of the largest U.S. local television broadcasters. The company operates 177-185+ TV stations across roughly 79-86 markets affiliated with all major broadcast networks (Fox, NBC, CBS, ABC, MyNetworkTV, The CW), owns Tennis Channel, holds a stake in YES Network, and runs digital multicast networks Comet, Charge!, Roar, and The Nest. Sinclair Ventures houses the company''s non-broadcast operations, including ad/martech units (AMP, Drive Auto, Free State, Digital Remedy/Compulse) and broadcast technology subsidiaries (Dielectric, ONE Media Technologies, Bitpath, CAST.ERA, Broadspan Wireless). In 2019 Sinclair acquired the Fox Sports regional sports networks for ~$9.6 billion through a Diamond Sports Group joint venture; Diamond was rebranded Bally Sports in 2021, filed Chapter 11 in March 2023, exited bankruptcy in January 2025 as Main Street Sports Group, rebranded again as
   FanDuel Sports Network, and is winding down operations in mid-2026. Sinclair runs no developer program and publishes no API documentation, but its corporate site at sbgi.net serves a live, public, unauthenticated WordPress REST API whose first-party sbg/v1 namespace publishes the company''s full television station footprint — 197 primary stations and 365 digital subchannels across 87 Nielsen DMAs, with network affiliation, market rank and O&O/JSA/LMA/MSA ownership status attached to every call sign — alongside 1,753 press releases and the regional sports network territories.'
@@ -205,38 +242,49 @@ modified: '2026-08-12'
 name: Sinclair
 nav: Providers
 network: true
-overview: 'Sinclair publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Broadcasting, Television, Local News, Sports Media, and Regional Sports Networks.
+overview: 'Sinclair publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Broadcasting, Television, Local News, Sports Media, and Regional Sports Networks.
 
 
-  Sinclair''s developer surface includes support, engineering blog, developer portal, authentication, and 22 more developer resources.'
+  Sinclair''s developer surface includes support, engineering blog, developer portal, authentication, and 27 more developer resources.'
 plans:
-- name: Sinclair Broadcast Group Plans Pricing
+- name: Sinclair Plans Pricing
   plan_count: 0
   slug: sinclair-broadcast-group-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Sinclair Broadcast Group Rate Limits
+  name: Sinclair Rate Limits
   slug: sinclair-broadcast-group-rate-limits
 score:
   band: emerging
-  composite: 21.9
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    base: 22.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.18
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 35.1
+    developer_ergonomics: 39.0
     discoverability: 60.7
-    operational_transparency: 13.2
-  previous_composite: 22.8
+    operational_transparency: 14.3
+  previous_composite: 25.2
   provenance:
     conformance: derived
     mcp: derived
@@ -246,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -257,23 +305,25 @@ score:
 screenshot: https://apis.io/screenshots/sinclair-broadcast-group/sinclair-broadcast-group-2026-06-20T193943.png
 security:
 - kind: authentication
-  name: Sinclair Broadcast Group Authentication
+  name: Sinclair Authentication
   slug: sinclair-broadcast-group-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Sinclair Broadcast Group Domain Security
+  name: Sinclair Domain Security
   slug: sinclair-broadcast-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sinclair Broadcast Group Vulnerability Disclosure
+  name: Sinclair Vulnerability Disclosure
   slug: sinclair-broadcast-group-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
 skills:
 - name: sinclair-press-release-monitoring
   slug: sinclair-press-release-monitoring
+  url: https://artifacts.apis.io/sinclair-broadcast-group/skills/sinclair-press-release-monitoring.md
 - name: sinclair-station-footprint
   slug: sinclair-station-footprint
+  url: https://artifacts.apis.io/sinclair-broadcast-group/skills/sinclair-station-footprint.md
 slug: sinclair-broadcast-group
 solutions:
 - description: Owned-and-operated local television stations and the associated local news, weather, and sports programming engine.

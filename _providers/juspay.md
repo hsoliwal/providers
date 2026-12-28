@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -55,26 +67,60 @@ apis:
   baseurl_source: declared
   description: Create and retrieve customers.
   name: Juspay Customers API
+  phrasing_intents:
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I create a customer record for a returning shopper?
+  - id: getCustomer
+    intent: Get a customer
+    question: How do I look up a customer by id?
+  phrasing_ops: 2
   slug: juspay-customers-api
 - baseURL: https://api.juspay.in
   baseurl_source: declared
   description: Create orders and read order status.
   name: Juspay Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create an order for a payment
+    question: How do I create an order for a customer's payment?
+  - id: getOrderStatus
+    intent: Get an order's status
+    question: Has a customer's order been charged yet?
+  - id: getOrderStatusV4
+    intent: Get an encrypted order status
+    question: Can I check an order's status with an encrypted payload?
+  phrasing_ops: 3
   slug: juspay-orders-api
 - baseURL: https://api.juspay.in
   baseurl_source: declared
   description: Refund a charged order.
   name: Juspay Refunds API
+  phrasing_intents:
+  - id: createRefund
+    intent: Refund a charged order
+    question: How do I refund a customer's order that was already charged?
+  phrasing_ops: 1
   slug: juspay-refunds-api
 - baseURL: https://api.juspay.in
   baseurl_source: declared
   description: Create a payment session for the Hyper Checkout / HyperSDK.
   name: Juspay Session API
+  phrasing_intents:
+  - id: createSession
+    intent: Create a payment session for checkout
+    question: How do I start a payment session for a customer's order?
+  phrasing_ops: 1
   slug: juspay-session-api
 - baseURL: https://api.juspay.in
   baseurl_source: declared
   description: Server-to-server transaction processing against an order.
   name: Juspay Transactions API
+  phrasing_intents:
+  - id: createTransaction
+    intent: Pay an order with a payment method
+    question: How do I charge a customer's card or UPI for an order?
+  phrasing_ops: 1
   slug: juspay-transactions-api
 artifact_total: 18
 collections:
@@ -97,6 +143,11 @@ collections:
   name: Juspay Express Checkout API
   slug: open-juspay
 common:
+- group: other
+  href: https://artifacts.apis.io/juspay/capabilities/juspay-capability-edges.yml
+  title: Juspay Business Capability Map
+  type: CapabilityMap
+  url: capabilities/juspay-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/juspay/agentic-access/juspay-agentic-access.yml
   title: ''
@@ -147,6 +198,42 @@ common:
   title: ''
   type: Blog
   url: https://juspay.io/in/blog
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/juspay/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/juspay/agent-distro
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/juspay/xyne-spaces
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/juspay/neurolink
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/juspay/podium-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/juspay/kolu
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/juspay/olai
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/juspay/nix-chrome-devtools-mcp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/juspay/dopamine
 created: '2026-07-12'
 description: Juspay is an Indian payments orchestration and checkout platform that routes transactions across payment gateways, aggregators, UPI, cards, wallets, and netbanking for merchants, banks, and card networks. Its server-to-server Express Checkout / PG REST APIs create and track orders, process transactions, issue refunds, and manage customers, and pair with the HyperSDK / Hyper Checkout drop-in checkout. APIs authenticate with an API key over HTTP Basic plus a merchant ID header, against a sandbox and a production host.
 finops:
@@ -163,18 +250,18 @@ modified: '2026-07-12'
 name: Juspay
 nav: Providers
 network: true
-overview: 'Juspay publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customers API, Orders API, Refunds API, and 2 more. Tagged areas include Payments, Payment Orchestration, Checkout, India, and UPI.
+overview: 'Juspay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Customers API, Orders API, Refunds API, and 2 more. Tagged areas include Payments, Payment Orchestration, Checkout, India, and UPI.
 
 
   The Juspay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Juspay''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  Juspay''s developer surface includes authentication, documentation, engineering blog, and 18 more developer resources.'
 plans:
 - name: Juspay Plans Pricing
   plan_count: 3
   slug: juspay-plans-pricing
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 3
   name: Juspay Rate Limits
@@ -193,10 +280,27 @@ rules:
     warn: 2
   slug: juspay-rules
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.71
+      facet: regulatory
+      mean: 19.5
+      score: 8.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.59
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -204,12 +308,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 40.2
-    developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 10.5
+    contract_quality: 43.7
+    developer_ergonomics: 36.5
+    discoverability: 73.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -217,7 +321,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 25.4
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
     contracts:
@@ -230,9 +334,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

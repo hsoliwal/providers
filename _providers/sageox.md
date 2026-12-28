@@ -16,37 +16,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.3
-  scored_at: '2026-11-06'
+  score: 64.1
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 103
+- acting_count: 102
   human_in_the_loop: 3
   name: Sageox Agentic Access
   operation_count: 223
   slug: sageox-agentic-access
-  summary_line: 223 operations · 103 acting · 3 human-in-the-loop
+  summary_line: 223 operations · 102 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: http://localhost:3000
@@ -96,11 +108,13 @@ apis:
   slug: sageox-git-api
 - baseURL: http://localhost:3000
   baseurl_source: spec
+  conformant_ops: 1
   description: AI-generated guidance content and statistics. Provides contextual recommendations, best practices, and insights derived from team context and recording analysis.
   name: Sageox Guidance API
   slug: sageox-guidance-api
 - baseURL: http://localhost:3000
   baseurl_source: spec
+  conformant_ops: 1
   description: Service health and readiness endpoints for orchestration platforms. The `/live` endpoint returns service liveness; `/ready` confirms database connectivity and dependency availability.
   name: Sageox Health API
   slug: sageox-health-api
@@ -116,6 +130,7 @@ apis:
   slug: sageox-logs-api
 - baseURL: http://localhost:3000
   baseurl_source: spec
+  conformant_ops: 0
   description: The Miscellaneous API from Sageox — 12 operation(s) for miscellaneous.
   name: Sageox Miscellaneous API
   slug: sageox-miscellaneous-api
@@ -236,9 +251,14 @@ collections:
   name: SageOx Admin Users API
   slug: open-sageox-users-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/sageox/security/sageox-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/sageox-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/sageox/capabilities/sageox-capability-edges.yml
-  title: ''
+  title: Sageox Business Capability Map
   type: CapabilityMap
   url: capabilities/sageox-capability-edges.yml
 - group: agent
@@ -258,7 +278,7 @@ common:
   url: overlays/sageox-openapi-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/sageox/a2a/sageox-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/sageox-a2a.yml
 created: '2026-07-17'
@@ -272,11 +292,11 @@ modified: '2026-07-17'
 name: Sageox
 nav: Providers
 network: true
-overview: 'Sageox publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, AgentX API, API Keys API, and 20 more. Tagged areas include Company and A2A.
+overview: 'Sageox publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Admin API, AgentX API, API Keys API, and 20 more. Tagged areas include Company and A2A.
 
 
   The Sageox catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 23
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -296,10 +316,27 @@ scopes:
   slug: sageox-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 24.7
+  band: thin
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 15.1
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 22.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.43
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 19.5
     catalog_earned_first_party: 0.0
     catalog_gap: 95.5
@@ -309,8 +346,8 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 51.4
-    developer_ergonomics: 1.8
+    contract_quality: 58.1
+    developer_ergonomics: 11.0
     discoverability: 38.3
     operational_transparency: 0.0
   needs_work:
@@ -319,7 +356,7 @@ score:
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-  previous_composite: 24.7
+  previous_composite: 28.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -335,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -355,8 +392,10 @@ skill_count: 2
 skills:
 - name: Capture and complete a repo recording
   slug: sageox-capture-a-recording
+  url: https://artifacts.apis.io/sageox/skills/sageox-capture-a-recording.md
 - name: Provision programmatic API access
   slug: sageox-provision-api-access
+  url: https://artifacts.apis.io/sageox/skills/sageox-provision-api-access.md
 slug: sageox
 tags:
 - Company

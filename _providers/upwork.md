@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.5
-  scored_at: '2026-11-06'
+  score: 50.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -87,7 +99,7 @@ apis:
   description: Financial and engagement reports for teams and organizations.
   name: Upwork Reports API
   slug: upwork-reports-api
-artifact_total: 111
+artifact_total: 129
 collections:
 - collection_type: open
   name: Upwork GraphQL Authentication API
@@ -117,6 +129,85 @@ collections:
   name: Upwork REST API
   slug: open-upwork-rest-api
 common:
+- group: design
+  href: https://artifacts.apis.io/upwork/rules/upwork-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/upwork-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/upwork/rules/upwork-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/upwork-rules.yml
+- group: design
+  href: https://artifacts.apis.io/upwork/rules/upwork-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/upwork-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/upwork/vocabulary/upwork-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/upwork-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/upwork/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/upwork/data-model/upwork-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/upwork-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://support.upwork.com/hc/en-us/articles/211067638
+- group: design
+  href: https://artifacts.apis.io/upwork/errors/upwork-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/upwork-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/upwork/conformance/upwork-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/upwork-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/upwork/llms/upwork-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/upwork-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/upwork/mcp/upwork-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/upwork-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/upwork/well-known/upwork-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/upwork-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/upwork/hosts/upwork-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/upwork-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/upwork/integrations/upwork-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/upwork-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/upwork/vendors/upwork-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/upwork-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/upwork/security/upwork-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/upwork-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/upwork/plans/upwork-plans-pricing.yml
   title: ''
@@ -149,7 +240,7 @@ common:
   type: ContributionGuide
   url: https://github.com/upwork/python-upwork-oauth2/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/upwork/python-upwork-oauth2/blob/master/LICENSE
 - group: agent
@@ -243,6 +334,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/upwork-vocabulary.yaml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upwork/upwork-agent-plugin
 created: '2026-03-16'
 description: Upwork is a global freelancing platform that connects businesses with independent professionals through a talent marketplace. The Upwork API enables developers to integrate Upwork features into their applications, including job search, contract management, messaging, profile access, and webhook event subscriptions. The API is primarily GraphQL-based at api.upwork.com/graphql, with OAuth 2.0 authentication. Key resources include job postings, contracts, user profiles, messages, and freelancer search. The platform serves over 800,000 clients and 18 million freelancers across 180+ countries.
 examples:
@@ -416,6 +511,51 @@ json_schemas:
 - name: Team
   property_count: 4
   slug: rest-team
+- name: ContractListResponse
+  property_count: 2
+  slug: upwork-contract-list-response
+- name: Contract
+  property_count: 10
+  slug: upwork-contract
+- name: EngagementListResponse
+  property_count: 1
+  slug: upwork-engagement-list-response
+- name: FreelancerProfile
+  property_count: 11
+  slug: upwork-freelancer-profile
+- name: FreelancerSearchResponse
+  property_count: 2
+  slug: upwork-freelancer-search-response
+- name: GraphQLRequest
+  property_count: 3
+  slug: upwork-graph-qlrequest
+- name: GraphQLResponse
+  property_count: 2
+  slug: upwork-graph-qlresponse
+- name: Job
+  property_count: 11
+  slug: upwork-job
+- name: JobSearchResponse
+  property_count: 3
+  slug: upwork-job-search-response
+- name: MessageCreate
+  property_count: 1
+  slug: upwork-message-create
+- name: MessageListResponse
+  property_count: 2
+  slug: upwork-message-list-response
+- name: Message
+  property_count: 6
+  slug: upwork-message
+- name: OAuthToken
+  property_count: 4
+  slug: upwork-oauth-token
+- name: ReportResponse
+  property_count: 1
+  slug: upwork-report-response
+- name: TeamListResponse
+  property_count: 1
+  slug: upwork-team-list-response
 json_structures:
 - name: Graphql Budget Structure
   property_count: 2
@@ -500,15 +640,15 @@ network: true
 overview: 'Upwork is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Authentication API, Contracts API, Jobs API, and 4 more. Tagged areas include Freelancing, Job, Talent, Marketplace, and Contracts.
 
 
-  The Upwork catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Upwork catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Upwork''s developer surface includes engineering blog, authentication, documentation, developer portal, support, and 24 more developer resources.'
+  Upwork''s developer surface includes engineering blog, authentication, documentation, developer portal, support, and 41 more developer resources.'
 plans:
 - name: Upwork Plans Pricing
   plan_count: 3
   slug: upwork-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Upwork Rate Limits
@@ -525,6 +665,18 @@ rules:
     info: 2
     warn: 3
   slug: upwork-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 115
+  extends:
+  - spectral:oas
+  name: Upwork API Rules
+  rule_count: 74
+  severity_counts:
+    error: 70
+    hint: 0
+    info: 1
+    warn: 3
+  slug: upwork-rules
 - authorship: generated
   effective_rule_count: 68
   extends:
@@ -544,42 +696,66 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: thin
-  composite: 32.0
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: base
+      contribution: 1.51
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.48
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 66.0
+    artifact_dirs: 34
+    catalog_earned: 75.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.0
+    catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 7.9
-    contract_governance: 27.3
-    contract_quality: 22.8
-    developer_ergonomics: 38.1
-    discoverability: 73.3
-    operational_transparency: 26.3
+    access_clarity: 6.4
+    contract_governance: 31.8
+    contract_quality: 33.0
+    developer_ergonomics: 44.8
+    discoverability: 80.0
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 32.0
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 9
       marker_coverage: 100.0
       total: 9
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -593,11 +769,19 @@ security:
 - kind: domain-security
   name: Upwork Domain Security
   slug: upwork-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Upwork Vulnerability Disclosure
   slug: upwork-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
+skill_count: 2
+skills:
+- name: upwork-manage-messages
+  slug: upwork-manage-messages
+  url: https://artifacts.apis.io/upwork/skills/upwork-manage-messages.md
+- name: upwork-search-and-get-freelancer-profile
+  slug: upwork-search-and-get-freelancer-profile
+  url: https://artifacts.apis.io/upwork/skills/upwork-search-and-get-freelancer-profile.md
 slug: upwork
 tags:
 - Freelancing

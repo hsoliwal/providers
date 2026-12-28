@@ -12,37 +12,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Gc Mutual Bank Agentic Access
+  name: G&C Mutual Bank Agentic Access
   operation_count: 19
   slug: gc-mutual-bank-agentic-access
   summary_line: 19 operations
@@ -109,7 +121,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/gc-mutual-bank/capabilities/gc-mutual-bank-capability-edges.yml
-  title: ''
+  title: G&C Mutual Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/gc-mutual-bank-capability-edges.yml
 - group: agent
@@ -201,22 +213,27 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/unity-bank
+- group: other
+  href: https://artifacts.apis.io/gc-mutual-bank/privacy/gc-mutual-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gc-mutual-bank-privacy-policy.yml
 created: '2026-07-20'
 description: G&C Mutual Bank is an Australian customer-owned mutual bank and authorised deposit-taking institution (ADI) providing retail and business banking to its members, including home loans, transaction and savings accounts, and credit cards. It merged with Unity Bank effective 7 March 2025, with the combined entity renamed Unity Bank Limited from 1 July 2025; the G&C Mutual Bank brand and its digital banking host (gcmutualbank.com.au) remain operational during the multi-brand consolidation, while the public website gcmutual.bank now redirects to unity.bank. Under Australia's Consumer Data Right (CDR / Open Banking) the bank exposes a public, unauthenticated Product Reference Data (PRD) API conforming to the Data Standards Body (DSB) Consumer Data Standards, alongside the authenticated consumer-data (accounts and transactions) surface that is restricted to accredited data recipients under the CDR ADR model.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/gc-mutual-bank.png
 layout: provider
-modified: '2026-07-21T00:00:00Z'
+modified: '2026-07-21'
 name: G&C Mutual Bank
 nav: Providers
 network: true
-overview: 'G&C Mutual Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
+overview: 'G&C Mutual Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
 
 
   The G&C Mutual Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  G&C Mutual Bank''s developer surface includes authentication, documentation, support, engineering blog, and 16 more developer resources.'
-random_paper: 0
+  G&C Mutual Bank''s developer surface includes authentication, documentation, support, engineering blog, and 17 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -231,26 +248,37 @@ rules:
     warn: 5
   slug: gc-mutual-bank-rules
 scopes:
-- name: Gc Mutual Bank Scopes
+- name: G&C Mutual Bank Scopes
   scope_count: 9
   slug: gc-mutual-bank-scopes
   summary_line: 9 scopes
 score:
   band: thin
-  composite: 29.7
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.52
+      facet: regulatory
+      mean: 20.4
+      score: 30.5
+      weight: 0.15
+    base: 31.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.57
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 17.4
     contract_governance: 18.2
-    contract_quality: 44.7
-    developer_ergonomics: 29.2
+    contract_quality: 49.5
+    developer_ergonomics: 28.5
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -260,7 +288,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 29.7
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -273,30 +301,36 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: AU
+      standard: consumer-data-standards
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 39.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/gc-mutual-bank/gc-mutual-bank-2026-07-21T114725.png
 security:
 - kind: authentication
-  name: Gc Mutual Bank Authentication
+  name: G&C Mutual Bank Authentication
   slug: gc-mutual-bank-authentication
   summary_line: none/oauth2/openIdConnect/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Gc Mutual Bank Domain Security
+  name: G&C Mutual Bank Domain Security
   slug: gc-mutual-bank-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: Retrieve and compare G&C Mutual Bank banking products
   slug: gc-mutual-bank-list-products
+  url: https://artifacts.apis.io/gc-mutual-bank/skills/gc-mutual-bank-list-products.md
 slug: gc-mutual-bank
 tags:
 - Finance

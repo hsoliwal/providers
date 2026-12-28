@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,7 +69,7 @@ common:
   type: ContributionGuide
   url: https://github.com/MyCryptoHQ/MyCrypto/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/MyCryptoHQ/MyCrypto/blob/master/LICENSE
 - group: auth
@@ -97,10 +109,26 @@ overview: 'MyCrypto is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   MyCrypto''s developer surface includes documentation, support, and 9 more developer resources.'
-random_paper: 15
+random_paper: 23
 score:
   band: emerging
-  composite: 16.7
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.55
+      facet: regulatory
+      mean: 19.5
+      score: 9.2
+      weight: 0.15
+    - against: base
+      contribution: 7.37
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    base: 11.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.16
   coverage:
     artifact_dirs: 4
     catalog_earned: 27.0
@@ -113,21 +141,22 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 48.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 16.7
+  previous_composite: 17.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -136,7 +165,7 @@ score:
 screenshot: https://apis.io/screenshots/mycrypto/mycrypto-2026-08-07T184516.png
 security:
 - kind: domain-security
-  name: Mycrypto Domain Security
+  name: MyCrypto Domain Security
   slug: mycrypto-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: mycrypto
@@ -148,6 +177,6 @@ tags:
 - Cryptocurrency
 - Web3
 - Open Source
-- Non-Custodial
+- Non-custodial
 website: https://mycrypto.com
 ---

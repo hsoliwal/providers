@@ -18,37 +18,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: three_quarters
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.7
-  scored_at: '2026-11-06'
+  score: 63.8
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 284
-  human_in_the_loop: 24
+- acting_count: 146
+  human_in_the_loop: 12
   name: Acquia Agentic Access
-  operation_count: 638
+  operation_count: 329
   slug: acquia-agentic-access
-  summary_line: 638 operations · 284 acting · 24 human-in-the-loop
+  summary_line: 329 operations · 146 acting · 12 human-in-the-loop
 api_count: 20
 apis:
 - description: Acquia Cloud Site Factory API is a powerful tool that allows developers to manage, customize, and automate various aspects of their websites and digital experiences. With this API, users can programma
@@ -534,7 +546,7 @@ apis:
     question: Can I see just the type and ID an entry points to, without the target's attributes?
   phrasing_ops: 8
   slug: acquia-content-api
-artifact_total: 126
+artifact_total: 130
 asyncapis:
 - description: ''
   name: Acquia Source Cms Webhooks
@@ -669,7 +681,7 @@ common:
   url: finops/acquia-finops.yml
 - group: other
   href: https://artifacts.apis.io/acquia/capabilities/acquia-capability-edges.yml
-  title: ''
+  title: Acquia Business Capability Map
   type: CapabilityMap
   url: capabilities/acquia-capability-edges.yml
 - group: other
@@ -716,31 +728,31 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/acquia
 - group: company
-  title: ''
+  title: Work with a Partner | Acquia
   type: Partners
   url: https://www.acquia.com/partners
 - group: company
-  title: ''
+  title: The Acquia Blog | Acquia
   type: Blog
   url: https://www.acquia.com/blog
 - group: learn
-  title: ''
+  title: Register for Upcoming and Recorded Webinars | Acquia
   type: Webinars
   url: https://www.acquia.com/events/online
 - group: auth
-  title: ''
+  title: Acquia Training & Certification | Acquia
   type: Certifications
   url: https://www.acquia.com/support/acquia-training-certification
 - group: start
-  title: ''
+  title: Acquia Developer Portal Homepage
   type: Portal
   url: https://dev.acquia.com/
 - group: operate
-  title: ''
+  title: Support Users Guide | Service Offerings | Acquia Product Documentation
   type: Support
   url: https://docs.acquia.com/service-offerings/support/support-users-guide#contacting-acquia-support
 - group: operate
-  title: ''
+  title: Acquia, Inc. Status
   type: StatusPage
   url: https://status.acquia.com/
 - group: build
@@ -763,6 +775,10 @@ common:
   title: ''
   type: Signup
   url: https://accounts.acquia.com/sign-up
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.acquia.com/integrations
 - group: build
   href: https://artifacts.apis.io/acquia/packages/acquia-packages.yml
   title: ''
@@ -901,6 +917,19 @@ common:
   title: ''
   type: HelpCenter
   url: https://support.acquia.com/
+- group: other
+  href: https://artifacts.apis.io/acquia/privacy/acquia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acquia-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/acquia/acquia-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/acquia/acquia-skills-private
 created: '2025-02-17'
 description: Acquia is a leading provider of digital experience management solutions for organizations looking to enhance their online presence. They offer a range of services, including cloud hosting, digital asset management, and content management, to help businesses create, manage, and optimize their websites and digital experiences.
 examples:
@@ -965,6 +994,15 @@ finops:
   slug: acquia-finops
   template: true
 image: /assets/icons/acquia.png
+integrations:
+- description: Native Drupal module integrations for Acquia Cloud, Content Hub, and Site Studio.
+  name: Drupal CMS
+- description: GitHub Actions workflows for Acquia Cloud deployment automation using Acquia CLI.
+  name: GitHub Actions
+- description: Headless Drupal with Next.js using Acquia CMS headless starter kit.
+  name: Next.js
+- description: Digital Asset Management integration via Widen Collective for media management in Drupal.
+  name: Acquia DAM
 json_schemas:
 - name: Agreement
   property_count: 10
@@ -1059,18 +1097,18 @@ modified: '2026-08-30'
 name: Acquia
 nav: Providers
 network: true
-overview: 'Acquia publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agreements API, Application Performance Monitoring Services API, and 20 more. Tagged areas include Content, Experience, Drupal, DXP, and CMS.
+overview: 'Acquia publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Account API, Agreements API, Application Performance Monitoring Services API, and 20 more. Tagged areas include Content, Experience, Drupal, DXP, and CMS.
 
 
   The Acquia catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Acquia''s developer surface includes authentication, engineering blog, developer portal, support, signup flow, CLI, changelog, and 46 more developer resources.'
+  Acquia''s developer surface includes authentication, engineering blog, developer portal, support, signup flow, CLI, changelog, and 50 more developer resources.'
 plans:
 - name: Acquia Plans Pricing
   plan_count: 8
   slug: acquia-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Acquia Rate Limits
@@ -1106,28 +1144,45 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 75.5
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 64.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.98
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 67.0
+    artifact_dirs: 42
+    catalog_earned: 62.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.0
+    catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 45.5
-    contract_quality: 62.4
-    developer_ergonomics: 75.0
+    access_clarity: 78.7
+    contract_governance: 31.8
+    contract_quality: 62.5
+    developer_ergonomics: 75.6
     discoverability: 65.0
-    operational_transparency: 65.8
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.5
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1143,9 +1198,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1159,7 +1214,7 @@ security:
 - kind: domain-security
   name: Acquia Domain Security
   slug: acquia-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Acquia Vulnerability Disclosure
   slug: acquia-vulnerability-disclosure

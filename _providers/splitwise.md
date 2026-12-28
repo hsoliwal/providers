@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://secure.splitwise.com/api/v3.0
@@ -67,6 +79,7 @@ apis:
   slug: splitwise-notifications-api
 - baseURL: https://secure.splitwise.com/api/v3.0
   baseurl_source: declared
+  conformant_ops: 2
   description: The other API from Splitwise — 2 operation(s) for other.
   name: Splitwise Other API
   slug: splitwise-other-api
@@ -99,6 +112,11 @@ collections:
   name: Splitwise comments users API
   slug: open-splitwise-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/splitwise/capabilities/splitwise-capability-edges.yml
+  title: Splitwise Business Capability Map
+  type: CapabilityMap
+  url: capabilities/splitwise-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -224,6 +242,21 @@ common:
   title: ''
   type: Website
   url: https://www.splitwise.com
+- group: commercial
+  href: https://artifacts.apis.io/splitwise/terms/splitwise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/splitwise-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/splitwise/privacy/splitwise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/splitwise-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/splitwise/eligibility/splitwise-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/splitwise-eligibility.yml
 created: '2026-07-17'
 description: Splitwise is an expense-sharing and bill-splitting service that helps roommates, travel groups, couples, and friends track shared costs and settle up fairly. Its public Self-Serve REST API (v3.0) lets third-party applications read and manage a user's groups, friends, expenses, comments, and notifications on that user's behalf, authenticating with OAuth 2.0 or a personal API key. Splitwise was added to the API Evangelist network from a venture-capital portfolio lead and has been enriched from its public developer documentation and OpenAPI specification.
 image: https://www.splitwise.com/assets/press/logos/sw.svg
@@ -232,14 +265,14 @@ modified: '2026-10-06'
 name: Splitwise
 nav: Providers
 network: true
-overview: 'Splitwise publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Expenses API, Friends API, and 4 more. Tagged areas include Company, Consumer, Expense Management, Personal Finance, and Bill Splitting.
+overview: 'Splitwise publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Comments API, Expenses API, Friends API, and 4 more. Tagged areas include Company, Consumer, Expense Management, Personal Finance, and Bill Splitting.
 
 
   The Splitwise catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Splitwise''s developer surface includes authentication, documentation, API reference, signup flow, engineering blog, and 22 more developer resources.'
-random_paper: 12
+  Splitwise''s developer surface includes authentication, documentation, API reference, signup flow, engineering blog, and 26 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -260,9 +293,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.5
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.74
+      facet: regulatory
+      mean: 19.5
+      score: 37.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.07
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -270,13 +320,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 45.7
-    developer_ergonomics: 42.3
+    contract_quality: 51.3
+    developer_ergonomics: 41.3
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 40.5
+    operational_transparency: 21.4
+  previous_composite: 43.1
   provenance:
     conformance: derived
     contracts:
@@ -291,9 +341,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 36.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -316,8 +366,10 @@ skill_count: 2
 skills:
 - name: splitwise-check-group-balances
   slug: splitwise-check-group-balances
+  url: https://artifacts.apis.io/splitwise/skills/splitwise-check-group-balances.md
 - name: splitwise-log-shared-expense
   slug: splitwise-log-shared-expense
+  url: https://artifacts.apis.io/splitwise/skills/splitwise-log-shared-expense.md
 slug: splitwise
 tags:
 - Company

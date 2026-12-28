@@ -18,37 +18,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 3
+- acting_count: 5
   human_in_the_loop: 1
   name: Keyframe Labs Agentic Access
-  operation_count: 8
+  operation_count: 13
   slug: keyframe-labs-agentic-access
-  summary_line: 8 operations · 3 acting · 1 human-in-the-loop
+  summary_line: 13 operations · 5 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.keyframelabs.com/v1
@@ -96,6 +108,11 @@ collections:
   name: Sessions LLM models Voices API
   slug: open-keyframe-labs-voices-api
 common:
+- group: other
+  href: https://artifacts.apis.io/keyframe-labs/capabilities/keyframe-labs-capability-edges.yml
+  title: Keyframe Labs Business Capability Map
+  type: CapabilityMap
+  url: capabilities/keyframe-labs-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/keyframe-labs/plans/keyframe-labs-plans-pricing.yml
   title: ''
@@ -244,13 +261,13 @@ modified: '2026-07-19'
 name: Keyframe Labs
 nav: Providers
 network: true
-overview: 'Keyframe Labs publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including LLM models API, Meet bots API, Sessions API, and 3 more. Tagged areas include Company, Artificial Intelligence, Avatars, Video, and Conversational AI.
+overview: 'Keyframe Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including LLM models API, Meet bots API, Sessions API, and 3 more. Tagged areas include Company, Artificial Intelligence, Avatars, Video, and Conversational AI.
 
 
   The Keyframe Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Keyframe Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 22 more developer resources.'
+  Keyframe Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 23 more developer resources.'
 plans:
 - name: Keyframe Labs Plans Pricing
   plan_count: 5
@@ -258,7 +275,7 @@ plans:
 - name: Keyframe Labs Price Estimates
   plan_count: 0
   slug: keyframe-labs-price-estimates
-random_paper: 19
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -274,22 +291,39 @@ rules:
   slug: keyframe-labs-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 44.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 17.9
+      score: 9.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.32
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 50.8
-    developer_ergonomics: 66.1
+    contract_quality: 60.7
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -297,15 +331,15 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 44.0
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 54.5
-      total: 11
+      marker_coverage: 100.0
+      total: 6
     mcp: derived
     skills: derived
   regulatory:
@@ -313,9 +347,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -334,8 +368,10 @@ skill_count: 2
 skills:
 - name: Send a Keyframe persona into a meeting
   slug: keyframe-labs-meeting-persona-bot
+  url: https://artifacts.apis.io/keyframe-labs/skills/keyframe-labs-meeting-persona-bot.md
 - name: Start a Keyframe persona session
   slug: keyframe-labs-start-persona-session
+  url: https://artifacts.apis.io/keyframe-labs/skills/keyframe-labs-start-persona-session.md
 slug: keyframe-labs
 tags:
 - Company

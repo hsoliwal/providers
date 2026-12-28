@@ -15,34 +15,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 47.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Coil Trade Agentic Access
+  name: Coil Agentic Access
   operation_count: 52
   slug: coil-trade-agentic-access
   summary_line: 52 operations · 3 acting
@@ -85,6 +97,11 @@ apis:
   slug: coil-trade-verification-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/coil-trade/capabilities/coil-trade-capability-edges.yml
+  title: Coil Business Capability Map
+  type: CapabilityMap
+  url: capabilities/coil-trade-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/coil-trade/agentic-access/coil-trade-agentic-access.yml
   title: ''
@@ -186,6 +203,10 @@ common:
   title: ''
   type: Website
   url: https://coil.trade/
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://coil.trade/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Coil is a solo-built AI-powered stock scanner that provides real-time market data and trading signals for users and AI agents. It offers a live board, a scanner tool, and an MCP server for agents to access market information programmatically. The platform emphasizes honesty, transparency, and privacy, with clear rules governing claims and data usage. Coil aims to empower both individuals and automated agents in making informed trading decisions.
 image: https://coil.trade/assets/img/og-cover.png?v=9
@@ -194,14 +215,14 @@ modified: '2026-11-04'
 name: Coil
 nav: Providers
 network: true
-overview: 'Coil publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access & Keys API, Change Detection API, Coil Live API, and 4 more. Tagged areas include Finance, Artificial Intelligence, Stock-Scanner, Real-Time Data, and Trading.
+overview: 'Coil publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Access & Keys API, Change Detection API, Coil Live API, and 4 more. Tagged areas include Finance, Artificial Intelligence, Stock-Scanner, Real-Time Data, and Trading.
 
 
   The Coil catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Coil''s developer surface includes authentication, documentation, engineering blog, API reference, and 18 more developer resources.'
-random_paper: 12
+  Coil''s developer surface includes authentication, documentation, engineering blog, API reference, and 20 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -217,21 +238,40 @@ rules:
   slug: coil-trade-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.03
+      facet: regulatory
+      mean: 20.6
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.72
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 51.1
-    developer_ergonomics: 32.7
-    discoverability: 66.1
-    operational_transparency: 15.8
+    contract_quality: 57.7
+    developer_ergonomics: 32.0
+    discoverability: 83.9
+    operational_transparency: 14.3
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -246,26 +286,27 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Coil Trade Authentication
+  name: Coil Authentication
   slug: coil-trade-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Coil Trade Domain Security
+  name: Coil Domain Security
   slug: coil-trade-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: coil-trade-market-overview
   slug: coil-trade-market-overview
+  url: https://artifacts.apis.io/coil-trade/skills/coil-trade-market-overview.md
 slug: coil-trade
 tags:
 - Finance

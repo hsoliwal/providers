@@ -15,53 +15,95 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
-  human_in_the_loop: 7
-  name: Frayt Agentic Access
+  human_in_the_loop: 1
+  name: FRAYT Agentic Access
   operation_count: 8
   slug: frayt-agentic-access
-  summary_line: 8 operations · 7 acting · 7 human-in-the-loop
+  summary_line: 8 operations · 7 acting · 1 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://api.frayt.com/api/v2.2/
   baseurl_source: declared
   description: The match estimates API from FRAYT — 2 operation(s) for match estimates.
   name: FRAYT match estimates API
+  phrasing_intents:
+  - id: FraytElixirWeb.API.V2x2.MatchEstimateController.create
+    intent: Get a price quote for a match
+    question: How do I get a price quote for a freight pickup and delivery before creating the match?
+  - id: FraytElixirWeb.API.V2x2.MatchEstimateController.update
+    intent: Update or authorize a match estimate
+    question: Can I change the stops on a quote before authorizing it?
+  phrasing_ops: 2
   slug: frayt-match-estimates-api
 - baseURL: https://api.frayt.com/api/v2.2/
   baseurl_source: declared
   description: The matches API from FRAYT — 3 operation(s) for matches.
   name: FRAYT Matches API
+  phrasing_intents:
+  - id: FraytElixirWeb.API.V2x2.MatchController.create
+    intent: Create a freight match
+    question: How do I book a same-day or dash delivery for a shipment?
+  - id: FraytElixirWeb.API.V2x2.MatchController.delete
+    intent: Cancel a freight match
+    question: How do I cancel a freight match I no longer need?
+  - id: FraytElixirWeb.API.V2x2.MatchController.show
+    intent: Get a freight match
+    question: What stops and pickup time are on a freight match?
+  - id: FraytElixirWeb.API.V2x2.MatchController.update
+    intent: Update a freight match
+    question: Can I change the pickup time on an existing freight match?
+  - id: FraytElixirWeb.API.V2x2.MatchStopController.update
+    intent: Set a driver tip on a stop
+    question: How do I add a tip for the driver on a freight stop?
+  phrasing_ops: 5
   slug: frayt-matches-api
 - baseURL: https://api.frayt.com/api/v2.2/
   baseurl_source: declared
   description: The oauth API from FRAYT — 1 operation(s) for oauth.
   name: FRAYT OAUTH API
+  phrasing_intents:
+  - id: FraytElixirWeb.API.OauthController.authenticate
+    intent: Get an OAuth bearer token
+    question: How do I get a bearer token to call the protected FRAYT API?
+  phrasing_ops: 1
   slug: frayt-oauth-api
 artifact_total: 24
 asyncapis:
@@ -71,7 +113,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/frayt/capabilities/frayt-capability-edges.yml
-  title: ''
+  title: FRAYT Business Capability Map
   type: CapabilityMap
   url: capabilities/frayt-capability-edges.yml
 - group: docs
@@ -212,7 +254,7 @@ description: FRAYT (Frayt Technologies, Inc., Cincinnati, Ohio) operates an on-d
 finops:
 - has_sources: true
   method: derived
-  name: Frayt Finops
+  name: FRAYT Finops
   primary_unit: ''
   service_category: ''
   slug: frayt-finops
@@ -256,7 +298,7 @@ modified: '2026-08-16'
 name: FRAYT
 nav: Providers
 network: true
-overview: 'FRAYT publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: match estimates API, Matches API, and OAUTH API. Tagged areas include Company, Last Mile Delivery, Logistics, Couriers, and On-Demand Delivery.
+overview: 'FRAYT publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: match estimates API, Matches API, and OAUTH API. Tagged areas include Company, Last Mile Delivery, Logistics, Couriers, and On-Demand Delivery.
 
 
   The FRAYT catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -264,13 +306,13 @@ overview: 'FRAYT publishes 3 API contracts indexed on the [APIs.io](https://apis
 
   FRAYT''s developer surface includes documentation, engineering blog, support, signup flow, and 26 more developer resources.'
 plans:
-- name: Frayt Plans Pricing
+- name: FRAYT Plans Pricing
   plan_count: 0
   slug: frayt-plans-pricing
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 0
-  name: Frayt Rate Limits
+  name: FRAYT Rate Limits
   slug: frayt-rate-limits
 rules:
 - authorship: generated
@@ -287,23 +329,40 @@ rules:
   slug: frayt-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.51
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 71.6
-    developer_ergonomics: 73.2
-    discoverability: 80.4
-    operational_transparency: 10.5
-  previous_composite: 49.7
+    contract_quality: 73.0
+    developer_ergonomics: 71.5
+    discoverability: 82.1
+    operational_transparency: 11.9
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,9 +378,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -329,21 +388,24 @@ score:
 screenshot: https://apis.io/screenshots/frayt/frayt-2026-09-02T145540.png
 security:
 - kind: authentication
-  name: Frayt Authentication
+  name: FRAYT Authentication
   slug: frayt-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Frayt Domain Security
+  name: FRAYT Domain Security
   slug: frayt-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: frayt-amend-or-cancel-delivery
   slug: frayt-amend-or-cancel-delivery
+  url: https://artifacts.apis.io/frayt/skills/frayt-amend-or-cancel-delivery.md
 - name: frayt-quote-and-book-delivery
   slug: frayt-quote-and-book-delivery
+  url: https://artifacts.apis.io/frayt/skills/frayt-quote-and-book-delivery.md
 - name: frayt-track-delivery-lifecycle
   slug: frayt-track-delivery-lifecycle
+  url: https://artifacts.apis.io/frayt/skills/frayt-track-delivery-lifecycle.md
 slug: frayt
 tags:
 - Company

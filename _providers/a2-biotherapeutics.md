@@ -16,30 +16,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 46.2
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://www.a2bio.com/wp-json/
@@ -178,6 +190,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/a2-biotherapeutics-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/a2-biotherapeutics/terms/a2-biotherapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/a2-biotherapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/a2-biotherapeutics/privacy/a2-biotherapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/a2-biotherapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/a2-biotherapeutics/eligibility/a2-biotherapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/a2-biotherapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/a2-biotherapeutics/data-license/a2-biotherapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/a2-biotherapeutics-data-license.yml
 created: '2026-08-02'
 description: A2 Biotherapeutics (A2 Bio) is a clinical-stage biotechnology company headquartered in Agoura Hills, California, founded in 2018 by Alexander Kamb, Michael Gallo and Paul Kang. It develops logic-gated cell therapies for solid tumors on its proprietary Tmod platform, a two-receptor activator/blocker design that lets an engineered T cell attack tumor cells which have lost an HLA allele while sparing normal cells that retain it. A2 Bio operates no developer API programme and publishes no product, clinical or research API. It is catalogued here because its corporate website runs a live WordPress REST API with 298 discoverable routes, and because that same install exposes two Model Context Protocol servers guarded by an OAuth 2.1 authorization server the host advertises through RFC 8414 and RFC 9728 metadata.
 image: https://www.a2bio.com/wp-content/uploads/A2-Bio-Email-Logo-200-x-200.jpg
@@ -196,7 +228,7 @@ overview: 'A2 Biotherapeutics is listed with 2 APIs on the [APIs.io](https://api
   The A2 Biotherapeutics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  A2 Biotherapeutics'' developer surface includes engineering blog, authentication, and 24 more developer resources.'
+  A2 Biotherapeutics'' developer surface includes engineering blog, authentication, and 28 more developer resources.'
 random_paper: 3
 rules:
 - authorship: generated
@@ -217,21 +249,38 @@ scopes:
   slug: a2-biotherapeutics-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.34
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 16.5
-    developer_ergonomics: 20.8
+    contract_quality: 20.2
+    developer_ergonomics: 25.0
     discoverability: 61.7
     operational_transparency: 0.0
   jurisdiction:
@@ -241,7 +290,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.4
+  previous_composite: 27.3
   provenance:
     conformance: derived
     contracts:
@@ -256,9 +305,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -277,8 +326,10 @@ skill_count: 2
 skills:
 - name: Discover the A2 Biotherapeutics API and MCP surface
   slug: a2-biotherapeutics-discover-surface
+  url: https://artifacts.apis.io/a2-biotherapeutics/skills/a2-biotherapeutics-discover-surface.md
 - name: Read the A2 Biotherapeutics newsroom
   slug: a2-biotherapeutics-read-newsroom
+  url: https://artifacts.apis.io/a2-biotherapeutics/skills/a2-biotherapeutics-read-newsroom.md
 slug: a2-biotherapeutics
 tags:
 - Company

@@ -11,38 +11,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-06'
+  score: 47.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Twmarketdata Com Agentic Access
+  name: twmarketdata-com Agentic Access
   operation_count: 9
   slug: twmarketdata-com-agentic-access
   summary_line: 9 operations
@@ -52,24 +63,64 @@ apis:
   baseurl_source: declared
   description: The Capital Flow API from twmarketdata-com — 1 operation(s) for capital flow.
   name: twmarketdata-com Capital Flow API
+  phrasing_intents:
+  - id: get_institutional_flow
+    intent: Get institutional flow data
+    question: How much are the three institutional investors buying or selling for a stock?
+  phrasing_ops: 1
   slug: twmarketdata-com-capital-flow-api
 - baseURL: https://api.twmarketdata.com
   baseurl_source: declared
   description: The Datasets API from twmarketdata-com — 4 operation(s) for datasets.
   name: twmarketdata-com Datasets API
+  phrasing_intents:
+  - id: get_tpex_daily_price
+    intent: Get daily prices for over-the-counter stocks
+    question: Where can I get daily prices and volume for TPEX-listed stocks?
+  - id: get_technical_indicators
+    intent: Get technical indicators from price data
+    question: What technical indicators can I compute from price data?
+  - id: get_valuation_data
+    intent: Get valuation metrics for a stock
+    question: What P/E, P/B and dividend yield are available for a stock?
+  - id: get_issuer_profile
+    intent: Get issuer profile and listing information
+    question: What industry and listing type is a company in?
+  phrasing_ops: 4
   slug: twmarketdata-com-datasets-api
 - baseURL: https://api.twmarketdata.com
   baseurl_source: declared
   description: The Fundamentals API from twmarketdata-com — 3 operation(s) for fundamentals.
   name: twmarketdata-com Fundamentals API
+  phrasing_intents:
+  - id: get_monthly_revenue
+    intent: Get a company's monthly revenue
+    question: How much revenue has a company made each month?
+  - id: get_income_statement
+    intent: Get a company's quarterly income statement
+    question: What are a company's quarterly earnings and expenses?
+  - id: get_balance_sheet
+    intent: Get a company's quarterly balance sheet
+    question: What does a company's balance sheet look like each quarter?
+  phrasing_ops: 3
   slug: twmarketdata-com-fundamentals-api
 - baseURL: https://api.twmarketdata.com
   baseurl_source: declared
   description: The Market Prices API from twmarketdata-com — 1 operation(s) for market prices.
   name: twmarketdata-com Market Prices API
+  phrasing_intents:
+  - id: get_twse_daily_price
+    intent: Get daily prices for a listed stock
+    question: Can I get daily closing prices for a TWSE stock to chart its price trend?
+  phrasing_ops: 1
   slug: twmarketdata-com-market-prices-api
-artifact_total: 20
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/twmarketdata-com/capabilities/twmarketdata-com-capability-edges.yml
+  title: twmarketdata-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/twmarketdata-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/twmarketdata-com/agentic-access/twmarketdata-com-agentic-access.yml
   title: ''
@@ -212,6 +263,21 @@ common:
   title: ''
   type: Support
   url: https://twmarketdata.com/en/faqs
+- group: commercial
+  href: https://artifacts.apis.io/twmarketdata-com/terms/twmarketdata-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/twmarketdata-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/twmarketdata-com/privacy/twmarketdata-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/twmarketdata-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/twmarketdata-com/eligibility/twmarketdata-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/twmarketdata-com-eligibility.yml
 created: '2026-10-31'
 description: TW Market Data (TWMD) provides comprehensive Taiwan stock market data APIs designed for AI agents and developers. It offers real‑time and historical data on equities, ETFs, indices, and financial metrics, sourced from official exchanges such as TWSE and TPEx. The platform includes free 30‑day trial access, detailed documentation, and tools for data integration, supporting quantitative analysis and automated workflows.
 image: https://twmarketdata.com/brand/logo-mark.png
@@ -248,21 +314,21 @@ modified: '2026-10-31'
 name: twmarketdata-com
 nav: Providers
 network: true
-overview: 'twmarketdata-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capital Flow API, Datasets API, Fundamentals API, and 1 more. Tagged areas include Company, Finance, Market Data, and Taiwan.
+overview: 'twmarketdata-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Capital Flow API, Datasets API, Fundamentals API, and 1 more. Tagged areas include Company, Finance, Market Data, and Taiwan.
 
 
   The twmarketdata-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  twmarketdata-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 24 more developer resources.'
+  twmarketdata-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 28 more developer resources.'
 plans:
-- name: Twmarketdata Com Plans Pricing
+- name: twmarketdata-com Plans Pricing
   plan_count: 0
   slug: twmarketdata-com-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Twmarketdata Com Rate Limits
+  name: twmarketdata-com Rate Limits
   slug: twmarketdata-com-rate-limits
 rules:
 - authorship: generated
@@ -277,29 +343,35 @@ rules:
     info: 1
     warn: 1
   slug: twmarketdata-com-rules
-scopes:
-- name: Twmarketdata Com Scopes
-  scope_count: 0
-  slug: twmarketdata-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.0
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 20.6
+      score: 23.0
+      weight: 0.15
+    base: 53.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.18
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 66.3
-    developer_ergonomics: 41.0
-    discoverability: 56.7
-    operational_transparency: 18.4
+    contract_quality: 74.8
+    developer_ergonomics: 62.1
+    discoverability: 66.7
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -307,7 +379,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 53.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -323,28 +401,29 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/twmarketdata-com/twmarketdata-com-2026-11-03T145326.png
 security:
 - kind: authentication
-  name: Twmarketdata Com Authentication
+  name: twmarketdata-com Authentication
   slug: twmarketdata-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Twmarketdata Com Domain Security
+  name: twmarketdata-com Domain Security
   slug: twmarketdata-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: twmarketdata-com-main
   slug: twmarketdata-com-main
+  url: https://artifacts.apis.io/twmarketdata-com/skills/twmarketdata-com-main.md
 slug: twmarketdata-com
 tags:
 - Company

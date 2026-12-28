@@ -16,33 +16,54 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
 common:
-- group: company
+- group: other
+  href: https://artifacts.apis.io/humane/hosts/humane-hosts.yml
   title: ''
-  type: Website
-  url: https://humane.com/
+  type: Hosts
+  url: hosts/humane-hosts.yml
+coverage:
+  checked: '2026-12-06'
+  detail: humane.com does not resolve (no DNS A record) and the company is defunct with no API surface.
+  evidence:
+  - status: unreachable
+    url: https://humane.com/
+  reason: not-a-software-company
+  state: none
 created: '2026-07-17'
 description: Humane was a consumer AI hardware startup, founded by former Apple engineers, best known for the AI Pin — a screenless, wearable AI-powered device — and its companion Cosmos operating system and Humane.Center cloud service. The company was acquired by HP in early 2025, the AI Pin was discontinued, and its cloud services and humane.com domain were taken offline. It was surfaced as a portfolio company of Kindred Ventures and added to the API Evangelist network for enrichment. As of this pass the company has no reachable web, developer, or API surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/humane.png
@@ -52,12 +73,12 @@ name: Humane
 nav: Providers
 network: true
 overview: Humane is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Artificial Intelligence, Hardware, and Wearables.
-random_paper: 14
+random_paper: 38
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 1
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -77,16 +98,18 @@ score:
     owner: catalog
     reasons:
     - owner: catalog
-      reason: never_enriched
+      reason: no_resolvable_host
   previous_composite: 0.0
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -101,5 +124,4 @@ tags:
 - Wearables
 - Consumer Electronics
 - Defunct
-website: https://humane.com/
 ---

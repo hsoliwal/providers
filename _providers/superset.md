@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 7
 common:
@@ -54,7 +66,7 @@ common:
   url: mcp/superset-mcp.yml
 - group: other
   href: https://artifacts.apis.io/superset/a2a/superset-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/superset-a2a.yml
 created: '2026-07-17'
@@ -69,7 +81,7 @@ name: Superset
 nav: Providers
 network: true
 overview: Superset is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company and A2A.
-random_paper: 3
+random_paper: 11
 scopes:
 - name: Superset Scopes
   scope_count: 4
@@ -77,7 +89,18 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: minimal
-  composite: 6.5
+  composite: 8.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 8.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.59
   coverage:
     artifact_dirs: 15
     catalog_earned: 15.0
@@ -90,7 +113,7 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 1.8
+    developer_ergonomics: 11.0
     discoverability: 38.3
     operational_transparency: 0.0
   needs_work:
@@ -99,7 +122,7 @@ score:
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-  previous_composite: 6.5
+  previous_composite: 8.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -109,9 +132,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -130,10 +153,13 @@ skill_count: 3
 skills:
 - name: Create a workspace and run an agent
   slug: superset-create-workspace-and-run-agent
+  url: https://artifacts.apis.io/superset/skills/superset-create-workspace-and-run-agent.md
 - name: Create and track tasks
   slug: superset-manage-tasks
+  url: https://artifacts.apis.io/superset/skills/superset-manage-tasks.md
 - name: Schedule and run an automation
   slug: superset-schedule-automation
+  url: https://artifacts.apis.io/superset/skills/superset-schedule-automation.md
 slug: superset
 tags:
 - Company

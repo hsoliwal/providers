@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Surge Ai Agentic Access
+  name: Surge AI Agentic Access
   operation_count: 18
   slug: surge-ai-agentic-access
   summary_line: 18 operations · 10 acting
@@ -112,7 +124,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/surge-ai/capabilities/surge-ai-capability-edges.yml
-  title: ''
+  title: Surge AI Business Capability Map
   type: CapabilityMap
   url: capabilities/surge-ai-capability-edges.yml
 - group: design
@@ -194,7 +206,7 @@ common:
   type: IssueTracker
   url: https://github.com/surge-ai/surge-python/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/surge-ai/surge-python/blob/main/LICENSE
 - group: agent
@@ -237,11 +249,11 @@ common:
   type: Console
   url: https://app.surgehq.ai
 - group: build
-  title: ''
+  title: Surge Python SDK
   type: SDKs
   url: https://github.com/surge-ai/surge-python
 - group: build
-  title: ''
+  title: surge-api on PyPI
   type: SDKs
   url: https://pypi.org/project/surge-api/
 - group: build
@@ -249,7 +261,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/surge-ai
 - group: build
-  title: ''
+  title: Surge Toxicity Dataset
   type: GitHubRepository
   url: https://github.com/surge-ai/toxicity
 - group: company
@@ -273,7 +285,7 @@ common:
   type: StatusPage
   url: https://status.surgehq.ai/
 - group: docs
-  title: ''
+  title: Enterprise Guides
   type: Guides
   url: https://surgehq.ai/guides
 - group: start
@@ -292,6 +304,31 @@ common:
   title: ''
   type: X
   url: https://x.com/HelloSurgeAI
+- group: commercial
+  href: https://artifacts.apis.io/surge-ai/terms/surge-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/surge-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/surge-ai/privacy/surge-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/surge-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/surge-ai/eligibility/surge-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/surge-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/surge-ai/ai-preferences/surge-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/surge-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/surge-ai/data-license/surge-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/surge-ai-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: Surge's API reference at app.surgehq.ai/docs/api redirects to app.surgehq.ai/customers/sign_in, so the only public description of the API is the open-source surge-python SDK.
@@ -332,7 +369,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Surge Ai Finops
+  name: Surge AI Finops
   primary_unit: ''
   service_category: API
   slug: surge-ai-finops
@@ -374,21 +411,21 @@ modified: '2026-10-27'
 name: Surge AI
 nav: Providers
 network: true
-overview: 'Surge AI publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Projects API, Tasks API, Teams API, and 11 more. Tagged areas include Human Data, RLHF, SFT, Rubrics, and Verifiers.
+overview: 'Surge AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Projects API, Tasks API, Teams API, and 11 more. Tagged areas include Human Data, RLHF, SFT, Rubrics, and Verifiers.
 
 
   The Surge AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Surge AI''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, developer console, engineering blog, and 34 more developer resources.'
+  Surge AI''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, developer console, engineering blog, and 39 more developer resources.'
 plans:
-- name: Surge Ai Plans Pricing
+- name: Surge AI Plans Pricing
   plan_count: 0
   slug: surge-ai-plans-pricing
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 0
-  name: Surge Ai Rate Limits
+  name: Surge AI Rate Limits
   slug: surge-ai-rate-limits
 rules:
 - authorship: generated
@@ -404,27 +441,49 @@ rules:
     warn: 1
   slug: surge-ai-rules
 score:
-  band: thin
-  composite: 37.5
+  band: developing
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 17.9
+      score: 19.8
+      weight: 0.15
+    - against: base
+      contribution: -4.88
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.48
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 58.9
-    developer_ergonomics: 58.9
+    contract_quality: 66.1
+    developer_ergonomics: 59.9
     discoverability: 57.1
-    operational_transparency: 18.4
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 41.3
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -440,9 +499,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -450,23 +509,27 @@ score:
 screenshot: https://apis.io/screenshots/surge-ai/surge-ai-2026-06-20T194733.png
 security:
 - kind: authentication
-  name: Surge Ai Authentication
+  name: Surge AI Authentication
   slug: surge-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Surge Ai Domain Security
+  name: Surge AI Domain Security
   slug: surge-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4
 skills:
 - name: collect-task-responses
   slug: surge-ai-collect-task-responses
+  url: https://artifacts.apis.io/surge-ai/skills/surge-ai-collect-task-responses.md
 - name: create-and-launch-a-labeling-project
   slug: surge-ai-create-and-launch-a-labeling-project
+  url: https://artifacts.apis.io/surge-ai/skills/surge-ai-create-and-launch-a-labeling-project.md
 - name: manage-project-lifecycle
   slug: surge-ai-manage-project-lifecycle
+  url: https://artifacts.apis.io/surge-ai/skills/surge-ai-manage-project-lifecycle.md
 - name: seed-gold-standards
   slug: surge-ai-seed-gold-standards
+  url: https://artifacts.apis.io/surge-ai/skills/surge-ai-seed-gold-standards.md
 slug: surge-ai
 tags:
 - Human Data

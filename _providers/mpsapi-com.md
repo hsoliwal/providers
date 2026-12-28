@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Provides access to mobile and residential proxy endpoints via REST. Supports reseller and direct developer usage with API key authentication.
@@ -48,7 +60,7 @@ apis:
 - description: 'mpsapi-com API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: mpsapi-com API
   slug: mpsapi-com-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: operate
   href: https://artifacts.apis.io/mpsapi-com/rate-limits/mpsapi-com-rate-limits.yml
@@ -148,6 +160,26 @@ common:
   title: ''
   type: Support
   url: https://mpsapi.com/en/
+- group: commercial
+  href: https://artifacts.apis.io/mpsapi-com/terms/mpsapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mpsapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mpsapi-com/privacy/mpsapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mpsapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mpsapi-com/eligibility/mpsapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mpsapi-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mpsapi-com/data-license/mpsapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mpsapi-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: OpenAPI spec is mentioned in llms.txt but requires API key authentication, preventing public access.
@@ -183,15 +215,15 @@ overview: 'mpsapi-com is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The mpsapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  mpsapi-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 16 more developer resources.'
+  mpsapi-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
 plans:
-- name: Mpsapi Com Plans Pricing
+- name: mpsapi-com Plans Pricing
   plan_count: 3
   slug: mpsapi-com-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Mpsapi Com Rate Limits
+  name: mpsapi-com Rate Limits
   slug: mpsapi-com-rate-limits
 rules:
 - authorship: generated
@@ -206,30 +238,42 @@ rules:
     info: 1
     warn: 1
   slug: mpsapi-com-rules
-scopes:
-- name: Mpsapi Com Scopes
-  scope_count: 0
-  slug: mpsapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.2
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 37.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.41
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 68.2
     catalog_earned_first_party: 20.0
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 17.6
-    developer_ergonomics: 35.0
-    discoverability: 56.7
-    operational_transparency: 21.1
-  previous_composite: 39.2
+    contract_quality: 19.7
+    developer_ergonomics: 50.5
+    discoverability: 66.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.4
   provenance:
     conformance: derived
     contracts:
@@ -244,10 +288,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -255,11 +299,11 @@ score:
 screenshot: https://apis.io/screenshots/mpsapi-com/mpsapi-com-2026-11-03T135900.png
 security:
 - kind: authentication
-  name: Mpsapi Com Authentication
+  name: mpsapi-com Authentication
   slug: mpsapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mpsapi Com Domain Security
+  name: mpsapi-com Domain Security
   slug: mpsapi-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: mpsapi-com

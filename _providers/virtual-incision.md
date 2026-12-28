@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Virtual Incision website at virtualincision.com: the route index of the site''s content management system, catalogued as one site surface rather than as s'
@@ -188,6 +200,26 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/virtual-incision-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/virtual-incision/terms/virtual-incision-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/virtual-incision-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/virtual-incision/privacy/virtual-incision-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/virtual-incision-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/virtual-incision/eligibility/virtual-incision-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/virtual-incision-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/virtual-incision/data-license/virtual-incision-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/virtual-incision-data-license.yml
 created: '2026-09-04'
 description: 'Virtual Incision Corporation is a Lincoln, Nebraska surgical robotics company, spun out of the University of Nebraska in 2006, that builds MIRA — the Miniaturized In vivo Robotic Assistant — and defined the miniaturized robotic-assisted surgery (miniRAS) category. MIRA is a roughly two-pound, tray-to-table robot inserted through a single umbilical incision, designed to make any operating room robot-ready in minutes. It won FDA De Novo authorization for colectomy in 2024 and 510(k) clearance for benign hysterectomy in 2026. Virtual Incision publishes no product or developer API: MIRA is regulated capital equipment, not a platform. The machine-readable surface on virtualincision.com is the anonymously readable WordPress REST API (newsroom, MIRA pages, events, jobs, media) plus a live but OAuth-gated WordPress MCP Adapter endpoint advertised by RFC 8414 and RFC 9728 discovery documents. The company publishes a coordinated vulnerability disclosure policy under FDA Section 524B.'
 image: https://virtualincision.com/wp-content/uploads/2022/07/VIC-logo-icon-400.png
@@ -203,7 +235,7 @@ network: true
 overview: 'Virtual Incision is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Medical Devices, Surgical Robotics, Robotics, and Healthcare.
 
 
-  Virtual Incision''s developer surface includes engineering blog, support, authentication, code examples, and 26 more developer resources.'
+  Virtual Incision''s developer surface includes engineering blog, support, authentication, code examples, and 30 more developer resources.'
 plans:
 - name: Virtual Incision Plans Pricing
   plan_count: 0
@@ -219,24 +251,35 @@ scopes:
   slug: virtual-incision-scopes
   summary_line: 1 scope · authorization_code
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.04
+      facet: regulatory
+      mean: 12.1
+      score: 32.4
+      weight: 0.15
+    base: 24.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.61
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 6.5
-    developer_ergonomics: 25.6
+    contract_quality: 7.8
+    developer_ergonomics: 29.7
     discoverability: 66.7
-    operational_transparency: 13.2
-  previous_composite: 26.3
+    operational_transparency: 14.3
+  previous_composite: 27.6
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -246,9 +289,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -272,10 +315,13 @@ skill_count: 3
 skills:
 - name: virtual-incision-careers-watch
   slug: virtual-incision-careers-watch
+  url: https://artifacts.apis.io/virtual-incision/skills/virtual-incision-careers-watch.md
 - name: virtual-incision-media-assets
   slug: virtual-incision-media-assets
+  url: https://artifacts.apis.io/virtual-incision/skills/virtual-incision-media-assets.md
 - name: virtual-incision-newsroom-monitor
   slug: virtual-incision-newsroom-monitor
+  url: https://artifacts.apis.io/virtual-incision/skills/virtual-incision-newsroom-monitor.md
 slug: virtual-incision
 tags:
 - Company

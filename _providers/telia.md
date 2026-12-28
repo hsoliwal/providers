@@ -16,34 +16,46 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Telia Agentic Access
+  name: Telia Company Agentic Access
   operation_count: 2
   slug: telia-agentic-access
   summary_line: 2 operations
@@ -122,13 +134,23 @@ apis:
   baseurl_source: declared
   description: Retrieves a list of geographic sites based on the provided site id or other fields.
   name: Telia Company List Geographic Site API
+  phrasing_intents:
+  - id: listGeographicSite
+    intent: List geographic sites
+    question: Which geographic sites exist in a country?
+  phrasing_ops: 1
   slug: telia-listgeographicsite-api
 - baseURL: https://api-garden.teliacompany.com/v1/api/mef/geographicSiteManagement
   baseurl_source: declared
   description: Retrieves detailed information for a specific geographic site using its ID.
   name: Telia Company Retrieve Geographic Site API
+  phrasing_intents:
+  - id: retrieveGeographicSite
+    intent: Get a geographic site by ID
+    question: How do I look up a geographic site by its ID?
+  phrasing_ops: 1
   slug: telia-retrievegeographicsite-api
-artifact_total: 35
+artifact_total: 38
 asyncapis:
 - description: ''
   name: Telia Webhooks
@@ -138,6 +160,45 @@ collections:
   name: B2X-Global-SiteManagement-API-v1
   slug: open-telia-lso-sonata-site-management
 common:
+- group: design
+  href: https://artifacts.apis.io/telia/rules/telia-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/telia-rules.yml
+- group: design
+  href: https://artifacts.apis.io/telia/json-ld/telia-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/telia-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/telia/vocabulary/telia-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/telia-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/telia/lifecycle/telia-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/telia-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/telia/hosts/telia-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/telia-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/telia/integrations/telia-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/telia-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/telia/vendors/telia-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/telia-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.teliacompany.com/en/category/privacy-and-security
 - group: operate
   title: ''
   type: IssueTracker
@@ -186,16 +247,6 @@ common:
   type: OAuthScopes
   url: scopes/telia-scopes.yml
 - group: build
-  href: https://artifacts.apis.io/telia/packages/telia-packages.yml
-  title: ''
-  type: Packages
-  url: packages/telia-packages.yml
-- group: build
-  href: https://artifacts.apis.io/telia/packages/telia-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/telia-packages.yml
-- group: build
   href: https://artifacts.apis.io/telia/cli/telia-cli.yml
   title: ''
   type: CLI
@@ -215,16 +266,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/telia-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/telia/mcp/telia-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/telia-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/telia/llms/telia-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/telia-llms.txt
 - group: other
   href: https://artifacts.apis.io/telia/overlays/telia-lso-sonata-site-management-overlay.yaml
   title: ''
@@ -312,10 +353,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/telia-oss
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/telia-company
 - group: operate
   title: ''
   type: Support
@@ -344,19 +381,31 @@ created: '2026-07-25'
 description: Telia Company is the Nordic and Baltic telecommunications group headquartered in Solna, Sweden, operating mobile and fixed networks in Sweden, Finland, Norway, Denmark, Lithuania, Latvia and Estonia, plus a global carrier and IoT business. As a mobile network operator it sits on the connectivity side of the telecom value chain rather than the developer-facing side, and its API posture reflects that split. Telia runs a real first-party developer hub at developer.teliacompany.io that fronts exactly two programmes — LSO Sonata (MEF/Mplify and TM Forum derived wholesale ordering APIs) and CAMARA (GSMA Open Gateway network APIs) — but both catalogs sit on Apigee portals that require an existing commercial agreement with Telia, a whitelisted corporate email domain and manual support approval before any specification or credential is issued. Only one OpenAPI definition is downloadable anonymously across the whole estate. Its CAMARA portal names Quality on Demand and Device Location
   but publishes nothing callable without login, and Telia reaches network-API developers mainly through Nokia's Network as Code aggregator platform rather than directly. The genuinely open surface is a public Bulk Messaging implementation guide covering an SMPP endpoint and an SMS REST API, and a gRPC audio-forwarding contract for its Telia ACE contact-centre product.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: GeographicSite
+  property_count: 7
+  slug: telia-geographic-site
+- name: GeographicSiteSummary
+  property_count: 4
+  slug: telia-geographic-site-summary
+jsonld:
+- class_count: 14
+  name: Telia Context
+  property_count: 27
+  slug: telia-context
 layout: provider
 modified: '2026-07-25'
 name: Telia Company
 nav: Providers
 network: true
-overview: 'Telia Company publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including List Geographic Site API, Retrieve Geographic Site API, and 23 more. Tagged areas include Telecommunications, Sweden, Nordic, Baltics, and Mobile Network Operator.
+overview: 'Telia Company publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including List Geographic Site API, Retrieve Geographic Site API, and 23 more. Tagged areas include Telecommunications, Sweden, Nordic, Baltics, and Mobile Network Operator.
 
 
-  The Telia Company catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Telia Company catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Telia Company''s developer surface includes authentication, CLI, changelog, sandbox, documentation, support, getting-started guide, and 37 more developer resources.'
-random_paper: 23
+  Telia Company''s developer surface includes authentication, CLI, changelog, sandbox, documentation, support, getting-started guide, and 40 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -371,28 +420,39 @@ rules:
     warn: 1
   slug: telia-rules
 scopes:
-- name: Telia Scopes
+- name: Telia Company Scopes
   scope_count: 2
   slug: telia-scopes
   summary_line: 2 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 48.4
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.3
+      facet: regulatory
+      mean: 20.4
+      score: 42.4
+      weight: 0.15
+    base: 48.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.07
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 36.5
+    artifact_dirs: 40
+    catalog_earned: 54.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.5
+    catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.3
   facets:
-    access_clarity: 0.0
-    contract_governance: 31.8
-    contract_quality: 57.0
-    developer_ergonomics: 67.3
+    access_clarity: 8.5
+    contract_governance: 35.6
+    contract_quality: 68.0
+    developer_ergonomics: 63.3
     discoverability: 57.1
-    operational_transparency: 52.6
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -401,7 +461,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 48.4
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -411,16 +471,16 @@ score:
       marker_coverage: 0.0
       total: 2
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 49.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 42.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -428,23 +488,25 @@ score:
 screenshot: https://apis.io/screenshots/telia/telia-2026-08-17T082306.png
 security:
 - kind: authentication
-  name: Telia Authentication
+  name: Telia Company Authentication
   slug: telia-authentication
   summary_line: oauth2/http-basic/mutualTLS/openIdConnect/ip-allowlist/smpp-bind · 8 schemes
 - kind: domain-security
-  name: Telia Domain Security
+  name: Telia Company Domain Security
   slug: telia-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Telia Vulnerability Disclosure
+  name: Telia Company Vulnerability Disclosure
   slug: telia-vulnerability-disclosure
-  summary_line: Hackerone · contact published
+  summary_line: no policy recorded
 skill_count: 2
 skills:
 - name: telia-lso-site-lookup
   slug: telia-lso-site-lookup
+  url: https://artifacts.apis.io/telia/skills/telia-lso-site-lookup.md
 - name: telia-send-bulk-sms
   slug: telia-send-bulk-sms
+  url: https://artifacts.apis.io/telia/skills/telia-send-bulk-sms.md
 slug: telia
 tags:
 - Telecommunications

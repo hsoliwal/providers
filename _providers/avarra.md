@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.0
-  scored_at: '2026-11-06'
+  score: 9.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The production Avarra API, served from api.avarra.ai behind an AWS application load balancer. Every path under /v1/ is protected and returns a JSON 401 envelope without a bearer token; tokens are issu
@@ -130,6 +142,36 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/avarra-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/avarra/terms/avarra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avarra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avarra/privacy/avarra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avarra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avarra/compliance/avarra-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/avarra-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/avarra/eligibility/avarra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avarra-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avarra/ai-preferences/avarra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avarra-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/avarra/data-license/avarra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avarra-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: api.avarra.ai serves anonymous OAuth metadata and a JWKS, but every /v1 resource returns a JSON 401, no OpenAPI or docs are published, and access runs through the request-a-demo form.
@@ -154,21 +196,32 @@ network: true
 overview: 'Avarra is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales Enablement, Sales Training, Artificial Intelligence, and Coaching.
 
 
-  Avarra''s developer surface includes signup flow, support, engineering blog, and 15 more developer resources.'
+  Avarra''s developer surface includes signup flow, support, engineering blog, and 21 more developer resources.'
 plans:
 - name: Avarra Plans Pricing
   plan_count: 0
   slug: avarra-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: Avarra Rate Limits
   slug: avarra-rate-limits
 score:
   band: emerging
-  composite: 22.5
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    base: 23.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.29
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -176,13 +229,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 22.5
+    operational_transparency: 19.0
+  previous_composite: 24.3
   provenance:
     conformance: first-party
   regulatory:
@@ -190,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

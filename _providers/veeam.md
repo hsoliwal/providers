@@ -22,33 +22,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 155
+- acting_count: 148
   human_in_the_loop: 13
   name: Veeam Agentic Access
   operation_count: 295
   slug: veeam-agentic-access
-  summary_line: 295 operations · 155 acting · 13 human-in-the-loop
+  summary_line: 295 operations · 148 acting · 13 human-in-the-loop
 api_count: 2
 apis:
 - description: The primary REST API for Veeam Backup & Replication, enabling programmatic management of backup jobs, restore operations, protected workloads, infrastructure components, and replication policies acros
@@ -456,7 +468,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/veeam/capabilities/veeam-capability-edges.yml
-  title: ''
+  title: Veeam Business Capability Map
   type: CapabilityMap
   url: capabilities/veeam-capability-edges.yml
 - group: agent
@@ -580,7 +592,7 @@ modified: '2026-06-13'
 name: Veeam
 nav: Providers
 network: true
-overview: 'Veeam publishes 55 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, AmazonConnections API, Automation API, and 52 more. Tagged areas include Backup, Data Management, Disaster Recovery, Cloud Backup, and Restore.
+overview: 'Veeam publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 55 APIs, including Agents API, AmazonConnections API, Automation API, and 52 more. Tagged areas include Backup, Data Management, Disaster Recovery, Cloud Backup, and Restore.
 
 
   The Veeam catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -591,7 +603,7 @@ plans:
 - name: Veeam Plans Pricing
   plan_count: 5
   slug: veeam-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Veeam Rate Limits
@@ -610,7 +622,24 @@ rules:
   slug: veeam-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 15.1
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 31.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.81
   coverage:
     artifact_dirs: 21
     catalog_earned: 49.3
@@ -620,13 +649,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 53.2
-    developer_ergonomics: 23.8
-    discoverability: 60.0
-    operational_transparency: 31.6
-  previous_composite: 35.2
+    contract_quality: 57.9
+    developer_ergonomics: 23.3
+    discoverability: 66.7
+    operational_transparency: 28.6
+  previous_composite: 33.8
   provenance:
     agentic_access: derived
     contracts:
@@ -640,13 +669,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/veeam/veeam-2026-06-20T200904.png
 security:
 - kind: authentication

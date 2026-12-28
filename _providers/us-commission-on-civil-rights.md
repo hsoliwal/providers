@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The US Commission on Civil Rights is an independent, bipartisan federal agency established in 1957 that investigates, reports on, and issues public service announcements about discrimination or denial
@@ -110,13 +122,13 @@ created: '2024-12-25'
 description: The US Commission on Civil Rights is an independent, bipartisan federal agency that investigates, reports on, and issues public service announcements about discrimination or denials of equal protection based on race, color, religion, sex, age, disability, national origin, or in the electoral process. The Commission informs the development of national civil rights policy and laws through factual research, advisory committees in all 50 states, and public reporting to the President and Congress.
 examples:
 - key_count: 10
-  name: Us Commission On Civil Rights Complaint Example
+  name: US Commission on Civil Rights Complaint Example
   slug: us-commission-on-civil-rights-complaint-example
 - key_count: 8
-  name: Us Commission On Civil Rights No Fear Act Example
+  name: US Commission on Civil Rights No Fear Act Example
   slug: us-commission-on-civil-rights-no-fear-act-example
 - key_count: 11
-  name: Us Commission On Civil Rights Report Example
+  name: US Commission on Civil Rights Report Example
   slug: us-commission-on-civil-rights-report-example
 features:
 - description: Interactive map and datasets of civil rights complaints filed with federal agencies, organized by state and subject matter.
@@ -132,7 +144,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Us Commission On Civil Rights Finops
+  name: US Commission on Civil Rights Finops
   primary_unit: request
   service_category: API
   slug: us-commission-on-civil-rights-finops
@@ -149,13 +161,13 @@ json_schemas:
   property_count: 11
   slug: us-commission-on-civil-rights-report
 json_structures:
-- name: Us Commission On Civil Rights Complaint Structure
+- name: US Commission on Civil Rights Complaint Structure
   property_count: 10
   slug: us-commission-on-civil-rights-complaint-structure
-- name: Us Commission On Civil Rights No Fear Act Structure
+- name: US Commission on Civil Rights No Fear Act Structure
   property_count: 8
   slug: us-commission-on-civil-rights-no-fear-act-structure
-- name: Us Commission On Civil Rights Report Structure
+- name: US Commission on Civil Rights Report Structure
   property_count: 11
   slug: us-commission-on-civil-rights-report-structure
 jsonld:
@@ -176,13 +188,13 @@ overview: 'US Commission on Civil Rights is listed with 1 API on the [APIs.io](h
 
   US Commission on Civil Rights'' developer surface includes documentation, FAQ, and 12 more developer resources.'
 plans:
-- name: Us Commission On Civil Rights Plans Pricing
+- name: US Commission on Civil Rights Plans Pricing
   plan_count: 3
   slug: us-commission-on-civil-rights-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 5
-  name: Us Commission On Civil Rights Rate Limits
+  name: US Commission on Civil Rights Rate Limits
   slug: us-commission-on-civil-rights-rate-limits
 rules:
 - authorship: generated
@@ -198,7 +210,18 @@ rules:
   slug: us-commission-on-civil-rights-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 19.7
+  composite: 20.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.03
+      facet: regulatory
+      mean: 13.3
+      score: 20.2
+      weight: 0.15
+    base: 19.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.74
   coverage:
     artifact_dirs: 14
     catalog_earned: 57.8
@@ -208,26 +231,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 22.7
-    developer_ergonomics: 9.5
+    contract_quality: 27.0
+    developer_ergonomics: 9.3
     discoverability: 48.2
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.7
+  previous_composite: 20.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -236,11 +260,11 @@ score:
 screenshot: https://apis.io/screenshots/us-commission-on-civil-rights/us-commission-on-civil-rights-2026-06-20T200608.png
 security:
 - kind: domain-security
-  name: Us Commission On Civil Rights Domain Security
+  name: US Commission on Civil Rights Domain Security
   slug: us-commission-on-civil-rights-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Us Commission On Civil Rights Vulnerability Disclosure
+  name: US Commission on Civil Rights Vulnerability Disclosure
   slug: us-commission-on-civil-rights-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: us-commission-on-civil-rights

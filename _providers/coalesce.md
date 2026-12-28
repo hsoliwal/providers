@@ -12,40 +12,52 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
   name: Coalesce Agentic Access
-  operation_count: 36
+  operation_count: 41
   slug: coalesce-agentic-access
-  summary_line: 36 operations · 21 acting
+  summary_line: 41 operations · 21 acting
 api_count: 1
 apis:
 - baseURL: https://app.coalescesoftware.io/api/v1
@@ -102,6 +114,11 @@ collections:
   name: Coalesce Environments Users API
   slug: open-coalesce-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/coalesce/capabilities/coalesce-capability-edges.yml
+  title: Coalesce Business Capability Map
+  type: CapabilityMap
+  url: capabilities/coalesce-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/coalesce/agentic-access/coalesce-agentic-access.yml
   title: ''
@@ -173,6 +190,19 @@ common:
   title: ''
   type: FinOps
   url: finops/coalesce-finops.yml
+- group: other
+  href: https://artifacts.apis.io/coalesce/compliance/coalesce-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coalesce-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coalesce-software-inc/coalesce-platform-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coalesce-software-inc/coalesce-local-vscode
 created: '2026-06-13'
 description: Coalesce is a unified data transformation platform built for Snowflake that combines transformation, cataloging, and quality monitoring into a single operating layer. It provides REST APIs for managing projects, environments, nodes, deployments, runs, and column-level documentation in data warehouse pipelines, enabling teams to automate runs, query metadata, and integrate Coalesce into CI/CD workflows.
 examples:
@@ -211,18 +241,18 @@ modified: '2026-06-13'
 name: Coalesce
 nav: Providers
 network: true
-overview: 'Coalesce publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Environments API, Git Accounts API, Nodes API, and 3 more. Tagged areas include Data Transformation, Snowflake, Data Pipeline, Data Catalog, and Data Quality.
+overview: 'Coalesce publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Environments API, Git Accounts API, Nodes API, and 3 more. Tagged areas include Data Transformation, Snowflake, Data Pipeline, Data Catalog, and Data Quality.
 
 
   The Coalesce catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Coalesce''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
+  Coalesce''s developer surface includes authentication, documentation, engineering blog, pricing, and 16 more developer resources.'
 plans:
 - name: Coalesce Plans Pricing
   plan_count: 3
   slug: coalesce-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Coalesce Rate Limits
@@ -240,39 +270,56 @@ rules:
     warn: 3
   slug: coalesce-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 15.1
+      score: 16.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.61
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 62.1
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 35.5
+    contract_quality: 76.3
+    developer_ergonomics: 29.5
+    discoverability: 73.2
+    operational_transparency: 19.0
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 42.9
-      total: 14
+      marker_coverage: 100.0
+      total: 6
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

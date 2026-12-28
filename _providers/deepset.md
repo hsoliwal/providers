@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 57.1
-  scored_at: '2026-11-06'
+  score: 54.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.cloud.deepset.ai
@@ -202,6 +214,11 @@ apis:
   slug: deepset-workspace-api
 artifact_total: 35
 common:
+- group: other
+  href: https://artifacts.apis.io/deepset/capabilities/deepset-capability-edges.yml
+  title: Deepset Business Capability Map
+  type: CapabilityMap
+  url: capabilities/deepset-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/deepset/well-known/deepset-www-security.txt
   title: ''
@@ -319,6 +336,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/deepset-ai
+- group: commercial
+  href: https://artifacts.apis.io/deepset/terms/deepset-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deepset-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deepset/privacy/deepset-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deepset-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deepset/eligibility/deepset-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deepset-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deepset/ai-preferences/deepset-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deepset-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deepset/data-license/deepset-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deepset-data-license.yml
 created: '2026-10-22'
 description: Deepset is a German AI company specializing in open-source NLP and search solutions, best known for its Haystack framework. They provide a sovereign AI platform for building, running, and governing AI agents and applications, offering both open-source tools and enterprise services. Their focus is on data privacy, model flexibility, and enterprise‑grade deployments across cloud and on‑prem environments.
 image: https://cdn.prod.website-files.com/6752ed90ddf74c98d49aa0a4/6a46b9a69719c7c6d1042250_016d116257adf231f28ed7e38c73ee5f_Sovereign%20AI%20deepset%20Haystack.png
@@ -327,39 +369,56 @@ modified: '2026-10-22'
 name: Deepset
 nav: Providers
 network: true
-overview: 'Deepset publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Token API, Custom Components API, Datasets API, and 29 more. Tagged areas include Company, Artificial Intelligence, Natural Language Processing, Open Source, and Enterprise.
+overview: 'Deepset publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including API Token API, Custom Components API, Datasets API, and 29 more. Tagged areas include Company, Artificial Intelligence, Natural Language Processing, Open Source, and Enterprise.
 
 
-  Deepset''s developer surface includes CLI, changelog, pricing, documentation, API reference, getting-started guide, engineering blog, and 19 more developer resources.'
+  Deepset''s developer surface includes CLI, changelog, pricing, documentation, API reference, getting-started guide, engineering blog, and 25 more developer resources.'
 plans:
 - name: Deepset Plans Pricing
   plan_count: 2
   slug: deepset-plans-pricing
-random_paper: 2
+random_paper: 26
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.01
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 26
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 57.4
     contract_governance: 0.0
-    contract_quality: 52.5
-    developer_ergonomics: 22.6
-    discoverability: 74.1
-    operational_transparency: 31.6
+    contract_quality: 62.5
+    developer_ergonomics: 39.5
+    discoverability: 85.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 45.5
+  previous_composite: 50.0
   provenance:
     contracts:
       callable: 100.0
@@ -372,10 +431,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

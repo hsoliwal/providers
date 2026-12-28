@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -97,6 +109,18 @@ common:
   title: ''
   type: CLI
   url: cli/zenbu-2-cli.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zenbu-labs/terminal-browser
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zenbu-labs/codex-acp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zenbu-labs/testingterm
 created: '2026-07-17'
 description: Zenbu is a Y Combinator (Spring 2026) developer-tools startup building a fully hackable desktop interface for managing AI coding agents. The macOS app is a customizable client for the "Pi" coding agent, letting developers run multiple agents in parallel across Git worktrees, review changes, and extend the app at runtime through plugins. Zenbu is built on Zenbu.js, the company's open-source TypeScript framework for building extensible ("hackable") applications, which handles plugin loading, cross-process state sync, RPC, and hot reloading. The framework and its scaffolding tooling are published to npm under the zenbu-labs organization. Zenbu does not currently expose a hosted HTTP/REST developer API; its developer surface is the client-side Zenbu.js framework, its plugin model, and its command-line scaffolders. Founded by Rob Pruzan (ex-Vercel Next.js core, co-author of React Scan).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/zenbu-2.png
@@ -112,11 +136,22 @@ network: true
 overview: 'Zenbu 2 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, AI Coding Agents, Framework, and SDK.
 
 
-  Zenbu 2''s developer surface includes documentation, quickstart, changelog, support, CLI, and 8 more developer resources.'
-random_paper: 19
+  Zenbu 2''s developer surface includes documentation, quickstart, changelog, support, CLI, and 11 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 14.8
+  composite: 14.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 16.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.97
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -129,10 +164,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.1
     discoverability: 58.3
-    operational_transparency: 2.6
-  previous_composite: 14.8
+    operational_transparency: 4.8
+  previous_composite: 14.0
   provenance:
     mcp: first-party
   regulatory:
@@ -140,9 +175,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -153,7 +188,7 @@ security:
 - kind: domain-security
   name: Zenbu 2 Domain Security
   slug: zenbu-2-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 slug: zenbu-2
 tags:
 - Company

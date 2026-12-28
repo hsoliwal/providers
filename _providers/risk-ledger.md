@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -108,6 +120,16 @@ common:
   title: ''
   type: Compliance
   url: https://riskledger.com/security-profile
+- group: other
+  href: https://artifacts.apis.io/risk-ledger/privacy/risk-ledger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/risk-ledger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/risk-ledger/compliance/risk-ledger-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/risk-ledger-compliance.yml
 created: '2026-07-17'
 description: Risk Ledger is a London-based third-party and supply chain risk management platform that helps organizations assess, monitor, and continuously manage the security risks across their supplier networks. Through its "Active Supply Chain Security" model and a connected network of 16,000+ organizations, suppliers complete a single standardized security assessment once and share it with every client, eliminating repetitive questionnaires. The platform maps supply chains from third through sixth parties, surfaces concentration risk, and delivers emerging-threat intelligence and breach monitoring with remediation tracking. Risk Ledger serves the public sector, critical national infrastructure, financial services and insurance, and technology sectors, and is ISO/IEC 27001 and Cyber Essentials certified. It is backed by Seedcamp.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/risk-ledger.png
@@ -119,13 +141,24 @@ network: true
 overview: 'Risk Ledger is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Third-Party Risk Management, and Supply Chain Security.
 
 
-  Risk Ledger''s developer surface includes documentation, support, engineering blog, changelog, signup flow, and 11 more developer resources.'
-random_paper: 9
+  Risk Ledger''s developer surface includes documentation, support, engineering blog, changelog, signup flow, and 13 more developer resources.'
+random_paper: 33
 score:
   band: emerging
-  composite: 20.6
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    base: 19.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.03
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -133,12 +166,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 48.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -147,15 +180,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 20.6
+  previous_composite: 21.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

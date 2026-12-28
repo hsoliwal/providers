@@ -11,33 +11,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -72,53 +83,146 @@ apis:
   baseurl_source: declared
   description: Operations for managing order lifecycle (cancel, refund, fulfill, chargeback)
   name: Riskified Automation Endpoints API
+  phrasing_intents:
+  - id: cancel
+    intent: Cancel an order
+    question: How do I mark an order as cancelled so it is no longer reviewed?
+  - id: chargeback
+    intent: Report a chargeback
+    question: How do I notify Riskified that a chargeback was submitted for an order?
+  - id: decision
+    intent: Report the merchant's final decision on an order
+    question: How do I tell Riskified whether the merchant declined, canceled or captured an order?
+  - id: fulfill
+    intent: Report order fulfillment
+    question: How do I tell Riskified an order was shipped?
+  - id: refund
+    intent: Refund an order
+    question: How do I refund an order after submission?
+  phrasing_ops: 5
   slug: riskified-automation-endpoints-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Operations related to customer activity, including login, password resets, customer verification attempts, and customer-merchant contact events.
   name: Riskified Customer Actions API
+  phrasing_intents:
+  - id: login
+    intent: Send a login attempt for a decision
+    question: How do I send a login attempt so Riskified can decide whether to allow, notify or challenge it?
+  - id: reset_password
+    intent: Report a password reset request
+    question: How do I tell Riskified that a customer reset their password?
+  phrasing_ops: 2
   slug: riskified-customer-actions-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Operations related to account management, including customer creation and updates.
   name: Riskified Customer Management API
+  phrasing_intents:
+  - id: customer_create
+    intent: Create a customer account with fraud review
+    question: How do I create a new customer account and get a fraud review?
+  - id: customer_update
+    intent: Update a customer account with fraud review
+    question: How do I check a customer's updated email or address for fraud?
+  phrasing_ops: 2
   slug: riskified-customer-management-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Riskified's PSD2 Optimization product, which is complementary to our Chargeback Guarantee product, is designed to minimize the friction associated with SCA and maximize conversions - all while meeting
   name: Riskified Order Pre-Auth Review and PSD2/3DS/CVV Recommendations API
+  phrasing_intents:
+  - id: advise
+    intent: Get a pre-authorization fraud review
+    question: Can Riskified tell me before authorization whether a checkout is fraud?
+  phrasing_ops: 1
   slug: riskified-order-pre-auth-review-and-psd2-3ds-cvv-recommendations-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Operations for initiating and verifying one-time password recovery requests.
   name: Riskified OTP Recover (Sync flow) API
+  phrasing_intents:
+  - id: initiateOtp
+    intent: Send an OTP to recover a declined order
+    question: How do I trigger an SMS OTP to recover a declined order?
+  phrasing_ops: 1
   slug: riskified-otp-recover-sync-flow-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Operations that allow you to send orders to Riskified for fraud review after payment authorization
   name: Riskified Post-Authorization Flow API
+  phrasing_intents:
+  - id: checkout_denied
+    intent: Report a payment authorization decline
+    question: What should I send to Riskified when the payment gateway declines an authorization?
+  - id: decide
+    intent: Get a synchronous fraud review after authorization
+    question: Can Riskified decide whether an order is fraudulent right after the customer pays?
+  - id: submit
+    intent: Submit an order for asynchronous fraud review
+    question: How do I send an authorized transaction to Riskified for fraud analysis when I can't wait for a synchronous response?
+  phrasing_ops: 3
   slug: riskified-post-authorization-flow-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Operations that allow you to send orders to Riskified for fraud review before payment authorization
   name: Riskified Pre-Authorization Flow API
+  phrasing_intents:
+  - id: checkout_denied
+    intent: Report a payment gateway decline
+    question: How do I tell Riskified a payment was declined by the gateway?
+  - id: decide
+    intent: Get a fraud decision on an order
+    question: Can Riskified decide whether a completed order is fraudulent?
+  - id: decision
+    intent: Confirm or update an order's external status
+    question: How do I confirm a successful authorization to Riskified?
+  phrasing_ops: 3
   slug: riskified-pre-authorization-flow-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: The Refunds API from Riskified — 2 operation(s) for refunds.
   name: Riskified Refunds API
+  phrasing_intents:
+  - id: postClaimCreate
+    intent: Submit a chargeback claim for analysis
+    question: How do I send a chargeback claim to Riskified for an analysis?
+  - id: postClaimDecision
+    intent: Report the final status of a claim
+    question: How do I tell Riskified whether a claim was approved or denied?
+  phrasing_ops: 2
   slug: riskified-refunds-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: The Returns API from Riskified — 1 operation(s) for returns.
   name: Riskified Returns API
+  phrasing_intents:
+  - id: postClaimUpdate
+    intent: Update a return claim
+    question: How do I tell Riskified the return shipment is on its way?
+  phrasing_ops: 1
   slug: riskified-returns-api
-artifact_total: 90
+artifact_total: 92
 asyncapis:
 - description: ''
   name: Riskified Webhooks
   slug: riskified-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/riskified/packages/riskified-packages.yml
+  title: ''
+  type: Packages
+  url: packages/riskified-packages.yml
+- group: operate
+  href: https://artifacts.apis.io/riskified/changelog/riskified-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/riskified-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/riskified/overlays/riskified-automation-endpoints-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/riskified-automation-endpoints-api-phrasing-overlay.yaml
 - group: commercial
   href: https://artifacts.apis.io/riskified/finops/riskified-finops.yml
   title: ''
@@ -131,7 +235,7 @@ common:
   url: well-known/riskified-status-security.txt
 - group: other
   href: https://artifacts.apis.io/riskified/capabilities/riskified-capability-edges.yml
-  title: ''
+  title: Riskified Business Capability Map
   type: CapabilityMap
   url: capabilities/riskified-capability-edges.yml
 - group: commercial
@@ -209,6 +313,7 @@ common:
   type: Vendors
   url: vendors/riskified-vendors.yml
 - group: operate
+  href: https://support.riskified.com/hc/en-us
   title: ''
   type: Support
   url: https://support.riskified.com/hc/en-us?_gl=1*h5db4w*_gcl_au*NTY1ODg5MDI2LjE3ODEyNzE2ODkuLS4tLjE3ODQzMTI0MzAuNjY5OTE5ODU0LjE3ODQ3NDQ4MTAuMTc4NDc1MDQ4MQ..*_ga*MTM0Mzk3ODAyNy4xNzgxMjcxNjkz*_ga_L8RV3KLX8W*czE3ODQ3Mzg2NTQkbzc4JGcxJHQxNzg0NzUzMTM1JGo0MyRsMCRoMTM2NzU4NzA1Ng..
@@ -231,189 +336,254 @@ common:
   type: DomainSecurity
   url: security/riskified-domain-security.yml
 - group: start
-  title: ''
+  title: Riskified
   type: Portal
   url: https://www.riskified.com
 - group: start
-  title: ''
+  title: Riskified Developer Portal
   type: Portal
   url: https://developers.riskified.com/
 - group: docs
-  title: ''
+  title: Riskified API Reference
   type: APIReference
   url: https://developers.riskified.com/reference
 - group: start
-  title: ''
+  title: API Integration Guide
   type: GettingStarted
   url: https://developers.riskified.com/docs/api-integration-guide
 - group: auth
-  title: ''
+  title: API Authentication
   type: Authentication
   url: https://developers.riskified.com/reference/api-authentication
 - group: docs
-  title: ''
+  title: API Environments
   type: Documentation
   url: https://developers.riskified.com/reference/api-environments
 - group: docs
-  title: ''
+  title: API Overview
   type: Documentation
   url: https://developers.riskified.com/reference/api-overview
 - group: docs
-  title: ''
+  title: HTTP Responses
   type: Documentation
   url: https://developers.riskified.com/reference/http-responses
 - group: docs
-  title: ''
+  title: Notifications and Webhooks
   type: Documentation
   url: https://developers.riskified.com/reference/notifications
 - group: docs
-  title: ''
+  title: Retries
   type: Documentation
   url: https://developers.riskified.com/reference/retries
 - group: docs
-  title: ''
+  title: Integrated Platforms
   type: Documentation
   url: https://developers.riskified.com/reference/integrated-platforms
 - group: docs
-  title: ''
+  title: Integration Hub Guide
   type: Documentation
   url: https://developers.riskified.com/docs/integration-hub-guide
 - group: docs
-  title: ''
+  title: Integration Timeline
   type: Documentation
   url: https://developers.riskified.com/docs/integration-timeline
 - group: docs
-  title: ''
+  title: SSO
   type: Documentation
   url: https://developers.riskified.com/docs/sso
 - group: docs
-  title: ''
+  title: Developer Portal llms.txt
   type: Documentation
   url: https://developers.riskified.com/llms.txt
 - group: company
-  title: ''
+  title: About Riskified
   type: AboutUs
   url: https://www.riskified.com/about
 - group: company
-  title: ''
+  title: Riskified Blog
   type: Blog
   url: https://www.riskified.com/blog/
 - group: operate
-  title: ''
+  title: Newsroom
   type: PressReleases
   url: https://www.riskified.com/press/
 - group: other
-  title: ''
+  title: Customer Stories
   type: CaseStudies
   url: https://www.riskified.com/customers/
 - group: build
-  title: ''
+  title: Resources
   type: Library
   url: https://www.riskified.com/resources/
 - group: company
-  title: ''
+  title: Careers
   type: Careers
   url: https://www.riskified.com/careers/
 - group: operate
-  title: ''
+  title: Contact Sales
   type: Contact
   url: https://www.riskified.com/contact
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.riskified.com/pricing
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.riskified.com/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.riskified.com/privacy-policy
 - group: operate
-  title: ''
+  title: Riskified Status
   type: StatusPage
   url: https://status.riskified.com
 - group: company
-  title: ''
+  title: Investor Relations (NYSE RSKD)
   type: InvestorRelations
   url: https://ir.riskified.com
 - group: other
-  title: ''
+  title: Adaptive Checkout Product
   type: ProductInformation
   url: https://www.riskified.com/adaptive-checkout/
 - group: other
-  title: ''
+  title: Chargeback Guarantee Product
   type: ProductInformation
   url: https://www.riskified.com/chargeback-guarantee/
 - group: other
-  title: ''
+  title: Account Secure Product
   type: ProductInformation
   url: https://www.riskified.com/account-secure/
 - group: other
-  title: ''
+  title: Policy Protect Product
   type: ProductInformation
   url: https://www.riskified.com/policy-protect/
 - group: other
-  title: ''
+  title: Dispute Resolve Product
   type: ProductInformation
   url: https://www.riskified.com/chargeback-guarantee/dispute-resolve/
 - group: company
-  title: ''
+  title: Riskified on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/riskified
 - group: company
-  title: ''
+  title: Riskified on Facebook
   type: Facebook
   url: https://www.facebook.com/RiskifiedInc
 - group: company
-  title: ''
+  title: Riskified on Instagram
   type: Instagram
   url: https://www.instagram.com/riskified/
 - group: build
-  title: ''
+  title: Riskified on GitHub
   type: GitHubOrganization
   url: https://github.com/Riskified
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/Riskified/php_sdk
 - group: build
-  title: ''
+  title: PHP SDK on Packagist
   type: SDKs
   url: https://packagist.org/packages/riskified/php_sdk
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/Riskified/java_sdk
 - group: build
-  title: ''
+  title: Java SDK on Maven Central
   type: SDKs
   url: https://central.sonatype.com/artifact/com.riskified/riskified-sdk
 - group: build
-  title: ''
+  title: .NET (C#) SDK
   type: SDKs
   url: https://github.com/Riskified/sdk_net
 - group: build
-  title: ''
+  title: .NET SDK on NuGet
   type: SDKs
   url: https://www.nuget.org/packages/Riskified.SDK
 - group: build
-  title: ''
+  title: Riskified iOS Beacon SDK (legacy)
   type: SDKs
   url: https://github.com/Riskified/riskified_ios_sdk
 - group: build
-  title: ''
+  title: Riskified iOS Beacon (publisher)
   type: SDKs
   url: https://github.com/Riskified/riskified-ios-beacon
 - group: build
-  title: ''
+  title: Riskified API Examples (PHP)
   type: Examples
   url: https://github.com/Riskified/api_examples
+- group: build
+  title: Magento 1 Extension
+  type: Integrations
+  url: https://github.com/Riskified/magento
+- group: build
+  title: Magento 2 Extension
+  type: Integrations
+  url: https://github.com/Riskified/magento2
+- group: build
+  title: Magento 2 Extension (refactor branch)
+  type: Integrations
+  url: https://github.com/Riskified/magento2new
+- group: build
+  title: Magento Deco (replacement-flow) Extension
+  type: Integrations
+  url: https://github.com/Riskified/magento-deco
+- group: build
+  title: PrestaShop Modules
+  type: Integrations
+  url: https://github.com/Riskified/PrestaShop-modules
+- group: build
+  title: Shopify Integration Guide
+  type: Integrations
+  url: https://developers.riskified.com/docs/shopify-integration
+- group: build
+  title: Salesforce Commerce Cloud Integration Guide
+  type: Integrations
+  url: https://developers.riskified.com/docs/sfcc
+- group: build
+  title: SAP Commerce / Hybris Integration Guide
+  type: Integrations
+  url: https://developers.riskified.com/docs/sap-commerce-hybris
+- group: build
+  title: commercetools Integration Guide
+  type: Integrations
+  url: https://developers.riskified.com/docs/commercetools
+- group: build
+  title: VTEX Integration Guide
+  type: Integrations
+  url: https://developers.riskified.com/docs/vtex
 - group: operate
-  title: ''
+  title: API Reference Changelog
   type: ChangeLog
   url: https://github.com/Riskified/apiref-changelog
+- group: commercial
+  href: https://artifacts.apis.io/riskified/terms/riskified-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/riskified-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/riskified/privacy/riskified-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/riskified-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/riskified/eligibility/riskified-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/riskified-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/riskified/ai-preferences/riskified-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/riskified-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/riskified/data-license/riskified-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/riskified-data-license.yml
 created: '2026-05-25'
 description: Riskified (NYSE RSKD) is an Israeli ecommerce risk-management platform that uses machine learning and a global merchant intelligence network to make sub-second decisions across the entire shopper journey. Its Chargeback Guarantee, Adaptive Checkout, Account Secure, Policy Protect, and Dispute Resolve products are exposed through a REST + webhook API surface at developers.riskified.com, covering pre-auth and post-auth order review, 3DS / PSD2 optimization, account integrity (login, password reset, customer create/update), claim adjudication for refund and return abuse, and an OTP service. Authentication is HMAC-SHA256 over the request body. Official SDKs ship for PHP, Java, and .NET, with iOS, Android, React Native, and Unity Beacon SDKs for device intelligence, plus first-party integrations for Shopify, Magento/Adobe Commerce, Salesforce Commerce Cloud, SAP Commerce / Hybris, commercetools, VTEX, Adyen, Braintree, PayPal, and Stripe.
 features:
@@ -493,6 +663,12 @@ json_schemas:
 - name: ClaimDecisionRequest
   property_count: 1
   slug: riskified-claim-decision-request
+- name: ClaimUpdateRequest
+  property_count: 1
+  slug: riskified-claim-update-request
+- name: ClaimUpdateResponse
+  property_count: 1
+  slug: riskified-claim-update-response
 - name: customer_create_response
   property_count: 3
   slug: riskified-customer-create-response
@@ -539,55 +715,72 @@ modified: '2026-05-25'
 name: Riskified
 nav: Providers
 network: true
-overview: 'Riskified publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automation Endpoints API, Customer Actions API, Customer Management API, and 13 more. Tagged areas include Fraud Prevention, Chargebacks, E-Commerce, Payments, and Risk Management.
+overview: 'Riskified publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Automation Endpoints API, Customer Actions API, Customer Management API, and 13 more. Tagged areas include Fraud Prevention, Chargebacks, E-Commerce, Payments, and Risk Management.
 
 
   The Riskified catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Riskified''s developer surface includes support, developer portal, API reference, getting-started guide, authentication, documentation, engineering blog, and 62 more developer resources.'
+  Riskified''s developer surface includes changelog, support, developer portal, API reference, getting-started guide, authentication, documentation, and 80 more developer resources.'
 plans:
 - name: Riskified Plans Pricing
   plan_count: 0
   slug: riskified-plans-pricing
-random_paper: 18
+random_paper: 34
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Riskified API Rules
-  rule_count: 54
+  rule_count: 55
   severity_counts:
-    error: 43
+    error: 44
     hint: 0
     info: 2
     warn: 9
   slug: riskified-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 62.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 20.4
+      score: 23.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.8
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 39
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.1
   facets:
-    access_clarity: 50.0
+    access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 78.4
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 71.4
-    operational_transparency: 55.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.6
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -596,15 +789,15 @@ score:
       derived: 0
       marker_coverage: 100.0
       total: 9
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 20.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -614,7 +807,7 @@ security:
 - kind: domain-security
   name: Riskified Domain Security
   slug: riskified-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
   name: Riskified Trust Center
   slug: riskified-trust-center

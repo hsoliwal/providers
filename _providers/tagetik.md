@@ -22,30 +22,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Tagetik Agentic Access
+  name: CCH Tagetik Agentic Access
   operation_count: 2
   slug: tagetik-agentic-access
   summary_line: 2 operations
@@ -164,7 +176,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Tagetik Finops
+  name: CCH Tagetik Finops
   primary_unit: request
   service_category: API
   slug: tagetik-finops
@@ -188,7 +200,7 @@ modified: '2026-10-06'
 name: CCH Tagetik
 nav: Providers
 network: true
-overview: 'CCH Tagetik publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Financial Data API, Metadata API, and 1 more. Tagged areas include Analytics, Budgeting, Corporate Performance Management, ESG, and Financial Close.
+overview: 'CCH Tagetik publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Financial Data API, Metadata API, and 1 more. Tagged areas include Analytics, Budgeting, Corporate Performance Management, ESG, and Financial Close.
 
 
   The CCH Tagetik catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -196,13 +208,13 @@ overview: 'CCH Tagetik publishes 3 API contracts indexed on the [APIs.io](https:
 
   CCH Tagetik''s developer surface includes engineering blog, authentication, documentation, support, training material, and 13 more developer resources.'
 plans:
-- name: Tagetik Plans Pricing
+- name: CCH Tagetik Plans Pricing
   plan_count: 3
   slug: tagetik-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Tagetik Rate Limits
+  name: CCH Tagetik Rate Limits
   slug: tagetik-rate-limits
 rules:
 - authorship: unmarked
@@ -229,29 +241,40 @@ rules:
     warn: 4
   slug: tagetik-jsonschema-spectral-rules
 scopes:
-- name: Tagetik Scopes
+- name: CCH Tagetik Scopes
   scope_count: 1
   slug: tagetik-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 33.7
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    base: 31.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.78
   coverage:
     artifact_dirs: 20
-    catalog_earned: 60.0
+    catalog_earned: 55.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 27.3
-    contract_quality: 55.3
-    developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 33.7
+    access_clarity: 6.4
+    contract_governance: 13.6
+    contract_quality: 60.2
+    developer_ergonomics: 27.9
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     contracts:
@@ -264,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -275,11 +298,11 @@ score:
 screenshot: https://apis.io/screenshots/tagetik/tagetik-2026-06-20T194856.png
 security:
 - kind: authentication
-  name: Tagetik Authentication
+  name: CCH Tagetik Authentication
   slug: tagetik-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Tagetik Domain Security
+  name: CCH Tagetik Domain Security
   slug: tagetik-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: tagetik

@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -112,6 +124,34 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lottiefiles-llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lottiefiles/motion-design-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lottiefiles/creator-agent-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lottiefiles/creator-plugin-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lottiefiles/creator-plugin-hackathon-qr-craft
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lottiefiles/creator-plugin-examples
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lottiefiles/generative-icons
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lottiefiles/viscript
 created: '2026-07-17'
 description: LottieFiles is the platform and open-source runtime ecosystem for Lottie and dotLottie — a lightweight, JSON-based vector animation format that ships motion on any platform as easily as a static asset. Rather than a hosted HTTP API, LottieFiles' developer surface is a family of first-party, Rust+WASM-powered "dotLottie" players and framework/native components (Web, React, Vue, Svelte, Solid, React Native, iOS, Android, Flutter), plus embeddable web components and design-tool plugins for Adobe After Effects, Figma, Canva, VSCode, Framer and Webflow, letting developers render and control animations client-side.
 image: https://github.com/LottieFiles.png
@@ -127,11 +167,22 @@ network: true
 overview: 'LottieFiles is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Animation, Motion Graphics, Design, and Developer Tools.
 
 
-  LottieFiles'' developer surface includes documentation, getting-started guide, support, engineering blog, changelog, and 11 more developer resources.'
-random_paper: 12
+  LottieFiles'' developer surface includes documentation, getting-started guide, support, engineering blog, changelog, and 18 more developer resources.'
+random_paper: 28
 score:
   band: emerging
-  composite: 16.9
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.6
+      facet: regulatory
+      mean: 15.1
+      score: 4.4
+      weight: 0.15
+    base: 18.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.5
   coverage:
     artifact_dirs: 15
     catalog_earned: 27.0
@@ -144,10 +195,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 41.2
     discoverability: 58.3
-    operational_transparency: 26.3
-  previous_composite: 16.9
+    operational_transparency: 31.0
+  previous_composite: 16.5
   provenance:
     mcp: first-party
   regulatory:
@@ -155,9 +206,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -166,9 +217,9 @@ score:
 screenshot: https://apis.io/screenshots/lottiefiles/lottiefiles-2026-07-25T225619.png
 security:
 - kind: domain-security
-  name: Lottiefiles Domain Security
+  name: LottieFiles Domain Security
   slug: lottiefiles-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: lottiefiles
 tags:
 - Company

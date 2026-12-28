@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 0
@@ -368,7 +380,7 @@ common:
   url: finops/kuma-finops.yml
 - group: other
   href: https://artifacts.apis.io/kuma/capabilities/kuma-capability-edges.yml
-  title: ''
+  title: Kuma Business Capability Map
   type: CapabilityMap
   url: capabilities/kuma-capability-edges.yml
 - group: operate
@@ -384,7 +396,7 @@ common:
   type: ContributionGuide
   url: https://github.com/kumahq/kuma/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/kumahq/kuma/blob/master/LICENSE
 - group: agent
@@ -489,7 +501,7 @@ modified: '2026-05-19'
 name: Kuma
 nav: Providers
 network: true
-overview: 'Kuma publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dataplane API, GlobalInsight API, HostnameGenerator API, and 35 more. Tagged areas include Envoy, Kubernetes, Microservices, Security, and Service Mesh.
+overview: 'Kuma publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Dataplane API, GlobalInsight API, HostnameGenerator API, and 35 more. Tagged areas include Envoy, Kubernetes, Microservices, Security, and Service Mesh.
 
 
   The Kuma catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -500,7 +512,7 @@ plans:
 - name: Kuma Plans Pricing
   plan_count: 2
   slug: kuma-plans-pricing
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 2
   name: Kuma Rate Limits
@@ -519,9 +531,31 @@ rules:
   slug: kuma-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 15.1
+      score: 16.9
+      weight: 0.15
+    - against: base
+      contribution: 6.39
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.1
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 52.7
     catalog_earned_first_party: 0.0
     catalog_gap: 62.4
@@ -529,16 +563,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 50.7
-    developer_ergonomics: 47.6
+    contract_quality: 59.1
+    developer_ergonomics: 46.5
     discoverability: 57.1
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 40.7
+  previous_composite: 42.1
   provenance:
     agentic_access: derived
     contracts:
@@ -551,9 +585,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -11,37 +11,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Coyote Agentic Access
+  name: Coyote Logistics Agentic Access
   operation_count: 22
   slug: coyote-agentic-access
   summary_line: 22 operations · 10 acting
@@ -90,7 +102,7 @@ apis:
   description: The Shipper - Tracking APIs API from Coyote Logistics — 4 operation(s) for shipper - tracking apis.
   name: Coyote Logistics Shipper - Tracking APIs API
   slug: coyote-shipper-tracking-apis-api
-artifact_total: 144
+artifact_total: 165
 collections:
 - collection_type: open
   name: CoyoteGO Associated Entities API API
@@ -117,14 +129,64 @@ collections:
   name: CoyoteGO Associated Entities API Shipper - Tracking APIs API
   slug: open-coyote-shipper-tracking-apis-api
 common:
-- group: other
+- group: design
+  href: https://artifacts.apis.io/coyote/rules/coyote-rules.yml
   title: ''
+  type: Spectral
+  url: rules/coyote-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coyote/rules/coyote-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coyote-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coyote/json-ld/coyote-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/coyote-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/coyote/vocabulary/coyote-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/coyote-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/coyote/data-model/coyote-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/coyote-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/coyote/errors/coyote-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/coyote-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/coyote/conformance/coyote-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/coyote-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/coyote/well-known/coyote-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/coyote-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/coyote/hosts/coyote-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/coyote-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/coyote/vendors/coyote-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/coyote-vendors.yml
+- group: other
+  title: RXO
   type: ParentCompany
   url: https://apis.io/providers/rxo/
 - group: other
   href: https://artifacts.apis.io/coyote/capabilities/coyote-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Coyote Logistics Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/coyote-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/coyote/agentic-access/coyote-agentic-access.yml
@@ -152,14 +214,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/coyote-logistics
-- group: company
-  title: ''
-  type: Blog
-  url: https://coyote.com/resources/
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://coyote.com/technology/
 - group: operate
   title: ''
   type: StatusPage
@@ -183,6 +237,14 @@ common:
   title: ''
   type: FinOps
   url: finops/coyote-finops.yml
+coverage:
+  checked: '2026-12-22'
+  detail: API documentation pages return HTML shells and no machine‑readable OpenAPI spec is available.
+  evidence:
+  - status: 200
+    url: https://api.coyote.com/openapi.yaml
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
 description: Coyote Logistics is a global third-party logistics (3PL) provider and freight brokerage platform, now part of RXO, offering REST APIs for truckload capacity, less-than-truckload (LTL) shipping, freight quoting, shipment tracking, load management, customs brokerage, and supply chain visibility. Originally founded in 2006 and acquired by UPS in 2015, Coyote was subsequently acquired by RXO in 2024. The CoyoteGO API platform serves both shippers and carriers, providing real-time freight quotes, live tracking updates, and load booking capabilities. The API uses OAuth 2.0 client credentials flow and is backed by a network of 100,000 carriers serving 15,000 customers. Integration is available at no additional cost for shippers and carriers working with Coyote, with native connectors to leading TMS, WMS, and ERP systems.
 examples:
@@ -261,7 +323,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Coyote Finops
+  name: Coyote Logistics Finops
   primary_unit: ''
   service_category: ''
   slug: coyote-finops
@@ -313,6 +375,63 @@ json_schemas:
 - name: Contact
   property_count: 5
   slug: contact
+- name: Coyote.Systems.ExternalApi.Contracts.Models.AssociatedEntities.AssociatedEntity
+  property_count: 2
+  slug: coyote-coyote-systems-external-api-contracts-models-associated-entities-associated-entity
+- name: Coyote.Systems.ExternalApi.Contracts.Models.AvailableLoads.AvailableLoad
+  property_count: 4
+  slug: coyote-coyote-systems-external-api-contracts-models-available-loads-available-load
+- name: Coyote.Systems.ExternalApi.Contracts.Models.AvailableLoads.AvailableLoadsRequest
+  property_count: 4
+  slug: coyote-coyote-systems-external-api-contracts-models-available-loads-available-loads-request
+- name: Coyote.Systems.ExternalApi.Contracts.Models.AvailableLoads.PagedAvailableLoads
+  property_count: 2
+  slug: coyote-coyote-systems-external-api-contracts-models-available-loads-paged-available-loads
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Booking.BookingRequest
+  property_count: 2
+  slug: coyote-coyote-systems-external-api-contracts-models-booking-booking-request
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Booking.BookingRequestStatus
+  property_count: 4
+  slug: coyote-coyote-systems-external-api-contracts-models-booking-booking-request-status
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Documents.DocumentRequest
+  property_count: 4
+  slug: coyote-coyote-systems-external-api-contracts-models-documents-document-request
+- name: Coyote.Systems.ExternalApi.Contracts.Models.LoadBuilding.LoadRequestStatus
+  property_count: 4
+  slug: coyote-coyote-systems-external-api-contracts-models-load-building-load-request-status
+- name: Coyote.Systems.ExternalApi.Contracts.Models.LoadBuilding.Load
+  property_count: 2
+  slug: coyote-coyote-systems-external-api-contracts-models-load-building-load
+- name: Coyote.Systems.ExternalApi.Contracts.Models.LoadSearch.LoadSearchResult
+  property_count: 4
+  slug: coyote-coyote-systems-external-api-contracts-models-load-search-load-search-result
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Offer.OfferDetails
+  property_count: 5
+  slug: coyote-coyote-systems-external-api-contracts-models-offer-offer-details
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Offer.OfferRequest
+  property_count: 4
+  slug: coyote-coyote-systems-external-api-contracts-models-offer-offer-request
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Spot.LTLSpotQuoteRequest
+  property_count: 9
+  slug: coyote-coyote-systems-external-api-contracts-models-spot-ltlspot-quote-request
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Spot.LTLSpotQuote
+  property_count: 2
+  slug: coyote-coyote-systems-external-api-contracts-models-spot-ltlspot-quote
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Spot.SpotQuoteRequest
+  property_count: 12
+  slug: coyote-coyote-systems-external-api-contracts-models-spot-spot-quote-request
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Spot.SpotQuote
+  property_count: 9
+  slug: coyote-coyote-systems-external-api-contracts-models-spot-spot-quote
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Tracking.LocationStatus
+  property_count: 4
+  slug: coyote-coyote-systems-external-api-contracts-models-tracking-location-status
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Tracking.StopDetail
+  property_count: 2
+  slug: coyote-coyote-systems-external-api-contracts-models-tracking-stop-detail
+- name: Coyote.Systems.ExternalApi.Contracts.Models.Tracking.Summary
+  property_count: 5
+  slug: coyote-coyote-systems-external-api-contracts-models-tracking-summary
 - name: CurrencyType
   property_count: 0
   slug: currencytype
@@ -561,26 +680,30 @@ jsonld:
   name: Apis Context
   property_count: 0
   slug: apis
+- class_count: 112
+  name: Coyote Context
+  property_count: 346
+  slug: coyote-context
 layout: provider
 modified: '2026-09-16'
 name: Coyote Logistics
 nav: Providers
 network: true
-overview: 'Coyote Logistics publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Associated Entities API, Carrier - Available Load APIs API, Carrier - Booking APIs API, and 6 more. Tagged areas include Freight Brokerage, Logistics, Truckload, LTL, and Shipping.
+overview: 'Coyote Logistics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Associated Entities API, Carrier - Available Load APIs API, Carrier - Booking APIs API, and 6 more. Tagged areas include Freight Brokerage, Logistics, Truckload, LTL, and Shipping.
 
 
-  The Coyote Logistics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Coyote Logistics catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Coyote Logistics'' developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
+  Coyote Logistics'' developer surface includes documentation and 22 more developer resources.'
 plans:
-- name: Coyote Plans Pricing
+- name: Coyote Logistics Plans Pricing
   plan_count: 3
   slug: coyote-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 3
-  name: Coyote Rate Limits
+  name: Coyote Logistics Rate Limits
   slug: coyote-rate-limits
 rules:
 - authorship: generated
@@ -594,40 +717,71 @@ rules:
     info: 2
     warn: 3
   slug: coyote-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Coyote Logistics API Rules
+  rule_count: 54
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 2
+    warn: 7
+  slug: coyote-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.1
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 51.3
+    artifact_dirs: 28
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 4.2
   facets:
-    access_clarity: 13.2
-    contract_governance: 9.8
-    contract_quality: 58.0
-    developer_ergonomics: 28.6
+    access_clarity: 6.4
+    contract_governance: 22.0
+    contract_quality: 74.2
+    developer_ergonomics: 27.9
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 29.0
+    operational_transparency: 11.9
+  previous_composite: 30.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 8
+    mcp: derived
   regulatory:
     applies: true
-    matched_via: tags
-    regime: Telecommunications
-    regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -635,7 +789,7 @@ score:
 screenshot: https://apis.io/screenshots/coyote/coyote-2026-06-20T175149.png
 security:
 - kind: domain-security
-  name: Coyote Domain Security
+  name: Coyote Logistics Domain Security
   slug: coyote-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: coyote
@@ -651,7 +805,7 @@ tags:
 - Load Management
 - 3PL
 - Customs Brokerage
-- carrier API
-- shipper API
+- Carrier API
+- Shipper API
 website: https://coyote.com/
 ---

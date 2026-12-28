@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-12-26'
 api_count: 9
 apis:
 - description: Part of the Marquee developer platform, the Content Services API lets institutional clients programmatically consume client-focused Goldman Sachs content and commentary across equity, fixed income, cu
@@ -74,6 +86,46 @@ asyncapis:
   name: Goldman Sachs Txb Webhooks
   slug: goldman-sachs-txb-webhooks
 common:
+- group: operate
+  href: https://artifacts.apis.io/goldman-sachs/lifecycle/goldman-sachs-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/goldman-sachs-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/goldman-sachs/hosts/goldman-sachs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/goldman-sachs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/goldman-sachs/integrations/goldman-sachs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/goldman-sachs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/goldman-sachs/vendors/goldman-sachs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/goldman-sachs-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.goldmansachs.com/alumni/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.goldmansachs.com/security
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.goldmansachs.com/pressroom/press-releases/2014/pricing-of-tender-offer-06-11-14
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.goldmansachs.com/what-we-do/ficc-and-equities/custody-solutions/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.goldmansachs.com/our-firm/our-people-and-leadership/leadership
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -131,16 +183,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/goldman-sachs-authentication.yml
-- group: build
-  href: https://artifacts.apis.io/goldman-sachs/packages/goldman-sachs-packages.yml
-  title: ''
-  type: Packages
-  url: packages/goldman-sachs-packages.yml
-- group: build
-  href: https://artifacts.apis.io/goldman-sachs/packages/goldman-sachs-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/goldman-sachs-packages.yml
 - group: design
   href: https://artifacts.apis.io/goldman-sachs/conventions/goldman-sachs-conventions.yml
   title: ''
@@ -161,11 +203,19 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/goldman-sachs-lifecycle.yml
-- group: agent
-  href: https://artifacts.apis.io/goldman-sachs/llms/goldman-sachs-llms.txt
+- group: other
+  href: https://artifacts.apis.io/goldman-sachs/privacy/goldman-sachs-privacy-policy.yml
   title: ''
-  type: LLMsTxt
-  url: llms/goldman-sachs-llms.txt
+  type: DataProcessing
+  url: privacy/goldman-sachs-privacy-policy.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Developer portal https://developer.gs.com returns 403 Forbidden, blocking access to API documentation and specifications.
+  evidence:
+  - status: 403
+    url: https://developer.gs.com
+  reason: auth-required
+  state: gated
 created: '2024-03-13'
 description: Goldman Sachs is a leading global money-center investment bank and financial services firm. Its public developer surface is institutional and professional-client oriented, spanning the Marquee digital platform (content, pricing and risk, hedging, indices, portfolio, and market-data services plus the open-source GS Quant Python toolkit), the Transaction Banking (TxB) embedded-banking APIs for virtual accounts, payments and reporting across Fedwire/ACH/SWIFT rails, and the RIA Custody (GS Custody Solutions) REST APIs for advisor firms. Access is gated to institutional clients and approved partners; there is no self-serve consumer open-finance API.
 finops:
@@ -188,21 +238,32 @@ overview: 'Goldman Sachs is listed with 9 APIs on the [APIs.io](https://apis.io/
   The Goldman Sachs catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Goldman Sachs'' developer surface includes documentation, engineering blog, authentication, and 17 more developer resources.'
+  Goldman Sachs'' developer surface includes pricing, documentation, engineering blog, authentication, and 23 more developer resources.'
 plans:
 - name: Goldman Sachs Plans Pricing
   plan_count: 2
   slug: goldman-sachs-plans-pricing
-random_paper: 17
+random_paper: 33
 rate_limits:
 - limit_count: 2
   name: Goldman Sachs Rate Limits
   slug: goldman-sachs-rate-limits
 score:
-  band: thin
-  composite: 34.1
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 20.4
+      score: 25.1
+      weight: 0.15
+    base: 39.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.96
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -210,12 +271,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 44.7
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 40.5
-    discoverability: 69.6
-    operational_transparency: 31.6
+    developer_ergonomics: 32.6
+    discoverability: 73.2
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -223,17 +284,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.1
+  previous_composite: 40.0
   provenance:
     conformance: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

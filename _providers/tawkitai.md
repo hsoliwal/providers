@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 5.5
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 6
 common:
@@ -163,12 +175,27 @@ common:
   title: ''
   type: Security
   url: https://www.copilotkit.ai/vulnerability-disclosure
+- group: commercial
+  href: https://artifacts.apis.io/tawkitai/terms/tawkitai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tawkitai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tawkitai/privacy/tawkitai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tawkitai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tawkitai/eligibility/tawkitai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tawkitai-eligibility.yml
 created: '2026-07-17'
 description: CopilotKit (built by TawkitAI Inc., a Techstars Seattle '23 company) is an open-source, enterprise-grade agentic frontend framework for embedding AI copilots and agents directly into web and mobile applications. It provides React, Angular, Vue and React Native SDKs, prebuilt and headless chat UI components (CopilotChat, CopilotSidebar, CopilotPopup, CopilotTextarea), a GraphQL-based Copilot Runtime, a Python agent SDK, and the AG-UI protocol — a bi-directional connection between a user-facing app and any agentic backend (LangGraph, CrewAI, PydanticAI, Mastra, AWS Strands and others). Copilot Cloud is the hosted platform, adding thread and state persistence, generative UI, and multi-channel delivery across web, mobile, Slack, Teams and WhatsApp. The core is MIT-licensed (github.com/CopilotKit/CopilotKit, ~34.5k stars).
 finops:
 - has_sources: true
   method: derived
-  name: Tawkitai Finops
+  name: TawkitAI Finops
   primary_unit: seat
   service_category: ''
   slug: tawkitai-finops
@@ -182,20 +209,31 @@ network: true
 overview: 'TawkitAI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Agents, Copilots, Generative UI, and Frontend.
 
 
-  TawkitAI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 20 more developer resources.'
+  TawkitAI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 23 more developer resources.'
 plans:
-- name: Tawkitai Plans Pricing
+- name: TawkitAI Plans Pricing
   plan_count: 4
   slug: tawkitai-plans-pricing
-- name: Tawkitai Price Estimates
+- name: TawkitAI Price Estimates
   plan_count: 0
   slug: tawkitai-price-estimates
 random_paper: 22
 score:
   band: developing
-  composite: 42.6
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 37.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.64
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 24
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
@@ -203,13 +241,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 70.2
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 42.6
+    operational_transparency: 26.2
+  previous_composite: 39.6
   provenance:
     conformance: derived
   regulatory:
@@ -217,9 +255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -228,15 +266,15 @@ score:
 screenshot: https://apis.io/screenshots/tawkitai/tawkitai-2026-09-02T162621.png
 security:
 - kind: authentication
-  name: Tawkitai Authentication
+  name: TawkitAI Authentication
   slug: tawkitai-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Tawkitai Domain Security
+  name: TawkitAI Domain Security
   slug: tawkitai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tawkitai Vulnerability Disclosure
+  name: TawkitAI Vulnerability Disclosure
   slug: tawkitai-vulnerability-disclosure
   summary_line: no policy recorded
 slug: tawkitai

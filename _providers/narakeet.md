@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -92,7 +104,7 @@ common:
   url: https://www.narakeet.com/docs/pricing/
 - group: other
   href: https://artifacts.apis.io/narakeet/capabilities/narakeet-capability-edges.yml
-  title: ''
+  title: Narakeet Business Capability Map
   type: CapabilityMap
   url: capabilities/narakeet-capability-edges.yml
 - group: agent
@@ -157,7 +169,7 @@ modified: '2026-07-11'
 name: Narakeet
 nav: Providers
 network: true
-overview: 'Narakeet publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Text to Speech API, Video API, and 1 more. Tagged areas include Text-to-Speech, Voice, Audio, Video, and Artificial Intelligence.
+overview: 'Narakeet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Text to Speech API, Video API, and 1 more. Tagged areas include Text-to-Speech, Voice, Audio, Video, and Artificial Intelligence.
 
 
   The Narakeet catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -188,7 +200,24 @@ rules:
   slug: narakeet-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.6
+      facet: regulatory
+      mean: 17.9
+      score: 7.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.79
   coverage:
     artifact_dirs: 16
     catalog_earned: 56.5
@@ -196,15 +225,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 50.5
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 35.0
+    contract_quality: 56.6
+    developer_ergonomics: 31.4
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 34.8
   provenance:
     agentic_access: derived
     contracts:
@@ -217,9 +246,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

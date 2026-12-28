@@ -14,34 +14,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Helmerich And Payne Agentic Access
+  name: Helmerich & Payne Agentic Access
   operation_count: 1
   slug: helmerich-and-payne-agentic-access
   summary_line: 1 operation
@@ -49,6 +61,7 @@ api_count: 1
 apis:
 - baseURL: https://fac-api.magvar.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Survey Validation and QC
   name: Helmerich & Payne Survey Validation Controller API
   slug: helmerich-and-payne-survey-validation-controller-api
@@ -164,6 +177,26 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/helmerich-and-payne-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/helmerich-and-payne/terms/helmerich-and-payne-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/helmerich-and-payne-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/helmerich-and-payne/privacy/helmerich-and-payne-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/helmerich-and-payne-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/helmerich-and-payne/eligibility/helmerich-and-payne-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/helmerich-and-payne-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/helmerich-and-payne/data-license/helmerich-and-payne-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/helmerich-and-payne-data-license.yml
 created: '2026-04-28'
 description: 'Helmerich & Payne, Inc. (H&P, NYSE: HP) is a Tulsa-based drilling solutions company that operates one of the largest land rig fleets in the United States alongside international and offshore operations, and sells rig automation and wellbore-placement technology under the H&P Technologies banner — FlexRig, AutoSlide, StallAssist, FlexB2D and Autodriller Pro. Its public API surface is narrow but real: through Magnetic Variation Services LLC (MagVAR), the directional-drilling survey-correction company H&P acquired in 2018, it publishes the MagVAR Survey Validation API, an anonymous, read-only HTTPS endpoint that runs ISCWSA OWSG Rev-2 dynamic quality control on MWD survey stations and returns per-field Green/Orange/Red verdicts with inclination and azimuth uncertainty. H&P links the API from its own customer-tools page and documents it with a Swagger 2.0 contract served at the API host.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/helmerich-and-payne.png
@@ -178,9 +211,9 @@ overview: 'Helmerich & Payne publishes 1 API contract indexed on the [APIs.io](h
   The Helmerich & Payne catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Helmerich & Payne''s developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, and 18 more developer resources.'
+  Helmerich & Payne''s developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, and 22 more developer resources.'
 plans:
-- name: Helmerich And Payne Plans Pricing
+- name: Helmerich & Payne Plans Pricing
   plan_count: 0
   slug: helmerich-and-payne-plans-pricing
 press:
@@ -199,10 +232,10 @@ press:
 - date: ''
   title: Very proud to share this story from our customer Helmerich ...
   url: https://www.linkedin.com/posts/botanosman_very-proud-to-share-this-story-from-our-customer-activity-7391856907306803200-2Kzu
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Helmerich And Payne Rate Limits
+  name: Helmerich & Payne Rate Limits
   slug: helmerich-and-payne-rate-limits
 rules:
 - authorship: generated
@@ -218,29 +251,40 @@ rules:
     warn: 1
   slug: helmerich-and-payne-rules
 score:
-  band: thin
-  composite: 35.6
+  band: developing
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 13.2
+      score: 16.7
+      weight: 0.15
+    base: 39.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.23
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 40.8
-    developer_ergonomics: 44.6
+    contract_quality: 51.1
+    developer_ergonomics: 43.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 34.6
+    operational_transparency: 4.8
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 1
@@ -251,9 +295,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -262,17 +306,18 @@ score:
 screenshot: https://apis.io/screenshots/helmerich-and-payne/helmerich-and-payne-2026-10-11T105211.png
 security:
 - kind: authentication
-  name: Helmerich And Payne Authentication
+  name: Helmerich & Payne Authentication
   slug: helmerich-and-payne-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Helmerich And Payne Domain Security
+  name: Helmerich & Payne Domain Security
   slug: helmerich-and-payne-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: validate-mwd-survey
   slug: helmerich-and-payne-validate-mwd-survey
+  url: https://artifacts.apis.io/helmerich-and-payne/skills/helmerich-and-payne-validate-mwd-survey.md
 slug: helmerich-and-payne
 tags:
 - Oil and Gas

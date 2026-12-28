@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 1
@@ -164,7 +176,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/anything/capabilities/anything-capability-edges.yml
-  title: ''
+  title: Anything Business Capability Map
   type: CapabilityMap
   url: capabilities/anything-capability-edges.yml
 - group: start
@@ -298,14 +310,14 @@ modified: '2026-07-17'
 name: Anything
 nav: Providers
 network: true
-overview: 'Anything publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Databases API, Deployments API, and 11 more. Tagged areas include Company, Artificial Intelligence, App Builder, Low-Code, and No-Code.
+overview: 'Anything publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Assets API, Databases API, Deployments API, and 11 more. Tagged areas include Company, Artificial Intelligence, App Builder, Low-Code, and No-Code.
 
 
   The Anything catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Anything''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
-random_paper: 2
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -321,23 +333,40 @@ rules:
   slug: anything-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 15.1
+      score: 17.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.28
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 26.6
     contract_governance: 18.2
-    contract_quality: 50.8
-    developer_ergonomics: 66.1
+    contract_quality: 57.5
+    developer_ergonomics: 66.9
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 40.9
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,9 +382,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -374,8 +403,10 @@ skill_count: 2
 skills:
 - name: Create and launch an app
   slug: anything-create-and-launch-app
+  url: https://artifacts.apis.io/anything/skills/anything-create-and-launch-app.md
 - name: Provision and query a database
   slug: anything-provision-and-query-database
+  url: https://artifacts.apis.io/anything/skills/anything-provision-and-query-database.md
 slug: anything
 tags:
 - Company

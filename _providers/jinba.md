@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -64,6 +76,7 @@ apis:
   slug: jinba-execution-api
 - baseURL: https://toolbox-api.jinba.dev/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Explore API from Jinba — 2 operation(s) for explore.
   name: Jinba Explore API
   slug: jinba-explore-api
@@ -166,6 +179,11 @@ collections:
   name: Jinba Flow External API Keys Webhooks API
   slug: open-jinba-webhooks-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/jinba/security/jinba-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/jinba-domain-security.yml
 - group: company
   title: ''
   type: Website
@@ -297,6 +315,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/jinba/compliance/jinba-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jinba-compliance.yml
 created: '2026-07-17'
 description: Jinba is an enterprise-grade platform for building, running, and deploying AI-powered workflows and agents using natural language. Business teams describe a process in plain language, refine it in a visual graph editor or a YAML manifest, and deploy it to production as an API or an MCP server. The product spans Jinba Flow (the workflow builder), Jinba App / App Neo (the execution and agent environment), and Jinba Toolbox (a centralized tool management and execution platform for AI agents that runs tools in isolated E2B or Daytona sandboxes). For developers, Jinba exposes two REST APIs — the Flow External API for invoking published workflows synchronously or asynchronously, and the Toolbox API for managing organizations, toolsets, tools, versions, runs, webhooks, and API keys — plus a TypeScript SDK, native Model Context Protocol (MCP) endpoints, webhooks with HMAC-signed payloads, and RFC 9457 error semantics. Jinba is SOC 2 Type 2 audited, supports SSO and RBAC, and offers
   on-premises or private-cloud (AWS/GCP/Azure) deployment. Founded by Shoya Matsumori and Takuya Norisugi; Y Combinator (Winter 2026).
@@ -310,14 +333,14 @@ modified: '2026-07-19'
 name: Jinba
 nav: Providers
 network: true
-overview: 'Jinba publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Credits API, Execution API, and 11 more. Tagged areas include Company, Artificial Intelligence, Agents, Workflow Automation, and Enterprise.
+overview: 'Jinba publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including API Keys API, Credits API, Execution API, and 11 more. Tagged areas include Company, Artificial Intelligence, Agents, Workflow Automation, and Enterprise.
 
 
   The Jinba catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Jinba''s developer surface includes documentation, getting-started guide, pricing, signup flow, engineering blog, support, authentication, and 22 more developer resources.'
-random_paper: 12
+  Jinba''s developer surface includes documentation, getting-started guide, pricing, signup flow, engineering blog, support, authentication, and 24 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -332,10 +355,27 @@ rules:
     warn: 3
   slug: jinba-rules
 score:
-  band: developing
-  composite: 45.2
+  band: thin
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.91
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -343,18 +383,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 24.4
-    developer_ergonomics: 66.1
+    contract_quality: 24.1
+    developer_ergonomics: 36.6
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 45.2
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 14
       marker_coverage: 100.0
       total: 14
@@ -365,9 +411,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -386,12 +432,16 @@ skill_count: 4
 skills:
 - name: Execute a Jinba Toolbox tool
   slug: jinba-execute-tool
+  url: https://artifacts.apis.io/jinba/skills/jinba-execute-tool.md
 - name: Create and publish a Jinba toolset version
   slug: jinba-publish-toolset-version
+  url: https://artifacts.apis.io/jinba/skills/jinba-publish-toolset-version.md
 - name: Run a published Jinba Flow workflow
   slug: jinba-run-published-flow
+  url: https://artifacts.apis.io/jinba/skills/jinba-run-published-flow.md
 - name: Register and verify a Jinba Toolbox webhook
   slug: jinba-setup-webhook
+  url: https://artifacts.apis.io/jinba/skills/jinba-setup-webhook.md
 slug: jinba
 tags:
 - Company

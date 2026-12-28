@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The public HTTP interface (agent/gateway API) for reading state from and submitting calls to Internet Computer canisters, consumed by the @dfinity agent libraries, the Rust ic-agent, and the icp/dfx C
@@ -119,6 +131,14 @@ common:
   title: ''
   type: Security
   url: https://dfinity.org/security/responsible-disclosure
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dfinity/icskills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dfinity/imcp2
 created: '2026-07-17'
 description: The DFINITY Foundation is a Swiss-based not-for-profit research organization that created and stewards the Internet Computer Protocol (ICP), a public, decentralized "frontier cloud" that hosts software and data entirely inside a mathematical network protocol. Applications run as canisters (WebAssembly smart contracts with persistent state, native HTTP, and a reverse gas model paid in Cycles) that are tamperproof, unstoppable, and free from vendor lock-in. ICP uses Chain Key cryptography and Chain Fusion to transact natively on Bitcoin and Ethereum without bridges, and is governed on-network by the Network Nervous System (NNS). DFINITY publishes first-party developer tooling — JavaScript/TypeScript agent libraries under the @dfinity npm scope, Rust agent and Canister Developer Kit crates, the icp/dfx CLIs, and an AI agent skills library — plus a public HTTP interface for reading from and calling canisters.
 image: https://github.com/dfinity.png
@@ -134,11 +154,22 @@ network: true
 overview: 'DFINITY is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Blockchain, Internet Computer, ICP, and Web3.
 
 
-  DFINITY''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, and 11 more developer resources.'
-random_paper: 15
+  DFINITY''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, and 13 more developer resources.'
+random_paper: 39
 score:
   band: emerging
-  composite: 21.4
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 15.1
+      score: 14.4
+      weight: 0.15
+    base: 22.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.11
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -151,15 +182,15 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 66.7
+    developer_ergonomics: 67.4
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - switzerland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 21.4
+  previous_composite: 22.1
   provenance:
     mcp: first-party
     skills: first-party
@@ -168,9 +199,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -179,11 +210,11 @@ score:
 screenshot: https://apis.io/screenshots/dfinity/dfinity-2026-07-25T211842.png
 security:
 - kind: domain-security
-  name: Dfinity Domain Security
+  name: DFINITY Domain Security
   slug: dfinity-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dfinity Vulnerability Disclosure
+  name: DFINITY Vulnerability Disclosure
   slug: dfinity-vulnerability-disclosure
   summary_line: disclosure policy published
 slug: dfinity

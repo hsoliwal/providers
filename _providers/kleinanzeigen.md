@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: API for managing listings, publications, media, and imprints on Kleinanzeigen. Provides operations to create, update, delete, and retrieve listings and related resources.
@@ -51,6 +63,11 @@ apis:
   slug: kleinanzeigen-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/kleinanzeigen/capabilities/kleinanzeigen-capability-edges.yml
+  title: Kleinanzeigen Business Capability Map
+  type: CapabilityMap
+  url: capabilities/kleinanzeigen-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/kleinanzeigen/well-known/kleinanzeigen-adevinta-security.txt
   title: ''
@@ -144,6 +161,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://themen.kleinanzeigen.de/datenschutzerklaerung/
+- group: other
+  href: https://artifacts.apis.io/kleinanzeigen/privacy/kleinanzeigen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kleinanzeigen-privacy-policy.yml
 coverage:
   checked: '2026-10-28'
   detail: OpenAPI spec is gated behind authentication (401 Unauthorized) at https://developer.kleinanzeigen.de/openapi.json.
@@ -184,14 +206,14 @@ modified: '2026-10-28'
 name: Kleinanzeigen
 nav: Providers
 network: true
-overview: 'Kleinanzeigen is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Classifieds, Marketplace, Germany, free-ads, and Consumer.
+overview: 'Kleinanzeigen is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Classifieds, Marketplace, Germany, Free Ads, and Consumer.
 
 
   The Kleinanzeigen catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kleinanzeigen''s developer surface includes authentication, documentation, support, and 17 more developer resources.'
-random_paper: 12
+  Kleinanzeigen''s developer surface includes authentication, documentation, support, and 19 more developer resources.'
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Kleinanzeigen Rate Limits
@@ -210,23 +232,34 @@ rules:
     warn: 2
   slug: kleinanzeigen-rules
 score:
-  band: emerging
-  composite: 22.9
+  band: thin
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    base: 26.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.57
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 22.0
-    contract_quality: 26.5
-    developer_ergonomics: 19.0
-    discoverability: 57.1
-    operational_transparency: 7.9
+    contract_quality: 28.9
+    developer_ergonomics: 16.3
+    discoverability: 67.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -241,7 +274,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.1
+  previous_composite: 28.6
   provenance:
     conformance: derived
     contracts:
@@ -255,13 +288,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/kleinanzeigen/kleinanzeigen-2026-11-03T134442.png
 security:
 - kind: authentication
@@ -281,7 +315,7 @@ tags:
 - Classifieds
 - Marketplace
 - Germany
-- free-ads
+- Free Ads
 - Consumer
 website: https://kleinanzeigen.de/
 ---

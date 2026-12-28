@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.7
-  scored_at: '2026-11-06'
+  score: 6.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the LEAF4Life website at leafforlife.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate API'
@@ -143,17 +155,28 @@ overview: 'LEAF4Life is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   LEAF4Life''s developer surface includes authentication and 17 more developer resources.'
 plans:
-- name: Leaf4Life Plans Pricing
+- name: LEAF4Life Plans Pricing
   plan_count: 0
   slug: leaf4life-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 0
-  name: Leaf4Life Rate Limits
+  name: LEAF4Life Rate Limits
   slug: leaf4life-rate-limits
 score:
   band: minimal
-  composite: 10.2
+  composite: 10.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.31
+      facet: regulatory
+      mean: 12.1
+      score: 10.0
+      weight: 0.15
+    base: 10.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.66
   coverage:
     artifact_dirs: 18
     catalog_earned: 32.0
@@ -161,13 +184,13 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 18.5
-    discoverability: 58.0
+    developer_ergonomics: 22.7
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -176,7 +199,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.2
+  previous_composite: 10.7
   provenance:
     conformance: derived
     mcp: derived
@@ -186,9 +209,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -197,21 +220,24 @@ score:
 screenshot: https://apis.io/screenshots/leaf4life/leaf4life-2026-09-02T150230.png
 security:
 - kind: authentication
-  name: Leaf4Life Authentication
+  name: LEAF4Life Authentication
   slug: leaf4life-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Leaf4Life Domain Security
+  name: LEAF4Life Domain Security
   slug: leaf4life-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Describe the LEAF4Life API deployment before calling it
   slug: leaf4life-describe-the-deployment
+  url: https://artifacts.apis.io/leaf4life/skills/leaf4life-describe-the-deployment.md
 - name: Harvest the LEAF4Life media library
   slug: leaf4life-harvest-media-library
+  url: https://artifacts.apis.io/leaf4life/skills/leaf4life-harvest-media-library.md
 - name: Index the LEAF4Life public site
   slug: leaf4life-index-the-public-site
+  url: https://artifacts.apis.io/leaf4life/skills/leaf4life-index-the-public-site.md
 slug: leaf4life
 tags:
 - Company
@@ -223,6 +249,6 @@ tags:
 - Drug Development
 - Life Sciences
 - Rare Disease
-- content-api
+- Content API
 website: https://leafforlife.com/
 ---

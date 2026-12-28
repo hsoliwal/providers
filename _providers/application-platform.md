@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Application Platform Agentic Access
+  name: doppelt.digital Agentic Access
   operation_count: 2
   slug: application-platform-agentic-access
   summary_line: 2 operations
@@ -154,6 +166,21 @@ common:
   title: ''
   type: Support
   url: https://www.mainpath.ai/en/support
+- group: commercial
+  href: https://artifacts.apis.io/application-platform/terms/application-platform-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/application-platform-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/application-platform/privacy/application-platform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/application-platform-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/application-platform/ai-preferences/application-platform-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/application-platform-ai-preferences.yml
 coverage:
   checked: '2026-10-16'
   detail: Documentation pages exist but no OpenAPI/AsyncAPI/GraphQL spec was found.
@@ -178,12 +205,12 @@ overview: 'doppelt.digital is listed with 3 APIs on the [APIs.io](https://apis.i
   The doppelt.digital catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  doppelt.digital''s developer surface includes getting-started guide, CLI, authentication, changelog, documentation, pricing, engineering blog, and 13 more developer resources.'
+  doppelt.digital''s developer surface includes getting-started guide, CLI, authentication, changelog, documentation, pricing, engineering blog, and 16 more developer resources.'
 plans:
-- name: Application Platform Plans Pricing
+- name: doppelt.digital Plans Pricing
   plan_count: 4
   slug: application-platform-plans-pricing
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -198,24 +225,35 @@ rules:
     warn: 1
   slug: application-platform-rules
 score:
-  band: thin
-  composite: 35.9
+  band: developing
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 41.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.77
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 12.9
-    developer_ergonomics: 39.3
+    contract_quality: 15.6
+    developer_ergonomics: 48.8
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 39.5
+    operational_transparency: 23.8
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -234,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -245,13 +283,13 @@ score:
 screenshot: https://apis.io/screenshots/application-platform/application-platform-2026-11-03T121031.png
 security:
 - kind: authentication
-  name: Application Platform Authentication
+  name: doppelt.digital Authentication
   slug: application-platform-authentication
   summary_line: 6 schemes
 - kind: domain-security
-  name: Application Platform Domain Security
+  name: doppelt.digital Domain Security
   slug: application-platform-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 slug: application-platform
 tags:
 - Low-Code

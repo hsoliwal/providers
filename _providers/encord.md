@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: REST API and Python SDK for programmatically managing annotation projects, datasets, ontologies, labels, and workflows within the Encord Annotate platform. Supports creating and retrieving projects an
@@ -57,7 +69,7 @@ common:
   type: Releases
   url: https://github.com/encord-team/encord-client-python/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/encord-team/encord-client-python/blob/master/LICENSE
 - group: auth
@@ -122,6 +134,11 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/encord/refs/heads/main/json-ld/encord-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/encord/compliance/encord-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/encord-compliance.yml
 created: 2026-06-12
 description: Encord is a computer vision data labeling and model evaluation platform that provides tools and APIs for managing datasets, annotation tasks, labels, and quality workflows at scale. The platform supports multimodal data including images, video, audio, DICOM, point clouds, and text. Encord exposes a REST API and a Python SDK (encord) for programmatically managing projects, datasets, ontologies, storage, and automated labeling workflows. Authentication is handled via SSH private key or service account credentials, with separate US and UK API endpoints available. Encord is used by AI teams in healthcare, autonomous systems, and other industries to accelerate model development by streamlining data curation, annotation, and evaluation pipelines.
 finops:
@@ -143,7 +160,7 @@ mcp_servers:
 - description: Remote MCP server at mcp.encord.com over HTTP.
   name: Encord MCP Server
   slug: encord
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Encord
 nav: Providers
 network: true
@@ -153,21 +170,37 @@ overview: 'Encord is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Encord catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Encord''s developer surface includes documentation, engineering blog, pricing, and 15 more developer resources.'
+  Encord''s developer surface includes documentation, engineering blog, pricing, and 16 more developer resources.'
 plans:
 - name: Encord Plans Pricing
   plan_count: 3
   slug: encord-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 3
   name: Encord Rate Limits
   slug: encord-rate-limits
 score:
   band: emerging
-  composite: 21.9
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 15.1
+      score: 10.7
+      weight: 0.15
+    - against: base
+      contribution: 0.22
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 22.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.33
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 48.0
     catalog_earned_first_party: 0.0
     catalog_gap: 67.0
@@ -175,16 +208,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
-    contract_quality: 6.7
-    developer_ergonomics: 11.9
-    discoverability: 68.3
-    operational_transparency: 42.1
+    contract_quality: 7.9
+    developer_ergonomics: 11.6
+    discoverability: 75.0
+    operational_transparency: 45.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 21.9
+  previous_composite: 22.3
   provenance:
     mcp: first-party
   regulatory:
@@ -192,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

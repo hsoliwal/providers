@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -21,38 +21,50 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.6
-  scored_at: '2026-11-06'
+  score: 62.4
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 102
+- acting_count: 113
   human_in_the_loop: 0
   name: Explorium Agentic Access
-  operation_count: 127
+  operation_count: 142
   slug: explorium-agentic-access
-  summary_line: 127 operations · 102 acting
-api_count: 2
+  summary_line: 142 operations · 113 acting
+api_count: 1
 apis:
 - description: 'Native remote Model Context Protocol server exposing the AgentSource data as 11 agent tools - match-business, fetch-businesses, fetch-businesses- statistics, fetch-businesses-events, enrich-business, '
   name: Explorium AgentSource MCP Server
@@ -447,11 +459,60 @@ apis:
   baseurl_source: declared
   description: The V2Enrollments API from Explorium — 4 operation(s) for v2enrollments.
   name: Explorium V2Enrollments API
+  phrasing_intents:
+  - id: list_business_enrollments
+    intent: List business event enrollments
+    question: Which businesses are enrolled in my event notifications?
+  - id: create_business_enrollment
+    intent: Enroll businesses in event notifications
+    question: How do I get event notifications sent to a webhook for certain businesses?
+  - id: delete_business_enrollment
+    intent: Unenroll a business from event notifications
+    question: How do I stop event notifications going to a webhook for some businesses?
+  - id: patch_business_enrollment
+    intent: Update a business event enrollment
+    question: Can I change the webhook a business enrollment uses?
+  - id: list_prospect_enrollments
+    intent: List prospect event enrollments
+    question: Which prospects are enrolled in my event notifications?
+  - id: create_prospect_enrollment
+    intent: Enroll prospects in a prospect event
+    question: How do I enroll several prospects in a prospect event?
+  - id: delete_prospect_enrollment
+    intent: Remove a prospect enrollment
+    question: Can I cancel a prospect enrollment?
+  - id: patch_prospect_enrollment
+    intent: Update a prospect event enrollment
+    question: Can I change the webhook a prospect enrollment uses?
+  phrasing_ops: 8
   slug: explorium-v2enrollments-api
 - baseURL: https://api.explorium.ai
   baseurl_source: declared
   description: The V2Webhooks API from Explorium — 4 operation(s) for v2webhooks.
   name: Explorium V2Webhooks API
+  phrasing_intents:
+  - id: list_webhooks
+    intent: List webhooks
+    question: Which webhooks are configured for my account?
+  - id: create
+    intent: Create a webhook
+    question: How do I register a webhook to receive partner events?
+  - id: get
+    intent: Get a webhook
+    question: What URL and status does a specific webhook have?
+  - id: delete
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer need?
+  - id: patch
+    intent: Update a webhook
+    question: Can I change the URL or status of an existing webhook?
+  - id: rotate_secret
+    intent: Rotate a webhook's secret
+    question: How do I rotate the signing secret of a webhook?
+  - id: check_connectivity
+    intent: Check a webhook's connectivity
+    question: Can I test that my webhook URL is reachable before enabling it?
+  phrasing_ops: 7
   slug: explorium-v2webhooks-api
 - baseURL: https://api.explorium.ai
   baseurl_source: declared
@@ -507,7 +568,7 @@ common:
   url: https://www.explorium.ai/blog/category/news-and-updates/feed/
 - group: other
   href: https://artifacts.apis.io/explorium/capabilities/explorium-capability-edges.yml
-  title: ''
+  title: Explorium Business Capability Map
   type: CapabilityMap
   url: capabilities/explorium-capability-edges.yml
 - group: auth
@@ -564,11 +625,6 @@ common:
   title: ''
   type: Blog
   url: https://www.explorium.ai/blog/
-- group: docs
-  href: https://artifacts.apis.io/explorium/openapi/_original/explorium-agentsource-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/explorium-agentsource-openapi.json
 - group: other
   href: https://artifacts.apis.io/explorium/overlays/explorium-agentsource-overlay.yaml
   title: ''
@@ -660,12 +716,12 @@ common:
   url: asyncapi/explorium-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/explorium/skills/_index.yml
-  title: ''
+  title: Explorium Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/explorium/skills/explorium-agentsource.md
-  title: ''
+  title: Explorium AgentSource Skill (provider-published)
   type: AgentSkill
   url: skills/explorium-agentsource.md
 - group: start
@@ -712,6 +768,42 @@ common:
   title: ''
   type: Contact
   url: mailto:support@explorium.ai
+- group: commercial
+  href: https://artifacts.apis.io/explorium/terms/explorium-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/explorium-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/explorium/privacy/explorium-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/explorium-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/explorium/eligibility/explorium-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/explorium-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/explorium/ai-preferences/explorium-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/explorium-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/explorium-ai/vibeprospecting-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/explorium-ai/vibeprospecting-connector-plugin
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.explorium.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://explorium.ai/.well-known/agent-skills/index.json
 created: '2026-07-11'
 description: Explorium is the B2B data layer for AI agents and go-to-market systems. Its AgentSource platform is one external-data and enrichment API plus a hosted MCP server, resolving, fetching, enriching and monitoring a company dataset and a people dataset aggregated from 100+ external sources. The REST API at https://api.explorium.ai publishes an anonymous OpenAPI 3.1 description covering 127 operations across two parallel surfaces - v1 (stable) and v2 (beta) - spanning entity matching, filtered fetch with cursor pagination, market-sizing statistics, autocomplete, seventeen company enrichment families and three people enrichment families (single, bulk to 50, and asynchronous to 10,000), AI-powered research, eighteen business and prospect event types delivered over HMAC-signed webhooks, and a shared prepaid credit pool that meters every call. Authentication is an api_key header on REST and OAuth 2.0 on MCP. Explorium is unusually agent-forward at the discovery layer, serving an RFC 9727
   api-catalog, a conformant A2A agent card, an MCP server card, an ARD capability catalog, an agent-skills index and llms.txt from its own domain.
@@ -733,13 +825,13 @@ modified: '2026-10-06'
 name: Explorium
 nav: Providers
 network: true
-overview: 'Explorium publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Businesses API, Credits API, Prospects API, and 21 more. Tagged areas include Data Enrichment, B2B Data, Company Data, Prospect Enrichment, and Firmographics.
+overview: 'Explorium publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Businesses API, Credits API, Prospects API, and 21 more. Tagged areas include Data Enrichment, B2B Data, Company Data, Prospect Enrichment, and Firmographics.
 
 
   The Explorium catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Explorium''s developer surface includes engineering blog, authentication, documentation, changelog, sandbox, API reference, getting-started guide, and 40 more developer resources.'
+  Explorium''s developer surface includes engineering blog, authentication, documentation, changelog, sandbox, API reference, getting-started guide, and 47 more developer resources.'
 plans:
 - name: Explorium Plans Pricing
   plan_count: 6
@@ -747,7 +839,7 @@ plans:
 - name: Explorium Price Estimates
   plan_count: 0
   slug: explorium-price-estimates
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 6
   name: Explorium Rate Limits
@@ -766,10 +858,27 @@ rules:
     warn: 10
   slug: explorium-rules
 score:
-  band: exemplar
-  composite: 68.3
+  band: strong
+  composite: 65.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.91
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -777,21 +886,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 55.0
-    developer_ergonomics: 71.4
+    contract_quality: 62.5
+    developer_ergonomics: 69.8
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 68.3
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 44
+      marker_coverage: 100.0
+      total: 23
     mcp: first-party
     skills: first-party
   regulatory:
@@ -805,9 +920,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -834,16 +949,22 @@ skill_count: 6
 skills:
 - name: Explorium
   slug: explorium-agentsource
+  url: https://artifacts.apis.io/explorium/skills/explorium-agentsource.md
 - name: Build a target account list with Explorium
   slug: explorium-build-a-target-account-list
+  url: https://artifacts.apis.io/explorium/skills/explorium-build-a-target-account-list.md
 - name: Find and enrich prospects with Explorium
   slug: explorium-find-and-enrich-prospects
+  url: https://artifacts.apis.io/explorium/skills/explorium-find-and-enrich-prospects.md
 - name: Match and enrich companies with Explorium
   slug: explorium-match-and-enrich-companies
+  url: https://artifacts.apis.io/explorium/skills/explorium-match-and-enrich-companies.md
 - name: Monitor business and prospect events with Explorium
   slug: explorium-monitor-business-events
+  url: https://artifacts.apis.io/explorium/skills/explorium-monitor-business-events.md
 - name: Run a bulk enrichment job with Explorium
   slug: explorium-run-a-bulk-enrichment-job
+  url: https://artifacts.apis.io/explorium/skills/explorium-run-a-bulk-enrichment-job.md
 slug: explorium
 tags:
 - Data Enrichment

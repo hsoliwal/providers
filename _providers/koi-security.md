@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://app.extensiontotal.com/api
@@ -54,11 +66,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/koi-security/capabilities/koi-security-capability-edges.yml
-  title: ''
+  title: Koi Security Business Capability Map
   type: CapabilityMap
   url: capabilities/koi-security-capability-edges.yml
 - group: other
-  title: ''
+  title: Palo Alto Networks
   type: ParentCompany
   url: https://apis.io/providers/palo-alto-networks/
 - group: other
@@ -75,7 +87,7 @@ common:
   type: ContributionGuide
   url: https://github.com/extensiontotal/extensiontotal-vscode/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/extensiontotal/extensiontotal-vscode/blob/main/LICENSE
 - group: company
@@ -198,7 +210,7 @@ overview: 'Koi Security publishes 1 API contract indexed on the [APIs.io](https:
 
 
   Koi Security''s developer surface includes documentation, API reference, engineering blog, signup flow, support, authentication, and 23 more developer resources.'
-random_paper: 8
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -214,9 +226,31 @@ rules:
   slug: koi-security-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: base
+      contribution: -0.39
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.57
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -224,16 +258,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 53.9
-    developer_ergonomics: 28.0
+    contract_quality: 60.7
+    developer_ergonomics: 13.4
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 36.3
+  previous_composite: 27.6
   provenance:
     conformance: derived
     contracts:
@@ -248,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -269,6 +303,7 @@ skill_count: 1
 skills:
 - name: Screen a VS Code extension for risk with ExtensionTotal
   slug: koi-security-screen-extension-risk
+  url: https://artifacts.apis.io/koi-security/skills/koi-security-screen-extension-risk.md
 slug: koi-security
 tags:
 - Company

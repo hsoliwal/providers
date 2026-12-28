@@ -17,30 +17,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The ASCE ArcGIS Server instance at gis.asce.org publishes the hazard map, image and geoprocessing services that back the ASCE Hazard Tool — ASCE 7 wind, ice, snow, seismic, tsunami and tornado layers,
@@ -88,6 +100,7 @@ apis:
   slug: asce-amplify-wind-api
 - baseURL: https://gis.asce.org/arcgis/rest/services
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health-check API from ASCE Amplify — 1 operation(s) for health-check.
   name: ASCE Amplify Health Check API
   slug: asce-amplify-health-check-api
@@ -224,6 +237,11 @@ common:
   title: ASCE Website
   type: Portal
   url: https://www.asce.org/
+- group: other
+  href: https://artifacts.apis.io/asce-amplify/privacy/asce-amplify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/asce-amplify-privacy-policy.yml
 created: '2025-02-17'
 description: ASCE Amplify is a platform created by the American Society of Civil Engineers (ASCE) that provides civil engineering data and advocacy tools. The platform includes the ASCE Hazard Tool API, which provides a simple interface to query locations in the United States for environmental hazard data by geographic location. The Hazard Tool API covers seismic, wind, snow, ice, flood, and other environmental hazard loads used in structural design per ASCE standards. ASCE Amplify also supports advocacy, connecting civil engineers with elected officials to advocate for infrastructure investment and sustainable practices.
 features:
@@ -240,7 +258,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Asce Amplify Finops
+  name: ASCE Amplify Finops
   primary_unit: ''
   service_category: ''
   slug: asce-amplify-finops
@@ -256,21 +274,21 @@ modified: '2026-10-06'
 name: ASCE Amplify
 nav: Providers
 network: true
-overview: 'ASCE Amplify publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Flood API, Ice API, Rain API, and 7 more. Tagged areas include Civil Engineering, Hazard Data, Engineering Standards, Infrastructure, and Structural Engineering.
+overview: 'ASCE Amplify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Flood API, Ice API, Rain API, and 7 more. Tagged areas include Civil Engineering, Hazard Data, Engineering Standards, Infrastructure, and Structural Engineering.
 
 
   The ASCE Amplify catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ASCE Amplify''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, developer console, support, and 22 more developer resources.'
+  ASCE Amplify''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, developer console, support, and 23 more developer resources.'
 plans:
-- name: Asce Amplify Plans Pricing
+- name: ASCE Amplify Plans Pricing
   plan_count: 0
   slug: asce-amplify-plans-pricing
 random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Asce Amplify Rate Limits
+  name: ASCE Amplify Rate Limits
   slug: asce-amplify-rate-limits
 rules:
 - authorship: generated
@@ -287,30 +305,41 @@ rules:
   slug: asce-amplify-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 43.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.05
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 43.0
-    developer_ergonomics: 66.1
+    contract_quality: 49.4
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 45.4
+    operational_transparency: 33.3
+  previous_composite: 44.0
   provenance:
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 47.4
-      total: 19
+      marker_coverage: 100.0
+      total: 9
     mcp: derived
     skills: derived
   regulatory:
@@ -318,9 +347,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -329,19 +358,21 @@ score:
 screenshot: https://apis.io/screenshots/asce-amplify/asce-amplify-2026-06-20T172456.png
 security:
 - kind: authentication
-  name: Asce Amplify Authentication
+  name: ASCE Amplify Authentication
   slug: asce-amplify-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Asce Amplify Domain Security
+  name: ASCE Amplify Domain Security
   slug: asce-amplify-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
 - name: asce-seismic-design-parameters
   slug: asce-amplify-seismic-design-parameters
+  url: https://artifacts.apis.io/asce-amplify/skills/asce-amplify-seismic-design-parameters.md
 - name: asce-site-hazard-lookup
   slug: asce-amplify-site-hazard-lookup
+  url: https://artifacts.apis.io/asce-amplify/skills/asce-amplify-site-hazard-lookup.md
 slug: asce-amplify
 tags:
 - Civil Engineering

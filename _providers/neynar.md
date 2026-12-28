@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -14,235 +15,755 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 47.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 71
+- acting_count: 70
   human_in_the_loop: 1
   name: Neynar Agentic Access
   operation_count: 203
   slug: neynar-agentic-access
-  summary_line: 203 operations · 71 acting · 1 human-in-the-loop
-api_count: 2
+  summary_line: 203 operations · 70 acting · 1 human-in-the-loop
+api_count: 4
 apis:
-- baseURL: https://api.neynar.com
-  baseurl_source: declared
-  description: Securely communicate and perform actions on behalf of users across different apps
-  name: Neynar Action API
-  slug: neynar-action-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations for building AI agents
   name: Neynar Agents API
+  phrasing_intents:
+  - id: lookup-cast-conversation-summary
+    intent: Summarize a cast conversation
+    question: Can I get an LLM summary of all casts in a conversation?
+  - id: create-transaction-pay-frame
+    intent: Create a mini app for payments
+    question: How do I collect payments through a mini app?
+  - id: fetch-user-interactions
+    intent: List interactions between two users
+    question: What has one user done to another?
+  phrasing_ops: 3
   slug: neynar-agents-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to mini app host notifications
   name: Neynar App Host API
+  phrasing_intents:
+  - id: app-host-get-event
+    intent: Generate an app host event
+    question: How do I get the event object for a mini app event?
+  - id: app-host-post-event
+    intent: Send an app_host event to the webhook
+    question: Can my app send events to the domain's webhook for a user?
+  - id: app-host-get-user-state
+    intent: Check notification state across mini app domains
+    question: Which of my mini app domains have notifications enabled for a user?
+  phrasing_ops: 3
   slug: neynar-app-host-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: The AuthAddress API from Neynar — 2 operation(s) for authaddress.
   name: Neynar AuthAddress API
+  phrasing_intents:
+  - id: lookup-developer-managed-auth-address
+    intent: Check a developer-managed auth address
+    question: Is a developer-managed auth address still valid?
+  - id: register-signed-key-for-developer-managed-auth-address
+    intent: Register a signed key for an auth address
+    question: How do I let an app register a user's auth address?
+  phrasing_ops: 2
   slug: neynar-authaddress-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to a ban
   name: Neynar Ban API
+  phrasing_intents:
+  - id: delete-bans
+    intent: Unban FIDs from my app
+    question: How do I unban FIDs I previously banned?
+  - id: publish-bans
+    intent: Ban FIDs from my app
+    question: How do I ban a list of FIDs from my Farcaster app?
+  - id: fetch-ban-list
+    intent: List banned FIDs
+    question: Which FIDs has my app banned?
+  phrasing_ops: 3
   slug: neynar-ban-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to a block
   name: Neynar Block API
+  phrasing_intents:
+  - id: delete-block
+    intent: Unblock a Farcaster user
+    question: How do I unblock a user I blocked?
+  - id: publish-block
+    intent: Block a Farcaster user
+    question: How do I block a Farcaster user?
+  - id: fetch-block-list
+    intent: List blocked and blocking FIDs
+    question: Who has blocked me on Farcaster?
+  phrasing_ops: 3
   slug: neynar-block-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to cast
   name: Neynar Cast API
+  phrasing_intents:
+  - id: delete-cast
+    intent: Delete a cast
+    question: Can I delete a cast I posted on Farcaster?
+  - id: lookup-cast-by-hash-or-url
+    intent: Look up a cast by URL or hash
+    question: Can I fetch one Farcaster cast from its URL?
+  - id: publish-cast
+    intent: Post a cast or reply
+    question: How do I post a new cast on Farcaster?
+  - id: lookup-cast-conversation
+    intent: Get a cast's conversation
+    question: How do I see all replies and ancestors of a cast?
+  - id: fetch-embedded-url-metadata
+    intent: Crawl URL metadata for embedding
+    question: What metadata does a URL need before I can embed it in a cast?
+  - id: fetch-cast-quotes
+    intent: Find casts quoting a cast
+    question: Which casts quote a particular Farcaster cast?
+  - id: search-casts
+    intent: Search Farcaster casts
+    question: How do I search Farcaster casts for a keyword?
+  - id: fetch-bulk-casts
+    intent: Fetch several casts by hash
+    question: Can I fetch multiple Farcaster casts at once by their hashes?
+  phrasing_ops: 8
   slug: neynar-cast-api
-- baseURL: https://api.neynar.com
-  baseurl_source: declared
+- baseURL: https://snapchain-api.neynar.com
+  baseurl_source: contract
   description: Operations related to casts.
   name: Neynar Casts API
+  phrasing_intents:
+  - id: lookup-cast-by-hash-and-fid
+    intent: Look up a cast by FID and hash
+    question: How do I fetch a single cast when I know both the creator's FID and the cast hash?
+  - id: fetch-users-casts
+    intent: List a user's casts
+    question: How do I see all the casts a particular user has posted?
+  - id: fetch-casts-mentioning-user
+    intent: List casts mentioning a user
+    question: Which casts mention a particular Farcaster user?
+  - id: fetch-casts-by-parent
+    intent: List replies to a parent cast
+    question: How do I see all the replies in a conversation thread?
+  phrasing_ops: 4
   slug: neynar-casts-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to channels
   name: Neynar Channel API
+  phrasing_intents:
+  - id: lookup-channel
+    intent: Look up a Farcaster channel
+    question: How do I get the details of a Farcaster channel by its ID?
+  - id: fetch-bulk-channels
+    intent: Look up several Farcaster channels at once
+    question: Can I fetch details for a batch of Farcaster channels in one call?
+  - id: unfollow-channel
+    intent: Unfollow a Farcaster channel
+    question: How do I stop following a Farcaster channel?
+  - id: follow-channel
+    intent: Follow a Farcaster channel
+    question: How do I follow a Farcaster channel?
+  - id: fetch-followers-for-a-channel
+    intent: List followers of a channel
+    question: Who follows a particular Farcaster channel?
+  - id: fetch-relevant-followers-for-a-channel
+    intent: List followers a viewer might care about
+    question: Which of a channel's followers are most relevant to me?
+  - id: fetch-all-channels
+    intent: List all Farcaster channels
+    question: Can I get a list of every Farcaster channel?
+  - id: remove-channel-member
+    intent: Remove a user from a channel
+    question: How do I kick a member out of a Farcaster channel?
+  phrasing_ops: 17
   slug: neynar-channel-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to feed
   name: Neynar Feed API
+  phrasing_intents:
+  - id: fetch-feed
+    intent: Build a feed from filters
+    question: How do I build a feed from a list of FIDs?
+  - id: fetch-feed-by-channel-ids
+    intent: Get casts from channels
+    question: How do I see casts from specific Farcaster channels?
+  - id: fetch-user-following-feed
+    intent: Build a following feed
+    question: How do I build a feed of who a user is following?
+  - id: fetch-feed-for-you
+    intent: Build a For You feed
+    question: How do I build a personalized For You feed?
+  - id: fetch-feed-by-parent-urls
+    intent: Build a feed from parent URLs
+    question: How do I build a feed from a list of parent URLs?
+  - id: fetch-feed-by-topic
+    intent: Build a feed for a topic
+    question: How do I build a feed for a topic slug?
+  - id: fetch-trending-feed
+    intent: Build a trending feed
+    question: How do I build a trending feed for a channel?
+  - id: fetch-casts-for-user
+    intent: List a user's recent casts
+    question: How do I list the recent casts of a user?
+  phrasing_ops: 10
   slug: neynar-feed-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to fname
   name: Neynar Fname API
+  phrasing_intents:
+  - id: is-fname-available
+    intent: Check whether a Farcaster name is available
+    question: Is a particular Farcaster name still available to claim?
+  phrasing_ops: 1
   slug: neynar-fname-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to follows
   name: Neynar Follows API
+  phrasing_intents:
+  - id: fetch-user-followers
+    intent: List who follows a user
+    question: Who is following a particular Farcaster user?
+  - id: fetch-user-reciprocal-followers
+    intent: List mutual followers
+    question: Which of a user's followers also follow them back?
+  - id: fetch-relevant-followers
+    intent: List users who follow a profile
+    question: Which users follow a profile, as shown on the profile page?
+  - id: fetch-user-following
+    intent: List who a user is following
+    question: Who is a given Farcaster user following?
+  - id: fetch-follow-suggestions
+    intent: Suggest users to follow
+    question: What users should a Farcaster user follow?
+  phrasing_ops: 5
   slug: neynar-follows-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to mini apps
   name: Neynar Frame API
+  phrasing_intents:
+  - id: fetch-frame-catalog
+    intent: Browse featured mini apps
+    question: Which mini apps are featured on Farcaster right now?
+  - id: fetch-notification-tokens
+    intent: List mini app notification tokens
+    question: What notification tokens are registered for my mini app?
+  - id: get-notification-campaign-stats
+    intent: Get notification campaign stats
+    question: How many notifications were delivered and opened for a campaign?
+  - id: publish-frame-notifications
+    intent: Send notifications to mini app interactors
+    question: How do I send a notification to everyone who interacted with my mini app?
+  - id: fetch-relevant-frames
+    intent: Find mini apps a user is likely to like
+    question: Which mini apps are relevant to a particular user?
+  - id: search-frames
+    intent: Search mini apps
+    question: How do I find a mini app by name?
+  - id: get-transaction-pay-frame
+    intent: Get a transaction pay mini app
+    question: What are the details of a transaction pay mini app?
+  phrasing_ops: 7
   slug: neynar-frame-api
-- baseURL: https://api.neynar.com
-  baseurl_source: declared
+- baseURL: https://snapchain-api.neynar.com
+  baseurl_source: contract
   description: Operations related to hub events.
   name: Neynar HubEvents API
+  phrasing_intents:
+  - id: fetch-events
+    intent: List Farcaster hub events
+    question: How do I page through all events from a Farcaster hub?
+  - id: lookup-event
+    intent: Look up a Farcaster hub event
+    question: How do I fetch one event by its ID?
+  phrasing_ops: 2
   slug: neynar-hubevents-api
-- baseURL: https://api.neynar.com
-  baseurl_source: declared
+- baseURL: https://snapchain-api.neynar.com
+  baseurl_source: contract
   description: Operations related to hub information.
   name: Neynar Info API
+  phrasing_intents:
+  - id: lookup-hub-info
+    intent: Get hub information and database stats
+    question: What is the current state of the Farcaster hub?
+  phrasing_ops: 1
   slug: neynar-info-api
-- baseURL: https://api.neynar.com
-  baseurl_source: declared
+- baseURL: https://snapchain-api.neynar.com
+  baseurl_source: contract
   description: Operations related to links.
   name: Neynar Links API
+  phrasing_intents:
+  - id: lookup-user-relation
+    intent: Look up a single follow link
+    question: How do I check whether FID 2 follows FID 3?
+  - id: fetch-user-following
+    intent: List who a user follows
+    question: Who is FID 2 following?
+  - id: fetch-user-followers
+    intent: List who follows a user
+    question: Who is following FID 3?
+  phrasing_ops: 3
   slug: neynar-links-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to login
   name: Neynar Login API
+  phrasing_intents:
+  - id: fetch-nonce
+    intent: Get a login nonce
+    question: What nonce do I need to sign a message to log in to Farcaster?
+  phrasing_ops: 1
   slug: neynar-login-api
-- baseURL: https://api.neynar.com
-  baseurl_source: declared
+- baseURL: https://snapchain-api.neynar.com
+  baseurl_source: contract
   description: Operations related to messages.
   name: Neynar Message API
+  phrasing_intents:
+  - id: publish-message
+    intent: Submit a signed message to Farcaster
+    question: How do I post a signed message to the Farcaster network?
+  - id: validate-message
+    intent: Validate a signed message on Farcaster
+    question: Can I check whether a signed message is valid before submitting it?
+  phrasing_ops: 2
   slug: neynar-message-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to retrieving metrics
   name: Neynar Metrics API
+  phrasing_intents:
+  - id: fetch-cast-metrics
+    intent: Get engagement metrics for casts
+    question: How many likes and recasts did a particular cast get?
+  phrasing_ops: 1
   slug: neynar-metrics-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to a mute
   name: Neynar Mute API
+  phrasing_intents:
+  - id: delete-mute
+    intent: Unmute a Farcaster user
+    question: How do I unmute someone I blocked?
+  - id: publish-mute
+    intent: Mute a Farcaster user
+    question: How do I mute someone on Farcaster?
+  - id: fetch-mute-list
+    intent: List muted FIDs
+    question: Which FIDs have I muted?
+  phrasing_ops: 3
   slug: neynar-mute-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to notifications
   name: Neynar Notifications API
+  phrasing_intents:
+  - id: fetch-all-notifications
+    intent: List a user's Farcaster notifications
+    question: What notifications has a Farcaster user received?
+  - id: fetch-channel-notifications-for-user
+    intent: List a user's notifications in channels
+    question: How do I see only the notifications a user got in specific channels?
+  - id: fetch-notifications-by-parent-url-for-user
+    intent: List a user's notifications on parent URLs
+    question: Which notifications did a user get on a particular post or URL?
+  - id: mark-notifications-as-seen
+    intent: Mark Farcaster notifications as seen
+    question: How do I clear my Farcaster unread notifications?
+  phrasing_ops: 4
   slug: neynar-notifications-api
-- baseURL: https://api.neynar.com
-  baseurl_source: declared
+- baseURL: https://snapchain-api.neynar.com
+  baseurl_source: contract
   description: Operations related to on-chain events.
   name: Neynar OnChainEvents API
+  phrasing_intents:
+  - id: lookup-on-chain-id-registry-event-by-address
+    intent: Look up an address's ID registry event
+    question: Which on-chain ID registry event belongs to a given Ethereum address?
+  - id: fetch-user-on-chain-events
+    intent: List a user's on-chain events
+    question: What on-chain events has a Farcaster user published?
+  - id: fetch-user-on-chain-signers-events
+    intent: List or look up a user's signers
+    question: Which signing keys has a Farcaster user added?
+  phrasing_ops: 3
   slug: neynar-onchainevents-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: The organization API from Neynar — 1 operation(s) for organization.
   name: Neynar Organization API
+  phrasing_intents:
+  - id: billing
+    intent: Get my organization's billing details
+    question: Which plan is my organization on and when does it renew?
+  phrasing_ops: 1
   slug: neynar-organization-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: The portal API from Neynar — 3 operation(s) for portal.
   name: Neynar Portal API
+  phrasing_intents:
+  - id: billing
+    intent: Get my organization's billing and plan
+    question: What plan is my organization on and when does it renew?
+  - id: upgrade
+    intent: Upgrade my organization's subscription
+    question: How do I upgrade my organization's plan and apply a credit?
+  - id: upgrade-preview
+    intent: Preview a subscription upgrade
+    question: How much would it cost to upgrade to a new plan?
+  phrasing_ops: 3
   slug: neynar-portal-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to reaction
   name: Neynar Reaction API
+  phrasing_intents:
+  - id: delete-reaction
+    intent: Remove a like or recast
+    question: How do I undo a like I already posted on a cast?
+  - id: publish-reaction
+    intent: Like or recast a cast
+    question: How do I like a Farcaster cast with my signer?
+  - id: fetch-cast-reactions
+    intent: List likes and recasts on a cast
+    question: How many likes and recasts has a Farcaster cast received?
+  - id: fetch-user-reactions
+    intent: List a user's likes and recasts
+    question: What has a Farcaster user liked or recast?
+  phrasing_ops: 4
   slug: neynar-reaction-api
-- baseURL: https://api.neynar.com
-  baseurl_source: declared
+- baseURL: https://snapchain-api.neynar.com
+  baseurl_source: contract
   description: Operations related to reactions.
   name: Neynar Reactions API
+  phrasing_intents:
+  - id: lookup-reaction-by-id
+    intent: Look up a reaction by its FID and target
+    question: How do I find a specific reaction on a cast by its FID?
+  - id: fetch-cast-reactions
+    intent: List reactions on a cast
+    question: How many likes and recasts has a particular cast received?
+  - id: fetch-user-reactions
+    intent: List a user's reactions
+    question: What has a user liked or recast?
+  - id: fetch-reactions-by-target
+    intent: List reactions targeting a URL
+    question: Which casts have been liked or recast because of a given URL?
+  phrasing_ops: 4
   slug: neynar-reactions-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to signer
   name: Neynar Signer API
+  phrasing_intents:
+  - id: fetch-authorization-url
+    intent: Get the Farcaster login authorization URL
+    question: How do I get a link for a user to sign in to Farcaster with my app?
+  - id: publish-message-to-farcaster
+    intent: Publish a signed message to Farcaster
+    question: How do I post a message to Farcaster from my app?
+  - id: lookup-signer
+    intent: Check a signer's status by UUID
+    question: Is my signer approved yet?
+  - id: create-signer
+    intent: Create a signer for Farcaster
+    question: How do I create a new signer for my app?
+  - id: lookup-developer-managed-signer
+    intent: Get the status of a developer managed signer
+    question: Is a particular developer managed Farcaster signer enabled?
+  - id: register-signed-key-for-developer-managed-signer
+    intent: Register a signed key for a developer-managed signer
+    question: How do I register a signed key for a developer-managed signer?
+  - id: fetch-signers
+    intent: List signers for a custody address
+    question: Which signers are linked to a custody address?
+  - id: register-signed-key
+    intent: Register a signed key for a signer
+    question: How do I register a signed key for an existing signer?
+  phrasing_ops: 8
   slug: neynar-signer-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to storage
   name: Neynar Storage API
+  phrasing_intents:
+  - id: lookup-user-storage-allocations
+    intent: Check a user's storage allocation
+    question: How much storage has been allocated to a Farcaster user?
+  - id: buy-storage
+    intent: Buy storage for a user
+    question: How do I rent storage for a Farcaster user?
+  - id: lookup-user-storage-usage
+    intent: Check a user's storage usage
+    question: How much storage is a user actually using?
+  - id: lookup-user-storage-limit
+    intent: Get a user's storage limits
+    question: What is the maximum storage a Farcaster user is allowed?
+  phrasing_ops: 4
   slug: neynar-storage-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: The studio API from Neynar — 32 operation(s) for studio.
   name: Neynar Studio API
+  phrasing_intents:
+  - id: get-credit-drop
+    intent: Get my credit drop
+    question: What credit drop did I get last?
+  - id: claim-credit-drop
+    intent: Claim my credit drop
+    question: How do I claim the credit drop I was given?
+  - id: delete-deployment
+    intent: Delete a miniapp generator deployment
+    question: How do I delete a miniapp generator deployment?
+  - id: list-deployments
+    intent: List my miniapp generator deployments
+    question: Which miniapp generator deployments do I have?
+  - id: create-deployment
+    intent: Create a miniapp generator deployment
+    question: How do I deploy a miniapp generator for my Farcaster ID?
+  - id: get-account-association
+    intent: Get a miniapp's account association
+    question: Where do I find the account-association.json file for my miniapp?
+  - id: associate-deployment
+    intent: Associate a miniapp with a Farcaster account
+    question: How do I link my generated miniapp to my Farcaster account?
+  - id: build
+    intent: Build a generated miniapp
+    question: How do I build my generated miniapp with automatic error fixing?
+  phrasing_ops: 39
   slug: neynar-studio-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to a subscriptions
   name: Neynar Subscribers API
+  phrasing_intents:
+  - id: fetch-subscribed-to-for-fid
+    intent: List what a user is subscribed to
+    question: Which FIDs and contracts is a given FID subscribed to?
+  - id: fetch-subscribers-for-fid
+    intent: List a user's subscribers
+    question: Who is following a Farcaster user?
+  - id: fetch-subscriptions-for-fid
+    intent: List subscriptions a user created
+    question: Which subscriptions has a user created?
+  - id: fetch-subscription-check
+    intent: Check if addresses subscribe to an STP contract
+    question: Is a wallet address subscribed to a Hypersub contract?
+  phrasing_ops: 4
   slug: neynar-subscribers-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: The subscription API from Neynar — 2 operation(s) for subscription.
   name: Neynar Subscription API
+  phrasing_intents:
+  - id: upgrade
+    intent: Upgrade the organization's subscription plan
+    question: How do I upgrade my organization's subscription to a new plan?
+  - id: upgrade-preview
+    intent: Preview a subscription plan change
+    question: What would my bill look like if I upgraded to a new plan?
+  phrasing_ops: 2
   slug: neynar-subscription-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: The Topic API from Neynar — 1 operation(s) for topic.
   name: Neynar Topic API
+  phrasing_intents:
+  - id: list-trending-topics
+    intent: List trending Farcaster topics
+    question: What topics are trending on Farcaster right now?
+  phrasing_ops: 1
   slug: neynar-topic-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to user
   name: Neynar User API
+  phrasing_intents:
+  - id: update-user
+    intent: Update a Farcaster user profile
+    question: How do I change my Farcaster bio or profile picture?
+  - id: register-account
+    intent: Register a new Farcaster account
+    question: How do I create a Farcaster account from a wallet address?
+  - id: get-user-best-friends
+    intent: List a user's best friends
+    question: Who are the users I interact with most on Farcaster?
+  - id: fetch-bulk-users-by-eth-or-sol-address
+    intent: Find Farcaster users by Ethereum or Solana address
+    question: Which Farcaster users hold a particular Ethereum address?
+  - id: fetch-bulk-users
+    intent: Look up several Farcaster users by FID
+    question: How do I fetch profile data for many Farcaster users at once?
+  - id: fetch-users-by-location
+    intent: Find Farcaster users near a location
+    question: Who are the Farcaster users near a given latitude and longitude?
+  - id: lookup-user-by-username
+    intent: Look up a Farcaster user by username
+    question: How do I find a Farcaster user from their username?
+  - id: lookup-users-by-x-username
+    intent: Find Farcaster users who verified an X username
+    question: Which Farcaster users have verified a given X (Twitter) handle?
+  phrasing_ops: 16
   slug: neynar-user-api
-- baseURL: https://api.neynar.com
-  baseurl_source: declared
+- baseURL: https://snapchain-api.neynar.com
+  baseurl_source: contract
   description: Operations related to usernames.
   name: Neynar Usernames API
+  phrasing_intents:
+  - id: fetch-username-proofs-by-fid
+    intent: Get the proof of a username claim
+    question: What proof did a user publish to claim a username?
+  - id: fetch-username-proof-by-name
+    intent: Get a username proof by name
+    question: Can I fetch the proof for a username?
+  phrasing_ops: 2
   slug: neynar-usernames-api
-- baseURL: https://api.neynar.com
-  baseurl_source: declared
+- baseURL: https://snapchain-api.neynar.com
+  baseurl_source: contract
   description: Operations related to verifications.
   name: Neynar Verifications API
+  phrasing_intents:
+  - id: fetch-verifications-by-fid
+    intent: List verifications provided by a user
+    question: Which social accounts has a Farcaster user verified?
+  phrasing_ops: 1
   slug: neynar-verifications-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to a webhook
   name: Neynar Webhook API
+  phrasing_intents:
+  - id: delete-webhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events by deleting it?
+  - id: lookup-webhook
+    intent: Get a webhook
+    question: How do I look up one webhook by its ID?
+  - id: update-webhook-active-status
+    intent: Turn a webhook on or off
+    question: How do I pause a webhook without deleting it?
+  - id: publish-webhook
+    intent: Create a webhook
+    question: How do I subscribe my server to Farcaster events with a new webhook?
+  - id: update-webhook
+    intent: Update a webhook
+    question: How do I change the URL of an existing webhook?
+  - id: fetch-webhooks
+    intent: List a user's webhooks
+    question: Which webhooks are attached to my Farcaster user?
+  phrasing_ops: 6
   slug: neynar-webhook-api
-- baseURL: https://api.neynar.com
-  baseurl_source: declared
+- baseURL: https://snapchain-api.neynar.com
+  baseurl_source: contract
   description: Operations related to FIDs.
   name: Neynar Fids API
+  phrasing_intents:
+  - id: fetch-fids
+    intent: List all Farcaster user IDs
+    question: What user IDs exist on the Farcaster network?
+  phrasing_ops: 1
   slug: neynar-fids-api
+- baseURL: https://api.neynar.com
+  baseurl_source: declared
+  description: Securely communicate and perform actions on behalf of users across different apps
+  name: Neynar Action API
+  phrasing_intents:
+  - id: publish-farcaster-action
+    intent: Send a signed action on behalf of a user
+    question: How do I send a signed action on behalf of a user from another app?
+  phrasing_ops: 1
+  slug: neynar-action-api
 - baseURL: https://api.neynar.com
   baseurl_source: declared
   description: Operations related to onchain data
   name: Neynar On Chain API
+  phrasing_intents:
+  - id: fetch-relevant-fungible-owners
+    intent: List holders of a fungible asset
+    question: Who holds a particular ERC-20 token on Farcaster?
+  - id: fetch-bulk-relevant-fungible-owners
+    intent: Find token holders for several contracts
+    question: Who holds each of these token contracts onchain right now?
+  - id: send-fungibles-to-users
+    intent: Send fungibles to Farcaster users
+    question: How do I send a token to several Farcaster users at once?
+  - id: fetch-fungible-trades
+    intent: List recent trades of a fungible
+    question: What trades have happened in a fungible token recently?
+  - id: fetch-trending-fungibles
+    intent: List trending fungibles
+    question: Which fungible tokens are trending right now?
+  - id: fetch-fungibles
+    intent: Get details for fungible assets
+    question: What are the details of several fungible assets?
+  - id: deploy-erc721
+    intent: Deploy an ERC-721 NFT collection
+    question: How do I deploy a new ERC-721 NFT collection?
+  - id: generate-image
+    intent: Generate an NFT image with AI
+    question: Can I generate an NFT image from a text prompt?
+  phrasing_ops: 19
   slug: neynar-on-chain-api
-- baseURL: https://api.neynar.com
+- baseURL: https://snapchain-api.neynar.com
   baseurl_source: declared
   description: Operations related to user data.
   name: Neynar User Data API
+  phrasing_intents:
+  - id: fetch-user-data
+    intent: Get a user's profile data
+    question: How do I fetch a Farcaster user's profile data by FID?
+  phrasing_ops: 1
   slug: neynar-user-data-api
-artifact_total: 594
+artifact_total: 704
+asyncapis:
+- description: ''
+  name: Neynar Webhooks
+  slug: neynar-webhooks
 collections:
 - collection_type: open
   name: Neynar Action API
@@ -362,6 +883,150 @@ collections:
   name: Neynar Action Webhook API
   slug: open-neynar-webhook-api
 common:
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/neynarxyz/neynar-deploy
+- group: agent
+  href: https://artifacts.apis.io/neynar/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/neynar/changelog/neynar-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/neynar-changelog.yml
+- group: agent
+  href: https://artifacts.apis.io/neynar/mcp/neynar-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/neynar-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/neynar/packages/neynar-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/neynar-packages.yml
+- group: build
+  href: https://artifacts.apis.io/neynar/packages/neynar-packages.yml
+  title: ''
+  type: Packages
+  url: packages/neynar-packages.yml
+- group: other
+  href: https://artifacts.apis.io/neynar/vendors/neynar-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/neynar-vendors.yml
+- group: operate
+  href: https://artifacts.apis.io/neynar/rate-limits/neynar-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/neynar-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/rules/neynar-oas-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/neynar-oas-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/rules/neynar-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/neynar-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/json-ld/neynar-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/neynar-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/neynar/json-ld/hub-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hub-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/neynar/vocabulary/neynar-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/neynar-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/asyncapi/neynar-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/neynar-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/data-model/neynar-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/neynar-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/conventions/neynar-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/neynar-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/conventions/neynar-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/neynar-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/errors/neynar-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/neynar-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/neynar/conformance/neynar-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/neynar-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/neynar/overlays/neynar-action-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/neynar-action-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/neynar/llms/neynar-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/neynar-llms.txt
+- group: other
+  href: https://artifacts.apis.io/neynar/a2a/neynar-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/neynar-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/neynar/well-known/neynar-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/neynar-dev-security.txt
+- group: agent
+  href: https://artifacts.apis.io/neynar/well-known/neynar-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/neynar-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/neynar/hosts/neynar-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/neynar-hosts.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/neynarxyz
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://neynar.com/developer
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.neynar.com/docs/getting-started-with-neynar
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.neynar.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.neynar.com/llms.txt
 - group: commercial
   href: https://artifacts.apis.io/neynar/plans/plans.yml
   title: ''
@@ -387,7 +1052,7 @@ common:
   url: https://neynar.com
 - group: other
   href: https://artifacts.apis.io/neynar/capabilities/neynar-capability-edges.yml
-  title: ''
+  title: Neynar Business Capability Map
   type: CapabilityMap
   url: capabilities/neynar-capability-edges.yml
 - group: agent
@@ -1572,6 +2237,309 @@ json_schemas:
 - name: NextCursor
   property_count: 1
   slug: nextcursor
+- name: AddVerificationReqBody
+  property_count: 6
+  slug: neynar-add-verification-req-body
+- name: AppHostGetEventResponse
+  property_count: 2
+  slug: neynar-app-host-get-event-response
+- name: AppHostPostEventReqBody
+  property_count: 0
+  slug: neynar-app-host-post-event-req-body
+- name: AppHostPostEventResponse
+  property_count: 2
+  slug: neynar-app-host-post-event-response
+- name: AppHostUserStateResponse
+  property_count: 1
+  slug: neynar-app-host-user-state-response
+- name: AuthorizationUrlResponse
+  property_count: 1
+  slug: neynar-authorization-url-response
+- name: BanListResponse
+  property_count: 2
+  slug: neynar-ban-list-response
+- name: BanReqBody
+  property_count: 1
+  slug: neynar-ban-req-body
+- name: BanResponse
+  property_count: 2
+  slug: neynar-ban-response
+- name: BlockListResponse
+  property_count: 2
+  slug: neynar-block-list-response
+- name: BlockReqBody
+  property_count: 2
+  slug: neynar-block-req-body
+- name: BulkCastsResponse
+  property_count: 1
+  slug: neynar-bulk-casts-response
+- name: BulkRelevantFungibleOwnersResponse
+  property_count: 0
+  slug: neynar-bulk-relevant-fungible-owners-response
+- name: BuyStorageReqBody
+  property_count: 3
+  slug: neynar-buy-storage-req-body
+- name: CastAdd
+  property_count: 6
+  slug: neynar-cast-add
+- name: Cast
+  property_count: 22
+  slug: neynar-cast
+- name: CastsMetricsResponse
+  property_count: 1
+  slug: neynar-casts-metrics-response
+- name: CastsSearchResponse
+  property_count: 1
+  slug: neynar-casts-search-response
+- name: ChannelMemberInviteListResponse
+  property_count: 2
+  slug: neynar-channel-member-invite-list-response
+- name: Conversation
+  property_count: 2
+  slug: neynar-conversation
+- name: ConversationSummary
+  property_count: 1
+  slug: neynar-conversation-summary
+- name: DeleteCastReqBody
+  property_count: 2
+  slug: neynar-delete-cast-req-body
+- name: DeployFungibleReqBody
+  property_count: 12
+  slug: neynar-deploy-fungible-req-body
+- name: DeployFungibleResponse
+  property_count: 1
+  slug: neynar-deploy-fungible-response
+- name: DeveloperManagedSigner
+  property_count: 4
+  slug: neynar-developer-managed-signer
+- name: EthAddress
+  property_count: 0
+  slug: neynar-eth-address
+- name: FarcasterActionReqBody
+  property_count: 3
+  slug: neynar-farcaster-action-req-body
+- name: FarcasterManifest
+  property_count: 3
+  slug: neynar-farcaster-manifest
+- name: FeedResponse
+  property_count: 2
+  slug: neynar-feed-response
+- name: Fid
+  property_count: 0
+  slug: neynar-fid
+- name: FidsResponse
+  property_count: 2
+  slug: neynar-fids-response
+- name: FnameAvailabilityResponse
+  property_count: 1
+  slug: neynar-fname-availability-response
+- name: FollowersResponse
+  property_count: 2
+  slug: neynar-followers-response
+- name: FramePayTransactionReqBody
+  property_count: 3
+  slug: neynar-frame-pay-transaction-req-body
+- name: HtmlMetadata
+  property_count: 50
+  slug: neynar-html-metadata
+- name: HubEvent
+  property_count: 0
+  slug: neynar-hub-event
+- name: Response Types for the Sync RPC Methods
+  property_count: 7
+  slug: neynar-hub-info-response
+- name: InviteChannelMemberReqBody
+  property_count: 4
+  slug: neynar-invite-channel-member-req-body
+- name: LinkAdd
+  property_count: 6
+  slug: neynar-link-add
+- name: MarkNotificationsAsSeenReqBody
+  property_count: 2
+  slug: neynar-mark-notifications-as-seen-req-body
+- name: Message
+  property_count: 6
+  slug: neynar-message
+- name: MuteListResponse
+  property_count: 2
+  slug: neynar-mute-list-response
+- name: MuteReqBody
+  property_count: 2
+  slug: neynar-mute-req-body
+- name: MuteResponse
+  property_count: 2
+  slug: neynar-mute-response
+- name: NextCursor
+  property_count: 1
+  slug: neynar-next-cursor
+- name: NonceResponse
+  property_count: 1
+  slug: neynar-nonce-response
+- name: NotificationCampaign
+  property_count: 8
+  slug: neynar-notification-campaign
+- name: Notification
+  property_count: 8
+  slug: neynar-notification
+- name: NotificationsResponse
+  property_count: 3
+  slug: neynar-notifications-response
+- name: OnChainEventIdRegister
+  property_count: 10
+  slug: neynar-on-chain-event-id-register
+- name: OnChainEvent
+  property_count: 0
+  slug: neynar-on-chain-event
+- name: OnChainEventSigner
+  property_count: 10
+  slug: neynar-on-chain-event-signer
+- name: OperationResponse
+  property_count: 2
+  slug: neynar-operation-response
+- name: PaginationResponse
+  property_count: 1
+  slug: neynar-pagination-response
+- name: PostCastReqBody
+  property_count: 7
+  slug: neynar-post-cast-req-body
+- name: PostCastResponse
+  property_count: 2
+  slug: neynar-post-cast-response
+- name: ReactionReqBody
+  property_count: 5
+  slug: neynar-reaction-req-body
+- name: Reaction
+  property_count: 6
+  slug: neynar-reaction
+- name: ReactionsCastResponse
+  property_count: 2
+  slug: neynar-reactions-cast-response
+- name: ReactionsResponse
+  property_count: 2
+  slug: neynar-reactions-response
+- name: ReciprocalFollower
+  property_count: 3
+  slug: neynar-reciprocal-follower
+- name: RegisterAuthAddressDeveloperManagedSignedKeyReqBody
+  property_count: 6
+  slug: neynar-register-auth-address-developer-managed-signed-key-req-body
+- name: RegisterDeveloperManagedSignedKeyReqBody
+  property_count: 6
+  slug: neynar-register-developer-managed-signed-key-req-body
+- name: RegisterSignerKeyReqBody
+  property_count: 6
+  slug: neynar-register-signer-key-req-body
+- name: RegisterUserOnChainReqBody
+  property_count: 5
+  slug: neynar-register-user-on-chain-req-body
+- name: RegisterUserReqBody
+  property_count: 7
+  slug: neynar-register-user-req-body
+- name: RegisterUserResponse
+  property_count: 5
+  slug: neynar-register-user-response
+- name: RelevantFollowersResponse
+  property_count: 2
+  slug: neynar-relevant-followers-response
+- name: RemoveChannelMemberReqBody
+  property_count: 4
+  slug: neynar-remove-channel-member-req-body
+- name: RemoveVerificationReqBody
+  property_count: 4
+  slug: neynar-remove-verification-req-body
+- name: RespondChannelInviteReqBody
+  property_count: 4
+  slug: neynar-respond-channel-invite-req-body
+- name: SendFrameNotificationsReqBody
+  property_count: 3
+  slug: neynar-send-frame-notifications-req-body
+- name: SendFrameNotificationsResponse
+  property_count: 5
+  slug: neynar-send-frame-notifications-response
+- name: SignerListResponse
+  property_count: 1
+  slug: neynar-signer-list-response
+- name: Signer
+  property_count: 7
+  slug: neynar-signer
+- name: SimulateNftMintResponse
+  property_count: 0
+  slug: neynar-simulate-nft-mint-response
+- name: StorageAllocationsResponse
+  property_count: 2
+  slug: neynar-storage-allocations-response
+- name: StorageLimitsResponse
+  property_count: 4
+  slug: neynar-storage-limits-response
+- name: StorageUsageResponse
+  property_count: 9
+  slug: neynar-storage-usage-response
+- name: SubscribedToResponse
+  property_count: 1
+  slug: neynar-subscribed-to-response
+- name: SubscribersResponse
+  property_count: 1
+  slug: neynar-subscribers-response
+- name: SubscriptionCheckResponse
+  property_count: 0
+  slug: neynar-subscription-check-response
+- name: SubscriptionsResponse
+  property_count: 1
+  slug: neynar-subscriptions-response
+- name: TransactionFrameResponse
+  property_count: 1
+  slug: neynar-transaction-frame-response
+- name: TransactionSendFungiblesReqBody
+  property_count: 3
+  slug: neynar-transaction-send-fungibles-req-body
+- name: TrendingChannelResponse
+  property_count: 2
+  slug: neynar-trending-channel-response
+- name: TrendingTopicsResponse
+  property_count: 2
+  slug: neynar-trending-topics-response
+- name: UpdateUserReqBody
+  property_count: 11
+  slug: neynar-update-user-req-body
+- name: UserDataAdd
+  property_count: 6
+  slug: neynar-user-data-add
+- name: UserNameProof
+  property_count: 6
+  slug: neynar-user-name-proof
+- name: User
+  property_count: 18
+  slug: neynar-user
+- name: UsernameProofsResponse
+  property_count: 1
+  slug: neynar-username-proofs-response
+- name: UsersResponse
+  property_count: 2
+  slug: neynar-users-response
+- name: ValidateMessageResponse
+  property_count: 2
+  slug: neynar-validate-message-response
+- name: Verification
+  property_count: 5
+  slug: neynar-verification
+- name: WebhookDeleteReqBody
+  property_count: 1
+  slug: neynar-webhook-delete-req-body
+- name: WebhookListResponse
+  property_count: 1
+  slug: neynar-webhook-list-response
+- name: WebhookPatchReqBody
+  property_count: 2
+  slug: neynar-webhook-patch-req-body
+- name: WebhookPostReqBody
+  property_count: 3
+  slug: neynar-webhook-post-req-body
+- name: WebhookPutReqBody
+  property_count: 4
+  slug: neynar-webhook-put-req-body
+- name: WebhookResponse
+  property_count: 3
+  slug: neynar-webhook-response
 - name: NonceResponse
   property_count: 1
   slug: nonceresponse
@@ -1944,6 +2912,10 @@ jsonld:
   name: Hub Context
   property_count: 5
   slug: hub-context
+- class_count: 120
+  name: Neynar Context
+  property_count: 266
+  slug: neynar-context
 - class_count: 0
   name: Notification Context
   property_count: 0
@@ -1961,24 +2933,31 @@ jsonld:
   property_count: 0
   slug: webhook
 layout: provider
+mcp_servers:
+- description: Remote MCP server at docs.neynar.com.
+  name: Neynar MCP Server
+  slug: neynar-mcp-yml
 modified: '2026-09-16'
 name: Neynar
 nav: Providers
 network: true
-overview: 'Neynar publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action API, Agents API, App Host API, and 36 more. Tagged areas include Farcaster, Social, Decentralized, Web3, and Blockchain.
+overview: 'Neynar publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Agents API, App Host API, AuthAddress API, and 36 more. Tagged areas include Farcaster, Social, Decentralized, Web3, and Blockchain.
 
 
-  The Neynar catalog on APIs.io includes 9 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Neynar catalog on APIs.io includes 1 event-driven AsyncAPI specification, 10 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Neynar''s developer surface includes pricing, authentication, engineering blog, and 8 more developer resources.'
+  Neynar''s developer surface includes changelog, getting-started guide, documentation, API reference, pricing, authentication, engineering blog, and 34 more developer resources.'
 plans:
 - name: Plans
   plan_count: 0
   slug: plans
-random_paper: 5
+random_paper: 13
 rate_limits:
-- limit_count: 0
+- limit_count: 1
+  name: Neynar Rate Limits
+  slug: neynar-rate-limits
+- limit_count: 19
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -2006,43 +2985,69 @@ rules:
     warn: 1
   slug: neynar-oas-spectral-rules
 score:
-  band: thin
-  composite: 36.7
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 15.1
+      score: 20.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.88
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 49.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 65.5
+    artifact_dirs: 38
+    catalog_earned: 77.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 13.6
-    contract_quality: 56.0
-    developer_ergonomics: 35.7
-    discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 37.8
+    access_clarity: 8.5
+    contract_governance: 22.0
+    contract_quality: 75.7
+    developer_ergonomics: 59.9
+    discoverability: 90.0
+    operational_transparency: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 64.1
       total: 39
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/neynar/neynar-2026-06-20T190304.png
 security:
 - kind: authentication
@@ -2053,6 +3058,23 @@ security:
   name: Neynar Domain Security
   slug: neynar-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: neynar-manage-webhook
+  slug: neynar-manage-webhook
+  url: https://artifacts.apis.io/neynar/skills/neynar-manage-webhook.md
+- name: neynar-publish-and-retrieve-cast
+  slug: neynar-publish-and-retrieve-cast
+  url: https://artifacts.apis.io/neynar/skills/neynar-publish-and-retrieve-cast.md
+- name: neynar-send-fungibles
+  slug: neynar-send-fungibles
+  url: https://artifacts.apis.io/neynar/skills/neynar-send-fungibles.md
+- name: neynar-signer-publish-workflow
+  slug: neynar-signer-publish-workflow
+  url: https://artifacts.apis.io/neynar/skills/neynar-signer-publish-workflow.md
+- name: neynar-upgrade-subscription
+  slug: neynar-upgrade-subscription
+  url: https://artifacts.apis.io/neynar/skills/neynar-upgrade-subscription.md
 slug: neynar
 tags:
 - Farcaster

@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: A Model Context Protocol endpoint present on the 91squarefeet.com host at the WordPress `mcp` REST namespace, route `mcp/mcp-adapter-default-server`, declared by the site's own /wp-json route index. I
@@ -145,6 +157,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/91squarefeet-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/91squarefeet/privacy/91squarefeet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/91squarefeet-privacy-policy.yml
 created: '2026-09-05'
 description: 91Squarefeet is a Gurugram, India based design-and-build company delivering turnkey retail and office fit-outs for brands expanding their physical footprint across India. Founded 2018-2019 and backed by Y Combinator, Stellaris Venture Partners and Stride Ventures, it runs a full-stack, non-subcontracted model — in-house project management, a digitized supply chain spanning fixture factories, material OEMs, engineering consultants and labour contractors, and an internal AI-assisted project platform with a field mobile app — and reports 1,100+ delivered projects for brands including TATA, DLF, Godrej, Asian Paints, Kotak and Bluestone. It publishes no developer program, no API documentation and no OpenAPI. The only machine-readable surfaces on its host are the WordPress REST API its public website exposes (serving the company's own portfolio, client, case-study, property, testimonial and press-release content anonymously), a Rank Math llms.txt, and a gated WordPress MCP adapter
   endpoint.
@@ -158,35 +175,46 @@ modified: '2026-09-05'
 name: 91Squarefeet
 nav: Providers
 network: true
-overview: '91Squarefeet publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction, Retail, Interior Design, and Real Estate.
+overview: '91Squarefeet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Company, Construction, Retail, Interior Design, and Real Estate.
 
 
-  91Squarefeet''s developer surface includes engineering blog, support, YouTube channel, authentication, and 17 more developer resources.'
+  91Squarefeet''s developer surface includes engineering blog, support, YouTube channel, authentication, and 18 more developer resources.'
 plans:
 - name: 91Squarefeet Plans Pricing
   plan_count: 0
   slug: 91squarefeet-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: 91Squarefeet Rate Limits
   slug: 91squarefeet-rate-limits
 score:
   band: emerging
-  composite: 15.3
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    base: 15.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.7
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 25.6
+    developer_ergonomics: 29.7
     discoverability: 66.7
     operational_transparency: 0.0
   jurisdiction:
@@ -196,7 +224,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 16.2
+  previous_composite: 15.7
   provenance:
     conformance: derived
     mcp: site-plugin
@@ -206,9 +234,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -228,8 +256,10 @@ skill_count: 2
 skills:
 - name: 91squarefeet-browse-project-portfolio
   slug: 91squarefeet-browse-project-portfolio
+  url: https://artifacts.apis.io/91squarefeet/skills/91squarefeet-browse-project-portfolio.md
 - name: 91squarefeet-read-company-editorial
   slug: 91squarefeet-read-company-editorial
+  url: https://artifacts.apis.io/91squarefeet/skills/91squarefeet-read-company-editorial.md
 slug: 91squarefeet
 tags:
 - Company

@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Leave management API
@@ -111,6 +123,31 @@ common:
   title: ''
   type: Support
   url: https://hellotilt.com/platform/premium-support/
+- group: commercial
+  href: https://artifacts.apis.io/hellotilt-com/terms/hellotilt-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hellotilt-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hellotilt-com/compliance/hellotilt-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hellotilt-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hellotilt-com/eligibility/hellotilt-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hellotilt-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hellotilt-com/ai-preferences/hellotilt-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hellotilt-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hellotilt-com/data-license/hellotilt-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hellotilt-com-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Developer portal requires login to access API documentation and specifications.
@@ -130,37 +167,48 @@ network: true
 overview: 'TiLT is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Human Resources, Leave Management, Software-as-a-Service, and Platform.
 
 
-  TiLT''s developer surface includes documentation, engineering blog, pricing, support, and 11 more developer resources.'
+  TiLT''s developer surface includes documentation, engineering blog, pricing, support, and 16 more developer resources.'
 plans:
-- name: Hellotilt Com Plans Pricing
+- name: TiLT Plans Pricing
   plan_count: 2
   slug: hellotilt-com-plans-pricing
 random_paper: 21
 score:
   band: emerging
-  composite: 17.7
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.15
+      facet: regulatory
+      mean: 18.8
+      score: 26.5
+      weight: 0.15
+    base: 22.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.54
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 70.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
+    developer_ergonomics: 7.0
     discoverability: 57.1
-    operational_transparency: 5.3
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.5
+  previous_composite: 23.5
   provenance:
     mcp: unknown
   regulatory:
@@ -168,10 +216,10 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -179,15 +227,15 @@ score:
 screenshot: https://apis.io/screenshots/hellotilt-com/hellotilt-com-2026-11-03T133343.png
 security:
 - kind: domain-security
-  name: Hellotilt Com Domain Security
+  name: TiLT Domain Security
   slug: hellotilt-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hellotilt Com Vulnerability Disclosure
+  name: TiLT Vulnerability Disclosure
   slug: hellotilt-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Hellotilt Com Trust Center
+  name: TiLT Trust Center
   slug: hellotilt-com-trust-center
   summary_line: SOC 2
 slug: hellotilt-com

@@ -19,37 +19,49 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.3
-  scored_at: '2026-11-06'
+  score: 58.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 257
-  human_in_the_loop: 3
-  name: Dataforseo Agentic Access
+  human_in_the_loop: 1
+  name: DataForSEO Agentic Access
   operation_count: 554
   slug: dataforseo-agentic-access
-  summary_line: 554 operations · 257 acting · 3 human-in-the-loop
+  summary_line: 554 operations · 257 acting · 1 human-in-the-loop
 api_count: 12
 apis:
 - baseURL: https://api.dataforseo.com
@@ -467,7 +479,7 @@ common:
   url: overlays/dataforseo-contentanalysis-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dataforseo/capabilities/dataforseo-capability-edges.yml
-  title: ''
+  title: DataForSEO Business Capability Map
   type: CapabilityMap
   url: capabilities/dataforseo-capability-edges.yml
 - group: agent
@@ -577,7 +589,7 @@ common:
   type: ChangeLog
   url: https://dataforseo.com/updates
 - group: auth
-  title: ''
+  title: ISO/IEC 27001:2022 certificate
   type: Compliance
   url: https://dataforseo.com/wp-content/uploads/2021/12/27001_DATAFORSEO-.pdf
 - group: build
@@ -680,12 +692,48 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/dataforseo-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/dataforseo/terms/dataforseo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dataforseo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dataforseo/privacy/dataforseo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dataforseo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dataforseo/compliance/dataforseo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dataforseo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dataforseo/eligibility/dataforseo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dataforseo-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dataforseo/dataforseo-toolkit-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dataforseo/claude-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dataforseo/codex-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dataforseo/mcp-server-typescript
 created: '2026-06-13'
 description: DataForSEO is an SEO data platform offering REST APIs for SERP results, keyword data, backlink analysis, on-page audits, domain analytics, and competitor research across 100+ search engines. It provides pay-as-you-go access to structured SEO and digital marketing data for software developers, agencies, and enterprise teams.
 finops:
 - has_sources: true
   method: derived
-  name: Dataforseo Finops
+  name: DataForSEO Finops
   primary_unit: task
   service_category: ''
   slug: dataforseo-finops
@@ -748,18 +796,18 @@ overview: 'DataForSEO publishes 12 API contracts indexed on the [APIs.io](https:
   The DataForSEO catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DataForSEO''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 42 more developer resources.'
+  DataForSEO''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 50 more developer resources.'
 plans:
-- name: Dataforseo Plans Pricing
+- name: DataForSEO Plans Pricing
   plan_count: 11
   slug: dataforseo-plans-pricing
-- name: Dataforseo Price Estimates
+- name: DataForSEO Price Estimates
   plan_count: 0
   slug: dataforseo-price-estimates
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Dataforseo Rate Limits
+  name: DataForSEO Rate Limits
   slug: dataforseo-rate-limits
 rules:
 - authorship: generated
@@ -774,15 +822,32 @@ rules:
     warn: 5
   slug: dataforseo-jsonschema-spectral-rules
 scopes:
-- name: Dataforseo Scopes
+- name: DataForSEO Scopes
   scope_count: 2
   slug: dataforseo-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.6
+  composite: 72.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.0
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 82.8
     catalog_earned_first_party: 12.0
     catalog_gap: 32.3
@@ -790,13 +855,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 41.7
     contract_quality: 72.3
-    developer_ergonomics: 90.5
+    developer_ergonomics: 90.7
     discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 73.6
+    operational_transparency: 38.1
+  previous_composite: 72.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -816,9 +881,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -826,23 +891,27 @@ score:
 screenshot: https://apis.io/screenshots/dataforseo/dataforseo-2026-06-20T175648.png
 security:
 - kind: authentication
-  name: Dataforseo Authentication
+  name: DataForSEO Authentication
   slug: dataforseo-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Dataforseo Domain Security
+  name: DataForSEO Domain Security
   slug: dataforseo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: amazon-competitor-auditor
   slug: dataforseo-amazon-competitor-auditor
+  url: https://artifacts.apis.io/dataforseo/skills/dataforseo-amazon-competitor-auditor.md
 - name: dataforseo-onpage-site-audit
   slug: dataforseo-onpage-site-audit
+  url: https://artifacts.apis.io/dataforseo/skills/dataforseo-onpage-site-audit.md
 - name: pricing-strategy
   slug: dataforseo-pricing-strategy
+  url: https://artifacts.apis.io/dataforseo/skills/dataforseo-pricing-strategy.md
 - name: dataforseo-serp-task-lifecycle
   slug: dataforseo-serp-task-lifecycle
+  url: https://artifacts.apis.io/dataforseo/skills/dataforseo-serp-task-lifecycle.md
 slug: dataforseo
 tags:
 - SEO

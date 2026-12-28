@@ -10,33 +10,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -67,10 +79,21 @@ name: BlueShift Electrochemical
 nav: Providers
 network: true
 overview: BlueShift Electrochemical is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Electrochemical, Battery, and Cleantech.
-random_paper: 15
+random_paper: 23
 score:
   band: minimal
-  composite: 3.2
+  composite: 2.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 13.2
+      score: 2.8
+      weight: 0.15
+    base: 4.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.9
   coverage:
     artifact_dirs: 3
     catalog_earned: 25.0
@@ -92,15 +115,16 @@ score:
     reasons:
     - owner: catalog
       reason: venue_as_website
-  previous_composite: 3.2
+  previous_composite: 2.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -108,7 +132,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Blueshift Electrochemical Domain Security
+  name: BlueShift Electrochemical Domain Security
   slug: blueshift-electrochemical-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: blueshift-electrochemical

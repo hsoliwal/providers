@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Silverpush's first-party programmatic bid endpoint, registered upstream in the Prebid ecosystem under the bidder code "silverpush" and maintained from prebid@silverpush.co. It speaks OpenRTB over HTTP
@@ -45,7 +57,7 @@ apis:
 artifact_total: 6
 common:
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/prebid/prebid-server/blob/master/LICENSE
 - group: company
@@ -143,6 +155,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/silveredge-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/silveredge/terms/silveredge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/silveredge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/silveredge/privacy/silveredge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/silveredge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/silveredge/eligibility/silveredge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/silveredge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/silveredge/ai-preferences/silveredge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/silveredge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/silveredge/data-license/silveredge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/silveredge-data-license.yml
 created: '2026-07-17'
 description: 'Silveredge is SilverEdge Technologies, the operating entity behind the Silverpush brand — an AI-powered contextual intelligence and video advertising company backed by 500 Global, whose corporate site is silverpush.co. Silverpush sells Mirrors, a contextual intelligence suite for brand-safe video advertising across YouTube, CTV, TikTok, Meta and the open web, and Parallels, a moment-marketing platform. It also operates Chocolate Platform (chocolateplatform.com), the mobile video SSP it acquired with Vdopia, which is publicly branded "Chocolate Platform by SilverPush". Its machine-readable API surface is programmatic rather than REST: Silverpush maintains a first-party OpenRTB bid endpoint registered upstream in Prebid Server and Prebid.js under the bidder code "silverpush", with a published JSON Schema for its bid parameters and a maintainer address of prebid@silverpush.co. Chocolate also documents a first-party mobile mediation SDK for Android, iOS, Unity, Xamarin, Cordova
   and Cocos2d-x, with public sample apps on GitHub — though every distribution channel that surface advertises now fails to resolve. There is no public REST API, OpenAPI, developer portal, MCP server, agent card or /.well-known discovery surface on any host this company controls.'
@@ -159,21 +196,32 @@ network: true
 overview: 'Silveredge is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, AdTech, Contextual Intelligence, and Artificial Intelligence.
 
 
-  Silveredge''s developer surface includes developer portal, documentation, API reference, support, engineering blog, signup flow, authentication, and 15 more developer resources.'
+  Silveredge''s developer surface includes developer portal, documentation, API reference, support, engineering blog, signup flow, authentication, and 20 more developer resources.'
 plans:
 - name: Silveredge Plans Pricing
   plan_count: 0
   slug: silveredge-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Silveredge Rate Limits
   slug: silveredge-rate-limits
 score:
   band: thin
-  composite: 28.9
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    base: 29.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.63
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 42.4
     catalog_earned_first_party: 0.0
     catalog_gap: 72.6
@@ -181,23 +229,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 12.5
-    developer_ergonomics: 45.2
+    contract_quality: 14.9
+    developer_ergonomics: 44.2
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 28.9
+    operational_transparency: 4.8
+  previous_composite: 30.6
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: coppa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

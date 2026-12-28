@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Self-serve signup
-  onboarding: self-serve
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -22,37 +22,50 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 6
+- acting_count: 5
   human_in_the_loop: 0
   name: Airport Gap Agentic Access
   operation_count: 10
   slug: airport-gap-agentic-access
-  summary_line: 10 operations · 6 acting
+  summary_line: 10 operations · 5 acting
 api_count: 1
 apis:
 - baseURL: https://airportgap.com/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Retrieve airport information by IATA code or browse the full database.
   name: Airport Gap Airports API
   slug: airport-gap-airports-api
@@ -91,7 +104,7 @@ common:
   type: IssueTracker
   url: https://github.com/dennmart/airport_gap/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/dennmart/airport_gap/blob/main/LICENSE
 - group: agent
@@ -187,7 +200,7 @@ modified: '2026-06-13'
 name: Airport Gap
 nav: Providers
 network: true
-overview: 'Airport Gap publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Airports API, Distance API, Favorites API, and 1 more. Tagged areas include Airports, Aviation, Transportation, IATA, and ICAO.
+overview: 'Airport Gap publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Airports API, Distance API, Favorites API, and 1 more. Tagged areas include Airports, Aviation, Transportation, IATA, and ICAO.
 
 
   The Airport Gap catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -198,7 +211,7 @@ plans:
 - name: Airport Gap Plans Pricing
   plan_count: 1
   slug: airport-gap-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Airport Gap Rate Limits
@@ -217,7 +230,29 @@ rules:
   slug: airport-gap-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: base
+      contribution: -3.36
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.97
   coverage:
     artifact_dirs: 17
     catalog_earned: 52.3
@@ -227,13 +262,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 62.1
-    developer_ergonomics: 21.4
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 32.9
+    contract_quality: 69.7
+    developer_ergonomics: 20.9
+    discoverability: 66.1
+    operational_transparency: 9.5
+  open_source:
+    applies: true
+    score: 0.0
+  previous_composite: 29.0
   provenance:
     agentic_access: derived
     contracts:
@@ -246,9 +284,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

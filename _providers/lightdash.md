@@ -18,37 +18,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 322
-  human_in_the_loop: 8
+- acting_count: 490
+  human_in_the_loop: 18
   name: Lightdash Agentic Access
-  operation_count: 572
+  operation_count: 886
   slug: lightdash-agentic-access
-  summary_line: 572 operations · 322 acting · 8 human-in-the-loop
+  summary_line: 886 operations · 490 acting · 18 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.lightdash.cloud
@@ -521,7 +533,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lightdash/capabilities/lightdash-capability-edges.yml
-  title: ''
+  title: Lightdash Business Capability Map
   type: CapabilityMap
   url: capabilities/lightdash-capability-edges.yml
 - group: agent
@@ -586,6 +598,14 @@ common:
   title: ''
   type: FinOps
   url: finops/lightdash-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lightdash/claude-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lightdash/lightdash
 created: 2026-06-12
 description: Lightdash is an open-source business intelligence platform built on top of dbt that connects directly to the semantic layer defined in dbt projects. It provides a REST API covering core data operations including catalog management, chart and dashboard CRUD, SQL runner queries, scheduling and automated deliveries, user and access control, AI agent threads, and integrations with GitHub, GitLab, Slack, and Google Sheets. Authentication uses Personal Access Tokens passed via the Authorization header. Lightdash is available as a managed cloud service or self-hosted, with pricing based on cloud-hosted plans or free open-source self-hosting.
 examples:
@@ -654,17 +674,17 @@ mcp_servers:
 - description: Remote MCP server at docs.lightdash.com over HTTP; 3 tools listed.
   name: Lightdash MCP Server
   slug: lightdash
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Lightdash
 nav: Providers
 network: true
-overview: 'Lightdash publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk action API, Catalog API, Charts API, and 60 more. Tagged areas include Business Intelligence, Analytics, dbt, Semantic Layer, and Open Source.
+overview: 'Lightdash publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Bulk action API, Catalog API, Charts API, and 60 more. Tagged areas include Business Intelligence, Analytics, dbt, Semantic Layer, and Open Source.
 
 
   The Lightdash catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lightdash''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
+  Lightdash''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
 - name: Lightdash Plans Pricing
   plan_count: 5
@@ -672,7 +692,7 @@ plans:
 - name: Lightdash Price Estimates
   plan_count: 0
   slug: lightdash-price-estimates
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 3
   name: Lightdash Rate Limits
@@ -691,39 +711,56 @@ rules:
   slug: lightdash-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 45.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.32
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 79.8
     catalog_earned_first_party: 12.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 23.5
-    contract_quality: 62.2
-    developer_ergonomics: 23.8
-    discoverability: 68.3
-    operational_transparency: 26.3
-  previous_composite: 49.5
+    contract_quality: 70.0
+    developer_ergonomics: 29.5
+    discoverability: 75.0
+    operational_transparency: 26.2
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 55.8
-      total: 113
+      marker_coverage: 100.0
+      total: 63
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

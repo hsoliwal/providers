@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: Public and authenticated REST endpoints for spot and margin trading, including order placement, cancellation, order-book queries, trade history, and account balance management.
@@ -60,6 +72,26 @@ apis:
   slug: gateio
 artifact_total: 11
 common:
+- group: design
+  href: https://artifacts.apis.io/gate-io/json-ld/gate-io-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/gate-io-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/gate-io/hosts/gate-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gate-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/gate-io/integrations/gate-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/gate-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/gate-io/vendors/gate-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gate-io-vendors.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -89,10 +121,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/gateio
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.gate.io/blog/bloglist
 - group: commercial
   title: ''
   type: Pricing
@@ -125,7 +153,7 @@ description: Gate.io is a pioneering cryptocurrency exchange serving over 23 mil
 finops:
 - has_sources: false
   method: generated
-  name: Gate Io Finops
+  name: Gate.io Finops
   primary_unit: ''
   service_category: ''
   slug: gate-io-finops
@@ -147,21 +175,32 @@ overview: 'Gate.io is listed with 6 APIs on the [APIs.io](https://apis.io/) netw
   The Gate.io catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Gate.io''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
+  Gate.io''s developer surface includes documentation, pricing, and 15 more developer resources.'
 plans:
-- name: Gate Io Plans Pricing
+- name: Gate.io Plans Pricing
   plan_count: 5
   slug: gate-io-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
-- limit_count: 4
-  name: Gate Io Rate Limits
+- limit_count: 6
+  name: Gate.io Rate Limits
   slug: gate-io-rate-limits
 score:
   band: thin
-  composite: 26.5
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.32
+      facet: regulatory
+      mean: 20.6
+      score: 11.8
+      weight: 0.15
+    base: 28.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.97
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
@@ -169,21 +208,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 34.7
-    developer_ergonomics: 9.5
-    discoverability: 71.4
-    operational_transparency: 44.7
-  previous_composite: 26.5
+    contract_quality: 41.3
+    developer_ergonomics: 9.3
+    discoverability: 78.6
+    operational_transparency: 40.5
+  previous_composite: 27.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -192,7 +232,7 @@ score:
 screenshot: https://apis.io/screenshots/gate-io/gate-io-2026-06-20T181655.png
 security:
 - kind: domain-security
-  name: Gate Io Domain Security
+  name: Gate.io Domain Security
   slug: gate-io-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: gate-io

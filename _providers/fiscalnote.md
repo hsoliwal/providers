@@ -19,30 +19,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fiscalnote Agentic Access
+  name: FiscalNote Agentic Access
   operation_count: 26
   slug: fiscalnote-agentic-access
   summary_line: 26 operations
@@ -167,6 +179,11 @@ collections:
   name: FiscalNote AppData Bills Stakeholders API
   slug: open-fiscalnote-stakeholders-api
 common:
+- group: other
+  href: https://artifacts.apis.io/fiscalnote/capabilities/fiscalnote-capability-edges.yml
+  title: FiscalNote Business Capability Map
+  type: CapabilityMap
+  url: capabilities/fiscalnote-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -262,7 +279,7 @@ description: FiscalNote is a policy intelligence platform that provides legislat
 finops:
 - has_sources: true
   method: generated
-  name: Fiscalnote Finops
+  name: FiscalNote Finops
   primary_unit: ''
   service_category: Government / Policy Intelligence
   slug: fiscalnote-finops
@@ -288,21 +305,21 @@ modified: '2026-05-19'
 name: FiscalNote
 nav: Providers
 network: true
-overview: 'FiscalNote publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bills API, Committees API, Issues API, and 10 more. Tagged areas include Government, Legislation, Policy, Political Intelligence, and Regulations.
+overview: 'FiscalNote publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Bills API, Committees API, Issues API, and 10 more. Tagged areas include Government, Legislation, Policy, Political Intelligence, and Regulations.
 
 
   The FiscalNote catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FiscalNote''s developer surface includes authentication, developer portal, documentation, engineering blog, and 16 more developer resources.'
+  FiscalNote''s developer surface includes authentication, developer portal, documentation, engineering blog, and 17 more developer resources.'
 plans:
-- name: Fiscalnote Plans Pricing
+- name: FiscalNote Plans Pricing
   plan_count: 4
   slug: fiscalnote-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Fiscalnote Rate Limits
+  name: FiscalNote Rate Limits
   slug: fiscalnote-rate-limits
 rules:
 - authorship: generated
@@ -317,10 +334,21 @@ rules:
     warn: 4
   slug: fiscalnote-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 13.3
+      score: 19.8
+      weight: 0.15
+    base: 38.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.64
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
@@ -328,13 +356,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 34.0
     contract_governance: 9.8
-    contract_quality: 52.8
-    developer_ergonomics: 34.5
-    discoverability: 71.4
-    operational_transparency: 7.9
-  previous_composite: 38.2
+    contract_quality: 59.4
+    developer_ergonomics: 33.7
+    discoverability: 78.6
+    operational_transparency: 9.5
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     contracts:
@@ -347,9 +375,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -358,11 +386,11 @@ score:
 screenshot: https://apis.io/screenshots/fiscalnote/fiscalnote-2026-06-20T181249.png
 security:
 - kind: authentication
-  name: Fiscalnote Authentication
+  name: FiscalNote Authentication
   slug: fiscalnote-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Fiscalnote Domain Security
+  name: FiscalNote Domain Security
   slug: fiscalnote-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: fiscalnote

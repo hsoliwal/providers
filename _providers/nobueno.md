@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.nobueno.com/api
@@ -293,7 +305,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/nobueno/capabilities/nobueno-capability-edges.yml
-  title: ''
+  title: NoBueno Business Capability Map
   type: CapabilityMap
   url: capabilities/nobueno-capability-edges.yml
 - group: auth
@@ -358,14 +370,14 @@ modified: '2026-07-20'
 name: NoBueno
 nav: Providers
 network: true
-overview: 'NoBueno publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Bitcoin API, Categories API, and 28 more. Tagged areas include Company, Job, Recruiting, Hiring, and Talent.
+overview: 'NoBueno publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Admin API, Bitcoin API, Categories API, and 28 more. Tagged areas include Company, Job, Recruiting, Hiring, and Talent.
 
 
   The NoBueno catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   NoBueno''s developer surface includes authentication and 11 more developer resources.'
-random_paper: 14
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -381,9 +393,26 @@ rules:
   slug: nobueno-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.96
+      facet: regulatory
+      mean: 18.8
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.8
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -393,11 +422,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 40.5
-    developer_ergonomics: 30.4
+    contract_quality: 44.1
+    developer_ergonomics: 29.7
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 24.7
+  previous_composite: 24.8
   provenance:
     conformance: derived
     contracts:
@@ -412,9 +441,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -422,19 +451,21 @@ score:
 screenshot: https://apis.io/screenshots/nobueno/nobueno-2026-10-11T191205.png
 security:
 - kind: authentication
-  name: Nobueno Authentication
+  name: NoBueno Authentication
   slug: nobueno-authentication
   summary_line: apiKey · 4 schemes
 - kind: domain-security
-  name: Nobueno Domain Security
+  name: NoBueno Domain Security
   slug: nobueno-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
 - name: Find and apply to matched jobs (candidate)
   slug: nobueno-candidate-find-and-apply
+  url: https://artifacts.apis.io/nobueno/skills/nobueno-candidate-find-and-apply.md
 - name: Post a job and review candidate matches (recruiter)
   slug: nobueno-recruiter-post-and-review
+  url: https://artifacts.apis.io/nobueno/skills/nobueno-recruiter-post-and-review.md
 slug: nobueno
 tags:
 - Company

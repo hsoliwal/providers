@@ -13,37 +13,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Peachpayments Agentic Access
+  name: Peach Payments Agentic Access
   operation_count: 13
   slug: peachpayments-agentic-access
   summary_line: 13 operations · 7 acting
@@ -53,33 +65,84 @@ apis:
   baseurl_source: declared
   description: OAuth 2.0 token generation for Checkout, Payouts, and Reconciliation.
   name: Peach Payments Authentication API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Get an OAuth access token
+    question: How do I get a short-lived bearer token for the Peach Payments APIs?
+  phrasing_ops: 1
   slug: peachpayments-authentication-api
 - baseURL: https://dashboard.peachpayments.com
   baseurl_source: declared
   description: Hosted, Embedded, and Embedded Express checkout sessions.
   name: Peach Payments Checkout API
+  phrasing_intents:
+  - id: createCheckout
+    intent: Create a hosted or embedded checkout
+    question: How do I start a hosted checkout page for a customer?
+  - id: getCheckoutStatus
+    intent: Check a checkout session's status
+    question: Has a shopper's checkout session completed?
+  - id: getPaymentMethodsForCurrency
+    intent: List enabled payment methods for a currency
+    question: Which payment methods are enabled for a currency?
+  phrasing_ops: 3
   slug: peachpayments-checkout-api
 - baseURL: https://dashboard.peachpayments.com
   baseurl_source: declared
   description: Shareable, single-use and bulk payment links.
   name: Peach Payments Payment Links API
+  phrasing_intents:
+  - id: createPaymentLink
+    intent: Generate a payment link
+    question: How do I create a shareable pay-by-link for a customer?
+  - id: listPaymentLinks
+    intent: List a channel's payment links
+    question: Which payment links have I generated for a channel?
+  - id: cancelPaymentLink
+    intent: Cancel a payment link
+    question: Can I cancel a payment link before it is paid?
+  phrasing_ops: 3
   slug: peachpayments-payment-links-api
 - baseURL: https://dashboard.peachpayments.com
   baseurl_source: declared
   description: Server-to-server debit and refund transactions.
   name: Peach Payments API
+  phrasing_intents:
+  - id: createPayment
+    intent: Debit a shopper or refund a payment
+    question: How do I charge a shopper's card through Peach Payments?
+  - id: getPaymentStatus
+    intent: Check a transaction's status
+    question: Has a payment I initiated gone through yet?
+  phrasing_ops: 2
   slug: peachpayments-payments-api
 - baseURL: https://dashboard.peachpayments.com
   baseurl_source: declared
   description: Merchant-initiated payouts and bank account verification.
   name: Peach Payments Payouts API
+  phrasing_intents:
+  - id: createPayout
+    intent: Payout money to a beneficiary bank account
+    question: How do I pay out funds to a beneficiary's bank account?
+  - id: getPayout
+    intent: Check a payout's status
+    question: Has my payout been paid out yet?
+  - id: verifyBankAccount
+    intent: Verify a beneficiary bank account
+    question: Can I confirm a beneficiary's bank account is valid before paying it?
+  phrasing_ops: 3
   slug: peachpayments-payouts-api
 - baseURL: https://dashboard.peachpayments.com
   baseurl_source: declared
   description: Settlement and transaction reconciliation reporting.
   name: Peach Payments Reconciliation API
+  phrasing_intents:
+  - id: getTransactionsReconciliation
+    intent: Reconcile a merchant's transactions
+    question: How do I reconcile a merchant's transactions with settlement records?
+  phrasing_ops: 1
   slug: peachpayments-reconciliation-api
-artifact_total: 32
+artifact_total: 48
 asyncapis:
 - description: ''
   name: Peachpayments Webhooks
@@ -122,11 +185,57 @@ collections:
   name: Peach Payments Authentication Reconciliation API
   slug: open-peachpayments-reconciliation-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/peachpayments/changelog/peachpayments-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/peachpayments-changelog.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.peachpayments.com/changelog
+- group: design
+  href: https://artifacts.apis.io/peachpayments/rules/peachpayments-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/peachpayments-rules.yml
+- group: design
+  href: https://artifacts.apis.io/peachpayments/json-ld/peachpayments-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/peachpayments-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/peachpayments/vocabulary/peachpayments-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/peachpayments-vocabulary.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.peachpayments.com/docs/v2-checkout
+- group: other
+  href: https://artifacts.apis.io/peachpayments/hosts/peachpayments-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/peachpayments-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/peachpayments/vendors/peachpayments-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/peachpayments-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.peachpayments.com/media/
 - group: other
   href: https://artifacts.apis.io/peachpayments/capabilities/peachpayments-capability-edges.yml
-  title: ''
+  title: Peach Payments Business Capability Map
   type: CapabilityMap
   url: capabilities/peachpayments-capability-edges.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.peachpayments.com
 - group: agent
   href: https://artifacts.apis.io/peachpayments/mcp/peachpayments-mcp.yml
   title: ''
@@ -225,11 +334,6 @@ common:
   title: ''
   type: Conventions
   url: conventions/peachpayments-conventions.yml
-- group: operate
-  href: https://artifacts.apis.io/peachpayments/changelog/peachpayments-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/peachpayments-changelog.yml
 - group: design
   href: https://artifacts.apis.io/peachpayments/components/peachpayments-components.yml
   title: ''
@@ -254,10 +358,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/peach-payments
-- group: company
-  title: ''
-  type: Website
-  url: https://www.peachpayments.com/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -321,40 +421,96 @@ common:
   title: ''
   type: FinOps
   url: finops/peachpayments-finops.yml
+- group: other
+  href: https://artifacts.apis.io/peachpayments/compliance/peachpayments-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/peachpayments-compliance.yml
 created: '2026-07-17'
 description: Peach Payments is a pan-African payment orchestration gateway founded in 2012 in Cape Town, South Africa, operating across South Africa, Kenya, and Mauritius. Its PCI DSS Level 1 platform exposes REST APIs for Checkout (Hosted, Embedded, Embedded Express), server-to-server Payments, Payment Links, Payouts, and Reconciliation, supporting cards plus local methods like PayShap, Capitec Pay, 1Voucher, Mobicred, M-PESA, and MauCAS in ZAR, KES, and MUR.
 finops:
 - has_sources: true
   method: derived
-  name: Peachpayments Finops
+  name: Peach Payments Finops
   primary_unit: transaction
   service_category: ''
   slug: peachpayments-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/peachpayments.png
+json_schemas:
+- name: BankAccountVerifyRequest
+  property_count: 4
+  slug: peachpayments-bank-account-verify-request
+- name: CheckoutRequest
+  property_count: 7
+  slug: peachpayments-checkout-request
+- name: CheckoutResponse
+  property_count: 2
+  slug: peachpayments-checkout-response
+- name: CheckoutStatusResponse
+  property_count: 5
+  slug: peachpayments-checkout-status-response
+- name: MerchantSpecsRequest
+  property_count: 2
+  slug: peachpayments-merchant-specs-request
+- name: MerchantSpecsResponse
+  property_count: 2
+  slug: peachpayments-merchant-specs-response
+- name: OAuthTokenRequest
+  property_count: 3
+  slug: peachpayments-oauth-token-request
+- name: OAuthTokenResponse
+  property_count: 3
+  slug: peachpayments-oauth-token-response
+- name: PaymentLinkRequest
+  property_count: 5
+  slug: peachpayments-payment-link-request
+- name: PaymentLinkResponse
+  property_count: 5
+  slug: peachpayments-payment-link-response
+- name: PaymentRequest
+  property_count: 12
+  slug: peachpayments-payment-request
+- name: PaymentResponse
+  property_count: 7
+  slug: peachpayments-payment-response
+- name: PayoutRequest
+  property_count: 4
+  slug: peachpayments-payout-request
+- name: PayoutResponse
+  property_count: 4
+  slug: peachpayments-payout-response
+- name: ReconciliationResponse
+  property_count: 4
+  slug: peachpayments-reconciliation-response
+jsonld:
+- class_count: 16
+  name: Peachpayments Context
+  property_count: 40
+  slug: peachpayments-context
 layout: provider
 modified: '2026-09-16'
 name: Peach Payments
 nav: Providers
 network: true
-overview: 'Peach Payments publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Checkout API, Payment Links API, and 3 more. Tagged areas include Payments, Fintech, Africa, Payment Gateway, and Checkout.
+overview: 'Peach Payments publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authentication API, Checkout API, Payment Links API, and 3 more. Tagged areas include Payments, Fintech, Africa, Payment Gateway, and Checkout.
 
 
-  The Peach Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Peach Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Peach Payments'' developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, support, and 36 more developer resources.'
+  Peach Payments'' developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 45 more developer resources.'
 plans:
-- name: Peachpayments Plans Pricing
+- name: Peach Payments Plans Pricing
   plan_count: 10
   slug: peachpayments-plans-pricing
-- name: Peachpayments Price Estimates
+- name: Peach Payments Price Estimates
   plan_count: 0
   slug: peachpayments-price-estimates
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 2
-  name: Peachpayments Rate Limits
+  name: Peach Payments Rate Limits
   slug: peachpayments-rate-limits
 rules:
 - authorship: generated
@@ -371,28 +527,45 @@ rules:
   slug: peachpayments-rules
 score:
   band: exemplar
-  composite: 70.6
+  composite: 71.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.81
+      facet: regulatory
+      mean: 19.5
+      score: 44.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.83
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 58.5
+    artifact_dirs: 44
+    catalog_earned: 79.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.5
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 100.0
-    contract_governance: 31.8
-    contract_quality: 56.5
-    developer_ergonomics: 75.6
-    discoverability: 73.2
-    operational_transparency: 55.3
+    access_clarity: 85.1
+    contract_governance: 35.6
+    contract_quality: 71.0
+    developer_ergonomics: 73.8
+    discoverability: 75.0
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 66.8
+  previous_composite: 71.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -408,9 +581,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 44.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -418,29 +591,32 @@ score:
 screenshot: https://apis.io/screenshots/peachpayments/peachpayments-2026-08-07T191724.png
 security:
 - kind: authentication
-  name: Peachpayments Authentication
+  name: Peach Payments Authentication
   slug: peachpayments-authentication
   summary_line: http/inline-credentials · 3 schemes
 - kind: domain-security
-  name: Peachpayments Domain Security
+  name: Peach Payments Domain Security
   slug: peachpayments-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Peachpayments Vulnerability Disclosure
+  name: Peach Payments Vulnerability Disclosure
   slug: peachpayments-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Peachpayments Trust Center
+  name: Peach Payments Trust Center
   slug: peachpayments-trust-center
   summary_line: PCI DSS Level 1, PCI DSS v4.0
 skill_count: 3
 skills:
-- name: Authenticate and create a checkout
+- name: authenticate-and-create-a-checkout
   slug: peachpayments-authenticate-and-checkout
-- name: Verify a bank account and pay out
+  url: https://artifacts.apis.io/peachpayments/skills/peachpayments-authenticate-and-checkout.md
+- name: verify-a-bank-account-and-pay-out
   slug: peachpayments-payout-with-verification
-- name: Take a server-to-server payment and refund it
+  url: https://artifacts.apis.io/peachpayments/skills/peachpayments-payout-with-verification.md
+- name: take-a-server-to-server-payment-and-refund-it
   slug: peachpayments-server-to-server-payment
+  url: https://artifacts.apis.io/peachpayments/skills/peachpayments-server-to-server-payment.md
 slug: peachpayments
 tags:
 - Payments
@@ -449,5 +625,5 @@ tags:
 - Payment Gateway
 - Checkout
 - Payouts
-website: https://www.peachpayments.com/
+website: https://www.peachpayments.com
 ---

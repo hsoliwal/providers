@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.0
-  scored_at: '2026-11-06'
+  score: 8.8
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 6
 common:
@@ -129,6 +141,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/beacon-health-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/beacon-health/terms/beacon-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beacon-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beacon-health/privacy/beacon-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beacon-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beacon-health/compliance/beacon-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/beacon-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/beacon-health/eligibility/beacon-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beacon-health-eligibility.yml
 coverage:
   checked: '2026-08-15'
   detail: Beacon Health ships software but only as a managed service — contract discovery probed 55 paths across www., api. and trust.beaconhealth.ai and found no OpenAPI, GraphQL, MCP or agent card, because the company's stated thesis is that its agents drive EHR user interfaces precisely where no usable API exists.
@@ -157,21 +189,32 @@ network: true
 overview: 'Beacon Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Primary Care, Value-Based Care, and Electronic Health Records.
 
 
-  Beacon Health''s developer surface includes authentication and 18 more developer resources.'
+  Beacon Health''s developer surface includes authentication and 22 more developer resources.'
 plans:
 - name: Beacon Health Plans Pricing
   plan_count: 0
   slug: beacon-health-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Beacon Health Rate Limits
   slug: beacon-health-rate-limits
 score:
   band: emerging
-  composite: 20.9
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.58
+      facet: regulatory
+      mean: 12.1
+      score: 29.3
+      weight: 0.15
+    base: 21.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.64
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -179,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 20.9
+    operational_transparency: 9.5
+  previous_composite: 23.6
   provenance:
     conformance: first-party
   regulatory:
@@ -197,9 +240,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

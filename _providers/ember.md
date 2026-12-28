@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 2
 common:
@@ -51,43 +63,43 @@ common:
   type: DomainSecurity
   url: security/ember-domain-security.yml
 - group: company
-  title: ''
+  title: Ember.js Website
   type: Website
   url: https://emberjs.com/
 - group: docs
-  title: ''
+  title: Guides
   type: Documentation
   url: https://guides.emberjs.com/release/
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://api.emberjs.com/
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://blog.emberjs.com/
 - group: build
-  title: ''
+  title: GitHub Repository
   type: SourceCode
   url: https://github.com/emberjs/ember.js
 - group: operate
-  title: ''
+  title: Releases
   type: ReleaseNotes
   url: https://github.com/emberjs/ember.js/releases
 - group: operate
-  title: ''
+  title: Discussion Forum
   type: Forums
   url: https://discuss.emberjs.com/
 - group: other
-  title: ''
+  title: Discord Community
   type: Chat
   url: https://discord.gg/emberjs
 - group: docs
-  title: ''
+  title: Ember CLI
   type: Documentation
   url: https://cli.emberjs.com/release/
 - group: build
-  title: ''
+  title: Ember Data
   type: SourceCode
   url: https://github.com/emberjs/data
 - group: agent
@@ -106,10 +118,21 @@ overview: 'Ember is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   Ember''s developer surface includes documentation, API reference, engineering blog, release notes, and 9 more developer resources.'
-random_paper: 19
+random_paper: 3
 score:
   band: emerging
-  composite: 13.0
+  composite: 12.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    base: 13.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.75
   coverage:
     artifact_dirs: 7
     catalog_earned: 22.0
@@ -122,18 +145,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 46.4
-    operational_transparency: 31.6
-  previous_composite: 13.0
+    operational_transparency: 28.6
+  previous_composite: 12.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

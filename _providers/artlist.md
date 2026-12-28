@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,21 +70,44 @@ apis:
   baseurl_source: declared
   description: The album API from Artlist — 1 operation(s) for album.
   name: Artlist Album API
+  phrasing_intents:
+  - id: album-controller-get-album
+    intent: Get an album
+    question: How do I look up an album by its ID?
+  phrasing_ops: 1
   slug: artlist-album-api
 - baseURL: https://business.artlist.io/search/v1
   baseurl_source: declared
   description: The artist API from Artlist — 1 operation(s) for artist.
   name: Artlist Artist API
+  phrasing_intents:
+  - id: artist-controller-get-artist
+    intent: Look up an artist by ID
+    question: How do I look up an artist's profile by their ID?
+  phrasing_ops: 1
   slug: artlist-artist-api
 - baseURL: https://business.artlist.io/search/v1
   baseurl_source: declared
   description: The downloadable API from Artlist — 1 operation(s) for downloadable.
   name: Artlist Downloadable API
+  phrasing_intents:
+  - id: downloadable-controller-get-downloadable-url
+    intent: Get a download URL for a song
+    question: How do I get a download link for a song?
+  phrasing_ops: 1
   slug: artlist-downloadable-api
 - baseURL: https://business.artlist.io/search/v1
   baseurl_source: declared
   description: The song API from Artlist — 2 operation(s) for song.
   name: Artlist Song API
+  phrasing_intents:
+  - id: song-controller-get-song
+    intent: Get one song by ID
+    question: How do I look up a single track's details by its ID?
+  - id: song-controller-get-songs
+    intent: Search songs
+    question: How do I find music for a video by mood or genre?
+  phrasing_ops: 2
   slug: artlist-song-api
 artifact_total: 18
 collections:
@@ -91,7 +126,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/artlist/capabilities/artlist-capability-edges.yml
-  title: ''
+  title: Artlist Business Capability Map
   type: CapabilityMap
   url: capabilities/artlist-capability-edges.yml
 - group: other
@@ -243,6 +278,36 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/artlist-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/artlist/terms/artlist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artlist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artlist/privacy/artlist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artlist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artlist/compliance/artlist-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/artlist-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/artlist/eligibility/artlist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/artlist-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/artlist/ai-preferences/artlist-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/artlist-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/artlist/data-license/artlist-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/artlist-data-license.yml
 created: '2026-08-02'
 description: 'Artlist is a creative-assets platform for video creators, marketers and brands, licensing royalty-free music, sound effects, stock footage, video templates, LUTs and editing plugins alongside a generative AI toolkit. The Artlist Enterprise API, published at developer.artlist.io, opens the company''s music catalog to partner platforms: a Search API for songs, artists and albums with mood/genre/instrument category filters plus BPM, duration, vocal-type and free-text facets, and a Download API that mints signed MP3/WAV asset URLs for licensed assets. Access is OAuth 2.0 client-credentials against an Amazon Cognito authorization server with credentials issued by an account manager, and the developer portal publishes OpenAPI 3.1 definitions, an llms.txt index, an RFC 9727 /.well-known/api-catalog linkset and a hosted MCP server for documentation search.'
 image: https://fdr-prod-docs-files-public.s3.us-east-1.amazonaws.com/artlist.docs.buildwithfern.com/55c8148c837879232b42a92524952487559fe4e81d1d81b61c162440bdbaf680/docs/assets/artlist-light.svg
@@ -255,14 +320,14 @@ modified: '2026-08-02'
 name: Artlist
 nav: Providers
 network: true
-overview: 'Artlist publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Album API, Artist API, Downloadable API, and 2 more. Tagged areas include Company, Music, Audio, Media, and Stock Media.
+overview: 'Artlist publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Album API, Artist API, Downloadable API, and 2 more. Tagged areas include Company, Music, Audio, Media, and Stock Media.
 
 
   The Artlist catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Artlist''s developer surface includes documentation, API reference, developer console, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
-random_paper: 3
+  Artlist''s developer surface includes documentation, API reference, developer console, getting-started guide, support, engineering blog, pricing, and 33 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Artlist Rate Limits
@@ -281,24 +346,35 @@ rules:
     warn: 1
   slug: artlist-rules
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 17.9
+      score: 22.8
+      weight: 0.15
+    base: 54.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.97
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 43.4
-    developer_ergonomics: 63.7
-    discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 46.8
+    contract_quality: 49.4
+    developer_ergonomics: 64.5
+    discoverability: 85.0
+    operational_transparency: 33.3
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -318,9 +394,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -340,10 +416,13 @@ skill_count: 3
 skills:
 - name: Find and download an Artlist track
   slug: artlist-find-and-download-a-track
+  url: https://artifacts.apis.io/artlist/skills/artlist-find-and-download-a-track.md
 - name: Resolve Artlist artist and album credits
   slug: artlist-resolve-artist-and-album-credits
+  url: https://artifacts.apis.io/artlist/skills/artlist-resolve-artist-and-album-credits.md
 - name: Score generated media with Artlist music
   slug: artlist-score-generated-media
+  url: https://artifacts.apis.io/artlist/skills/artlist-score-generated-media.md
 slug: artlist
 tags:
 - Company

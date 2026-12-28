@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: Dexio provides a hosted wiki platform for AI agents with an MCP endpoint. Documentation is at https://dexio.wiki/docs.
@@ -166,14 +178,39 @@ common:
   title: ''
   type: Login
   url: https://app.dexio.wiki/login
+- group: commercial
+  href: https://artifacts.apis.io/dexio/terms/dexio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dexio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dexio/privacy/dexio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dexio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dexio/eligibility/dexio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dexio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dexio/ai-preferences/dexio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dexio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dexio/data-license/dexio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dexio-data-license.yml
 coverage:
   checked: '2026-10-05'
   detail: MCP endpoint requires authentication and no OpenAPI spec is published.
   evidence:
   - status: 401
     url: https://app.dexio.wiki/mcp
-  reason: no-machine-readable-spec
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-10-05'
 description: Dexio provides a hosted wiki platform designed for AI agents to read and write markdown pages through a Memory Control Protocol (MCP). It enables agents like Claude, ChatGPT, Hermes, OpenClaw, and others to share knowledge, maintain histories, and collaborate via a unified, searchable graph of pages. The service offers free access for individual users and tiered pricing for teams, with features such as export to markdown, versioned history, file attachments, and integration guides for various AI models. Dexio emphasizes open-source licensing (AGPL-3.0) for its core and aims to simplify agent memory management across deployments.
 finops:
@@ -209,7 +246,7 @@ overview: 'Dexio is listed with 4 APIs on the [APIs.io](https://apis.io/) networ
   The Dexio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dexio''s developer surface includes authentication, getting-started guide, documentation, engineering blog, pricing, support, signup flow, and 16 more developer resources.'
+  Dexio''s developer surface includes authentication, getting-started guide, documentation, engineering blog, pricing, support, signup flow, and 21 more developer resources.'
 plans:
 - name: Dexio Plans Pricing
   plan_count: 4
@@ -217,7 +254,7 @@ plans:
 - name: Dexio Price Estimates
   plan_count: 0
   slug: dexio-price-estimates
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -232,24 +269,41 @@ rules:
     warn: 1
   slug: dexio-rules
 score:
-  band: thin
-  composite: 33.7
+  band: developing
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.11
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 66.2
     catalog_earned_first_party: 12.0
     catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 19.0
-    developer_ergonomics: 26.2
+    contract_quality: 22.1
+    developer_ergonomics: 39.5
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 41.6
+  previous_composite: 41.1
   provenance:
     conformance: first-party
     contracts:
@@ -269,10 +323,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

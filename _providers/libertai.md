@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Libertai Agentic Access
+  name: LibertAI Agentic Access
   operation_count: 9
   slug: libertai-agentic-access
   summary_line: 9 operations · 2 acting
@@ -63,11 +75,13 @@ apis:
   slug: libertai-auth-api
 - baseURL: https://api.libertai.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from LibertAI — 1 operation(s) for health.
   name: LibertAI Health API
   slug: libertai-health-api
 - baseURL: https://api.libertai.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Models API from LibertAI — 3 operation(s) for models.
   name: LibertAI Models API
   slug: libertai-models-api
@@ -83,6 +97,11 @@ apis:
   slug: libertai-search-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/libertai/capabilities/libertai-capability-edges.yml
+  title: LibertAI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/libertai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/libertai/agentic-access/libertai-agentic-access.yml
   title: ''
@@ -208,12 +227,24 @@ common:
   title: ''
   type: X
   url: https://x.com/Libertai_DAI
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/libertai/liberclaw-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/libertai/libertai-cli
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://libertai.io/.well-known/agent-skills/index.json
 created: '2026-10-13'
 description: 'LibertAI provides private, TEE-attested AI inference on the decentralized Aleph Cloud network through an OpenAI-compatible API at api.libertai.io: text (chat completions), image, embeddings, audio and web search APIs over leading open models such as GLM-5.3, with no KYC, no prompt logging, API keys from the developer console or keyless pay-per-request x402 payments in USDC on Base, plus an agents framework.'
 finops:
 - has_sources: true
   method: derived
-  name: Libertai Finops
+  name: LibertAI Finops
   primary_unit: 1m input tokens
   service_category: ''
   slug: libertai-finops
@@ -236,18 +267,18 @@ modified: '2026-10-13'
 name: LibertAI
 nav: Providers
 network: true
-overview: 'LibertAI publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aleph Credits API, Auth API, Health API, and 3 more. Tagged areas include Company, Artificial Intelligence, Inference, Model Routing, and OpenAI-Compatible.
+overview: 'LibertAI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Aleph Credits API, Auth API, Health API, and 3 more. Tagged areas include Company, Artificial Intelligence, Inference, Model Routing, and OpenAI-Compatible.
 
 
   The LibertAI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LibertAI''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, support, and 21 more developer resources.'
+  LibertAI''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, support, and 25 more developer resources.'
 plans:
-- name: Libertai Plans Pricing
+- name: LibertAI Plans Pricing
   plan_count: 9
   slug: libertai-plans-pricing
-- name: Libertai Price Estimates
+- name: LibertAI Price Estimates
   plan_count: 0
   slug: libertai-price-estimates
 random_paper: 4
@@ -266,23 +297,40 @@ rules:
   slug: libertai-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.55
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 71.8
+    artifact_dirs: 32
+    catalog_earned: 68.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 54.0
-    developer_ergonomics: 33.3
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 46.6
+    contract_quality: 58.3
+    developer_ergonomics: 52.8
+    discoverability: 83.9
+    operational_transparency: 23.8
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,21 +345,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/libertai/libertai-2026-11-03T134842.png
 security:
 - kind: authentication
-  name: Libertai Authentication
+  name: LibertAI Authentication
   slug: libertai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Libertai Domain Security
+  name: LibertAI Domain Security
   slug: libertai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: libertai

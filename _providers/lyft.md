@@ -16,30 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -53,36 +65,107 @@ apis:
   baseurl_source: declared
   description: Endpoints for creating, scheduling, tracking, and managing rides on behalf of passengers who may not have a Lyft account.
   name: lyft Concierge Rides API
+  phrasing_intents:
+  - id: listConciergeRides
+    intent: List concierge rides
+    question: Which rides have been created through our concierge program?
+  - id: createConciergeRide
+    intent: Request a concierge ride for a passenger
+    question: How do I book a Lyft ride for a patient who doesn't have an account?
+  - id: getConciergeRide
+    intent: Get a concierge ride's details
+    question: What is the current status and driver of a concierge ride?
+  - id: cancelConciergeRide
+    intent: Cancel a concierge ride
+    question: Can I cancel a concierge ride that hasn't been completed yet?
+  - id: getConciergeRideStatus
+    intent: Track a concierge ride in real time
+    question: Where is the driver for my concierge ride right now?
+  phrasing_ops: 5
   slug: lyft-concierge-rides-api
 - baseURL: https://api.lyft.com
   baseurl_source: declared
   description: Endpoints for estimating ride costs for concierge bookings.
   name: lyft Cost Estimates API
+  phrasing_intents:
+  - id: listConciergeCostEstimates
+    intent: Estimate a concierge ride cost
+    question: How much will a concierge ride cost from here to there?
+  - id: listCostEstimates
+    intent: Get price estimates for a standard Lyft ride
+    question: What would a regular Lyft ride between two coordinates cost, with distance and duration?
+  phrasing_ops: 2
   slug: lyft-cost-estimates-api
 - baseURL: https://api.lyft.com
   baseurl_source: declared
   description: Endpoints for checking the availability and proximity of nearby Lyft drivers.
   name: lyft Drivers API
+  phrasing_intents:
+  - id: listNearbyDrivers
+    intent: Find nearby drivers for each ride type
+    question: Which drivers are available near a pickup location?
+  phrasing_ops: 1
   slug: lyft-drivers-api
 - baseURL: https://api.lyft.com
   baseurl_source: declared
   description: Endpoints for estimating the time for the nearest driver to reach a specified pickup location.
   name: lyft ETA API
+  phrasing_intents:
+  - id: listETAs
+    intent: Get pickup ETAs for a location
+    question: How long will it take for a Lyft to reach me at my pickup location?
+  phrasing_ops: 1
   slug: lyft-eta-api
 - baseURL: https://api.lyft.com
   baseurl_source: declared
   description: Endpoints for retrieving profile information for the authenticated Lyft user.
   name: lyft Profile API
+  phrasing_intents:
+  - id: getProfile
+    intent: Get my ride-share profile
+    question: What name and verification status does Lyft have on file for me?
+  phrasing_ops: 1
   slug: lyft-profile-api
 - baseURL: https://api.lyft.com
   baseurl_source: declared
   description: Endpoints for retrieving available ride types for concierge bookings.
   name: lyft Ride Types API
+  phrasing_intents:
+  - id: listConciergeRideTypes
+    intent: List concierge ride types
+    question: Which ride types can I book through the concierge program at a location?
+  - id: listRideTypes
+    intent: List ride types at a location
+    question: What ride types are available at a given location?
+  phrasing_ops: 2
   slug: lyft-ride-types-api
 - baseURL: https://api.lyft.com
   baseurl_source: declared
   description: Endpoints for requesting, tracking, canceling, and managing Lyft rides on behalf of an authenticated user.
   name: lyft Rides API
+  phrasing_intents:
+  - id: listRides
+    intent: List my rides
+    question: What rides have I taken recently?
+  - id: createRide
+    intent: Request a ride
+    question: How do I book a Lyft ride from my location?
+  - id: getRide
+    intent: Get a ride's status and details
+    question: Where is my ride right now?
+  - id: cancelRide
+    intent: Cancel a ride
+    question: How do I cancel a ride I requested?
+  - id: updateRideDestination
+    intent: Change an active ride's destination
+    question: Can I change the drop-off location of a ride I'm already in?
+  - id: rateRide
+    intent: Rate a completed ride
+    question: How do I rate a ride I just finished?
+  - id: getRideReceipt
+    intent: Get a ride's receipt
+    question: What did my ride cost and how was the fare broken down?
+  phrasing_ops: 7
   slug: lyft-rides-api
 - description: Live General Bikeshare Feed Specification (GBFS) feeds for the eight bikeshare and scooter systems Lyft operates — Citi Bike, Divvy, Bay Wheels, Bluebikes, Capital Bikeshare, Biketown, Lyft Scooters D
   name: Lyft Micromobility GBFS Feeds
@@ -132,7 +215,7 @@ common:
   url: https://lyft.com
 - group: other
   href: https://artifacts.apis.io/lyft/capabilities/lyft-capability-edges.yml
-  title: ''
+  title: lyft Business Capability Map
   type: CapabilityMap
   url: capabilities/lyft-capability-edges.yml
 - group: agent
@@ -199,7 +282,7 @@ common:
   url: packages/lyft-packages.yml
 - group: build
   href: https://artifacts.apis.io/lyft/packages/lyft-packages.yml
-  title: ''
+  title: Four first-party SDKs (Node, Android, iOS, Go) — all dormant
   type: SDKs
   url: packages/lyft-packages.yml
 - group: design
@@ -229,12 +312,12 @@ common:
   url: data-model/lyft-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/lyft/mcp/lyft-mcp.yml
-  title: ''
+  title: Derived candidate — Lyft ships no reachable MCP server
   type: X-MCPServerCandidate
   url: mcp/lyft-mcp.yml
 - group: design
   href: https://artifacts.apis.io/lyft/asyncapi/lyft-webhooks.yml
-  title: ''
+  title: Subscription scopes published; no event catalogue
   type: Webhooks
   url: asyncapi/lyft-webhooks.yml
 - group: agent
@@ -264,7 +347,7 @@ common:
   url: finops/lyft-finops.yml
 - group: other
   href: https://artifacts.apis.io/lyft/gbfs/lyft-gbfs.yml
-  title: ''
+  title: 8 systems, 96 anonymous feed endpoints
   type: GBFS
   url: gbfs/lyft-gbfs.yml
 - group: auth
@@ -272,15 +355,15 @@ common:
   type: Security
   url: https://www.lyft.com/security
 - group: start
-  title: ''
+  title: Requires sign-in
   type: DeveloperPortal
   url: https://www.lyft.com/developers
 - group: docs
-  title: ''
+  title: Concierge API overview (public help centre)
   type: Documentation
   url: https://help.lyft.com/business/hc/en-us/articles/360001599667-Concierge-API-overview
 - group: start
-  title: ''
+  title: Managing your API client and program connections
   type: GettingStarted
   url: https://help.lyft.com/business/hc/en-us/articles/8587470351891-Managing-your-API-client-and-program-connections
 - group: operate
@@ -299,6 +382,31 @@ common:
   title: ''
   type: SignUp
   url: https://www.lyft.com/signup
+- group: commercial
+  href: https://artifacts.apis.io/lyft/terms/lyft-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lyft-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lyft/privacy/lyft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lyft-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lyft/eligibility/lyft-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lyft-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lyft/ai-preferences/lyft-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lyft-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lyft/data-license/lyft-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lyft-data-license.yml
 created: '2026-05-03'
 description: 'Lyft is a transportation network company operating ride-hailing, bikeshare, scooter-share and related mobility services across the United States and Canada. Its API surface has two halves that behave very differently. The ride-hailing developer program — the Rides and Concierge APIs on api.lyft.com, used for patient transport, employee transit and customer-service ride booking — is gated: www.lyft.com/developers redirects to a sign-in, access is granted through a Lyft Business relationship, and the old documentation host developer.lyft.com no longer resolves. The micromobility side is wide open: Lyft serves live GBFS feeds for eight bikeshare and scooter systems (Citi Bike, Divvy, Bay Wheels, Bluebikes, Capital Bikeshare, Biketown, and its own DC and Denver fleets) anonymously from gbfs.lyft.com, alongside a public RFC 8414 OAuth metadata document that publishes the platform''s full 47-scope vocabulary.'
 finops:
@@ -330,18 +438,18 @@ modified: '2026-09-17'
 name: Lyft
 nav: Providers
 network: true
-overview: 'Lyft publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Concierge Rides API, Cost Estimates API, Drivers API, and 5 more. Tagged areas include Transportation, Mobility, Ride Hailing, Micromobility, and Bike Share.
+overview: 'Lyft publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Concierge Rides API, Cost Estimates API, Drivers API, and 5 more. Tagged areas include Transportation, Mobility, Ride Hailing, Micromobility, and Bike Share.
 
 
   The Lyft catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Lyft''s developer surface includes authentication, engineering blog, documentation, getting-started guide, support, signup flow, and 32 more developer resources.'
+  Lyft''s developer surface includes authentication, engineering blog, documentation, getting-started guide, support, signup flow, and 37 more developer resources.'
 plans:
 - name: Lyft Plans Pricing
   plan_count: 0
   slug: lyft-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Lyft Rate Limits
@@ -365,23 +473,40 @@ scopes:
   summary_line: 47 scopes
 score:
   band: developing
-  composite: 50.6
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.68
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 45.3
     catalog_earned_first_party: 0.0
     catalog_gap: 69.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 28.0
-    contract_quality: 62.0
-    developer_ergonomics: 58.9
+    contract_quality: 63.8
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 47.2
+    operational_transparency: 21.4
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -397,9 +522,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -422,10 +547,13 @@ skill_count: 3
 skills:
 - name: lyft-concierge-ride-for-a-passenger
   slug: lyft-concierge-ride-for-a-passenger
+  url: https://artifacts.apis.io/lyft/skills/lyft-concierge-ride-for-a-passenger.md
 - name: lyft-read-micromobility-feeds
   slug: lyft-read-micromobility-feeds
+  url: https://artifacts.apis.io/lyft/skills/lyft-read-micromobility-feeds.md
 - name: lyft-request-a-ride
   slug: lyft-request-a-ride
+  url: https://artifacts.apis.io/lyft/skills/lyft-request-a-ride.md
 slug: lyft
 tags:
 - Transportation

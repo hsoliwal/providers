@@ -17,34 +17,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-06'
+  score: 47.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Makeup By Mario Agentic Access
+  name: Makeup by Mario Agentic Access
   operation_count: 3
   slug: makeup-by-mario-agentic-access
   summary_line: 3 operations
@@ -212,6 +224,31 @@ common:
   title: ''
   type: DoNotSell
   url: https://www.makeupbymario.com/pages/do-not-sell-my-data
+- group: commercial
+  href: https://artifacts.apis.io/makeup-by-mario/terms/makeup-by-mario-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/makeup-by-mario-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/makeup-by-mario/privacy/makeup-by-mario-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/makeup-by-mario-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/makeup-by-mario/eligibility/makeup-by-mario-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/makeup-by-mario-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/makeup-by-mario/ai-preferences/makeup-by-mario-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/makeup-by-mario-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/makeup-by-mario/data-license/makeup-by-mario-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/makeup-by-mario-data-license.yml
 created: '2026-08-25'
 description: 'MAKEUP BY MARIO is a New York-based prestige colour-cosmetics brand founded by celebrity makeup artist Mario Dedivanovic and launched direct-to-consumer in October 2020, selling face, eye, lip, brow, blush and tool products at makeupbymario.com and through Sephora. Self-funded for its first two and a half years, it took a $40M minority growth investment from Provenance and Silas Capital in January 2023. It runs no developer program and publishes no OpenAPI, but its Shopify-hosted storefront exposes a substantial machine-readable surface from its own domain: an anonymously introspectable Storefront GraphQL API, TWO live Model Context Protocol servers whose tools/list both answer anonymously, a Universal Commerce Protocol merchant profile at /.well-known/ucp declaring cart, checkout, fulfillment, discount, order and catalog capabilities plus three payment handlers, OpenID Connect and RFC 8414 discovery for customer accounts, and a provider-authored /agents.md and /llms.txt that
   tell AI agents which surface to use and that no agent may finalize payment without contemporaneous human approval.'
@@ -228,26 +265,37 @@ network: true
 overview: 'Makeup by Mario is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Beauty, Cosmetics, Consumer Packaged Goods, and E-Commerce.
 
 
-  Makeup by Mario''s developer surface includes documentation, authentication, FAQ, support, engineering blog, and 28 more developer resources.'
+  Makeup by Mario''s developer surface includes documentation, authentication, FAQ, support, engineering blog, and 33 more developer resources.'
 plans:
-- name: Makeup By Mario Plans Pricing
+- name: Makeup by Mario Plans Pricing
   plan_count: 0
   slug: makeup-by-mario-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Makeup By Mario Rate Limits
+  name: Makeup by Mario Rate Limits
   slug: makeup-by-mario-rate-limits
 scopes:
-- name: Makeup By Mario Scopes
+- name: Makeup by Mario Scopes
   scope_count: 4
   slug: makeup-by-mario-scopes
   summary_line: 4 scopes · authorization_code
 score:
   band: thin
-  composite: 28.0
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    base: 26.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.25
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -255,10 +303,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 9.3
-    developer_ergonomics: 30.4
+    contract_quality: 10.7
+    developer_ergonomics: 29.7
     discoverability: 80.0
     operational_transparency: 0.0
   jurisdiction:
@@ -268,7 +316,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.0
+  previous_composite: 29.2
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -279,9 +327,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -290,23 +338,27 @@ score:
 screenshot: https://apis.io/screenshots/makeup-by-mario/makeup-by-mario-2026-09-02T150420.png
 security:
 - kind: authentication
-  name: Makeup By Mario Authentication
+  name: Makeup by Mario Authentication
   slug: makeup-by-mario-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Makeup By Mario Domain Security
+  name: Makeup by Mario Domain Security
   slug: makeup-by-mario-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: Answer a MAKEUP BY MARIO policy, shipping or returns question
   slug: makeup-by-mario-answer-policy
+  url: https://artifacts.apis.io/makeup-by-mario/skills/makeup-by-mario-answer-policy.md
 - name: Build a MAKEUP BY MARIO cart
   slug: makeup-by-mario-build-cart
+  url: https://artifacts.apis.io/makeup-by-mario/skills/makeup-by-mario-build-cart.md
 - name: Hand off a MAKEUP BY MARIO checkout to a human
   slug: makeup-by-mario-complete-checkout
+  url: https://artifacts.apis.io/makeup-by-mario/skills/makeup-by-mario-complete-checkout.md
 - name: Find a MAKEUP BY MARIO product and pin the right shade
   slug: makeup-by-mario-find-shade
+  url: https://artifacts.apis.io/makeup-by-mario/skills/makeup-by-mario-find-shade.md
 slug: makeup-by-mario
 tags:
 - Company

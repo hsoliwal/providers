@@ -11,50 +11,129 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
   - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
-    idempotency: documented
-    mcp_server: false
+    error_semantics: verified
+    event_surface_described: verified
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: documented
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
+    rate_limit_signal: verified
+    ratelimit_headers_declared: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 54.3
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 82
+  human_in_the_loop: 3
+  name: Octri Agentic Access
+  operation_count: 156
+  slug: octri-dev-agentic-access
+  summary_line: 156 operations · 82 acting · 3 human-in-the-loop
+api_count: 1
 apis:
-- description: Octri's platform API powers the hosted products described at octri.dev — API Studio, SDK Studio, Monitoring and MCP Server — and is driven by the @octri/cli Node package and the web app at app.octri.d
-  name: Octri Platform API
-  slug: octri-dev-platform-api
-- baseURL: https://api.acme.com
+- description: 'Set up and run Octri from an agent over Streamable HTTP. Its tools are the operations of the Octri API: projects, specs, SDKs, docs, GitHub, webhooks, monitoring, status page and MCP settings. It sign'
+  name: Octri MCP Server
+  slug: octri-dev-mcp-server
+- baseURL: https://api.octri.dev
   baseurl_source: declared
-  description: 'Octri API as documented publicly: 67 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
-  name: Octri API
-  slug: octri-dev-api
-artifact_total: 18
+  description: See what changed between two versions of a spec.
+  name: Octri Changelog API
+  slug: octri-dev-changelog-api
+- baseURL: https://api.octri.dev
+  baseurl_source: declared
+  description: Read the documentation pages generated from a spec.
+  name: Octri Docs API
+  slug: octri-dev-docs-api
+- baseURL: https://api.octri.dev
+  baseurl_source: declared
+  description: Link a repository as the source of the spec and the docs.
+  name: Octri GitHub API
+  slug: octri-dev-github-api
+- baseURL: https://api.octri.dev
+  baseurl_source: declared
+  description: Manage the project's MCP server and see how agents use it.
+  name: Octri MCP API
+  slug: octri-dev-mcp-api
+- baseURL: https://api.octri.dev
+  baseurl_source: declared
+  description: Describe this API to tools and agents.
+  name: Octri Meta API
+  slug: octri-dev-meta-api
+- baseURL: https://api.octri.dev
+  baseurl_source: declared
+  description: Read production errors, traces and releases, and set alerts, uptime checks and SLOs.
+  name: Octri Monitoring API
+  slug: octri-dev-monitoring-api
+- baseURL: https://api.octri.dev
+  baseurl_source: declared
+  description: Create a project and configure its docs site.
+  name: Octri Projects API
+  slug: octri-dev-projects-api
+- baseURL: https://api.octri.dev
+  baseurl_source: declared
+  description: Build SDKs from the current spec, download them and publish them to registries.
+  name: Octri SDK API
+  slug: octri-dev-sdk-api
+- baseURL: https://api.octri.dev
+  baseurl_source: declared
+  description: Ingest the OpenAPI spec that docs, SDKs and MCP tools are generated from.
+  name: Octri Specs API
+  slug: octri-dev-specs-api
+- baseURL: https://api.octri.dev
+  baseurl_source: declared
+  description: Post incidents and announcements to the public status page.
+  name: Octri Status Page API
+  slug: octri-dev-status-page-api
+- baseURL: https://api.octri.dev
+  baseurl_source: declared
+  description: Send project events to your own endpoints.
+  name: Octri Webhooks API
+  slug: octri-dev-webhooks-api
+artifact_total: 35
+asyncapis:
+- description: ''
+  name: Octri Dev Webhooks
+  slug: octri-dev-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/octri-dev/agentic-access/octri-dev-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/octri-dev-agentic-access.yml
 - group: design
   href: https://artifacts.apis.io/octri-dev/rules/octri-dev-rules.yml
   title: ''
@@ -75,16 +154,41 @@ common:
   title: ''
   type: DataModel
   url: data-model/octri-dev-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/octri-dev/scopes/octri-dev-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/octri-dev-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/octri-dev/errors/octri-dev-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/octri-dev-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/octri-dev/conformance/octri-dev-conformance.yml
   title: ''
   type: Conformance
   url: conformance/octri-dev-conformance.yml
 - group: agent
-  href: https://artifacts.apis.io/octri-dev/skills/_index.yml
+  href: https://artifacts.apis.io/octri-dev/well-known/octri-dev-well-known.yml
   title: ''
-  type: AgentSkill
-  url: skills/_index.yml
+  type: WellKnown
+  url: well-known/octri-dev-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/octri-dev/finops/octri-dev-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/octri-dev-finops.yml
+- group: design
+  href: https://artifacts.apis.io/octri-dev/asyncapi/octri-dev-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/octri-dev-webhooks.yml
+- group: build
+  href: https://artifacts.apis.io/octri-dev/integrations/octri-dev-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/octri-dev-integration-edges.yml
 - group: operate
   href: https://artifacts.apis.io/octri-dev/rate-limits/octri-dev-rate-limits.yml
   title: ''
@@ -100,16 +204,6 @@ common:
   title: ''
   type: CLI
   url: cli/octri-dev-cli.yml
-- group: design
-  href: https://artifacts.apis.io/octri-dev/conventions/octri-dev-conventions.yml
-  title: ''
-  type: Idempotency
-  url: conventions/octri-dev-conventions.yml
-- group: operate
-  href: https://artifacts.apis.io/octri-dev/lifecycle/octri-dev-lifecycle.yml
-  title: ''
-  type: Deprecation
-  url: lifecycle/octri-dev-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/octri-dev/lifecycle/octri-dev-lifecycle.yml
   title: ''
@@ -153,12 +247,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/octri-dev/hosts/octri-dev-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/octri-dev-hosts.yml
 - group: other
   href: https://artifacts.apis.io/octri-dev/vendors/octri-dev-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/octri-dev-vendors.yml
 - group: auth
   title: ''
@@ -176,10 +270,6 @@ common:
   title: ''
   type: SignUp
   url: https://app.octri.dev/register
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://octri.dev/developers/guides/monitoring/releases
 - group: auth
   href: https://artifacts.apis.io/octri-dev/security/octri-dev-domain-security.yml
   title: ''
@@ -193,18 +283,6 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://octri.dev/developers
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://octri.dev/developers/guides/api-docs/overview
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://octri.dev/developers/guides/api-docs/overview
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://octri.dev/developers/guides/api-docs/overview
 - group: operate
   title: ''
   type: Support
@@ -229,18 +307,22 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://octri.dev/privacy
-- group: build
+- group: other
   title: ''
-  type: CLI
-  url: https://octri.dev/developers/guides/cli/overview
-- group: agent
+  type: Features
+  url: https://octri.dev/api-studio
+- group: other
   title: ''
-  type: MCPServer
-  url: https://octri.dev/developers/guides/cli/overview#driving-it-from-an-ai-assistant
-- group: build
+  type: Features
+  url: https://octri.dev/sdk-studio
+- group: other
   title: ''
-  type: GitHubOrganization
-  url: https://github.com/OctriDev
+  type: Features
+  url: https://octri.dev/mcp
+- group: other
+  title: ''
+  type: Features
+  url: https://octri.dev/monitoring
 - group: build
   title: ''
   type: GitHubRepository
@@ -289,155 +371,257 @@ common:
   title: ''
   type: LLMsTxt
   url: https://octri.dev/developers/llms.txt
-coverage:
-  checked: '2026-11-04'
-  detail: Octri publishes a public developer portal, llms.txt (19KB, 88 indexed pages) and the @octri/cli package that targets https://api.octri.dev, but does not publish an OpenAPI, GraphQL or AsyncAPI contract for that API; the only provider-hosted machine-readable artifact is the octri.json project-config JSON Schema at https://app.octri.dev/schemas/octri.json.
-  evidence:
-  - status: 404
-    url: https://api.octri.dev/openapi.json
-  - status: 404
-    url: https://api.octri.dev/swagger.json
-  - status: 404
-    url: https://api.octri.dev/api-docs
-  - status: 404
-    url: https://api.octri.dev/v1/openapi.json
-  - status: 404
-    url: https://docs.octri.dev/openapi.json
-  - status: 200
-    url: https://app.octri.dev/schemas/octri.json
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/octri-dev/terms/octri-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/octri-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/octri-dev/privacy/octri-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/octri-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/octri-dev/eligibility/octri-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/octri-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/octri-dev/ai-preferences/octri-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/octri-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/octri-dev/data-license/octri-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/octri-dev-data-license.yml
+- group: docs
+  title: Octri developer documentation
+  type: Documentation
+  url: https://octri.dev/developers
+- group: build
+  title: Octri CLI documentation
+  type: CLI
+  url: https://octri.dev/developers/cli/get-started/overview
+- group: agent
+  title: Octri CLI MCP server
+  type: MCPServer
+  url: https://octri.dev/developers/cli/mcp/serve
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api.octri.dev/api/v1/openapi.json
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://octri.dev/developers/platform/get-started/quickstart
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.octri.dev
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://octri.dev/subprocessors
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://octri.dev/security
+- group: operate
+  title: ''
+  type: IncidentNotification
+  url: https://octri.dev/dpa
+- group: other
+  title: ''
+  type: ExitAssistance
+  url: https://octri.dev/dpa
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://octri.dev/privacy
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://octri.dev/developers/platform/account/webhooks
+- group: agent
+  title: ''
+  type: AgentSkill
+  url: https://octri.dev/.well-known/agent-skills/index.json
+- group: operate
+  title: ''
+  type: RateLimits
+  url: https://octri.dev/fair-use
+- group: commercial
+  title: ''
+  type: Plans
+  url: https://octri.dev/developers/platform/account/plans
 created: '2026-10-28'
-description: 'Octri provides a platform that converts a single OpenAPI specification into four hosted products: API Studio for polished documentation on a custom domain, SDK Studio delivering client libraries in ten languages (TypeScript, Python, Go, Java, Kotlin, Ruby, PHP, Rust, Swift, Dart) published to their native registries, an MCP Server exposing endpoints as tools for AI agents such as Claude and Cursor, and Monitoring that captures errors and traces from both the API and generated SDKs. The service includes a developer portal, extensive guides, and a JSON Schema for project configuration, enabling teams to quickly generate docs, SDKs, AI‑ready endpoints, and production‑grade monitoring without managing infrastructure.'
+description: Octri is a platform for generating and maintaining API documentation, SDKs, and MCP servers from OpenAPI specifications, with API and SDK monitoring. API Studio publishes documentation on a custom domain, SDK Studio builds client libraries in ten languages (TypeScript, Python, Go, Java, Kotlin, Ruby, PHP, Rust, Swift and Dart) and publishes them to their registries, MCP Studio hosts an MCP server for each project, and Monitoring reports errors, traces, releases and uptime. Octri can be driven through its REST API, its command line, or its own hosted MCP server.
+finops:
+- has_sources: true
+  method: derived
+  name: Octri Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: octri-dev-finops
+  template: false
 image: https://octri.dev/opengraph-image
 json_schemas:
-- name: GetV1BatchesIdResponse
-  property_count: 3
-  slug: octri-dev-get-v1-batches-id-response
+- name: ChangelogEntry
+  property_count: 11
+  slug: octri-dev-changelog-entry
 - name: octri.json
   property_count: 9
   slug: octri-dev-octri-config
-- name: PostAssistantsResponse
-  property_count: 1
-  slug: octri-dev-post-assistants-response
-- name: PostAudioTranscriptionsRequest
-  property_count: 2
-  slug: octri-dev-post-audio-transcriptions-request
-- name: PostCustomersRequest
-  property_count: 3
-  slug: octri-dev-post-customers-request
-- name: PostInvoicesRequest
-  property_count: 2
-  slug: octri-dev-post-invoices-request
-- name: PostV1BatchesResponse
-  property_count: 3
-  slug: octri-dev-post-v1-batches-response
+- name: ProjectUpdate
+  property_count: 10
+  slug: octri-dev-project-update
+- name: SdkArtifact
+  property_count: 13
+  slug: octri-dev-sdk-artifact
+- name: SdkBuild
+  property_count: 7
+  slug: octri-dev-sdk-build
+- name: SpecStatus
+  property_count: 4
+  slug: octri-dev-spec-status
+- name: TranslationRunRequest
+  property_count: 4
+  slug: octri-dev-translation-run-request
 jsonld:
-- class_count: 16
+- class_count: 21
   name: Octri Dev Context
-  property_count: 17
+  property_count: 163
   slug: octri-dev-context
 layout: provider
 mcp_servers:
-- description: An MCP server generated for the OpenAPI spec that an Octri user has connected. Exposes seven documentation tools that read published docs for that project, plus one executable operation tool per endpo
+- description: 'Octri''s own hosted MCP server for managing an Octri account: projects, specs, SDKs, docs, GitHub, webhooks, monitoring, status page and MCP settings. Its tools are the operations of the Octri API. It '
   name: Octri MCP Server
-  slug: octri-mcp
-- description: ''
-  name: Octri MCP Server
-  slug: overview
-modified: '2026-11-04'
+  slug: octri
+- description: 'Runs locally over stdio with the command octri mcp serve and exposes the Octri CLI as tools: push specs, build SDKs, read generated source and production errors. Listed in the MCP Registry as dev.octr'
+  name: Octri CLI MCP server
+  slug: octri-cli-mcp-server
+modified: '2026-12-24'
 name: Octri
 nav: Providers
 network: true
-overview: 'Octri is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, OpenAPI, Documentation, SDK, and Monitoring.
+overview: 'Octri publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Changelog API, Docs API, GitHub API, and 9 more. Tagged areas include Company, OpenAPI, Documentation, SDK, and Monitoring.
 
 
-  The Octri catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Octri catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Octri''s developer surface includes CLI, authentication, signup flow, changelog, documentation, API reference, getting-started guide, and 46 more developer resources.'
+  Octri''s developer surface includes CLI, authentication, signup flow, support, engineering blog, pricing, changelog, and 67 more developer resources.'
 plans:
-- name: Octri Dev Plans Pricing
+- name: Octri Plans Pricing
   plan_count: 5
   slug: octri-dev-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 5
-  name: Octri Dev Rate Limits
+  name: Octri Rate Limits
   slug: octri-dev-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 85
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: Octri API Rules
-  rule_count: 44
+  rule_count: 69
   severity_counts:
-    error: 39
+    error: 59
     hint: 0
-    info: 1
-    warn: 4
+    info: 2
+    warn: 8
   slug: octri-dev-rules
+scopes:
+- name: Octri Scopes
+  scope_count: 3
+  slug: octri-dev-scopes
+  summary_line: 3 scopes
 score:
-  band: developing
-  composite: 47.5
+  band: exemplar
+  composite: 78.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.7
+      facet: regulatory
+      mean: 15.1
+      score: 53.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.88
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 86.8
+    artifact_dirs: 44
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 19.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 33.3
-    developer_ergonomics: 55.2
-    discoverability: 74.1
-    operational_transparency: 55.3
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 49.1
+    contract_quality: 77.1
+    developer_ergonomics: 79.1
+    discoverability: 93.3
+    operational_transparency: 78.6
+  previous_composite: 59.7
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
-      derived: 1
+      callable: 100.0
+      derived: 0
       marker_coverage: 100.0
-      total: 1
+      total: 11
     mcp: first-party
-    skills: unknown
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 53.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/octri-dev/octri-dev-2026-11-03T140437.png
 security:
 - kind: authentication
-  name: Octri Dev Authentication
+  name: Octri Authentication
   slug: octri-dev-authentication
-  summary_line: 4 schemes
+  summary_line: 3 schemes
 - kind: domain-security
-  name: Octri Dev Domain Security
+  name: Octri Domain Security
   slug: octri-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
-skill_count: 1
+skill_count: 4
 skills:
-- name: get-assistants
-  slug: octri-dev-get_assistants-skill
+- name: octri-dev-build-and-publish-sdks
+  slug: octri-dev-build-and-publish-sdks
+  url: https://artifacts.apis.io/octri-dev/skills/octri-dev-build-and-publish-sdks.md
+- name: octri-dev-publish-docs-from-spec
+  slug: octri-dev-publish-docs-from-spec
+  url: https://artifacts.apis.io/octri-dev/skills/octri-dev-publish-docs-from-spec.md
+- name: octri-dev-triage-production-errors
+  slug: octri-dev-triage-production-errors
+  url: https://artifacts.apis.io/octri-dev/skills/octri-dev-triage-production-errors.md
+- name: set-up-octri
+  slug: set-up-octri
+  url: https://artifacts.apis.io/octri-dev/skills/set-up-octri.md
 slug: octri-dev
 tags:
 - Company

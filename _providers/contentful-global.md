@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The DesignSystemImport API from Contentful Global — 5 operation(s) for designsystemimport.
@@ -125,6 +137,11 @@ common:
   title: ''
   type: Website
   url: https://www.contentful.com/
+- group: other
+  href: https://artifacts.apis.io/contentful-global/compliance/contentful-global-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/contentful-global-compliance.yml
 coverage:
   checked: '2026-10-10'
   detail: The API host https://api.contentful.com/openapi.json requires an access token and returns no OpenAPI spec.
@@ -141,11 +158,11 @@ modified: '2026-10-10'
 name: Contentful Global
 nav: Providers
 network: true
-overview: 'Contentful Global publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Design System Import API, Design System Source API, Git Hub Installation Repositories API, and 3 more. Tagged areas include Content Management, Software-as-a-Service, Cloud, and Salesforce.
+overview: 'Contentful Global publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Design System Import API, Design System Source API, Git Hub Installation Repositories API, and 3 more. Tagged areas include Content Management, Software-as-a-Service, Cloud, and Salesforce.
 
 
   The Contentful Global catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 8
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -161,22 +178,39 @@ rules:
   slug: contentful-global-rules
 score:
   band: emerging
-  composite: 20.8
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 15.1
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 21.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.7
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 26.5
     catalog_earned_first_party: 0.0
     catalog_gap: 88.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 34.9
-    developer_ergonomics: 7.1
+    contract_quality: 38.0
+    developer_ergonomics: 7.0
     discoverability: 39.3
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   previous_composite: 23.7
   provenance:
     conformance: derived
@@ -191,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

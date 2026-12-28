@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,33 +22,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 2
+- acting_count: 0
   human_in_the_loop: 0
-  name: Singularity Energy Agentic Access
+  name: Singularity Agentic Access
   operation_count: 9
   slug: singularity-energy-agentic-access
-  summary_line: 9 operations · 2 acting
+  summary_line: 9 operations
 api_count: 1
 apis:
 - baseURL: https://api.singularity.energy
@@ -83,7 +95,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/singularity-energy/capabilities/singularity-energy-capability-edges.yml
-  title: ''
+  title: Singularity Business Capability Map
   type: CapabilityMap
   url: capabilities/singularity-energy-capability-edges.yml
 - group: agent
@@ -141,7 +153,7 @@ description: Singularity Energy is a Boston-based grid decarbonization data comp
 finops:
 - has_sources: true
   method: generated
-  name: Singularity Energy Finops
+  name: Singularity Finops
   primary_unit: ''
   service_category: Analytics
   slug: singularity-energy-finops
@@ -152,7 +164,7 @@ modified: '2026-06-21'
 name: Singularity
 nav: Providers
 network: true
-overview: 'Singularity publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Emissions API, Events API, and Interchange API. Tagged areas include Energy, Carbon Emissions, Grid, Sustainability, and Carbon Intensity.
+overview: 'Singularity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Emissions API, Events API, and Interchange API. Tagged areas include Energy, Carbon Emissions, Grid, Sustainability, and Carbon Intensity.
 
 
   The Singularity catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -160,13 +172,13 @@ overview: 'Singularity publishes 3 API contracts indexed on the [APIs.io](https:
 
   Singularity''s developer surface includes authentication, engineering blog, documentation, and 9 more developer resources.'
 plans:
-- name: Singularity Energy Plans Pricing
+- name: Singularity Plans Pricing
   plan_count: 3
   slug: singularity-energy-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 3
-  name: Singularity Energy Rate Limits
+  name: Singularity Rate Limits
   slug: singularity-energy-rate-limits
 rules:
 - authorship: generated
@@ -183,7 +195,24 @@ rules:
   slug: singularity-energy-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.98
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -193,12 +222,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.3
-    developer_ergonomics: 32.1
+    contract_quality: 49.3
+    developer_ergonomics: 31.4
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -206,7 +235,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.7
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     contracts:
@@ -219,9 +248,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -229,11 +258,11 @@ score:
 screenshot: https://apis.io/screenshots/singularity-energy/singularity-energy-2026-09-02T155609.png
 security:
 - kind: authentication
-  name: Singularity Energy Authentication
+  name: Singularity Authentication
   slug: singularity-energy-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Singularity Energy Domain Security
+  name: Singularity Domain Security
   slug: singularity-energy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: singularity-energy

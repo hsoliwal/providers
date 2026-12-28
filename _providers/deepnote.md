@@ -19,30 +19,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 51.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -156,6 +168,14 @@ common:
   title: ''
   type: Blog
   url: https://deepnote.com/blog
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/deepnote/agent-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/deepnote/deepnote
 created: '2026-06-20'
 description: Deepnote is a collaborative data-science notebook and analytics/app platform. Its Public API v2 (preview) lets you programmatically run notebooks, poll execution runs, and manage projects, notebooks, files, and integrations, with notebooks also embeddable as data apps. Authentication is a workspace API key sent as a Bearer token.
 finops:
@@ -176,13 +196,13 @@ modified: '2026-06-20'
 name: Deepnote
 nav: Providers
 network: true
-overview: 'Deepnote publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Execute (v1) API, Me API, Notebooks API, and 3 more. Tagged areas include Data Science, Notebooks, Analytics, Collaboration, and Data Apps.
+overview: 'Deepnote publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Execute (v1) API, Me API, Notebooks API, and 3 more. Tagged areas include Data Science, Notebooks, Analytics, Collaboration, and Data Apps.
 
 
   The Deepnote catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Deepnote''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Deepnote''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
 - name: Deepnote Plans Pricing
   plan_count: 3
@@ -207,7 +227,24 @@ rules:
   slug: deepnote-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 15.1
+      score: 17.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.41
   coverage:
     artifact_dirs: 18
     catalog_earned: 42.5
@@ -217,13 +254,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 49.5
-    developer_ergonomics: 32.1
+    contract_quality: 53.9
+    developer_ergonomics: 37.7
     discoverability: 60.0
-    operational_transparency: 21.1
-  previous_composite: 30.4
+    operational_transparency: 21.4
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     contracts:
@@ -237,9 +274,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

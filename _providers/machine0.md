@@ -12,33 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The machine0 control plane for creating, managing, snapshotting and connecting to persistent cloud VMs. Exposed as a CLI (npm @machine0/cli) and a remote MCP server (Streamable HTTP, OAuth 2.0 + API k
@@ -116,6 +128,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/machine0/terms/machine0-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/machine0-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/machine0/privacy/machine0-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/machine0-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/machine0/eligibility/machine0-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/machine0-eligibility.yml
 created: '2026-07-17'
 description: Machine0 is a Y Combinator (S26)-backed infrastructure company, operated by Fundamental Software, that provides persistent, on-demand cloud virtual machines driven entirely from the command line and optimized for AI agents. The machine0 CLI ("Cloud VMs from the CLI") and a remote Model Context Protocol (MCP) server let you create, provision, snapshot, suspend and SSH into dedicated VMs — NixOS or Ubuntu, up to 60 vCPU / 240GB RAM with optional GPUs — across five regions (US East/West, UK, EU, Asia) with static IPs, HTTPS endpoints and per-minute billing. Suspend a VM to freeze its state and stop compute charges. Every CLI command supports JSON output and the MCP server exposes the same machine, image, SSH-key and remote-exec operations to agents.
 image: https://machine0.io/opengraph-image?d0b124732c7005de
@@ -131,8 +158,8 @@ network: true
 overview: 'Machine0 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud, Infrastructure, Virtual Machines, and AI Agents.
 
 
-  Machine0''s developer surface includes documentation, quickstart, pricing, changelog, CLI, and 11 more developer resources.'
-random_paper: 5
+  Machine0''s developer surface includes documentation, quickstart, pricing, changelog, CLI, and 14 more developer resources.'
+random_paper: 13
 scopes:
 - name: Machine0 Scopes
   scope_count: 4
@@ -140,9 +167,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 32.7
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 15.1
+      score: 28.0
+      weight: 0.15
+    base: 31.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.79
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -150,13 +188,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 46.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 58.9
+    developer_ergonomics: 59.9
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 32.7
+    operational_transparency: 19.0
+  previous_composite: 33.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -166,9 +204,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -188,6 +226,7 @@ skill_count: 1
 skills:
 - name: machine0-provision-agent-vm
   slug: machine0-provision-agent-vm
+  url: https://artifacts.apis.io/machine0/skills/machine0-provision-agent-vm.md
 slug: machine0
 tags:
 - Company

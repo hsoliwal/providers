@@ -14,36 +14,49 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Microsoft Net Agentic Access
+  name: Microsoft .NET Agentic Access
   operation_count: 7
   slug: microsoft-net-agentic-access
   summary_line: 7 operations
@@ -68,24 +81,54 @@ apis:
   baseurl_source: declared
   description: The PackageContent API from Microsoft .NET — 3 operation(s) for packagecontent.
   name: Microsoft .NET PackageContent API
+  phrasing_intents:
+  - id: listPackageVersions
+    intent: List a package's versions
+    question: Which versions of a NuGet package are available to install?
+  - id: downloadPackage
+    intent: Download a NuGet package
+    question: How do I download a NuGet package file (.nupkg) for a specific version?
+  - id: downloadNuspec
+    intent: Download a package manifest
+    question: Where do I get a package's .nuspec manifest?
+  phrasing_ops: 3
   slug: microsoft-net-packagecontent-api
 - baseURL: https://api.nuget.org/v3
   baseurl_source: declared
   description: The Registration API from Microsoft .NET — 2 operation(s) for registration.
   name: Microsoft .NET Registration API
+  phrasing_intents:
+  - id: getRegistrationIndex
+    intent: List all versions of a package
+    question: What versions of a package are available on NuGet?
+  - id: getRegistrationLeaf
+    intent: Get metadata for one package version
+    question: What metadata is stored for a specific version of a package?
+  phrasing_ops: 2
   slug: microsoft-net-registration-api
 - baseURL: https://api.nuget.org/v3
   baseurl_source: declared
   description: The Search API from Microsoft .NET — 1 operation(s) for search.
   name: Microsoft .NET Search API
+  phrasing_intents:
+  - id: searchPackages
+    intent: Search NuGet packages
+    question: How do I find a NuGet package by name?
+  phrasing_ops: 1
   slug: microsoft-net-search-api
 - description: Comprehensive reference documentation for all .NET APIs including the .NET Runtime, base class libraries, ASP.NET Core, Entity Framework, and Azure SDK libraries. Browse types, members, namespaces, an
   name: .NET API Browser
   slug: net-api-browser
 - baseURL: https://api.nuget.org/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Service Index API from Microsoft .NET — 1 operation(s) for service index.
   name: Microsoft .NET Service Index API
+  phrasing_intents:
+  - id: getServiceIndex
+    intent: Get the service index
+    question: What endpoints does this NuGet source support?
+  phrasing_ops: 1
   slug: microsoft-net-service-index-api
 artifact_total: 48
 collections:
@@ -107,7 +150,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/microsoft-net/capabilities/microsoft-net-capability-edges.yml
-  title: ''
+  title: Microsoft .NET Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-net-capability-edges.yml
 - group: design
@@ -362,6 +405,36 @@ common:
   title: ''
   type: Training
   url: https://learn.microsoft.com/en-us/training/dotnet/
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-net/terms/microsoft-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-net/privacy/microsoft-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-net-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-net/deprecation/microsoft-net-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-net-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-net/compliance/microsoft-net-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-net-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-net/eligibility/microsoft-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-net-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-net/data-license/microsoft-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-net-data-license.yml
 created: '2024-01-01'
 description: Microsoft .NET is a free, cross-platform, open source developer platform for building many different types of applications. The .NET APIs and developer tools provide programmatic access to .NET runtime services, NuGet package management, project templates, and build tooling across web, mobile, desktop, games, IoT, cloud, and microservices workloads.
 features:
@@ -380,7 +453,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Net Finops
+  name: Microsoft .NET Finops
   primary_unit: ''
   service_category: ''
   slug: microsoft-net-finops
@@ -426,15 +499,15 @@ overview: 'Microsoft .NET is listed with 10 APIs on the [APIs.io](https://apis.i
   The Microsoft .NET catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft .NET''s developer surface includes changelog, CLI, sandbox, API reference, signup flow, authentication, developer portal, and 49 more developer resources.'
+  Microsoft .NET''s developer surface includes changelog, CLI, sandbox, API reference, signup flow, authentication, developer portal, and 55 more developer resources.'
 plans:
-- name: Microsoft Net Plans Pricing
+- name: Microsoft .NET Plans Pricing
   plan_count: 0
   slug: microsoft-net-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 8
-  name: Microsoft Net Rate Limits
+  name: Microsoft .NET Rate Limits
   slug: microsoft-net-rate-limits
 rules:
 - authorship: generated
@@ -450,10 +523,21 @@ rules:
     warn: 1
   slug: microsoft-net-rules
 score:
-  band: strong
-  composite: 66.1
+  band: exemplar
+  composite: 69.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    base: 66.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.93
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 66.2
     catalog_earned_first_party: 12.0
     catalog_gap: 48.9
@@ -461,13 +545,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 53.2
-    developer_ergonomics: 80.4
-    discoverability: 78.3
-    operational_transparency: 89.5
-  previous_composite: 66.1
+    contract_quality: 64.6
+    developer_ergonomics: 80.8
+    discoverability: 71.7
+    operational_transparency: 88.1
+  previous_composite: 69.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -483,9 +567,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -494,29 +578,32 @@ score:
 screenshot: https://apis.io/screenshots/microsoft-net/microsoft-net-2026-06-20T185509.png
 security:
 - kind: authentication
-  name: Microsoft Net Authentication
+  name: Microsoft .NET Authentication
   slug: microsoft-net-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Microsoft Net Domain Security
+  name: Microsoft .NET Domain Security
   slug: microsoft-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Net Vulnerability Disclosure
+  name: Microsoft .NET Vulnerability Disclosure
   slug: microsoft-net-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Microsoft Net Trust Center
+  name: Microsoft .NET Trust Center
   slug: microsoft-net-trust-center
   summary_line: SOC 1, SOC 2, ISO/IEC 27001, ISO/IEC 27018, HIPAA, FedRAMP, GDPR
 skill_count: 3
 skills:
 - name: audit-dotnet-dependencies-for-known-vulnerabilities
   slug: microsoft-net-audit-dependencies-for-vulnerabilities
+  url: https://artifacts.apis.io/microsoft-net/skills/microsoft-net-audit-dependencies-for-vulnerabilities.md
 - name: find-and-install-nuget-package
   slug: microsoft-net-find-and-install-a-package
+  url: https://artifacts.apis.io/microsoft-net/skills/microsoft-net-find-and-install-a-package.md
 - name: publish-and-unpublish-nuget-package
   slug: microsoft-net-publish-and-unpublish-a-package
+  url: https://artifacts.apis.io/microsoft-net/skills/microsoft-net-publish-and-unpublish-a-package.md
 slug: microsoft-net
 tags:
 - .NET

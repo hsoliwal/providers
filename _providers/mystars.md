@@ -19,30 +19,42 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 41.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.mystars.tg
@@ -54,16 +66,49 @@ apis:
   baseurl_source: declared
   description: Create, inspect, list and cancel fulfilment orders.
   name: MyStars FaaS Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Buy Telegram Stars or Premium for a user
+    question: How do I buy Telegram Stars for a Telegram username?
+  - id: listOrders
+    intent: List my fulfilment orders
+    question: Which Telegram Stars or Premium orders have I placed?
+  - id: getOrder
+    intent: Get one fulfilment order
+    question: Has the Telegram Stars order I placed been paid for yet?
+  - id: cancelOrder
+    intent: Cancel an unpaid fulfilment order
+    question: Can I cancel a Telegram Stars order before it's paid?
+  phrasing_ops: 4
   slug: mystars-orders-api
 - baseURL: https://api.mystars.tg
   baseurl_source: declared
   description: Quote a price; list supported payment currencies and products.
   name: MyStars FaaS Pricing API
+  phrasing_intents:
+  - id: getPricing
+    intent: Quote a price for Stars or Premium
+    question: How much will it cost to buy 1000 Stars in USDT?
+  - id: getPricingBatch
+    intent: Quote prices for many Stars quantities
+    question: Can I get prices for a whole pack of Stars quantities in one call?
+  - id: listCurrencies
+    intent: List payment currencies
+    question: Which payment currencies can I use to buy Stars?
+  - id: listProducts
+    intent: List available products
+    question: What products can I sell, and what quantities or months are allowed?
+  phrasing_ops: 4
   slug: mystars-pricing-api
 - baseURL: https://api.mystars.tg
   baseurl_source: declared
   description: Resolve a recipient and check delivery eligibility before ordering.
   name: MyStars FaaS Recipients API
+  phrasing_intents:
+  - id: checkRecipient
+    intent: Check whether a Telegram user can receive Stars or Premium
+    question: Can I check whether a Telegram username can receive Stars before placing an order?
+  phrasing_ops: 1
   slug: mystars-recipients-api
 artifact_total: 16
 asyncapis:
@@ -73,7 +118,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/mystars/capabilities/mystars-capability-edges.yml
-  title: ''
+  title: MyStars FaaS Business Capability Map
   type: CapabilityMap
   url: capabilities/mystars-capability-edges.yml
 - group: company
@@ -244,12 +289,32 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/mystars-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/mystars/terms/mystars-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mystars-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mystars/privacy/mystars-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mystars-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mystars/eligibility/mystars-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mystars-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mystars/ai-preferences/mystars-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mystars-ai-preferences.yml
 created: '2026-07-12'
 description: MyStars FaaS is a public B2B fulfilment API for buying and reselling Telegram Stars and Telegram Premium, delivered to any Telegram @username and settled on-chain in GRAM (ex TON) or USDT on the TON network. Integrators quote an all-in price, check that a recipient can receive the item, create an idempotent order, and pay the returned treasury address with the order id as the transfer memo; MyStars fulfils the delivery through Fragment and confirms it with an HMAC-signed webhook. The model is non-custodial and no-KYC — there is no prepaid balance and no card processor, and a flat 5% margin is already included in every quote. Official TypeScript and Python SDKs, plus a CLI, ship on npm and PyPI.
 finops:
 - has_sources: true
   method: derived
-  name: Mystars Finops
+  name: MyStars FaaS Finops
   primary_unit: order
   service_category: ''
   slug: mystars-finops
@@ -260,24 +325,24 @@ modified: '2026-08-27'
 name: MyStars FaaS
 nav: Providers
 network: true
-overview: 'MyStars FaaS publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including MyStars FaaS — Fulfilment API, Orders API, Pricing API, and 1 more. Tagged areas include Telegram, telegram-stars, telegram-premium, Payments, and Cryptocurrency.
+overview: 'MyStars FaaS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including MyStars FaaS — Fulfilment API, Orders API, Pricing API, and 1 more. Tagged areas include Telegram, Telegram Stars, Telegram Premium, Payments, and Cryptocurrency.
 
 
   The MyStars FaaS catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MyStars FaaS''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 30 more developer resources.'
+  MyStars FaaS''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
 plans:
-- name: Mystars Plans Pricing
+- name: MyStars FaaS Plans Pricing
   plan_count: 1
   slug: mystars-plans-pricing
-- name: Mystars Price Estimates
+- name: MyStars FaaS Price Estimates
   plan_count: 0
   slug: mystars-price-estimates
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 3
-  name: Mystars Rate Limits
+  name: MyStars FaaS Rate Limits
   slug: mystars-rate-limits
 rules:
 - authorship: generated
@@ -293,24 +358,41 @@ rules:
     warn: 1
   slug: mystars-rules
 score:
-  band: strong
-  composite: 66.1
+  band: exemplar
+  composite: 66.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 19.5
+      score: 29.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.77
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 68.2
-    developer_ergonomics: 73.2
-    discoverability: 80.4
-    operational_transparency: 68.4
-  previous_composite: 64.9
+    contract_quality: 71.4
+    developer_ergonomics: 73.8
+    discoverability: 83.9
+    operational_transparency: 64.3
+  previous_composite: 66.8
   provenance:
     conformance: derived
     contracts:
@@ -325,9 +407,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -335,36 +417,39 @@ score:
 screenshot: https://apis.io/screenshots/mystars/mystars-2026-09-02T150711.png
 security:
 - kind: authentication
-  name: Mystars Authentication
+  name: MyStars FaaS Authentication
   slug: mystars-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Mystars Domain Security
+  name: MyStars FaaS Domain Security
   slug: mystars-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mystars Vulnerability Disclosure
+  name: MyStars FaaS Vulnerability Disclosure
   slug: mystars-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
 - name: mystars-buy-telegram-stars
   slug: mystars-buy-telegram-stars
+  url: https://artifacts.apis.io/mystars/skills/mystars-buy-telegram-stars.md
 - name: mystars-gift-telegram-premium
   slug: mystars-gift-telegram-premium
+  url: https://artifacts.apis.io/mystars/skills/mystars-gift-telegram-premium.md
 - name: mystars-track-order-and-reversals
   slug: mystars-track-order-and-reversals
+  url: https://artifacts.apis.io/mystars/skills/mystars-track-order-and-reversals.md
 slug: mystars
 tags:
 - Telegram
-- telegram-stars
-- telegram-premium
+- Telegram Stars
+- Telegram Premium
 - Payments
 - Cryptocurrency
 - TON
 - Fulfilment
 - Blockchain
 - Digital Goods
-- reseller-api
+- Reseller API
 website: https://www.mystars.tg/
 ---

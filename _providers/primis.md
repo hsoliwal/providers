@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 17.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
-  name: Primis Agentic Access
+  name: PRIMIS Agentic Access
   operation_count: 42
   slug: primis-agentic-access
   summary_line: 42 operations · 25 acting · 1 human-in-the-loop
@@ -152,7 +164,7 @@ common:
   url: https://primis.cx/feed/
 - group: other
   href: https://artifacts.apis.io/primis/capabilities/primis-capability-edges.yml
-  title: ''
+  title: PRIMIS Business Capability Map
   type: CapabilityMap
   url: capabilities/primis-capability-edges.yml
 - group: agent
@@ -216,11 +228,20 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://primis.cx/privacy-centre/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://primis.cx/integrations/
 - group: agent
   href: https://artifacts.apis.io/primis/llms/primis-llms.txt
   title: ''
   type: LLMsTxt
   url: llms/primis-llms.txt
+- group: other
+  href: https://artifacts.apis.io/primis/privacy/primis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/primis-privacy-policy.yml
 created: '2026-07-17'
 description: Primis (Primis CX) is a post-purchase customer experience platform for eCommerce retailers, headquartered in the UK and backed by 500 Global. Its products — Primis Track (branded order tracking), Primis Ship (discounted multi-carrier shipping), Primis Returns (label-less returns processing), and Primis International (cross-border logistics across 120+ carriers) — reduce "where is my order?" support volume and drive repeat purchases. Primis exposes a REST API (OpenAPI 3.0.0, 42 operations) over HTTPS with bearer-token authentication, covering retailers, orders, shipments, products, campaigns, billing, users, tracking pages, FAQs, and documents, and integrates with Shopify, BigCommerce, Adobe Commerce/Magento, WooCommerce, and carriers such as DPD, DHL, USPS, Evri, UPS, and FedEx.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/primis.png
@@ -229,14 +250,14 @@ modified: '2026-10-06'
 name: PRIMIS
 nav: Providers
 network: true
-overview: 'PRIMIS publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Billing API, Campaign API, and 9 more. Tagged areas include Company, E-Commerce, Logistics, Shipping, and Returns.
+overview: 'PRIMIS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Auth API, Billing API, Campaign API, and 9 more. Tagged areas include Company, E-Commerce, Logistics, Shipping, and Returns.
 
 
   The PRIMIS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PRIMIS''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, and 11 more developer resources.'
-random_paper: 12
+  PRIMIS''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, and 13 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -252,9 +273,26 @@ rules:
   slug: primis-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.51
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -262,13 +300,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 38.3
-    developer_ergonomics: 50.0
+    contract_quality: 41.7
+    developer_ergonomics: 48.8
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 36.0
+  previous_composite: 35.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -293,13 +331,13 @@ score:
 screenshot: https://apis.io/screenshots/primis/primis-2026-09-02T152023.png
 security:
 - kind: authentication
-  name: Primis Authentication
+  name: PRIMIS Authentication
   slug: primis-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Primis Domain Security
+  name: PRIMIS Domain Security
   slug: primis-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: primis
 tags:
 - Company

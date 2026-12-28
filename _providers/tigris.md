@@ -11,33 +11,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 6
 common:
@@ -53,7 +65,7 @@ common:
   url: mcp/tigris-mcp.yml
 - group: other
   href: https://artifacts.apis.io/tigris/a2a/tigris-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/tigris-a2a.yml
 created: '2026-07-17'
@@ -68,10 +80,21 @@ name: Tigris
 nav: Providers
 network: true
 overview: Tigris is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company and A2A.
-random_paper: 10
+random_paper: 18
 score:
   band: minimal
-  composite: 5.8
+  composite: 8.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.02
+      facet: regulatory
+      mean: 15.1
+      score: 8.3
+      weight: 0.15
+    base: 9.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.03
   coverage:
     artifact_dirs: 15
     catalog_earned: 20.0
@@ -84,7 +107,7 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 1.8
+    developer_ergonomics: 11.0
     discoverability: 46.7
     operational_transparency: 0.0
   needs_work:
@@ -93,7 +116,7 @@ score:
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-  previous_composite: 5.8
+  previous_composite: 8.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -103,9 +126,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -128,8 +151,10 @@ skill_count: 2
 skills:
 - name: Fork a dataset per agent with copy-on-write buckets
   slug: tigris-fork-for-agents
+  url: https://artifacts.apis.io/tigris/skills/tigris-fork-for-agents.md
 - name: Upload and serve objects on Tigris
   slug: tigris-upload-and-serve
+  url: https://artifacts.apis.io/tigris/skills/tigris-upload-and-serve.md
 slug: tigris
 tags:
 - Company

@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: MCP (Model Context Protocol) server providing tools for supply chain risk data.
@@ -48,8 +60,13 @@ apis:
 - description: 'supplymaven-com API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: supplymaven-com API
   slug: supplymaven-com-api
-artifact_total: 13
+artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/supplymaven-com/capabilities/supplymaven-com-capability-edges.yml
+  title: supplymaven-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/supplymaven-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/supplymaven-com/rate-limits/supplymaven-com-rate-limits.yml
   title: ''
@@ -156,6 +173,21 @@ common:
   title: ''
   type: SignUp
   url: https://supplymaven.com/subscribe
+- group: commercial
+  href: https://artifacts.apis.io/supplymaven-com/terms/supplymaven-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/supplymaven-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/supplymaven-com/privacy/supplymaven-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/supplymaven-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/supplymaven-com/eligibility/supplymaven-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/supplymaven-com-eligibility.yml
 created: '2026-10-30'
 description: SupplyMaven provides supply chain risk intelligence, delivering real‑time monitoring of port congestion, border delays, commodity prices, and macroeconomic indicators across global trade networks. Users can access a free status board or upgrade to Dashboard Pro for $99 / month, gaining detailed disruption maps, a Global Disruption Index, and AI‑powered briefs. The platform also offers a REST API and MCP tools for integration, covering over 30 data signals and predictive analytics.
 examples:
@@ -189,15 +221,15 @@ overview: 'supplymaven-com is listed with 2 APIs on the [APIs.io](https://apis.i
   The supplymaven-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  supplymaven-com''s developer surface includes authentication, documentation, API reference, support, pricing, signup flow, and 17 more developer resources.'
+  supplymaven-com''s developer surface includes authentication, documentation, API reference, support, pricing, signup flow, and 21 more developer resources.'
 plans:
-- name: Supplymaven Com Plans Pricing
+- name: supplymaven-com Plans Pricing
   plan_count: 2
   slug: supplymaven-com-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Supplymaven Com Rate Limits
+  name: supplymaven-com Rate Limits
   slug: supplymaven-com-rate-limits
 rules:
 - authorship: generated
@@ -212,36 +244,42 @@ rules:
     info: 1
     warn: 1
   slug: supplymaven-com-rules
-scopes:
-- name: Supplymaven Com Scopes
-  scope_count: 0
-  slug: supplymaven-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.9
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 39.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.3
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 69.8
     catalog_earned_first_party: 20.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 20.1
-    developer_ergonomics: 27.4
+    contract_quality: 22.4
+    developer_ergonomics: 41.9
     discoverability: 63.3
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.0
+  previous_composite: 40.3
   provenance:
     conformance: derived
     contracts:
@@ -255,21 +293,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/supplymaven-com/supplymaven-com-2026-11-03T144056.png
 security:
 - kind: authentication
-  name: Supplymaven Com Authentication
+  name: supplymaven-com Authentication
   slug: supplymaven-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Supplymaven Com Domain Security
+  name: supplymaven-com Domain Security
   slug: supplymaven-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: supplymaven-com

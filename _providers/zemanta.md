@@ -18,26 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Teads DSP REST Campaign Management API, formerly the Zemanta One API. It lets Teads DSP clients programmatically create and manage accounts, campaigns, budgets, campaign goals, ad groups, ad group
@@ -156,6 +168,16 @@ common:
   title: ''
   type: Security
   url: security/zemanta-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/zemanta/terms/zemanta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zemanta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zemanta/eligibility/zemanta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zemanta-eligibility.yml
 created: '2026-07-17'
 description: Zemanta is a native advertising and content-recommendation technology company founded in 2007 (Ljubljana, Slovenia and New York), best known for Zemanta One, a self-serve programmatic demand-side platform (DSP) for native advertising. Outbrain acquired Zemanta in 2017 and the DSP now trades as Teads DSP. The product line survived both the acquisition and the rebrand, and its API is live — the Teads DSP REST Campaign Management API, the former Zemanta One API, is still served from Zemanta-owned hosts, with the API endpoint at https://oneapi.zemanta.com/rest/v1 and a complete public reference at https://dev.zemanta.com/one/api/. The API covers accounts, credits, campaigns, budgets, goals, ad groups, ads, creatives, video assets, bid modifiers, measurement services, conversion definitions, audiences, publisher groups, deals, keyword lists, reporting and real-time statistics. Authentication is two-legged OAuth 2.0 client credentials; access is granted through a sales relationship
   rather than self-service sign-up. The console host one.zemanta.com 301-redirects every path to the matching path on dsp.outbrain.com.
@@ -168,12 +190,12 @@ network: true
 overview: 'Zemanta is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, Native Advertising, Programmatic, and DSP.
 
 
-  Zemanta''s developer surface includes documentation, API reference, support, authentication, and 20 more developer resources.'
+  Zemanta''s developer surface includes documentation, API reference, support, authentication, and 22 more developer resources.'
 plans:
 - name: Zemanta Plans Pricing
   plan_count: 0
   slug: zemanta-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Zemanta Rate Limits
@@ -185,9 +207,20 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: thin
-  composite: 28.5
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    base: 25.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.65
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -195,13 +228,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 34.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 28.5
+    operational_transparency: 33.3
+  previous_composite: 29.6
   provenance:
     conformance: derived
   regulatory:
@@ -209,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

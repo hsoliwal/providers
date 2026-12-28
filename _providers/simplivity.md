@@ -17,37 +17,49 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 51
+- acting_count: 49
   human_in_the_loop: 3
-  name: Simplivity Agentic Access
+  name: SimpliVity Agentic Access
   operation_count: 87
   slug: simplivity-agentic-access
-  summary_line: 87 operations · 51 acting · 3 human-in-the-loop
+  summary_line: 87 operations · 49 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://management-virtual-appliance/api
@@ -135,11 +147,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/simplivity/capabilities/simplivity-capability-edges.yml
-  title: ''
+  title: SimpliVity Business Capability Map
   type: CapabilityMap
   url: capabilities/simplivity-capability-edges.yml
 - group: other
-  title: ''
+  title: Hewlett Packard Enterprise
   type: ParentCompany
   url: https://apis.io/providers/hewlett-packard-enterprise/
 - group: operate
@@ -155,7 +167,7 @@ common:
   type: ContributionGuide
   url: https://github.com/HewlettPackard/simplivity-python/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/HewlettPackard/simplivity-python/blob/master/LICENSE
 - group: auth
@@ -256,14 +268,14 @@ modified: '2026-07-21'
 name: SimpliVity
 nav: Providers
 network: true
-overview: 'SimpliVity publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backups API, Cluster Groups API, Datastores API, and 7 more. Tagged areas include Company, Big Data, Hyperconverged Infrastructure, Virtualization, and Backup.
+overview: 'SimpliVity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Backups API, Cluster Groups API, Datastores API, and 7 more. Tagged areas include Company, Big Data, Hyperconverged Infrastructure, Virtualization, and Backup.
 
 
   The SimpliVity catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   SimpliVity''s developer surface includes documentation, API reference, and 23 more developer resources.'
-random_paper: 10
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -278,15 +290,37 @@ rules:
     warn: 6
   slug: simplivity-rules
 scopes:
-- name: Simplivity Scopes
+- name: SimpliVity Scopes
   scope_count: 2
   slug: simplivity-scopes
   summary_line: 2 scopes · password
 score:
   band: thin
   composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    - against: base
+      contribution: 1.96
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.67
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -296,10 +330,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 36.9
-    developer_ergonomics: 37.5
+    contract_quality: 40.8
+    developer_ergonomics: 36.6
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
@@ -319,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -329,21 +363,24 @@ score:
 screenshot: https://apis.io/screenshots/simplivity/simplivity-2026-09-02T155554.png
 security:
 - kind: authentication
-  name: Simplivity Authentication
+  name: SimpliVity Authentication
   slug: simplivity-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Simplivity Domain Security
+  name: SimpliVity Domain Security
   slug: simplivity-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: Back up and restore a SimpliVity virtual machine
   slug: simplivity-backup-and-restore-vm
+  url: https://artifacts.apis.io/simplivity/skills/simplivity-backup-and-restore-vm.md
 - name: Create a backup policy and apply it to a VM
   slug: simplivity-manage-backup-policy
+  url: https://artifacts.apis.io/simplivity/skills/simplivity-manage-backup-policy.md
 - name: Provision and manage a SimpliVity datastore
   slug: simplivity-provision-datastore
+  url: https://artifacts.apis.io/simplivity/skills/simplivity-provision-datastore.md
 slug: simplivity
 tags:
 - Company

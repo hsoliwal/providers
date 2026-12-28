@@ -14,32 +14,45 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 40.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -221,6 +234,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/also_stock/
+- group: commercial
+  href: https://artifacts.apis.io/also/terms/also-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/also-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/also/privacy/also-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/also-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/also/eligibility/also-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/also-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/also/ai-preferences/also-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/also-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/also/data-license/also-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/also-data-license.yml
 created: '2026-08-02'
 description: ALSO (Also, Inc.) is a Palo Alto, California electric micromobility company spun out of Rivian in March 2025, building small electric vehicles for moving people and goods, both driven and autonomous. Its flagship product is the TM-B, a modular Class 3 electric bike with a swappable top frame and the in-house DreamRide software-defined drive system, alongside a delivery quad for logistics fleets and the Alpha Wave helmet. ALSO reached a $1B valuation in 2026 on a $200M round led by Greenoaks and announced an autonomous-delivery partnership with DoorDash. Its public digital surface is a Shopify-hosted commerce platform at ridealso.com that exposes an open Storefront GraphQL API (35 queries / 41 mutations), the Shopify JSON storefront endpoints, and a Universal Commerce Protocol (UCP) MCP endpoint for agent-driven shopping and checkout, all advertised in the company's own published agents.md / llms.txt.
 image: https://cdn.shopify.com/s/files/1/0747/5878/3200/files/Social_Share.jpg?v=1760978876
@@ -233,11 +271,11 @@ modified: '2026-10-06'
 name: Also
 nav: Providers
 network: true
-overview: 'Also publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Micromobility, Electric Vehicles, Transportation, and E-Commerce.
+overview: 'Also publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Company, Micromobility, Electric Vehicles, Transportation, and E-Commerce.
 
 
-  Also''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
-random_paper: 23
+  Also''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Also Rate Limits
@@ -249,9 +287,20 @@ scopes:
   summary_line: 5 scopes · authorizationCode/refreshToken/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: thin
-  composite: 34.0
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 32.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.56
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -259,13 +308,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 4.5
-    contract_quality: 9.3
-    developer_ergonomics: 58.9
+    contract_quality: 10.7
+    developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 34.0
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -276,9 +325,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -298,10 +347,13 @@ skill_count: 3
 skills:
 - name: Buy from ALSO as an agent over UCP/MCP
   slug: also-agentic-purchase-ucp
+  url: https://artifacts.apis.io/also/skills/also-agentic-purchase-ucp.md
 - name: Browse the ALSO catalog
   slug: also-browse-catalog
+  url: https://artifacts.apis.io/also/skills/also-browse-catalog.md
 - name: Build a cart and hand off to checkout on ALSO
   slug: also-build-cart-and-checkout
+  url: https://artifacts.apis.io/also/skills/also-build-cart-and-checkout.md
 slug: also
 tags:
 - Company

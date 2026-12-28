@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.dome9.com/v2
@@ -1039,7 +1051,7 @@ common:
   url: finops/dome9-finops.yml
 - group: other
   href: https://artifacts.apis.io/dome9/capabilities/dome9-capability-edges.yml
-  title: ''
+  title: Dome9 Business Capability Map
   type: CapabilityMap
   url: capabilities/dome9-capability-edges.yml
 - group: other
@@ -1191,7 +1203,7 @@ modified: '2026-09-07'
 name: Dome9
 nav: Providers
 network: true
-overview: 'Dome9 publishes 197 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Limitation API, Account Polling Interval API, and 194 more. Tagged areas include Cloud Security, Compliance, Infrastructure Security, Multi-Cloud, and Security Posture Management.
+overview: 'Dome9 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 197 APIs, including Account API, Account Limitation API, Account Polling Interval API, and 194 more. Tagged areas include Cloud Security, Compliance, Infrastructure Security, Multi-Cloud, and Security Posture Management.
 
 
   The Dome9 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -1202,7 +1214,7 @@ plans:
 - name: Dome9 Plans Pricing
   plan_count: 0
   slug: dome9-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Dome9 Rate Limits
@@ -1222,9 +1234,26 @@ rules:
   slug: dome9-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 15.1
+      score: 25.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 40.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.12
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -1234,11 +1263,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 48.4
-    developer_ergonomics: 70.8
+    contract_quality: 49.9
+    developer_ergonomics: 69.2
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 43.7
+    operational_transparency: 35.7
+  previous_composite: 44.1
   provenance:
     conformance: derived
     contracts:
@@ -1253,9 +1282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1278,12 +1307,16 @@ skill_count: 4
 skills:
 - name: dome9-onboard-cloud-account
   slug: dome9-onboard-cloud-account
+  url: https://artifacts.apis.io/dome9/skills/dome9-onboard-cloud-account.md
 - name: dome9-route-findings-to-a-destination
   slug: dome9-route-findings-to-a-destination
+  url: https://artifacts.apis.io/dome9/skills/dome9-route-findings-to-a-destination.md
 - name: dome9-run-compliance-assessment
   slug: dome9-run-compliance-assessment
+  url: https://artifacts.apis.io/dome9/skills/dome9-run-compliance-assessment.md
 - name: dome9-triage-compliance-findings
   slug: dome9-triage-compliance-findings
+  url: https://artifacts.apis.io/dome9/skills/dome9-triage-compliance-findings.md
 slug: dome9
 tags:
 - Cloud Security

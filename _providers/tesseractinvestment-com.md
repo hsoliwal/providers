@@ -18,28 +18,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 2.3
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 6
+artifact_total: 5
 common:
 - group: other
   href: https://artifacts.apis.io/tesseractinvestment-com/hosts/tesseractinvestment-com-hosts.yml
@@ -80,24 +92,30 @@ overview: 'Tesseract is profiled on the [APIs.io](https://apis.io/) network. Tag
 
   The Tesseract catalog on APIs.io includes 1 JSON-LD context.'
 plans:
-- name: Tesseractinvestment Com Plans Pricing
+- name: Tesseract Plans Pricing
   plan_count: 0
   slug: tesseractinvestment-com-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 0
-  name: Tesseractinvestment Com Rate Limits
+  name: Tesseract Rate Limits
   slug: tesseractinvestment-com-rate-limits
-scopes:
-- name: Tesseractinvestment Com Scopes
-  scope_count: 0
-  slug: tesseractinvestment-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 7.7
+  composite: 6.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    base: 7.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.37
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 26.0
     catalog_earned_first_party: 0.0
     catalog_gap: 89.0
@@ -107,7 +125,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 0.0
     discoverability: 26.8
     operational_transparency: 0.0
@@ -117,7 +135,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 7.7
+  previous_composite: 6.4
   provenance:
     conformance: derived
     mcp: unknown
@@ -127,9 +145,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -137,13 +155,13 @@ score:
     reason: read_only
 security:
 - kind: authentication
-  name: Tesseractinvestment Com Authentication
+  name: Tesseract Authentication
   slug: tesseractinvestment-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Tesseractinvestment Com Domain Security
+  name: Tesseract Domain Security
   slug: tesseractinvestment-com-domain-security
-  summary_line: DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: tesseractinvestment-com
 tags:
 - Company

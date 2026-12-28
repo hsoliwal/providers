@@ -13,61 +13,96 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
-  human_in_the_loop: 2
+  human_in_the_loop: 0
   name: Ozow Agentic Access
   operation_count: 5
   slug: ozow-agentic-access
-  summary_line: 5 operations · 2 acting · 2 human-in-the-loop
+  summary_line: 5 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://api.ozow.com
   baseurl_source: declared
   description: Retrieve the list of supported banks for the payment flow.
   name: Ozow Banks API
+  phrasing_intents:
+  - id: getBanks
+    intent: List banks a merchant can pay into
+    question: Which banks can a merchant pay into for a given country?
+  phrasing_ops: 1
   slug: ozow-banks-api
 - baseURL: https://api.ozow.com
   baseurl_source: declared
   description: Create and initiate instant EFT payment requests.
   name: Ozow Payments API
+  phrasing_intents:
+  - id: postPaymentRequest
+    intent: Create an instant EFT payment request
+    question: How do I send a customer a bank transfer payment request?
+  phrasing_ops: 1
   slug: ozow-payments-api
 - baseURL: https://api.ozow.com
   baseurl_source: declared
   description: Refund previously completed EFT payments from the merchant float.
   name: Ozow Refunds API
+  phrasing_intents:
+  - id: postRefundRequest
+    intent: Refund an EFT payment
+    question: How do I refund a completed EFT payment from my Ozow float?
+  phrasing_ops: 1
   slug: ozow-refunds-api
 - baseURL: https://api.ozow.com
   baseurl_source: declared
   description: Query transaction status by Ozow reference or merchant reference.
   name: Ozow Transactions API
+  phrasing_intents:
+  - id: getTransaction
+    intent: Look up a transaction by Ozow ID
+    question: How do I check the status of a transaction using its Ozow transaction ID?
+  - id: getTransactionByReference
+    intent: Look up a transaction by merchant reference
+    question: How do I find a transaction using the merchant reference I sent?
+  phrasing_ops: 2
   slug: ozow-transactions-api
 artifact_total: 26
 asyncapis:
@@ -102,7 +137,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/ozow/capabilities/ozow-capability-edges.yml
-  title: ''
+  title: Ozow Business Capability Map
   type: CapabilityMap
   url: capabilities/ozow-capability-edges.yml
 - group: build
@@ -268,6 +303,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ozow/terms/ozow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ozow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ozow/privacy/ozow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ozow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ozow/eligibility/ozow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ozow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ozow/ai-preferences/ozow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ozow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ozow/data-license/ozow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ozow-data-license.yml
 created: '2026-07-17'
 description: Ozow (formerly i-Pay) is a South African fintech providing an instant EFT / "Pay by Bank" payment gateway. Merchants create a server-side payment request, redirect the customer to the Ozow secure bank-selection flow, and reconcile via a server-to-server notification. The REST API is ZAR-only (CountryCode ZA), authenticated with an ApiKey header and a SHA512 HashCheck built from a merchant PrivateKey.
 finops:
@@ -284,13 +344,13 @@ modified: '2026-07-17'
 name: Ozow
 nav: Providers
 network: true
-overview: 'Ozow publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banks API, Payments API, Refunds API, and 1 more. Tagged areas include Payments, Instant EFT, Pay by Bank, Fintech, and South Africa.
+overview: 'Ozow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Banks API, Payments API, Refunds API, and 1 more. Tagged areas include Payments, Instant EFT, Pay by Bank, Fintech, and South Africa.
 
 
   The Ozow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ozow''s developer surface includes authentication, documentation, engineering blog, getting-started guide, support, pricing, signup flow, and 29 more developer resources.'
+  Ozow''s developer surface includes authentication, documentation, engineering blog, getting-started guide, support, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Ozow Plans Pricing
   plan_count: 16
@@ -298,7 +358,7 @@ plans:
 - name: Ozow Price Estimates
   plan_count: 0
   slug: ozow-price-estimates
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: Ozow Rate Limits
@@ -318,9 +378,26 @@ rules:
   slug: ozow-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 19.5
+      score: 39.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.52
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
@@ -328,12 +405,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 95.7
     contract_governance: 31.8
     contract_quality: 56.4
-    developer_ergonomics: 36.3
+    developer_ergonomics: 35.5
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -341,7 +418,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 55.2
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -358,8 +435,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -373,7 +450,7 @@ security:
 - kind: domain-security
   name: Ozow Domain Security
   slug: ozow-domain-security
-  summary_line: HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Ozow Vulnerability Disclosure
   slug: ozow-vulnerability-disclosure
@@ -386,10 +463,13 @@ skill_count: 3
 skills:
 - name: Collect an instant EFT payment and confirm it
   slug: ozow-collect-payment
+  url: https://artifacts.apis.io/ozow/skills/ozow-collect-payment.md
 - name: Reconcile a transaction by reference or id
   slug: ozow-reconcile-transaction
+  url: https://artifacts.apis.io/ozow/skills/ozow-reconcile-transaction.md
 - name: Refund a completed EFT payment
   slug: ozow-refund-payment
+  url: https://artifacts.apis.io/ozow/skills/ozow-refund-payment.md
 slug: ozow
 tags:
 - Payments

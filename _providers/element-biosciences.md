@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -251,14 +263,14 @@ modified: '2026-08-04'
 name: Element Biosciences
 nav: Providers
 network: true
-overview: 'Element Biosciences publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Execution Service API, Instrument Service API, Run Service API, and 2 more. Tagged areas include Company, Genomics, DNA Sequencing, Life Sciences, and Bioinformatics.
+overview: 'Element Biosciences publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Execution Service API, Instrument Service API, Run Service API, and 2 more. Tagged areas include Company, Genomics, DNA Sequencing, Life Sciences, and Bioinformatics.
 
 
   The Element Biosciences catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Element Biosciences'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 26 more developer resources.'
-random_paper: 6
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -279,23 +291,34 @@ scopes:
   summary_line: 12 scopes
 score:
   band: developing
-  composite: 50.5
+  composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 48.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.56
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 58.8
-    developer_ergonomics: 73.2
+    contract_quality: 69.2
+    developer_ergonomics: 73.8
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 49.0
+    operational_transparency: 19.0
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,9 +334,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -328,17 +351,21 @@ security:
 - kind: domain-security
   name: Element Biosciences Domain Security
   slug: element-biosciences-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: Audit what an ElemBio Cloud API key can reach
   slug: element-biosciences-audit-api-key-access
+  url: https://artifacts.apis.io/element-biosciences/skills/element-biosciences-audit-api-key-access.md
 - name: Find a completed run and download its files
   slug: element-biosciences-find-and-download-run-files
+  url: https://artifacts.apis.io/element-biosciences/skills/element-biosciences-find-and-download-run-files.md
 - name: Monitor the Element Biosciences sequencing fleet
   slug: element-biosciences-monitor-sequencing-fleet
+  url: https://artifacts.apis.io/element-biosciences/skills/element-biosciences-monitor-sequencing-fleet.md
 - name: Triage a failed ElemBio Cloud analysis execution
   slug: element-biosciences-triage-failed-execution
+  url: https://artifacts.apis.io/element-biosciences/skills/element-biosciences-triage-failed-execution.md
 slug: element-biosciences
 tags:
 - Company

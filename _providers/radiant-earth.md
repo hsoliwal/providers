@@ -11,40 +11,52 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 19
+- acting_count: 23
   human_in_the_loop: 5
   name: Radiant Earth Agentic Access
-  operation_count: 31
+  operation_count: 39
   slug: radiant-earth-agentic-access
-  summary_line: 31 operations · 19 acting · 5 human-in-the-loop
+  summary_line: 39 operations · 23 acting · 5 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://source.coop/api/v1
@@ -64,6 +76,7 @@ apis:
   slug: radiant-earth-authentication-api
 - baseURL: https://source.coop/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Data Connections API from Radiant Earth — 3 operation(s) for data connections.
   name: Radiant Earth Data Connections API
   slug: radiant-earth-data-connections-api
@@ -220,6 +233,31 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/radiantearth/stac-api-spec/blob/604ade6158de15b8ab068320ca41e25e2bf0e116/.circleci/.spectral.yml
+- group: commercial
+  href: https://artifacts.apis.io/radiant-earth/terms/radiant-earth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/radiant-earth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/radiant-earth/privacy/radiant-earth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/radiant-earth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/radiant-earth/eligibility/radiant-earth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/radiant-earth-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/radiant-earth/ai-preferences/radiant-earth-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/radiant-earth-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/radiant-earth/data-license/radiant-earth-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/radiant-earth-data-license.yml
 created: '2026-10-09'
 description: Radiant Earth is a 501(c)(3) non-profit working to increase shared understanding of our world by making data easier to access and use. Its initiatives include Source Cooperative, a data publishing utility for the web that lets trusted organizations and individuals publish data of any kind at any scale, and the Cloud-Native Geospatial Forum (CNG), which convenes vendor-neutral events and education for geospatial data practitioners. Through its GitHub organization (radiantearth) it stewards open geospatial specifications such as the SpatioTemporal Asset Catalog (STAC) API spec, and it provides fiscal sponsorship and support services to aligned data initiatives.
 image: https://radiant.earth/homepage-og.webp
@@ -252,18 +290,18 @@ modified: '2026-10-09'
 name: Radiant Earth
 nav: Providers
 network: true
-overview: 'Radiant Earth publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API Keys API, Authentication API, and 3 more. Tagged areas include Company, Non-Profit, Open Data, Geospatial, and Earth Observation.
+overview: 'Radiant Earth publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, API Keys API, Authentication API, and 3 more. Tagged areas include Company, Non-Profit, Open Data, Geospatial, and Earth Observation.
 
 
   The Radiant Earth catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Radiant Earth''s developer surface includes CLI, changelog, authentication, engineering blog, and 26 more developer resources.'
+  Radiant Earth''s developer surface includes CLI, changelog, authentication, engineering blog, and 31 more developer resources.'
 plans:
 - name: Radiant Earth Plans Pricing
   plan_count: 0
   slug: radiant-earth-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Radiant Earth Rate Limits
@@ -291,27 +329,44 @@ rules:
     error: 0
     hint: 0
     info: 0
-    warn: 0
+    warn: 1
   slug: radiant-earth-stac-api-spec-spectral-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 46.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 13.3
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.42
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 62.8
+    artifact_dirs: 37
+    catalog_earned: 60.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 54.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
-    contract_governance: 22.0
-    contract_quality: 71.4
-    developer_ergonomics: 32.1
+    access_clarity: 31.9
+    contract_governance: 14.4
+    contract_quality: 80.5
+    developer_ergonomics: 39.5
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 42.3
+    operational_transparency: 26.2
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,9 +381,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

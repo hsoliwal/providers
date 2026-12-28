@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
 - description: 'OAI-PMH 2.0 endpoint for the DSpace-based St Andrews Research Repository, the University''s open-access repository of theses, articles and other research outputs. Verified live on 2026-09-01: verb=Iden'
@@ -67,23 +79,23 @@ common:
   type: Website
   url: https://www.st-andrews.ac.uk/
 - group: other
-  title: ''
+  title: St Andrews Research Repository (DSpace)
   type: ResearchRepository
   url: https://research-repository.st-andrews.ac.uk/
 - group: other
-  title: ''
+  title: St Andrews Research Portal
   type: ResearchRepository
   url: https://research-portal.st-andrews.ac.uk/
 - group: other
-  title: ''
+  title: University of St Andrews Shibboleth IdP metadata
   type: IdentityFederation
   url: https://login.st-andrews.ac.uk/idp/shibboleth
 - group: other
-  title: ''
+  title: UK Access Management Federation aggregate (carries entity uk000278)
   type: IdentityFederation
   url: http://metadata.ukfederation.org.uk/ukfederation-metadata.xml
 - group: other
-  title: ''
+  title: University of St Andrews Research Computing
   type: ResearchComputing
   url: https://github.com/StAResComp
 - group: build
@@ -91,15 +103,15 @@ common:
   type: GitHubOrganization
   url: https://github.com/StAResComp
 - group: learn
-  title: ''
+  title: St Andrews web timetables (Scientia Publish - SPA, no API)
   type: CourseCatalog
   url: https://timetables.st-andrews.ac.uk/
 - group: other
-  title: ''
+  title: Use of generative AI (LLM) - information security policy
   type: AIPolicy
   url: https://www.st-andrews.ac.uk/policy/information-governance-and-management-information-security/use-of-generative-ai---llm.pdf
 - group: other
-  title: ''
+  title: Generative AI FAQs - student guidance on good academic practice
   type: AIPolicy
   url: https://www.st-andrews.ac.uk/policy/academic-policies-assessment-examination-and-award-good-academic-practice/generative-ai-faqs-students-guidance.pdf
 - group: operate
@@ -107,7 +119,7 @@ common:
   type: Status
   url: https://status.st-andrews.ac.uk/
 - group: company
-  title: ''
+  title: St Andrews Open Research
   type: Blog
   url: https://openresearch.wp.st-andrews.ac.uk/
 - group: company
@@ -132,7 +144,7 @@ common:
   url: https://www.linkedin.com/school/university-of-st-andrews/
 - group: design
   href: https://artifacts.apis.io/university-of-st-andrews/conformance/university-of-st-andrews-education-standards.yml
-  title: ''
+  title: Education-regime domain standard conformance
   type: Conformance
   url: conformance/university-of-st-andrews-education-standards.yml
 - group: auth
@@ -165,6 +177,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-st-andrews/terms/university-of-st-andrews-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-st-andrews-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-st-andrews/eligibility/university-of-st-andrews-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-st-andrews-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-st-andrews/ai-preferences/university-of-st-andrews-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-st-andrews-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-st-andrews/data-license/university-of-st-andrews-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-st-andrews-data-license.yml
 coverage:
   detail: 'St Andrews authors no public API and operates no developer portal, and after a full probe sweep on 2026-09-01 that is the correct measurement rather than a gap in the search. The four conventional developer hostnames - api., data., opendata. and developer.st-andrews.ac.uk - are all NXDOMAIN. The institution''s genuinely own machine-readable surfaces are protocol endpoints rather than products: a working DSpace OAI-PMH 2.0 interface with twelve metadata formats, a UK Access Management Federation Shibboleth IdP that serves its own SAML metadata, and registrant records in DataCite, Crossref and ROR. Three negative findings are recorded rather than smoothed over. First, https://www.st-andrews.ac.uk/llms.txt returns 200 with content-type text/plain but its body is byte-identical to sitemap.xml - it is an XML sitemap misfiled under an llms.txt name, so no llms.txt credit is taken. Second, https://timetables.st-andrews.ac.uk/ returns 200 on every path including /robots.txt with the same
     24,707-byte Angular shell (title "Publish", a Scientia web-timetabling product): a soft-200 SPA, not a machine surface, and its bundle exposes no institution API endpoint. Third, the Pure OAI-PMH endpoint recorded in this repository since June 2026 is gone - risweb.st-andrews.ac.uk/ws/oai 301s to the portal home page and research-portal /ws/oai 301s to /error/. Two live vendor tenancies remain recorded as relationships: Elsevier Pure for the research portal and SorryApp for the status page. The status API''s three OpenAPI documents and their derived artifacts were removed on 2026-09-01 because the contract is SorryApp''s product template, not St Andrews'' engineering; the repository therefore holds no contract, which is the honest state.'
@@ -237,7 +269,7 @@ description: 'The University of St Andrews is Scotland''s first university, char
 finops:
 - has_sources: true
   method: generated
-  name: University Of St Andrews Finops
+  name: University of St Andrews Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-st-andrews-finops
@@ -251,21 +283,32 @@ network: true
 overview: 'University of St Andrews is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Higher Education, University, Public Research University, and United Kingdom.
 
 
-  University of St Andrews'' developer surface includes status page, engineering blog, support, and 21 more developer resources.'
+  University of St Andrews'' developer surface includes status page, engineering blog, support, and 25 more developer resources.'
 plans:
-- name: University Of St Andrews Plans Pricing
+- name: University of St Andrews Plans Pricing
   plan_count: 2
   slug: university-of-st-andrews-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: University Of St Andrews Rate Limits
+  name: University of St Andrews Rate Limits
   slug: university-of-st-andrews-rate-limits
 score:
   band: emerging
-  composite: 23.0
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 18.4
+      score: 32.8
+      weight: 0.15
+    base: 22.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.71
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -273,12 +316,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 4.4
-    developer_ergonomics: 16.7
-    discoverability: 62.5
-    operational_transparency: 21.1
+    contract_quality: 5.2
+    developer_ergonomics: 16.3
+    discoverability: 69.6
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -287,7 +330,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 23.0
+  previous_composite: 24.7
   provenance:
     conformance: first-party
   regulatory:
@@ -295,9 +338,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -306,11 +349,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-st-andrews/university-of-st-andrews-2026-06-20T200233.png
 security:
 - kind: domain-security
-  name: University Of St Andrews Domain Security
+  name: University of St Andrews Domain Security
   slug: university-of-st-andrews-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: University Of St Andrews Vulnerability Disclosure
+  name: University of St Andrews Vulnerability Disclosure
   slug: university-of-st-andrews-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: university-of-st-andrews

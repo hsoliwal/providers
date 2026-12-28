@@ -17,38 +17,50 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.1
-  scored_at: '2026-11-06'
+  score: 51.6
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 14
+- acting_count: 20
   human_in_the_loop: 0
-  name: Globaldatabase Com Agentic Access
-  operation_count: 23
+  name: Global Database Agentic Access
+  operation_count: 33
   slug: globaldatabase-com-agentic-access
-  summary_line: 23 operations · 14 acting
-api_count: 3
+  summary_line: 33 operations · 20 acting
+api_count: 1
 apis:
 - description: 'Token-authenticated REST API over the company-intelligence core: company search and lookup (overview, autocomplete, enrichment by website / LinkedIn / email), company details, financials (by id or tic'
   name: Global Database API (v2)
@@ -60,72 +72,194 @@ apis:
   baseurl_source: declared
   description: The Autocomplete API from Global Database — 1 operation(s) for autocomplete.
   name: Global Database Autocomplete API
+  phrasing_intents:
+  - id: api_autocomplete_api_autocomplete_post
+    intent: Autocomplete a company name
+    question: Can I autocomplete a company name by its registration number?
+  phrasing_ops: 1
   slug: globaldatabase-com-autocomplete-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Company By Linkedin API from Global Database — 1 operation(s) for company by linkedin.
   name: Global Database Company By Linkedin API
+  phrasing_intents:
+  - id: api_company_by_linkedin_api_company_by_linkedin_post
+    intent: Find a company from a LinkedIn URL
+    question: How do I get company details from a LinkedIn profile URL?
+  phrasing_ops: 1
   slug: globaldatabase-com-company-by-linkedin-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Company By Url API from Global Database — 1 operation(s) for company by url.
   name: Global Database Company By Url API
+  phrasing_intents:
+  - id: api_company_by_url_api_company_by_url_post
+    intent: Find a company from its website URL
+    question: How do I look up a company's profile from its website?
+  phrasing_ops: 1
   slug: globaldatabase-com-company-by-url-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Company Details API from Global Database — 1 operation(s) for company details.
   name: Global Database Company Details API
+  phrasing_intents:
+  - id: api_company_details_api_company_details_post
+    intent: Look up a company's details
+    question: What are the details of a company by its ID?
+  phrasing_ops: 1
   slug: globaldatabase-com-company-details-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Company Financials API from Global Database — 1 operation(s) for company financials.
   name: Global Database Company Financials API
+  phrasing_intents:
+  - id: api_company_financials_api_company_financials_post
+    intent: Get a company's annual financials
+    question: Can I pull the annual financials for a company for a given year?
+  phrasing_ops: 1
   slug: globaldatabase-com-company-financials-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Company Ownership API from Global Database — 1 operation(s) for company ownership.
   name: Global Database Company Ownership API
+  phrasing_intents:
+  - id: api_company_ownership_api_company_ownership_post
+    intent: Look up a company's ownership
+    question: Who owns a given company?
+  phrasing_ops: 1
   slug: globaldatabase-com-company-ownership-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The FastAPI API from Global Database — 1 operation(s) for fastapi.
   name: Global Database Fast API
+  phrasing_intents:
+  - id: landing__get
+    intent: Open the landing page
+    question: What does the landing page of the API return?
+  phrasing_ops: 1
   slug: globaldatabase-com-fastapi-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Health API from Global Database — 1 operation(s) for health.
   name: Global Database Health API
+  phrasing_intents:
+  - id: health_check_health_get
+    intent: Check the service health
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: globaldatabase-com-health-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Nomenclature API from Global Database — 1 operation(s) for nomenclature.
   name: Global Database Nomenclature API
+  phrasing_intents:
+  - id: api_nomenclature_api_nomenclature_post
+    intent: Add a nomenclature term
+    question: How do I add a new term to a nomenclature type?
+  phrasing_ops: 1
   slug: globaldatabase-com-nomenclature-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Oauth API from Global Database — 7 operation(s) for oauth.
   name: Global Database OAuth API
+  phrasing_intents:
+  - id: login_form_oauth_login_get
+    intent: Open the OAuth login form
+    question: How do I open the OAuth login screen for a session?
+  - id: login_submit_oauth_login_post
+    intent: Authenticate a session with an API key
+    question: Can I authenticate a session using an API key instead of a browser login?
+  - id: sso_start_oauth_sso_start_get
+    intent: Start single sign-on for a session
+    question: How do I start single sign-on for a session?
+  - id: sso_callback_oauth_sso_callback_get
+    intent: Complete the single sign-on callback
+    question: What does the SSO callback return after I sign in?
+  - id: trial_form_oauth_trial_get
+    intent: Open the trial sign-up form
+    question: How do I open the trial sign-up form for a session?
+  - id: trial_submit_oauth_trial_post
+    intent: Create a trial account and email a code
+    question: How do I create a trial account and get a verification code emailed?
+  - id: trial_verify_oauth_trial_verify_post
+    intent: Verify the trial code
+    question: How do I verify the code a new user typed in to finish their trial sign-up?
+  - id: consent_form_oauth_consent_get
+    intent: Open the consent screen
+    question: How do I open the consent screen for a session?
+  phrasing_ops: 10
   slug: globaldatabase-com-oauth-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Playground API from Global Database — 1 operation(s) for playground.
   name: Global Database Playground API
+  phrasing_intents:
+  - id: playground_playground_get
+    intent: Open the playground
+    question: What does the playground do?
+  phrasing_ops: 1
   slug: globaldatabase-com-playground-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Prospecting API from Global Database — 1 operation(s) for prospecting.
   name: Global Database Prospecting API
+  phrasing_intents:
+  - id: api_prospecting_api_prospecting_post
+    intent: Search prospects
+    question: How do I find prospects matching certain filters?
+  phrasing_ops: 1
   slug: globaldatabase-com-prospecting-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Verify Token API from Global Database — 1 operation(s) for verify token.
   name: Global Database Verify Token API
+  phrasing_intents:
+  - id: api_verify_token_api_verify_token_post
+    intent: Verify an API key
+    question: How do I check that an API key is valid?
+  phrasing_ops: 1
   slug: globaldatabase-com-verify-token-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The .well Known API from Global Database — 1 operation(s) for .well known.
   name: Global Database .well Known API
+  phrasing_intents:
+  - id: openai_apps_challenge__well_known_openai_apps_challenge_get
+    intent: Get the OpenAI Apps Challenge link
+    question: Where is the OpenAI Apps Challenge link?
+  phrasing_ops: 1
   slug: globaldatabase-com-well-known-api
+- baseURL: https://api.globaldatabase.com/v2/
+  baseurl_source: declared
+  description: The Osb API from Global Database — 5 operation(s) for osb.
+  name: Global Database Osb API
+  phrasing_intents:
+  - id: catalog_osb_v2_catalog_get
+    intent: List the service broker catalog
+    question: What service plans does the broker offer?
+  - id: provision_osb_v2_service_instances__instance_id__put
+    intent: Provision a service instance
+    question: How do I provision a new service instance?
+  - id: update_osb_v2_service_instances__instance_id__patch
+    intent: Update a service instance
+    question: How do I update an existing service instance?
+  - id: deprovision_osb_v2_service_instances__instance_id__delete
+    intent: Deprovision a service instance
+    question: How do I deprovision a service instance?
+  - id: last_operation_osb_v2_service_instances__instance_id__last_operation_get
+    intent: Check the last operation on an instance
+    question: What was the most recent operation on a service instance?
+  - id: bindings_osb_v2_service_instances__instance_id__service_bindings__binding_id__delete
+    intent: Unbind a service binding
+    question: How do I unbind an application from a service instance?
+  - id: putOsbV2ServiceInstancesByInstanceIdServiceBindingsByBindingId
+    intent: Create a service binding
+    question: How do I bind a service instance to an application?
+  - id: getOsbV2ServiceInstancesByInstanceIdServiceBindingsByBindingId
+    intent: Get a service binding
+    question: How do I retrieve the credentials of a service binding?
+  phrasing_ops: 10
+  slug: globaldatabase-com-osb-api
 artifact_total: 29
 asyncapis:
 - description: ''
@@ -134,7 +268,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/globaldatabase-com/capabilities/globaldatabase-com-capability-edges.yml
-  title: ''
+  title: Global Database Business Capability Map
   type: CapabilityMap
   url: capabilities/globaldatabase-com-capability-edges.yml
 - group: other
@@ -271,7 +405,7 @@ common:
   type: DataModel
   url: data-model/globaldatabase-com-data-model.yml
 - group: docs
-  title: ''
+  title: Data dictionary — every field, format and identifier
   type: Documentation
   url: https://www.globaldatabase.com/data-dictionary
 - group: other
@@ -353,12 +487,32 @@ common:
   title: ''
   type: About
   url: https://www.globaldatabase.com/about
+- group: commercial
+  href: https://artifacts.apis.io/globaldatabase-com/terms/globaldatabase-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/globaldatabase-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/globaldatabase-com/privacy/globaldatabase-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/globaldatabase-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/globaldatabase-com/eligibility/globaldatabase-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/globaldatabase-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/globaldatabase-com/ai-preferences/globaldatabase-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/globaldatabase-com-ai-preferences.yml
 created: '2026-09-19'
 description: Global Database (GLOBAL DATA INTELLIGENCE Ltd, UK) is a B2B company-intelligence provider that sources company records directly from 400+ official government registries across 200+ countries — 600M+ company profiles with registry data, officers and shareholders, UBO and group structure, up to 20 years of filed financials, credit reports, bank-account (Verification of Payee) checks, firmographics, contacts and web-technology insights. It is delivered through a token-authenticated v2 REST API with signed change webhooks, an SSE-streamed natural-language query endpoint (Regis), a hosted OAuth 2.1 MCP server with 23 read-only tools and three provider-published Agent Skills, an n8n node, bulk data feeds and CRM connectors.
 finops:
 - has_sources: true
   method: derived
-  name: Globaldatabase Com Finops
+  name: Global Database Finops
   primary_unit: ''
   service_category: ''
   slug: globaldatabase-com-finops
@@ -373,21 +527,21 @@ modified: '2026-09-19'
 name: Global Database
 nav: Providers
 network: true
-overview: 'Global Database publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autocomplete API, Company By Linkedin API, Company By Url API, and 13 more. Tagged areas include Company, Company Data, KYB, Compliance, and Business Verification.
+overview: 'Global Database publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Autocomplete API, Company By Linkedin API, Company By Url API, and 14 more. Tagged areas include Company, Company Data, KYB, Compliance, and Business Verification.
 
 
   The Global Database catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Global Database''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, engineering blog, signup flow, and 42 more developer resources.'
+  Global Database''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, engineering blog, signup flow, and 46 more developer resources.'
 plans:
-- name: Globaldatabase Com Plans Pricing
+- name: Global Database Plans Pricing
   plan_count: 0
   slug: globaldatabase-com-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Globaldatabase Com Rate Limits
+  name: Global Database Rate Limits
   slug: globaldatabase-com-rate-limits
 rules:
 - authorship: generated
@@ -402,29 +556,41 @@ rules:
     info: 3
     warn: 1
   slug: globaldatabase-com-rules
-scopes:
-- name: Globaldatabase Com Scopes
-  scope_count: 0
-  slug: globaldatabase-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.5
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.23
+      facet: regulatory
+      mean: 15.1
+      score: 43.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.03
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 44.5
+    artifact_dirs: 38
+    catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 30.3
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 45.2
-    developer_ergonomics: 41.7
-    discoverability: 80.8
-    operational_transparency: 10.5
+    contract_quality: 51.9
+    developer_ergonomics: 62.8
+    discoverability: 76.7
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -433,15 +599,21 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 52.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 3.3
+      callable: 0.0
       derived: 0
-      marker_coverage: 50.0
-      total: 30
+      marker_coverage: 100.0
+      total: 15
     mcp: first-party
     skills: first-party
   regulatory:
@@ -453,31 +625,34 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 43.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/globaldatabase-com/globaldatabase-com-2026-10-11T104933.png
 security:
 - kind: authentication
-  name: Globaldatabase Com Authentication
+  name: Global Database Authentication
   slug: globaldatabase-com-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Globaldatabase Com Domain Security
+  name: Global Database Domain Security
   slug: globaldatabase-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: company-due-diligence
   slug: globaldatabase-com-company-due-diligence
+  url: https://artifacts.apis.io/globaldatabase-com/skills/globaldatabase-com-company-due-diligence.md
 - name: company-snapshot
   slug: globaldatabase-com-company-snapshot
+  url: https://artifacts.apis.io/globaldatabase-com/skills/globaldatabase-com-company-snapshot.md
 - name: prospect-list
   slug: globaldatabase-com-prospect-list
+  url: https://artifacts.apis.io/globaldatabase-com/skills/globaldatabase-com-prospect-list.md
 slug: globaldatabase-com
 tags:
 - Company

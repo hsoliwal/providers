@@ -18,30 +18,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
-  name: Snaplab Dev Agentic Access
+  name: snaplab-dev Agentic Access
   operation_count: 21
   slug: snaplab-dev-agentic-access
   summary_line: 21 operations · 14 acting · 1 human-in-the-loop
@@ -74,11 +86,17 @@ apis:
   slug: snaplab-dev-rendering-api
 - baseURL: https://snaplab.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: Unauthenticated service health.
   name: snaplab-dev System API
   slug: snaplab-dev-system-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/snaplab-dev/capabilities/snaplab-dev-capability-edges.yml
+  title: snaplab-dev Business Capability Map
+  type: CapabilityMap
+  url: capabilities/snaplab-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/snaplab-dev/agentic-access/snaplab-dev-agentic-access.yml
   title: ''
@@ -177,6 +195,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://snaplab.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/snaplab-dev/terms/snaplab-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snaplab-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snaplab-dev/privacy/snaplab-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snaplab-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snaplab-dev/eligibility/snaplab-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snaplab-dev-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -220,13 +253,13 @@ modified: '2026-10-31'
 name: snaplab-dev
 nav: Providers
 network: true
-overview: 'snaplab-dev publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Billing API, Captures API, and 3 more. Tagged areas include Company, Screenshots, PDF, and OpenGraph.
+overview: 'snaplab-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Billing API, Captures API, and 3 more. Tagged areas include Company, Screenshots, PDF, and Open Graph.
 
 
   The snaplab-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  snaplab-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, and 16 more developer resources.'
+  snaplab-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, and 20 more developer resources.'
 random_paper: 21
 rules:
 - authorship: generated
@@ -242,24 +275,47 @@ rules:
     warn: 1
   slug: snaplab-dev-rules
 score:
-  band: thin
-  composite: 33.7
+  band: developing
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.65
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 62.0
-    developer_ergonomics: 34.5
-    discoverability: 57.1
+    contract_quality: 69.8
+    developer_ergonomics: 48.8
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 40.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -274,22 +330,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/snaplab-dev/snaplab-dev-2026-11-03T143407.png
 security:
 - kind: authentication
-  name: Snaplab Dev Authentication
+  name: snaplab-dev Authentication
   slug: snaplab-dev-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Snaplab Dev Domain Security
+  name: snaplab-dev Domain Security
   slug: snaplab-dev-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: snaplab-dev
@@ -297,6 +352,6 @@ tags:
 - Company
 - Screenshots
 - PDF
-- OpenGraph
+- Open Graph
 website: https://snaplab.dev/
 ---

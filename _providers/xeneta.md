@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Airline reports API (Selfie) serving rates, chargeable weight, load factor, and capacity reports as CSV files in ZIP archives. Airlines use a branded host (https://{airline}.useselfie.com/api/selfie/v
@@ -68,7 +80,7 @@ common:
   url: https://www.xeneta.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/xeneta/capabilities/xeneta-capability-edges.yml
-  title: ''
+  title: Xeneta Business Capability Map
   type: CapabilityMap
   url: capabilities/xeneta-capability-edges.yml
 - group: other
@@ -198,6 +210,41 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/xeneta/terms/xeneta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xeneta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xeneta/privacy/xeneta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xeneta-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/xeneta/deprecation/xeneta-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/xeneta-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xeneta/compliance/xeneta-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/xeneta-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/xeneta/eligibility/xeneta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xeneta-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/xeneta/ai-preferences/xeneta-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/xeneta-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/xeneta/data-license/xeneta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xeneta-data-license.yml
 created: '2026-07-17'
 description: Xeneta is an ocean and air freight rate benchmarking and market analytics platform headquartered in Oslo, Norway. It crowdsources contracted freight rates from shippers and forwarders into the world's largest rate database, and its REST API (v3.0) exposes ocean and air market rates, your own contracted prices, carrier spread, estimated rates, capacity, carbon emissions, and schedule reliability data, plus a separate airline reports API for airlines, shippers, and freight forwarders.
 image: https://files.readme.io/f8b1664-xeneta-favicon.ico
@@ -206,14 +253,14 @@ modified: '2026-10-06'
 name: Xeneta
 nav: Providers
 network: true
-overview: 'Xeneta publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Air API, Ocean API, and 1 more. Tagged areas include Freight, Shipping, Logistics, Ocean Freight, and Air Freight.
+overview: 'Xeneta publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Air API, Ocean API, and 1 more. Tagged areas include Freight, Shipping, Logistics, Ocean Freight, and Air Freight.
 
 
   The Xeneta catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Xeneta''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 23 more developer resources.'
-random_paper: 21
+  Xeneta''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 30 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -229,22 +276,33 @@ rules:
   slug: xeneta-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.48
+      facet: regulatory
+      mean: 20.6
+      score: 30.5
+      weight: 0.15
+    base: 52.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.92
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 49.0
-    developer_ergonomics: 58.9
+    contract_quality: 55.3
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -253,7 +311,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 43.6
+  previous_composite: 53.9
   provenance:
     conformance: first-party
     contracts:
@@ -268,9 +326,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 27.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -294,10 +352,13 @@ skill_count: 3
 skills:
 - name: Pull air freight market rates
   slug: xeneta-air-market-rates
+  url: https://artifacts.apis.io/xeneta/skills/xeneta-air-market-rates.md
 - name: Assess carrier performance on a corridor
   slug: xeneta-assess-carrier-performance
+  url: https://artifacts.apis.io/xeneta/skills/xeneta-assess-carrier-performance.md
 - name: Benchmark ocean freight rates against the market
   slug: xeneta-benchmark-ocean-rates
+  url: https://artifacts.apis.io/xeneta/skills/xeneta-benchmark-ocean-rates.md
 slug: xeneta
 tags:
 - Freight

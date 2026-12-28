@@ -21,30 +21,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.5
-  scored_at: '2026-11-06'
+  score: 61.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -132,8 +144,8 @@ apis:
     question: How do I look up the details of one specific task?
   phrasing_ops: 11
   slug: unify-tasks-api
-- baseURL: https://api.unifyintent.com/analytics/v1
-  baseurl_source: declared
+- baseURL: https://api.unifygtm.com
+  baseurl_source: contract
   description: The Data API from Unify — 18 operation(s) for data.
   name: Unify Data API
   phrasing_intents:
@@ -406,6 +418,40 @@ common:
   title: ''
   type: ChangeLog
   url: https://www.unifygtm.com/changelog
+- group: commercial
+  href: https://artifacts.apis.io/unify/terms/unify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unify/privacy/unify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unify/compliance/unify-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unify-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/unify/eligibility/unify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unify-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/unify/ai-preferences/unify-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/unify-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/unify/data-license/unify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unify-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/unifygtm/agent-plugins
 created: '2026-07-17'
 description: Unify is a B2B outbound and go-to-market platform that pairs AI agents with reps to find buyers already in market and reach them with the right message, combining 40+ data sources, 1.1B+ contacts and 65M+ companies with intent signals, automated Plays and multi-channel sequences. Founded in 2023 and backed by $52M+ from the OpenAI Startup Fund, Thrive Capital, Battery Ventures and Emergence Capital, Unify publishes four anonymous OpenAPI 3.0 documents covering 68 operations across Data, Sequences, Tasks and Analytics, official Python and TypeScript SDKs, browser intent clients, a hosted OAuth-protected MCP server exposing 71 tools, provider-published agent skills, and an A2A agent card.
 finops:
@@ -432,7 +478,7 @@ overview: 'Unify publishes 4 API contracts indexed on the [APIs.io](https://apis
   The Unify catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Unify''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  Unify''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 44 more developer resources.'
 plans:
 - name: Unify Plans Pricing
   plan_count: 5
@@ -440,7 +486,7 @@ plans:
 - name: Unify Price Estimates
   plan_count: 0
   slug: unify-price-estimates
-random_paper: 3
+random_paper: 35
 rate_limits:
 - limit_count: 7
   name: Unify Rate Limits
@@ -465,28 +511,51 @@ scopes:
   summary_line: 14 scopes · authorizationCode/deviceCode/clientCredentials/refreshToken/tokenExchange/implicit
 score:
   band: exemplar
-  composite: 74.3
+  composite: 71.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 65.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.34
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 63.1
-    developer_ergonomics: 71.4
+    contract_quality: 60.6
+    developer_ergonomics: 69.8
     discoverability: 80.0
-    operational_transparency: 57.9
-  previous_composite: 73.3
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 71.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 25.0
       derived: 0
       marker_coverage: 75.0
       total: 4
@@ -497,9 +566,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -522,20 +591,28 @@ skill_count: 8
 skills:
 - name: agent-runs
   slug: unify-agent-runs-skill
+  url: https://artifacts.apis.io/unify/skills/unify-agent-runs-skill.md
 - name: crm
   slug: unify-crm-skill
+  url: https://artifacts.apis.io/unify/skills/unify-crm-skill.md
 - name: data-tables
   slug: unify-data-tables-skill
+  url: https://artifacts.apis.io/unify/skills/unify-data-tables-skill.md
 - name: discovery
   slug: unify-discovery-skill
+  url: https://artifacts.apis.io/unify/skills/unify-discovery-skill.md
 - name: Unify
   slug: unify-docs-agent-skill
+  url: https://artifacts.apis.io/unify/skills/unify-docs-agent-skill.md
 - name: enrichment
   slug: unify-enrichment-skill
+  url: https://artifacts.apis.io/unify/skills/unify-enrichment-skill.md
 - name: outreach
   slug: unify-outreach-skill
+  url: https://artifacts.apis.io/unify/skills/unify-outreach-skill.md
 - name: unify
   slug: unify-unify-skill
+  url: https://artifacts.apis.io/unify/skills/unify-unify-skill.md
 slug: unify
 tags:
 - Sales

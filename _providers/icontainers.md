@@ -16,37 +16,49 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 7
+- acting_count: 6
   human_in_the_loop: 0
-  name: Icontainers Agentic Access
+  name: iContainers Agentic Access
   operation_count: 15
   slug: icontainers-agentic-access
-  summary_line: 15 operations · 7 acting
+  summary_line: 15 operations · 6 acting
 api_count: 1
 apis:
 - baseURL: https://brutus.icontainers.com
@@ -78,7 +90,7 @@ artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/icontainers/capabilities/icontainers-capability-edges.yml
-  title: ''
+  title: iContainers Business Capability Map
   type: CapabilityMap
   url: capabilities/icontainers-capability-edges.yml
 - group: agent
@@ -200,12 +212,17 @@ common:
   title: ''
   type: Overlay
   url: overlays/icontainers-brutus-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/icontainers/privacy/icontainers-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/icontainers-privacy-policy.yml
 created: '2026-08-17'
 description: iContainers is a digital freight forwarder founded in 2007 in Barcelona and now part of Agility Logistics, following its 2019/2022 merger with Shipa Freight. The platform lets SMEs, importers/exporters, moving companies, freight agents and individuals search, compare, book, insure, document and track international ocean freight (FCL and LCL), air freight, air express and customs clearance across 250,000+ trade routes to 300+ destinations. Developer access is published as the "Brutus API" — an OpenAPI 3.0.0 contract rendered on developer.icontainers.com covering FCL/LCL/air/LTL quoting, rate price calculation, place/port search, booking a rate, booking track-and-trace, and booking document upload/download — secured with JWT bearer tokens. iContainers also sells a white-label freight forwarding portal, and its operational layer is supplied by the third-party platform VelocityOS.ai.
 finops:
 - has_sources: true
   method: derived
-  name: Icontainers Finops
+  name: iContainers Finops
   primary_unit: ''
   service_category: ''
   slug: icontainers-finops
@@ -216,21 +233,21 @@ modified: '2026-08-17'
 name: iContainers
 nav: Providers
 network: true
-overview: 'iContainers publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bookings API, Documents API, Places API, and 2 more. Tagged areas include Company, Marketplace, Logistics, Freight, and Shipping.
+overview: 'iContainers publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Bookings API, Documents API, Places API, and 2 more. Tagged areas include Company, Marketplace, Logistics, Freight, and Shipping.
 
 
   The iContainers catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  iContainers'' developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, sandbox, and 20 more developer resources.'
+  iContainers'' developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, sandbox, and 21 more developer resources.'
 plans:
-- name: Icontainers Plans Pricing
+- name: iContainers Plans Pricing
   plan_count: 0
   slug: icontainers-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Icontainers Rate Limits
+  name: iContainers Rate Limits
   slug: icontainers-rate-limits
 rules:
 - authorship: generated
@@ -247,9 +264,26 @@ rules:
   slug: icontainers-rules
 score:
   band: developing
-  composite: 42.7
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.04
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -257,13 +291,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 48.3
-    developer_ergonomics: 54.2
+    contract_quality: 53.1
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 42.7
+    operational_transparency: 19.0
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -279,9 +313,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -289,23 +323,27 @@ score:
 screenshot: https://apis.io/screenshots/icontainers/icontainers-2026-09-02T145831.png
 security:
 - kind: authentication
-  name: Icontainers Authentication
+  name: iContainers Authentication
   slug: icontainers-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Icontainers Domain Security
+  name: iContainers Domain Security
   slug: icontainers-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: Book a rate and track the shipment
   slug: icontainers-book-and-track-shipment
+  url: https://artifacts.apis.io/icontainers/skills/icontainers-book-and-track-shipment.md
 - name: Exchange booking documents
   slug: icontainers-exchange-booking-documents
+  url: https://artifacts.apis.io/icontainers/skills/icontainers-exchange-booking-documents.md
 - name: Quote air and LTL freight with iContainers
   slug: icontainers-quote-air-freight
+  url: https://artifacts.apis.io/icontainers/skills/icontainers-quote-air-freight.md
 - name: Quote ocean freight with iContainers
   slug: icontainers-quote-ocean-freight
+  url: https://artifacts.apis.io/icontainers/skills/icontainers-quote-ocean-freight.md
 slug: icontainers
 tags:
 - Company

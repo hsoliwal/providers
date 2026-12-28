@@ -13,34 +13,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.7
-  scored_at: '2026-11-06'
+  score: 62.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -54,21 +65,47 @@ apis:
   baseurl_source: declared
   description: The Insights API from Lucent — 1 operation(s) for insights.
   name: Lucent Insights API
+  phrasing_intents:
+  - id: listInsights
+    intent: List recent AI insights
+    question: What AI-generated insights has Lucent generated for my organization?
+  phrasing_ops: 1
   slug: lucent-insights-api
 - baseURL: https://app.lucenthq.com
   baseurl_source: declared
   description: The Issues API from Lucent — 2 operation(s) for issues.
   name: Lucent Issues API
+  phrasing_intents:
+  - id: listIssues
+    intent: List issues in my organization
+    question: What issues have been reported in my organization?
+  - id: getIssue
+    intent: Get one issue
+    question: How do I look up a single issue by its ID?
+  - id: updateIssueStatus
+    intent: Change an issue's status
+    question: How do I mark an issue as resolved?
+  phrasing_ops: 3
   slug: lucent-issues-api
 - baseURL: https://app.lucenthq.com
   baseurl_source: declared
   description: The Sdk API from Lucent — 1 operation(s) for sdk.
   name: Lucent Sdk API
+  phrasing_intents:
+  - id: sdkReplay
+    intent: Submit a replay batch for a session
+    question: How do I send rrweb events for a session window?
+  phrasing_ops: 1
   slug: lucent-sdk-api
 - baseURL: https://app.lucenthq.com
   baseurl_source: declared
   description: The Signals API from Lucent — 1 operation(s) for signals.
   name: Lucent Signals API
+  phrasing_intents:
+  - id: listSignals
+    intent: List signals and their match counts
+    question: Which signals are configured in my organization and how many matches do they have?
+  phrasing_ops: 1
   slug: lucent-signals-api
 arazzos:
 - description: List unresolved issues, fetch the top one, and mark it resolved.
@@ -100,7 +137,7 @@ common:
   url: plans/lucent-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/lucent/capabilities/lucent-capability-edges.yml
-  title: ''
+  title: Lucent Business Capability Map
   type: CapabilityMap
   url: capabilities/lucent-capability-edges.yml
 - group: agent
@@ -200,22 +237,22 @@ common:
   url: overlays/lucent-openapi-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/lucent/arazzo/lucent-triage-and-resolve.yml
-  title: ''
+  title: Triage and resolve an issue
   type: Arazzo
   url: arazzo/lucent-triage-and-resolve.yml
 - group: agent
   href: https://artifacts.apis.io/lucent/skills/lucent-triage-issues.md
-  title: ''
+  title: Triage Lucent issues
   type: AgentSkill
   url: skills/lucent-triage-issues.md
 - group: agent
   href: https://artifacts.apis.io/lucent/skills/lucent-monitor-signals-insights.md
-  title: ''
+  title: Monitor Lucent signals and insights
   type: AgentSkill
   url: skills/lucent-monitor-signals-insights.md
 - group: agent
   href: https://artifacts.apis.io/lucent/skills/lucent-ingest-replay.md
-  title: ''
+  title: Ingest a Lucent session replay
   type: AgentSkill
   url: skills/lucent-ingest-replay.md
 - group: company
@@ -270,6 +307,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/lucent-ai
+- group: commercial
+  href: https://artifacts.apis.io/lucent/terms/lucent-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lucent-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lucent/privacy/lucent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lucent-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lucent/eligibility/lucent-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lucent-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lucent/ai-preferences/lucent-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lucent-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lucent/data-license/lucent-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lucent-data-license.yml
 created: '2026-07-17'
 description: 'Lucent is an AI product manager for session replay: it watches user session recordings continuously and automatically detects bugs and UX issues, surfacing them as prioritized, AI-verified issues with reproduction steps, console logs, network activity, and affected-user counts. It ingests rrweb session batches from a lightweight browser SDK (plus React Native and Flutter), imports replays from providers such as PostHog and Sentry, and exposes a REST Data API to read issues, signals, and insights and to update issue status, webhooks for issue events, and a hosted Model Context Protocol (MCP) server so agents like Claude and Cursor can query Lucent data directly. Founded 2025, Y Combinator Winter 2026 batch.'
 finops:
@@ -290,13 +352,13 @@ modified: '2026-07-20'
 name: Lucent
 nav: Providers
 network: true
-overview: 'Lucent publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Insights API, Issues API, Sdk API, and 1 more. Tagged areas include Company, Session Replay, Product Analytics, Bug Detection, and Observability.
+overview: 'Lucent publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Insights API, Issues API, Sdk API, and 1 more. Tagged areas include Company, Session Replay, Product Analytics, Bug Detection, and Observability.
 
 
   The Lucent catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lucent''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, engineering blog, pricing, and 31 more developer resources.'
+  Lucent''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, engineering blog, pricing, and 36 more developer resources.'
 plans:
 - name: Lucent Plans Pricing
   plan_count: 3
@@ -304,7 +366,7 @@ plans:
 - name: Lucent Price Estimates
   plan_count: 0
   slug: lucent-price-estimates
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -325,9 +387,26 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 60.3
+  composite: 59.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 15.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.45
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -335,13 +414,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 57.4
-    developer_ergonomics: 73.2
+    contract_quality: 59.6
+    developer_ergonomics: 69.2
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 60.3
+    operational_transparency: 11.9
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -357,9 +436,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -378,10 +457,13 @@ skill_count: 3
 skills:
 - name: Ingest a Lucent session replay
   slug: lucent-ingest-replay
+  url: https://artifacts.apis.io/lucent/skills/lucent-ingest-replay.md
 - name: Monitor Lucent signals and insights
   slug: lucent-monitor-signals-insights
+  url: https://artifacts.apis.io/lucent/skills/lucent-monitor-signals-insights.md
 - name: Triage Lucent issues
   slug: lucent-triage-issues
+  url: https://artifacts.apis.io/lucent/skills/lucent-triage-issues.md
 slug: lucent
 tags:
 - Company

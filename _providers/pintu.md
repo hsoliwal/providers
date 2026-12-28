@@ -19,26 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Pintu Pro's institutional/partner trading API. A unified message format is used over both an HTTP endpoint and a WebSocket transport, authenticated with an HMAC-SHA256 signature computed from an API k
@@ -173,6 +185,26 @@ common:
   title: ''
   type: Compliance
   url: https://pintu.co.id/en/faq/safe-to-use-pintu
+- group: commercial
+  href: https://artifacts.apis.io/pintu/terms/pintu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pintu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pintu/privacy/pintu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pintu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pintu/compliance/pintu-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pintu-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pintu/eligibility/pintu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pintu-eligibility.yml
 created: '2026-07-17'
 description: Pintu (PT Pintu Kemana Saja) is an Indonesian cryptocurrency exchange and investment app founded in April 2020 and headquartered in Jakarta. Licensed as a Physical Crypto Asset Trader (PFAK) under Bappebti and now supervised by the OJK, Pintu serves more than four million retail users with spot trading, crypto futures, staking/Earn, and a self-custody Web3 wallet connecting to DeFi and NFT dApps. Beyond the consumer app, Pintu operates Pintu Pro, an institutional and partner trading platform whose HMAC-signed WebSocket + HTTP API (docs.pintu.pro) lets market makers and partners place and cancel orders and stream execution reports and trades against production and sandbox environments. Pintu has raised over 150M USD across a Lightspeed-led 35M Series A+ (2021) and a 113M Series B (2022) with Intudo, Pantera Capital, and Northstar.
 image: https://assets.pintu.co.id/frontend/strapi-prod/pintu_thumbnail_card_6a039be9aa.png
@@ -187,13 +219,24 @@ overview: 'Pintu is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Pintu catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Pintu''s developer surface includes engineering blog, documentation, support, authentication, sandbox, and 22 more developer resources.'
-random_paper: 8
+  Pintu''s developer surface includes engineering blog, documentation, support, authentication, sandbox, and 26 more developer resources.'
+random_paper: 0
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.28
+      facet: regulatory
+      mean: 20.6
+      score: 35.8
+      weight: 0.15
+    base: 38.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.94
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -201,12 +244,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 39.3
+    developer_ergonomics: 38.4
     discoverability: 73.2
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -214,7 +257,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 39.1
+  previous_composite: 40.9
   provenance:
     conformance: first-party
   regulatory:
@@ -222,9 +265,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

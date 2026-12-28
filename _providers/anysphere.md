@@ -16,33 +16,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -56,28 +68,78 @@ apis:
   baseurl_source: declared
   description: The Agents API from Anysphere — 11 operation(s) for agents.
   name: Anysphere Agents API
+  phrasing_intents:
+  - id: createAgent
+    intent: Create a Cloud Agent and run it
+    question: How do I create a Cloud Agent that starts by running a prompt?
+  - id: listAgents
+    intent: List my Cloud Agents
+    question: Which Cloud Agents have I created?
+  - id: getAgent
+    intent: Get a Cloud Agent's metadata
+    question: What are the durable settings of one of my Cloud Agents?
+  - id: deleteAgent
+    intent: Permanently delete a Cloud Agent
+    question: How do I permanently delete a Cloud Agent?
+  - id: createRun
+    intent: Send a follow-up prompt to a Cloud Agent
+    question: How do I ask a Cloud Agent to keep working on a pull request?
+  - id: listRuns
+    intent: List the runs of a Cloud Agent
+    question: What runs has a Cloud Agent completed?
+  - id: getRun
+    intent: Get a Cloud Agent run's status
+    question: Has a particular run on my Cloud Agent finished?
+  - id: streamRun
+    intent: Stream events from a Cloud Agent run
+    question: Can I stream the events of a Cloud Agent run in real time?
+  phrasing_ops: 14
   slug: anysphere-agents-api
 - baseURL: https://api.cursor.com
   baseurl_source: declared
   description: The Me API from Anysphere — 1 operation(s) for me.
   name: Anysphere Me API
+  phrasing_intents:
+  - id: getApiKeyInfo
+    intent: Get information about my API key
+    question: Which user account does my current API key belong to?
+  phrasing_ops: 1
   slug: anysphere-me-api
 - baseURL: https://api.cursor.com
   baseurl_source: declared
   description: The Models API from Anysphere — 1 operation(s) for models.
   name: Anysphere Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List model IDs for agents
+    question: Which model IDs can I pass to an agent?
+  phrasing_ops: 1
   slug: anysphere-models-api
 - baseURL: https://api.cursor.com
   baseurl_source: declared
   description: The Repositories API from Anysphere — 1 operation(s) for repositories.
   name: Anysphere Repositories API
+  phrasing_intents:
+  - id: listRepositories
+    intent: List GitHub repositories
+    question: Which GitHub repositories can my Cursor agent access?
+  phrasing_ops: 1
   slug: anysphere-repositories-api
 - baseURL: https://api.cursor.com
   baseurl_source: declared
   description: The Sub Tokens API from Anysphere — 1 operation(s) for sub tokens.
   name: Anysphere Sub Tokens API
+  phrasing_intents:
+  - id: createSubToken
+    intent: Create a one-hour worker token for a My Machines agent
+    question: How do I get a temporary token for a My Machines worker to act as a team member?
+  phrasing_ops: 1
   slug: anysphere-sub-tokens-api
-artifact_total: 27
+artifact_total: 40
+asyncapis:
+- description: ''
+  name: Anysphere Webhooks
+  slug: anysphere-webhooks
 collections:
 - collection_type: postman
   name: Cursor Cloud Agents API
@@ -110,6 +172,55 @@ collections:
   name: Cursor Cloud Agents Sub Tokens API
   slug: open-anysphere-sub-tokens-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/anysphere/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/anysphere/finops/anysphere-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/anysphere-finops.yml
+- group: design
+  href: https://artifacts.apis.io/anysphere/rules/anysphere-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/anysphere-rules.yml
+- group: design
+  href: https://artifacts.apis.io/anysphere/json-ld/anysphere-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/anysphere-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/anysphere/vocabulary/anysphere-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/anysphere-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/anysphere/asyncapi/anysphere-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/anysphere-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/anysphere/errors/anysphere-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/anysphere-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/anysphere/hosts/anysphere-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/anysphere-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/anysphere/vendors/anysphere-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/anysphere-vendors.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://anysphere.inc
 - group: commercial
   href: https://artifacts.apis.io/anysphere/plans/anysphere-plans-pricing.yml
   title: ''
@@ -202,11 +313,6 @@ common:
   type: SecurityTxt
   url: well-known/anysphere-security.txt
 - group: build
-  href: https://artifacts.apis.io/anysphere/packages/anysphere-packages.yml
-  title: ''
-  type: Packages
-  url: packages/anysphere-packages.yml
-- group: build
   href: https://artifacts.apis.io/anysphere/cli/anysphere-cli.yml
   title: ''
   type: CLI
@@ -216,21 +322,11 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/anysphere-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/anysphere/llms/anysphere-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/anysphere-llms.txt
 - group: other
   href: https://artifacts.apis.io/anysphere/overlays/anysphere-cloud-agents-overlay.yaml
   title: ''
   type: Overlay
   url: overlays/anysphere-cloud-agents-overlay.yaml
-- group: agent
-  href: https://artifacts.apis.io/anysphere/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -275,10 +371,44 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://cursor.com/privacy
-- group: company
+- group: commercial
+  href: https://artifacts.apis.io/anysphere/terms/anysphere-terms-of-service.yml
   title: ''
-  type: Website
-  url: https://anysphere.inc
+  type: UsageTerms
+  url: terms/anysphere-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anysphere/privacy/anysphere-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anysphere-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anysphere/compliance/anysphere-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/anysphere-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/anysphere/eligibility/anysphere-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anysphere-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anysphere/ai-preferences/anysphere-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anysphere-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anysphere/data-license/anysphere-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anysphere-data-license.yml
+coverage:
+  checked: '2026-12-13'
+  detail: Cursor documentation at https://cursor.com/docs returns a JavaScript‑rendered page with no machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://cursor.com/docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Anysphere is the applied-research company behind Cursor, the AI-native code editor and agent platform. Beyond the desktop app, Cursor ships a public Cloud Agents REST API (https://api.cursor.com) that lets developers programmatically create autonomous coding agents, submit prompt runs, stream run events over SSE, and retrieve produced artifacts, plus an Admin API for team member/usage/spend management and a first-party terminal CLI (the `agent` binary). Authentication is a dashboard-issued API key over HTTP Basic/Bearer. This profile was surfaced as a Thrive Capital portfolio company and enriched from Cursor's public developer surface.
 finops:
@@ -290,18 +420,57 @@ finops:
   slug: anysphere-finops
   template: false
 image: https://cursor.com/apple-touch-icon.png
+json_schemas:
+- name: Agent
+  property_count: 13
+  slug: anysphere-agent
+- name: AgentUsageResponse
+  property_count: 2
+  slug: anysphere-agent-usage-response
+- name: ApiKeyInfo
+  property_count: 6
+  slug: anysphere-api-key-info
+- name: CreateAgentRequest
+  property_count: 13
+  slug: anysphere-create-agent-request
+- name: CreateRunRequest
+  property_count: 3
+  slug: anysphere-create-run-request
+- name: CreateSubTokenRequest
+  property_count: 2
+  slug: anysphere-create-sub-token-request
+- name: CreateSubTokenResponse
+  property_count: 4
+  slug: anysphere-create-sub-token-response
+- name: ListAgentsResponse
+  property_count: 2
+  slug: anysphere-list-agents-response
+- name: ListModelsResponse
+  property_count: 1
+  slug: anysphere-list-models-response
+- name: ListRepositoriesResponse
+  property_count: 1
+  slug: anysphere-list-repositories-response
+- name: Run
+  property_count: 8
+  slug: anysphere-run
+jsonld:
+- class_count: 38
+  name: Anysphere Context
+  property_count: 75
+  slug: anysphere-context
 layout: provider
 modified: '2026-07-17'
 name: Anysphere
 nav: Providers
 network: true
-overview: 'Anysphere publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Me API, Models API, and 2 more. Tagged areas include Company, Developer Tools, Artificial Intelligence, Code Editor, and Coding Agents.
+overview: 'Anysphere publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agents API, Me API, Models API, and 2 more. Tagged areas include Company, Developer Tools, Artificial Intelligence, Code Editor, and Coding Agents.
 
 
-  The Anysphere catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Anysphere catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Anysphere''s developer surface includes authentication, changelog, CLI, documentation, API reference, getting-started guide, support, and 30 more developer resources.'
+  Anysphere''s developer surface includes authentication, changelog, CLI, documentation, API reference, getting-started guide, support, and 42 more developer resources.'
 plans:
 - name: Anysphere Plans Pricing
   plan_count: 4
@@ -316,54 +485,75 @@ rate_limits:
   slug: anysphere-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Anysphere API Rules
-  rule_count: 63
+  rule_count: 65
   severity_counts:
-    error: 54
+    error: 56
     hint: 0
     info: 4
     warn: 5
   slug: anysphere-rules
 score:
-  band: developing
-  composite: 48.3
+  band: strong
+  composite: 64.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.52
+      facet: regulatory
+      mean: 15.1
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.05
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 68.5
+    artifact_dirs: 48
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
-    contract_governance: 18.2
-    contract_quality: 51.5
-    developer_ergonomics: 38.7
+    access_clarity: 74.5
+    contract_governance: 35.6
+    contract_quality: 74.1
+    developer_ergonomics: 44.7
     discoverability: 73.2
-    operational_transparency: 65.8
-  previous_composite: 45.9
+    operational_transparency: 71.4
+  previous_composite: 64.0
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -377,7 +567,7 @@ security:
 - kind: domain-security
   name: Anysphere Domain Security
   slug: anysphere-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Anysphere Vulnerability Disclosure
   slug: anysphere-vulnerability-disclosure
@@ -388,10 +578,12 @@ security:
   summary_line: SOC 2 Type II
 skill_count: 2
 skills:
-- name: Create and monitor a Cursor Cloud Agent
+- name: create-and-monitor-a-cursor-cloud-agent
   slug: anysphere-create-cloud-agent
-- name: Send a follow-up prompt and reconcile agent usage
+  url: https://artifacts.apis.io/anysphere/skills/anysphere-create-cloud-agent.md
+- name: send-a-follow-up-prompt-and-reconcile-agent-usage
   slug: anysphere-follow-up-run
+  url: https://artifacts.apis.io/anysphere/skills/anysphere-follow-up-run.md
 slug: anysphere
 tags:
 - Company

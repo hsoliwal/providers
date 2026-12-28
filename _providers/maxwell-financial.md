@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,7 +90,7 @@ common:
   url: https://docs.himaxwell.com/release-notes/release-notes-overview.md
 - group: operate
   href: https://artifacts.apis.io/maxwell-financial/changelog/maxwell-financial-changelog.yml
-  title: ''
+  title: Release notes changelog artifact
   type: ChangeLog
   url: changelog/maxwell-financial-changelog.yml
 - group: design
@@ -96,6 +108,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/maxwell-financial-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/maxwell-financial/terms/maxwell-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/maxwell-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/maxwell-financial/privacy/maxwell-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/maxwell-financial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/maxwell-financial/eligibility/maxwell-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/maxwell-financial-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/maxwell-financial/ai-preferences/maxwell-financial-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/maxwell-financial-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/maxwell-financial/data-license/maxwell-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/maxwell-financial-data-license.yml
 created: '2026-07-17'
 description: Maxwell is an end-to-end mortgage-origination technology and services company serving banks, independent mortgage banks, and credit unions. Its platform spans a customizable borrower Point of Sale, a Lender Hub for loan officers (pipeline, application processing, document validation, underwriting, and pricing), Business Intelligence analytics, and outsourced services including Maxwell Fulfillment (processing, underwriting, closing), Maxwell Diligence (QC and due diligence), and Private Label Origination. The product is a hosted SaaS delivered through login-gated lender and borrower hubs with a public documentation hub; it does not publish an open, versioned developer API.
 image: https://himaxwell.net/wp-content/uploads/2021/10/cropped-Favicon-192x192.png
@@ -107,13 +144,24 @@ network: true
 overview: 'Maxwell Financial is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mortgage, Lending, Fintech, and Financial Services.
 
 
-  Maxwell Financial''s developer surface includes documentation, support, engineering blog, changelog, and 9 more developer resources.'
-random_paper: 12
+  Maxwell Financial''s developer surface includes documentation, support, engineering blog, changelog, and 14 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 17.0
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 15.1
+      score: 10.7
+      weight: 0.15
+    base: 19.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.85
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -121,21 +169,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 55.4
-    operational_transparency: 31.6
-  previous_composite: 17.0
+    operational_transparency: 33.3
+  previous_composite: 18.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

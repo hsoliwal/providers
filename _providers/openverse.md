@@ -18,30 +18,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -55,18 +67,75 @@ apis:
   baseurl_source: declared
   description: These are endpoints pertaining to audio files.
   name: Openverse Audio API
+  phrasing_intents:
+  - id: audio_search
+    intent: Search audio files
+    question: How do I find public domain music tracks on Openverse?
+  - id: audio_detail
+    intent: Get details of an audio file
+    question: What are the license, duration and file size of a specific audio track?
+  - id: audio_related
+    intent: Find audio tracks related to one
+    question: What other audio files are similar to a given track?
+  - id: audio_report
+    intent: Report an audio file
+    question: How do I report a music track that contains mature content?
+  - id: audio_thumb
+    intent: Get a thumbnail of an audio track
+    question: Can I get a thumbnail image of an audio file's artwork?
+  - id: audio_waveform
+    intent: Get waveform peaks for an audio track
+    question: Can I get the waveform peaks of a music track?
+  - id: audio_stats
+    intent: List audio sources and counts
+    question: Which content sources have the most audio files in Openverse?
+  - id: images_thumb
+    intent: Get a thumbnail of an image
+    question: Can I get a thumbnail of an image in the Openverse catalog?
+  phrasing_ops: 8
   slug: openverse-audio-api
 - baseURL: https://api.openverse.org/v1
   baseurl_source: declared
   description: Openverse provides free and open access to the Openverse API to anonymous and registered users. [Refer to the API documentation site for information on how to register](https://api.openverse.org/v1/#t
   name: Openverse Auth API
+  phrasing_intents:
+  - id: register
+    intent: Register an application for API access
+    question: How do I get a client ID and secret to call the Openverse API?
+  - id: token
+    intent: Get an access token for API calls
+    question: How do I exchange my client credentials for an access token?
+  - id: key_info
+    intent: Check my API key usage and rate limit
+    question: How many API requests has my key made today?
+  phrasing_ops: 3
   slug: openverse-auth-api
 - baseURL: https://api.openverse.org/v1
   baseurl_source: declared
   description: These are endpoints pertaining to images.
   name: Openverse Images API
+  phrasing_intents:
+  - id: images_search
+    intent: Search openly-licensed images
+    question: How do I find public domain photos of a building?
+  - id: images_detail
+    intent: Get details of one image
+    question: What license and creator does a specific image have?
+  - id: images_related
+    intent: Find images related to one
+    question: What other images are similar to a given image?
+  - id: images_report
+    intent: Report an image
+    question: How do I report a photo that contains mature content?
+  - id: images_oembed
+    intent: Get embed data for an image URL
+    question: How do I get structured embed data for an image URL?
+  - id: images_stats
+    intent: List content sources in the catalog
+    question: Which content sources have the most images in Openverse?
+  phrasing_ops: 6
   slug: openverse-images-api
-artifact_total: 91
+artifact_total: 109
 collections:
 - collection_type: open
   name: Openverse audio API
@@ -78,6 +147,70 @@ collections:
   name: Openverse audio images API
   slug: open-openverse-images-api
 common:
+- group: design
+  href: https://artifacts.apis.io/openverse/rules/openverse-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openverse-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openverse/rules/openverse-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openverse-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openverse/json-ld/openverse-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openverse-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openverse/vocabulary/openverse-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openverse-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/openverse/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/openverse/data-model/openverse-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openverse-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/openverse/errors/openverse-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openverse-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openverse/conformance/openverse-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openverse-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/openverse/overlays/openverse-audio-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/openverse-audio-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/openverse/hosts/openverse-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openverse-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openverse/integrations/openverse-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/openverse-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/openverse/vendors/openverse-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/openverse-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.openverse.org/api/guides/quickstart.html
 - group: commercial
   href: https://artifacts.apis.io/openverse/plans/plans.yml
   title: ''
@@ -99,7 +232,7 @@ common:
   url: https://openverse.org
 - group: other
   href: https://artifacts.apis.io/openverse/capabilities/openverse-capability-edges.yml
-  title: ''
+  title: Openverse Business Capability Map
   type: CapabilityMap
   url: capabilities/openverse-capability-edges.yml
 - group: operate
@@ -119,7 +252,7 @@ common:
   type: ContributionGuide
   url: https://github.com/WordPress/openverse/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/WordPress/openverse/blob/main/LICENSE
 - group: agent
@@ -141,6 +274,14 @@ common:
   title: ''
   type: Blog
   url: https://make.wordpress.org/openverse/feed/
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation is available at https://docs.openverse.org but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec could be found.
+  evidence:
+  - status: 200
+    url: https://docs.openverse.org/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: Openverse is a search engine providing programmatic access to the world's largest openly-licensed media catalog, covering 800M+ images and audio tracks from cultural institutions, museums, and creative commons sources including Flickr, Wikimedia Commons, iNaturalist, Europeana, Freesound, Jamendo, and more. Built by WordPress/Automattic under Creative Commons licensing principles.
 examples:
@@ -358,6 +499,48 @@ json_schemas:
 - name: Oembed
   property_count: 8
   slug: oembed
+- name: AudioReportRequest
+  property_count: 3
+  slug: openverse-audio-report-request
+- name: Audio
+  property_count: 29
+  slug: openverse-audio
+- name: AudioWaveform
+  property_count: 2
+  slug: openverse-audio-waveform
+- name: ImageReportRequest
+  property_count: 3
+  slug: openverse-image-report-request
+- name: Image
+  property_count: 24
+  slug: openverse-image
+- name: OAuth2Application
+  property_count: 4
+  slug: openverse-oauth2-application
+- name: OAuth2KeyInfo
+  property_count: 4
+  slug: openverse-oauth2-key-info
+- name: OAuth2Registration
+  property_count: 3
+  slug: openverse-oauth2-registration
+- name: OAuth2TokenRequest
+  property_count: 3
+  slug: openverse-oauth2-token-request
+- name: OAuth2Token
+  property_count: 4
+  slug: openverse-oauth2-token
+- name: Oembed
+  property_count: 8
+  slug: openverse-oembed
+- name: PaginatedAudioList
+  property_count: 6
+  slug: openverse-paginated-audio-list
+- name: PaginatedImageList
+  property_count: 6
+  slug: openverse-paginated-image-list
+- name: Source
+  property_count: 5
+  slug: openverse-source
 - name: PaginatedAudioList
   property_count: 6
   slug: paginatedaudiolist
@@ -387,6 +570,10 @@ jsonld:
   name: context Context
   property_count: 9
   slug: context
+- class_count: 26
+  name: Openverse Context
+  property_count: 68
+  slug: openverse-context
 - class_count: 0
   name: Openverse Context
   property_count: 0
@@ -396,20 +583,20 @@ modified: '2026-09-16'
 name: Openverse
 nav: Providers
 network: true
-overview: 'Openverse publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Audio API, Auth API, and Images API. Tagged areas include Image, Audio, Creative Commons, Open Media, and Search.
+overview: 'Openverse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Audio API, Auth API, and Images API. Tagged areas include Image, Audio, Creative Commons, Open Media, and Search.
 
 
-  The Openverse catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
+  The Openverse catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Openverse''s developer surface includes authentication, engineering blog, and 12 more developer resources.'
+  Openverse''s developer surface includes getting-started guide, authentication, engineering blog, and 24 more developer resources.'
 plans:
 - name: Plans
   plan_count: 3
   slug: plans
 random_paper: 23
 rate_limits:
-- limit_count: 0
+- limit_count: 4
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -424,43 +611,80 @@ rules:
     info: 1
     warn: 4
   slug: openverse-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Openverse API Rules
+  rule_count: 61
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 3
+    warn: 5
+  slug: openverse-rules
 score:
-  band: thin
-  composite: 33.8
+  band: developing
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.26
+      facet: regulatory
+      mean: 13.3
+      score: 11.6
+      weight: 0.15
+    - against: base
+      contribution: 2.66
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.1
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 51.3
+    artifact_dirs: 31
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 9.8
-    contract_quality: 54.8
-    developer_ergonomics: 23.8
+    access_clarity: 6.4
+    contract_governance: 22.0
+    contract_quality: 68.6
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 33.8
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -475,6 +699,14 @@ security:
   name: Openverse Domain Security
   slug: openverse-domain-security
   summary_line: TLSv1.3
+skill_count: 2
+skills:
+- name: openverse-auth-register-token-keyinfo
+  slug: openverse-auth-register-token-keyinfo
+  url: https://artifacts.apis.io/openverse/skills/openverse-auth-register-token-keyinfo.md
+- name: openverse-images-search-detail-related
+  slug: openverse-images-search-detail-related
+  url: https://artifacts.apis.io/openverse/skills/openverse-images-search-detail-related.md
 slug: openverse
 tags:
 - Image

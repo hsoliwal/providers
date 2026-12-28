@@ -15,85 +15,217 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 18
-  human_in_the_loop: 3
-  name: Amazon Mediaconvert Agentic Access
-  operation_count: 28
+- acting_count: 21
+  human_in_the_loop: 0
+  name: Amazon MediaConvert Agentic Access
+  operation_count: 34
   slug: amazon-mediaconvert-agentic-access
-  summary_line: 28 operations · 18 acting · 3 human-in-the-loop
-api_count: 1
+  summary_line: 34 operations · 21 acting
+api_count: 9
 apis:
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Certificates API from Amazon MediaConvert — 2 operation(s) for certificates.
   name: Amazon MediaConvert Certificates API
+  phrasing_intents:
+  - id: AssociateCertificate
+    intent: Associate an ACM certificate with MediaConvert
+    question: How do I use an ACM certificate for HTTPS endpoints in MediaConvert?
+  - id: DisassociateCertificate
+    intent: Remove an ACM certificate from MediaConvert
+    question: How do I stop using an ACM certificate on MediaConvert?
+  phrasing_ops: 2
   slug: amazon-mediaconvert-certificates-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Endpoints API from Amazon MediaConvert — 1 operation(s) for endpoints.
   name: Amazon MediaConvert Endpoints API
+  phrasing_intents:
+  - id: DescribeEndpoints
+    intent: Get the MediaConvert regional endpoint
+    question: What is my MediaConvert regional endpoint URL?
+  phrasing_ops: 1
   slug: amazon-mediaconvert-endpoints-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Jobs API from Amazon MediaConvert — 2 operation(s) for jobs.
   name: Amazon MediaConvert Jobs API
+  phrasing_intents:
+  - id: CancelJob
+    intent: Cancel a MediaConvert job
+    question: How do I stop a MediaConvert job that is still running?
+  - id: GetJob
+    intent: Get a MediaConvert transcoding job
+    question: How do I check the status of a MediaConvert job?
+  - id: CreateJob
+    intent: Create a MediaConvert transcoding job
+    question: How do I start a video transcoding job in MediaConvert?
+  - id: ListJobs
+    intent: List MediaConvert jobs
+    question: Which of my MediaConvert jobs are still in progress?
+  phrasing_ops: 4
   slug: amazon-mediaconvert-jobs-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Policy API from Amazon MediaConvert — 1 operation(s) for policy.
   name: Amazon MediaConvert Policy API
+  phrasing_intents:
+  - id: DeletePolicy
+    intent: Delete the MediaConvert policy
+    question: How do I permanently delete a MediaConvert policy?
+  - id: GetPolicy
+    intent: Get the MediaConvert policy
+    question: What does my MediaConvert policy currently look like?
+  - id: PutPolicy
+    intent: Create or change the MediaConvert policy
+    question: How do I create a policy for MediaConvert?
+  phrasing_ops: 3
   slug: amazon-mediaconvert-policy-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Presets API from Amazon MediaConvert — 2 operation(s) for presets.
   name: Amazon MediaConvert Presets API
+  phrasing_intents:
+  - id: CreatePreset
+    intent: Create a MediaConvert preset
+    question: How do I save a custom video conversion preset?
+  - id: ListPresets
+    intent: List my MediaConvert presets
+    question: Which MediaConvert presets do I have saved?
+  - id: DeletePreset
+    intent: Delete a MediaConvert preset
+    question: How do I permanently remove a preset?
+  - id: GetPreset
+    intent: Get a MediaConvert preset
+    question: What settings does one of my presets use?
+  - id: UpdatePreset
+    intent: Update a MediaConvert preset
+    question: Can I change the settings of a preset I already made?
+  phrasing_ops: 5
   slug: amazon-mediaconvert-presets-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Queues API from Amazon MediaConvert — 2 operation(s) for queues.
   name: Amazon MediaConvert Queues API
+  phrasing_intents:
+  - id: CreateQueue
+    intent: Create a transcoding queue
+    question: How do I create a new queue for video transcoding jobs?
+  - id: ListQueues
+    intent: List MediaConvert queues
+    question: Which transcoding queues do I have in MediaConvert?
+  - id: DeleteQueue
+    intent: Delete a transcoding queue
+    question: How do I permanently delete a queue I no longer use?
+  - id: GetQueue
+    intent: Get a transcoding queue
+    question: What are the settings of one of my queues?
+  - id: UpdateQueue
+    intent: Update a transcoding queue
+    question: How do I change the maximum concurrent jobs on an existing queue?
+  phrasing_ops: 5
   slug: amazon-mediaconvert-queues-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon MediaConvert — 2 operation(s) for tags.
   name: Amazon MediaConvert Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a MediaConvert resource
+    question: What tags are attached to my MediaConvert queue or job template?
+  - id: UntagResource
+    intent: Remove tags from a MediaConvert resource
+    question: How do I remove tags from a MediaConvert queue or preset?
+  - id: TagResource
+    intent: Add tags to a MediaConvert resource
+    question: How do I tag a MediaConvert queue or job template?
+  phrasing_ops: 3
   slug: amazon-mediaconvert-tags-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Job Templates API from Amazon MediaConvert — 2 operation(s) for job templates.
   name: Amazon MediaConvert Job Templates API
+  phrasing_intents:
+  - id: CreateJobTemplate
+    intent: Create a job template
+    question: How do I save a reusable transcoding setup as a job template?
+  - id: ListJobTemplates
+    intent: List job templates
+    question: Which MediaConvert job templates do I have?
+  - id: DeleteJobTemplate
+    intent: Delete a job template
+    question: How do I permanently delete a job template?
+  - id: GetJobTemplate
+    intent: Get a job template
+    question: What settings does one of my job templates use?
+  - id: UpdateJobTemplate
+    intent: Update a job template
+    question: How do I change the settings of an existing job template?
+  phrasing_ops: 5
   slug: amazon-mediaconvert-job-templates-api
 - baseURL: http://mediaconvert.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mediaconvert Operations API from Amazon MediaConvert — 6 operation(s) for mediaconvert operations.
   name: Amazon MediaConvert Mediaconvert Operations API
+  phrasing_intents:
+  - id: CreateResourceShare
+    intent: Share a MediaConvert job with AWS Support
+    question: How do I share a MediaConvert job with AWS Support?
+  - id: GetJobsQueryResults
+    intent: Get results of a jobs query
+    question: How do I get the jobs matched by a jobs query I started?
+  - id: StartJobsQuery
+    intent: Start a query for recent MediaConvert jobs
+    question: How do I find recent MediaConvert jobs matching a filter?
+  - id: ListVersions
+    intent: List available MediaConvert job engine versions
+    question: Which MediaConvert job engine versions are still valid?
+  - id: Probe
+    intent: Probe input media files for metadata
+    question: How do I get container, codec and frame rate info for an input file?
+  - id: SearchJobs
+    intent: Search recent MediaConvert jobs
+    question: How do I find MediaConvert jobs that failed recently?
+  phrasing_ops: 6
   slug: amazon-mediaconvert-operations-api
-artifact_total: 1945
+artifact_total: 2001
 collections:
 - collection_type: postman
   name: AWS Elemental MediaConvert Certificates API
@@ -144,6 +276,126 @@ collections:
   name: AWS Elemental MediaConvert Certificates Tags API
   slug: open-amazon-mediaconvert-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/rules/amazon-mediaconvert-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediaconvert-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/rules/amazon-mediaconvert-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediaconvert-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/rules/amazon-mediaconvert-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediaconvert-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/json-ld/amazon-mediaconvert-mediaconvert-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mediaconvert-mediaconvert-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/json-ld/amazon-mediaconvert-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mediaconvert-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/vocabulary/amazon-mediaconvert-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-mediaconvert-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediaconvert/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/data-model/amazon-mediaconvert-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-mediaconvert-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/conventions/amazon-mediaconvert-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-mediaconvert-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/conventions/amazon-mediaconvert-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-mediaconvert-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/lifecycle/amazon-mediaconvert-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-mediaconvert-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/errors/amazon-mediaconvert-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-mediaconvert-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconvert/conformance/amazon-mediaconvert-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-mediaconvert-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediaconvert/llms/amazon-mediaconvert-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-mediaconvert-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-mediaconvert/well-known/amazon-mediaconvert-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-mediaconvert-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediaconvert/well-known/amazon-mediaconvert-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-mediaconvert-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconvert/hosts/amazon-mediaconvert-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-mediaconvert-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconvert/vendors/amazon-mediaconvert-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-mediaconvert-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mediaconvert/packages/amazon-mediaconvert-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-mediaconvert-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mediaconvert/packages/amazon-mediaconvert-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-mediaconvert-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-mediaconvert/plans/amazon-mediaconvert-plans-pricing.yml
   title: ''
@@ -165,7 +417,7 @@ common:
   url: https://aws.amazon.com/mediaconvert/
 - group: other
   href: https://artifacts.apis.io/amazon-mediaconvert/capabilities/amazon-mediaconvert-capability-edges.yml
-  title: ''
+  title: Amazon MediaConvert Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-mediaconvert-capability-edges.yml
 - group: build
@@ -251,6 +503,30 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-mediaconvert-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-mediaconvert/terms/amazon-mediaconvert-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-mediaconvert-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconvert/compliance/amazon-mediaconvert-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-mediaconvert-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconvert/eligibility/amazon-mediaconvert-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-mediaconvert-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-mediaconvert/ai-preferences/amazon-mediaconvert-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-mediaconvert-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Elemental MediaConvert is a file-based video transcoding service that allows you to easily create video-on-demand (VOD) content for broadcast and multiscreen delivery at scale. It supports broadcast-grade features including graphic overlays, content protection, multi-language audio, closed captioning, and a comprehensive range of video formats.
 examples:
@@ -2169,13 +2445,168 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Mediaconvert Finops
+  name: Amazon MediaConvert Finops
   primary_unit: normalized minute
   service_category: ''
   slug: amazon-mediaconvert-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-mediaconvert.png
+integrations:
+- description: Use S3 for input and output storage of video files.
+  name: Amazon S3
+- description: Package transcoded outputs for adaptive bitrate streaming delivery.
+  name: AWS Elemental MediaPackage
+- description: Monitor job metrics and set alerts for transcoding workflows.
+  name: Amazon CloudWatch
+- description: Trigger downstream workflows based on MediaConvert job state changes.
+  name: Amazon EventBridge
+- description: Control access to MediaConvert resources and S3 buckets using IAM roles.
+  name: AWS IAM
 json_schemas:
+- name: AssociateCertificateRequest
+  property_count: 1
+  slug: amazon-mediaconvert-associate-certificate-request
+- name: AssociateCertificateResponse
+  property_count: 0
+  slug: amazon-mediaconvert-associate-certificate-response
+- name: CancelJobRequest
+  property_count: 1
+  slug: amazon-mediaconvert-cancel-job-request
+- name: CreateJobRequest
+  property_count: 15
+  slug: amazon-mediaconvert-create-job-request
+- name: CreateJobResponse
+  property_count: 1
+  slug: amazon-mediaconvert-create-job-response
+- name: CreateJobTemplateRequest
+  property_count: 11
+  slug: amazon-mediaconvert-create-job-template-request
+- name: CreatePresetRequest
+  property_count: 5
+  slug: amazon-mediaconvert-create-preset-request
+- name: CreateQueueRequest
+  property_count: 8
+  slug: amazon-mediaconvert-create-queue-request
+- name: CreateResourceShareRequest
+  property_count: 2
+  slug: amazon-mediaconvert-create-resource-share-request
+- name: DeleteJobTemplateRequest
+  property_count: 1
+  slug: amazon-mediaconvert-delete-job-template-request
+- name: DeletePolicyRequest
+  property_count: 0
+  slug: amazon-mediaconvert-delete-policy-request
+- name: DeletePolicyResponse
+  property_count: 0
+  slug: amazon-mediaconvert-delete-policy-response
+- name: DeletePresetRequest
+  property_count: 1
+  slug: amazon-mediaconvert-delete-preset-request
+- name: DeleteQueueRequest
+  property_count: 1
+  slug: amazon-mediaconvert-delete-queue-request
+- name: DescribeEndpointsRequest
+  property_count: 3
+  slug: amazon-mediaconvert-describe-endpoints-request
+- name: DescribeEndpointsResponse
+  property_count: 2
+  slug: amazon-mediaconvert-describe-endpoints-response
+- name: DisassociateCertificateRequest
+  property_count: 1
+  slug: amazon-mediaconvert-disassociate-certificate-request
+- name: DisassociateCertificateResponse
+  property_count: 0
+  slug: amazon-mediaconvert-disassociate-certificate-response
+- name: GetJobRequest
+  property_count: 1
+  slug: amazon-mediaconvert-get-job-request
+- name: GetJobTemplateRequest
+  property_count: 1
+  slug: amazon-mediaconvert-get-job-template-request
+- name: GetJobsQueryResultsResponse
+  property_count: 3
+  slug: amazon-mediaconvert-get-jobs-query-results-response
+- name: GetPolicyRequest
+  property_count: 0
+  slug: amazon-mediaconvert-get-policy-request
+- name: GetPolicyResponse
+  property_count: 1
+  slug: amazon-mediaconvert-get-policy-response
+- name: GetPresetRequest
+  property_count: 1
+  slug: amazon-mediaconvert-get-preset-request
+- name: GetQueueRequest
+  property_count: 1
+  slug: amazon-mediaconvert-get-queue-request
+- name: ListJobTemplatesRequest
+  property_count: 5
+  slug: amazon-mediaconvert-list-job-templates-request
+- name: ListJobTemplatesResponse
+  property_count: 2
+  slug: amazon-mediaconvert-list-job-templates-response
+- name: ListJobsRequest
+  property_count: 5
+  slug: amazon-mediaconvert-list-jobs-request
+- name: ListJobsResponse
+  property_count: 2
+  slug: amazon-mediaconvert-list-jobs-response
+- name: ListPresetsRequest
+  property_count: 5
+  slug: amazon-mediaconvert-list-presets-request
+- name: ListPresetsResponse
+  property_count: 2
+  slug: amazon-mediaconvert-list-presets-response
+- name: ListQueuesRequest
+  property_count: 4
+  slug: amazon-mediaconvert-list-queues-request
+- name: ListQueuesResponse
+  property_count: 4
+  slug: amazon-mediaconvert-list-queues-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-mediaconvert-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-mediaconvert-list-tags-for-resource-response
+- name: ListVersionsRequest
+  property_count: 2
+  slug: amazon-mediaconvert-list-versions-request
+- name: ListVersionsResponse
+  property_count: 2
+  slug: amazon-mediaconvert-list-versions-response
+- name: PutPolicyRequest
+  property_count: 1
+  slug: amazon-mediaconvert-put-policy-request
+- name: PutPolicyResponse
+  property_count: 1
+  slug: amazon-mediaconvert-put-policy-response
+- name: SearchJobsRequest
+  property_count: 6
+  slug: amazon-mediaconvert-search-jobs-request
+- name: StartJobsQueryRequest
+  property_count: 4
+  slug: amazon-mediaconvert-start-jobs-query-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-mediaconvert-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-mediaconvert-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-mediaconvert-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-mediaconvert-untag-resource-response
+- name: UpdateJobTemplateRequest
+  property_count: 10
+  slug: amazon-mediaconvert-update-job-template-request
+- name: UpdatePresetRequest
+  property_count: 4
+  slug: amazon-mediaconvert-update-preset-request
+- name: UpdateQueueRequest
+  property_count: 6
+  slug: amazon-mediaconvert-update-queue-request
 - name: AacAudioDescriptionBroadcasterMix
   property_count: 0
   slug: mediaconvert-api-aac-audio-description-broadcaster-mix
@@ -5976,6 +6407,10 @@ json_structures:
   property_count: 8
   slug: mediaconvert-api-xavc4k-profile-settings-structure
 jsonld:
+- class_count: 120
+  name: Amazon Mediaconvert Context
+  property_count: 467
+  slug: amazon-mediaconvert-context
 - class_count: 637
   name: Amazon Mediaconvert Mediaconvert Api Context
   property_count: 646
@@ -5985,21 +6420,21 @@ modified: '2026-09-16'
 name: Amazon MediaConvert
 nav: Providers
 network: true
-overview: 'Amazon MediaConvert publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Certificates API, Endpoints API, Jobs API, and 6 more. Tagged areas include Amazon Web Services, Broadcasting, Media Processing, and Media.
+overview: 'Amazon MediaConvert is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Certificates API, Endpoints API, Jobs API, and 6 more. Tagged areas include Amazon Web Services, Broadcasting, Media Processing, and Media.
 
 
-  The Amazon MediaConvert catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon MediaConvert catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MediaConvert''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon MediaConvert''s developer surface includes signup flow, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 47 more developer resources.'
 plans:
-- name: Amazon Mediaconvert Plans Pricing
+- name: Amazon MediaConvert Plans Pricing
   plan_count: 8
   slug: amazon-mediaconvert-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Amazon Mediaconvert Rate Limits
+  name: Amazon MediaConvert Rate Limits
   slug: amazon-mediaconvert-rate-limits
 rules:
 - authorship: generated
@@ -6014,6 +6449,18 @@ rules:
     warn: 4
   slug: amazon-mediaconvert-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon MediaConvert API Rules
+  rule_count: 60
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-mediaconvert-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -6026,39 +6473,59 @@ rules:
     warn: 12
   slug: amazon-mediaconvert-spectral-rules
 score:
-  band: strong
-  composite: 63.3
+  band: exemplar
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.26
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 70.0
+    artifact_dirs: 45
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 68.4
-    developer_ergonomics: 58.3
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 61.8
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 84.8
+    developer_ergonomics: 65.7
+    discoverability: 82.1
+    operational_transparency: 35.7
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -6066,21 +6533,26 @@ score:
 screenshot: https://apis.io/screenshots/amazon-mediaconvert/amazon-mediaconvert-2026-06-20T171740.png
 security:
 - kind: authentication
-  name: Amazon Mediaconvert Authentication
+  name: Amazon MediaConvert Authentication
   slug: amazon-mediaconvert-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Mediaconvert Domain Security
+  name: Amazon MediaConvert Domain Security
   slug: amazon-mediaconvert-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Mediaconvert Vulnerability Disclosure
+  name: Amazon MediaConvert Vulnerability Disclosure
   slug: amazon-mediaconvert-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Mediaconvert Trust Center
+  name: Amazon MediaConvert Trust Center
   slug: amazon-mediaconvert-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 1
+skills:
+- name: transcode-video
+  slug: amazon-mediaconvert-transcode-video
+  url: https://artifacts.apis.io/amazon-mediaconvert/skills/amazon-mediaconvert-transcode-video.md
 slug: amazon-mediaconvert
 tags:
 - Amazon Web Services

@@ -13,37 +13,49 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.0
-  scored_at: '2026-11-06'
+  score: 15.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 9
+- acting_count: 7
   human_in_the_loop: 0
   name: Spacemesh Agentic Access
   operation_count: 26
   slug: spacemesh-agentic-access
-  summary_line: 26 operations · 9 acting
+  summary_line: 26 operations · 7 acting
 api_count: 2
 apis:
 - baseURL: https://api.spacemesh.network
@@ -139,7 +151,7 @@ common:
   type: Overlay
   url: overlays/spacemesh-v1-overlay.yaml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/spacemeshos/go-spacemesh/blob/develop/LICENSE
 - group: company
@@ -245,14 +257,14 @@ modified: '2026-07-21'
 name: Spacemesh
 nav: Providers
 network: true
-overview: 'Spacemesh publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including AccountService API, ActivationService API, LayerService API, and 5 more. Tagged areas include Company, Crypto Infrastructure, Blockchain, Cryptocurrency, and Proof of Space-Time.
+overview: 'Spacemesh publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AccountService API, ActivationService API, LayerService API, and 5 more. Tagged areas include Company, Crypto Infrastructure, Blockchain, Cryptocurrency, and Proof of Space-Time.
 
 
   The Spacemesh catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Spacemesh''s developer surface includes documentation, API reference, CLI, changelog, and 23 more developer resources.'
-random_paper: 17
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -268,9 +280,31 @@ rules:
   slug: spacemesh-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: base
+      contribution: 6.81
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.44
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -280,14 +314,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 43.5
-    developer_ergonomics: 32.7
+    contract_quality: 47.3
+    developer_ergonomics: 34.3
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 36.3
+  previous_composite: 37.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -303,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -320,8 +354,10 @@ skill_count: 2
 skills:
 - name: Read Spacemesh chain state
   slug: spacemesh-read-chain-state
+  url: https://artifacts.apis.io/spacemesh/skills/spacemesh-read-chain-state.md
 - name: Submit a Spacemesh transaction
   slug: spacemesh-submit-transaction
+  url: https://artifacts.apis.io/spacemesh/skills/spacemesh-submit-transaction.md
 slug: spacemesh
 tags:
 - Company

@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: POSTECH's own SAML 2.0 identity provider, entityID https://idpass.postech.ac.kr/idp/simplesamlphp, registered in KAFE (the Korea Access Federation, run on KREONET) since registrationInstant 2017-06-23
@@ -148,13 +160,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/postech/terms/postech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/postech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/postech/privacy/postech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/postech-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/postech/data-license/postech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/postech-data-license.yml
 created: '2026-06-03'
 description: 'Pohang University of Science and Technology (POSTECH) is a private research university in Pohang, North Gyeongsang, South Korea, founded in 1986 by the steelmaker POSCO and consistently ranked inside the QS world top 100. POSTECH operates no developer portal, no open-data program and no API it authored itself — but it is not empty, and three genuinely institution-operated machine-readable surfaces were verified live on 2026-08-30, all of them on POSTECH''s own network (141.223.0.0/16). The OASIS institutional repository serves a fully anonymous OAI-PMH 2.0 harvesting endpoint over a corpus of 106,805 records in twelve metadata formats across 163 sets, reaching back to 2014. POSTECH runs its own SAML 2.0 identity provider at idpass.postech.ac.kr, registered in the KAFE federation since 2017 and resolvable through eduGAIN, supporting the REFEDS Research and Scholarship entity category and asserting SIRTFI — machine-readable institutional infrastructure that almost nothing in
   this cohort catalogues. And POSTECH''s LMS publishes a live, public LTI 1.3 Advantage platform keyset and OAuth 2.0 token endpoint, which most institution-hosted Moodles keep unreachable. Everything else is a login wall or someone else''s platform: the PODIUM portal, admissions and certificate systems are gated; the DSpace REST interface sits behind a JavaScript bot challenge that returns 200 with a challenge shell; and the thesis pipeline runs through postech.dcollection.net, a tenancy on the KERIS-operated national dCollection platform, recorded here as a relationship rather than as POSTECH''s engineering.'
 finops:
 - has_sources: true
   method: generated
-  name: Postech Finops
+  name: Pohang University of Science and Technology Finops
   primary_unit: ''
   service_category: Education
   slug: postech-finops
@@ -170,21 +197,21 @@ modified: '2026-08-30'
 name: Pohang University of Science and Technology
 nav: Providers
 network: true
-overview: 'Pohang University of Science and Technology publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including OAI PMH API, and 4 more. Tagged areas include University, Higher Education, Education, South Korea, and Asia.
+overview: 'Pohang University of Science and Technology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including OAI PMH API, and 4 more. Tagged areas include University, Higher Education, Education, South Korea, and Asia.
 
 
   The Pohang University of Science and Technology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Pohang University of Science and Technology''s developer surface includes engineering blog, developer portal, authentication, code examples, and 16 more developer resources.'
+  Pohang University of Science and Technology''s developer surface includes engineering blog, developer portal, authentication, code examples, and 19 more developer resources.'
 plans:
-- name: Postech Plans Pricing
+- name: Pohang University of Science and Technology Plans Pricing
   plan_count: 2
   slug: postech-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 1
-  name: Postech Rate Limits
+  name: Pohang University of Science and Technology Rate Limits
   slug: postech-rate-limits
 rules:
 - authorship: generated
@@ -201,9 +228,20 @@ rules:
   slug: postech-rules
 score:
   band: thin
-  composite: 27.3
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 18.4
+      score: 19.8
+      weight: 0.15
+    base: 28.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.28
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
@@ -211,12 +249,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 22.3
-    developer_ergonomics: 33.3
+    contract_quality: 25.2
+    developer_ergonomics: 32.6
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -224,7 +262,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 27.3
+  previous_composite: 28.3
   provenance:
     conformance: first-party
     contracts:
@@ -237,9 +275,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -248,13 +286,13 @@ score:
 screenshot: https://apis.io/screenshots/postech/postech-2026-06-20T192013.png
 security:
 - kind: authentication
-  name: Postech Authentication
+  name: Pohang University of Science and Technology Authentication
   slug: postech-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Postech Domain Security
+  name: Pohang University of Science and Technology Domain Security
   slug: postech-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: postech
 tags:
 - University

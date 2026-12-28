@@ -20,26 +20,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 53.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 1
@@ -398,7 +410,7 @@ common:
   url: finops/snow-software-finops.yml
 - group: other
   href: https://artifacts.apis.io/snow-software/capabilities/snow-software-capability-edges.yml
-  title: ''
+  title: Snow Software Business Capability Map
   type: CapabilityMap
   url: capabilities/snow-software-capability-edges.yml
 - group: agent
@@ -436,6 +448,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/SnowSoftware
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/SnowSoftware/snowatlas-integrations
 - group: company
   title: ''
   type: Blog
@@ -452,6 +468,11 @@ common:
   title: ''
   type: About
   url: https://www.snowsoftware.com/company
+- group: other
+  href: https://artifacts.apis.io/snow-software/privacy/snow-software-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snow-software-privacy-policy.yml
 created: '2026-03-27'
 description: Snow Software (now Flexera Snow) is an IT asset and SaaS management platform providing visibility into software licenses, cloud spend, SaaS usage, and hardware assets across the enterprise. Snow Atlas is the cloud-native platform offering SAM (Software Asset Management), SaaS Management, Cloud License Management, and Commander for hybrid IT. The Snow Atlas REST APIs enable programmatic access to licenses, computers, SaaS applications, subscriptions, user accounts, agreements, and audit logs.
 examples:
@@ -669,18 +690,18 @@ modified: '2026-05-19'
 name: Snow Software
 nav: Providers
 network: true
-overview: 'Snow Software publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Assignments API, Compliance API, and 28 more. Tagged areas include Cloud License Management, FinOps, IT Asset Management, SaaS Management, and Software Asset Management.
+overview: 'Snow Software publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Applications API, Assignments API, Compliance API, and 28 more. Tagged areas include Cloud License Management, FinOps, IT Asset Management, SaaS Management, and Software Asset Management.
 
 
   The Snow Software catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Snow Software''s developer surface includes authentication, documentation, engineering blog, support, and 27 more developer resources.'
+  Snow Software''s developer surface includes authentication, documentation, engineering blog, support, and 29 more developer resources.'
 plans:
 - name: Snow Software Plans Pricing
   plan_count: 1
   slug: snow-software-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Snow Software Rate Limits
@@ -711,23 +732,40 @@ rules:
   slug: snow-software-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.73
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 67.5
-    developer_ergonomics: 35.7
+    contract_quality: 75.2
+    developer_ergonomics: 34.9
     discoverability: 66.7
-    operational_transparency: 18.4
-  previous_composite: 36.3
+    operational_transparency: 19.0
+  previous_composite: 44.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -742,13 +780,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/snow-software/snow-software-2026-06-20T194211.png
 security:
 - kind: authentication

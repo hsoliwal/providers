@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -185,7 +197,7 @@ modified: '2026-07-19'
 name: Gradient
 nav: Providers
 network: true
-overview: 'Gradient publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Completions API, Models API, and Chat Completions API. Tagged areas include Company, Web3, Artificial Intelligence, Machine Learning, and Inference.
+overview: 'Gradient publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Completions API, Models API, and Chat Completions API. Tagged areas include Company, Web3, Artificial Intelligence, Machine Learning, and Inference.
 
 
   The Gradient catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -208,9 +220,26 @@ rules:
   slug: gradient-rules
 score:
   band: emerging
-  composite: 25.7
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.76
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -220,11 +249,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 14.6
-    developer_ergonomics: 54.2
+    contract_quality: 15.9
+    developer_ergonomics: 55.2
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 25.7
+    operational_transparency: 19.0
+  previous_composite: 25.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -240,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -256,13 +285,15 @@ security:
 - kind: domain-security
   name: Gradient Domain Security
   slug: gradient-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Run a chat completion on Gradient Cloud
   slug: gradient-chat-completion
+  url: https://artifacts.apis.io/gradient/skills/gradient-chat-completion.md
 - name: Run a text completion on Gradient Cloud
   slug: gradient-text-completion
+  url: https://artifacts.apis.io/gradient/skills/gradient-text-completion.md
 slug: gradient
 tags:
 - Company

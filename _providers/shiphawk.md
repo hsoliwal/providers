@@ -23,26 +23,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: ShipHawk's public REST API. Key-based authentication (X-Api-Key header or api_key query parameter), JSON request and response bodies, POST used for both create and update (no PUT/PATCH). Resources cov
@@ -181,6 +193,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/shiphawk-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/shiphawk/terms/shiphawk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shiphawk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shiphawk/privacy/shiphawk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shiphawk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shiphawk/eligibility/shiphawk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shiphawk-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/shiphawk/data-license/shiphawk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shiphawk-data-license.yml
 created: '2026-08-27'
 description: ShipHawk is a Santa Barbara, California shipping and warehouse automation platform for high-volume eCommerce, wholesale and manufacturing shippers. It combines a multi-carrier transportation management system (TMS), a warehouse management system (WMS), packing and rate optimization, and shipping business rules, and it plugs into ERPs including NetSuite, Acumatica, Infor, Microsoft Dynamics 365, Sage and SAP. ShipHawk publishes a public REST API (v4) covering rating, address validation, orders, proposed shipments, shipments, SKUs, handling units, material containers, warehouses, workstations, documents (labels, BOLs, commercial invoices, packing slips), tracking and webhooks, documented in a single Slate reference at docs.shiphawk.com and served from shiphawk.com/api/v4 with a shared sandbox at sandbox.shiphawk.com.
 image: https://shiphawk.com/wp-content/uploads/2022/03/ShipHawk-favicon_2.png
@@ -195,21 +227,32 @@ overview: 'ShipHawk is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The ShipHawk catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  ShipHawk''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 21 more developer resources.'
+  ShipHawk''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 25 more developer resources.'
 plans:
-- name: Shiphawk Plans Pricing
+- name: ShipHawk Plans Pricing
   plan_count: 0
   slug: shiphawk-plans-pricing
 random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Shiphawk Rate Limits
+  name: ShipHawk Rate Limits
   slug: shiphawk-rate-limits
 score:
   band: thin
-  composite: 35.0
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 20.4
+      score: 16.0
+      weight: 0.15
+    base: 37.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.49
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -217,13 +260,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 35.0
+    operational_transparency: 33.3
+  previous_composite: 36.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -232,9 +275,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -243,11 +286,11 @@ score:
 screenshot: https://apis.io/screenshots/shiphawk/shiphawk-2026-09-02T155221.png
 security:
 - kind: authentication
-  name: Shiphawk Authentication
+  name: ShipHawk Authentication
   slug: shiphawk-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Shiphawk Domain Security
+  name: ShipHawk Domain Security
   slug: shiphawk-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: shiphawk

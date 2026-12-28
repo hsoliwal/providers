@@ -16,70 +16,83 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 3
+- acting_count: 15
   human_in_the_loop: 0
-  name: Google Marketing Platform Agentic Access
-  operation_count: 5
+  name: Google Marketing Platform Admin Agentic Access
+  operation_count: 26
   slug: google-marketing-platform-agentic-access
-  summary_line: 5 operations · 3 acting
+  summary_line: 26 operations · 15 acting
 api_count: 1
 apis:
 - baseURL: https://marketingplatformadmin.googleapis.com
   baseurl_source: declared
-  description: The V1alpha API from Google Marketing Platform Admin — 4 operation(s) for v1alpha.
-  name: Google Marketing Platform Admin V1alpha API
-  slug: google-marketing-platform-v1alpha-api
-- baseURL: https://marketingplatformadmin.googleapis.com
-  baseurl_source: declared
-  description: The AdminAccessBindings API from Google Marketing Platform Admin — 2 operation(s) for adminaccessbindings.
-  name: Google Marketing Platform Admin Admin Access Bindings API
-  slug: google-marketing-platform-adminaccessbindings-api
-- baseURL: https://marketingplatformadmin.googleapis.com
-  baseurl_source: declared
-  description: The AnalyticsAccountLinks API from Google Marketing Platform Admin — 3 operation(s) for analyticsaccountlinks.
-  name: Google Marketing Platform Admin Analytics Account Links API
-  slug: google-marketing-platform-analyticsaccountlinks-api
-- baseURL: https://marketingplatformadmin.googleapis.com
-  baseurl_source: declared
-  description: The Members API from Google Marketing Platform Admin — 2 operation(s) for members.
-  name: Google Marketing Platform Admin Members API
-  slug: google-marketing-platform-members-api
-- baseURL: https://marketingplatformadmin.googleapis.com
-  baseurl_source: declared
   description: The Organizations API from Google Marketing Platform Admin — 3 operation(s) for organizations.
   name: Google Marketing Platform Admin Organizations API
+  phrasing_intents:
+  - id: marketingplatformadmin.organizations.get
+    intent: Look up a GMP organization
+    question: What are the details of a particular Google Marketing Platform organization?
+  - id: marketingplatformadmin.organizations.list
+    intent: List GMP organizations
+    question: Which Google Marketing Platform organizations do I have access to?
+  - id: marketingplatformadmin.organizations.findSalesPartnerManagedClients
+    intent: List a sales partner's managed clients
+    question: Which end clients does a sales partner organization manage?
+  - id: marketingplatformadmin.organizations.reportPropertyUsage
+    intent: Report property usage for a month
+    question: How much did each property in my organization use last month?
+  - id: marketingplatformadmin.organizations.adminAccessBindings.list
+    intent: List admin access bindings
+    question: Who has admin access to my organization?
+  - id: marketingplatformadmin.organizations.adminAccessBindings.create
+    intent: Grant admin access to a user or group
+    question: How do I give a user admin access to my organization?
+  - id: marketingplatformadmin.organizations.adminAccessBindings.get
+    intent: Look up an admin access binding
+    question: What roles does a specific admin access binding grant?
+  - id: marketingplatformadmin.organizations.adminAccessBindings.patch
+    intent: Update an admin access binding
+    question: How do I change the roles on an existing admin access binding?
+  phrasing_ops: 22
   slug: google-marketing-platform-organizations-api
-- baseURL: https://marketingplatformadmin.googleapis.com
-  baseurl_source: declared
-  description: The User Groups API from Google Marketing Platform Admin — 2 operation(s) for user groups.
-  name: Google Marketing Platform Admin User Groups API
-  slug: google-marketing-platform-user-groups-api
-artifact_total: 71
+artifact_total: 66
 collections:
 - collection_type: postman
   name: Google Marketing Platform Admin V1alpha API
@@ -152,7 +165,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://marketingplatform.google.com/about/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -344,6 +357,39 @@ common:
   title: ''
   type: IssueTracker
   url: https://issuetracker.google.com/issues/new?component=1603054
+- group: commercial
+  href: https://artifacts.apis.io/google-marketing-platform/terms/google-marketing-platform-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-marketing-platform-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-marketing-platform/privacy/google-marketing-platform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-marketing-platform-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/google-marketing-platform/deprecation/google-marketing-platform-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/google-marketing-platform-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-marketing-platform/eligibility/google-marketing-platform-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-marketing-platform-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-marketing-platform/data-license/google-marketing-platform-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-marketing-platform-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/google-marketing-solutions/adspace_agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/google-marketing-solutions/scene-machine
 created: '2026-03-13'
 description: The Google Marketing Platform Admin API provides programmatic access to manage links between Google Marketing Platform organizations and Google Analytics accounts. It enables creating, updating, deleting, and listing organization links and managing service levels for integrated marketing analytics.
 examples:
@@ -377,7 +423,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Google Marketing Platform Finops
+  name: Google Marketing Platform Admin Finops
   primary_unit: ''
   service_category: ''
   slug: google-marketing-platform-finops
@@ -492,21 +538,21 @@ modified: '2026-08-13'
 name: Google Marketing Platform Admin
 nav: Providers
 network: true
-overview: 'Google Marketing Platform Admin publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including V1alpha API, Admin Access Bindings API, Analytics Account Links API, and 3 more. Tagged areas include Analytics, Google Marketing Platform, Marketing, Organization Management, and Platform Administration.
+overview: 'Google Marketing Platform Admin is listed with 1 API on the [APIs.io](https://apis.io/) network: Organizations API. Tagged areas include Analytics, Google Marketing Platform, Marketing, Organization Management, and Platform Administration.
 
 
   The Google Marketing Platform Admin catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Marketing Platform Admin''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, pricing, engineering blog, and 48 more developer resources.'
+  Google Marketing Platform Admin''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, pricing, engineering blog, and 55 more developer resources.'
 plans:
-- name: Google Marketing Platform Plans Pricing
+- name: Google Marketing Platform Admin Plans Pricing
   plan_count: 0
   slug: google-marketing-platform-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 4
-  name: Google Marketing Platform Rate Limits
+  name: Google Marketing Platform Admin Rate Limits
   slug: google-marketing-platform-rate-limits
 rules:
 - authorship: generated
@@ -521,16 +567,16 @@ rules:
     warn: 3
   slug: google-marketing-platform-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 112
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Google Marketing Platform Admin API Rules
-  rule_count: 71
+  rule_count: 64
   severity_counts:
-    error: 61
+    error: 62
     hint: 0
-    info: 5
-    warn: 5
+    info: 1
+    warn: 1
   slug: google-marketing-platform-rules
 - authorship: generated
   effective_rule_count: 56
@@ -545,42 +591,59 @@ rules:
     warn: 6
   slug: google-marketing-platform-spectral-rules
 scopes:
-- name: Google Marketing Platform Scopes
+- name: Google Marketing Platform Admin Scopes
   scope_count: 2
   slug: google-marketing-platform-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: strong
-  composite: 61.2
+  band: exemplar
+  composite: 70.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.28
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 49
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 63.5
-    developer_ergonomics: 66.1
-    discoverability: 66.1
-    operational_transparency: 84.2
+    contract_quality: 83.0
+    developer_ergonomics: 71.0
+    discoverability: 76.8
+    operational_transparency: 83.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.4
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 6
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
     skills: derived
   regulatory:
@@ -588,9 +651,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -598,27 +661,31 @@ score:
 screenshot: https://apis.io/screenshots/google-marketing-platform/google-marketing-platform-2026-06-20T182213.png
 security:
 - kind: authentication
-  name: Google Marketing Platform Authentication
+  name: Google Marketing Platform Admin Authentication
   slug: google-marketing-platform-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Google Marketing Platform Domain Security
+  name: Google Marketing Platform Admin Domain Security
   slug: google-marketing-platform-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Marketing Platform Vulnerability Disclosure
+  name: Google Marketing Platform Admin Vulnerability Disclosure
   slug: google-marketing-platform-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4
 skills:
 - name: audit-organization-links
   slug: google-marketing-platform-audit-organization-links
+  url: https://artifacts.apis.io/google-marketing-platform/skills/google-marketing-platform-audit-organization-links.md
 - name: link-analytics-account
   slug: google-marketing-platform-link-analytics-account
+  url: https://artifacts.apis.io/google-marketing-platform/skills/google-marketing-platform-link-analytics-account.md
 - name: manage-organization-admins
   slug: google-marketing-platform-manage-organization-admins
+  url: https://artifacts.apis.io/google-marketing-platform/skills/google-marketing-platform-manage-organization-admins.md
 - name: set-property-service-level
   slug: google-marketing-platform-set-property-service-level
+  url: https://artifacts.apis.io/google-marketing-platform/skills/google-marketing-platform-set-property-service-level.md
 slug: google-marketing-platform
 tags:
 - Analytics
@@ -633,5 +700,5 @@ use_cases:
   name: Service Tier Management
 - description: List and audit all Marketing Platform organizations and their linked Analytics accounts for governance.
   name: Organization Auditing
-website: https://www.google.com/
+website: https://marketingplatform.google.com/about/
 ---

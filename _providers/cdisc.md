@@ -13,33 +13,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -56,51 +68,176 @@ apis:
   baseurl_source: declared
   description: Analysis Data Model standards
   name: cdisc ADaM API
+  phrasing_intents:
+  - id: listAdamVersions
+    intent: List ADaM standard versions
+    question: Which versions of the ADaM analysis model standard are published?
+  - id: getAdamVersion
+    intent: Get an ADaM standard version
+    question: How do I get the ADaM standard metadata for a specific version?
+  phrasing_ops: 2
   slug: cdisc-adam-api
 - baseURL: https://library.cdisc.org/api
   baseurl_source: declared
   description: CDISC Biomedical Concepts (COSMOS)
   name: cdisc Biomedical Concepts API
+  phrasing_intents:
+  - id: listBiomedicalConcepts
+    intent: List biomedical concepts
+    question: What biomedical concepts are in the CDISC COSMOS catalog?
+  - id: getBiomedicalConcept
+    intent: Get a biomedical concept
+    question: What is the definition of a biomedical concept?
+  phrasing_ops: 2
   slug: cdisc-biomedical-concepts-api
 - baseURL: https://library.cdisc.org/api
   baseurl_source: declared
   description: Clinical Data Acquisition Standards Harmonization
   name: cdisc CDASH API
+  phrasing_intents:
+  - id: listCdashVersions
+    intent: List published CDASH standard versions
+    question: Which versions of the CDASH standard are published?
+  phrasing_ops: 1
   slug: cdisc-cdash-api
 - baseURL: https://library.cdisc.org/api
   baseurl_source: declared
   description: CDISC standards product catalog
   name: cdisc Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List all CDISC standards products
+    question: What SDTM, ADaM and CDASH standards products are available?
+  phrasing_ops: 1
   slug: cdisc-products-api
 - baseURL: https://library.cdisc.org/api
   baseurl_source: declared
   description: Study Data Tabulation Model standards
   name: cdisc SDTM API
+  phrasing_intents:
+  - id: listSdtmVersions
+    intent: List SDTM standard versions
+    question: Which versions of the SDTM standard are published?
+  - id: getSdtmVersion
+    intent: Get SDTM standard metadata for a version
+    question: What does the SDTM standard look like in version 3-4?
+  - id: listSdtmClasses
+    intent: List SDTM domain classes for a version
+    question: What domain classes does SDTM version 3-3 include?
+  - id: listSdtmDatasets
+    intent: List SDTM domains for a version
+    question: Which SDTM domains (AE, CM, DM, etc.) are in version 3-4?
+  - id: getSdtmDataset
+    intent: Get an SDTM domain specification
+    question: What variables make up the AE domain in SDTM 3-3?
+  phrasing_ops: 5
   slug: cdisc-sdtm-api
 - baseURL: https://library.cdisc.org/api
   baseurl_source: declared
   description: CDISC controlled terminology
   name: cdisc Terminology API
+  phrasing_intents:
+  - id: listTerminologyPackages
+    intent: List controlled terminology packages
+    question: Which CDISC controlled terminology packages are published?
+  - id: listCodelists
+    intent: List codelists in a terminology package
+    question: What codelists are in a specific controlled terminology package?
+  phrasing_ops: 2
   slug: cdisc-terminology-api
 - baseURL: https://library.cdisc.org/api
   baseurl_source: declared
   description: The About API from Cdisc — 1 operation(s) for about.
   name: Cdisc About API
+  phrasing_intents:
+  - id: about_about_get
+    intent: Get information about the API
+    question: What does the Dataset-JSON API document say about itself?
+  phrasing_ops: 1
   slug: cdisc-about-api
-- baseURL: https://library.cdisc.org/api
-  baseurl_source: declared
+- baseURL: https://virtserver.swaggerhub.com/CDISC1/cdisc-library/1.5
+  baseurl_source: contract
   description: The Analysis Results Standards (ARS) API from Cdisc — 17 operation(s) for analysis results standards (ars).
   name: Cdisc Analysis Results Standards (ARS) API
+  phrasing_intents:
+  - id: api.products.ars.get_packages
+    intent: List ARS packages
+    question: Which Analysis Results Standard packages are available?
+  - id: api.products.ars.get_package_reportingevents
+    intent: List reporting events in an ARS package
+    question: What reporting events does a given ARS package contain?
+  - id: api.products.ars.get_package_reportingevent
+    intent: Get a reporting event
+    question: What does a specific reporting event in an ARS package contain?
+  - id: api.products.ars.get_package_reportingevent_analysisset
+    intent: Get an analysis set for a reporting event
+    question: What analysis sets are defined for a reporting event?
+  - id: api.products.ars.get_package_reportingevent_datasubset
+    intent: Get a data subset for a reporting event
+    question: What data subsets are defined for a reporting event?
+  - id: api.products.ars.get_package_reportingevent_analysisgrouping
+    intent: Get an analysis grouping for a reporting event
+    question: What analysis groupings are defined for a reporting event?
+  - id: api.products.ars.get_package_reportingevent_analysisgrouping_analysisgrou
+    intent: Get an analysis group in a grouping
+    question: What does a single analysis group in a grouping contain?
+  - id: api.products.ars.get_package_reportingevent_method
+    intent: Get an analysis method for a reporting event
+    question: What method is used for a reporting event?
+  phrasing_ops: 17
   slug: cdisc-analysis-results-standards-ars-api
 - baseURL: https://library.cdisc.org/api
   baseurl_source: declared
   description: Routes that form the production specification.
   name: Cdisc Production API
+  phrasing_intents:
+  - id: create_study_v3_studyDefinitions_post
+    intent: Create a study definition
+    question: How do I create a new study with its full definition in one call?
+  - id: update_study_v3_studyDefinitions__studyId__put
+    intent: Update a study definition
+    question: How do I replace a study's full definition?
+  - id: read_full_study_v3_studyDefinitions__studyId__get
+    intent: Get a study definition
+    question: How do I fetch a study with all its child elements?
+  - id: read_study_history_v3_studyDefinitions__studyId__history_get
+    intent: Get a study's change history
+    question: What changes have been made to a study over time?
+  - id: search_study_design_v3_studyDesigns_get
+    intent: List a study's designs
+    question: What study designs exist for a given study?
+  phrasing_ops: 5
   slug: cdisc-production-api
 - baseURL: https://library.cdisc.org/api
   baseurl_source: declared
   description: The Studies API from Cdisc — 11 operation(s) for studies.
   name: Cdisc Studies API
+  phrasing_intents:
+  - id: studies_studies_get
+    intent: List studies
+    question: Which CDISC studies do I have in Dataset-JSON?
+  - id: add_study_studies_post
+    intent: Create a study
+    question: How do I add a new study to Dataset-JSON?
+  - id: study_studies__studyOID__get
+    intent: Get a study
+    question: What are the details of one study?
+  - id: update_study_studies__studyOID__put
+    intent: Update a study
+    question: How do I rename an existing study?
+  - id: delete_study_studies__studyOID__delete
+    intent: Delete a study
+    question: How do I delete a study?
+  - id: add_snapshot_studies__studyOID__snapshots_post
+    intent: Take a study snapshot
+    question: How do I capture a study's state as a snapshot?
+  - id: snapshots_studies__studyOID__snapshots_get
+    intent: List a study's snapshots
+    question: What snapshots exist for a study?
+  - id: snapshot_studies__studyOID__snapshots__snapshotID__get
+    intent: Get a study snapshot
+    question: What does one snapshot of a study contain?
+  phrasing_ops: 23
   slug: cdisc-studies-api
 artifact_total: 30
 collections:
@@ -126,6 +263,11 @@ collections:
   name: CDISC Library ADaM Terminology API
   slug: open-cdisc-terminology-api
 common:
+- group: other
+  href: https://artifacts.apis.io/cdisc/capabilities/cdisc-capability-edges.yml
+  title: Cdisc Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cdisc-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -208,6 +350,10 @@ common:
   title: ''
   type: Signup
   url: https://www.cdisc.org/cdisc-library/api-account-request
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.cdisc.org/partners
 - group: company
   title: ''
   type: Blog
@@ -303,6 +449,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.cdisc.org/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/cdisc/terms/cdisc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cdisc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cdisc/privacy/cdisc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cdisc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cdisc/eligibility/cdisc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cdisc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cdisc/data-license/cdisc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cdisc-data-license.yml
 created: '2026-04-07'
 description: CDISC Library uses linked data and a REST API to deliver CDISC standards metadata to software applications that automate standards-based processes. CDISC Library provides access to new relationships between standards as well as a substantially increased number of versioned CDISC standards and controlled terminology packages.
 finops:
@@ -328,18 +494,18 @@ modified: '2026-09-17'
 name: Cdisc
 nav: Providers
 network: true
-overview: 'Cdisc publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including ADaM API, Biomedical Concepts API, CDASH API, and 8 more. Tagged areas include Clinical Trials, Standards, Life Sciences, Pharma, and Healthcare.
+overview: 'Cdisc publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including ADaM API, Biomedical Concepts API, CDASH API, and 8 more. Tagged areas include Clinical Trials, Standards, Life Sciences, Pharma, and Healthcare.
 
 
   The Cdisc catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cdisc''s developer surface includes authentication, developer portal, getting-started guide, documentation, support, changelog, signup flow, and 32 more developer resources.'
+  Cdisc''s developer surface includes authentication, developer portal, getting-started guide, documentation, support, changelog, signup flow, and 38 more developer resources.'
 plans:
 - name: Cdisc Plans Pricing
   plan_count: 0
   slug: cdisc-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Cdisc Rate Limits
@@ -358,9 +524,26 @@ rules:
   slug: cdisc-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 12.1
+      score: 16.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.79
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
@@ -368,13 +551,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 14.4
-    contract_quality: 57.6
-    developer_ergonomics: 69.6
+    contract_quality: 65.9
+    developer_ergonomics: 70.3
     discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 49.6
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,9 +579,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -411,10 +600,13 @@ skill_count: 3
 skills:
 - name: cdisc-read-analysis-results
   slug: cdisc-read-analysis-results
+  url: https://artifacts.apis.io/cdisc/skills/cdisc-read-analysis-results.md
 - name: cdisc-resolve-variable-terminology
   slug: cdisc-resolve-variable-terminology
+  url: https://artifacts.apis.io/cdisc/skills/cdisc-resolve-variable-terminology.md
 - name: cdisc-validate-with-core
   slug: cdisc-validate-with-core
+  url: https://artifacts.apis.io/cdisc/skills/cdisc-validate-with-core.md
 slug: cdisc
 tags:
 - Clinical Trials

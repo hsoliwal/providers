@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Quicknode Agentic Access
+  name: QuickNode Agentic Access
   operation_count: 22
   slug: quicknode-agentic-access
   summary_line: 22 operations · 13 acting
@@ -147,7 +159,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/quicknode/capabilities/quicknode-capability-edges.yml
-  title: ''
+  title: QuickNode Business Capability Map
   type: CapabilityMap
   url: capabilities/quicknode-capability-edges.yml
 - group: company
@@ -156,7 +168,7 @@ common:
   url: https://www.quicknode.com/blog
 - group: other
   href: https://artifacts.apis.io/quicknode/a2a/quicknode-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/quicknode-a2a.yml
 - group: agent
@@ -215,12 +227,25 @@ common:
   title: ''
   type: Support
   url: https://www.quicknode.com/contact-us
+- group: other
+  href: https://artifacts.apis.io/quicknode/compliance/quicknode-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/quicknode-compliance.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.quicknode.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://quicknode.com/.well-known/agent-skills/index.json
 created: '2026-05-08'
 description: QuickNode is a multi-chain Web3 infrastructure provider supporting 77+ blockchains via JSON-RPC, REST, and gRPC. Core products include high-performance RPC nodes, Streams (real-time event streaming), Webhooks, IPFS, a Key-Value Store, and a Marketplace of add-ons.
 finops:
 - has_sources: true
   method: generated
-  name: Quicknode Finops
+  name: QuickNode Finops
   primary_unit: ''
   service_category: Web3
   slug: quicknode-finops
@@ -237,7 +262,7 @@ json_schemas:
   property_count: 8
   slug: quicknode-stream
 json_structures:
-- name: Quicknode Structure
+- name: QuickNode Structure
   property_count: 0
   slug: quicknode-structure
 jsonld:
@@ -250,21 +275,21 @@ modified: '2026-10-06'
 name: QuickNode
 nav: Providers
 network: true
-overview: 'QuickNode publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core RPC API, Account API, Batch API, and 9 more. Tagged areas include Web3, Blockchain, RPC, Streams, and IPFS.
+overview: 'QuickNode publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Core RPC API, Account API, Batch API, and 9 more. Tagged areas include Web3, Blockchain, RPC, Streams, and IPFS.
 
 
   The QuickNode catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  QuickNode''s developer surface includes engineering blog, authentication, support, and 12 more developer resources.'
+  QuickNode''s developer surface includes engineering blog, authentication, support, and 15 more developer resources.'
 plans:
-- name: Quicknode Plans Pricing
+- name: QuickNode Plans Pricing
   plan_count: 5
   slug: quicknode-plans-pricing
 random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Quicknode Rate Limits
+  name: QuickNode Rate Limits
   slug: quicknode-rate-limits
 rules:
 - authorship: generated
@@ -292,9 +317,26 @@ rules:
   slug: quicknode-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.1
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 15.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.73
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 58.5
     catalog_earned_first_party: 0.0
     catalog_gap: 56.5
@@ -302,13 +344,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 54.3
-    developer_ergonomics: 28.6
-    discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 35.1
+    contract_quality: 55.9
+    developer_ergonomics: 34.2
+    discoverability: 78.6
+    operational_transparency: 21.4
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     contracts:
@@ -321,9 +363,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -331,19 +373,19 @@ score:
 screenshot: https://apis.io/screenshots/quicknode/quicknode-2026-06-20T192434.png
 security:
 - kind: authentication
-  name: Quicknode Authentication
+  name: QuickNode Authentication
   slug: quicknode-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Quicknode Domain Security
+  name: QuickNode Domain Security
   slug: quicknode-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Quicknode Vulnerability Disclosure
+  name: QuickNode Vulnerability Disclosure
   slug: quicknode-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Quicknode Trust Center
+  name: QuickNode Trust Center
   slug: quicknode-trust-center
   summary_line: trust center published
 slug: quicknode

@@ -12,40 +12,52 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 82
+- acting_count: 81
   human_in_the_loop: 4
-  name: Blindinsight Agentic Access
+  name: BlindInsight Agentic Access
   operation_count: 127
   slug: blindinsight-agentic-access
-  summary_line: 127 operations · 82 acting · 4 human-in-the-loop
+  summary_line: 127 operations · 81 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.app.blindinsight.io
@@ -332,14 +344,14 @@ modified: '2026-07-18'
 name: BlindInsight
 nav: Providers
 network: true
-overview: 'BlindInsight publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Blindllm API, Blindllm Queries API, and 16 more. Tagged areas include Company, Security, Encryption, Privacy, and Confidential Computing.
+overview: 'BlindInsight publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Accounts API, Blindllm API, Blindllm Queries API, and 16 more. Tagged areas include Company, Security, Encryption, Privacy, and Confidential Computing.
 
 
   The BlindInsight catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   BlindInsight''s developer surface includes authentication, CLI, sandbox, documentation, API reference, getting-started guide, signup flow, and 18 more developer resources.'
-random_paper: 7
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -355,23 +367,40 @@ rules:
   slug: blindinsight-rules
 score:
   band: thin
-  composite: 37.9
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.25
+      facet: regulatory
+      mean: 15.1
+      score: 13.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.0
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 56.3
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 36.8
+    operational_transparency: 4.8
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -387,9 +416,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -397,21 +426,24 @@ score:
 screenshot: https://apis.io/screenshots/blindinsight/blindinsight-2026-07-25T203316.png
 security:
 - kind: authentication
-  name: Blindinsight Authentication
+  name: BlindInsight Authentication
   slug: blindinsight-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Blindinsight Domain Security
+  name: BlindInsight Domain Security
   slug: blindinsight-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Ingest encrypted records into Blind Insight
   slug: blindinsight-ingest-encrypted-records
+  url: https://artifacts.apis.io/blindinsight/skills/blindinsight-ingest-encrypted-records.md
 - name: Search and decrypt Blind Insight records
   slug: blindinsight-search-encrypted-data
+  url: https://artifacts.apis.io/blindinsight/skills/blindinsight-search-encrypted-data.md
 - name: Share keys and grant access in Blind Insight
   slug: blindinsight-share-keys-and-grant-access
+  url: https://artifacts.apis.io/blindinsight/skills/blindinsight-share-keys-and-grant-access.md
 slug: blindinsight
 tags:
 - Company

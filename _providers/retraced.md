@@ -15,30 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 37.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -189,7 +201,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/retraced/capabilities/retraced-capability-edges.yml
-  title: ''
+  title: Retraced Business Capability Map
   type: CapabilityMap
   url: capabilities/retraced-capability-edges.yml
 - group: company
@@ -303,6 +315,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/retraced-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/retraced/privacy/retraced-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/retraced-privacy-policy.yml
 created: '2026-07-17'
 description: Retraced is an AI-first supply chain transparency and compliance platform for the fashion and textile industry. It helps brands and suppliers manage multi-tier traceability (fiber to finish), certified-materials validation, material composition, Digital Product Passports, supplier collaboration, and regulatory compliance across frameworks such as CSDDD, AGEC, and LKSG. Retraced exposes a versioned Public API v2 for machine-to-machine access to products (styles), bills of materials, material composition, certificates, companies with ESG data, supply chains, files, and Order Hub purchase/sales orders — the same data model that powers the Retraced dashboard. Backed by Partech.
 image: https://cdn.shopify.com/s/files/1/0568/3524/4150/files/iso-retraced.svg?v=1760701227
@@ -311,13 +328,13 @@ modified: '2026-07-20'
 name: Retraced
 nav: Providers
 network: true
-overview: 'Retraced publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Certificates API, Companies API, Files API, and 14 more. Tagged areas include Company, Applicative Saas, Supply Chain, Sustainability, and Compliance.
+overview: 'Retraced publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Certificates API, Companies API, Files API, and 14 more. Tagged areas include Company, Applicative Saas, Supply Chain, Sustainability, and Compliance.
 
 
   The Retraced catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Retraced''s developer surface includes documentation, API reference, getting-started guide, changelog, support, authentication, sandbox, and 18 more developer resources.'
+  Retraced''s developer surface includes documentation, API reference, getting-started guide, changelog, support, authentication, sandbox, and 19 more developer resources.'
 random_paper: 2
 rules:
 - authorship: generated
@@ -334,9 +351,26 @@ rules:
   slug: retraced-rules
 score:
   band: thin
-  composite: 38.2
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.04
+      facet: regulatory
+      mean: 15.1
+      score: 22.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -344,13 +378,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 35.8
-    developer_ergonomics: 63.7
+    contract_quality: 39.0
+    developer_ergonomics: 62.2
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 38.2
+    operational_transparency: 14.3
+  previous_composite: 38.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -366,9 +400,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -387,10 +421,13 @@ skill_count: 3
 skills:
 - name: Retrieve Digital Product Passport data (DPP / label provider)
   slug: retraced-dpp-label-provider
+  url: https://artifacts.apis.io/retraced/skills/retraced-dpp-label-provider.md
 - name: Manage orders in Retraced Order Hub
   slug: retraced-manage-orders
+  url: https://artifacts.apis.io/retraced/skills/retraced-manage-orders.md
 - name: Manage products (styles) in Retraced
   slug: retraced-manage-products
+  url: https://artifacts.apis.io/retraced/skills/retraced-manage-products.md
 slug: retraced
 tags:
 - Company

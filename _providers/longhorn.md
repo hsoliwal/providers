@@ -22,26 +22,38 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -150,7 +162,7 @@ common:
   url: finops/longhorn-finops.yml
 - group: other
   href: https://artifacts.apis.io/longhorn/capabilities/longhorn-capability-edges.yml
-  title: ''
+  title: Longhorn Business Capability Map
   type: CapabilityMap
   url: capabilities/longhorn-capability-edges.yml
 - group: operate
@@ -170,7 +182,7 @@ common:
   type: ContributionGuide
   url: https://github.com/longhorn/longhorn/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/longhorn/longhorn/blob/master/LICENSE
 - group: agent
@@ -190,46 +202,56 @@ common:
   url: authentication/longhorn-authentication.yml
 - group: design
   href: https://artifacts.apis.io/longhorn/json-ld/longhorn-context.jsonld
-  title: ''
+  title: Longhorn JSON-LD Context
   type: JSONLD
   url: json-ld/longhorn-context.jsonld
 - group: docs
   href: https://artifacts.apis.io/longhorn/json-schema/longhorn-volume-schema.json
-  title: ''
+  title: Longhorn Volume JSON Schema
   type: JSONSchema
   url: json-schema/longhorn-volume-schema.json
 - group: company
-  title: ''
+  title: Longhorn Website
   type: Website
   url: https://longhorn.io/
 - group: docs
-  title: ''
+  title: Longhorn Documentation
   type: Documentation
   url: https://longhorn.io/docs/
 - group: start
-  title: ''
+  title: Longhorn Quick Installation
   type: GettingStarted
   url: https://longhorn.io/docs/1.11.1/deploy/install/
 - group: company
-  title: ''
+  title: Longhorn Blog
   type: Blog
   url: https://longhorn.io/blog/
 - group: operate
-  title: ''
+  title: Longhorn Releases
   type: ChangeLog
   url: https://github.com/longhorn/longhorn/releases
 - group: build
-  title: ''
+  title: Longhorn GitHub Organization
   type: GitHubOrganization
   url: https://github.com/longhorn
 - group: build
-  title: ''
+  title: Longhorn GitHub Repository
   type: GitHubRepository
   url: https://github.com/longhorn/longhorn
 - group: operate
-  title: ''
+  title: Longhorn Community
   type: Community
   url: https://longhorn.io/community/
+- group: commercial
+  href: https://artifacts.apis.io/longhorn/terms/longhorn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/longhorn-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/longhorn/data-license/longhorn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/longhorn-data-license.yml
 created: '2026-03-16'
 description: Longhorn is a CNCF incubating lightweight, reliable, and easy-to-use distributed block storage system for Kubernetes. It creates a dedicated storage controller for each volume and replicates data across multiple nodes for high availability. Longhorn supports snapshots, backups to S3-compatible storage, disaster recovery, and recurring backup schedules.
 finops:
@@ -255,18 +277,18 @@ modified: '2026-05-19'
 name: Longhorn
 nav: Providers
 network: true
-overview: 'Longhorn publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including BackingImages API, Backups API, EngineImages API, and 6 more. Tagged areas include Backup, Block Storage, Cloud-Native, Incubating, and Kubernetes.
+overview: 'Longhorn publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including BackingImages API, Backups API, EngineImages API, and 6 more. Tagged areas include Backup, Block Storage, Cloud-Native, Incubating, and Kubernetes.
 
 
   The Longhorn catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Longhorn''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, and 18 more developer resources.'
+  Longhorn''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, and 20 more developer resources.'
 plans:
 - name: Longhorn Plans Pricing
   plan_count: 3
   slug: longhorn-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: Longhorn Rate Limits
@@ -285,9 +307,31 @@ rules:
   slug: longhorn-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.44
+      facet: regulatory
+      mean: 15.1
+      score: 18.0
+      weight: 0.15
+    - against: base
+      contribution: 6.09
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.92
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 54.7
     catalog_earned_first_party: 0.0
     catalog_gap: 60.4
@@ -295,16 +339,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 60.2
-    developer_ergonomics: 41.7
-    discoverability: 64.3
-    operational_transparency: 39.5
+    contract_quality: 67.5
+    developer_ergonomics: 40.7
+    discoverability: 57.1
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 43.5
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     contracts:
@@ -317,9 +361,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -341,6 +385,6 @@ tags:
 - Cloud-Native
 - Incubating
 - Kubernetes
-- PersistentVolumes
+- Persistent Volumes
 website: https://longhorn.io/
 ---

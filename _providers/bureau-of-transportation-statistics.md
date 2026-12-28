@@ -18,34 +18,46 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bureau Of Transportation Statistics Agentic Access
+  name: Bureau of Transportation Statistics Agentic Access
   operation_count: 22
   slug: bureau-of-transportation-statistics-agentic-access
   summary_line: 22 operations
@@ -62,6 +74,7 @@ apis:
   slug: bts-freight-data
 - baseURL: https://data.bts.gov/resource/
   baseurl_source: declared
+  conformant_ops: 1
   description: Dataset and view metadata
   name: Bureau of Transportation Statistics Metadata API
   slug: bureau-of-transportation-statistics-metadata-api
@@ -124,7 +137,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/bureau-of-transportation-statistics/capabilities/bureau-of-transportation-statistics-capability-edges.yml
-  title: ''
+  title: Bureau of Transportation Statistics Business Capability Map
   type: CapabilityMap
   url: capabilities/bureau-of-transportation-statistics-capability-edges.yml
 - group: commercial
@@ -139,7 +152,7 @@ common:
   url: overlays/bureau-of-transportation-statistics-geodata-search-overlay.yaml
 - group: docs
   href: https://artifacts.apis.io/bureau-of-transportation-statistics/openapi/_original/bureau-of-transportation-statistics-geodata-search-openapi.json
-  title: ''
+  title: BTS Geospatial Search API (OGC API - Records)
   type: OpenAPI
   url: openapi/_original/bureau-of-transportation-statistics-geodata-search-openapi.json
 - group: design
@@ -189,7 +202,7 @@ common:
   url: rate-limits/bureau-of-transportation-statistics-rate-limits.yml
 - group: agent
   href: https://artifacts.apis.io/bureau-of-transportation-statistics/mcp/bureau-of-transportation-statistics-mcp.yml
-  title: ''
+  title: Derived candidate tool set — BTS ships no MCP server
   type: X-MCPServerCandidate
   url: mcp/bureau-of-transportation-statistics-mcp.yml
 - group: agent
@@ -293,7 +306,7 @@ description: The Bureau of Transportation Statistics (BTS), part of the Departme
 finops:
 - has_sources: true
   method: derived
-  name: Bureau Of Transportation Statistics Finops
+  name: Bureau of Transportation Statistics Finops
   primary_unit: ''
   service_category: ''
   slug: bureau-of-transportation-statistics-finops
@@ -304,7 +317,7 @@ modified: '2026-09-16'
 name: Bureau of Transportation Statistics
 nav: Providers
 network: true
-overview: 'Bureau of Transportation Statistics publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metadata API, Resource API, Catalog API, and 10 more. Tagged areas include Federal Government, Statistics, Transportation, Aviation, and Freight.
+overview: 'Bureau of Transportation Statistics publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Metadata API, Resource API, Catalog API, and 10 more. Tagged areas include Federal Government, Statistics, Transportation, Aviation, and Freight.
 
 
   The Bureau of Transportation Statistics catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -312,13 +325,13 @@ overview: 'Bureau of Transportation Statistics publishes 13 API contracts indexe
 
   Bureau of Transportation Statistics'' developer surface includes changelog, API reference, getting-started guide, documentation, signup flow, support, engineering blog, and 29 more developer resources.'
 plans:
-- name: Bureau Of Transportation Statistics Plans Pricing
+- name: Bureau of Transportation Statistics Plans Pricing
   plan_count: 0
   slug: bureau-of-transportation-statistics-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 0
-  name: Bureau Of Transportation Statistics Rate Limits
+  name: Bureau of Transportation Statistics Rate Limits
   slug: bureau-of-transportation-statistics-rate-limits
 rules:
 - authorship: generated
@@ -335,9 +348,20 @@ rules:
   slug: bureau-of-transportation-statistics-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.36
+      facet: regulatory
+      mean: 13.3
+      score: 35.7
+      weight: 0.15
+    base: 39.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.27
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -345,18 +369,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 31.8
-    contract_quality: 41.0
-    developer_ergonomics: 58.9
+    contract_quality: 45.3
+    developer_ergonomics: 57.6
     discoverability: 57.1
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 42.0
+  previous_composite: 43.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -369,12 +393,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: fedramp
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -383,25 +411,28 @@ score:
 screenshot: https://apis.io/screenshots/bureau-of-transportation-statistics/bureau-of-transportation-statistics-2026-06-20T173820.png
 security:
 - kind: authentication
-  name: Bureau Of Transportation Statistics Authentication
+  name: Bureau of Transportation Statistics Authentication
   slug: bureau-of-transportation-statistics-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Bureau Of Transportation Statistics Domain Security
+  name: Bureau of Transportation Statistics Domain Security
   slug: bureau-of-transportation-statistics-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bureau Of Transportation Statistics Vulnerability Disclosure
+  name: Bureau of Transportation Statistics Vulnerability Disclosure
   slug: bureau-of-transportation-statistics-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
 - name: Find and query a BTS dataset
   slug: bureau-of-transportation-statistics-find-and-query-a-dataset
+  url: https://artifacts.apis.io/bureau-of-transportation-statistics/skills/bureau-of-transportation-statistics-find-and-query-a-dataset.md
 - name: Query BTS data with OData 4.0
   slug: bureau-of-transportation-statistics-query-with-odata
+  url: https://artifacts.apis.io/bureau-of-transportation-statistics/skills/bureau-of-transportation-statistics-query-with-odata.md
 - name: Search the BTS geospatial catalog (NTAD)
   slug: bureau-of-transportation-statistics-search-the-geospatial-catalog
+  url: https://artifacts.apis.io/bureau-of-transportation-statistics/skills/bureau-of-transportation-statistics-search-the-geospatial-catalog.md
 slug: bureau-of-transportation-statistics
 tags:
 - Federal Government

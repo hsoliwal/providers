@@ -15,34 +15,46 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 45.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
-  name: Modernfi Agentic Access
+  name: ModernFi Agentic Access
   operation_count: 37
   slug: modernfi-agentic-access
   summary_line: 37 operations · 19 acting
@@ -121,7 +133,7 @@ common:
   url: https://www.modernfi.com/
 - group: other
   href: https://artifacts.apis.io/modernfi/capabilities/modernfi-capability-edges.yml
-  title: ''
+  title: ModernFi Business Capability Map
   type: CapabilityMap
   url: capabilities/modernfi-capability-edges.yml
 - group: start
@@ -240,6 +252,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/modernfi-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/modernfi/privacy/modernfi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modernfi-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/modernfi/deprecation/modernfi-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/modernfi-deprecation-policy.yml
 created: '2026-07-17'
 description: ModernFi operates institution-owned deposit networks for U.S. banks and credit unions, giving them infrastructure to grow deposits, extend reciprocal deposit insurance beyond standard FDIC/NCUA limits, optimize funding, and deepen depositor relationships. Its Digital Banking API (v1) lets member institutions programmatically manage deposit accounts, depositors, transaction records and sweeps, monthly statements and files, custom rate benchmarks, and pricing groups — authenticated with OAuth 2.0 client credentials and pulled into treasury, ALCO, risk, and reporting systems. ModernFi is backed by a16z.
 image: https://modernfi.com/favicon.ico
@@ -252,13 +274,13 @@ modified: '2026-10-06'
 name: ModernFi
 nav: Providers
 network: true
-overview: 'ModernFi publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Auth API, Custom Benchmarks API, and 4 more. Tagged areas include Company, Banking, Deposits, Fintech, and Credit Union.
+overview: 'ModernFi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Accounts API, Auth API, Custom Benchmarks API, and 4 more. Tagged areas include Company, Banking, Deposits, Fintech, and Credit Union.
 
 
   The ModernFi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ModernFi''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, changelog, authentication, and 22 more developer resources.'
+  ModernFi''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, changelog, authentication, and 24 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -275,23 +297,40 @@ rules:
   slug: modernfi-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.09
+      facet: regulatory
+      mean: 20.4
+      score: 13.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 45.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.59
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 52.8
-    developer_ergonomics: 66.1
+    contract_quality: 59.7
+    developer_ergonomics: 64.5
     discoverability: 71.7
-    operational_transparency: 42.1
-  previous_composite: 44.5
+    operational_transparency: 45.2
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,9 +346,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 22.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -317,21 +356,24 @@ score:
 screenshot: https://apis.io/screenshots/modernfi/modernfi-2026-08-07T184015.png
 security:
 - kind: authentication
-  name: Modernfi Authentication
+  name: ModernFi Authentication
   slug: modernfi-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Modernfi Domain Security
+  name: ModernFi Domain Security
   slug: modernfi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Onboard a depositor and open a deposit account
   slug: modernfi-onboard-depositor-and-open-account
+  url: https://artifacts.apis.io/modernfi/skills/modernfi-onboard-depositor-and-open-account.md
 - name: Price accounts with pricing groups and custom benchmarks
   slug: modernfi-price-accounts-with-groups-and-benchmarks
+  url: https://artifacts.apis.io/modernfi/skills/modernfi-price-accounts-with-groups-and-benchmarks.md
 - name: Record and reconcile account transactions
   slug: modernfi-record-and-reconcile-transactions
+  url: https://artifacts.apis.io/modernfi/skills/modernfi-record-and-reconcile-transactions.md
 slug: modernfi
 tags:
 - Company

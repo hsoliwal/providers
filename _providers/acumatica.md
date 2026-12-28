@@ -14,30 +14,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 16.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Contract-based REST API for Acumatica ERP providing programmatic access to financial management, order management, inventory, purchasing, project accounting, CRM, and manufacturing modules. Over 200 d
@@ -97,6 +109,10 @@ common:
   title: ''
   type: FinOps
   url: finops/acumatica-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/acumatica/Acumatica-AI-Resources
 created: '2026-06-13'
 description: Acumatica is a cloud ERP platform with a contract-based REST API for managing financial data, inventory, projects, manufacturing, distribution, and business management workflows. The API exposes over 200 default endpoints covering financial management, order management, inventory, purchasing, project accounting, and CRM modules. Endpoints are versioned by release (e.g., 24.200.001 for 2024 R2) and authenticate via OAuth 2.0 or cookie-based sessions.
 finops:
@@ -116,19 +132,30 @@ network: true
 overview: 'Acumatica is listed with 1 API on the [APIs.io](https://apis.io/) network: REST API. Tagged areas include ERP, Cloud ERP, Financial Management, Inventory, and Manufacturing.
 
 
-  Acumatica''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
+  Acumatica''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
 - name: Acumatica Plans Pricing
   plan_count: 4
   slug: acumatica-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Acumatica Rate Limits
   slug: acumatica-rate-limits
 score:
   band: emerging
-  composite: 17.9
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.63
+      facet: regulatory
+      mean: 15.1
+      score: 4.2
+      weight: 0.15
+    base: 21.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.08
   coverage:
     artifact_dirs: 11
     catalog_earned: 43.0
@@ -138,21 +165,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
-    contract_quality: 24.0
-    developer_ergonomics: 11.9
+    contract_quality: 28.6
+    developer_ergonomics: 17.9
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 17.9
+    operational_transparency: 23.8
+  previous_composite: 20.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

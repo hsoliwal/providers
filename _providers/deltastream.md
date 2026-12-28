@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.deltastream.io/v2
@@ -128,6 +140,11 @@ common:
   title: ''
   type: Security
   url: https://www.deltastream.io/security/
+- group: other
+  href: https://artifacts.apis.io/deltastream/privacy/deltastream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deltastream-privacy-policy.yml
 coverage:
   checked: '2026-10-23'
   detail: Docs are served via Gitbook which renders pages client‑side, no machine‑readable spec was found.
@@ -171,8 +188,8 @@ overview: 'DeltaStream is listed with 1 API on the [APIs.io](https://apis.io/) n
   The DeltaStream catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DeltaStream''s developer surface includes getting-started guide, API reference, documentation, support, engineering blog, and 13 more developer resources.'
-random_paper: 22
+  DeltaStream''s developer surface includes getting-started guide, API reference, documentation, support, engineering blog, and 14 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -187,28 +204,39 @@ rules:
     warn: 0
   slug: deltastream-rules
 score:
-  band: emerging
-  composite: 19.6
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    base: 27.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.07
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 59.0
     catalog_earned_first_party: 0.0
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 19.7
-    contract_quality: 23.0
-    developer_ergonomics: 17.9
+    contract_quality: 26.5
+    developer_ergonomics: 34.9
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 25.1
+    operational_transparency: 9.5
+  previous_composite: 27.1
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -218,19 +246,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/deltastream/deltastream-2026-11-03T130516.png
 security:
 - kind: domain-security
-  name: Deltastream Domain Security
+  name: DeltaStream Domain Security
   slug: deltastream-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: deltastream
 tags:
 - Company

@@ -23,33 +23,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 358
-  human_in_the_loop: 34
-  name: 5Xer Com Agentic Access
+- acting_count: 355
+  human_in_the_loop: 27
+  name: Fivexer Agentic Access
   operation_count: 608
   slug: 5xer-com-agentic-access
-  summary_line: 608 operations · 358 acting · 34 human-in-the-loop
+  summary_line: 608 operations · 355 acting · 27 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://5xer.com
@@ -197,12 +209,17 @@ apis:
   description: The workflows API from Fivexer — 2 operation(s) for workflows.
   name: Fivexer Workflows API
   slug: 5xer-com-workflows-api
-artifact_total: 37
+artifact_total: 38
 asyncapis:
 - description: ''
   name: 5Xer Com Webhooks
   slug: 5xer-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/5xer-com/capabilities/5xer-com-capability-edges.yml
+  title: Fivexer Business Capability Map
+  type: CapabilityMap
+  url: capabilities/5xer-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/5xer-com/agentic-access/5xer-com-agentic-access.yml
   title: ''
@@ -330,6 +347,31 @@ common:
   title: ''
   type: Website
   url: https://5xer.com/
+- group: commercial
+  href: https://artifacts.apis.io/5xer-com/terms/5xer-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/5xer-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/5xer-com/privacy/5xer-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/5xer-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/5xer-com/eligibility/5xer-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/5xer-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/5xer-com/ai-preferences/5xer-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/5xer-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/5xer-com/data-license/5xer-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/5xer-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -343,24 +385,32 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Fivexer provides workforce management software that enables automatic rostering, shift cover, multi‑site scheduling, and AI‑assisted job routing. Users can build staff rotas under custom working‑time rules, assign tasks to the right person or AI agent, and manage time‑and‑attendance. The platform offers a free tier for up to 15 workers and integrates with various tools for scheduling, skills‑based allocation, and compliance.
+finops:
+- has_sources: true
+  method: derived
+  name: Fivexer Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: 5xer-com-finops
+  template: false
 image: https://5xer.com/og/p/home.png?v=9679455e3b
 layout: provider
 modified: '2026-10-31'
 name: Fivexer
 nav: Providers
 network: true
-overview: 'Fivexer publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agents API, Auth API, and 26 more. Tagged areas include Workforce Management, Scheduling, Automation, AI Integration, and Free Tier.
+overview: 'Fivexer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Admin API, Agents API, Auth API, and 26 more. Tagged areas include Workforce Management, Scheduling, Automation, AI Integration, and Free Tier.
 
 
   The Fivexer catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fivexer''s developer surface includes authentication, support, signup flow, pricing, documentation, engineering blog, getting-started guide, and 21 more developer resources.'
+  Fivexer''s developer surface includes authentication, support, signup flow, pricing, documentation, engineering blog, getting-started guide, and 27 more developer resources.'
 plans:
-- name: 5Xer Com Plans Pricing
+- name: Fivexer Plans Pricing
   plan_count: 4
   slug: 5xer-com-plans-pricing
-random_paper: 8
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -375,24 +425,47 @@ rules:
     warn: 4
   slug: 5xer-com-rules
 score:
-  band: developing
-  composite: 45.7
+  band: strong
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 55.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.33
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 54.8
+    artifact_dirs: 32
+    catalog_earned: 57.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.3
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 50.0
-    developer_ergonomics: 33.3
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 55.8
+    contract_quality: 53.5
+    developer_ergonomics: 46.5
+    discoverability: 83.9
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -407,31 +480,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
+screenshot: https://apis.io/screenshots/5xer-com/5xer-com-2026-12-08T090707.png
 security:
 - kind: authentication
-  name: 5Xer Com Authentication
+  name: Fivexer Authentication
   slug: 5xer-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: 5Xer Com Domain Security
+  name: Fivexer Domain Security
   slug: 5xer-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: 5Xer Com Vulnerability Disclosure
+  name: Fivexer Vulnerability Disclosure
   slug: 5xer-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: 5Xer Com Trust Center
+  name: Fivexer Trust Center
   slug: 5xer-com-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+  summary_line: GDPR
 slug: 5xer-com
 tags:
 - Workforce Management

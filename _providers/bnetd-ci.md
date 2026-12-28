@@ -18,28 +18,40 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 2.3
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 5
+artifact_total: 4
 common:
 - group: other
   href: https://artifacts.apis.io/bnetd-ci/hosts/bnetd-ci-hosts.yml
@@ -68,22 +80,28 @@ nav: Providers
 network: true
 overview: Bureau National d'Etudes Techniques et de Developpement (BNETD) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Research, Development, France, and Technology.
 plans:
-- name: Bnetd Ci Plans Pricing
+- name: Bureau National d'Etudes Techniques et de Developpement (BNETD) Plans Pricing
   plan_count: 0
   slug: bnetd-ci-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Bnetd Ci Rate Limits
+  name: Bureau National d'Etudes Techniques et de Developpement (BNETD) Rate Limits
   slug: bnetd-ci-rate-limits
-scopes:
-- name: Bnetd Ci Scopes
-  scope_count: 0
-  slug: bnetd-ci-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 4.6
+  composite: 2.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.71
+      facet: regulatory
+      mean: 15.1
+      score: 3.7
+      weight: 0.15
+    base: 4.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.75
   coverage:
     artifact_dirs: 19
     catalog_earned: 25.0
@@ -112,10 +130,8 @@ score:
     owner: catalog
     reasons:
     - owner: catalog
-      reason: not_a_repo
-    - owner: catalog
       reason: no_resolvable_host
-  previous_composite: 4.6
+  previous_composite: 2.8
   provenance:
     conformance: unknown
     mcp: derived
@@ -124,9 +140,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -134,11 +150,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Bnetd Ci Authentication
+  name: Bureau National d'Etudes Techniques et de Developpement (BNETD) Authentication
   slug: bnetd-ci-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Bnetd Ci Domain Security
+  name: Bureau National d'Etudes Techniques et de Developpement (BNETD) Domain Security
   slug: bnetd-ci-domain-security
   summary_line: DMARC
 slug: bnetd-ci

@@ -15,33 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -85,31 +97,94 @@ apis:
   baseurl_source: declared
   description: Manage API projects within the Sideko platform. Projects organize OpenAPI specifications and the tooling generated from them.
   name: Sideko API Projects API
+  phrasing_intents:
+  - id: listApiProjects
+    intent: List API projects
+    question: Which API projects exist in my organization?
+  - id: createApiProject
+    intent: Create an API project
+    question: How do I create a new API project to hold my OpenAPI specs?
+  - id: getApiProject
+    intent: Get an API project
+    question: What versions and tooling does a particular API project have?
+  - id: updateApiProject
+    intent: Update an API project's metadata
+    question: How do I rename an existing API project?
+  - id: deleteApiProject
+    intent: Delete an API project
+    question: How do I permanently delete an API project and everything in it?
+  phrasing_ops: 5
   slug: sideko-api-projects-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
   description: Manage versioned OpenAPI specifications inside an API project. Each version is the source of truth that drives SDK, MCP, mock-server, and documentation generation.
   name: Sideko API Versions API
+  phrasing_intents:
+  - id: listApiVersions
+    intent: List versions of an API project
+    question: What versions of my API project have been uploaded?
+  - id: createApiVersion
+    intent: Upload a new API version
+    question: How do I upload a new OpenAPI spec to an API project?
+  - id: downloadApiVersionSpec
+    intent: Download an API version's spec
+    question: Can I download the raw OpenAPI spec for an API version?
+  phrasing_ops: 3
   slug: sideko-api-versions-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
   description: Manage API keys and authentication for the Sideko platform.
   name: Sideko Authentication API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List API keys
+    question: Which API keys exist for my organization?
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I generate a new API key for my organization?
+  - id: deleteApiKey
+    intent: Revoke an API key
+    question: How do I permanently revoke an API key?
+  phrasing_ops: 3
   slug: sideko-authentication-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
   description: Publish and manage API documentation sites generated from OpenAPI specifications, including on-brand themes, custom domains, and AI-ready MCP documentation surfaces.
   name: Sideko Documentation API
+  phrasing_intents:
+  - id: listDocumentationSites
+    intent: List an API project's deployed docs sites
+    question: Which documentation sites are deployed for my API project?
+  - id: deployDocumentationSite
+    intent: Deploy documentation for an API version
+    question: How do I publish documentation for a specific API version?
+  phrasing_ops: 2
   slug: sideko-documentation-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
   description: Lint OpenAPI specifications against Sideko's generation-readiness rules and surface errors before SDK, MCP, or mock generation.
   name: Sideko Linting API
+  phrasing_intents:
+  - id: lintApiProject
+    intent: Lint an API project's OpenAPI spec
+    question: Does my API project's OpenAPI spec pass Sideko's linting rules?
+  phrasing_ops: 1
   slug: sideko-linting-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
   description: Generate and manage Model Context Protocol (MCP) servers from an OpenAPI specification so AI agents can call the API through structured MCP tools.
   name: Sideko MCP Generation API
+  phrasing_intents:
+  - id: listMcpGenerations
+    intent: List MCP server generation jobs
+    question: Which Model Context Protocol server generations have run for my API project?
+  - id: triggerMcpGeneration
+    intent: Generate an MCP server for an API version
+    question: How do I generate an MCP server so AI agents can call my API?
+  - id: getMcpGeneration
+    intent: Get an MCP generation job
+    question: Has my MCP server generation finished, and where do I download it?
+  phrasing_ops: 3
   slug: sideko-mcp-generation-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
@@ -120,8 +195,19 @@ apis:
   baseurl_source: declared
   description: Trigger and manage SDK generation jobs for the six supported languages Python, TypeScript, Java, Go, C#, and Rust, with optional GitHub Actions and LLM coding-assistant rule files (Claude Code, Cursor
   name: Sideko SDK Generation API
+  phrasing_intents:
+  - id: listSdkGenerations
+    intent: List SDK generation jobs for a project
+    question: Which SDK generation jobs have run for my API project?
+  - id: triggerSdkGeneration
+    intent: Generate an SDK for an API version
+    question: How do I generate an SDK for a specific API version?
+  - id: getSdkGeneration
+    intent: Check an SDK generation job
+    question: Has my SDK generation finished?
+  phrasing_ops: 3
   slug: sideko-sdk-generation-api
-artifact_total: 53
+artifact_total: 58
 collections:
 - collection_type: postman
   name: Sideko API Projects API
@@ -176,6 +262,74 @@ collections:
   slug: open-sideko
 common:
 - group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://sideko.dev/legal/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://sideko.dev/legal/privacy-policy
+- group: design
+  href: https://artifacts.apis.io/sideko/rules/sideko-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sideko-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sideko/rules/sideko-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sideko-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/sideko/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/sideko/data-model/sideko-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sideko-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/sideko/cli/sideko-cli.yml
+  title: ''
+  type: CLI
+  url: cli/sideko-cli.yml
+- group: design
+  href: https://artifacts.apis.io/sideko/errors/sideko-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sideko-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sideko/conformance/sideko-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sideko-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/sideko/overlays/sideko-api-projects-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/sideko-api-projects-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/sideko/well-known/sideko-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sideko-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sideko/hosts/sideko-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/sideko-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sideko/integrations/sideko-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/sideko-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sideko/vendors/sideko-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/sideko-vendors.yml
+- group: commercial
   href: https://artifacts.apis.io/sideko/plans/sideko-plans-pricing.yml
   title: ''
   type: Plans
@@ -192,13 +346,13 @@ common:
   url: finops/sideko-finops.yml
 - group: other
   href: https://artifacts.apis.io/sideko/capabilities/sideko-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Sideko Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/sideko-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/sideko/vendor-facets/sideko-vendor-facets.yml
   title: ''
-  type: VendorFacets
+  type: X-VendorFacets
   url: vendor-facets/sideko-vendor-facets.yml
 - group: build
   title: ''
@@ -247,18 +401,6 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/Sideko-Inc
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://docs.sideko.dev/changelog/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.sideko.dev/legal/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.sideko.dev/legal/privacy
 created: '2025-01-30'
 description: Sideko is an API tooling generation platform that turns an OpenAPI specification into a complete developer-tooling suite — SDKs in six languages (Python, TypeScript, Java, Go, C#, Rust), Model Context Protocol (MCP) servers for AI agents, on-brand documentation sites with an Automatic MCP surface, mock servers, and CLI tooling — without writing generation code. The platform's "Hybrid Codegen" pairs deterministic OpenAPI-driven generation with guided AI customization, and ships LLM coding-assistant rule files (Claude Code, Cursor, Gemini, GitHub Copilot) alongside each SDK so agents can extend the generated code without breaking regeneration. Customers include Prudential Financial and Magic Hour AI; Sideko's published Stripe SDK benchmark generated over one million lines of SDK code in under sixty seconds.
 examples:
@@ -307,13 +449,13 @@ modified: '2026-05-22'
 name: Sideko
 nav: Providers
 network: true
-overview: 'Sideko publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Projects API, API Versions API, Authentication API, and 15 more. Tagged areas include CLI, Documentation, Mock Servers, Platform, and SDK.
+overview: 'Sideko publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including API Projects API, API Versions API, Authentication API, and 15 more. Tagged areas include CLI, Documentation, Mock Servers, Platform, and SDK.
 
 
   The Sideko catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sideko''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, GitHub presence, changelog, and 12 more developer resources.'
+  Sideko''s developer surface includes CLI, authentication, documentation, signup flow, pricing, engineering blog, GitHub presence, and 23 more developer resources.'
 plans:
 - name: Sideko Plans Pricing
   plan_count: 3
@@ -321,7 +463,7 @@ plans:
 - name: Sideko Price Estimates
   plan_count: 0
   slug: sideko-price-estimates
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 1
   name: Sideko Rate Limits
@@ -352,38 +494,58 @@ rules:
   slug: sideko-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.26
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 39
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
-    access_clarity: 63.2
-    contract_governance: 27.3
-    contract_quality: 71.8
-    developer_ergonomics: 32.1
+    access_clarity: 51.1
+    contract_governance: 31.8
+    contract_quality: 80.1
+    developer_ergonomics: 42.4
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 46.7
+    operational_transparency: 9.5
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -398,6 +560,23 @@ security:
   name: Sideko Domain Security
   slug: sideko-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: sideko-create-api-project
+  slug: sideko-create-api-project
+  url: https://artifacts.apis.io/sideko/skills/sideko-create-api-project.md
+- name: sideko-create-download-api-version
+  slug: sideko-create-download-api-version
+  url: https://artifacts.apis.io/sideko/skills/sideko-create-download-api-version.md
+- name: sideko-deploy-documentation-site
+  slug: sideko-deploy-documentation-site
+  url: https://artifacts.apis.io/sideko/skills/sideko-deploy-documentation-site.md
+- name: sideko-manage-api-keys
+  slug: sideko-manage-api-keys
+  url: https://artifacts.apis.io/sideko/skills/sideko-manage-api-keys.md
+- name: sideko-manage-mock-servers
+  slug: sideko-manage-mock-servers
+  url: https://artifacts.apis.io/sideko/skills/sideko-manage-mock-servers.md
 slug: sideko
 tags:
 - CLI

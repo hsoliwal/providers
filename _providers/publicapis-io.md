@@ -21,26 +21,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: MCP server providing tools to search and compare APIs.
@@ -51,7 +63,7 @@ apis:
   description: 'publicapis-io API as documented publicly: 52 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: publicapis-io API
   slug: publicapis-io-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: design
   href: https://artifacts.apis.io/publicapis-io/rules/publicapis-io-rules.yml
@@ -184,13 +196,13 @@ overview: 'publicapis-io is listed with 2 APIs on the [APIs.io](https://apis.io/
 
   publicapis-io''s developer surface includes documentation, engineering blog, API reference, and 16 more developer resources.'
 plans:
-- name: Publicapis Io Plans Pricing
+- name: publicapis-io Plans Pricing
   plan_count: 0
   slug: publicapis-io-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Publicapis Io Rate Limits
+  name: publicapis-io Rate Limits
   slug: publicapis-io-rate-limits
 rules:
 - authorship: generated
@@ -205,30 +217,42 @@ rules:
     info: 1
     warn: 1
   slug: publicapis-io-rules
-scopes:
-- name: Publicapis Io Scopes
-  scope_count: 0
-  slug: publicapis-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 21.8
+  band: thin
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.58
+      facet: regulatory
+      mean: 13.3
+      score: 17.2
+      weight: 0.15
+    base: 26.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.94
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 14.3
-    discoverability: 65.8
-    operational_transparency: 5.3
-  previous_composite: 26.8
+    contract_quality: 30.1
+    developer_ergonomics: 27.9
+    discoverability: 76.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.9
   provenance:
     conformance: derived
     contracts:
@@ -242,10 +266,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -253,13 +277,13 @@ score:
 screenshot: https://apis.io/screenshots/publicapis-io/publicapis-io-2026-11-03T141712.png
 security:
 - kind: authentication
-  name: Publicapis Io Authentication
+  name: publicapis-io Authentication
   slug: publicapis-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Publicapis Io Domain Security
+  name: publicapis-io Domain Security
   slug: publicapis-io-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: publicapis-io
 tags:
 - Company

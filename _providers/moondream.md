@@ -15,51 +15,85 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
-  human_in_the_loop: 4
+  human_in_the_loop: 0
   name: Moondream Agentic Access
   operation_count: 6
   slug: moondream-agentic-access
-  summary_line: 6 operations · 5 acting · 4 human-in-the-loop
+  summary_line: 6 operations · 5 acting
 api_count: 1
 apis:
 - baseURL: https://api.moondream.ai/v1
   baseurl_source: declared
   description: OpenAI-compatible chat completions endpoint.
   name: Moondream OpenAI Compatibility API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Send a chat message with images and streaming
+    question: How do I send an image along with a chat message to Moondream?
+  phrasing_ops: 1
   slug: moondream-openai-compatibility-api
 - baseURL: https://api.moondream.ai/v1
   baseurl_source: declared
   description: Moondream vision Skills — query, caption, detect, point, segment.
   name: Moondream Skills API
+  phrasing_intents:
+  - id: query
+    intent: Answer a question about an image
+    question: How do I ask a model to answer a question about a picture?
+  - id: caption
+    intent: Describe an image in natural language
+    question: How do I generate a caption for a photo?
+  - id: detect
+    intent: Find objects in an image
+    question: How do I get bounding boxes for an object in a picture?
+  - id: point
+    intent: Get center coordinates of an object
+    question: How do I get the center pixel of an object in an image?
+  - id: segment
+    intent: Draw a segmentation mask for an object
+    question: How do I get an SVG path mask of an object?
+  phrasing_ops: 5
   slug: moondream-skills-api
 artifact_total: 14
 collections:
@@ -211,6 +245,36 @@ common:
   title: ''
   type: Support
   url: mailto:sales@moondream.ai
+- group: commercial
+  href: https://artifacts.apis.io/moondream/terms/moondream-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moondream-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moondream/privacy/moondream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moondream-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moondream/compliance/moondream-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moondream-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/moondream/eligibility/moondream-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moondream-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moondream/ai-preferences/moondream-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moondream-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moondream/data-license/moondream-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moondream-data-license.yml
 created: '2026-07-17'
 description: Moondream is a fast, efficient open vision language model (VLM) from M87 Labs. The Moondream Cloud API turns images into structured output through five Skills — Query (visual question answering), Caption, Detect (bounding boxes), Point (center coordinates), and Segment (SVG path masks) — plus an OpenAI-compatible chat endpoint, an asynchronous Batch API, and cloud finetuning (Lens). Model weights are open and downloadable from Hugging Face; hosted inference is pay-per-token with HIPAA and SOC 2 available. Official Python and Node.js SDKs are published.
 finops:
@@ -227,13 +291,13 @@ modified: '2026-07-20'
 name: Moondream
 nav: Providers
 network: true
-overview: 'Moondream publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: OpenAI Compatibility API and Skills API. Tagged areas include Company, Artificial Intelligence, Machine Learning, Computer Vision, and Vision Language Model.
+overview: 'Moondream publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: OpenAI Compatibility API and Skills API. Tagged areas include Company, Artificial Intelligence, Machine Learning, Computer Vision, and Vision Language Model.
 
 
   The Moondream catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Moondream''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 24 more developer resources.'
+  Moondream''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 30 more developer resources.'
 plans:
 - name: Moondream Plans Pricing
   plan_count: 13
@@ -257,9 +321,26 @@ rules:
   slug: moondream-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 15.1
+      score: 20.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.63
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -267,13 +348,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 14.5
-    developer_ergonomics: 69.6
+    contract_quality: 17.1
+    developer_ergonomics: 68.0
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 49.9
+    operational_transparency: 19.0
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -293,9 +374,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -309,15 +390,18 @@ security:
 - kind: domain-security
   name: Moondream Domain Security
   slug: moondream-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Caption an image
   slug: moondream-caption-image
+  url: https://artifacts.apis.io/moondream/skills/moondream-caption-image.md
 - name: Detect and locate objects in an image
   slug: moondream-detect-and-point
+  url: https://artifacts.apis.io/moondream/skills/moondream-detect-and-point.md
 - name: Ask questions about an image
   slug: moondream-visual-qa
+  url: https://artifacts.apis.io/moondream/skills/moondream-visual-qa.md
 slug: moondream
 tags:
 - Company

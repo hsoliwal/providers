@@ -19,33 +19,45 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 171
+- acting_count: 170
   human_in_the_loop: 6
   name: Docupilot Agentic Access
   operation_count: 308
   slug: docupilot-agentic-access
-  summary_line: 308 operations · 171 acting · 6 human-in-the-loop
+  summary_line: 308 operations · 170 acting · 6 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api-us1.docupilot.app
@@ -373,7 +385,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/docupilot/capabilities/docupilot-capability-edges.yml
-  title: ''
+  title: Docupilot Business Capability Map
   type: CapabilityMap
   url: capabilities/docupilot-capability-edges.yml
 - group: agent
@@ -448,6 +460,11 @@ common:
   title: ''
   type: FinOps
   url: finops/docupilot-finops.yml
+- group: other
+  href: https://artifacts.apis.io/docupilot/compliance/docupilot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/docupilot-compliance.yml
 created: '2026-06-13'
 description: Docupilot is a document generation and automation platform with a REST API for creating PDFs, Word documents, PowerPoint presentations, and Excel files from templates using dynamic data merge and workflow automation. The API follows the OpenAPI Specification and supports integration with CRMs, HR systems, form tools, and third-party services via Zapier, Make, and native webhooks.
 examples:
@@ -1275,13 +1292,13 @@ modified: '2026-06-13'
 name: Docupilot
 nav: Providers
 network: true
-overview: 'Docupilot publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Append API, Application API, and 37 more. Tagged areas include Document Generation, PDF Generation, Document Automation, Template Engine, and E-Signature.
+overview: 'Docupilot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including AI API, Append API, Application API, and 37 more. Tagged areas include Document Generation, PDF Generation, Document Automation, Template Engine, and E-Signature.
 
 
   The Docupilot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Docupilot''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
+  Docupilot''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
 plans:
 - name: Docupilot Plans Pricing
   plan_count: 7
@@ -1308,9 +1325,26 @@ rules:
   slug: docupilot-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.9
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 42.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.05
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 72.2
     catalog_earned_first_party: 12.0
     catalog_gap: 42.9
@@ -1318,13 +1352,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 23.5
-    contract_quality: 49.5
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 47.9
+    contract_quality: 49.6
+    developer_ergonomics: 23.3
+    discoverability: 73.2
+    operational_transparency: 40.5
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     contracts:
@@ -1337,9 +1371,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

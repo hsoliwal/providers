@@ -17,26 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Covr Financial Technologies does not publish a public machine‑readable API specification. The website provides product information and contact pages but no developer portal or OpenAPI document.
@@ -79,6 +91,10 @@ common:
   title: ''
   type: About
   url: https://covrtech.com/about/
+- group: other
+  title: ''
+  type: Solutions
+  url: https://covrtech.com/solutions/
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -87,14 +103,31 @@ common:
   title: ''
   type: TermsOfUse
   url: https://covrtech.com/terms-of-use/
-coverage:
-  checked: '2026-10-11'
-  detail: Main website pages return HTML and a JavaScript challenge on some links, with no machine‑readable API spec discovered.
-  evidence:
-  - status: 404
-    url: https://api.covrtech.com/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/covr-financial-technologies/terms/covr-financial-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/covr-financial-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/covr-financial-technologies/privacy/covr-financial-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/covr-financial-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/covr-financial-technologies/eligibility/covr-financial-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/covr-financial-technologies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/covr-financial-technologies/ai-preferences/covr-financial-technologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/covr-financial-technologies-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/covr-financial-technologies/data-license/covr-financial-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/covr-financial-technologies-data-license.yml
 created: '2026-10-11'
 description: Covr Financial Technologies provides a digital insurance platform for financial institutions and advisors, simplifying life, long-term care, disability, and specialty insurance sales. The SaaS solution connects consumers with multiple carriers, offering personalization, speed, and choice, and serves over 30,000 financial advisors and 40 million consumers.
 image: https://covrtech.com/wp-content/uploads/1-white.png
@@ -106,35 +139,47 @@ network: true
 overview: 'Covr Financial Technologies is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurtech, Digital Insurance, Financial Services, and Software-as-a-Service.
 
 
-  Covr Financial Technologies'' developer surface includes documentation and 9 more developer resources.'
-random_paper: 13
+  Covr Financial Technologies'' developer surface includes documentation and 15 more developer resources.'
+random_paper: 29
 score:
-  band: minimal
-  composite: 9.1
+  band: emerging
+  composite: 13.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.19
+      facet: regulatory
+      mean: 16.6
+      score: 8.7
+      weight: 0.15
+    base: 14.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.13
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 58.9
+    developer_ergonomics: 9.3
+    discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 11.5
+  previous_composite: 13.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 10.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

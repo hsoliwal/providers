@@ -19,34 +19,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.3
-  scored_at: '2026-11-06'
+  score: 54.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Monday Com Agentic Access
+  name: Monday.com Agentic Access
   operation_count: 1
   slug: monday-com-agentic-access
   summary_line: 1 operation · 1 acting
@@ -59,6 +71,11 @@ apis:
   baseurl_source: declared
   description: The Monday.com Platform GraphQL API API from Monday.com — 1 operation(s) for monday.com platform graphql api.
   name: Monday.com Platform GraphQL API
+  phrasing_intents:
+  - id: graphql
+    intent: Run a GraphQL query or mutation
+    question: How do I fetch my boards and items with a GraphQL query?
+  phrasing_ops: 1
   slug: monday-com-monday-com-platform-graphql-api-api
 artifact_total: 32
 asyncapis:
@@ -90,7 +107,7 @@ common:
   url: finops/monday-com-finops.yml
 - group: other
   href: https://artifacts.apis.io/monday-com/a2a/monday-com-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/monday-com-a2a.yml
 - group: company
@@ -130,6 +147,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/mondaydotcom
+- group: build
+  title: ''
+  type: Integrations
+  url: https://developer.monday.com/apps
 - group: agent
   title: ''
   type: LlmsText
@@ -138,6 +159,46 @@ common:
   title: ''
   type: Blog
   url: https://monday.com/blog
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mondaycom/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mondaycom/monday-claude-cowork-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mondaycom/mcp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mondaycom/agentic-monday
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mondaycom/duckdb-claude
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mondaycom/gemini-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mondaycom/antigravity-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mondaycom/vibe
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.monday.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://monday.com/.well-known/agent-skills/index.json
 created: '2025-02-17'
 description: An expressive API to interact with your workflows, automate processes, power integrations, and more!
 features:
@@ -160,7 +221,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Monday Com Finops
+  name: Monday.com Finops
   primary_unit: ''
   service_category: Work Management
   slug: monday-com-finops
@@ -179,21 +240,21 @@ modified: '2026-09-16'
 name: Monday.com
 nav: Providers
 network: true
-overview: 'Monday.com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Platform GraphQL API, and 1 more. Tagged areas include Work Management, CRM, Automation, GraphQL, and Collaboration.
+overview: 'Monday.com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Platform GraphQL API, and 1 more. Tagged areas include Work Management, CRM, Automation, GraphQL, and Collaboration.
 
 
   The Monday.com catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Monday.com''s developer surface includes authentication, engineering blog, and 12 more developer resources.'
+  Monday.com''s developer surface includes authentication, engineering blog, and 23 more developer resources.'
 plans:
-- name: Monday Com Plans Pricing
+- name: Monday.com Plans Pricing
   plan_count: 5
   slug: monday-com-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 3
-  name: Monday Com Rate Limits
+  name: Monday.com Rate Limits
   slug: monday-com-rate-limits
 rules:
 - authorship: generated
@@ -209,45 +270,62 @@ rules:
     warn: 4
   slug: monday-com-asyncapi-spectral-rules
 scopes:
-- name: Monday Com Scopes
+- name: Monday.com Scopes
   scope_count: 7
   slug: monday-com-scopes
   summary_line: 7 scopes · authorizationCode
 score:
   band: thin
-  composite: 33.6
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.06
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 59.6
-    developer_ergonomics: 19.0
+    contract_quality: 61.2
+    developer_ergonomics: 24.9
     discoverability: 66.7
-    operational_transparency: 18.4
-  previous_composite: 31.9
+    operational_transparency: 19.0
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 1
+      total: 2
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -255,17 +333,17 @@ score:
 screenshot: https://apis.io/screenshots/monday-com/monday-com-2026-06-20T185722.png
 security:
 - kind: authentication
-  name: Monday Com Authentication
+  name: Monday.com Authentication
   slug: monday-com-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Monday Com Domain Security
+  name: Monday.com Domain Security
   slug: monday-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Monday Com Trust Center
+  name: Monday.com Trust Center
   slug: monday-com-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR, CSA STAR
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, GDPR, CSA STAR
 slug: monday-com
 tags:
 - Work Management

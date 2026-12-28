@@ -19,91 +19,549 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 30
-  human_in_the_loop: 1
-  name: Amazon Opensearch Agentic Access
-  operation_count: 50
+- acting_count: 145
+  human_in_the_loop: 4
+  name: Amazon OpenSearch Service API Agentic Access
+  operation_count: 239
   slug: amazon-opensearch-agentic-access
-  summary_line: 50 operations · 30 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 239 operations · 145 acting · 4 human-in-the-loop
+api_count: 21
 apis:
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Domain API from Amazon OpenSearch Service API — 2 operation(s) for domain.
   name: Amazon OpenSearch Service API Domain API
+  phrasing_intents:
+  - id: ListDomainNames
+    intent: List OpenSearch domain names
+    question: Which OpenSearch domains do I own in this region?
+  - id: ListDomainsForPackage
+    intent: List domains using a package
+    question: Which OpenSearch domains use a given custom package?
+  - id: ListDomainNames
+    intent: List Elasticsearch domain names
+    question: What Elasticsearch domains exist in my account?
+  - id: ListDomainsForPackage
+    intent: List domains using a package (legacy)
+    question: Which Elasticsearch domains use a particular package?
+  - id: ListPackagesForDomain
+    intent: List packages on a domain
+    question: Which custom packages are attached to an OpenSearch domain?
+  - id: ListPackagesForDomain
+    intent: List packages attached to a domain
+    question: Which software packages are attached to my OpenSearch domain?
+  phrasing_ops: 6
   slug: amazon-opensearch-domain-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Es API from Amazon OpenSearch Service API — 34 operation(s) for es.
   name: Amazon OpenSearch Service API Es API
+  phrasing_intents:
+  - id: CancelElasticsearchServiceSoftwareUpdate
+    intent: Cancel a pending Elasticsearch service update
+    question: Can I stop a service software update that's scheduled for my domain?
+  - id: CreateElasticsearchDomain
+    intent: Create an Elasticsearch domain
+    question: How do I create a new Elasticsearch domain?
+  - id: CreateOutboundCrossClusterSearchConnection
+    intent: Create an outbound cross-cluster search connection
+    question: How do I let my domain search indices on another domain?
+  - id: CreateVpcEndpoint
+    intent: Create a managed VPC endpoint
+    question: How do I grant a domain access through a VPC endpoint?
+  - id: ListVpcEndpoints
+    intent: List managed VPC endpoints
+    question: Which VPC endpoints does OpenSearch Service manage in my account?
+  - id: DeleteElasticsearchDomain
+    intent: Delete an Elasticsearch domain
+    question: How do I permanently delete an Elasticsearch domain and its data?
+  - id: DescribeElasticsearchDomain
+    intent: Describe an Elasticsearch domain
+    question: What endpoint and ARN does my Elasticsearch domain have?
+  - id: DeleteElasticsearchServiceRole
+    intent: Delete the Elasticsearch service-linked role
+    question: How do I delete the service-linked role Elasticsearch Service uses for VPC domains?
+  phrasing_ops: 45
   slug: amazon-opensearch-es-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Packages API from Amazon OpenSearch Service API — 8 operation(s) for packages.
   name: Amazon OpenSearch Service API Packages API
+  phrasing_intents:
+  - id: AssociatePackage
+    intent: Associate a package with an OpenSearch domain
+    question: How do I attach a custom package to an OpenSearch domain?
+  - id: AssociatePackages
+    intent: Associate several packages with a domain at once
+    question: Can I attach multiple packages to a domain in one call?
+  - id: CreatePackage
+    intent: Create a custom package for OpenSearch domains
+    question: How do I upload a custom package for use with OpenSearch domains?
+  - id: DeletePackage
+    intent: Delete an OpenSearch package
+    question: How do I remove a custom package from OpenSearch Service?
+  - id: DescribePackages
+    intent: List all OpenSearch packages
+    question: Which custom packages are available for OpenSearch domains?
+  - id: DissociatePackage
+    intent: Dissociate a package from an OpenSearch domain
+    question: How do I detach a package from an OpenSearch domain?
+  - id: DissociatePackages
+    intent: Dissociate several packages from a domain at once
+    question: Can I detach multiple packages from an OpenSearch domain in one call?
+  - id: ListPackagesForDomain
+    intent: List packages on an OpenSearch domain
+    question: Which packages are attached to my OpenSearch domain?
+  phrasing_ops: 21
   slug: amazon-opensearch-packages-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon OpenSearch Service API — 2 operation(s) for tags.
   name: Amazon OpenSearch Service API Tags API
+  phrasing_intents:
+  - id: AddTags
+    intent: Tag an OpenSearch resource
+    question: How do I add tags to an OpenSearch domain?
+  - id: ListTags
+    intent: List tags on an OpenSearch domain
+    question: What tags are attached to my OpenSearch domain?
+  - id: ListTagsForResource
+    intent: List tags on an OpenSearch Serverless resource
+    question: Which tags are on my OpenSearch Serverless collection?
+  - id: AddTags
+    intent: Tag an Elasticsearch domain
+    question: How do I tag an Elasticsearch domain for billing?
+  - id: ListTags
+    intent: List tags on an Elasticsearch domain
+    question: What tags are on my Elasticsearch domain?
+  phrasing_ops: 5
   slug: amazon-opensearch-tags-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Tags Removal API from Amazon OpenSearch Service API — 1 operation(s) for tags removal.
   name: Amazon OpenSearch Service API Tags Removal API
+  phrasing_intents:
+  - id: RemoveTags
+    intent: Remove tags from a domain via the 2021 API
+    question: How do I remove tags from an OpenSearch domain using the 2021-01-01 API?
+  - id: RemoveTags
+    intent: Remove tags from an Elasticsearch domain
+    question: How do I remove tags from an Elasticsearch domain with the older 2015 API?
+  phrasing_ops: 2
   slug: amazon-opensearch-tags-removal-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Capability API from Amazon OpenSearch Service API — 3 operation(s) for opensearch capability.
   name: Amazon OpenSearch Service API Opensearch Capability API
+  phrasing_intents:
+  - id: DeregisterCapability
+    intent: Deregister a capability from an OpenSearch UI app
+    question: How do I remove a capability from an OpenSearch UI application?
+  - id: GetCapability
+    intent: Get a registered capability's status
+    question: Is a particular capability enabled on my OpenSearch UI application?
+  - id: RegisterCapability
+    intent: Register a capability on an OpenSearch UI app
+    question: How do I enable an AI feature on an OpenSearch UI application?
+  phrasing_ops: 3
   slug: amazon-opensearch-capability-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Config API from Amazon OpenSearch Service API — 2 operation(s) for opensearch config.
   name: Amazon OpenSearch Service API Opensearch Config API
+  phrasing_intents:
+  - id: CancelDomainConfigChange
+    intent: Cancel a pending OpenSearch config change
+    question: How do I undo a configuration change that's still pending on my OpenSearch domain?
+  - id: DescribeDomainConfig
+    intent: Describe an OpenSearch domain's config
+    question: What cluster configuration does my OpenSearch domain currently have?
+  - id: UpdateDomainConfig
+    intent: Update an OpenSearch domain's config
+    question: How do I change the instance type or number of nodes in an OpenSearch domain?
+  - id: CancelDomainConfigChange
+    intent: Cancel a pending legacy Elasticsearch domain config change
+    question: Can I stop a pending configuration change on my Elasticsearch-era domain before it finishes?
+  - id: DescribeElasticsearchDomainConfig
+    intent: Describe an Elasticsearch domain's config
+    question: What cluster configuration does my Elasticsearch domain currently have?
+  - id: UpdateElasticsearchDomainConfig
+    intent: Update an Elasticsearch domain's cluster configuration
+    question: How do I change an Elasticsearch domain's instance type or number of instances?
+  phrasing_ops: 6
   slug: amazon-opensearch-config-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Index API from Amazon OpenSearch Service API — 2 operation(s) for opensearch index.
   name: Amazon OpenSearch Service API Opensearch Index API
+  phrasing_intents:
+  - id: CreateIndex
+    intent: Create an OpenSearch index with semantic enrichment
+    question: How do I create an OpenSearch index that understands search intent with semantic enrichment?
+  - id: DeleteIndex
+    intent: Delete an OpenSearch index
+    question: How do I permanently remove an OpenSearch index?
+  - id: GetIndex
+    intent: Get an OpenSearch index's schema and settings
+    question: What mappings and settings does an existing OpenSearch index have?
+  - id: UpdateIndex
+    intent: Update an OpenSearch index's mappings
+    question: How do I change the field mappings of an existing OpenSearch index?
+  - id: CreateIndex
+    intent: Create an OpenSearch Serverless index
+    question: How do I create an index in an OpenSearch Serverless collection?
+  - id: GetIndex
+    intent: Get an OpenSearch Serverless index's schema
+    question: What does the schema of an index in my Serverless collection look like?
+  - id: UpdateIndex
+    intent: Update an OpenSearch Serverless index
+    question: How do I add a field to an index in my Serverless collection?
+  - id: DeleteIndex
+    intent: Delete an OpenSearch Serverless index
+    question: How do I delete an index from my Serverless collection?
+  phrasing_ops: 8
   slug: amazon-opensearch-index-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Operations API from Amazon OpenSearch Service API — 14 operation(s) for opensearch operations.
   name: Amazon OpenSearch Service API Opensearch Operations API
+  phrasing_intents:
+  - id: AcceptInboundConnection
+    intent: Accept an inbound cross-cluster connection
+    question: How do I accept a cross-cluster connection request from another domain?
+  - id: AcceptInboundCrossClusterSearchConnection
+    intent: Accept an inbound cross-cluster search connection
+    question: How do I accept a cross-cluster search connection request?
+  - id: AttachDataSource
+    intent: Attach a data source to an OpenSearch application
+    question: How do I attach an OpenSearch domain as a data source to an application?
+  - id: DescribeDataSourceAttachment
+    intent: Describe a data source attachment
+    question: What is the current status of a data source attachment on my application?
+  - id: DescribeDomainHealth
+    intent: Check domain and node health
+    question: How healthy are the nodes in my OpenSearch domain?
+  - id: DescribeDomainNodes
+    intent: List domain nodes and their states
+    question: Which nodes are in my OpenSearch domain, and what state are they in?
+  - id: DescribeDryRunProgress
+    intent: Check a pre-update dry run analysis
+    question: Is my pre-update dry run analysis finished?
+  - id: DetachDataSource
+    intent: Detach a data source from an application
+    question: How do I remove an OpenSearch domain from an application?
+  phrasing_ops: 29
   slug: amazon-opensearch-operations-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Access Policy API from Amazon OpenSearch Service API — 5 operation(s) for opensearch access policy.
+  name: Amazon OpenSearch Service API Opensearch Access Policy API
+  phrasing_intents:
+  - id: CreateAccessPolicy
+    intent: Create an OpenSearch Serverless data access policy
+    question: How do I limit who can access my OpenSearch Serverless collections?
+  - id: GetAccessPolicy
+    intent: Get an OpenSearch Serverless access policy
+    question: What does a specific data access policy contain?
+  - id: UpdateAccessPolicy
+    intent: Update an OpenSearch Serverless access policy
+    question: How do I change the permissions in an existing data access policy?
+  - id: DeleteAccessPolicy
+    intent: Delete an OpenSearch Serverless access policy
+    question: How do I remove a data access policy from OpenSearch Serverless?
+  - id: ListAccessPolicies
+    intent: List OpenSearch Serverless access policies
+    question: What access policies are defined for my OpenSearch Serverless collections?
+  phrasing_ops: 5
+  slug: amazon-opensearch-access-policy-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Collection API from Amazon OpenSearch Service API — 5 operation(s) for opensearch collection.
+  name: Amazon OpenSearch Service API Opensearch Collection API
+  phrasing_intents:
+  - id: BatchGetCollection
+    intent: Look up several OpenSearch Serverless collections
+    question: Can I fetch the endpoints of several OpenSearch Serverless collections at once?
+  - id: CreateCollection
+    intent: Create an OpenSearch Serverless collection
+    question: How do I create a new serverless OpenSearch collection?
+  - id: UpdateCollection
+    intent: Update an OpenSearch Serverless collection
+    question: Can I change the description or encryption of an existing collection?
+  - id: DeleteCollection
+    intent: Delete an OpenSearch Serverless collection
+    question: How do I delete an OpenSearch Serverless collection?
+  - id: ListCollections
+    intent: List OpenSearch Serverless collections
+    question: Which OpenSearch Serverless collections do I have?
+  phrasing_ops: 5
+  slug: amazon-opensearch-collection-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Collection Group API from Amazon OpenSearch Service API — 5 operation(s) for opensearch collection group.
+  name: Amazon OpenSearch Service API Opensearch Collection Group API
+  phrasing_intents:
+  - id: BatchGetCollectionGroup
+    intent: Look up several collection groups
+    question: How do I check the capacity limits of a few collection groups at once?
+  - id: CreateCollectionGroup
+    intent: Create a collection group
+    question: How do I create a collection group for my OpenSearch Serverless collections?
+  - id: UpdateCollectionGroup
+    intent: Update a collection group's limits
+    question: How do I raise the capacity limits of an existing collection group?
+  - id: DeleteCollectionGroup
+    intent: Delete an empty collection group
+    question: Can I delete a collection group that still has collections in it?
+  - id: ListCollectionGroups
+    intent: List collection groups
+    question: Which collection groups exist in my OpenSearch Serverless account?
+  phrasing_ops: 5
+  slug: amazon-opensearch-collection-group-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Ingestion Job API from Amazon OpenSearch Service API — 4 operation(s) for opensearch ingestion job.
+  name: Amazon OpenSearch Service API Opensearch Ingestion Job API
+  phrasing_intents:
+  - id: CancelIngestionJob
+    intent: Cancel an ingestion job
+    question: How do I stop a bulk ingestion job that is still running?
+  - id: CreateIngestionJob
+    intent: Ingest data from S3 into a serverless index
+    question: How do I load documents from an S3 bucket into an OpenSearch Serverless index?
+  - id: GetIngestionJob
+    intent: Get an ingestion job's status
+    question: Has my ingestion job finished, and what did it process?
+  - id: ListIngestionJobs
+    intent: List ingestion jobs in a collection
+    question: Which ingestion jobs have run in my collection?
+  phrasing_ops: 4
+  slug: amazon-opensearch-ingestion-job-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Ingestion Stream API from Amazon OpenSearch Service API — 4 operation(s) for opensearch ingestion stream.
+  name: Amazon OpenSearch Service API Opensearch Ingestion Stream API
+  phrasing_intents:
+  - id: CreateIngestionStream
+    intent: Stream data from S3 into a serverless index
+    question: How do I continuously ingest new S3 objects into an OpenSearch Serverless index?
+  - id: GetIngestionStream
+    intent: Get an ingestion stream's status
+    question: Is my ingestion stream processing new S3 objects?
+  - id: DeleteIngestionStream
+    intent: Delete an ingestion stream
+    question: How do I stop an ingestion stream without deleting the indexed documents?
+  - id: ListIngestionStreams
+    intent: List ingestion streams in a collection
+    question: Which ingestion streams exist in my OpenSearch Serverless collection?
+  phrasing_ops: 4
+  slug: amazon-opensearch-ingestion-stream-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Lifecycle Policy API from Amazon OpenSearch Service API — 5 operation(s) for opensearch lifecycle policy.
+  name: Amazon OpenSearch Service API Opensearch Lifecycle Policy API
+  phrasing_intents:
+  - id: BatchGetLifecyclePolicy
+    intent: Look up serverless data lifecycle policies
+    question: How do I fetch several OpenSearch Serverless lifecycle policies at once?
+  - id: CreateLifecyclePolicy
+    intent: Create an OpenSearch Serverless lifecycle policy
+    question: How do I create a data retention policy for OpenSearch Serverless indexes?
+  - id: UpdateLifecyclePolicy
+    intent: Update an OpenSearch Serverless lifecycle policy
+    question: How do I change the retention period of an existing serverless lifecycle policy?
+  - id: DeleteLifecyclePolicy
+    intent: Delete an OpenSearch Serverless lifecycle policy
+    question: How do I delete a data retention policy from OpenSearch Serverless?
+  - id: ListLifecyclePolicies
+    intent: List OpenSearch Serverless lifecycle policies
+    question: Which data retention policies are configured for my OpenSearch Serverless domains?
+  phrasing_ops: 5
+  slug: amazon-opensearch-lifecycle-policy-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Osis API from Amazon OpenSearch Service API — 20 operation(s) for opensearch osis.
+  name: Amazon OpenSearch Service API Opensearch Osis API
+  phrasing_intents:
+  - id: CreatePipeline
+    intent: Create an OpenSearch Ingestion pipeline
+    question: How do I create a pipeline for ingesting data into OpenSearch Ingestion?
+  - id: CreatePipelineEndpoint
+    intent: Create a VPC endpoint for a pipeline
+    question: How do I let data from my VPC flow into an OpenSearch Ingestion pipeline?
+  - id: DeletePipeline
+    intent: Delete an OpenSearch Ingestion pipeline
+    question: How do I delete an OpenSearch Ingestion pipeline I no longer need?
+  - id: DeletePipelineEndpoint
+    intent: Delete a pipeline's VPC endpoint
+    question: How do I delete a VPC endpoint from a pipeline?
+  - id: DeleteResourcePolicy
+    intent: Remove a pipeline's resource-based policy
+    question: How do I remove the resource-based policy from a pipeline?
+  - id: GetResourcePolicy
+    intent: Get a pipeline's resource-based policy
+    question: What resource-based policy is attached to my OpenSearch Ingestion pipeline?
+  - id: PutResourcePolicy
+    intent: Attach a resource-based policy to a pipeline
+    question: How do I grant principals permission to use my OpenSearch Ingestion pipeline?
+  - id: GetPipeline
+    intent: Get an OpenSearch Ingestion pipeline
+    question: What capacity and state is my OpenSearch Ingestion pipeline in?
+  phrasing_ops: 22
+  slug: amazon-opensearch-osis-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Replication API from Amazon OpenSearch Service API — 5 operation(s) for opensearch replication.
+  name: Amazon OpenSearch Service API Opensearch Replication API
+  phrasing_intents:
+  - id: AddReplicationPeer
+    intent: Replicate a domain to another Region
+    question: How do I set up cross-Region replication for an OpenSearch domain?
+  - id: DescribeDomainReplication
+    intent: Describe a domain's replication arrangement
+    question: Is my domain replicating to another Region, and what state is it in?
+  - id: FailoverReplication
+    intent: Promote a secondary to primary without coordination
+    question: How do I promote a secondary domain to primary when the primary is unreachable?
+  - id: RemoveReplicationPeer
+    intent: Stop replicating a domain to its peer
+    question: How do I stop replicating a domain to its peer without deleting either domain?
+  - id: SwitchoverReplication
+    intent: Promote a secondary to primary with no data loss
+    question: How do I promote a secondary domain to primary without losing writes?
+  phrasing_ops: 5
+  slug: amazon-opensearch-replication-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Security Config API from Amazon OpenSearch Service API — 5 operation(s) for opensearch security config.
+  name: Amazon OpenSearch Service API Opensearch Security Config API
+  phrasing_intents:
+  - id: CreateSecurityConfig
+    intent: Create an OpenSearch Serverless security config
+    question: How do I set up SAML federation for an OpenSearch Serverless collection?
+  - id: GetSecurityConfig
+    intent: Get an OpenSearch Serverless security config
+    question: What SAML settings does a particular OpenSearch Serverless security config have?
+  - id: UpdateSecurityConfig
+    intent: Update an OpenSearch Serverless security config
+    question: How do I change the SAML settings of an existing OpenSearch Serverless security config?
+  - id: DeleteSecurityConfig
+    intent: Delete an OpenSearch Serverless security config
+    question: How do I remove a SAML security config from OpenSearch Serverless?
+  - id: ListSecurityConfigs
+    intent: List OpenSearch Serverless security configs
+    question: Which SAML and IAM federation security configs exist for my OpenSearch Serverless collections?
+  phrasing_ops: 5
+  slug: amazon-opensearch-security-config-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Security Policy API from Amazon OpenSearch Service API — 5 operation(s) for opensearch security policy.
+  name: Amazon OpenSearch Service API Opensearch Security Policy API
+  phrasing_intents:
+  - id: CreateSecurityPolicy
+    intent: Create an OpenSearch Serverless security policy
+    question: How do I create a security policy for an OpenSearch Serverless collection?
+  - id: GetSecurityPolicy
+    intent: Get an OpenSearch Serverless security policy
+    question: What permissions does a given serverless security policy grant?
+  - id: UpdateSecurityPolicy
+    intent: Update an OpenSearch Serverless security policy
+    question: How do I rotate the policy document on an existing serverless security policy?
+  - id: DeleteSecurityPolicy
+    intent: Delete an OpenSearch Serverless security policy
+    question: How do I remove a security policy from an OpenSearch Serverless collection?
+  - id: ListSecurityPolicies
+    intent: List OpenSearch Serverless security policies
+    question: Which security policies are configured for my OpenSearch Serverless collections?
+  phrasing_ops: 5
+  slug: amazon-opensearch-security-policy-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Data Source API from Amazon OpenSearch Service API — 2 operation(s) for data source.
   name: Amazon OpenSearch Service API Data Source API
+  phrasing_intents:
+  - id: AddDataSource
+    intent: Add a direct-query data source to a domain
+    question: How do I connect an S3 bucket to my OpenSearch domain?
+  - id: ListDataSources
+    intent: List direct-query data sources for a domain
+    question: Which data sources are connected to my OpenSearch domain?
+  - id: DeleteDataSource
+    intent: Delete a direct-query data source
+    question: How do I disconnect a data source from my domain?
+  - id: GetDataSource
+    intent: Get a direct-query data source
+    question: What type and status is a specific data source?
+  - id: UpdateDataSource
+    intent: Update a direct-query data source
+    question: Can I change the type of an existing data source?
+  phrasing_ops: 5
   slug: amazon-opensearch-data-source-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
-  description: The Open Search API from Amazon OpenSearch Service API — 30 operation(s) for open search.
+  description: The Open Search API from Amazon OpenSearch Service API — 35 operation(s) for open search.
   name: Amazon OpenSearch Service API Open Search API
+  phrasing_intents:
+  - id: AddDirectQueryDataSource
+    intent: Add a direct query data source
+    question: How do I query an external data source directly from OpenSearch?
+  - id: ListDirectQueryDataSources
+    intent: List direct query data sources
+    question: Which external data sources have I configured for direct queries?
+  - id: CancelServiceSoftwareUpdate
+    intent: Cancel a pending service software update
+    question: Can I stop a service software update that's scheduled but not yet applied?
+  - id: CompareDomainConfiguration
+    intent: Compare metadata between two domains
+    question: How do I check that a secondary domain matches its primary in metadata?
+  - id: CreateApplication
+    intent: Create an OpenSearch UI application
+    question: How do I create an OpenSearch application for the user interface?
+  - id: CreateDomain
+    intent: Create an OpenSearch Service domain
+    question: How do I create a new Amazon OpenSearch Service domain?
+  - id: CreateOutboundConnection
+    intent: Create a cross-cluster search connection
+    question: How do I connect a source domain to a destination domain for cross-cluster search?
+  - id: CreateVpcEndpoint
+    intent: Create a VPC endpoint for a domain
+    question: How do I create a VPC endpoint so my domain is accessible from my VPC?
+  phrasing_ops: 44
   slug: amazon-opensearch-open-search-api
-artifact_total: 991
+artifact_total: 1123
 collections:
 - collection_type: postman
   name: Amazon Elasticsearch Service Domain API
@@ -139,6 +597,131 @@ collections:
   name: Amazon Elasticsearch Service
   slug: open-amazon-opensearch
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/rules/amazon-opensearch-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-opensearch-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/rules/amazon-opensearch-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-opensearch-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/rules/amazon-opensearch-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-opensearch-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/json-ld/amazon-opensearch-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-opensearch-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/vocabulary/amazon-opensearch-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-opensearch-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/data-model/amazon-opensearch-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-opensearch-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-opensearch/cli/amazon-opensearch-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-opensearch-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-opensearch/changelog/amazon-opensearch-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-opensearch-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/conventions/amazon-opensearch-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-opensearch-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/conventions/amazon-opensearch-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-opensearch-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/errors/amazon-opensearch-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-opensearch-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/errors/amazon-opensearch-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-opensearch-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/conformance/amazon-opensearch-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-opensearch-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-opensearch/llms/amazon-opensearch-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-opensearch-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-opensearch/well-known/amazon-opensearch-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-opensearch-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-opensearch/well-known/amazon-opensearch-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-opensearch-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-opensearch/hosts/amazon-opensearch-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-opensearch-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-opensearch/integrations/amazon-opensearch-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-opensearch-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-opensearch/vendors/amazon-opensearch-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-opensearch-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-opensearch/packages/amazon-opensearch-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-opensearch-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-opensearch/packages/amazon-opensearch-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-opensearch-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: commercial
   href: https://artifacts.apis.io/amazon-opensearch/plans/amazon-opensearch-plans-pricing.yml
   title: ''
@@ -156,7 +739,7 @@ common:
   url: finops/amazon-opensearch-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-opensearch/capabilities/amazon-opensearch-capability-edges.yml
-  title: ''
+  title: Amazon OpenSearch Service API Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-opensearch-capability-edges.yml
 - group: build
@@ -218,10 +801,6 @@ common:
   url: https://github.com/aws
 - group: start
   title: ''
-  type: Console
-  url: https://console.aws.amazon.com/opensearch/
-- group: start
-  title: ''
   type: Signup
   url: https://signin.aws.amazon.com/signup?request_type=register
 - group: start
@@ -276,10 +855,29 @@ common:
   title: Openapi Add Tags Request
   type: JSONSchema
   url: json-schema/openapi-add-tags-request-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: company
   title: ''
   type: Blog
   url: https://aws.amazon.com/blogs/big-data/category/analytics/amazon-opensearch-service/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-opensearch/terms/amazon-opensearch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-opensearch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-opensearch/compliance/amazon-opensearch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-opensearch-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-opensearch/ai-preferences/amazon-opensearch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-opensearch-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon OpenSearch Service is a managed service that makes it easy to deploy, operate, and scale OpenSearch clusters in the AWS Cloud. It offers visualization capabilities powered by OpenSearch Dashboards and Kibana, and provides direct access to the OpenSearch API so that existing code and applications work seamlessly. It supports log analytics, full-text search, application monitoring, and clickstream analytics.
 examples:
@@ -1174,13 +1772,373 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Opensearch Finops
+  name: Amazon OpenSearch Service API Finops
   primary_unit: nih
   service_category: ''
   slug: amazon-opensearch-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: AddDataSourceRequest
+  property_count: 4
+  slug: amazon-opensearch-add-data-source-request
+- name: AddReplicationPeerRequest
+  property_count: 3
+  slug: amazon-opensearch-add-replication-peer-request
+- name: AddReplicationPeerResponse
+  property_count: 2
+  slug: amazon-opensearch-add-replication-peer-response
+- name: AddTagsRequest
+  property_count: 2
+  slug: amazon-opensearch-add-tags-request
+- name: AossCreateIndexRequest
+  property_count: 3
+  slug: amazon-opensearch-aoss-create-index-request
+- name: AossDeleteIndexRequest
+  property_count: 2
+  slug: amazon-opensearch-aoss-delete-index-request
+- name: AossGetIndexRequest
+  property_count: 2
+  slug: amazon-opensearch-aoss-get-index-request
+- name: AossUpdateIndexRequest
+  property_count: 3
+  slug: amazon-opensearch-aoss-update-index-request
+- name: AssociatePackageRequest
+  property_count: 4
+  slug: amazon-opensearch-associate-package-request
+- name: AttachDataSourceRequest
+  property_count: 5
+  slug: amazon-opensearch-attach-data-source-request
+- name: BatchGetCollectionGroupRequest
+  property_count: 2
+  slug: amazon-opensearch-batch-get-collection-group-request
+- name: BatchGetCollectionGroupResponse
+  property_count: 2
+  slug: amazon-opensearch-batch-get-collection-group-response
+- name: BatchGetCollectionRequest
+  property_count: 2
+  slug: amazon-opensearch-batch-get-collection-request
+- name: BatchGetLifecyclePolicyResponse
+  property_count: 2
+  slug: amazon-opensearch-batch-get-lifecycle-policy-response
+- name: CancelDomainConfigChangeRequest
+  property_count: 2
+  slug: amazon-opensearch-cancel-domain-config-change-request
+- name: CancelDomainConfigChangeResponse
+  property_count: 3
+  slug: amazon-opensearch-cancel-domain-config-change-response
+- name: CancelIngestionJobRequest
+  property_count: 3
+  slug: amazon-opensearch-cancel-ingestion-job-request
+- name: CancelIngestionJobResponse
+  property_count: 4
+  slug: amazon-opensearch-cancel-ingestion-job-response
+- name: CreateAccessPolicyRequest
+  property_count: 5
+  slug: amazon-opensearch-create-access-policy-request
+- name: CreateApplicationRequest
+  property_count: 7
+  slug: amazon-opensearch-create-application-request
+- name: CreateCollectionGroupRequest
+  property_count: 7
+  slug: amazon-opensearch-create-collection-group-request
+- name: CreateCollectionRequest
+  property_count: 10
+  slug: amazon-opensearch-create-collection-request
+- name: CreateDomainRequest
+  property_count: 25
+  slug: amazon-opensearch-create-domain-request
+- name: CreateElasticsearchDomainRequest
+  property_count: 20
+  slug: amazon-opensearch-create-elasticsearch-domain-request
+- name: CreateIndexRequest
+  property_count: 3
+  slug: amazon-opensearch-create-index-request
+- name: CreateIngestionJobRequest
+  property_count: 7
+  slug: amazon-opensearch-create-ingestion-job-request
+- name: CreateIngestionStreamRequest
+  property_count: 8
+  slug: amazon-opensearch-create-ingestion-stream-request
+- name: CreateLifecyclePolicyRequest
+  property_count: 5
+  slug: amazon-opensearch-create-lifecycle-policy-request
+- name: CreatePackageRequest
+  property_count: 8
+  slug: amazon-opensearch-create-package-request
+- name: CreatePipelineEndpointResponse
+  property_count: 4
+  slug: amazon-opensearch-create-pipeline-endpoint-response
+- name: CreatePipelineRequest
+  property_count: 10
+  slug: amazon-opensearch-create-pipeline-request
+- name: CreateSecurityConfigRequest
+  property_count: 7
+  slug: amazon-opensearch-create-security-config-request
+- name: CreateSecurityPolicyRequest
+  property_count: 5
+  slug: amazon-opensearch-create-security-policy-request
+- name: DeleteAccessPolicyRequest
+  property_count: 3
+  slug: amazon-opensearch-delete-access-policy-request
+- name: DeleteCollectionRequest
+  property_count: 2
+  slug: amazon-opensearch-delete-collection-request
+- name: DeleteDataSourceRequest
+  property_count: 2
+  slug: amazon-opensearch-delete-data-source-request
+- name: DeleteIngestionStreamRequest
+  property_count: 3
+  slug: amazon-opensearch-delete-ingestion-stream-request
+- name: DeleteIngestionStreamResponse
+  property_count: 4
+  slug: amazon-opensearch-delete-ingestion-stream-response
+- name: DeleteLifecyclePolicyRequest
+  property_count: 3
+  slug: amazon-opensearch-delete-lifecycle-policy-request
+- name: DeleteSecurityConfigRequest
+  property_count: 2
+  slug: amazon-opensearch-delete-security-config-request
+- name: DeleteSecurityPolicyRequest
+  property_count: 3
+  slug: amazon-opensearch-delete-security-policy-request
+- name: DeregisterCapabilityRequest
+  property_count: 2
+  slug: amazon-opensearch-deregister-capability-request
+- name: DeregisterCapabilityResponse
+  property_count: 1
+  slug: amazon-opensearch-deregister-capability-response
+- name: DescribeDomainHealthResponse
+  property_count: 13
+  slug: amazon-opensearch-describe-domain-health-response
+- name: DescribeDomainReplicationResponse
+  property_count: 3
+  slug: amazon-opensearch-describe-domain-replication-response
+- name: DescribeElasticsearchInstanceTypeLimitsRequest
+  property_count: 3
+  slug: amazon-opensearch-describe-elasticsearch-instance-type-limits-request
+- name: DescribeInboundCrossClusterSearchConnectionsRequest
+  property_count: 3
+  slug: amazon-opensearch-describe-inbound-cross-cluster-search-connections-request
+- name: DescribeInstanceTypeLimitsRequest
+  property_count: 3
+  slug: amazon-opensearch-describe-instance-type-limits-request
+- name: DescribeOutboundCrossClusterSearchConnectionsRequest
+  property_count: 3
+  slug: amazon-opensearch-describe-outbound-cross-cluster-search-connections-request
+- name: DescribePackagesRequest
+  property_count: 3
+  slug: amazon-opensearch-describe-packages-request
+- name: EsAddTagsRequest
+  property_count: 2
+  slug: amazon-opensearch-es-add-tags-request
+- name: EsCancelDomainConfigChangeRequest
+  property_count: 2
+  slug: amazon-opensearch-es-cancel-domain-config-change-request
+- name: EsDescribePackagesRequest
+  property_count: 3
+  slug: amazon-opensearch-es-describe-packages-request
+- name: EsListDomainNamesRequest
+  property_count: 1
+  slug: amazon-opensearch-es-list-domain-names-request
+- name: EsListDomainsForPackageRequest
+  property_count: 3
+  slug: amazon-opensearch-es-list-domains-for-package-request
+- name: EsListDomainsForPackageResponse
+  property_count: 2
+  slug: amazon-opensearch-es-list-domains-for-package-response
+- name: EsListTagsRequest
+  property_count: 1
+  slug: amazon-opensearch-es-list-tags-request
+- name: EsRemoveTagsRequest
+  property_count: 2
+  slug: amazon-opensearch-es-remove-tags-request
+- name: FailoverReplicationRequest
+  property_count: 3
+  slug: amazon-opensearch-failover-replication-request
+- name: GetAccessPolicyRequest
+  property_count: 2
+  slug: amazon-opensearch-get-access-policy-request
+- name: GetApplicationResponse
+  property_count: 11
+  slug: amazon-opensearch-get-application-response
+- name: GetCapabilityRequest
+  property_count: 2
+  slug: amazon-opensearch-get-capability-request
+- name: GetCapabilityResponse
+  property_count: 5
+  slug: amazon-opensearch-get-capability-response
+- name: GetDataSourceRequest
+  property_count: 2
+  slug: amazon-opensearch-get-data-source-request
+- name: GetDataSourceResponse
+  property_count: 4
+  slug: amazon-opensearch-get-data-source-response
+- name: GetIngestionJobRequest
+  property_count: 2
+  slug: amazon-opensearch-get-ingestion-job-request
+- name: GetIngestionStreamRequest
+  property_count: 2
+  slug: amazon-opensearch-get-ingestion-stream-request
+- name: GetSecurityConfigRequest
+  property_count: 1
+  slug: amazon-opensearch-get-security-config-request
+- name: GetSecurityPolicyRequest
+  property_count: 2
+  slug: amazon-opensearch-get-security-policy-request
+- name: ListAccessPoliciesRequest
+  property_count: 4
+  slug: amazon-opensearch-list-access-policies-request
+- name: ListAccessPoliciesResponse
+  property_count: 2
+  slug: amazon-opensearch-list-access-policies-response
+- name: ListCollectionGroupsRequest
+  property_count: 2
+  slug: amazon-opensearch-list-collection-groups-request
+- name: ListCollectionGroupsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-collection-groups-response
+- name: ListCollectionsRequest
+  property_count: 3
+  slug: amazon-opensearch-list-collections-request
+- name: ListCollectionsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-collections-response
+- name: ListDataSourcesResponse
+  property_count: 1
+  slug: amazon-opensearch-list-data-sources-response
+- name: ListDomainMaintenancesRequest
+  property_count: 5
+  slug: amazon-opensearch-list-domain-maintenances-request
+- name: ListDomainNamesResponse
+  property_count: 1
+  slug: amazon-opensearch-list-domain-names-response
+- name: ListDomainsForPackageRequest
+  property_count: 3
+  slug: amazon-opensearch-list-domains-for-package-request
+- name: ListDomainsForPackageResponse
+  property_count: 2
+  slug: amazon-opensearch-list-domains-for-package-response
+- name: ListElasticsearchInstanceTypesRequest
+  property_count: 4
+  slug: amazon-opensearch-list-elasticsearch-instance-types-request
+- name: ListElasticsearchInstanceTypesResponse
+  property_count: 2
+  slug: amazon-opensearch-list-elasticsearch-instance-types-response
+- name: ListIngestionJobsRequest
+  property_count: 3
+  slug: amazon-opensearch-list-ingestion-jobs-request
+- name: ListIngestionJobsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-ingestion-jobs-response
+- name: ListIngestionStreamsRequest
+  property_count: 3
+  slug: amazon-opensearch-list-ingestion-streams-request
+- name: ListIngestionStreamsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-ingestion-streams-response
+- name: ListLifecyclePoliciesRequest
+  property_count: 4
+  slug: amazon-opensearch-list-lifecycle-policies-request
+- name: ListLifecyclePoliciesResponse
+  property_count: 2
+  slug: amazon-opensearch-list-lifecycle-policies-response
+- name: ListPackagesForDomainRequest
+  property_count: 3
+  slug: amazon-opensearch-list-packages-for-domain-request
+- name: ListPipelineEndpointConnectionsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-pipeline-endpoint-connections-response
+- name: ListPipelinesRequest
+  property_count: 2
+  slug: amazon-opensearch-list-pipelines-request
+- name: ListPipelinesResponse
+  property_count: 2
+  slug: amazon-opensearch-list-pipelines-response
+- name: ListSecurityConfigsRequest
+  property_count: 3
+  slug: amazon-opensearch-list-security-configs-request
+- name: ListSecurityConfigsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-security-configs-response
+- name: ListSecurityPoliciesRequest
+  property_count: 4
+  slug: amazon-opensearch-list-security-policies-request
+- name: ListSecurityPoliciesResponse
+  property_count: 2
+  slug: amazon-opensearch-list-security-policies-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-opensearch-list-tags-for-resource-request
+- name: ListTagsRequest
+  property_count: 1
+  slug: amazon-opensearch-list-tags-request
+- name: ListTagsResponse
+  property_count: 1
+  slug: amazon-opensearch-list-tags-response
+- name: RegisterCapabilityRequest
+  property_count: 3
+  slug: amazon-opensearch-register-capability-request
+- name: RegisterCapabilityResponse
+  property_count: 4
+  slug: amazon-opensearch-register-capability-response
+- name: RemoveReplicationPeerResponse
+  property_count: 2
+  slug: amazon-opensearch-remove-replication-peer-response
+- name: RemoveTagsRequest
+  property_count: 2
+  slug: amazon-opensearch-remove-tags-request
+- name: StartServiceSoftwareUpdateRequest
+  property_count: 3
+  slug: amazon-opensearch-start-service-software-update-request
+- name: SwitchoverReplicationResponse
+  property_count: 2
+  slug: amazon-opensearch-switchover-replication-response
+- name: UpdateAccessPolicyRequest
+  property_count: 6
+  slug: amazon-opensearch-update-access-policy-request
+- name: UpdateCollectionGroupRequest
+  property_count: 4
+  slug: amazon-opensearch-update-collection-group-request
+- name: UpdateCollectionRequest
+  property_count: 6
+  slug: amazon-opensearch-update-collection-request
+- name: UpdateDataSourceRequest
+  property_count: 5
+  slug: amazon-opensearch-update-data-source-request
+- name: UpdateDirectQueryDataSourceRequest
+  property_count: 5
+  slug: amazon-opensearch-update-direct-query-data-source-request
+- name: UpdateDomainConfigRequest
+  property_count: 26
+  slug: amazon-opensearch-update-domain-config-request
+- name: UpdateDomainConfigResponse
+  property_count: 3
+  slug: amazon-opensearch-update-domain-config-response
+- name: UpdateElasticsearchDomainConfigRequest
+  property_count: 19
+  slug: amazon-opensearch-update-elasticsearch-domain-config-request
+- name: UpdateIndexRequest
+  property_count: 3
+  slug: amazon-opensearch-update-index-request
+- name: UpdateLifecyclePolicyRequest
+  property_count: 6
+  slug: amazon-opensearch-update-lifecycle-policy-request
+- name: UpdatePackageRequest
+  property_count: 6
+  slug: amazon-opensearch-update-package-request
+- name: UpdatePipelineRequest
+  property_count: 8
+  slug: amazon-opensearch-update-pipeline-request
+- name: UpdateScheduledActionRequest
+  property_count: 5
+  slug: amazon-opensearch-update-scheduled-action-request
+- name: UpdateSecurityConfigRequest
+  property_count: 7
+  slug: amazon-opensearch-update-security-config-request
+- name: UpdateSecurityPolicyRequest
+  property_count: 6
+  slug: amazon-opensearch-update-security-policy-request
 - name: AcceptInboundCrossClusterSearchConnectionRequest
   property_count: 0
   slug: openapi-accept-inbound-cross-cluster-search-connection-request
@@ -3169,6 +4127,10 @@ json_structures:
   property_count: 1
   slug: openapi-zone-awareness-config-structure
 jsonld:
+- class_count: 120
+  name: Amazon Opensearch Context
+  property_count: 155
+  slug: amazon-opensearch-context
 - class_count: 237
   name: Amazon Opensearch Openapi Context
   property_count: 222
@@ -3178,21 +4140,21 @@ modified: '2026-05-19'
 name: Amazon OpenSearch Service API
 nav: Providers
 network: true
-overview: 'Amazon OpenSearch Service API publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domain API, Es API, Packages API, and 8 more. Tagged areas include Analytics, Amazon Web Services, Elasticsearch, and Search.
+overview: 'Amazon OpenSearch Service API is listed with 21 APIs on the [APIs.io](https://apis.io/) network, including Domain API, Es API, Packages API, and 18 more. Tagged areas include Analytics, Amazon Web Services, Elasticsearch, and Search.
 
 
-  The Amazon OpenSearch Service API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon OpenSearch Service API catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon OpenSearch Service API''s developer surface includes authentication, developer portal, documentation, support, developer console, signup flow, engineering blog, and 24 more developer resources.'
+  Amazon OpenSearch Service API''s developer surface includes getting-started guide, sandbox, CLI, changelog, authentication, developer portal, documentation, and 53 more developer resources.'
 plans:
-- name: Amazon Opensearch Plans Pricing
+- name: Amazon OpenSearch Service API Plans Pricing
   plan_count: 7
   slug: amazon-opensearch-plans-pricing
-random_paper: 3
+random_paper: 35
 rate_limits:
 - limit_count: 5
-  name: Amazon Opensearch Rate Limits
+  name: Amazon OpenSearch Service API Rate Limits
   slug: amazon-opensearch-rate-limits
 rules:
 - authorship: generated
@@ -3207,6 +4169,18 @@ rules:
     warn: 4
   slug: amazon-opensearch-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon OpenSearch Service API API Rules
+  rule_count: 62
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-opensearch-rules
+- authorship: generated
   effective_rule_count: 68
   extends:
   - spectral:oas
@@ -3219,39 +4193,58 @@ rules:
     warn: 15
   slug: amazon-opensearch-spectral-rules
 score:
-  band: strong
-  composite: 63.6
+  band: exemplar
+  composite: 78.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 71.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.04
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 70.0
+    artifact_dirs: 45
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 62.4
-    developer_ergonomics: 51.2
-    discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 63.0
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 80.5
+    developer_ergonomics: 73.3
+    discoverability: 82.1
+    operational_transparency: 50.0
+  previous_composite: 78.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 54.5
-      total: 11
+      marker_coverage: 100.0
+      total: 21
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -3259,19 +4252,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-opensearch/amazon-opensearch-2026-06-20T171751.png
 security:
 - kind: authentication
-  name: Amazon Opensearch Authentication
+  name: Amazon OpenSearch Service API Authentication
   slug: amazon-opensearch-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Opensearch Domain Security
+  name: Amazon OpenSearch Service API Domain Security
   slug: amazon-opensearch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Opensearch Vulnerability Disclosure
+  name: Amazon OpenSearch Service API Vulnerability Disclosure
   slug: amazon-opensearch-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Opensearch Trust Center
+  name: Amazon OpenSearch Service API Trust Center
   slug: amazon-opensearch-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-opensearch
